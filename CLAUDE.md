@@ -48,3 +48,13 @@ node scripts/build-data.mjs NHL_TEAMS   # dry-run one list: prints tiers, writes
   aliases-as-links ("Bruins" counts as Boston Bruins), no-repeat daily cycles with a theme mix. Data regenerated
   (37 lists), build green (10 tests). Git initialised; pushed to `https://github.com/jtrpan/mattillion.git` (private).
 - **Still open**: 7 `placeholder: true` friend-group prompts need James's real answers.
+- **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
+  common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
+  word frequency for the rest; films → IMDb vote counts; famous people → Pantheon / Wikidata language-edition count;
+  companies → views + language-edition count. Huge lists (film, person, company, weapon) are lazy-loaded per prompt,
+  sorted by popularity, with tier taken from position. No AI "simulated players" (they'd all give the same answers).
+  Page views alone fail for common nouns (Durian 570k views beats Orange 484k). James reviews the top ~50 of each
+  new list himself (not Matt: spoilers); fixes go in as prompts.ts overrides.
+  First step: pilot "Name a fruit" (word association data) + "Name a film" (IMDb), show James the tiers.
+  Also waiting on James's answers to friend-group questions (late excuses, Alex's bans, Matt's dishes/disasters,
+  Garrick, James's elf, Matt's gifts, group members, campaign NPCs, shared games/mains, Ottawa hangouts, running jokes).
