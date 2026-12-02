@@ -1,0 +1,143 @@
+// `npm test` / `npm run validate-prompts`. Also runs first in `npm run build`, so a broken prompt bank never ships.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS } from "../data/prompts.ts";
+import { judge, key, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
+import { diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+
+const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
+
+test("prompt bank follows the rules", () => {
+  assert.ok(PROMPTS.length >= 21, `need at least 21 prompts (3 dives), have ${PROMPTS.length}`);
+  assert.ok(INTRO_MESSAGE.trim(), "INTRO_MESSAGE is empty");
+  assert.match(LAUNCH_DATE, /^\d{4}-\d{2}-\d{2}$/, "LAUNCH_DATE must look like 2026-12-25");
+  const ids = new Set<string>();
+  for (const p of PROMPTS) {
+    const at = `[${p.id}]`;
+    assert.ok(!ids.has(p.id), `${at} id is used twice`);
+    ids.add(p.id);
+    assert.ok(p.prompt.trim() && p.category.trim(), `${at} needs a prompt and a category`);
+    const valid = validAnswers(p);
+    assert.ok(valid.length >= 6, `${at} needs at least 6 valid answers, has ${valid.length}`);
+    const tiers = new Set(valid.map((a) => a.tier));
+    assert.ok(tiers.size >= 4, `${at} needs at least 4 different tiers, has ${[...tiers].join(", ")}`);
+    const top = p.answers.filter((a) => a.tier === "one-in-a-krillion");
+    assert.equal(top.length, 1, `${at} needs exactly one "one-in-a-krillion" answer, has ${top.length}`);
+    assert.ok(top[0].funFact?.trim(), `${at} the one-in-a-krillion answer "${top[0].text}" needs a funFact`);
+    for (const [t, names] of Object.entries(p.alsoValid ?? {})) {
+      assert.ok(t in TIERS && t !== "miss", `${at} alsoValid has unknown tier "${t}"`);
+      for (const s of names) assert.ok(key(s), `${at} alsoValid entry "${s}" has no letters or numbers`);
+    }
+    const owner = new Map<string, string>();
+    for (const a of p.answers) {
+      assert.ok(a.tier in TIERS, `${at} "${a.text}" has unknown tier "${a.tier}"`);
+      assert.equal(a.points, TIERS[a.tier].points, `${at} "${a.text}" is ${a.tier}, so points must be ${TIERS[a.tier].points}`);
+      for (const s of [a.text, ...(a.aliases ?? [])]) {
+        const k = key(s);
+        assert.ok(k, `${at} "${s}" has no letters or numbers to match on`);
+        const other = owner.get(k);
+        assert.ok(!other || other === a.text, `${at} "${s}" is the same as an answer/alias of "${other}"`);
+        owner.set(k, a.text);
+      }
+    }
+  }
+  for (const [date, list] of Object.entries(DAILY_DIVES)) {
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `DAILY_DIVES key "${date}" must look like 2026-12-25`);
+    assert.equal(list.length, 7, `DAILY_DIVES["${date}"] needs exactly 7 prompt ids`);
+    assert.equal(new Set(list).size, 7, `DAILY_DIVES["${date}"] repeats a prompt`);
+    for (const id of list) assert.ok(ids.has(id), `DAILY_DIVES["${date}"] uses unknown prompt "${id}"`);
+  }
+  const todo = PROMPTS.filter((p) => p.placeholder);
+  if (todo.length) console.log(`\n  ⚠️  ${todo.length} PLACEHOLDER prompts still waiting for James: ${todo.map((p) => p.id).join(", ")}\n`);
+});
+
+test("fuzzy matching forgives case, spaces and typos", () => {
+  const idol = get("japanese-idol");
+  for (const s of ["asa", "ASA", "Asa ", "  enami asa"]) {
+    const o = judge(idol, s);
+    assert.equal(o.matched, "Asa", s);
+    assert.equal(o.tier, "plankton", s);
+  }
+  const bm = get("babymonster-member");
+  assert.equal(judge(bm, "Pharitta").matched, "Pharita"); // extra letter
+  assert.equal(judge(bm, "Chiqita").matched, "Chiquita"); // missing letter
+  assert.equal(judge(bm, "Ahyoen").matched, "Ahyeon"); // swapped letters
+  assert.equal(judge(get("lol-yordle"), "heimerdinher").tier, "schooler"); // wrong letter
+  assert.equal(judge(get("sens-player"), "Tim Stutzle").matched, "Tim Stützle"); // accents optional
+  assert.equal(judge(get("programming-language"), "c++").matched, "C++");
+  assert.equal(judge(get("programming-language"), "C").matched, "C");
+  assert.equal(judge(get("deadlock-hero"), "mo and krill").matched, "Mo & Krill");
+});
+
+test("Asa easter egg, closed lists, unlisted answers, timeouts", () => {
+  const egg = judge(get("babymonster-member"), "Asa");
+  assert.equal(egg.points, 0);
+  assert.equal(egg.message, "Asa isn't the answer to everything. …Okay, this time it almost was.");
+  assert.equal(judge(get("egg-cook"), "asa").points, 0); // open prompt: still the egg, not Plankton
+
+  assert.equal(judge(get("babymonster-member"), "Jennie").tier, "miss"); // closed list
+  assert.equal(judge(get("lol-yordle"), "Kirby").tier, "miss"); // closed list
+  const unlisted = judge(get("egg-cook"), "Zzyzx style"); // open list
+  assert.equal(unlisted.tier, "plankton");
+  assert.equal(unlisted.message, "We didn't have that one — nice try, it counts as Plankton.");
+  assert.equal(judge(get("spice-herb"), "salt").points, 0); // known-wrong trap
+  assert.equal(judge(get("lol-yordle"), "   ").tier, "miss"); // ran out the clock
+  assert.equal(judge(get("dnd-class"), "artificer").points, 100);
+});
+
+test("big sourced lists: obscure real names score, wrong names miss", () => {
+  assert.equal(judge(get("jays-player"), "Danny Ainge").tier, "deep-cut"); // yes, the NBA guy (hand-tiered: his fame is from basketball)
+  assert.equal(judge(get("jays-player"), "Mike Trout").tier, "miss");
+  assert.equal(judge(get("lol-champion"), "Locke").tier, "rare");
+  assert.equal(judge(get("lol-champion"), "Faker").tier, "miss");
+  assert.equal(judge(get("lol-champion"), "kaisa").matched, "Kai'Sa");
+  assert.equal(judge(get("deadlock-hero"), "rat king").tier, "deep-cut");
+  assert.equal(judge(get("programming-language"), "Go").tier, "schooler"); // hand tier beats the big list
+  assert.equal(judge(get("programming-language"), "Esperanto").tier, "miss");
+  assert.equal(judge(get("sens-player"), "Wayne Gretzky").tier, "miss");
+  assert.equal(judge(get("aespa-song"), "Zoom Zoom").tier, "deep-cut");
+  assert.equal(judge(get("tft-set"), "Set 3.5").tier, "one-in-a-krillion");
+  assert.equal(judge(get("tft-set"), "Set 21").tier, "miss"); // numbers must match exactly
+  assert.equal(judge(get("overwatch-hero"), "mccree").matched, "Cassidy");
+  assert.equal(judge(get("worlds-winner"), "skt").matched, "T1");
+});
+
+test("generated short forms: nicknames, surnames, circuits, alt country names", () => {
+  const valid = (id: string, s: string) => assert.notEqual(judge(get(id), s).tier, "miss", `${id}: "${s}" should count`);
+  const miss = (id: string, s: string) => assert.equal(judge(get(id), s).tier, "miss", `${id}: "${s}" should be a Miss`);
+  valid("nhl-team", "Bruins"); valid("nhl-team", "Leafs"); miss("nhl-team", "Arizona Coyotes");
+  valid("nba-team", "Lakers"); valid("nfl-team", "49ers"); valid("mlb-team", "Red Sox"); miss("mlb-team", "Sox"); // two Sox teams: ambiguous
+  valid("f1-winner", "Hamilton"); valid("f1-winner", "Leclerc"); miss("f1-winner", "Logan Sargeant");
+  assert.equal(judge(get("f1-circuit"), "Monza").tier, "schooler");
+  valid("f1-team", "Williams"); valid("canada-pm", "Laurier");
+  valid("country-europe", "England"); valid("country-europe", "Czech Republic"); valid("country-asia", "Turkey"); valid("country-europe", "Turkey");
+  miss("country-south-america", "Mexico"); valid("kpop-girl-group", "Fin.K.L"); valid("linux-distro", "Arch"); valid("pasta-shape", "Bucatini");
+});
+
+test("ranks and share text", () => {
+  const bands: [number, string][] = [
+    [0, "Plankton"], [150, "Plankton"], [151, "Schooler"], [250, "Schooler"], [251, "Rare Catch"],
+    [350, "Rare Catch"], [351, "Deep Cut Diver"], [449, "Deep Cut Diver"], [450, "One in a Matthew"], [700, "One in a Matthew"],
+  ];
+  for (const [pts, title] of bands) assert.equal(rankFor(pts).title, title, String(pts));
+  const p = get("dnd-class");
+  const os = ["wizard", "", "artificer", "monk", "bard", "", "warlock"].map((s) => judge(p, s));
+  assert.equal(shareText("Dive #12", os), "Mattillion — Dive #12\n🦐 260 points · 2,600m · Rare Catch\n⬜⬛🟨🟦🟩⬛🟦");
+});
+
+test("daily dives are fixed per date; streaks need same-day plays", () => {
+  const a = diveFor("2027-03-14").map((p) => p.id);
+  assert.deepEqual(a, diveFor("2027-03-14").map((p) => p.id));
+  assert.equal(new Set(a).size, 7);
+  assert.notDeepEqual(a, diveFor("2027-03-15").map((p) => p.id));
+  for (const [date, list] of Object.entries(DAILY_DIVES)) assert.deepEqual(diveFor(date).map((p) => p.id), list);
+  assert.equal(new Set(pickSeven(Math.random).map((p) => p.id)).size, 7);
+
+  const rec = (playedOn: string, n = 7) => ({ ids: Array(7).fill("x"), outcomes: Array(n).fill({}), playedOn });
+  const dives: Dives = { "2027-01-03": rec("2027-01-03"), "2027-01-02": rec("2027-01-02"), "2027-01-01": rec("2027-01-05") };
+  assert.equal(streak(dives, "2027-01-03"), 2);
+  assert.equal(streak(dives, "2027-01-04"), 2); // haven't played today yet: streak survives
+  assert.equal(streak(dives, "2027-01-05"), 0);
+  assert.ok(isComplete(dives["2027-01-03"]));
+  assert.ok(!isComplete(rec("2027-01-06", 3))); // half-finished dive resumes instead of replaying
+});

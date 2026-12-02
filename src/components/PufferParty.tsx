@@ -1,0 +1,206 @@
+import { useState } from "react";
+import { PROMPTS, type Tier } from "../data/prompts.ts";
+import { shuffle } from "../lib/daily.ts";
+import { judge, key } from "../lib/scoring.ts";
+import { play } from "../lib/sound.ts";
+import { Bubbles } from "./Bubbles.tsx";
+import { topAnswer } from "./Feedback.tsx";
+import { Round } from "./GameScreen.tsx";
+import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, TierBadge } from "./ui.tsx";
+
+const TURN_SECONDS = 15;
+type Stage = "setup" | "ready" | "turn" | "popped" | "final";
+interface Said {
+  who: number;
+  text: string;
+  tier: Tier;
+  points: number;
+  k: string;
+}
+
+/** Pass-and-play: same prompt, take turns naming a NEW answer. Repeat, miss, or time out = 🐡 pop, round over. */
+export function PufferParty({ onExit }: { onExit: () => void }) {
+  const [names, setNames] = useState(["Matt", "James", "Alex"]);
+  const [scores, setScores] = useState<number[]>([]);
+  const [stage, setStage] = useState<Stage>("setup");
+  const [deck, setDeck] = useState(PROMPTS);
+  const [round, setRound] = useState(0);
+  const [turn, setTurn] = useState(0);
+  const [said, setSaid] = useState<Said[]>([]);
+  const [popped, setPopped] = useState("");
+  const prompt = deck[round % deck.length];
+
+  const newRound = (r: number) => {
+    setRound(r);
+    setSaid([]);
+    setTurn(r % names.length); // a different player opens each round
+    setStage("ready");
+  };
+  const start = () => {
+    const players = names.map((n) => n.trim()).filter(Boolean);
+    setNames(players);
+    setScores(players.map(() => 0));
+    setDeck(shuffle(PROMPTS));
+    newRound(0);
+  };
+  const pop = (why: string) => {
+    play("pop");
+    setPopped(why);
+    setStage("popped");
+  };
+  const answer = (raw: string) => {
+    const name = names[turn];
+    if (!raw.trim()) return pop(`${name} ran out of time.`);
+    const o = judge(prompt, raw);
+    if (o.tier === "miss") return pop(`${name} said “${o.input}”. ${o.message}`);
+    const k = key(o.matched ?? o.input);
+    const dupe = said.find((s) => s.k === k);
+    if (dupe) return pop(`${name} repeated ${names[dupe.who]}'s answer: ${o.matched ?? o.input}.`);
+    play(o.tier === "one-in-a-krillion" ? "deep" : "bubble");
+    setScores((sc) => sc.map((s, i) => (i === turn ? s + o.points : s)));
+    setSaid((s) => [...s, { who: turn, text: o.matched ?? o.input, tier: o.tier, points: o.points, k }]);
+    setTurn((t) => (t + 1) % names.length);
+    setStage("ready");
+  };
+
+  const board = (
+    <ol className="space-y-1">
+      {names
+        .map((n, i) => ({ n, s: scores[i] ?? 0, i }))
+        .sort((a, b) => b.s - a.s)
+        .map(({ n, s, i }, place) => (
+          <li key={i} className="flex justify-between rounded-xl bg-white/5 px-3 py-2">
+            <span>
+              {place === 0 && s > 0 ? "👑 " : ""}
+              {n}
+            </span>
+            <b className="tabular-nums">{s}</b>
+          </li>
+        ))}
+    </ol>
+  );
+  const saidList = said.length > 0 && (
+    <ul className="flex flex-wrap gap-2" aria-label="Answers so far">
+      {said.map((s) => (
+        <li key={s.k} className="flex items-center gap-1.5 rounded-full bg-white/8 py-1 pr-1 pl-3 text-sm ring-1 ring-white/10">
+          <span className="text-ink/60">{names[s.who]}:</span> <b>{s.text}</b> <TierBadge tier={s.tier} />
+        </li>
+      ))}
+    </ul>
+  );
+
+  if (stage === "setup")
+    return (
+      <div className="space-y-5">
+        <h2 className="text-4xl font-black">🐡 Puffer Party</h2>
+        <p className="text-ink/85">
+          2–6 players, one phone. Everyone gets the same prompt. Take turns naming a <b>new</b> answer in {TURN_SECONDS} seconds. Repeat an answer, say something
+          wrong, or run out of time and you <b>pop</b>. Rarer answers score more. Off-list answers count as Plankton, so the table can boo.
+        </p>
+        <ul className="space-y-2">
+          {names.map((n, i) => (
+            <li key={i} className="flex gap-2">
+              <label className="sr-only" htmlFor={`p${i}`}>
+                Player {i + 1}
+              </label>
+              <input
+                id={`p${i}`}
+                value={n}
+                maxLength={16}
+                onChange={(e) => setNames(names.map((x, j) => (j === i ? e.target.value : x)))}
+                className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-3 text-lg font-bold ring-1 ring-white/20"
+              />
+              {names.length > 2 && (
+                <button className={BTN_GHOST} aria-label={`Remove ${n || `player ${i + 1}`}`} onClick={() => setNames(names.filter((_, j) => j !== i))}>
+                  ✕
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <button className={BTN_GHOST} disabled={names.length >= 6} onClick={() => setNames([...names, ""])}>
+            + Add player
+          </button>
+          <button className={`${BTN_PRIMARY} sm:col-span-2`} disabled={names.filter((n) => n.trim()).length < 2} onClick={start}>
+            Start the party
+          </button>
+        </div>
+        <button className={BTN_GHOST} onClick={onExit}>
+          ← Back
+        </button>
+      </div>
+    );
+
+  if (stage === "turn")
+    return (
+      <div className="space-y-5">
+        <Round key={`${round}-${said.length}`} prompt={prompt} seconds={TURN_SECONDS} label={`${names[turn]}'s turn`} onSubmit={answer} />
+        {saidList}
+      </div>
+    );
+
+  if (stage === "ready")
+    return (
+      <div className="space-y-5">
+        <p className="text-sm text-ink/60">Round {round + 1}</p>
+        <div className="space-y-3">
+          <Chip category={prompt.category} />
+          <h2 className="text-3xl font-black text-balance">{prompt.prompt}</h2>
+        </div>
+        {saidList}
+        <button autoFocus className={`${BTN_PRIMARY} w-full py-5 text-2xl`} onClick={() => setStage("turn")}>
+          Pass to {names[turn]}. Tap when ready
+        </button>
+        <div className={CARD}>{board}</div>
+      </div>
+    );
+
+  if (stage === "popped") {
+    const top = topAnswer(prompt);
+    return (
+      <div className="space-y-5">
+        <div className="animate-pop text-center">
+          <p className="text-7xl" aria-hidden>
+            🐡
+          </p>
+          <h2 className="text-5xl font-black">POP!</h2>
+        </div>
+        <p className="text-center text-xl">{popped}</p>
+        {saidList}
+        <div className={`${CARD} ring-yellow-300/40`}>
+          <p className="text-sm font-black text-yellow-100">🌟 One in a Krillion: {top.text}</p>
+          <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
+        </div>
+        <div className={CARD}>{board}</div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <button autoFocus className={BTN_PRIMARY} onClick={() => newRound(round + 1)}>
+            Next round
+          </button>
+          <button className={BTN_GHOST} onClick={() => setStage("final")}>
+            End the party
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const best = Math.max(...scores);
+  return (
+    <div className="space-y-5 text-center">
+      {best > 0 && <Bubbles />}
+      <h2 className="text-4xl font-black">
+        👑 {names.filter((_, i) => scores[i] === best).join(" & ")} {best > 0 ? "wins!" : "...nobody scored?"}
+      </h2>
+      <div className={`${CARD} text-left`}>{board}</div>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <button className={BTN_PRIMARY} onClick={start}>
+          Play again
+        </button>
+        <button className={BTN_GHOST} onClick={onExit}>
+          Home
+        </button>
+      </div>
+    </div>
+  );
+}

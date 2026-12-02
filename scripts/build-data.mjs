@@ -1,0 +1,312 @@
+#!/usr/bin/env node
+// `npm run data` rebuilds src/data/rosters.ts from public databases (needs internet, ~3 minutes).
+//
+// How rarity works (same idea as Krillion, which ranks movie answers by IMDb votes, books by Goodreads
+// ratings and words by Linguabase familiarity): every answer is looked up on Wikipedia, and its page
+// views over the last 60 days decide its tier. Most-viewed = Plankton, least-viewed = Deep Cut.
+// Hand-written answers in prompts.ts always override these tiers.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+
+const OUT = new URL("../src/data/rosters.ts", import.meta.url);
+const CACHE = new URL("../node_modules/.cache/mattillion-data/", import.meta.url);
+const HEADERS = { "User-Agent": "MattillionGiftGame/1.0 (personal project)" };
+const WP = "https://en.wikipedia.org/w";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** GET JSON with retries, plus a 1-day disk cache so re-runs don't hammer Wikipedia. */
+async function get(url) {
+  mkdirSync(CACHE, { recursive: true });
+  const file = new URL(createHash("sha1").update(url).digest("hex") + ".json", CACHE);
+  if (existsSync(file) && Date.now() - statSync(file).mtimeMs < 864e5) return JSON.parse(readFileSync(file, "utf8"));
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    await sleep(1000); // Wikipedia rate-limits fast clients; ~1 request/second is polite
+    const r = await fetch(url, { headers: HEADERS }).catch(() => null);
+    if (r?.ok) {
+      const json = await r.json();
+      writeFileSync(file, JSON.stringify(json));
+      return json;
+    }
+    const wait = Number(r?.headers.get("retry-after")) * 1000 || 4000 * attempt; // be polite on 429s
+    console.warn(`  retry ${attempt} (${r?.status ?? "network"}) in ${wait / 1000}s`);
+    await sleep(wait);
+  }
+  throw new Error(`Gave up on ${url}`);
+}
+const api = (host, params) => get(`${host}/api.php?` + new URLSearchParams({ format: "json", formatversion: "2", ...params }));
+const wikitext = async (page, host = WP) => (await api(host, { action: "parse", prop: "wikitext", redirects: "1", page })).parse.wikitext;
+
+// ── wikitext helpers ─────────────────────────────────────────────────────────
+const clean = (s) => s.replace(/\{\{[^}]*\}\}|'''|''|<[^>]+>|[†‡*]|&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const noParen = (s) => s.replace(/\s*\([^)]*\)\s*$/, "").trim();
+const LINK = /\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/;
+const link = (s) => {
+  const m = s?.match(LINK);
+  return m ? { title: m[1].trim(), name: noParen(clean(m[2] ?? m[1])) } : null;
+};
+const bullets = (text) => text.split("\n").filter((l) => /^\*[^*]/.test(l)).map(link).filter(Boolean);
+const between = (text, from, to) => {
+  const i = Math.max(0, text.indexOf(from));
+  const j = to ? text.indexOf(to, i + 1) : -1;
+  return text.slice(i, j < 0 ? undefined : j);
+};
+const named = (names) => names.map((n) => ({ title: n, name: n }));
+
+async function category(cat, host = WP) {
+  const out = [];
+  let cont = {};
+  for (;;) {
+    const d = await api(host, { action: "query", list: "categorymembers", cmtitle: `Category:${cat}`, cmlimit: "500", cmnamespace: "0", ...cont });
+    out.push(...d.query.categorymembers.map((m) => ({ title: m.title, name: noParen(m.title) })));
+    if (!d.continue) return out;
+    cont = { cmcontinue: d.continue.cmcontinue };
+  }
+}
+
+// ── popularity ───────────────────────────────────────────────────────────────
+/** Wikipedia page views (last 60 days) per title, following redirects. Missing page = -1. */
+async function pageviews(titles) {
+  const out = new Map();
+  const unique = [...new Set(titles)];
+  for (let i = 0; i < unique.length; i += 50) {
+    const batch = unique.slice(i, i + 50);
+    const hop = new Map();
+    const views = new Map();
+    let cont = {};
+    for (;;) {
+      // The API only fills in views for part of each batch per call; keep following `continue` until done.
+      const d = await api(WP, { action: "query", prop: "pageviews", pvipdays: "60", redirects: "1", titles: batch.join("|"), ...cont });
+      for (const r of [...(d.query.normalized ?? []), ...(d.query.redirects ?? [])]) hop.set(r.from, r.to);
+      for (const p of d.query.pages) {
+        if (p.missing) views.set(p.title, -1);
+        else if (p.pageviews) views.set(p.title, Object.values(p.pageviews).reduce((a, b) => a + (b ?? 0), 0));
+      }
+      if (!d.continue) break;
+      cont = { continue: d.continue.continue, pvipcontinue: d.continue.pvipcontinue };
+    }
+    for (const t of batch) {
+      let k = t;
+      for (let n = 0; n < 4 && hop.has(k); n++) k = hop.get(k);
+      out.set(t, { views: views.get(k) ?? -1, page: k });
+    }
+  }
+  return out;
+}
+
+const key = (s) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+/**
+ * Rank by views → tiers. Views measure general fame, not "first thing people say" (a hockey player with a
+ * famous spouse gets huge views), so the data never hands out Plankton: the obvious answers are hand-picked
+ * in prompts.ts. `floor: "rare"` is for big rosters where anyone not hand-tiered is genuinely obscure.
+ */
+async function tiered(entries, { floor = "schooler" } = {}) {
+  const seen = new Set();
+  const list = entries.filter((e) => e.name && !seen.has(key(e.name)) && seen.add(key(e.name)));
+  const pv = await pageviews(list.map((e) => e.title));
+  // A variant that only redirects to a sibling's page (Spaghettini → Spaghetti) doesn't inherit its fame.
+  const names = new Set(list.map((e) => key(e.name)));
+  const views = new Map(list.map((e) => {
+    const { views: v, page } = pv.get(e.title);
+    const borrowed = key(noParen(page)) !== key(e.name) && names.has(key(noParen(page)));
+    return [e.title, borrowed ? -1 : v];
+  }));
+  list.sort((a, b) => views.get(b.title) - views.get(a.title));
+  const n = list.length;
+  const s = floor === "rare" ? 0 : Math.round(n * 0.25);
+  const r = s + Math.round(n * (floor === "rare" ? 0.4 : 0.35));
+  const tiers = floor === "rare" ? { rare: [], "deep-cut": [] } : { schooler: [], rare: [], "deep-cut": [] };
+  const used = new Set();
+  list.forEach((e, i) => {
+    const t = tiers[i < s ? "schooler" : i < r ? "rare" : "deep-cut"];
+    for (const n of [e.name, ...(e.aliases ?? [])]) if (!used.has(key(n)) && used.add(key(n))) t.push(n);
+  });
+  return tiers;
+}
+
+/** Short forms people actually type ("Bruins", "Hamilton", "Monza"), kept only when unique within the list. */
+function withAliases(list, shorten) {
+  const count = new Map();
+  const cands = list.map((e) => [...new Set(shorten(e.name).map((a) => a.trim()).filter((a) => a.length > 2 && key(a) !== key(e.name)))]);
+  for (const k of [...list.map((e) => key(e.name)), ...cands.flat().map(key)]) count.set(k, (count.get(k) ?? 0) + 1);
+  return list.map((e, i) => ({ ...e, aliases: cands[i].filter((a) => count.get(key(a)) === 1) }));
+}
+const lastWords = (n) => { const w = n.split(" "); return [w.at(-1), w.slice(-2).join(" ")]; };
+const surname = (n) => [n.replace(/,?\s+(Jr\.?|Sr\.?|II|III|IV)$/, "").split(" ").at(-1)];
+const GENERIC = /\b(Circuit|Circuito|International|Internacional|Internazionale|Nazionale|Autodromo|Autódromo|Autodrome|Street|Racing|Course|Speedway|Raceway|Motor|Park|Grand Prix|Strip|de|di|del|do|of|the)\b/g;
+const coreName = (n) => [n.replace(GENERIC, "").replace(/\s+/g, " ").trim()];
+const flat = (tier, names) => ({ [tier]: [...new Set(names.filter(Boolean))] });
+
+// ── sources ──────────────────────────────────────────────────────────────────
+const SOURCES = {
+  async LEAGUE_CHAMPIONS() {
+    const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
+    const d = await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`);
+    return [`Riot Data Dragon v${v}`, flat("rare", Object.values(d.data).map((c) => c.name))];
+  },
+  async LEAGUE_ITEMS_WITH_S() {
+    const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
+    const d = await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/item.json`);
+    const names = Object.values(d.data).filter((i) => i.maps?.["11"] && i.gold?.purchasable && /'s\b/.test(i.name)).map((i) => i.name);
+    return [`Riot Data Dragon v${v}, Summoner's Rift items with 's`, flat("deep-cut", names)];
+  },
+  async DEADLOCK_HEROES() {
+    const heroes = await category("Heroes", "https://deadlock.wiki");
+    return ["deadlock.wiki Category:Heroes", flat("deep-cut", heroes.map((h) => h.title).filter((t) => !t.startsWith("Heroes")))];
+  },
+  async AESPA_SONGS() {
+    const t = await wikitext("List of songs recorded by Aespa");
+    const songs = t.split("\n").filter((l) => l.startsWith("!") && l.includes('scope="row"'))
+      .map((l) => l.split("|").slice(1).join("|").match(/"(.+?)"/)?.[1]).filter(Boolean)
+      .map((s) => clean(s.replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1")));
+    return ["Wikipedia: List of songs recorded by Aespa", flat("deep-cut", songs)];
+  },
+  async SENATORS_PLAYERS() {
+    const rows = (await wikitext("List of Ottawa Senators players")).split("\n").filter((l) => /^\|\s*align=left\s*\|/.test(l)).map(link).filter(Boolean);
+    const swapped = rows.map(({ title, name }) => ({ title, name: name.includes(", ") ? name.split(", ").reverse().join(" ") : name }));
+    return ["Wikipedia: List of Ottawa Senators players", await tiered(withAliases(swapped, surname), { floor: "rare" })];
+  },
+  async BLUE_JAYS_PLAYERS() {
+    return ["Wikipedia: Toronto Blue Jays all-time roster", await tiered(withAliases(bullets(await wikitext("List of Toronto Blue Jays players")), surname), { floor: "rare" })];
+  },
+  async PROGRAMMING_LANGUAGES() {
+    const langs = bullets(await wikitext("List of programming languages")).filter((l) => !/^(Lists?|Comparison|History) of/.test(l.name));
+    return ["Wikipedia: List of programming languages", await tiered(langs, { floor: "rare" })];
+  },
+  async AI_TERMS() {
+    const out = [];
+    for (const [, raw] of (await wikitext("Glossary of artificial intelligence")).matchAll(/\{\{term\s*\|(?:term=|1=)?([^}]+)\}\}/g)) {
+      const l = link(raw);
+      if (!l || l.name.startsWith("Association for")) continue;
+      out.push(l);
+      const abbr = raw.split("]]").pop().match(/\(([^)]{2,8})\)/)?.[1];
+      if (abbr) out.push({ title: l.title, name: abbr.trim() });
+    }
+    return ["Wikipedia: Glossary of artificial intelligence", await tiered(out)];
+  },
+  async SPICES_AND_HERBS() {
+    const t = await wikitext("List of culinary herbs and spices");
+    const out = [];
+    for (const line of between(t, "==A==", "==See also").split("\n").filter((l) => /^\*[^*]/.test(l))) {
+      const head = line.slice(1).split(/ \(| —| - /)[0];
+      const title = link(head)?.title;
+      for (const part of clean(head.replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1")).split(/\s*\/\s*|,\s*/)) {
+        const name = part.replace(/[[\]]/g, "").trim();
+        if (name.length > 2 && name.length < 30 && name[0] === name[0].toUpperCase()) out.push({ title: title ?? name, name });
+      }
+    }
+    return ["Wikipedia: List of culinary herbs and spices", await tiered(out)];
+  },
+  async OVERWATCH_HEROES() {
+    const nav = between(await wikitext("Template:Overwatch"), "group2 = [[Characters", "group3 = Maps");
+    const fromNav = bullets(nav);
+    const article = between(await wikitext("Characters of the Overwatch franchise"), "==Characters==", "==Notes==");
+    let role = "";
+    const fromArticle = [];
+    for (const l of article.split("\n")) {
+      const m = l.match(/^(={3,5})\s*(.+?)\s*={3,5}\s*$/);
+      if (!m) continue;
+      if (m[1].length === 3) role = m[2];
+      else if (/hero/i.test(role)) fromArticle.push({ title: `${m[2]} (Overwatch)`, name: m[2] });
+    }
+    return ["Wikipedia: Characters of the Overwatch franchise + its navbox", await tiered([...fromNav, ...fromArticle])];
+  },
+  async TWITCH_TOP_CHANNELS() {
+    const t = await wikitext("List of most-followed Twitch channels");
+    const names = [...t.matchAll(/\[https:\/\/www\.twitch\.tv\/\S+ ([^\]]+)\]/g)].map((m) => m[1]).filter((n) => !["Riot Games", "ESLCS", "Fortnite"].includes(n));
+    return ["Wikipedia: List of most-followed Twitch channels", flat("schooler", names)];
+  },
+  async OTTAWA_NEIGHBOURHOODS() {
+    const t = await wikitext("List of neighbourhoods in Ottawa");
+    const list = bullets(between(t, "==Old City of Ottawa==", "==See also")).map((e) => ({ ...e, name: e.name.replace(/,\s*Ontario$/, "") }));
+    return ["Wikipedia: List of neighbourhoods in Ottawa", await tiered(list)];
+  },
+  // ── sports ──
+  async NHL_TEAMS() {
+    return ["Wikipedia: Category:National Hockey League teams", await tiered(withAliases((await category("National Hockey League teams")).filter((t) => t.title !== "Arizona Coyotes"), lastWords))];
+  },
+  async MLB_TEAMS() {
+    return ["Wikipedia: Category:Major League Baseball teams", await tiered(withAliases(await category("Major League Baseball teams"), lastWords))];
+  },
+  async NBA_TEAMS() {
+    return ["the 30 NBA teams, ranked by Wikipedia views", await tiered(withAliases(named(["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
+      "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers", "Los Angeles Clippers",
+      "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder",
+      "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors", "Utah Jazz", "Washington Wizards"]), lastWords))];
+  },
+  async NFL_TEAMS() {
+    return ["the 32 NFL teams, ranked by Wikipedia views", await tiered(withAliases(named(["Arizona Cardinals", "Atlanta Falcons", "Baltimore Ravens", "Buffalo Bills", "Carolina Panthers",
+      "Chicago Bears", "Cincinnati Bengals", "Cleveland Browns", "Dallas Cowboys", "Denver Broncos", "Detroit Lions", "Green Bay Packers", "Houston Texans", "Indianapolis Colts",
+      "Jacksonville Jaguars", "Kansas City Chiefs", "Las Vegas Raiders", "Los Angeles Chargers", "Los Angeles Rams", "Miami Dolphins", "Minnesota Vikings", "New England Patriots",
+      "New Orleans Saints", "New York Giants", "New York Jets", "Philadelphia Eagles", "Pittsburgh Steelers", "San Francisco 49ers", "Seattle Seahawks", "Tampa Bay Buccaneers",
+      "Tennessee Titans", "Washington Commanders"]), lastWords))];
+  },
+  async F1_GP_WINNERS() {
+    const t = between(await wikitext("List of Formula One Grand Prix winners"), "==By driver==", "==By nationality==");
+    const drivers = [...t.matchAll(/\{\{sortname\|([^|}]+)\|([^|}]+)(?:\|([^|}]*))?/g)].map(([, first, last, target]) => ({ title: target?.trim() || `${first} ${last}`, name: `${first} ${last}` }));
+    return ["Wikipedia: List of Formula One Grand Prix winners", await tiered(withAliases(drivers, surname))];
+  },
+  async F1_CONSTRUCTORS() {
+    const rows = (await wikitext("List of Formula One constructors")).split("\n").filter((l) => /^\|\s*align="?left"?\s*\|/.test(l)).map(link).filter(Boolean);
+    return ["Wikipedia: List of Formula One constructors", await tiered(rows)];
+  },
+  async F1_CIRCUITS() {
+    const t = await wikitext("List of Formula One circuits");
+    const table = between(t, "{| class=\"wikitable sortable", "|}");
+    const rows = table.split(/\n\|-/).slice(1).map((r) => link(r.split("\n").find((l) => /^[|!]/.test(l) && LINK.test(l)))).filter(Boolean)
+      .filter((c) => !/Grand Prix$/.test(c.title));
+    return ["Wikipedia: List of Formula One circuits", await tiered(withAliases(rows, coreName))];
+  },
+  // ── geography & Canada ──
+  // Country lists hardly ever change, so they live here (restcountries' free API was retired in 2026). Popularity still comes from Wikipedia.
+  ...Object.fromEntries(Object.entries({
+    AFRICA: "Algeria,Angola,Benin,Botswana,Burkina Faso,Burundi,Cameroon,Cape Verde,Central African Republic,Chad,Comoros,Republic of the Congo,Democratic Republic of the Congo=DR Congo,Djibouti,Egypt,Equatorial Guinea,Eritrea,Eswatini,Ethiopia,Gabon,The Gambia=Gambia,Ghana,Guinea,Guinea-Bissau,Ivory Coast,Kenya,Lesotho,Liberia,Libya,Madagascar,Malawi,Mali,Mauritania,Mauritius,Morocco,Mozambique,Namibia,Niger,Nigeria,Rwanda,São Tomé and Príncipe,Senegal,Seychelles,Sierra Leone,Somalia,South Africa,South Sudan,Sudan,Tanzania,Togo,Tunisia,Uganda,Zambia,Zimbabwe",
+    ASIA: "Afghanistan,Armenia,Azerbaijan,Bahrain,Bangladesh,Bhutan,Brunei,Cambodia,China,Cyprus,Georgia (country)=Georgia,India,Indonesia,Iran,Iraq,Israel,Japan,Jordan,Kazakhstan,Kuwait,Kyrgyzstan,Laos,Lebanon,Malaysia,Maldives,Mongolia,Myanmar,Nepal,North Korea,Oman,Pakistan,Philippines,Qatar,Russia,Saudi Arabia,Singapore,South Korea,Sri Lanka,Syria,Tajikistan,Thailand,Timor-Leste,Turkey,Turkmenistan,United Arab Emirates,Uzbekistan,Vietnam,Yemen,Egypt",
+    EUROPE: "Albania,Andorra,Austria,Belarus,Belgium,Bosnia and Herzegovina,Bulgaria,Croatia,Cyprus,Czech Republic=Czechia,Denmark,Estonia,Finland,France,Germany,Greece,Hungary,Iceland,Republic of Ireland=Ireland,Italy,Latvia,Liechtenstein,Lithuania,Luxembourg,Malta,Moldova,Monaco,Montenegro,Netherlands,North Macedonia,Norway,Poland,Portugal,Romania,Russia,San Marino,Serbia,Slovakia,Slovenia,Spain,Sweden,Switzerland,Ukraine,United Kingdom,Turkey,Georgia (country)=Georgia,Armenia,Azerbaijan,Kazakhstan,England,Scotland,Wales,Northern Ireland",
+    SOUTH_AMERICA: "Argentina,Bolivia,Brazil,Chile,Colombia,Ecuador,Guyana,Paraguay,Peru,Suriname,Uruguay,Venezuela",
+  }).map(([continent, csv]) => [`COUNTRIES_${continent}`, async () => {
+    const ALT = { Czechia: ["Czech Republic"], "Ivory Coast": ["Côte d'Ivoire"], "DR Congo": ["Democratic Republic of the Congo", "Congo-Kinshasa"],
+      "Republic of the Congo": ["Congo", "Congo-Brazzaville"], Eswatini: ["Swaziland"], Myanmar: ["Burma"], "Timor-Leste": ["East Timor"], "Cape Verde": ["Cabo Verde"],
+      "North Macedonia": ["Macedonia"], "United Kingdom": ["UK", "Great Britain", "Britain"], "United Arab Emirates": ["UAE"], Turkey: ["Türkiye"],
+      "South Korea": ["Korea"], Netherlands: ["Holland"], Gambia: ["The Gambia"], "São Tomé and Príncipe": ["Sao Tome and Principe", "São Tomé"] };
+    const list = csv.split(",").map((x) => { const [title, name = title] = x.split("="); return { title, name, aliases: ALT[name] ?? [] }; });
+    return [`${continent.replace("_", " ").toLowerCase()}: UN members (+ transcontinental), ranked by Wikipedia views`, await tiered(list)];
+  }])),
+  async CANADA_PROVINCES() {
+    return ["the 13 provinces & territories, ranked by Wikipedia views", await tiered(named(["Ontario", "Quebec", "British Columbia", "Alberta", "Manitoba", "Saskatchewan",
+      "Nova Scotia", "New Brunswick", "Newfoundland and Labrador", "Prince Edward Island", "Yukon", "Northwest Territories", "Nunavut"]))];
+  },
+  async CANADA_PMS() {
+    const pms = (await wikitext("List of prime ministers of Canada")).split("\n").filter((l) => /^\|\s*name\s*=/.test(l)).map(link).filter(Boolean);
+    return ["Wikipedia: List of prime ministers of Canada", await tiered(withAliases(pms, surname))];
+  },
+  // ── tech, games, food ──
+  async LINUX_DISTROS() {
+    const d = (await category("Linux distributions")).filter((x) => !/^(Comparison|List) of|^Linux distribution$/.test(x.title));
+    return ["Wikipedia: Category:Linux distributions", await tiered(d)];
+  },
+  async KPOP_GIRL_GROUPS() {
+    return ["Wikipedia: Category:South Korean girl groups", await tiered((await category("South Korean girl groups")).filter((g) => !g.title.startsWith("List of")))];
+  },
+  async PASTA_SHAPES() {
+    const rows = (await wikitext("List of pasta")).split("\n").filter((l) => /^!\s*scope="row"/.test(l)).map(link).filter(Boolean);
+    return ["Wikipedia: List of pasta", await tiered(rows)];
+  },
+};
+
+// ── main ─────────────────────────────────────────────────────────────────────
+// `node scripts/build-data.mjs NHL_TEAMS PASTA_SHAPES` = dry run of just those (prints, writes nothing).
+const only = process.argv.slice(2);
+let out = `// GENERATED by \`npm run data\` on ${new Date().toISOString().slice(0, 10)}. Don't edit by hand: hand-tier answers in prompts.ts instead (they always win).\n`;
+out += `// Tiers come from Wikipedia page views (last 60 days): most-viewed = Plankton, least = Deep Cut.\nimport type { Tiered } from "./prompts.ts";\n\n`;
+for (const [name, fn] of Object.entries(SOURCES)) {
+  if (only.length && !only.includes(name)) continue;
+  process.stdout.write(`${name}… `);
+  const [source, tiers] = await fn();
+  const counts = Object.entries(tiers).map(([t, l]) => `${t} ${l.length}`).join(", ");
+  console.log(counts);
+  if (only.length) for (const [t, l] of Object.entries(tiers)) console.log(`   ${t}: ${l.slice(0, 14).join(" · ")}${l.length > 14 ? " …" : ""}`);
+  out += `/** ${source} · ${counts} */\nexport const ${name}: Tiered = ${JSON.stringify(tiers)};\n\n`;
+}
+if (only.length) process.exit(0);
+writeFileSync(OUT, out);
+console.log(`wrote ${OUT.pathname}`);

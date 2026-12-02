@@ -1,0 +1,44 @@
+import type { Tier } from "../data/prompts.ts";
+import { TIERS } from "../lib/scoring.ts";
+
+const BTN =
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold transition active:scale-[.97] disabled:opacity-40 disabled:active:scale-100";
+export const BTN_PRIMARY = `${BTN} bg-gradient-to-r from-bm to-ae text-white shadow-[0_0_28px_rgba(255,77,141,.4)] hover:brightness-110`;
+export const BTN_GHOST = `${BTN} bg-white/8 ring-1 ring-white/15 hover:bg-white/15`;
+export const CARD = "rounded-3xl bg-[#061a2c]/70 p-5 ring-1 ring-white/10 backdrop-blur-sm";
+
+// Every tier has an icon + name too, so colour is never the only cue.
+export const TIER_STYLE: Record<Tier, string> = {
+  miss: "bg-slate-700/60 text-slate-200 ring-slate-400/40",
+  plankton: "bg-zinc-100/15 text-zinc-100 ring-zinc-200/40",
+  "too-clever": "bg-amber-900/50 text-amber-200 ring-amber-600/50",
+  schooler: "bg-emerald-500/20 text-emerald-200 ring-emerald-400/50",
+  rare: "bg-sky-500/20 text-sky-200 ring-sky-400/50",
+  "deep-cut": "bg-violet-500/25 text-violet-200 ring-violet-400/60",
+  "one-in-a-krillion": "bg-yellow-400/25 text-yellow-100 ring-yellow-300/70 shadow-[0_0_24px_rgba(250,204,21,.35)]",
+};
+
+export function TierBadge({ tier, big }: { tier: Tier; big?: boolean }) {
+  const t = TIERS[tier];
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full font-black ring-1 ${TIER_STYLE[tier]} ${
+        big ? "px-5 py-2 text-2xl min-[400px]:text-3xl sm:text-4xl" : "px-2.5 py-0.5 text-xs whitespace-nowrap"
+      }`}
+    >
+      <span aria-hidden>{t.icon}</span>
+      {t.label}
+    </span>
+  );
+}
+
+const CHIP: Record<string, string> = {
+  BABYMONSTER: "bg-bm/20 text-pink-200 ring-bm/50",
+  aespa: "bg-ae/20 text-violet-200 ring-ae/50",
+  "K-pop": "bg-gradient-to-r from-bm/20 to-ae/20 text-pink-100 ring-pink-300/40",
+};
+export const Chip = ({ category }: { category: string }) => (
+  <span className={`rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase ring-1 ${CHIP[category] ?? "bg-glow/10 text-teal-200 ring-glow/40"}`}>
+    {category}
+  </span>
+);
