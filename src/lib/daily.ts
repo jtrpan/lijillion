@@ -45,19 +45,53 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
   return a;
 }
 
-/** 7 prompts, one per category first so a dive isn't three League questions. */
-export function pickSeven(rand: () => number): Prompt[] {
-  const shuffled = shuffle(PROMPTS, rand);
-  const picked: Prompt[] = [];
-  const cats = new Set<string>();
-  for (const p of shuffled) if (picked.length < DIVE_LENGTH && !cats.has(p.category)) picked.push(p), cats.add(p.category);
-  for (const p of shuffled) if (picked.length < DIVE_LENGTH && !picked.includes(p)) picked.push(p);
-  return picked;
+/** Broad themes, so a dive isn't five sports prompts. Categories not listed here are their own theme. */
+const THEME: Record<string, string> = {
+  F1: "sports", Senators: "sports", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
+  BABYMONSTER: "kpop", aespa: "kpop", "K-pop": "kpop",
+  "League of Legends": "games", "LoL Esports": "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
+  Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "games",
+  Cybersecurity: "tech", Code: "tech", AI: "tech", Ottawa: "places", Geography: "places", Canada: "places", "D&D": "dnd", "Our Campaign": "dnd",
+};
+const CAP: Record<string, number> = { games: 3 }; // games are his biggest interest; every other theme max 2 per dive
+const themeOf = (p: Prompt) => THEME[p.category] ?? p.category;
+
+/** Fill one dive from `pool` (mutated): new category with theme under its cap first, then anything left. */
+function takeDive(pool: Prompt[]): Prompt[] {
+  const dive: Prompt[] = [];
+  const fits = (p: Prompt) =>
+    !dive.some((d) => d.category === p.category) && dive.filter((d) => themeOf(d) === themeOf(p)).length < (CAP[themeOf(p)] ?? 2);
+  for (const strict of [true, false])
+    for (let i = 0; i < pool.length && dive.length < DIVE_LENGTH; )
+      if (!strict || fits(pool[i])) dive.push(...pool.splice(i, 1));
+      else i++;
+  return dive;
 }
 
-// ponytail: each day shuffles independently, so a prompt can repeat on nearby days. Grow the bank (or hand-pick in DAILY_DIVES) if that bugs him.
-export const diveFor = (k: string): Prompt[] =>
-  DAILY_DIVES[k] ? DAILY_DIVES[k].flatMap((id) => byId.get(id) ?? []) : pickSeven(seeded(k));
+/** 7 random prompts with a good mix (Unlimited mode). */
+export const pickSeven = (rand: () => number): Prompt[] => takeDive(shuffle(PROMPTS, rand));
+
+/**
+ * Daily dives come in cycles: each cycle shuffles the whole bank (seeded) and deals it out 7 at a time,
+ * so no prompt repeats until nearly every other prompt has had a turn.
+ */
+const cycles = new Map<number, Prompt[][]>();
+export function cycleDives(c: number): Prompt[][] {
+  let dives = cycles.get(c);
+  if (!dives) {
+    const pool = shuffle(PROMPTS, seeded(`cycle-${c}`));
+    dives = [];
+    while (pool.length >= DIVE_LENGTH) dives.push(takeDive(pool));
+    cycles.set(c, dives);
+  }
+  return dives;
+}
+export const diveFor = (k: string): Prompt[] => {
+  if (DAILY_DIVES[k]) return DAILY_DIVES[k].flatMap((id) => byId.get(id) ?? []);
+  const perCycle = Math.floor(PROMPTS.length / DIVE_LENGTH);
+  const day = Math.round(utc(k) / 864e5);
+  return cycleDives(Math.floor(day / perCycle))[day % perCycle];
+};
 
 // ── saved results (localStorage only) ───────────────────────────────────────
 export interface DiveRecord {

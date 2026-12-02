@@ -43,14 +43,8 @@ node scripts/build-data.mjs NHL_TEAMS   # dry-run one list: prints tiers, writes
 - **2026-12-01**: Game built and verified end to end: daily/unlimited/archive/Puffer Party, recap, share text,
   sounds, offline SW. Bank grew to 61 prompts (7 are `placeholder: true` friend-group prompts that James must fill in).
   Data pipeline added (`npm run data`, 28 generated lists).
-- **2026-12-02**: Batch 3 prepared but NOT applied (the folder was blocked). It's saved in
-  `~/.claude/projects/-Users-jtrpan-Documents-Personal-Projects-Mattillion/batch3-prep/`:
-  - `apply.py` (edits all files; checks every anchor first and writes nothing unless all match)
-  - 12 new prompts (cyberattack types, D&D spells/monsters, Destiny exotics, Hearthstone sets, Runeterra regions,
-    Japanese/Korean food, kitchen tools, US states, Canadian cities, esports orgs)
-  - aliases-as-links (so "Bruins" counts as Boston Bruins)
-  - no-repeat daily cycles with a theme mix
-  - Facts verified (see facts.json).
-  - To finish: `python3 <that dir>/apply.py && npm run data && npm run build`, then smoke-test a dive and commit.
-- **Git**: not initialised yet. Remote is `https://github.com/jtrpan/mattillion.git` (private, empty). Plan:
-  `git init -b main`, commit everything (.gitignore already skips node_modules/dist), add origin, push, then commit batch 3.
+- **2026-12-02**: Batch 3 applied: 73 prompts (12 new: cyberattack types, D&D spells/monsters, Destiny exotics,
+  Hearthstone sets, Runeterra regions, Japanese/Korean food, kitchen tools, US states, Canadian cities, esports orgs),
+  aliases-as-links ("Bruins" counts as Boston Bruins), no-repeat daily cycles with a theme mix. Data regenerated
+  (37 lists), build green (10 tests). Git initialised; pushed to `https://github.com/jtrpan/mattillion.git` (private).
+- **Still open**: 7 `placeholder: true` friend-group prompts need James's real answers.

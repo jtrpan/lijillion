@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
-import { diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { cycleDives, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -24,10 +24,12 @@ test("prompt bank follows the rules", () => {
     const top = p.answers.filter((a) => a.tier === "one-in-a-krillion");
     assert.equal(top.length, 1, `${at} needs exactly one "one-in-a-krillion" answer, has ${top.length}`);
     assert.ok(top[0].funFact?.trim(), `${at} the one-in-a-krillion answer "${top[0].text}" needs a funFact`);
-    for (const [t, names] of Object.entries(p.alsoValid ?? {})) {
+    const { aliases = {}, ...generated } = p.alsoValid ?? {};
+    for (const [t, names] of Object.entries(generated)) {
       assert.ok(t in TIERS && t !== "miss", `${at} alsoValid has unknown tier "${t}"`);
-      for (const s of names) assert.ok(key(s), `${at} alsoValid entry "${s}" has no letters or numbers`);
+      for (const s of names ?? []) assert.ok(key(s), `${at} alsoValid entry "${s}" has no letters or numbers`);
     }
+    for (const a of Object.keys(aliases)) assert.ok(key(a), `${at} alias "${a}" has no letters or numbers`);
     const owner = new Map<string, string>();
     for (const a of p.answers) {
       assert.ok(a.tier in TIERS, `${at} "${a.text}" has unknown tier "${a.tier}"`);
@@ -112,6 +114,36 @@ test("generated short forms: nicknames, surnames, circuits, alt country names", 
   valid("f1-team", "Williams"); valid("canada-pm", "Laurier");
   valid("country-europe", "England"); valid("country-europe", "Czech Republic"); valid("country-asia", "Turkey"); valid("country-europe", "Turkey");
   miss("country-south-america", "Mexico"); valid("kpop-girl-group", "Fin.K.L"); valid("linux-distro", "Arch"); valid("pasta-shape", "Bucatini");
+});
+
+test("short forms map to the full answer and stay out of the answer list", () => {
+  assert.equal(judge(get("nhl-team"), "Bruins").matched, "Boston Bruins");
+  assert.equal(judge(get("f1-winner"), "Leclerc").matched, "Charles Leclerc");
+  assert.ok(!validAnswers(get("nhl-team")).some((a) => a.text === "Bruins"), "aliases shouldn't show up in the recap list");
+  assert.ok(!validAnswers(get("mlb-team")).some((a) => /^Bay /.test(a.text)), "no invented 'Bay Rays'");
+});
+
+test("batch 3 prompts", () => {
+  assert.equal(judge(get("dnd-spell"), "Acid Arrow").matched, "Melf's Acid Arrow");
+  assert.equal(judge(get("dnd-spell"), "feather fall").tier, "one-in-a-krillion");
+  assert.notEqual(judge(get("dnd-monster"), "Aboleth").tier, "miss");
+  assert.equal(judge(get("us-state"), "Ontario").tier, "miss");
+  assert.equal(judge(get("us-state"), "wyoming").tier, "one-in-a-krillion");
+  assert.equal(judge(get("hearthstone-set"), "Naxx").tier, "one-in-a-krillion");
+  assert.equal(judge(get("kitchen-tool"), "spurtle").tier, "one-in-a-krillion");
+  assert.equal(judge(get("lol-region"), "Runeterra").tier, "miss");
+  assert.notEqual(judge(get("korean-food"), "Tteokbokki").tier, "miss");
+});
+
+test("daily cycles never repeat a prompt and keep themes mixed", () => {
+  for (const c of [0, 1, 2042]) {
+    const dives = cycleDives(c);
+    const ids = dives.flat().map((p) => p.id);
+    assert.equal(new Set(ids).size, ids.length, `cycle ${c} repeats a prompt`);
+    for (const d of dives) assert.equal(d.length, 7);
+    const sporty = dives.filter((d) => d.filter((p) => ["F1", "Senators", "Blue Jays", "NHL", "NBA", "NFL", "MLB"].includes(p.category)).length > 2);
+    assert.ok(sporty.length <= 1, `cycle ${c}: ${sporty.length} dives with 3+ sports prompts`);
+  }
 });
 
 test("ranks and share text", () => {

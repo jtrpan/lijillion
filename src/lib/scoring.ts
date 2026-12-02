@@ -63,14 +63,26 @@ function candidates(p: Prompt): Candidate[] {
   if (list) return list;
   list = p.answers.flatMap((a) => [a.text, ...(a.aliases ?? [])].map((s) => ({ k: key(s), a, slack: 0 })));
   const seen = new Set(list.map((c) => c.k));
-  for (const [tier, names] of Object.entries(p.alsoValid ?? {}) as [Tier, string[]][])
+  const byKey = new Map(list.map((c) => [c.k, c.a]));
+  const { aliases = {}, ...generated } = p.alsoValid ?? {};
+  for (const [tier, names] of Object.entries(generated) as [Tier, string[]][])
     for (const text of names) {
       const k = key(text);
       if (!k || seen.has(k)) continue;
       seen.add(k);
+      const a = { text, tier, points: TIERS[tier].points };
+      byKey.set(k, a);
       // Long lists get one less typo, so random words don't land on obscure entries.
-      list.push({ k, a: { text, tier, points: TIERS[tier].points }, slack: 1 });
+      list.push({ k, a, slack: 1 });
     }
+  // Short forms ("Bruins") count as their full answer ("Boston Bruins"), even when that answer is hand-tiered.
+  for (const [alias, full] of Object.entries(aliases)) {
+    const k = key(alias);
+    const a = byKey.get(key(full));
+    if (!k || !a || seen.has(k)) continue;
+    seen.add(k);
+    list.push({ k, a, slack: 1 });
+  }
   cache.set(p, list);
   return list;
 }

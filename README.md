@@ -80,7 +80,7 @@ node scripts/build-data.mjs NHL_TEAMS     # dry run of one list: prints the tier
 
 - **Riot's Data Dragon** (v16.23.1): every League champion, and every item with 's in its name.
 - **Wikipedia:** every Senator since 1992, every Blue Jay ever, every aespa song, Overwatch heroes, Ottawa neighbourhoods, ~650 programming languages, the AI glossary, culinary herbs and spices, and the most-followed Twitch channels. It also supplied the BABYMONSTER discography, Red Bull drivers, TFT sets, Worlds winners and K-pop rosters.
-- **Other wikis:** deadlock.wiki (Deadlock heroes), Liquipedia (StarCraft II units), Destinypedia (raids), the League wiki (yordles) and the Hearthstone wiki (Battlegrounds minion types).
+- **Other sources:** open5e.com (D&D spells and monsters from the free official rules), deadlock.wiki (Deadlock heroes), Liquipedia (StarCraft II units), Destinypedia (raids, exotic weapons), the League wiki (yordles) and the Hearthstone wiki (Battlegrounds minion types, expansions).
 
 A big list plugs into a prompt with `alsoValid: SENATORS_PLAYERS`. Every name in it scores its generated tier, unless you've hand-tiered it in `answers`, which always wins. When a new champion or hero comes out, re-run `npm run data`.
 
@@ -117,7 +117,7 @@ Near the top of `prompts.ts`:
     "2026-12-26": [ /* …7 ids… */ ],
   };
   ```
-- Any date **not** listed gets 7 prompts picked at random, seeded by the date. That means the same dive all day, with one prompt per category where possible.
+- Any date **not** listed gets a dive from the current *cycle*: the whole bank is shuffled (seeded) and dealt out 7 at a time, so no prompt repeats until nearly every prompt has had a turn. Each dive mixes topics (max 2 sports or K-pop prompts, max 3 games).
 - **`INTRO_MESSAGE`** is the note from James on the start screen.
 
 Adding a prompt automatically puts it into the random rotation. Note that this reshuffles the random picks for future days. Dives already played keep their own prompts.

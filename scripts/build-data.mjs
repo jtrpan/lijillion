@@ -44,6 +44,8 @@ const link = (s) => {
   const m = s?.match(LINK);
   return m ? { title: m[1].trim(), name: noParen(clean(m[2] ?? m[1])) } : null;
 };
+const firstLinks = (t) => t.split("\n").filter((l) => /^[*|!]/.test(l) && !/^\*\*/.test(l)).map((l) => link(l.replace(/\[\[(File|Image):[^\]]*\]\]/gi, ""))).filter(Boolean);
+const firstCells = (t) => t.split(/\n\|-/).map((row) => link(row.split("\n").find((l) => /^[|!]/.test(l) && LINK.test(l) && !/\[\[(File|Image):/i.test(l)))).filter(Boolean);
 const bullets = (text) => text.split("\n").filter((l) => /^\*[^*]/.test(l)).map(link).filter(Boolean);
 const between = (text, from, to) => {
   const i = Math.max(0, text.indexOf(from));
@@ -115,11 +117,13 @@ async function tiered(entries, { floor = "schooler" } = {}) {
   const s = floor === "rare" ? 0 : Math.round(n * 0.25);
   const r = s + Math.round(n * (floor === "rare" ? 0.4 : 0.35));
   const tiers = floor === "rare" ? { rare: [], "deep-cut": [] } : { schooler: [], rare: [], "deep-cut": [] };
-  const used = new Set();
+  const used = new Set(list.map((e) => key(e.name)));
+  const aliases = {};
   list.forEach((e, i) => {
-    const t = tiers[i < s ? "schooler" : i < r ? "rare" : "deep-cut"];
-    for (const n of [e.name, ...(e.aliases ?? [])]) if (!used.has(key(n)) && used.add(key(n))) t.push(n);
+    tiers[i < s ? "schooler" : i < r ? "rare" : "deep-cut"].push(e.name);
+    for (const a of e.aliases ?? []) if (!used.has(key(a)) && used.add(key(a))) aliases[a] = e.name; // short form → full answer
   });
+  if (Object.keys(aliases).length) tiers.aliases = aliases;
   return tiers;
 }
 
@@ -130,7 +134,13 @@ function withAliases(list, shorten) {
   for (const k of [...list.map((e) => key(e.name)), ...cands.flat().map(key)]) count.set(k, (count.get(k) ?? 0) + 1);
   return list.map((e, i) => ({ ...e, aliases: cands[i].filter((a) => count.get(key(a)) === 1) }));
 }
-const lastWords = (n) => { const w = n.split(" "); return [w.at(-1), w.slice(-2).join(" ")]; };
+// "Toronto Maple Leafs" → Maple Leafs, Leafs. Two-word cities are stripped whole so we never invent "Bay Rays".
+const CITY2 = /^(Los Angeles|San Francisco|Las Vegas|New York|Kansas City|New Orleans|New England|New Jersey|St\. Louis|San Jose|San Antonio|San Diego|Golden State|Oklahoma City|Green Bay|Tampa Bay|Salt Lake)\s+/;
+const lastWords = (n) => {
+  const rest = CITY2.test(n) ? n.replace(CITY2, "") : n.split(" ").slice(1).join(" ");
+  const w = rest.split(" ");
+  return [rest, ...(w.length > 1 ? [w.at(-1)] : [])];
+};
 const surname = (n) => [n.replace(/,?\s+(Jr\.?|Sr\.?|II|III|IV)$/, "").split(" ").at(-1)];
 const GENERIC = /\b(Circuit|Circuito|International|Internacional|Internazionale|Nazionale|Autodromo|Autódromo|Autodrome|Street|Racing|Course|Speedway|Raceway|Motor|Park|Grand Prix|Strip|de|di|del|do|of|the)\b/g;
 const coreName = (n) => [n.replace(GENERIC, "").replace(/\s+/g, " ").trim()];
@@ -291,6 +301,46 @@ const SOURCES = {
     const rows = (await wikitext("List of pasta")).split("\n").filter((l) => /^!\s*scope="row"/.test(l)).map(link).filter(Boolean);
     return ["Wikipedia: List of pasta", await tiered(rows)];
   },
+  // ── batch 3 ──
+  async DND_SPELLS() {
+    const d = await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500");
+    return ["D&D 5e SRD (the free official rules) via open5e.com", flat("rare", d.results.map((s) => s.name))];
+  },
+  async DND_MONSTERS() {
+    const d = await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500");
+    return ["D&D 5e SRD (the free official rules) via open5e.com", flat("rare", d.results.map((m) => m.name))];
+  },
+  async DESTINY_EXOTICS() {
+    const w = await category("Exotic weapons", "https://www.destinypedia.com");
+    return ["Destinypedia Category:Exotic weapons", flat("rare", w.map((x) => x.name).filter((n) => !/\(\(|Adept|Timelost|Harrowed/.test(n)))];
+  },
+  async HEARTHSTONE_SETS() {
+    const e = await category("Expansions", "https://hearthstone.wiki.gg");
+    return ["hearthstone.wiki.gg Category:Expansions", flat("rare", e.map((x) => x.name).filter((n) => n !== "Expansion"))];
+  },
+  async JAPANESE_DISHES() {
+    const NOT_JAPANESE = new Set(["Pan", "Ice cream", "Pizza", "Monosodium glutamate"]);
+    const d = firstLinks(await wikitext("List of Japanese dishes")).filter((x) => /^[A-ZŌÚÉ]/.test(x.name) && !/^(List|Japanese|Rice|Category)/.test(x.name) && !NOT_JAPANESE.has(x.name));
+    return ["Wikipedia: List of Japanese dishes", await tiered(d)];
+  },
+  async KOREAN_DISHES() {
+    const d = firstLinks(await wikitext("List of Korean dishes")).filter((x) => /^[A-Z]/.test(x.name) && !/^(List|Korean|Category)/.test(x.name));
+    return ["Wikipedia: List of Korean dishes", await tiered(d)];
+  },
+  async KITCHEN_UTENSILS() {
+    const rows = firstCells(await wikitext("List of food preparation utensils")).filter((u) => /^[A-Z]/.test(u.name) && !/px|alt=/.test(u.name));
+    return ["Wikipedia: List of food preparation utensils", await tiered(rows)];
+  },
+  async US_STATES() {
+    const csv = "Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,Florida,Georgia (U.S. state)=Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York (state)=New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington (state)=Washington,West Virginia,Wisconsin,Wyoming";
+    return ["the 50 US states, ranked by Wikipedia views", await tiered(csv.split(",").map((x) => { const [title, name = title] = x.split("="); return { title, name }; }))];
+  },
+  async CANADIAN_CITIES() {
+    const PROV = new Set(["Ontario", "Quebec", "Alberta", "British Columbia", "Manitoba", "Saskatchewan", "Nova Scotia", "New Brunswick", "Newfoundland and Labrador", "Prince Edward Island", "Yukon", "Northwest Territories", "Nunavut"]);
+    const cities = firstCells(await wikitext("List of the 100 largest municipalities in Canada by population")).filter((c) => !PROV.has(c.name) && /^[A-Z]/.test(c.name))
+      .map((c) => ({ ...c, name: c.name.replace(/,\s*(Ontario|Quebec|Alberta|British Columbia|Manitoba|Saskatchewan|Nova Scotia|New Brunswick|Newfoundland and Labrador)$/, "") }));
+    return ["Wikipedia: 100 largest municipalities in Canada", await tiered(cities)];
+  },
 };
 
 // ── main ─────────────────────────────────────────────────────────────────────
@@ -302,9 +352,9 @@ for (const [name, fn] of Object.entries(SOURCES)) {
   if (only.length && !only.includes(name)) continue;
   process.stdout.write(`${name}… `);
   const [source, tiers] = await fn();
-  const counts = Object.entries(tiers).map(([t, l]) => `${t} ${l.length}`).join(", ");
+  const counts = Object.entries(tiers).map(([t, l]) => `${t} ${l.length ?? Object.keys(l).length}`).join(", ");
   console.log(counts);
-  if (only.length) for (const [t, l] of Object.entries(tiers)) console.log(`   ${t}: ${l.slice(0, 14).join(" · ")}${l.length > 14 ? " …" : ""}`);
+  if (only.length) for (const [t, l] of Object.entries(tiers)) console.log(`   ${t}: ${(Array.isArray(l) ? l : Object.entries(l).map((x) => x.join("→"))).slice(0, 14).join(" · ")}`);
   out += `/** ${source} · ${counts} */\nexport const ${name}: Tiered = ${JSON.stringify(tiers)};\n\n`;
 }
 if (only.length) process.exit(0);
