@@ -28,9 +28,10 @@ interface Props {
   onArchive: () => void;
   onParty: () => void;
   onStats: () => void;
+  soundOff: boolean;
 }
 
-export function StartScreen({ today, label, record, streak, onDaily, onUnlimited, onArchive, onParty, onStats }: Props) {
+export function StartScreen({ today, label, record, streak, onDaily, onUnlimited, onArchive, onParty, onStats, soundOff }: Props) {
   const done = isComplete(record);
   const pts = record ? total(record.outcomes) : 0;
 
@@ -65,6 +66,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
         </button>
       )}
 
+      {soundOff && <p className="text-sm text-ink/65">🔊 Turn the sound on (top right) for the goal horn.</p>}
       <p className="text-sm text-ink/65">
         {label} · {prettyDate(today)} · {streak > 0 ? `🔥 ${streak}-day streak` : "start a streak today"}
       </p>

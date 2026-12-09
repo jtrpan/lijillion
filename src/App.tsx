@@ -88,6 +88,7 @@ export default function App() {
             onArchive={() => setView({ name: "archive" })}
             onParty={() => setView({ name: "party" })}
             onStats={() => setView({ name: "stats" })}
+            soundOff={!sound}
           />
         )}
         {view.name === "play" && (

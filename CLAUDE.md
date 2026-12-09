@@ -66,9 +66,12 @@ node scripts/build-data.mjs NHL_TEAMS   # dry-run one list: prints tiers, writes
   Healthy Scratch → One in a Matthew, "Dive #N" → "Game #N". Tier words inside notes were rewritten to match.
   Added: Trophy Case (Stats.tsx, careerStats in daily.ts), manifest + puck icons (installable), prompt editor
   (`npm run edit`). Batch 5 prompts: sens-captain, sens-coach-gm, nhl-award, hockey-penalty, hockey-slang (Wikipedia),
-  apex-legend (Apex wiki), f1-nickname (chat). 94 prompts. Headless screenshots: Chrome CDP script (no extension needed).
-- **Still open**: 4 `placeholder: true` friend-group prompts need James's real answers (alex-banned, dish,
-  disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
+  apex-legend (Apex wiki), f1-nickname (chat). Then yg-artist, t1-player (Liquipedia; Rekkles = Michigan),
+  valorant-agent, lck-team, and alex-banned (real, from chat; replaced its placeholder). 98 prompts.
+  Placeholders are now kept out of every game (PLAYABLE in daily.ts) so made-up "facts" never reach Matt.
+  Headless screenshots: Chrome over CDP (no extension needed). DMON: only aggregate counts used; it's private
+  (2026 messages get personal), don't mine it further without James.
+- **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
   word frequency for the rest; films → IMDb vote counts; famous people → Pantheon / Wikidata language-edition count;
