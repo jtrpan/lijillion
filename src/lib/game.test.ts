@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Tier } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
-import { careerStats, cycleDives, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { careerStats, cycleDives, PLAYABLE, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -50,7 +50,8 @@ test("prompt bank follows the rules", () => {
     for (const id of list) assert.ok(ids.has(id), `DAILY_DIVES["${date}"] uses unknown prompt "${id}"`);
   }
   const todo = PROMPTS.filter((p) => p.placeholder);
-  if (todo.length) console.log(`\n  ⚠️  ${todo.length} PLACEHOLDER prompts still waiting for James: ${todo.map((p) => p.id).join(", ")}\n`);
+  assert.ok(PLAYABLE.every((p) => !p.placeholder), "placeholders must never be dealt into a game");
+  if (todo.length) console.log(`\n  ⚠️  ${todo.length} PLACEHOLDER prompts still waiting for James (hidden from games until real): ${todo.map((p) => p.id).join(", ")}\n`);
 });
 
 test("fuzzy matching forgives case, spaces and typos", () => {

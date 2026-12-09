@@ -3,6 +3,8 @@ import type { Outcome } from "./scoring.ts";
 
 export const DIVE_LENGTH = 7;
 const byId = new Map(PROMPTS.map((p) => [p.id, p]));
+/** What actually gets played. Placeholders hold made-up answers about Matt, so they stay out until James makes them real. */
+export const PLAYABLE = PROMPTS.filter((p) => !p.placeholder);
 export const promptById = (id: string) => byId.get(id);
 
 // ── dates (local calendar day, "YYYY-MM-DD") ─────────────────────────────────
@@ -49,7 +51,7 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 const THEME: Record<string, string> = {
   F1: "sports", Senators: "sports", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
   BABYMONSTER: "kpop", aespa: "kpop", "K-pop": "kpop",
-  "League of Legends": "games", "LoL Esports": "games", "Apex Legends": "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
+  "League of Legends": "games", "LoL Esports": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
   Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "games",
   Cybersecurity: "tech", Code: "tech", AI: "tech", Ottawa: "places", Geography: "places", Canada: "places", "D&D": "dnd", "Our Campaign": "dnd",
 };
@@ -69,7 +71,7 @@ function takeDive(pool: Prompt[]): Prompt[] {
 }
 
 /** 7 random prompts with a good mix (Unlimited mode). */
-export const pickSeven = (rand: () => number): Prompt[] => takeDive(shuffle(PROMPTS, rand));
+export const pickSeven = (rand: () => number): Prompt[] => takeDive(shuffle(PLAYABLE, rand));
 
 /**
  * Daily dives come in cycles: each cycle shuffles the whole bank (seeded) and deals it out 7 at a time,
@@ -79,7 +81,7 @@ const cycles = new Map<number, Prompt[][]>();
 export function cycleDives(c: number): Prompt[][] {
   let dives = cycles.get(c);
   if (!dives) {
-    const pool = shuffle(PROMPTS, seeded(`cycle-${c}`));
+    const pool = shuffle(PLAYABLE, seeded(`cycle-${c}`));
     dives = [];
     while (pool.length >= DIVE_LENGTH) dives.push(takeDive(pool));
     cycles.set(c, dives);
@@ -88,7 +90,7 @@ export function cycleDives(c: number): Prompt[][] {
 }
 export const diveFor = (k: string): Prompt[] => {
   if (DAILY_DIVES[k]) return DAILY_DIVES[k].flatMap((id) => byId.get(id) ?? []);
-  const perCycle = Math.floor(PROMPTS.length / DIVE_LENGTH);
+  const perCycle = Math.floor(PLAYABLE.length / DIVE_LENGTH);
   const day = Math.round(utc(k) / 864e5);
   return cycleDives(Math.floor(day / perCycle))[day % perCycle];
 };

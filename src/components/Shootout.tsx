@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { PROMPTS, type Tier } from "../data/prompts.ts";
-import { shuffle } from "../lib/daily.ts";
+import type { Tier } from "../data/prompts.ts";
+import { PLAYABLE, shuffle } from "../lib/daily.ts";
 import { judge, key, TIERS } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
@@ -23,7 +23,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
   const [names, setNames] = useState(["Matt", "James", "Alex"]);
   const [scores, setScores] = useState<number[]>([]);
   const [stage, setStage] = useState<Stage>("setup");
-  const [deck, setDeck] = useState(PROMPTS);
+  const [deck, setDeck] = useState(PLAYABLE);
   const [round, setRound] = useState(0);
   const [turn, setTurn] = useState(0);
   const [said, setSaid] = useState<Said[]>([]);
@@ -40,7 +40,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     const players = names.map((n) => n.trim()).filter(Boolean);
     setNames(players);
     setScores(players.map(() => 0));
-    setDeck(shuffle(PROMPTS));
+    setDeck(shuffle(PLAYABLE));
     newRound(0);
   };
   const pop = (why: string) => {
