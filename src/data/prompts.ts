@@ -3579,6 +3579,39 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "offlinetv-member",
+    category: "Streamers",
+    prompt: "Name an OfflineTV member, ever",
+    hint: "Current or former. Staff counts.",
+    closed: true, // Wikipedia: OfflineTV, current + former members (Dec 2026)
+    answers: [
+      { text: "Pokimane", aliases: ["Poki", "Imane"], tier: "plankton", points: 10,
+        note: "Pokimane. Alex, 2017: \"poki clips are banned now\". Empty netter." },
+      { text: "Disguised Toast", aliases: ["Toast"], tier: "plankton", points: 10 },
+      { text: "LilyPichu", aliases: ["Lily", "Lily Pichu"], tier: "plankton", points: 10 },
+      { text: "Scarra", tier: "plankton", points: 10 },
+      { text: "Michael Reeves", aliases: ["Reeves"], tier: "schooler", points: 30 },
+      { text: "Masayoshi", aliases: ["Masa"], tier: "schooler", points: 30 },
+      { text: "Yvonnie", tier: "schooler", points: 30 },
+      { text: "QuarterJade", aliases: ["Quarter Jade"], tier: "schooler", points: 30 },
+      { text: "Sydeon", tier: "schooler", points: 30 },
+      { text: "Fedmyster", aliases: ["Fed"], tier: "schooler", points: 30 },
+      { text: "Brodin Plett", aliases: ["Brodin"], tier: "rare", points: 60 },
+      { text: "Albert Chang", aliases: ["Albert"], tier: "rare", points: 60 },
+      { text: "TheeMarkZ", aliases: ["MarkZ", "Mark Z"], tier: "rare", points: 60 },
+      { text: "PokeLawls", tier: "rare", points: 60 },
+      { text: "EdisonParkLive", aliases: ["Edison", "Edison Park"], tier: "rare", points: 60 },
+      { text: "Chris Chan", tier: "deep-cut", points: 85, note: "Chris Chan, Scarra's old manager and an OfflineTV co-founder. Bar down." },
+      { text: "Pecca", tier: "deep-cut", points: 85 },
+      { text: "Xell", tier: "deep-cut", points: 85 },
+      { text: "SleightlyMusical", aliases: ["Sleightly Musical"], tier: "deep-cut", points: 85 },
+      { text: "Seanic", tier: "deep-cut", points: 85 },
+      { text: "BasedYoona", aliases: ["Based Yoona", "Yoona"], tier: "one-in-a-krillion", points: 100,
+        funFact: "OfflineTV's first three members were Scarra, Pokimane... and BasedYoona. Everyone forgets the third one." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // These are playable with made-up example answers. Swap in the real inside
   // jokes, then delete the `placeholder: true` line from each one.
