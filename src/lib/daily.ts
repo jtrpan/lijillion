@@ -18,7 +18,7 @@ const utc = (k: string) => {
   return Date.UTC(y, m - 1, d);
 };
 export const diveNumber = (k: string) => Math.round((utc(k) - utc(LAUNCH_DATE)) / 864e5) + 1;
-export const diveLabel = (k: string) => (diveNumber(k) >= 1 ? `Dive #${diveNumber(k)}` : "Sneak Peek");
+export const diveLabel = (k: string) => (diveNumber(k) >= 1 ? `Game #${diveNumber(k)}` : "Sneak Peek");
 export const prettyDate = (k: string) => {
   const [y, m, d] = parts(k);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
@@ -49,7 +49,7 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 const THEME: Record<string, string> = {
   F1: "sports", Senators: "sports", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
   BABYMONSTER: "kpop", aespa: "kpop", "K-pop": "kpop",
-  "League of Legends": "games", "LoL Esports": "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
+  "League of Legends": "games", "LoL Esports": "games", "Apex Legends": "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
   Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "games",
   Cybersecurity: "tech", Code: "tech", AI: "tech", Ottawa: "places", Geography: "places", Canada: "places", "D&D": "dnd", "Our Campaign": "dnd",
 };
@@ -129,4 +129,31 @@ export function streak(dives: Dives, today = dateKey()): number {
   let n = 0;
   while (onTime(k)) n++, (k = addDays(k, -1));
   return n;
+}
+
+/** Lifetime numbers for the trophy case. Only finished daily games count; Unlimited is practice. */
+export function careerStats(dives: Dives, today = dateKey()) {
+  const done = Object.entries(dives)
+    .filter(([, r]) => isComplete(r))
+    .sort(([a], [b]) => a.localeCompare(b));
+  const pts = (r: DiveRecord) => r.outcomes.reduce((s, o) => s + o.points, 0);
+  const tiers: Partial<Record<Outcome["tier"], number>> = {};
+  const michigans: { k: string; id: string; answer: string }[] = [];
+  let best: { k: string; points: number } | undefined;
+  let bestStreak = 0;
+  let run = 0;
+  let prev = "";
+  for (const [k, r] of done) {
+    for (const o of r.outcomes) {
+      tiers[o.tier] = (tiers[o.tier] ?? 0) + 1;
+      if (o.tier === "one-in-a-krillion") michigans.push({ k, id: o.id, answer: o.matched ?? o.input });
+    }
+    if (!best || pts(r) > best.points) best = { k, points: pts(r) };
+    // ponytail: same rule as streak(): only games played on their own day chain together.
+    run = r.playedOn === k ? (prev && addDays(prev, 1) === k ? run + 1 : 1) : 0;
+    if (r.playedOn === k) prev = k;
+    bestStreak = Math.max(bestStreak, run);
+  }
+  const total = done.reduce((s, [, r]) => s + pts(r), 0);
+  return { played: done.length, average: done.length ? Math.round(total / done.length) : 0, best, tiers, michigans, streak: streak(dives, today), bestStreak };
 }

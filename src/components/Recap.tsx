@@ -1,10 +1,10 @@
 import { useState } from "react";
 import type { Tier } from "../data/prompts.ts";
-import { MAX_POINTS, metres, rankFor, shareText, TIERS, total, validAnswers } from "../lib/scoring.ts";
-import { Bubbles } from "./Bubbles.tsx";
+import { MAX_POINTS, rankFor, shareText, TIERS, total, validAnswers } from "../lib/scoring.ts";
+import { Celebrate } from "./Celebrate.tsx";
 import { topAnswer } from "./Feedback.tsx";
 import type { Run } from "./GameScreen.tsx";
-import { Krill } from "./Krill.tsx";
+import { Puck } from "./Puck.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, TierBadge } from "./ui.tsx";
 
 const ORDER: Tier[] = ["one-in-a-krillion", "deep-cut", "rare", "schooler", "too-clever", "plankton"];
@@ -31,18 +31,18 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
 
   return (
     <div className="space-y-6">
-      {pts >= 450 && <Bubbles count={80} />}
+      {pts >= 351 && <Celebrate count={pts >= 450 ? 90 : 40} hats horn={pts >= 450} />}
       <section className={`${CARD} space-y-3 text-center`}>
         <p className="text-sm tracking-widest text-ink/60 uppercase">
-          {run.label} · {daily ? "Daily Dive" : "Unlimited (practice)"}
+          {daily ? `${run.label} · Daily Game` : "Unlimited (practice)"}
         </p>
-        <Krill className="mx-auto w-28 animate-bob drop-shadow-[0_0_16px_rgba(255,77,141,.6)]" />
+        <Puck className="mx-auto w-28 animate-bob drop-shadow-[0_0_16px_rgba(227,24,55,.55)]" />
         <h2 className="glow-text text-4xl font-black sm:text-5xl">{rank.title}</h2>
         <p className="text-2xl font-black tabular-nums">
-          {pts} points · {metres(pts)}
+          {pts} points
         </p>
         <p className="text-ink/80">
-          You made it <b>{Math.round((pts / MAX_POINTS) * 100)}%</b> of the way to the bottom. {rank.verdict}
+          That's <b>{Math.round((pts / MAX_POINTS) * 100)}%</b> of a perfect game. {rank.verdict}
         </p>
         <pre className="mx-auto w-fit rounded-2xl bg-black/30 px-4 py-3 text-left font-sans text-sm whitespace-pre-wrap ring-1 ring-white/10">{share}</pre>
         <button
@@ -75,11 +75,11 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
               </p>
               {o && <p className="text-sm text-ink/70">{o.message}</p>}
               <div className="mt-3 rounded-2xl bg-yellow-400/10 p-3 ring-1 ring-yellow-300/30">
-                <p className="text-sm font-black text-yellow-100">🌟 One in a Krillion: {top.text}</p>
+                <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} The Michigan: {top.text}</p>
                 <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
               </div>
               <details className="mt-3">
-                <summary className="cursor-pointer text-sm font-bold text-teal-200">All answers</summary>
+                <summary className="cursor-pointer text-sm font-bold text-amber-200">All answers</summary>
                 <ul className="mt-2 space-y-1.5 text-sm">
                   {ORDER.map((t) => {
                     const list = validAnswers(p).filter((a) => a.tier === t);
@@ -107,7 +107,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
 
       <div className="grid gap-2 sm:grid-cols-2">
         <button className={BTN_PRIMARY} onClick={onUnlimited}>
-          {daily ? "♾️ Play Unlimited" : "♾️ Dive again"}
+          {daily ? "♾️ Play Unlimited" : "♾️ Play again"}
         </button>
         <button className={BTN_GHOST} onClick={onHome}>
           {daily ? "🌙 Come back tomorrow" : "Home"}

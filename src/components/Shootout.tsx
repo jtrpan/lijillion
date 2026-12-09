@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { PROMPTS, type Tier } from "../data/prompts.ts";
 import { shuffle } from "../lib/daily.ts";
-import { judge, key } from "../lib/scoring.ts";
+import { judge, key, TIERS } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
-import { Bubbles } from "./Bubbles.tsx";
+import { Celebrate } from "./Celebrate.tsx";
 import { topAnswer } from "./Feedback.tsx";
 import { Round } from "./GameScreen.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, TierBadge } from "./ui.tsx";
@@ -18,8 +18,8 @@ interface Said {
   k: string;
 }
 
-/** Pass-and-play: same prompt, take turns naming a NEW answer. Repeat, miss, or time out = 🐡 pop, round over. */
-export function PufferParty({ onExit }: { onExit: () => void }) {
+/** Pass-and-play: same prompt, take turns naming a NEW answer. Repeat, miss, or time out = the goalie stops you, round over. */
+export function Shootout({ onExit }: { onExit: () => void }) {
   const [names, setNames] = useState(["Matt", "James", "Alex"]);
   const [scores, setScores] = useState<number[]>([]);
   const [stage, setStage] = useState<Stage>("setup");
@@ -44,7 +44,7 @@ export function PufferParty({ onExit }: { onExit: () => void }) {
     newRound(0);
   };
   const pop = (why: string) => {
-    play("pop");
+    play("post");
     setPopped(why);
     setStage("popped");
   };
@@ -56,7 +56,7 @@ export function PufferParty({ onExit }: { onExit: () => void }) {
     const k = key(o.matched ?? o.input);
     const dupe = said.find((s) => s.k === k);
     if (dupe) return pop(`${name} repeated ${names[dupe.who]}'s answer: ${o.matched ?? o.input}.`);
-    play(o.tier === "one-in-a-krillion" ? "deep" : "bubble");
+    play(o.tier === "one-in-a-krillion" ? "horn" : "puck");
     setScores((sc) => sc.map((s, i) => (i === turn ? s + o.points : s)));
     setSaid((s) => [...s, { who: turn, text: o.matched ?? o.input, tier: o.tier, points: o.points, k }]);
     setTurn((t) => (t + 1) % names.length);
@@ -92,10 +92,10 @@ export function PufferParty({ onExit }: { onExit: () => void }) {
   if (stage === "setup")
     return (
       <div className="space-y-5">
-        <h2 className="text-4xl font-black">🐡 Puffer Party</h2>
+        <h2 className="text-4xl font-black">🥅 Shootout</h2>
         <p className="text-ink/85">
           2–6 players, one phone. Everyone gets the same prompt. Take turns naming a <b>new</b> answer in {TURN_SECONDS} seconds. Repeat an answer, say something
-          wrong, or run out of time and you <b>pop</b>. Rarer answers score more. Off-list answers count as Plankton, so the table can boo.
+          wrong, or run out of time and the goalie <b>stops you</b>. Rarer answers score more. Off-list answers count as Empty Netters, so the table can boo.
         </p>
         <ul className="space-y-2">
           {names.map((n, i) => (
@@ -162,14 +162,14 @@ export function PufferParty({ onExit }: { onExit: () => void }) {
       <div className="space-y-5">
         <div className="animate-pop text-center">
           <p className="text-7xl" aria-hidden>
-            🐡
+            🧤
           </p>
-          <h2 className="text-5xl font-black">POP!</h2>
+          <h2 className="text-5xl font-black">SAVED!</h2>
         </div>
         <p className="text-center text-xl">{popped}</p>
         {saidList}
         <div className={`${CARD} ring-yellow-300/40`}>
-          <p className="text-sm font-black text-yellow-100">🌟 One in a Krillion: {top.text}</p>
+          <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} The Michigan: {top.text}</p>
           <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
         </div>
         <div className={CARD}>{board}</div>
@@ -188,7 +188,7 @@ export function PufferParty({ onExit }: { onExit: () => void }) {
   const best = Math.max(...scores);
   return (
     <div className="space-y-5 text-center">
-      {best > 0 && <Bubbles />}
+      {best > 0 && <Celebrate hats />}
       <h2 className="text-4xl font-black">
         👑 {names.filter((_, i) => scores[i] === best).join(" & ")} {best > 0 ? "wins!" : "...nobody scored?"}
       </h2>

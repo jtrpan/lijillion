@@ -26,10 +26,10 @@ export function Timer({ left, total }: { left: number; total: number }) {
           fill="none"
           strokeWidth="5"
           strokeLinecap="round"
-          stroke={danger ? "#f87171" : "#5eead4"}
+          stroke={danger ? "#f87171" : "#f2c14e"}
           strokeDasharray={C}
           strokeDashoffset={C * (1 - left / total)}
-          style={{ transition: "stroke-dashoffset 100ms linear", filter: `drop-shadow(0 0 4px ${danger ? "#f87171" : "#5eead4"})` }}
+          style={{ transition: "stroke-dashoffset 100ms linear", filter: `drop-shadow(0 0 4px ${danger ? "#f87171" : "#f2c14e"})` }}
         />
       </svg>
       <span aria-hidden className={`absolute inset-0 grid place-items-center leading-none ${danger ? "text-red-300" : ""}`}>

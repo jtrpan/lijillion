@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
-import { judge, metres, refreshOutcome, SECONDS, total, zoneFor, type Outcome } from "../lib/scoring.ts";
+import { judge, refreshOutcome, SECONDS, total, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
-import { DepthGauge } from "./DepthGauge.tsx";
+import { ShotTracker } from "./Arena.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
 import { BTN_PRIMARY, Chip } from "./ui.tsx";
@@ -66,7 +66,7 @@ export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; se
           className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-4 text-2xl font-bold ring-1 ring-white/20 placeholder:text-ink/30 focus:bg-white/15"
         />
         <button className={BTN_PRIMARY} disabled={!text.trim()}>
-          Dive
+          Shoot
         </button>
       </div>
       <p className="mt-2 text-xs text-ink/50">Enter to submit · spelling doesn't need to be perfect · no take-backs</p>
@@ -89,8 +89,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
 
   const submit = (raw: string) => {
     const o = judge(prompt, raw);
-    play(o.points ? "bubble" : "pop");
-    if (o.tier === "deep-cut" || o.tier === "one-in-a-krillion") play("deep");
+    play(o.tier === "one-in-a-krillion" ? "horn" : o.points ? "puck" : "post");
     const next = [...outcomes, o];
     setOutcomes(next);
     setRevealing(true);
@@ -98,8 +97,9 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   };
 
   return (
-    <div className="flex gap-3 sm:gap-6">
-      <div className="min-w-0 flex-1">
+    <div className="space-y-5">
+      <ShotTracker outcomes={outcomes} shots={run.prompts.length} current={i} points={points} />
+      <div>
         {revealing ? (
           <Feedback
             key={`f${i}`}
@@ -111,11 +111,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
         ) : (
           <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} />
         )}
-        <p className="mt-6 text-sm text-ink/70">
-          Depth <b className="text-ink tabular-nums">{metres(points)}</b> · {zoneFor(points * 10)}
-        </p>
       </div>
-      <DepthGauge points={points} />
     </div>
   );
 }

@@ -3,14 +3,15 @@ import { ROASTS, type Answer, type Prompt, type Tier } from "../data/prompts.ts"
 export const SECONDS = 25;
 export const MAX_POINTS = 700;
 
+/** Hockey night: every answer is a shot, rarer answers are prettier goals. Tier ids are the old ocean names (saved games use them). */
 export const TIERS: Record<Tier, { label: string; points: number; square: string; icon: string }> = {
-  miss: { label: "Miss", points: 0, square: "⬛", icon: "🫧" },
-  plankton: { label: "Plankton", points: 10, square: "⬜", icon: "🦠" },
-  "too-clever": { label: "Too Clever", points: 15, square: "🟫", icon: "🤓" },
-  schooler: { label: "Schooler", points: 30, square: "🟩", icon: "🐟" },
-  rare: { label: "Rare", points: 60, square: "🟦", icon: "🐠" },
-  "deep-cut": { label: "Deep Cut", points: 85, square: "🟪", icon: "🦑" },
-  "one-in-a-krillion": { label: "One in a Krillion", points: 100, square: "🟨", icon: "🌟" },
+  miss: { label: "Off the Post", points: 0, square: "⬛", icon: "🔔" },
+  plankton: { label: "Empty Netter", points: 10, square: "⬜", icon: "🥅" },
+  "too-clever": { label: "Spin-o-rama", points: 15, square: "🟫", icon: "🌀" },
+  schooler: { label: "Wrister", points: 30, square: "🟩", icon: "🏒" },
+  rare: { label: "Snipe", points: 60, square: "🟦", icon: "🎯" },
+  "deep-cut": { label: "Bar Down", points: 85, square: "🟪", icon: "💥" },
+  "one-in-a-krillion": { label: "The Michigan", points: 100, square: "🟨", icon: "🚨" },
 };
 
 export interface Outcome {
@@ -128,22 +129,17 @@ export function judge(p: Prompt, raw: string): Outcome {
 }
 
 export const total = (os: Outcome[]) => os.reduce((s, o) => s + o.points, 0);
-export const metres = (points: number) => `${(points * 10).toLocaleString("en-US")}m`;
 
 export const RANKS = [
-  { min: 450, title: "One in a Matthew", verdict: "Frame this next to the Displates. Asa would be proud." },
-  { min: 351, title: "Deep Cut Diver", verdict: "Seriously deep. Alex is checking your character sheet for cheats." },
-  { min: 251, title: "Rare Catch", verdict: "Respectable. Garrick raises a tankard." },
-  { min: 151, title: "Schooler", verdict: "Swimming with the crowd. Comfortable. Predictable." },
-  { min: 0, title: "Plankton", verdict: "Floating at the surface with the other snacks. Tomorrow's a new dive." },
+  { min: 450, title: "One in a Matthew", verdict: "Hall of Fame. Frame this next to the Displates. Asa would be proud." },
+  { min: 351, title: "Hat Trick", verdict: "Hats on the ice. Alex is checking for a phone under the table." },
+  { min: 251, title: "Top Six", verdict: "First-unit power play. Garrick raises a tankard." },
+  { min: 151, title: "Third Liner", verdict: "Solid minutes. Nobody's writing chants about it." },
+  { min: 0, title: "Healthy Scratch", verdict: "Watching from the press box tonight. Tomorrow's a new game." },
 ];
 export const rankFor = (points: number) => RANKS.find((r) => points >= r.min)!;
 
 export const shareText = (label: string, os: Outcome[]) => {
   const pts = total(os);
-  return `Mattillion — ${label}\n🦐 ${pts} points · ${metres(pts)} · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
+  return `Mattillion — ${label}\n🚨 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
 };
-
-/** Real ocean zones, for the depth gauge. */
-export const zoneFor = (m: number) =>
-  m < 200 ? "Sunlight Zone" : m < 1000 ? "Twilight Zone" : m < 4000 ? "Midnight Zone" : m < 6000 ? "Abyssal Zone" : "Hadal Zone";

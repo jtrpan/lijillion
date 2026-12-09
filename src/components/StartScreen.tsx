@@ -1,13 +1,13 @@
 import { INTRO_MESSAGE, type Tier } from "../data/prompts.ts";
 import { isComplete, prettyDate, type DiveRecord } from "../lib/daily.ts";
-import { metres, rankFor, TIERS, total } from "../lib/scoring.ts";
-import { Krill } from "./Krill.tsx";
+import { rankFor, TIERS, total } from "../lib/scoring.ts";
+import { Puck } from "./Puck.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, TierBadge } from "./ui.tsx";
 
 const LEGEND = Object.keys(TIERS) as Tier[];
 
-function NextDiveIn() {
+function NextGameIn() {
   const now = new Date(useNow(1000));
   const ms = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
   const [h, m, s] = [ms / 36e5, (ms / 6e4) % 60, (ms / 1e3) % 60].map(Math.floor);
@@ -27,19 +27,20 @@ interface Props {
   onUnlimited: () => void;
   onArchive: () => void;
   onParty: () => void;
+  onStats: () => void;
 }
 
-export function StartScreen({ today, label, record, streak, onDaily, onUnlimited, onArchive, onParty }: Props) {
+export function StartScreen({ today, label, record, streak, onDaily, onUnlimited, onArchive, onParty, onStats }: Props) {
   const done = isComplete(record);
   const pts = record ? total(record.outcomes) : 0;
 
   return (
     <div className="space-y-7 text-center">
       <header className="pt-4">
-        <Krill className="mx-auto w-36 animate-bob drop-shadow-[0_0_20px_rgba(255,77,141,.55)]" />
+        <Puck className="mx-auto w-36 animate-bob drop-shadow-[0_0_20px_rgba(227,24,55,.5)]" />
         <h1 className="glow-text mt-2 text-5xl font-black tracking-[.1em] sm:text-7xl">MATTILLION</h1>
-        <p className="mt-1 bg-gradient-to-r from-bm to-ae bg-clip-text text-2xl font-black text-transparent">One in a Matthew.</p>
-        <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = Plankton. Obscure = glory.</p>
+        <p className="mt-1 bg-gradient-to-r from-sens to-gold bg-clip-text text-2xl font-black text-transparent">One in a Matthew.</p>
+        <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = empty netter. Obscure = bar down.</p>
       </header>
 
       <figure className={`${CARD} text-left`}>
@@ -47,14 +48,12 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
       </figure>
 
       {done ? (
-        <section className={`${CARD} space-y-3 ring-glow/40`} aria-live="polite">
+        <section className={`${CARD} space-y-3 ring-gold/40`} aria-live="polite">
           <p className="text-sm tracking-widest text-ink/60 uppercase">{label} · done</p>
-          <p className="text-3xl font-black">
-            {pts} pts · {metres(pts)}
-          </p>
+          <p className="text-3xl font-black">{pts} pts</p>
           <p className="text-lg font-bold text-glow">{rankFor(pts).title}</p>
           <p className="text-ink/80">
-            One dive a day. Come back tomorrow. Next dive in <NextDiveIn />
+            One game a day. Next puck drop in <NextGameIn />
           </p>
           <button className={`${BTN_GHOST} w-full`} onClick={onDaily}>
             See today's results
@@ -62,7 +61,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
         </section>
       ) : (
         <button className={`${BTN_PRIMARY} w-full py-5 text-2xl`} onClick={onDaily}>
-          {record?.outcomes.length ? "Resume today's dive ↓" : "Begin Descent ↓"}
+          {record?.outcomes.length ? "Resume today's game 🏒" : "Drop the Puck 🏒"}
         </button>
       )}
 
@@ -70,7 +69,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
         {label} · {prettyDate(today)} · {streak > 0 ? `🔥 ${streak}-day streak` : "start a streak today"}
       </p>
 
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid grid-cols-2 gap-2">
         <button className={BTN_GHOST} onClick={onUnlimited}>
           ♾️ Unlimited <span className="text-xs font-normal opacity-70">practice</span>
         </button>
@@ -78,19 +77,22 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
           🗓️ Archive
         </button>
         <button className={BTN_GHOST} onClick={onParty}>
-          🐡 Puffer Party
+          🥅 Shootout
+        </button>
+        <button className={BTN_GHOST} onClick={onStats}>
+          🏆 Trophy Case
         </button>
       </div>
 
       <details className={`${CARD} text-left`}>
         <summary className="cursor-pointer text-lg font-black">How to play</summary>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/85">
-          <li>One dive a day: 7 prompts, 25 seconds each.</li>
+          <li>One game a day: 7 shots (prompts), 25 seconds each.</li>
           <li>Type one answer. Spelling doesn't have to be perfect.</li>
-          <li>Rarer answer = more points. Points × 10 = metres deep. Max 700 = 7,000m.</li>
-          <li>Each prompt has one secret "One in a Krillion" answer.</li>
+          <li>Rarer answer = prettier goal = more points. Perfect game: 700.</li>
+          <li>Each prompt has one secret answer that scores The Michigan.</li>
           <li>Unlimited is practice. Play forever, streak stays safe.</li>
-          <li>Puffer Party: pass the phone. Repeat an answer or run out of time and you pop.</li>
+          <li>Shootout: pass the phone. Repeat an answer, say a wrong one or run out of time and the goalie stops you.</li>
         </ul>
         <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {LEGEND.map((t) => (

@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { Archive } from "./components/Archive.tsx";
-import { Ocean } from "./components/DepthGauge.tsx";
+import { Arena } from "./components/Arena.tsx";
 import { GameScreen, type Run } from "./components/GameScreen.tsx";
-import { PufferParty } from "./components/PufferParty.tsx";
+import { Shootout } from "./components/Shootout.tsx";
 import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
+import { Stats } from "./components/Stats.tsx";
 import { dateKey, diveFor, diveLabel, isComplete, loadDives, pickSeven, promptById, saveDive, streak } from "./lib/daily.ts";
 import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
 
-type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" };
+type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
 
 export default function App() {
   const [view, setView] = useState<View>({ name: "start" });
@@ -46,13 +47,13 @@ export default function App() {
   };
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
-  const depth = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : view.name === "party" ? 120 : 0;
-  const badge = run ? (run.mode === "daily" ? `${run.label} · Daily` : "Unlimited · practice") : view.name === "party" ? "Puffer Party" : undefined;
+  const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : view.name === "party" ? 200 : 0;
+  const badge = run ? (run.mode === "daily" ? `${run.label} · Daily` : "Unlimited · practice") : view.name === "party" ? "Shootout" : undefined;
 
   return (
     <div className="relative isolate min-h-dvh">
-      <Ocean frac={depth / MAX_POINTS} />
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#020b16]/50 px-4 py-3 backdrop-blur-md">
+      <Arena heat={heat / MAX_POINTS} />
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/60 px-4 py-3 backdrop-blur-md">
         <button
           onClick={home}
           disabled={view.name === "play"}
@@ -86,6 +87,7 @@ export default function App() {
             onUnlimited={playUnlimited}
             onArchive={() => setView({ name: "archive" })}
             onParty={() => setView({ name: "party" })}
+            onStats={() => setView({ name: "stats" })}
           />
         )}
         {view.name === "play" && (
@@ -93,7 +95,8 @@ export default function App() {
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}
-        {view.name === "party" && <PufferParty onExit={home} />}
+        {view.name === "party" && <Shootout onExit={home} />}
+        {view.name === "stats" && <Stats dives={dives} today={today} onBack={home} />}
       </main>
     </div>
   );

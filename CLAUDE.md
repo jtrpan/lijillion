@@ -7,6 +7,7 @@ Player-facing docs: README.md. Matt's interests and the rules for writing prompt
 ## Commands
 ```bash
 npm run dev            # dev server (--host, so it's reachable from a phone)
+npm run edit           # prompt editor (editor.html): click-edit prompts/answers, saves into prompts.ts + runs tests
 npm test               # validates the whole prompt bank + scoring (node --test, Node ≥ 22.18 for native TS)
 npm run build          # test → tsc --noEmit → vite build. Must stay green.
 npm run data           # rebuild src/data/rosters.ts from Wikipedia/Riot/etc. (~5 min, cached 24h in node_modules/.cache)
@@ -47,7 +48,27 @@ node scripts/build-data.mjs NHL_TEAMS   # dry-run one list: prints tiers, writes
   Hearthstone sets, Runeterra regions, Japanese/Korean food, kitchen tools, US states, Canadian cities, esports orgs),
   aliases-as-links ("Bruins" counts as Boston Bruins), no-repeat daily cycles with a theme mix. Data regenerated
   (37 lists), build green (10 tests). Git initialised; pushed to `https://github.com/jtrpan/mattillion.git` (private).
-- **Still open**: 7 `placeholder: true` friend-group prompts need James's real answers.
+- **2026-12-07**: Friend-group batch: 79 prompts. Real prompts from the D&D vault + the group's game-show decks
+  (campaign-party, garrick-spell, campaign-npc, campaign-running-joke, group-games, game-night-round, wheel-of-fun);
+  the Garrick and "James's elf" placeholders were replaced (James's character Aurelin is a female half-elf).
+  Research notes: untracked FRIEND_FINDS.md. Discord history export is being added to James's Trissin bot (t!export).
+  Later the same day: Discord exported (Lijiang Tower = main group server, DMON = James+Matt). Added
+  raid-late-excuse (replaced placeholder-late), matt-dm-item, matt-catchphrase. 82 prompts. Leads: FRIEND_FINDS.md §D.
+- **2026-12-08**: Full Lijiang Tower read finished (Gemini did 12 chunks; 24 Claude subagents did the rest). 1,049
+  finds merged in ~/Documents/Personal/Mattillion-lore/ALL_FINDS.txt; count.py there counts mentions in the raw export.
+  Batch 4: 87 prompts (was 80; the "82" above was a miscount) (alex-catchphrase, discord-emote, fantasy-baseball-team, matt-main, matt-roast, group-restaurant,
+  group-copypasta, + raid-late-excuse excuses). Unbuilt leads + questions: FRIEND_FINDS.md §E. DMON (James+Matt
+  server, 200k msgs) is still unread. 
+- **2026-12-09**: HOCKEY NIGHT retheme (James asked for a new concept Matt loves; he's getting Sens jerseys). Tiers
+  are goal types on screen (Empty Netter / Spin-o-rama / Wrister / Snipe / Bar Down / The Michigan / Off the Post) but
+  keep their old ids in code and data. Arena background + puck mascot (Puck.tsx), ShotTracker replaces the depth gauge,
+  Celebrate (confetti, hats on the ice for 351+, goal light + horn for a Michigan), Puffer Party → Shootout, ranks
+  Healthy Scratch → One in a Matthew, "Dive #N" → "Game #N". Tier words inside notes were rewritten to match.
+  Added: Trophy Case (Stats.tsx, careerStats in daily.ts), manifest + puck icons (installable), prompt editor
+  (`npm run edit`). Batch 5 prompts: sens-captain, sens-coach-gm, nhl-award, hockey-penalty, hockey-slang (Wikipedia),
+  apex-legend (Apex wiki), f1-nickname (chat). 94 prompts. Headless screenshots: Chrome CDP script (no extension needed).
+- **Still open**: 4 `placeholder: true` friend-group prompts need James's real answers (alex-banned, dish,
+  disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
   word frequency for the rest; films → IMDb vote counts; famous people → Pantheon / Wikidata language-edition count;

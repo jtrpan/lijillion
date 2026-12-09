@@ -1,9 +1,9 @@
 // `npm test` / `npm run validate-prompts`. Also runs first in `npm run build`, so a broken prompt bank never ships.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS } from "../data/prompts.ts";
+import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Tier } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
-import { cycleDives, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { careerStats, cycleDives, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -81,7 +81,7 @@ test("Asa easter egg, closed lists, unlisted answers, timeouts", () => {
   assert.equal(judge(get("lol-yordle"), "Kirby").tier, "miss"); // closed list
   const unlisted = judge(get("egg-cook"), "Zzyzx style"); // open list
   assert.equal(unlisted.tier, "plankton");
-  assert.equal(unlisted.message, "We didn't have that one — nice try, it counts as Plankton.");
+  assert.equal(unlisted.message, "We didn't have that one — nice try, it counts as an Empty Netter.");
   assert.equal(judge(get("spice-herb"), "salt").points, 0); // known-wrong trap
   assert.equal(judge(get("lol-yordle"), "   ").tier, "miss"); // ran out the clock
   assert.equal(judge(get("dnd-class"), "artificer").points, 100);
@@ -123,6 +123,15 @@ test("short forms map to the full answer and stay out of the answer list", () =>
   assert.ok(!validAnswers(get("mlb-team")).some((a) => /^Bay /.test(a.text)), "no invented 'Bay Rays'");
 });
 
+test("batch 4 Discord prompts", () => {
+  assert.equal(judge(get("fantasy-baseball-team"), "turks on balls").tier, "one-in-a-krillion");
+  assert.equal(judge(get("fantasy-baseball-team"), "Mean Machine").tier, "miss"); // closed list (that's football)
+  assert.equal(judge(get("matt-main"), "kayo").matched, "KAY/O");
+  assert.equal(judge(get("discord-emote"), ":GLUTEN:").tier, "one-in-a-krillion");
+  assert.equal(judge(get("raid-late-excuse"), "my mic is updating").matched, "Mic is updating");
+  assert.equal(judge(get("group-restaurant"), "osmows").tier, "plankton");
+});
+
 test("batch 3 prompts", () => {
   assert.equal(judge(get("dnd-spell"), "Acid Arrow").matched, "Melf's Acid Arrow");
   assert.equal(judge(get("dnd-spell"), "feather fall").tier, "one-in-a-krillion");
@@ -148,13 +157,13 @@ test("daily cycles never repeat a prompt and keep themes mixed", () => {
 
 test("ranks and share text", () => {
   const bands: [number, string][] = [
-    [0, "Plankton"], [150, "Plankton"], [151, "Schooler"], [250, "Schooler"], [251, "Rare Catch"],
-    [350, "Rare Catch"], [351, "Deep Cut Diver"], [449, "Deep Cut Diver"], [450, "One in a Matthew"], [700, "One in a Matthew"],
+    [0, "Healthy Scratch"], [150, "Healthy Scratch"], [151, "Third Liner"], [250, "Third Liner"], [251, "Top Six"],
+    [350, "Top Six"], [351, "Hat Trick"], [449, "Hat Trick"], [450, "One in a Matthew"], [700, "One in a Matthew"],
   ];
   for (const [pts, title] of bands) assert.equal(rankFor(pts).title, title, String(pts));
   const p = get("dnd-class");
   const os = ["wizard", "", "artificer", "monk", "bard", "", "warlock"].map((s) => judge(p, s));
-  assert.equal(shareText("Dive #12", os), "Mattillion — Dive #12\n🦐 260 points · 2,600m · Rare Catch\n⬜⬛🟨🟦🟩⬛🟦");
+  assert.equal(shareText("Game #12", os), "Mattillion — Game #12\n🚨 260 points · Top Six\n⬜⬛🟨🟦🟩⬛🟦");
 });
 
 test("daily dives are fixed per date; streaks need same-day plays", () => {
@@ -172,4 +181,22 @@ test("daily dives are fixed per date; streaks need same-day plays", () => {
   assert.equal(streak(dives, "2027-01-05"), 0);
   assert.ok(isComplete(dives["2027-01-03"]));
   assert.ok(!isComplete(rec("2027-01-06", 3))); // half-finished dive resumes instead of replaying
+});
+
+test("trophy case: career stats", () => {
+  const o = (tier: Tier, points: number, matched?: string) => ({ id: "sens-captain", input: matched ?? "x", tier, points, matched, message: "" });
+  const game = (playedOn: string, outs: ReturnType<typeof o>[]) => ({ ids: Array(outs.length).fill("sens-captain"), outcomes: outs, playedOn });
+  const dives: Dives = {
+    "2027-01-01": game("2027-01-01", [o("plankton", 10), o("rare", 60)]),
+    "2027-01-02": game("2027-01-02", [o("one-in-a-krillion", 100, "Gord Dineen"), o("miss", 0)]),
+    "2027-01-03": game("2027-01-09", [o("schooler", 30), o("schooler", 30)]), // played late: not part of a streak
+    "2027-01-04": { ids: ["a", "b"], outcomes: [o("rare", 60)], playedOn: "2027-01-04" }, // unfinished: ignored
+  };
+  const s = careerStats(dives, "2027-01-10");
+  assert.equal(s.played, 3);
+  assert.equal(s.average, 77); // (70 + 100 + 60) / 3
+  assert.deepEqual(s.best, { k: "2027-01-02", points: 100 });
+  assert.equal(s.bestStreak, 2);
+  assert.equal(s.tiers.schooler, 2);
+  assert.deepEqual(s.michigans, [{ k: "2027-01-02", id: "sens-captain", answer: "Gord Dineen" }]);
 });

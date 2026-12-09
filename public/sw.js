@@ -1,5 +1,5 @@
 // Network-first service worker: always fresh when online, cached copy when offline.
-const CACHE = "mattillion-v1";
+const CACHE = "mattillion-v2";
 
 self.addEventListener("install", (e) =>
   e.waitUntil(

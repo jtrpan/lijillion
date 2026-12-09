@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite --host",
+    "edit": "vite --open /editor.html",
     "test": "node --test src/lib/game.test.ts",
     "validate-prompts": "node --test src/lib/game.test.ts",
     "build": "npm test && tsc --noEmit && vite build",
