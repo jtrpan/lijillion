@@ -51,8 +51,8 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 const THEME: Record<string, string> = {
   F1: "sports", Senators: "sports", Swimming: "sports", Golf: "sports", Food: "food", Cooking: "food", "Asian Food": "food", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
   BABYMONSTER: "kpop", aespa: "kpop", "K-pop": "kpop",
-  "League of Legends": "games", "LoL Esports": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
-  Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "games",
+  "League of Legends": "games", "LoL Esports": "esports", Caedrel: "esports", "Rainbow Six Siege": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
+  Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "esports",
   Cybersecurity: "tech", Code: "tech", AI: "tech", Ottawa: "places", Geography: "places", Canada: "places", "D&D": "dnd", "Our Campaign": "dnd",
 };
 const CAP: Record<string, number> = { games: 3 }; // games are his biggest interest; every other theme max 2 per dive

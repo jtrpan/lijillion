@@ -80,9 +80,13 @@ test("Asa easter egg, closed lists, unlisted answers, timeouts", () => {
 
   assert.equal(judge(get("babymonster-member"), "Jennie").tier, "miss"); // closed list
   assert.equal(judge(get("lol-yordle"), "Kirby").tier, "miss"); // closed list
-  const unlisted = judge(get("egg-cook"), "Zzyzx style"); // open list
-  assert.equal(unlisted.tier, "plankton");
-  assert.equal(unlisted.message, "We didn't have that one — nice try, it counts as an Empty Netter.");
+  assert.equal(judge(get("egg-cook"), "Zzyzx style").tier, "miss"); // not on any list = no goal, even on open prompts
+  assert.equal(judge(get("twitch-streamer"), "asdfgh jkl").tier, "miss");
+  // Part of a listed name counts when it's at least half of it
+  assert.notEqual(judge(get("dnd-monster"), "Bronze Dragon").tier, "miss");
+  assert.notEqual(judge(get("offlinetv-member"), "Jodi").tier, "miss");
+  assert.equal(judge(get("dnd-monster"), "Adult").tier, "miss"); // too little of "Adult Bronze Dragon"
+  assert.equal(judge(get("hearthstone-set"), "Set").tier, "miss"); // never just a number away
   assert.equal(judge(get("spice-herb"), "salt").points, 0); // known-wrong trap
   assert.equal(judge(get("lol-yordle"), "   ").tier, "miss"); // ran out the clock
   assert.equal(judge(get("dnd-class"), "artificer").points, 100);

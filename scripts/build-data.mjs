@@ -22,13 +22,14 @@ async function get(url) {
   for (let attempt = 1; attempt <= 6; attempt++) {
     await sleep(1000); // Wikipedia rate-limits fast clients; ~1 request/second is polite
     const r = await fetch(url, { headers: HEADERS }).catch(() => null);
-    if (r?.ok) {
-      const json = await r.json();
+    const json = r?.ok ? await r.json().catch(() => null) : null;
+    if (json && !json.error) {
       writeFileSync(file, JSON.stringify(json));
       return json;
     }
+    // MediaWiki answers rate limits with HTTP 200 + {error}: retry those too, and never cache them
     const wait = Number(r?.headers.get("retry-after")) * 1000 || 4000 * attempt; // be polite on 429s
-    console.warn(`  retry ${attempt} (${r?.status ?? "network"}) in ${wait / 1000}s`);
+    console.warn(`  retry ${attempt} (${json?.error?.code ?? r?.status ?? "network"}) in ${wait / 1000}s`);
     await sleep(wait);
   }
   throw new Error(`Gave up on ${url}`);
@@ -127,6 +128,57 @@ async function tiered(entries, { floor = "schooler" } = {}) {
   return tiers;
 }
 
+/** Wikidata SPARQL rows as plain {var: value} objects. */
+const sparql = async (q) =>
+  (await get("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q))).results.bindings
+    .map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
+
+/**
+ * Huge open categories (thousands of answers, Krillion-style): entries already sorted most-familiar first,
+ * familiarity = number of Wikipedia language editions (Wikidata sitelinks). Tier by position, not percentage:
+ * the top few dozen are well known, the long tail is genuinely obscure. Hand answers in prompts.ts still win.
+ */
+function ranked(entries, { schooler = 40, rare = 300 } = {}) {
+  const tiers = { schooler: [], rare: [], "deep-cut": [] };
+  const used = new Set();
+  const aliases = {};
+  let i = 0;
+  for (const e of entries) {
+    if (!e.name || used.has(key(e.name))) continue;
+    used.add(key(e.name));
+    tiers[i < schooler ? "schooler" : i < schooler + rare ? "rare" : "deep-cut"].push(e.name);
+    i++;
+    for (const a of e.aliases ?? []) if (a && key(a) && !used.has(key(a)) && used.add(key(a))) aliases[a] = e.name;
+  }
+  tiers.aliases = aliases;
+  return tiers;
+}
+
+/** People with an occupation (Wikidata QID), most sitelinks first, with unique surnames as aliases. */
+async function people(occupation, limit, minLinks = 2) {
+  const rows = await sparql(`SELECT ?p ?l (MAX(?s) AS ?n) WHERE { ?p wdt:P106 wd:${occupation}; wdt:P31 wd:Q5; wikibase:sitelinks ?s;
+    rdfs:label ?l. FILTER(LANG(?l) = "en" && ?s >= ${minLinks}) } GROUP BY ?p ?l ORDER BY DESC(?n) LIMIT ${limit}`);
+  return withAliases(rows.map((r) => ({ name: noParen(r.l) })), surname);
+}
+
+/**
+ * Leaguepedia (lol.fandom.com, the LoL esports wiki's database): everyone who played pro games for these teams
+ * (in this role), most games first. Games played = familiarity: Faker's 1,000+ at mid vs a 3-game sub.
+ */
+async function lolPlayers(teams, role) {
+  const where = `SP.Team IN (${teams.map((t) => `'${t}'`).join(",")})` + (role ? ` AND SP.Role='${role}'` : "");
+  const d = await get("https://lol.fandom.com/api.php?" + new URLSearchParams({
+    action: "cargoquery", format: "json", tables: "ScoreboardPlayers=SP", fields: "SP.Link,COUNT(*)=N",
+    where, group_by: "SP.Link", order_by: "N DESC", limit: "500",
+  }));
+  const rows = d.cargoquery.map((r) => ({ name: noParen(r.title.Link), games: Number(r.title.N) }));
+  const top = rows[0]?.games ?? 1;
+  const tiers = { schooler: [], rare: [], "deep-cut": [] };
+  for (const r of rows) tiers[r.games >= top * 0.25 ? "schooler" : r.games >= top * 0.04 ? "rare" : "deep-cut"].push(r.name);
+  return tiers;
+}
+const T1 = ["T1", "SK Telecom T1", "SK Telecom T1 K", "SK Telecom T1 S", "SK Telecom T1 2", "SK Telecom T1 1"];
+
 /** Short forms people actually type ("Bruins", "Hamilton", "Monza"), kept only when unique within the list. */
 function withAliases(list, shorten) {
   const count = new Map();
@@ -171,13 +223,39 @@ const SOURCES = {
     return ["Wikipedia: List of songs recorded by Aespa", flat("deep-cut", songs)];
   },
   async SENATORS_PLAYERS() {
-    const rows = (await wikitext("List of Ottawa Senators players")).split("\n").filter((l) => /^\|\s*align=left\s*\|/.test(l)).map(link).filter(Boolean);
-    const swapped = rows.map(({ title, name }) => ({ title, name: name.includes(", ") ? name.split(", ").reverse().join(" ") : name }));
-    return ["Wikipedia: List of Ottawa Senators players", await tiered(withAliases(swapped, surname), { floor: "rare" })];
+    // NHL's own stats API: every skater + goalie who played a regular-season game for the Sens, by games played.
+    const q = async (kind, name) => {
+      const out = [];
+      for (let start = 0; ; start += 100) { // the API returns at most 100 rows a page
+        const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/summary?isAggregate=true&isGame=false&start=${start}&limit=100&` +
+          `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"}]')}&cayenneExp=${encodeURIComponent("franchiseId=30 and gameTypeId=2")}`);
+        out.push(...d.data.map((x) => ({ name: x[name], gp: x.gamesPlayed })));
+        if (d.data.length < 100) return out;
+      }
+    };
+    const all = [...(await q("skater", "skaterFullName")), ...(await q("goalie", "goalieFullName"))].sort((a, b) => b.gp - a.gp);
+    const tiers = { schooler: [], rare: [], "deep-cut": [] };
+    for (const p of all) tiers[p.gp >= 300 ? "schooler" : p.gp >= 82 ? "rare" : "deep-cut"].push(p.name); // 82 = one full season
+    const aliases = {};
+    for (const e of withAliases(all, surname)) for (const al of e.aliases) aliases[al] = e.name;
+    return [`NHL stats API: all ${all.length} Senators players, by games played (300+ = Wrister, a season+ = Snipe)`, { ...tiers, aliases }];
   },
   async BLUE_JAYS_PLAYERS() {
-    return ["Wikipedia: Toronto Blue Jays all-time roster", await tiered(withAliases(bullets(await wikitext("List of Toronto Blue Jays players")), surname), { floor: "rare" })];
+    // MLB's own Stats API: every Blue Jay (1977 to now), by games played for Toronto (hitting + pitching, summed per season).
+    const gp = new Map();
+    for (let y = 1977; y <= new Date().getFullYear(); y++)
+      for (const group of ["hitting", "pitching"]) {
+        const d = await get(`https://statsapi.mlb.com/api/v1/stats?stats=season&group=${group}&season=${y}&teamId=141&playerPool=ALL&limit=500`);
+        for (const x of d.stats[0]?.splits ?? []) gp.set(x.player.fullName, (gp.get(x.player.fullName) ?? 0) + x.stat.gamesPlayed);
+      }
+    const all = [...gp].map(([name, g]) => ({ name, gp: g })).sort((a, b) => b.gp - a.gp);
+    const tiers = { schooler: [], rare: [], "deep-cut": [] };
+    for (const p of all) tiers[p.gp >= 500 ? "schooler" : p.gp >= 100 ? "rare" : "deep-cut"].push(p.name);
+    const aliases = {};
+    for (const e of withAliases(all, surname)) for (const al of e.aliases) aliases[al] = e.name;
+    return [`MLB Stats API: all ${all.length} Blue Jays, by games played for Toronto`, { ...tiers, aliases }];
   },
+
   async PROGRAMMING_LANGUAGES() {
     const langs = bullets(await wikitext("List of programming languages")).filter((l) => !/^(Lists?|Comparison|History) of/.test(l.name));
     return ["Wikipedia: List of programming languages", await tiered(langs, { floor: "rare" })];
@@ -220,11 +298,30 @@ const SOURCES = {
     }
     return ["Wikipedia: Characters of the Overwatch franchise + its navbox", await tiered([...fromNav, ...fromArticle])];
   },
-  async TWITCH_TOP_CHANNELS() {
+  async TWITCH_STREAMERS() {
+    // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");
-    const names = [...t.matchAll(/\[https:\/\/www\.twitch\.tv\/\S+ ([^\]]+)\]/g)].map((m) => m[1]).filter((n) => !["Riot Games", "ESLCS", "Fortnite"].includes(n));
-    return ["Wikipedia: List of most-followed Twitch channels", flat("schooler", names)];
+    const top = [...t.matchAll(/\[https:\/\/www\.twitch\.tv\/\S+ ([^\]]+)\]/g)].map((m) => ({ name: m[1] })).filter((e) => !["Riot Games", "ESLCS", "Fortnite"].includes(e.name));
+    const rows = await sparql(`SELECT ?p ?l ?h (MAX(?s) AS ?n) WHERE { ?p wdt:P5797 ?h; wikibase:sitelinks ?s; rdfs:label ?l. FILTER(LANG(?l) = "en")
+      # streamer-ish occupations only (pro gamer, YouTuber, Twitch/online streamer, content creator, vlogger, influencer,
+      # Internet celebrity, Minecraft YouTuber), or a VTuber/fictional streamer: not every politician with a channel
+      { ?p wdt:P106 ?o. VALUES ?o { wd:Q4379701 wd:Q17125263 wd:Q50279140 wd:Q57414145 wd:Q109459317 wd:Q4110598 wd:Q2906862 wd:Q2045208 wd:Q120122399 } }
+      UNION { ?p wdt:P31 wd:Q15632617 } } GROUP BY ?p ?l ?h ORDER BY DESC(?n)`);
+    const byItem = new Map();
+    for (const r of rows) byItem.set(r.p, { name: noParen(r.l), aliases: [...(byItem.get(r.p)?.aliases ?? []), ...(/^\d+$/.test(r.h) ? [] : [r.h])] }); // numeric ids aren't handles
+    return ["Wikipedia most-followed Twitch channels + Wikidata streamers/YouTubers/pro gamers with a Twitch channel, by sitelinks", ranked([...top, ...byItem.values()], { schooler: top.length, rare: 400 })];
   },
+  async SWIMMERS() {
+    return ["Wikidata: swimmers (occupation Q10843402), top 3000 by sitelinks", ranked(await people("Q10843402", 3000, 3))];
+  },
+  // ── LoL esports (Leaguepedia) ──
+  ...Object.fromEntries(["Top", "Jungle", "Mid", "Bot", "Support"].map((role) => [`T1_${role.toUpperCase()}`,
+    async () => [`Leaguepedia: every ${role} player in T1/SKT pro games, by games played`, await lolPlayers(T1, role)]])),
+  async TSM_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for TSM, by games", await lolPlayers(["TSM", "Team SoloMid"])]; },
+  async GENG_PLAYERS() { return ["Leaguepedia: Gen.G and its Samsung/KSV names, by games", await lolPlayers(["Gen.G", "Samsung Galaxy", "Samsung White", "Samsung Blue", "Samsung Ozone", "KSV eSports", "KSV"])]; },
+  async FNATIC_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for Fnatic, by games", await lolPlayers(["Fnatic"])]; },
+  async C9_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for Cloud9, by games", await lolPlayers(["Cloud9"])]; },
+  async G2_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for G2 (and Gamers2), by games", await lolPlayers(["G2 Esports", "Gamers2"])]; },
   async OTTAWA_NEIGHBOURHOODS() {
     const t = await wikitext("List of neighbourhoods in Ottawa");
     const list = bullets(between(t, "==Old City of Ottawa==", "==See also")).map((e) => ({ ...e, name: e.name.replace(/,\s*Ontario$/, "") }));
@@ -260,11 +357,14 @@ const SOURCES = {
     return ["Wikipedia: List of Formula One constructors", await tiered(rows)];
   },
   async F1_CIRCUITS() {
-    const t = await wikitext("List of Formula One circuits");
-    const table = between(t, "{| class=\"wikitable sortable", "|}");
-    const rows = table.split(/\n\|-/).slice(1).map((r) => link(r.split("\n").find((l) => /^[|!]/.test(l) && LINK.test(l)))).filter(Boolean)
-      .filter((c) => !/Grand Prix$/.test(c.title));
-    return ["Wikipedia: List of Formula One circuits", await tiered(withAliases(rows, coreName))];
+    // Jolpica (the Ergast F1 database): every circuit F1 has raced on. City/area names ("Sochi", "Monza") are aliases.
+    const d = await get("https://api.jolpi.ca/ergast/f1/circuits/?limit=200");
+    const rows = d.MRData.CircuitTable.Circuits.map((c) => ({
+      title: decodeURIComponent(c.url.split("/wiki/")[1] ?? c.circuitName).replace(/_/g, " "),
+      name: c.circuitName,
+      aliases: [c.Location.locality, ...coreName(c.circuitName)],
+    }));
+    return [`Jolpica F1 API: all ${rows.length} circuits, ranked by Wikipedia views`, await tiered(rows)];
   },
   // ── geography & Canada ──
   // Country lists hardly ever change, so they live here (restcountries' free API was retired in 2026). Popularity still comes from Wikipedia.

@@ -24,20 +24,25 @@ export interface Outcome {
   message: string;
 }
 
-/** Comparison key: case, accents, punctuation, spaces and a leading article don't matter. */
-export const key = (s: string) =>
+/** Normalised words: case, accents, punctuation and a leading article don't matter. */
+const norm = (s: string) =>
   s
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
     .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/ł/g, "l")
+    .replace(/ß/g, "ss")
+    .replace(/đ/g, "d")
     .replace(/&/g, " and ")
     .replace(/\+/g, " plus ")
     .replace(/#/g, " sharp ")
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
-    .replace(/^(the|a|an) /, "")
-    .replace(/ /g, "");
+    .replace(/^(the|a|an) /, "");
+/** Comparison key: like norm(), and spaces don't matter either. */
+export const key = (s: string) => norm(s).replace(/ /g, "");
 
 /** Edit distance where swapping two neighbouring letters counts as one typo. */
 export function distance(a: string, b: string): number {
@@ -55,14 +60,14 @@ export function distance(a: string, b: string): number {
 /** Typos forgiven, by length of the real answer. Short answers ("Asa", "Go", "C") must be exact. */
 const allowedTypos = (n: number) => (n < 4 ? 0 : n < 7 ? 1 : n < 12 ? 2 : 3);
 
-type Candidate = { k: string; a: Answer; slack: number };
+type Candidate = { k: string; w: string[]; a: Answer; slack: number };
 const cache = new WeakMap<Prompt, Candidate[]>();
 
 /** Every accepted spelling: hand-written answers first, then the big `alsoValid` list (minus anything already covered). */
 function candidates(p: Prompt): Candidate[] {
   let list = cache.get(p);
   if (list) return list;
-  list = p.answers.flatMap((a) => [a.text, ...(a.aliases ?? [])].map((s) => ({ k: key(s), a, slack: 0 })));
+  list = p.answers.flatMap((a) => [a.text, ...(a.aliases ?? [])].map((s) => ({ k: key(s), w: norm(s).split(" "), a, slack: 0 })));
   const seen = new Set(list.map((c) => c.k));
   const byKey = new Map(list.map((c) => [c.k, c.a]));
   const { aliases = {}, ...generated } = p.alsoValid ?? {};
@@ -74,7 +79,7 @@ function candidates(p: Prompt): Candidate[] {
       const a = { text, tier, points: TIERS[tier].points };
       byKey.set(k, a);
       // Long lists get one less typo, so random words don't land on obscure entries.
-      list.push({ k, a, slack: 1 });
+      list.push({ k, w: norm(text).split(" "), a, slack: 1 });
     }
   // Short forms ("Bruins") count as their full answer ("Boston Bruins"), even when that answer is hand-tiered.
   for (const [alias, full] of Object.entries(aliases)) {
@@ -82,7 +87,7 @@ function candidates(p: Prompt): Candidate[] {
     const a = byKey.get(key(full));
     if (!k || !a || seen.has(k)) continue;
     seen.add(k);
-    list.push({ k, a, slack: 1 });
+    list.push({ k, w: norm(alias).split(" "), a, slack: 1 });
   }
   cache.set(p, list);
   return list;
@@ -104,6 +109,26 @@ export function findAnswer(p: Prompt, k: string): Answer | undefined {
   return best;
 }
 
+/**
+ * Part of a listed name counts when it's at least half of it: "Bronze Dragon" → "Adult Bronze Dragon",
+ * "Tarantino" → "Quentin Tarantino". Never just a number away ("Set" ≠ "Set 13"). Shortest, then commonest, wins.
+ */
+export function partialAnswer(p: Prompt, input: string): Answer | undefined {
+  const iw = norm(input).split(" ");
+  const ik = iw.join("");
+  if (ik.length < 4) return undefined;
+  let best: Candidate | undefined;
+  for (const c of candidates(p)) {
+    if (c.w.length <= iw.length || ik.length * 2 < c.k.length) continue;
+    const at = c.w.findIndex((_, i) => iw.every((x, j) => c.w[i + j] === x));
+    if (at < 0) continue;
+    const rest = [...c.w.slice(0, at), ...c.w.slice(at + iw.length)];
+    if (rest.some((x) => /\d/.test(x))) continue;
+    if (!best || c.k.length < best.k.length || (c.k.length === best.k.length && c.a.points < best.a.points)) best = c;
+  }
+  return best?.a;
+}
+
 const line = (lines: string[], a = "") => lines[Math.floor(Math.random() * lines.length)].replaceAll("{a}", a);
 
 function outcome(p: Prompt, input: string, tier: Tier, message: string, matched?: string): Outcome {
@@ -117,15 +142,14 @@ export function judge(p: Prompt, raw: string): Outcome {
   const input = raw.trim();
   if (!input) return timeoutOutcome(p);
   const k = key(input);
-  const a = findAnswer(p, k);
+  const a = findAnswer(p, k) ?? partialAnswer(p, input);
   if (a) {
     const lines = a.tier === "miss" ? ROASTS.wrong : ROASTS[a.tier];
     return outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text);
   }
   if (k === "asa" || k === "enamiasa") return outcome(p, input, "miss", line(ROASTS.asa));
-  if (p.closed) return outcome(p, input, "miss", line(ROASTS.wrong, input));
-  // ponytail: open prompts trust Matt. Anything off-list counts as Plankton (spec: never punish a gap in our list).
-  return outcome(p, input, "plankton", line(ROASTS.unlisted));
+  // Like Krillion: not on the list = no goal. (Gaps get fixed by growing the lists, not by trusting any input.)
+  return outcome(p, input, "miss", line(ROASTS.wrong, input));
 }
 
 export const total = (os: Outcome[]) => os.reduce((s, o) => s + o.points, 0);
