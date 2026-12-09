@@ -10,7 +10,7 @@ npm run dev            # dev server (--host, so it's reachable from a phone)
 npm run edit           # prompt editor (editor.html): click-edit prompts/answers, saves into prompts.ts + runs tests
 npm test               # validates the whole prompt bank + scoring (node --test, Node ≥ 22.18 for native TS)
 npm run build          # test → tsc --noEmit → vite build. Must stay green.
-npm run data           # rebuild src/data/rosters.ts from Wikipedia/Riot/etc. (~5 min, cached 24h in node_modules/.cache)
+npm run data           # rebuild src/data/rosters.ts from NHL/MLB/Jolpica/Leaguepedia/Wikidata/Riot/etc. (~10 min, cached 24h)
 node scripts/build-data.mjs NHL_TEAMS   # dry-run one list: prints tiers, writes nothing
 ```
 
@@ -26,7 +26,13 @@ node scripts/build-data.mjs NHL_TEAMS   # dry-run one list: prints tiers, writes
 - Matt: Ottawa; weak at English (short, simple prompts); doesn't read books; OK at geography. **No in-game cosmetics** (skins etc).
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
-- Prefer complete lists from real sources + `closed: true` (wrong answer = clear Miss) over hoping a hand list is big enough.
+- **Judging is Krillion-style: anything not on the list is a Miss, on every prompt** (`closed` no longer changes scoring).
+  So every list must be COMPLETE: thousands of answers for big categories, plus aliases (real names, nicknames, handles).
+  Part of a listed name counts if it's ≥ half of it ("Bronze Dragon" → "Adult Bronze Dragon"), never just a number away.
+- **Sources: purpose-built databases first, Wikipedia last** (James's rule). NHL stats API (Sens, by games played), MLB
+  Stats API (Jays), Jolpica (F1), Leaguepedia Cargo (LoL esports: teams, roles, games played), Wikidata SPARQL (people:
+  streamers, swimmers; sitelinks = familiarity), Riot Data Dragon, Open5e. Leaguepedia/MediaWiki rate-limit with HTTP 200
+  + {error}: build-data retries and never caches those.
 - Rarity (Krillion's method, reverse-engineered: it ranks by IMDb votes / Goodreads / Linguabase familiarity, then
   calibrates with player data). We use Wikipedia page views. The data never assigns Plankton (views measure general fame,
   e.g. hockey players with famous spouses); Plankton answers are hand-picked in prompts.ts.

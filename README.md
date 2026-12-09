@@ -89,7 +89,7 @@ node scripts/build-data.mjs NHL_TEAMS     # dry run of one list: prints the tier
 
 A big list plugs into a prompt with `alsoValid: SENATORS_PLAYERS`. Every name in it scores its generated tier, unless you've hand-tiered it in `answers`, which always wins. When a new champion or hero comes out, re-run `npm run data`.
 
-Truly open-ended prompts (egg methods, wall decor, hacks, landmarks, streamers, AI terms) stay open. Anything off-list there still gets the friendly Empty Netter.
+Big categories use big databases instead: Leaguepedia (every pro by team and role, ranked by games played), the NHL and MLB stats APIs (every Senator and Blue Jay, by games played), Jolpica (every F1 circuit), Wikidata (2,600 streamers, 3,000 swimmers).
 
 **No in-game cosmetics** (skins and the like). Matt doesn't care about them.
 
@@ -99,7 +99,7 @@ How matching works:
 - Answers of 3 letters or fewer must be exact, and so must anything with a number in it, so "Set 3" never turns into "Set 13".
 - Names that come only from a big list get one fewer typo, so random words don't land on obscure entries.
 - Add `aliases` for nicknames and surnames, e.g. `"Checo"` or `"Verstappen"`.
-- Off-list answers count as an **Empty Netter** with a "we didn't have that one" message. On `closed: true` prompts they're a **Miss** instead.
+- Off-list answers are a **Miss**, like in Krillion: the lists are meant to be complete (thousands of answers where needed). Part of a listed name counts if it's at least half of it ("Bronze Dragon" → "Adult Bronze Dragon").
 - A `tier: "miss"` answer is a known-wrong **trap** (e.g. Salt → "Salt is a rock, Matt"). Give it a `note`.
 
 To change a fun fact or a roast, edit the text in the same file. The generic roast lines live in `ROASTS` near the top.

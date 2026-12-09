@@ -52,7 +52,7 @@ import {
   AESPA_SONGS, AI_TERMS, BLUE_JAYS_PLAYERS, CANADA_PMS, CANADA_PROVINCES, COUNTRIES_AFRICA, COUNTRIES_ASIA, COUNTRIES_EUROPE,
   COUNTRIES_SOUTH_AMERICA, DEADLOCK_HEROES, F1_CIRCUITS, F1_CONSTRUCTORS, F1_GP_WINNERS, KPOP_GIRL_GROUPS, LEAGUE_CHAMPIONS,
   LEAGUE_ITEMS_WITH_S, LINUX_DISTROS, MLB_TEAMS, NBA_TEAMS, NFL_TEAMS, NHL_TEAMS, OTTAWA_NEIGHBOURHOODS, OVERWATCH_HEROES,
-  PASTA_SHAPES, PROGRAMMING_LANGUAGES, SENATORS_PLAYERS, SPICES_AND_HERBS, TWITCH_STREAMERS, SWIMMERS, T1_TOP, T1_JUNGLE, T1_MID, T1_BOT, T1_SUPPORT, TSM_PLAYERS, G2_PLAYERS, FNATIC_PLAYERS, GENG_PLAYERS, CANADIAN_CITIES, DESTINY_EXOTICS,
+  PASTA_SHAPES, PROGRAMMING_LANGUAGES, SENATORS_PLAYERS, SPICES_AND_HERBS, TWITCH_STREAMERS, SWIMMERS, T1_TOP, T1_JUNGLE, T1_MID, T1_BOT, T1_SUPPORT, TSM_PLAYERS, G2_PLAYERS, FNATIC_PLAYERS, GENG_PLAYERS, C9_PLAYERS, CANADIAN_CITIES, DESTINY_EXOTICS,
   DND_MONSTERS, DND_SPELLS, HEARTHSTONE_SETS, JAPANESE_DISHES, KITCHEN_UTENSILS, KOREAN_DISHES, US_STATES,
 } from "./rosters.ts";
 
@@ -5451,6 +5451,24 @@ export const PROMPTS: Prompt[] = [
       { text: "Elite Tauren Chieftain", aliases: ["ETC"], tier: "deep-cut", points: 85 },
       { text: "Gelbin Mekkatorque", aliases: ["Gelbin", "Mekkatorque"], tier: "one-in-a-krillion", points: 100,
         funFact: "Gelbin Mekkatorque's Battlecry summons an \"AWESOME invention\". His flavor text says he turns things into chickens \"WAY less than he used to\"." },
+    ],
+  },
+
+  {
+    id: "c9-player",
+    category: "LoL Esports",
+    prompt: "Name a Cloud9 League player, ever",
+    hint: "Any role, any year.",
+    closed: true, // Leaguepedia: everyone who played a pro game for Cloud9, ranked by games played
+    alsoValid: C9_PLAYERS,
+    answers: [
+      { text: "Sneaky", tier: "plankton", points: 10 },
+      { text: "Jensen", tier: "schooler", points: 30 },
+      { text: "Meteos", tier: "schooler", points: 30 },
+      { text: "Blaber", tier: "schooler", points: 30 },
+      { text: "Hai", tier: "rare", points: 60, note: "Hai played mid, then jungle, then support for C9. Snipe." },
+      { text: "Incarnati0n", aliases: ["Incarnation"], tier: "one-in-a-krillion", points: 100,
+        funFact: "Incarnati0n IS Jensen. He played 40 games for C9 under that name in 2015, then switched to Jensen." },
     ],
   },
 
