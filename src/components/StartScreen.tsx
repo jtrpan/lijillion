@@ -96,12 +96,16 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
           <li>Unlimited is practice. Play forever, streak stays safe.</li>
           <li>Shootout: pass the phone. Repeat an answer, say a wrong one or run out of time and the goalie stops you.</li>
         </ul>
-        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <p className="mt-4 font-black">The goal ladder (worst to best)</p>
+        <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {LEGEND.map((t) => (
-            <li key={t} className="flex items-center gap-2 text-sm">
-              <span aria-hidden>{TIERS[t].square}</span>
-              <TierBadge tier={t} />
-              <span className="text-ink/70 tabular-nums">{TIERS[t].points} pts</span>
+            <li key={t} className="text-sm">
+              <span className="flex items-center gap-2">
+                <span aria-hidden>{TIERS[t].square}</span>
+                <TierBadge tier={t} />
+                <span className="text-ink/70 tabular-nums">{TIERS[t].points} pts</span>
+              </span>
+              <span className="mt-0.5 block pl-7 text-ink/65">{TIERS[t].means}</span>
             </li>
           ))}
         </ul>

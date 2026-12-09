@@ -12,7 +12,7 @@ export function Archive({ dives, today, onPick, onBack }: { dives: Dives; today:
     <div className="space-y-4">
       <h2 className="text-3xl font-black">🗓️ Archive</h2>
       {days.length === 0 ? (
-        <p className="text-ink/80">No past dives yet. Dive #1 is {prettyDate(LAUNCH_DATE)}.</p>
+        <p className="text-ink/80">No past games yet. Game #1 is {prettyDate(LAUNCH_DATE)}.</p>
       ) : (
         <ul className="space-y-2">
           {days.map((k) => {

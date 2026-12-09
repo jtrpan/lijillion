@@ -4,14 +4,14 @@ export const SECONDS = 25;
 export const MAX_POINTS = 700;
 
 /** Hockey night: every answer is a shot, rarer answers are prettier goals. Tier ids are the old ocean names (saved games use them). */
-export const TIERS: Record<Tier, { label: string; points: number; square: string; icon: string }> = {
-  miss: { label: "Off the Post", points: 0, square: "⬛", icon: "🔔" },
-  plankton: { label: "Empty Netter", points: 10, square: "⬜", icon: "🥅" },
-  "too-clever": { label: "Spin-o-rama", points: 15, square: "🟫", icon: "🌀" },
-  schooler: { label: "Wrister", points: 30, square: "🟩", icon: "🏒" },
-  rare: { label: "Snipe", points: 60, square: "🟦", icon: "🎯" },
-  "deep-cut": { label: "Bar Down", points: 85, square: "🟪", icon: "💥" },
-  "one-in-a-krillion": { label: "The Michigan", points: 100, square: "🟨", icon: "🚨" },
+export const TIERS: Record<Tier, { label: string; points: number; square: string; icon: string; means: string }> = {
+  miss: { label: "Off the Post", points: 0, square: "⬛", icon: "🔔", means: "wrong, or not on the list" },
+  plankton: { label: "Empty Netter", points: 10, square: "⬜", icon: "🥅", means: "the answer everyone gives (easy goal into an empty net)" },
+  "too-clever": { label: "Spin-o-rama", points: 15, square: "🟫", icon: "🌀", means: "the \"clever\" pick everyone thinks of (a flashy spin move)" },
+  schooler: { label: "Wrister", points: 30, square: "🟩", icon: "🏒", means: "a common answer (an ordinary wrist shot)" },
+  rare: { label: "Snipe", points: 60, square: "🟦", icon: "🎯", means: "a rare answer (a precise shot into a corner)" },
+  "deep-cut": { label: "Bar Down", points: 85, square: "🟪", icon: "💥", means: "very rare (in off the crossbar)" },
+  "one-in-a-krillion": { label: "The Michigan", points: 100, square: "🟨", icon: "🚨", means: "the one secret best answer (a lacrosse-style goal from behind the net, hockey's rarest)" },
 };
 
 export interface Outcome {
