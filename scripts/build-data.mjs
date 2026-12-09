@@ -196,6 +196,8 @@ const lastWords = (n) => {
 const surname = (n) => [n.replace(/,?\s+(Jr\.?|Sr\.?|II|III|IV)$/, "").split(" ").at(-1)];
 const GENERIC = /\b(Circuit|Circuito|International|Internacional|Internazionale|Nazionale|Autodromo|Autódromo|Autodrome|Street|Racing|Course|Speedway|Raceway|Motor|Park|Grand Prix|Strip|de|di|del|do|of|the)\b/g;
 const coreName = (n) => [n.replace(GENERIC, "").replace(/\s+/g, " ").trim()];
+const F1_YEARS = () => Array.from({ length: new Date().getFullYear() - 2018 }, (_, i) => 2019 + i);
+const aliasMap = (entries) => Object.fromEntries(entries.flatMap((e) => e.aliases.map((al) => [al, e.name])));
 const flat = (tier, names) => ({ [tier]: [...new Set(names.filter(Boolean))] });
 
 // ── sources ──────────────────────────────────────────────────────────────────
@@ -347,24 +349,40 @@ const SOURCES = {
       "New Orleans Saints", "New York Giants", "New York Jets", "Philadelphia Eagles", "Pittsburgh Steelers", "San Francisco 49ers", "Seattle Seahawks", "Tampa Bay Buccaneers",
       "Tennessee Titans", "Washington Commanders"]), lastWords))];
   },
+  // F1 from 2019 on only (Matt knows the Drive to Survive era). Jolpica = the Ergast F1 database. Tiers come from the data.
   async F1_GP_WINNERS() {
-    const t = between(await wikitext("List of Formula One Grand Prix winners"), "==By driver==", "==By nationality==");
-    const drivers = [...t.matchAll(/\{\{sortname\|([^|}]+)\|([^|}]+)(?:\|([^|}]*))?/g)].map(([, first, last, target]) => ({ title: target?.trim() || `${first} ${last}`, name: `${first} ${last}` }));
-    return ["Wikipedia: List of Formula One Grand Prix winners", await tiered(withAliases(drivers, surname))];
+    const wins = new Map();
+    for (const y of F1_YEARS()) for (const r of (await get(`https://api.jolpi.ca/ergast/f1/${y}/results/1/?limit=100`)).MRData.RaceTable.Races) {
+      const d = r.Results[0].Driver, name = `${d.givenName} ${d.familyName}`;
+      wins.set(name, (wins.get(name) ?? 0) + 1);
+    }
+    const tiers = { schooler: [], rare: [], "deep-cut": [] };
+    for (const [name, n] of wins) tiers[n >= 10 ? "schooler" : n >= 3 ? "rare" : "deep-cut"].push(name);
+    return [`Jolpica F1 API: every Grand Prix winner since ${F1_YEARS()[0]}, by wins`, { ...tiers, aliases: aliasMap(withAliases([...wins.keys()].map((name) => ({ name })), surname)) }];
   },
   async F1_CONSTRUCTORS() {
-    const rows = (await wikitext("List of Formula One constructors")).split("\n").filter((l) => /^\|\s*align="?left"?\s*\|/.test(l)).map(link).filter(Boolean);
-    return ["Wikipedia: List of Formula One constructors", await tiered(rows)];
+    const seasons = new Map(), years = F1_YEARS();
+    for (const y of years) for (const c of (await get(`https://api.jolpi.ca/ergast/f1/${y}/constructors/?limit=100`)).MRData.ConstructorTable.Constructors)
+      seasons.set(c.name, [...(seasons.get(c.name) ?? []), y]);
+    const last = Math.max(...[...seasons.values()].flat());
+    const tiers = { schooler: [], rare: [] }; // still racing = Wrister; an old name (Toro Rosso, Racing Point) = Snipe
+    for (const [name, ys] of seasons) tiers[ys.includes(last) ? "schooler" : "rare"].push(name);
+    const aliases = {};
+    for (const name of seasons.keys()) for (const al of coreName(name)) if (al !== name && al.length * 2 >= name.length) aliases[al] = name; // not "Point"
+    return [`Jolpica F1 API: every F1 team since ${years[0]}`, { ...tiers, aliases }];
   },
   async F1_CIRCUITS() {
-    // Jolpica (the Ergast F1 database): every circuit F1 has raced on. City/area names ("Sochi", "Monza") are aliases.
-    const d = await get("https://api.jolpi.ca/ergast/f1/circuits/?limit=200");
-    const rows = d.MRData.CircuitTable.Circuits.map((c) => ({
-      title: decodeURIComponent(c.url.split("/wiki/")[1] ?? c.circuitName).replace(/_/g, " "),
-      name: c.circuitName,
-      aliases: [c.Location.locality, ...coreName(c.circuitName)],
-    }));
-    return [`Jolpica F1 API: all ${rows.length} circuits, ranked by Wikipedia views`, await tiered(rows)];
+    // City/area names ("Sochi", "Monza") are aliases. Tier by how many races the track held since 2019.
+    const races = new Map(), info = new Map();
+    for (const y of F1_YEARS()) for (const r of (await get(`https://api.jolpi.ca/ergast/f1/${y}/races/?limit=100`)).MRData.RaceTable.Races) {
+      races.set(r.Circuit.circuitName, (races.get(r.Circuit.circuitName) ?? 0) + 1); info.set(r.Circuit.circuitName, r.Circuit);
+    }
+    const tiers = { schooler: [], rare: [], "deep-cut": [] }, aliases = {};
+    for (const [name, n] of races) {
+      tiers[n >= 6 ? "schooler" : n >= 2 ? "rare" : "deep-cut"].push(name);
+      for (const al of [info.get(name).Location.locality, ...coreName(name)]) if (al && al !== name) aliases[al] = name;
+    }
+    return [`Jolpica F1 API: every circuit raced since ${F1_YEARS()[0]}, by races held`, { ...tiers, aliases }];
   },
   // ── geography & Canada ──
   // Country lists hardly ever change, so they live here (restcountries' free API was retired in 2026). Popularity still comes from Wikipedia.
