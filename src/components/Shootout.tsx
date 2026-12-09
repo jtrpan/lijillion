@@ -123,7 +123,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
             + Add player
           </button>
           <button className={`${BTN_PRIMARY} sm:col-span-2`} disabled={names.filter((n) => n.trim()).length < 2} onClick={start}>
-            Start the party
+            Start the shootout
           </button>
         </div>
         <button className={BTN_GHOST} onClick={onExit}>
@@ -178,7 +178,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
             Next round
           </button>
           <button className={BTN_GHOST} onClick={() => setStage("final")}>
-            End the party
+            End the shootout
           </button>
         </div>
       </div>
