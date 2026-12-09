@@ -436,11 +436,22 @@ const SOURCES = {
     return ["the 50 US states, ranked by Wikipedia views", await tiered(csv.split(",").map((x) => { const [title, name = title] = x.split("="); return { title, name }; }))];
   },
   async CANADIAN_CITIES() {
-    const PROV = new Set(["Ontario", "Quebec", "Alberta", "British Columbia", "Manitoba", "Saskatchewan", "Nova Scotia", "New Brunswick", "Newfoundland and Labrador", "Prince Edward Island", "Yukon", "Northwest Territories", "Nunavut"]);
-    const cities = firstCells(await wikitext("List of the 100 largest municipalities in Canada by population")).filter((c) => !PROV.has(c.name) && /^[A-Z]/.test(c.name))
-      .map((c) => ({ ...c, name: c.name.replace(/,\s*(Ontario|Quebec|Alberta|British Columbia|Manitoba|Saskatchewan|Nova Scotia|New Brunswick|Newfoundland and Labrador)$/, "") }));
-    return ["Wikipedia: 100 largest municipalities in Canada", await tiered(cities)];
+    // Wikidata: every Canadian municipality with 5,000+ people (not regions/counties), biggest first.
+    const rows = await sparql(`SELECT ?l (MAX(?pop) AS ?p) WHERE { ?c wdt:P17 wd:Q16; wdt:P31/wdt:P279* wd:Q15284; wdt:P1082 ?pop;
+      rdfs:label ?l. FILTER(LANG(?l) = "en" && ?pop >= 5000) } GROUP BY ?l ORDER BY DESC(?p)`);
+    const names = rows.map((r) => r.l.replace(/^(City|Town|Township|Municipality|Village) of /, "").replace(/,.*$/, ""))
+      .filter((n) => !/Regional|District|County|Region|United Counties|Division/.test(n));
+    return [`Wikidata: ${names.length} Canadian municipalities with 5,000+ people, biggest first`, ranked(names.map((name) => ({ name })), { schooler: 25, rare: 100 })];
   },
+  // ponytail: Wikipedia food tables (burgers, dim sum, Thai, Vietnamese) parse too noisily; those stay hand lists.
+  async HOCKEY_TERMS() {
+    const t = await wikitext("Glossary of ice hockey terms");
+    const names = [...t.matchAll(/\{\{term\|(?:1=)?(.+?)\}\}/g)]
+      .map((m) => noParen(m[1].split("|content=")[0].replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, "$1").replace(/[\[\]]/g, "")).trim());
+    return ["Wikipedia: Glossary of ice hockey terms", flat("schooler", names)];
+  },
+
+
 };
 
 // ── main ─────────────────────────────────────────────────────────────────────
