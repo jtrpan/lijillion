@@ -105,7 +105,7 @@ export const DAILY_DIVES: Record<string, string[]> = {
     "dnd-class",
     "ottawa-landmark",
     "lol-yordle",
-    "japanese-idol",
+    "sens-captain", // hockey night + the jerseys: the first game gets a Sens prompt
   ],
 };
 
