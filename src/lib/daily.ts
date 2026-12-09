@@ -49,7 +49,7 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 
 /** Broad themes, so a dive isn't five sports prompts. Categories not listed here are their own theme. */
 const THEME: Record<string, string> = {
-  F1: "sports", Senators: "sports", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
+  F1: "sports", Senators: "sports", Swimming: "sports", Golf: "sports", Food: "food", Cooking: "food", "Asian Food": "food", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
   BABYMONSTER: "kpop", aespa: "kpop", "K-pop": "kpop",
   "League of Legends": "games", "LoL Esports": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
   Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "games",
