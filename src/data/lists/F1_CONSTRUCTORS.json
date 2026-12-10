@@ -1,0 +1,30 @@
+{
+ "name": "F1_CONSTRUCTORS",
+ "source": "Jolpica F1 API: every F1 team since 2019",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "tiers": {
+  "schooler": [
+   "Ferrari",
+   "Haas F1 Team",
+   "McLaren",
+   "Mercedes",
+   "Red Bull",
+   "Williams",
+   "Alpine F1 Team",
+   "Aston Martin",
+   "RB F1 Team",
+   "Audi",
+   "Cadillac F1 Team"
+  ],
+  "rare": [
+   "Alfa Romeo",
+   "Racing Point",
+   "Renault",
+   "Toro Rosso",
+   "AlphaTauri",
+   "Sauber"
+  ]
+ },
+ "aliases": {}
+}

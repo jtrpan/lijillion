@@ -1,8 +1,8 @@
 /* =============================================================================
  *  MATTILLION: THE PROMPT BANK
- *  This is the ONLY file you need to edit to add prompts, answers or fun facts.
- *  `npm test` (also run by `npm run build`) checks everything below and fails
- *  with a plain-English message if something's off.
+ *  This is the ONLY file you need to edit to add prompts, answers or fun facts
+ *  (or use `npm run edit`). `npm test` (also run by `npm run build`) checks
+ *  everything below and fails with a plain-English message if something's off.
  * =============================================================================
  *
  *  SCHEMA: one prompt looks like this:
@@ -12,12 +12,13 @@
  *    category: "BABYMONSTER",           // shown as a chip above the prompt
  *    prompt: "Name a BABYMONSTER member who isn't Asa",
  *    hint: "7 members. Asa doesn't count.",        // optional, small text
- *    closed: true,                      // optional: list is COMPLETE, so any
- *                                       // other answer is a Miss. Leave it off
- *                                       // and unknown answers score Plankton.
- *    alsoValid: SENATORS_PLAYERS,       // optional: a big tiered list from
- *                                       // rosters.ts (built by `npm run data`).
- *                                       // Hand answers below always win.
+ *    rules: "The 7 members as of 2026. Asa is a trap (Miss).",  // optional: exactly what counts
+ *    sources: ["YG Entertainment profile"],          // optional: where the answers come from
+ *    alsoValid: "SENATORS_PLAYERS",     // optional: a big generated list, by name
+ *                                       // (src/data/lists/<NAME>.json, built by `npm run data`).
+ *                                       // Hand answers below always win over it.
+ *    listAliases: { Storm: "Erik Brannstrom" },     // optional: extra nicknames for list entries
+ *    nouns: true,                       // optional: answers are common nouns, so "apples" = "apple"
  *    answers: [
  *      { text: "Ruka", aliases: ["Kawai Ruka"], tier: "schooler", points: 30 },
  *      { text: "Chiquita", tier: "one-in-a-krillion", points: 100,
@@ -25,9 +26,12 @@
  *    ],
  *  }
  *
+ *  Like Krillion, ANY answer that isn't on the prompt's list is a Miss, so lists must be complete.
+ *
  *  ANSWER FIELDS
  *    text      what we show. Matching ignores case, accents, spaces,
- *              punctuation, a leading "The", and forgives small typos.
+ *              punctuation and a leading "The"; number words = digits; small typos
+ *              are forgiven (but a corrected typo can't score above a Snipe).
  *    aliases   other accepted spellings / names (optional)
  *    tier + points  MUST match this table:
  *        "miss" 0 (a known WRONG answer, e.g. a trap; use `note` to roast)
@@ -42,24 +46,20 @@
  *
  *  RULES (checked by `npm test`): every prompt needs at least 6 non-miss
  *  answers, at least 4 different tiers, and exactly one "one-in-a-krillion"
- *  answer with a funFact.
+ *  answer with a funFact. No two answers/aliases may collide.
  *
  *  NO in-game cosmetics (skins, emotes...). Matt doesn't care about them.
- *  Prefer `closed: true` + a complete list over hoping the list is big enough.
  * ===========================================================================*/
-
-import {
-  AESPA_SONGS, AI_TERMS, BLUE_JAYS_PLAYERS, CANADA_PMS, CANADA_PROVINCES, COUNTRIES_AFRICA, COUNTRIES_ASIA, COUNTRIES_EUROPE,
-  COUNTRIES_SOUTH_AMERICA, DEADLOCK_HEROES, F1_CIRCUITS, F1_CONSTRUCTORS, F1_GP_WINNERS, KPOP_GIRL_GROUPS, LEAGUE_CHAMPIONS,
-  LEAGUE_ITEMS_WITH_S, LINUX_DISTROS, MLB_TEAMS, NBA_TEAMS, NFL_TEAMS, NHL_TEAMS, OTTAWA_NEIGHBOURHOODS, OVERWATCH_HEROES,
-  PASTA_SHAPES, PROGRAMMING_LANGUAGES, SENATORS_PLAYERS, SPICES_AND_HERBS, TWITCH_STREAMERS, SWIMMERS, T1_TOP, T1_JUNGLE, T1_MID, T1_BOT, T1_SUPPORT, TSM_PLAYERS, G2_PLAYERS, FNATIC_PLAYERS, GENG_PLAYERS, C9_PLAYERS, HOCKEY_TERMS, CANADIAN_CITIES, DESTINY_EXOTICS,
-  DND_MONSTERS, DND_SPELLS, HEARTHSTONE_SETS, JAPANESE_DISHES, KITCHEN_UTENSILS, KOREAN_DISHES, US_STATES,
-} from "./rosters.ts";
 
 export type Tier = "miss" | "plankton" | "too-clever" | "schooler" | "rare" | "deep-cut" | "one-in-a-krillion";
 
-/** Names grouped by tier, e.g. { plankton: ["Lewis Hamilton"], "deep-cut": [...] }. */
-export type Tiered = Partial<Record<Tier, string[]>> & { aliases?: Record<string, string> };
+/** Names grouped by tier, e.g. { plankton: ["Lewis Hamilton"], "deep-cut": [...] }, plus short forms → full name. */
+export type Tiered = Partial<Record<Tier, string[]>> & {
+  aliases?: Record<string, string>;
+  /** "nicknames": the short forms are real names ("Stars", "UK"). Default "surnames": a short form that's a common
+   *  word ("Paul", "House") only counts for a famous entry, so typing a random word can't land on an obscure player. */
+  shortForms?: "nicknames" | "surnames";
+};
 
 export interface Answer {
   text: string;
@@ -76,9 +76,16 @@ export interface Prompt {
   prompt: string;
   answers: Answer[];
   hint?: string;
-  closed?: boolean;
-  /** A big generated list (rosters.ts). Every name in it counts at its tier unless hand-listed in `answers`. */
-  alsoValid?: Tiered;
+  /** Exactly what counts and what doesn't (for whoever edits the list). */
+  rules?: string;
+  /** Where the answers and facts come from. */
+  sources?: string[];
+  /** Name of a generated list (src/data/lists/<NAME>.json). Every name in it counts at its tier unless hand-listed in `answers`. */
+  alsoValid?: string;
+  /** Extra short forms for entries of the generated list, e.g. { GP: "Gangplank" }. */
+  listAliases?: Record<string, string>;
+  /** Answers are common nouns: plural and singular both count. */
+  nouns?: boolean;
   /** TODO prompts for James. `npm test` prints a reminder while any remain. Delete the line once it's real. */
   placeholder?: boolean;
 }
@@ -150,7 +157,6 @@ export const PROMPTS: Prompt[] = [
     category: "BABYMONSTER",
     prompt: "Name a BABYMONSTER member who isn't Asa",
     hint: "7 members. Asa doesn't count.",
-    closed: true,
     answers: [
       { text: "Ahyeon", aliases: ["Ahyun", "Jung Ahyeon"], tier: "plankton", points: 10,
         note: "Ahyeon. Charlie Puth wrote them a whole song after her cover went viral. Still: Empty Netter." },
@@ -168,7 +174,7 @@ export const PROMPTS: Prompt[] = [
     category: "BABYMONSTER",
     prompt: "Name a BABYMONSTER song",
     hint: "Singles, b-sides, Japanese tracks, all count.",
-    closed: true, // every song on Wikipedia's discography, through "Deserve" (Oct 2026)
+    sources: ["every song on Wikipedia's discography, through \"Deserve\" (Oct 2026)"],
     answers: [
       { text: "Sheesh", tier: "plankton", points: 10 },
       { text: "Drip", tier: "plankton", points: 10 },
@@ -206,8 +212,7 @@ export const PROMPTS: Prompt[] = [
     category: "aespa",
     prompt: "Name an aespa song",
     hint: "Title tracks, b-sides, solos, English or Japanese.",
-    closed: true,
-    alsoValid: AESPA_SONGS,
+    alsoValid: "AESPA_SONGS",
     answers: [
       { text: "Up", tier: "rare", points: 60, note: "Up, Karina's solo. Of course you know it. Snipe." },
       { text: "Spark", tier: "rare", points: 60, note: "Spark, Winter's solo. Snipe." },
@@ -304,7 +309,7 @@ export const PROMPTS: Prompt[] = [
     category: "League of Legends",
     prompt: "Name a yordle champion in League",
     hint: "Small, furry, chaotic. Bandle City energy.",
-    closed: true, // the League wiki's full list of yordle champions
+    sources: ["the League wiki's full list of yordle champions"],
     answers: [
       { text: "Amumu", tier: "deep-cut", points: 85, note: "Amumu. Yes, the sad mummy is officially a yordle. Bar Down." },
       { text: "Teemo", tier: "plankton", points: 10, note: "Teemo. Everyone's first yordle and everyone's least favourite. Empty Netter." },
@@ -330,7 +335,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a League item with 's in its name",
     hint: "Like the 's in Zhonya's. Old removed items count too.",
     // Every current item comes from Riot's own data (rosters.ts), plus the removed ones listed below.
-    alsoValid: LEAGUE_ITEMS_WITH_S,
+    alsoValid: "LEAGUE_ITEMS_WITH_S",
     answers: [
       { text: "Zhonya's Hourglass", aliases: ["Zhonya's"], tier: "plankton", points: 10 },
       { text: "Rabadon's Deathcap", aliases: ["Rabadon's", "Deathcap"], tier: "plankton", points: 10 },
@@ -392,11 +397,9 @@ export const PROMPTS: Prompt[] = [
     id: "lol-champion",
     category: "League of Legends",
     prompt: "Name a League of Legends champion",
-    closed: true, // every champion from Riot's own data, so a wrong name is a Miss
-    alsoValid: { ...LEAGUE_CHAMPIONS, aliases: { ...LEAGUE_CHAMPIONS.aliases, // common nicknames
-      GP: "Gangplank", Kass: "Kassadin", Cass: "Cassiopeia", Mao: "Maokai", LB: "LeBlanc", Hec: "Hecarim", Vlad: "Vladimir",
-      Ori: "Orianna", Liss: "Lissandra", Naut: "Nautilus", Ali: "Alistar", Aph: "Aphelios", Trist: "Tristana", Noc: "Nocturne",
-      Irel: "Irelia", Cam: "Camille" } },
+    sources: ["every champion from Riot's own data, so a wrong name is a Miss"],
+    alsoValid: "LEAGUE_CHAMPIONS",
+    listAliases: { GP: "Gangplank", Kass: "Kassadin", Cass: "Cassiopeia", Mao: "Maokai", LB: "LeBlanc", Hec: "Hecarim", Vlad: "Vladimir", Ori: "Orianna", Liss: "Lissandra", Naut: "Nautilus", Ali: "Alistar", Aph: "Aphelios", Trist: "Tristana", Noc: "Nocturne", Irel: "Irelia", Cam: "Camille" },
     answers: [
       { text: "Yasuo", aliases: ["Yas"], tier: "plankton", points: 10 },
       { text: "Ahri", tier: "plankton", points: 10 },
@@ -499,8 +502,8 @@ export const PROMPTS: Prompt[] = [
     id: "deadlock-hero",
     category: "Deadlock",
     prompt: "Name a Deadlock hero",
-    closed: true, // every released hero, from deadlock.wiki (44 as of Dec 2026)
-    alsoValid: DEADLOCK_HEROES,
+    sources: ["every released hero, from deadlock.wiki (44 as of Dec 2026)"],
+    alsoValid: "DEADLOCK_HEROES",
     answers: [
       { text: "Haze", tier: "plankton", points: 10 },
       { text: "Seven", tier: "plankton", points: 10 },
@@ -543,7 +546,6 @@ export const PROMPTS: Prompt[] = [
     category: "Avorion",
     prompt: "Name a material in Avorion",
     hint: "What you build ships from. There are 7.",
-    closed: true,
     answers: [
       { text: "Iron", tier: "plankton", points: 10 },
       { text: "Titanium", tier: "plankton", points: 10 },
@@ -643,8 +645,8 @@ export const PROMPTS: Prompt[] = [
     id: "programming-language",
     category: "Code",
     prompt: "Name a programming language",
-    closed: true, // Wikipedia's list of ~650 languages + the modern ones below
-    alsoValid: PROGRAMMING_LANGUAGES,
+    sources: ["Wikipedia's list of ~650 languages + the modern ones below"],
+    alsoValid: "PROGRAMMING_LANGUAGES",
     answers: [
       { text: "CSS", tier: "too-clever", points: 15, note: "CSS isn't a programming language either, but okay. Spin-o-rama." },
       { text: "Visual Basic", aliases: ["VB", "VB.NET", "VBA"], tier: "rare", points: 60 },
@@ -710,7 +712,7 @@ export const PROMPTS: Prompt[] = [
     category: "AI",
     prompt: "Name an AI or machine learning term",
     // Open: AI vocab never stops growing. Everything in Wikipedia's AI glossary counts as Rare.
-    alsoValid: AI_TERMS,
+    alsoValid: "AI_TERMS",
     answers: [
       { text: "RAG", aliases: ["Retrieval-augmented generation"], tier: "rare", points: 60 },
       { text: "AI agent", aliases: ["Agent", "Agentic AI", "Agents"], tier: "schooler", points: 30 },
@@ -806,7 +808,7 @@ export const PROMPTS: Prompt[] = [
     id: "spice-herb",
     category: "Cooking",
     prompt: "Name a spice or herb",
-    alsoValid: SPICES_AND_HERBS,
+    alsoValid: "SPICES_AND_HERBS",
     answers: [
       { text: "Pepper", aliases: ["Black pepper"], tier: "plankton", points: 10 },
       { text: "Garlic", tier: "plankton", points: 10 },
@@ -895,7 +897,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name a Red Bull Racing driver since 2019",
     hint: "The main team, not the sister team.",
-    closed: true, // Jolpica F1 API: every Red Bull Racing race result 2019–2026 (7 drivers)
+    sources: ["Jolpica F1 API: every Red Bull Racing race result 2019–2026 (7 drivers)"],
     answers: [
       { text: "Max Verstappen", aliases: ["Max", "Verstappen"], tier: "plankton", points: 10,
         note: "Max Verstappen. Of course you said Max. Empty Netter." },
@@ -914,9 +916,9 @@ export const PROMPTS: Prompt[] = [
     id: "sens-player",
     category: "Senators",
     prompt: "Name an Ottawa Senators player (1992 to now)",
-    closed: true, // every modern Senator, from Wikipedia's all-time player list
-    alsoValid: { ...SENATORS_PLAYERS, aliases: { ...SENATORS_PLAYERS.aliases, // the group's nicknames (Lijiang Tower chat)
-      Storm: "Erik Brannstrom", Brannstorm: "Erik Brannstrom", Kasty: "Mark Kastelic", Soggy: "Mads Sogaard", DCat: "Alex DeBrincat" } },
+    sources: ["every modern Senator, from Wikipedia's all-time player list"],
+    alsoValid: "SENATORS_PLAYERS",
+    listAliases: { Storm: "Erik Brannstrom", Brannstorm: "Erik Brannstrom", Kasty: "Mark Kastelic", Soggy: "Mads Sogaard", DCat: "Alex DeBrincat" },
     answers: [
       { text: "Brady Tkachuk", aliases: ["Tkachuk", "Brady"], tier: "plankton", points: 10 },
       { text: "Tim Stützle", aliases: ["Stutzle", "Stuetzle", "Stutz"], tier: "plankton", points: 10 },
@@ -958,8 +960,8 @@ export const PROMPTS: Prompt[] = [
     id: "jays-player",
     category: "Blue Jays",
     prompt: "Name a Toronto Blue Jays player (any era)",
-    closed: true, // every Blue Jay ever, from Wikipedia's all-time roster
-    alsoValid: BLUE_JAYS_PLAYERS,
+    sources: ["every Blue Jay ever, from Wikipedia's all-time roster"],
+    alsoValid: "BLUE_JAYS_PLAYERS",
     answers: [
       { text: "Vladimir Guerrero Jr.", aliases: ["Vlad", "Vladdy", "Vlad Jr", "Guerrero", "Vladimir Guerrero"], tier: "plankton", points: 10 },
       { text: "Bo Bichette", aliases: ["Bichette", "Bo"], tier: "plankton", points: 10 },
@@ -1016,7 +1018,6 @@ export const PROMPTS: Prompt[] = [
     id: "twice-member",
     category: "K-pop",
     prompt: "Name a TWICE member",
-    closed: true,
     answers: [
       { text: "Nayeon", aliases: ["Im Nayeon"], tier: "plankton", points: 10 },
       { text: "Tzuyu", aliases: ["Chou Tzuyu"], tier: "plankton", points: 10 },
@@ -1036,7 +1037,6 @@ export const PROMPTS: Prompt[] = [
     category: "K-pop",
     prompt: "Name a LE SSERAFIM member",
     hint: "Past or present.",
-    closed: true,
     answers: [
       { text: "Kim Chaewon", aliases: ["Chaewon", "Chae", "Kim Chae-won"], tier: "plankton", points: 10 },
       { text: "Sakura", aliases: ["Miyawaki Sakura", "Sakura Miyawaki", "Kkura", "Kura"], tier: "plankton", points: 10 },
@@ -1051,7 +1051,6 @@ export const PROMPTS: Prompt[] = [
     id: "katseye-meovv-member",
     category: "K-pop",
     prompt: "Name a KATSEYE or MEOVV member",
-    closed: true,
     answers: [
       { text: "Manon", aliases: ["Manon Bannerman"], tier: "plankton", points: 10 },
       { text: "Sophia", aliases: ["Sophia Laforteza"], tier: "plankton", points: 10 },
@@ -1072,7 +1071,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that won League Worlds",
     hint: "Any year, 2011 to 2026.",
-    closed: true, // every champion through Worlds 2026 (Wikipedia)
+    sources: ["every champion through Worlds 2026 (Wikipedia)"],
     answers: [
       { text: "T1", aliases: ["SKT", "SK Telecom T1", "SKT T1"], tier: "plankton", points: 10,
         note: "T1. Six titles. Faker. Of course. Empty Netter." },
@@ -1095,8 +1094,8 @@ export const PROMPTS: Prompt[] = [
     id: "twitch-streamer",
     category: "Streamers",
     prompt: "Name a Twitch streamer",
-    alsoValid: TWITCH_STREAMERS,
-    closed: true, // ~2,600 streamers/YouTubers/pro gamers with a Twitch channel (Wikidata), handles count
+    alsoValid: "TWITCH_STREAMERS",
+    sources: ["~2,600 streamers/YouTubers/pro gamers with a Twitch channel (Wikidata), handles count"],
     answers: [
       { text: "xQc", aliases: ["Felix Lengyel"], tier: "plankton", points: 10 },
       { text: "Ninja", aliases: ["Tyler Blevins"], tier: "plankton", points: 10 },
@@ -1167,7 +1166,7 @@ export const PROMPTS: Prompt[] = [
     category: "TFT",
     prompt: "Name a Teamfight Tactics set",
     hint: "Mid-sets count too.",
-    closed: true, // every set through Set 19 (Wikipedia)
+    sources: ["every set through Set 19 (Wikipedia)"],
     answers: [
       { text: "Into the Arcane", aliases: ["Set 13"], tier: "plankton", points: 10 },
       { text: "Cyber City", aliases: ["Set 14"], tier: "plankton", points: 10 },
@@ -1205,7 +1204,6 @@ export const PROMPTS: Prompt[] = [
     category: "Battlegrounds",
     prompt: "Name a minion type in Hearthstone Battlegrounds",
     hint: "Also called tribes.",
-    closed: true,
     answers: [
       { text: "Murloc", aliases: ["Murlocs"], tier: "plankton", points: 10,
         note: "Murloc. Mrrglglgl. Empty Netter." },
@@ -1225,8 +1223,8 @@ export const PROMPTS: Prompt[] = [
     id: "overwatch-hero",
     category: "Overwatch",
     prompt: "Name an Overwatch hero",
-    closed: true, // all 55 heroes as of Dec 2026 (Wikipedia)
-    alsoValid: OVERWATCH_HEROES,
+    sources: ["all 55 heroes as of Dec 2026 (Wikipedia)"],
+    alsoValid: "OVERWATCH_HEROES",
     answers: [
       { text: "Tracer", tier: "plankton", points: 10 },
       { text: "Mercy", tier: "plankton", points: 10 },
@@ -1276,7 +1274,7 @@ export const PROMPTS: Prompt[] = [
     category: "Destiny 2",
     prompt: "Name a Destiny raid",
     hint: "Destiny 1 or 2. Raid lairs count.",
-    closed: true, // every raid + raid lair (Destinypedia)
+    sources: ["every raid + raid lair (Destinypedia)"],
     answers: [
       { text: "Last Wish", tier: "plankton", points: 10 },
       { text: "Vault of Glass", aliases: ["VoG"], tier: "plankton", points: 10,
@@ -1304,7 +1302,7 @@ export const PROMPTS: Prompt[] = [
     category: "StarCraft II",
     prompt: "Name a StarCraft II multiplayer unit",
     hint: "Any race. Buildings don't count.",
-    closed: true, // current units (Liquipedia) + removed ones
+    sources: ["current units (Liquipedia) + removed ones"],
     answers: [
       { text: "Marine", tier: "plankton", points: 10 },
       { text: "Zergling", tier: "plankton", points: 10 },
@@ -1382,8 +1380,7 @@ export const PROMPTS: Prompt[] = [
     id: "nhl-team",
     category: "NHL",
     prompt: "Name an NHL team",
-    closed: true,
-    alsoValid: NHL_TEAMS,
+    alsoValid: "NHL_TEAMS",
     answers: [
       { text: "Toronto Maple Leafs", aliases: ["Leafs", "Maple Leafs", "Toronto"], tier: "plankton", points: 10 },
       { text: "Montreal Canadiens", aliases: ["Habs", "Canadiens", "Montreal", "Canadians"], tier: "plankton", points: 10 },
@@ -1407,8 +1404,7 @@ export const PROMPTS: Prompt[] = [
     id: "nba-team",
     category: "NBA",
     prompt: "Name an NBA team",
-    closed: true,
-    alsoValid: NBA_TEAMS,
+    alsoValid: "NBA_TEAMS",
     answers: [
       { text: "Los Angeles Lakers", aliases: ["Lakers"], tier: "plankton", points: 10 },
       { text: "Golden State Warriors", aliases: ["Warriors"], tier: "plankton", points: 10 },
@@ -1424,8 +1420,7 @@ export const PROMPTS: Prompt[] = [
     id: "nfl-team",
     category: "NFL",
     prompt: "Name an NFL team",
-    closed: true,
-    alsoValid: NFL_TEAMS,
+    alsoValid: "NFL_TEAMS",
     answers: [
       { text: "Dallas Cowboys", aliases: ["Cowboys"], tier: "plankton", points: 10 },
       { text: "Kansas City Chiefs", aliases: ["Chiefs"], tier: "plankton", points: 10 },
@@ -1439,8 +1434,7 @@ export const PROMPTS: Prompt[] = [
     id: "mlb-team",
     category: "MLB",
     prompt: "Name an MLB team",
-    closed: true,
-    alsoValid: MLB_TEAMS,
+    alsoValid: "MLB_TEAMS",
     answers: [
       { text: "New York Yankees", aliases: ["Yankees"], tier: "plankton", points: 10 },
       { text: "Los Angeles Dodgers", aliases: ["Dodgers"], tier: "plankton", points: 10 },
@@ -1456,8 +1450,8 @@ export const PROMPTS: Prompt[] = [
     id: "f1-winner",
     category: "F1",
     prompt: "Name an F1 driver who won a race since 2019",
-    closed: true, // Jolpica F1 API: every Grand Prix winner 2019 on
-    alsoValid: F1_GP_WINNERS,
+    sources: ["Jolpica F1 API: every Grand Prix winner 2019 on"],
+    alsoValid: "F1_GP_WINNERS",
     answers: [
       { text: "Max Verstappen", aliases: ["Max", "Verstappen"], tier: "plankton", points: 10,
         note: "Max Verstappen. Of course you said Max. Empty Netter." },
@@ -1472,9 +1466,9 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 team since 2019",
     hint: "Old names count (Toro Rosso, Racing Point...).",
-    closed: true, // Jolpica F1 API: every constructor 2019 on
-    alsoValid: { ...F1_CONSTRUCTORS, aliases: { ...F1_CONSTRUCTORS.aliases, Haas: "Haas F1 Team", Alpine: "Alpine F1 Team", Cadillac: "Cadillac F1 Team",
-      RB: "RB F1 Team", "Racing Bulls": "RB F1 Team", VCARB: "RB F1 Team", "Visa Cash App RB": "RB F1 Team", "Kick Sauber": "Sauber", Stake: "Sauber", "Alfa Romeo Racing": "Alfa Romeo" } },
+    sources: ["Jolpica F1 API: every constructor 2019 on"],
+    alsoValid: "F1_CONSTRUCTORS",
+    listAliases: { Haas: "Haas F1 Team", Alpine: "Alpine F1 Team", Cadillac: "Cadillac F1 Team", RB: "RB F1 Team", "Racing Bulls": "RB F1 Team", VCARB: "RB F1 Team", "Visa Cash App RB": "RB F1 Team", "Kick Sauber": "Sauber", Stake: "Sauber", "Alfa Romeo Racing": "Alfa Romeo" },
     answers: [
       { text: "Red Bull Racing", aliases: ["Red Bull"], tier: "plankton", points: 10 },
       { text: "Ferrari", aliases: ["Scuderia Ferrari"], tier: "plankton", points: 10 },
@@ -1490,8 +1484,8 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name a track F1 has raced on since 2019",
     hint: "City names work too.",
-    closed: true, // Jolpica F1 API: every circuit raced 2019 on
-    alsoValid: F1_CIRCUITS,
+    sources: ["Jolpica F1 API: every circuit raced 2019 on"],
+    alsoValid: "F1_CIRCUITS",
     answers: [
       { text: "Circuit de Monaco", aliases: ["Monaco", "Monte Carlo"], tier: "plankton", points: 10 },
       { text: "Silverstone Circuit", aliases: ["Silverstone"], tier: "plankton", points: 10 },
@@ -1528,8 +1522,7 @@ export const PROMPTS: Prompt[] = [
     id: "country-africa",
     category: "Geography",
     prompt: "Name a country in Africa",
-    closed: true,
-    alsoValid: COUNTRIES_AFRICA,
+    alsoValid: "COUNTRIES_AFRICA",
     answers: [
       { text: "Egypt", tier: "plankton", points: 10 },
       { text: "South Africa", tier: "plankton", points: 10 },
@@ -1546,8 +1539,7 @@ export const PROMPTS: Prompt[] = [
     id: "country-asia",
     category: "Geography",
     prompt: "Name a country in Asia",
-    closed: true,
-    alsoValid: COUNTRIES_ASIA,
+    alsoValid: "COUNTRIES_ASIA",
     answers: [
       { text: "China", tier: "plankton", points: 10 },
       { text: "Japan", tier: "plankton", points: 10 },
@@ -1565,8 +1557,7 @@ export const PROMPTS: Prompt[] = [
     id: "country-europe",
     category: "Geography",
     prompt: "Name a country in Europe",
-    closed: true,
-    alsoValid: COUNTRIES_EUROPE,
+    alsoValid: "COUNTRIES_EUROPE",
     answers: [
       { text: "France", tier: "plankton", points: 10 },
       { text: "Germany", tier: "plankton", points: 10 },
@@ -1584,8 +1575,7 @@ export const PROMPTS: Prompt[] = [
     id: "country-south-america",
     category: "Geography",
     prompt: "Name a country in South America",
-    closed: true,
-    alsoValid: COUNTRIES_SOUTH_AMERICA,
+    alsoValid: "COUNTRIES_SOUTH_AMERICA",
     answers: [
       { text: "Brazil", tier: "plankton", points: 10 },
       { text: "Argentina", tier: "plankton", points: 10 },
@@ -1603,8 +1593,7 @@ export const PROMPTS: Prompt[] = [
     id: "canada-province",
     category: "Canada",
     prompt: "Name a Canadian province or territory",
-    closed: true,
-    alsoValid: CANADA_PROVINCES,
+    alsoValid: "CANADA_PROVINCES",
     answers: [
       { text: "Ontario", tier: "plankton", points: 10,
         note: "Ontario. You live there. Empty Netter." },
@@ -1627,8 +1616,7 @@ export const PROMPTS: Prompt[] = [
     id: "canada-pm",
     category: "Canada",
     prompt: "Name a Canadian prime minister",
-    closed: true,
-    alsoValid: CANADA_PMS,
+    alsoValid: "CANADA_PMS",
     answers: [
       { text: "Justin Trudeau", aliases: ["Trudeau", "Justin"], tier: "plankton", points: 10 },
       { text: "Mark Carney", aliases: ["Carney"], tier: "plankton", points: 10 },
@@ -1643,8 +1631,8 @@ export const PROMPTS: Prompt[] = [
     id: "linux-distro",
     category: "Code",
     prompt: "Name a Linux distribution",
-    closed: true, // every distro with a Wikipedia article
-    alsoValid: LINUX_DISTROS,
+    sources: ["every distro with a Wikipedia article"],
+    alsoValid: "LINUX_DISTROS",
     answers: [
       { text: "Ubuntu", tier: "plankton", points: 10 },
       { text: "Debian", tier: "plankton", points: 10 },
@@ -1682,8 +1670,8 @@ export const PROMPTS: Prompt[] = [
     id: "kpop-girl-group",
     category: "K-pop",
     prompt: "Name a K-pop girl group",
-    closed: true, // every South Korean girl group on Wikipedia
-    alsoValid: KPOP_GIRL_GROUPS,
+    sources: ["every South Korean girl group on Wikipedia"],
+    alsoValid: "KPOP_GIRL_GROUPS",
     answers: [
       { text: "BLACKPINK", aliases: ["Black Pink", "BP"], tier: "plankton", points: 10 },
       { text: "TWICE", tier: "plankton", points: 10 },
@@ -1715,8 +1703,8 @@ export const PROMPTS: Prompt[] = [
     id: "pasta-shape",
     category: "Cooking",
     prompt: "Name a type of pasta",
-    closed: true, // every pasta on Wikipedia's list
-    alsoValid: PASTA_SHAPES,
+    sources: ["every pasta on Wikipedia's list"],
+    alsoValid: "PASTA_SHAPES",
     answers: [
       { text: "Spaghetti", tier: "plankton", points: 10 },
       { text: "Penne", tier: "plankton", points: 10 },
@@ -1745,7 +1733,6 @@ export const PROMPTS: Prompt[] = [
     category: "Blizzard",
     prompt: "Name a Blizzard game",
     hint: "Expansions and remasters count.",
-    closed: true,
     answers: [
       { text: "World of Warcraft", aliases: ["WoW"], tier: "plankton", points: 10 },
       { text: "Overwatch", aliases: ["Overwatch 2", "OW", "OW2"], tier: "plankton", points: 10 },
@@ -1783,7 +1770,6 @@ export const PROMPTS: Prompt[] = [
     id: "riot-game",
     category: "Riot",
     prompt: "Name a game made or published by Riot Games",
-    closed: true,
     answers: [
       { text: "League of Legends", aliases: ["League", "LoL"], tier: "plankton", points: 10 },
       { text: "Valorant", tier: "plankton", points: 10 },
@@ -1805,7 +1791,6 @@ export const PROMPTS: Prompt[] = [
     id: "hearthstone-class",
     category: "Hearthstone",
     prompt: "Name a Hearthstone class",
-    closed: true,
     answers: [
       { text: "Mage", tier: "plankton", points: 10 },
       { text: "Warrior", tier: "plankton", points: 10 },
@@ -1894,7 +1879,7 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D spell",
     hint: "Any edition, any class.",
-    alsoValid: DND_SPELLS,
+    alsoValid: "DND_SPELLS",
     answers: [
       { text: "Fireball", tier: "plankton", points: 10 },
       { text: "Magic Missile", tier: "plankton", points: 10 },
@@ -1964,7 +1949,7 @@ export const PROMPTS: Prompt[] = [
     id: "dnd-monster",
     category: "D&D",
     prompt: "Name a D&D monster",
-    alsoValid: DND_MONSTERS,
+    alsoValid: "DND_MONSTERS",
     answers: [
       { text: "Dragon", aliases: ["Red Dragon"], tier: "plankton", points: 10 },
       { text: "Goblin", tier: "plankton", points: 10 },
@@ -2022,7 +2007,7 @@ export const PROMPTS: Prompt[] = [
     category: "Destiny 2",
     prompt: "Name a Destiny exotic weapon",
     hint: "Destiny 1 or 2.",
-    alsoValid: DESTINY_EXOTICS,
+    alsoValid: "DESTINY_EXOTICS",
     answers: [
       { text: "Gjallarhorn", tier: "plankton", points: 10 },
       { text: "Ace of Spades", tier: "plankton", points: 10 },
@@ -2056,8 +2041,8 @@ export const PROMPTS: Prompt[] = [
     id: "hearthstone-set",
     category: "Hearthstone",
     prompt: "Name a Hearthstone expansion or adventure",
-    closed: true, // every expansion (Hearthstone wiki) + the adventures
-    alsoValid: HEARTHSTONE_SETS,
+    sources: ["every expansion (Hearthstone wiki) + the adventures"],
+    alsoValid: "HEARTHSTONE_SETS",
     answers: [
       { text: "Goblins vs Gnomes", aliases: ["GvG"], tier: "plankton", points: 10 },
       { text: "Journey to Un'Goro", aliases: ["Un'Goro"], tier: "plankton", points: 10 },
@@ -2077,7 +2062,6 @@ export const PROMPTS: Prompt[] = [
     category: "League of Legends",
     prompt: "Name a region of Runeterra",
     hint: "League lore. Where champions come from.",
-    closed: true,
     answers: [
       { text: "Demacia", tier: "plankton", points: 10 },
       { text: "Noxus", tier: "plankton", points: 10 },
@@ -2105,7 +2089,7 @@ export const PROMPTS: Prompt[] = [
     id: "japanese-food",
     category: "Cooking",
     prompt: "Name a Japanese food or drink",
-    alsoValid: JAPANESE_DISHES,
+    alsoValid: "JAPANESE_DISHES",
     answers: [
       { text: "Sushi", tier: "plankton", points: 10 },
       { text: "Ramen", tier: "plankton", points: 10 },
@@ -2138,7 +2122,7 @@ export const PROMPTS: Prompt[] = [
     id: "korean-food",
     category: "Cooking",
     prompt: "Name a Korean food or drink",
-    alsoValid: KOREAN_DISHES,
+    alsoValid: "KOREAN_DISHES",
     answers: [
       { text: "Kimchi", tier: "plankton", points: 10 },
       { text: "Bibimbap", tier: "plankton", points: 10 },
@@ -2169,7 +2153,7 @@ export const PROMPTS: Prompt[] = [
     id: "kitchen-tool",
     category: "Cooking",
     prompt: "Name a kitchen tool or utensil",
-    alsoValid: KITCHEN_UTENSILS,
+    alsoValid: "KITCHEN_UTENSILS",
     answers: [
       { text: "Knife", aliases: ["Chef's knife"], tier: "plankton", points: 10 },
       { text: "Spatula", tier: "plankton", points: 10 },
@@ -2216,8 +2200,7 @@ export const PROMPTS: Prompt[] = [
     id: "us-state",
     category: "Geography",
     prompt: "Name a US state",
-    closed: true,
-    alsoValid: US_STATES,
+    alsoValid: "US_STATES",
     answers: [
       { text: "California", tier: "plankton", points: 10 },
       { text: "Texas", tier: "plankton", points: 10 },
@@ -2239,7 +2222,7 @@ export const PROMPTS: Prompt[] = [
     id: "canadian-city",
     category: "Canada",
     prompt: "Name a Canadian city",
-    alsoValid: CANADIAN_CITIES,
+    alsoValid: "CANADIAN_CITIES",
     answers: [
       { text: "Ottawa", tier: "plankton", points: 10,
         note: "Ottawa. Home sweet home. Empty Netter." },
@@ -2330,7 +2313,7 @@ export const PROMPTS: Prompt[] = [
     category: "Ottawa",
     prompt: "Name an Ottawa neighbourhood",
     hint: "Anywhere inside the City of Ottawa counts.",
-    alsoValid: OTTAWA_NEIGHBOURHOODS,
+    alsoValid: "OTTAWA_NEIGHBOURHOODS",
     answers: [
       { text: "Ottawa", aliases: ["Ottawa city"], tier: "miss", points: 0,
         note: "Ottawa is the whole city, Matt. Nice try. Off the post." },
@@ -2457,7 +2440,6 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D class",
     hint: "Official 5e classes. Garrick's counts.",
-    closed: true,
     answers: [
       { text: "Wizard", tier: "plankton", points: 10 },
       { text: "Fighter", tier: "plankton", points: 10 },
@@ -2569,7 +2551,7 @@ export const PROMPTS: Prompt[] = [
     category: "Our Campaign",
     prompt: "Name a member of our D&D party",
     hint: "The current campaign.",
-    closed: true, // the whole party (vault: Party/)
+    sources: ["the whole party (vault: Party/)"],
     answers: [
       { text: "Garrick", aliases: ["Garrick Ironhand"], tier: "plankton", points: 10,
         note: "Your own guy. Empty Netter, but Garrick respects the loyalty." },
@@ -2601,7 +2583,7 @@ export const PROMPTS: Prompt[] = [
     category: "Our Campaign",
     prompt: "Name an NPC from our D&D campaign",
     hint: "People (and animals) the party has met.",
-    closed: true, // every NPC note in the campaign vault (31)
+    sources: ["every NPC note in the campaign vault (31)"],
     answers: [
       { text: "The Keeper", aliases: ["Keeper"], tier: "plankton", points: 10 },
       { text: "Wuxia", tier: "plankton", points: 10 },
@@ -2698,7 +2680,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name a Wheel of Fun punishment",
     hint: "Trivia Night 2024.",
-    closed: true, // every slice on the Trivia Night 2024 wheel
+    sources: ["every slice on the Trivia Night 2024 wheel"],
     answers: [
       { text: "Shower Time", aliases: ["Ice bucket", "Bucket of water", "Ice water"], tier: "plankton", points: 10 },
       { text: "NOX Gas", aliases: ["Nox", "Laughing gas", "Nitrous"], tier: "plankton", points: 10 },
@@ -2898,7 +2880,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name a team from our 2023 fantasy baseball league",
     hint: "8 teams. You posted the power rankings.",
-    closed: true, // all 8, from Matt's own power rankings (2023-03/04)
+    sources: ["all 8, from Matt's own power rankings (2023-03/04)"],
     answers: [
       { text: "The Charizards", aliases: ["Charizards", "Charizard"], tier: "plankton", points: 10 },
       { text: "The Magikarps", aliases: ["Magikarps", "Magikarp"], tier: "plankton", points: 10 },
@@ -3044,7 +3026,7 @@ export const PROMPTS: Prompt[] = [
     category: "Senators",
     prompt: "Name a Senators captain",
     hint: "Since 1992. Co-captains count.",
-    closed: true, // Wikipedia's Ottawa Senators "Team captains" list, Dec 2026
+    sources: ["Wikipedia's Ottawa Senators \"Team captains\" list, Dec 2026"],
     answers: [
       { text: "Daniel Alfredsson", aliases: ["Alfredsson", "Alfie", "Alfy"], tier: "plankton", points: 10, note: "Alfie. Captain for 14 seasons. Of course. Empty netter." },
       { text: "Brady Tkachuk", aliases: ["Brady", "Tkachuk"], tier: "plankton", points: 10 },
@@ -3066,7 +3048,7 @@ export const PROMPTS: Prompt[] = [
     category: "Senators",
     prompt: "Name a Senators head coach or GM",
     hint: "Since 1992. Interim ones count.",
-    closed: true, // Wikipedia: List of Ottawa Senators head coaches + general managers, Dec 2026
+    sources: ["Wikipedia: List of Ottawa Senators head coaches + general managers, Dec 2026"],
     answers: [
       { text: "Pierre Dorion", aliases: ["Dorion"], tier: "plankton", points: 10,
         note: "Alex, 2022: \"Dorion sending JBD down to the A every 12 hours\"." },
@@ -3100,7 +3082,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name an NHL trophy or award",
     hint: "Team or player. Old ones count.",
-    closed: true, // Wikipedia: List of National Hockey League awards, Dec 2026
+    sources: ["Wikipedia: List of National Hockey League awards, Dec 2026"],
     answers: [
       { text: "Stanley Cup", aliases: ["The Cup", "Stanley"], tier: "plankton", points: 10 },
       { text: "Hart Trophy", aliases: ["Hart", "Hart Memorial Trophy", "MVP"], tier: "plankton", points: 10 },
@@ -3140,7 +3122,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name a hockey penalty",
     hint: "Anything a ref can call.",
-    closed: true, // Wikipedia: Penalty (ice hockey), list of infractions, Dec 2026
+    sources: ["Wikipedia: Penalty (ice hockey), list of infractions, Dec 2026"],
     answers: [
       { text: "Tripping", aliases: ["Trip"], tier: "plankton", points: 10 },
       { text: "Hooking", aliases: ["Hook"], tier: "plankton", points: 10 },
@@ -3218,7 +3200,7 @@ export const PROMPTS: Prompt[] = [
     category: "Apex Legends",
     prompt: "Name an Apex Legends legend",
     hint: "Any season. The boys played a LOT of this.",
-    closed: true, // Apex Legends wiki "Legends" page (27 legends), Dec 2026
+    sources: ["Apex Legends wiki \"Legends\" page (27 legends), Dec 2026"],
     answers: [
       { text: "Wraith", tier: "plankton", points: 10 },
       { text: "Pathfinder", aliases: ["Pathy"], tier: "plankton", points: 10 },
@@ -3257,7 +3239,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name a piece of hockey slang",
     hint: "Rink talk. Not penalties.",
-    alsoValid: HOCKEY_TERMS, // the whole Wikipedia hockey glossary counts too
+    alsoValid: "HOCKEY_TERMS", // the whole Wikipedia hockey glossary counts too
     // Open: slang never ends. Terms from Wikipedia's Glossary of ice hockey terms (Dec 2026).
     answers: [
       { text: "Hat trick", aliases: ["Hattie", "Hat-trick"], tier: "plankton", points: 10 },
@@ -3317,7 +3299,7 @@ export const PROMPTS: Prompt[] = [
     category: "K-pop",
     prompt: "Name a YG Entertainment artist",
     hint: "Asa's label. Groups or solo, past or present.",
-    closed: true, // Wikipedia: YG Entertainment, current + former artists (Dec 2026)
+    sources: ["Wikipedia: YG Entertainment, current + former artists (Dec 2026)"],
     answers: [
       { text: "BABYMONSTER", aliases: ["Baby Monster"], tier: "plankton", points: 10, note: "BABYMONSTER. Obviously. Empty netter." },
       { text: "BLACKPINK", aliases: ["Black Pink"], tier: "plankton", points: 10 },
@@ -3394,7 +3376,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a T1 League player, ever",
     hint: "SKT counts. Since 2012. Subs count too.",
-    closed: true, // Liquipedia T1 former/active squads + 2012-13 rosters, Wikipedia 2027 roster (Dec 2026)
+    sources: ["Liquipedia T1 former/active squads + 2012-13 rosters, Wikipedia 2027 roster (Dec 2026)"],
     answers: [
       { text: "Faker", aliases: ["Lee Sang-hyeok", "Sanghyeok"], tier: "plankton", points: 10 },
       { text: "Keria", tier: "plankton", points: 10 },
@@ -3459,7 +3441,7 @@ export const PROMPTS: Prompt[] = [
     category: "Valorant",
     prompt: "Name a Valorant agent",
     hint: "Any role.",
-    closed: true, // VALORANT wiki Agent Table (29) + Hush (Oct 2026) + scrapped agents, Dec 2026
+    sources: ["VALORANT wiki Agent Table (29) + Hush (Oct 2026) + scrapped agents, Dec 2026"],
     answers: [
       { text: "Jett", tier: "plankton", points: 10 },
       { text: "Reyna", tier: "plankton", points: 10 },
@@ -3578,7 +3560,7 @@ export const PROMPTS: Prompt[] = [
     category: "Streamers",
     prompt: "Name an OfflineTV member, ever",
     hint: "Current or former. Staff counts.",
-    closed: true, // Wikipedia: OfflineTV, current + former members (Dec 2026)
+    sources: ["Wikipedia: OfflineTV, current + former members (Dec 2026)"],
     answers: [
       { text: "Pokimane", aliases: ["Poki", "Imane", "Imane Anys"], tier: "plankton", points: 10,
         note: "Pokimane. Alex, 2017: \"poki clips are banned now\". Empty netter." },
@@ -3610,7 +3592,7 @@ export const PROMPTS: Prompt[] = [
     category: "Swimming",
     prompt: "Name an Olympic swimming event",
     hint: "Paris 2024 counts. Like \"100 free\".",
-    closed: true, // Wikipedia: Swimming at the 2024 Summer Olympics (35 pool events + 2 marathon swims)
+    sources: ["Wikipedia: Swimming at the 2024 Summer Olympics (35 pool events + 2 marathon swims)"],
     answers: [
       { text: "100m freestyle", aliases: ["100 free", "100 freestyle", "100m free"], tier: "plankton", points: 10 },
       { text: "50m freestyle", aliases: ["50 free", "50 freestyle", "50m free"], tier: "plankton", points: 10 },
@@ -3642,8 +3624,8 @@ export const PROMPTS: Prompt[] = [
     category: "Swimming",
     prompt: "Name a competitive swimmer",
     hint: "Olympians, record holders, anyone real.",
-    alsoValid: SWIMMERS,
-    closed: true, // 3,000 swimmers from Wikidata, most familiar first; surnames count
+    alsoValid: "SWIMMERS",
+    sources: ["3,000 swimmers from Wikidata, most familiar first; surnames count"],
     answers: [
       { text: "Michael Phelps", aliases: ["Phelps"], tier: "plankton", points: 10 },
       { text: "Katie Ledecky", aliases: ["Ledecky"], tier: "plankton", points: 10 },
@@ -3676,7 +3658,7 @@ export const PROMPTS: Prompt[] = [
     category: "Golf",
     prompt: "Name a score on one golf hole",
     hint: "Like \"par\".",
-    closed: true, // Wikipedia: Par (score), Hole in one
+    sources: ["Wikipedia: Par (score), Hole in one"],
     answers: [
       { text: "Par", tier: "plankton", points: 10 },
       { text: "Birdie", tier: "plankton", points: 10 },
@@ -3838,7 +3820,7 @@ export const PROMPTS: Prompt[] = [
     category: "Golf",
     prompt: "Name a golf club",
     hint: "The kind in your bag. Like \"driver\".",
-    closed: true, // Wikipedia: Golf club, Iron (golf)
+    sources: ["Wikipedia: Golf club, Iron (golf)"],
     answers: [
       { text: "Driver", tier: "plankton", points: 10 },
       { text: "Putter", tier: "plankton", points: 10 },
@@ -3959,8 +3941,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a T1 top laner, ever",
     hint: "SKT counts.",
-    closed: true, // Leaguepedia: every Top player in T1/SKT pro games, ranked by games played
-    alsoValid: T1_TOP,
+    sources: ["Leaguepedia: every Top player in T1/SKT pro games, ranked by games played"],
+    alsoValid: "T1_TOP",
     answers: [
       { text: "Zeus", tier: "plankton", points: 10 },
       { text: "Doran", tier: "plankton", points: 10 },
@@ -3976,8 +3958,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a T1 jungler, ever",
     hint: "SKT counts.",
-    closed: true, // Leaguepedia: every Jungle player in T1/SKT pro games, ranked by games played
-    alsoValid: T1_JUNGLE,
+    sources: ["Leaguepedia: every Jungle player in T1/SKT pro games, ranked by games played"],
+    alsoValid: "T1_JUNGLE",
     answers: [
       { text: "Oner", tier: "plankton", points: 10 },
       { text: "Bengi", tier: "schooler", points: 30 },
@@ -3993,8 +3975,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a T1 mid laner who isn't Faker",
     hint: "SKT counts. Faker scores nothing.",
-    closed: true, // Leaguepedia: every Mid player in T1/SKT pro games, ranked by games played
-    alsoValid: T1_MID,
+    sources: ["Leaguepedia: every Mid player in T1/SKT pro games, ranked by games played"],
+    alsoValid: "T1_MID",
     answers: [
       { text: "Faker", aliases: ["Lee Sang-hyeok"], tier: "miss", points: 0, note: "We said NOT Faker. Off the post." },
       { text: "Easyhoon", tier: "plankton", points: 10 },
@@ -4010,8 +3992,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a T1 ADC, ever",
     hint: "SKT counts. Bot lane.",
-    closed: true, // Leaguepedia: every Bot player in T1/SKT pro games, ranked by games played
-    alsoValid: T1_BOT,
+    sources: ["Leaguepedia: every Bot player in T1/SKT pro games, ranked by games played"],
+    alsoValid: "T1_BOT",
     answers: [
       { text: "Gumayusi", aliases: ["Guma"], tier: "plankton", points: 10 },
       { text: "Bang", tier: "plankton", points: 10 },
@@ -4027,8 +4009,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a T1 support, ever",
     hint: "SKT counts.",
-    closed: true, // Leaguepedia: every Support player in T1/SKT pro games, ranked by games played
-    alsoValid: T1_SUPPORT,
+    sources: ["Leaguepedia: every Support player in T1/SKT pro games, ranked by games played"],
+    alsoValid: "T1_SUPPORT",
     answers: [
       { text: "Keria", tier: "plankton", points: 10 },
       { text: "Wolf", tier: "plankton", points: 10 },
@@ -4044,8 +4026,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a TSM League player, ever",
     hint: "Any role, any year.",
-    closed: true, // Leaguepedia: everyone who played a pro game for TSM, ranked by games played
-    alsoValid: TSM_PLAYERS,
+    sources: ["Leaguepedia: everyone who played a pro game for TSM, ranked by games played"],
+    alsoValid: "TSM_PLAYERS",
     answers: [
       { text: "Bjergsen", tier: "plankton", points: 10 },
       { text: "Doublelift", tier: "plankton", points: 10 },
@@ -4061,8 +4043,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a G2 League player, ever",
     hint: "Any role, any year.",
-    closed: true, // Leaguepedia: everyone who played a pro game for G2 Esports / Gamers2, ranked by games played
-    alsoValid: G2_PLAYERS,
+    sources: ["Leaguepedia: everyone who played a pro game for G2 Esports / Gamers2, ranked by games played"],
+    alsoValid: "G2_PLAYERS",
     answers: [
       { text: "Caps", tier: "plankton", points: 10 },
       { text: "Perkz", tier: "plankton", points: 10 },
@@ -4079,8 +4061,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a Fnatic League player, ever",
     hint: "Any role, any year.",
-    closed: true, // Leaguepedia: everyone who played a pro game for Fnatic, ranked by games played
-    alsoValid: FNATIC_PLAYERS,
+    sources: ["Leaguepedia: everyone who played a pro game for Fnatic, ranked by games played"],
+    alsoValid: "FNATIC_PLAYERS",
     answers: [
       { text: "Rekkles", tier: "plankton", points: 10 },
       { text: "Caps", tier: "schooler", points: 30 },
@@ -4096,8 +4078,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a Gen.G League player, ever",
     hint: "Samsung Galaxy days count too.",
-    closed: true, // Leaguepedia: Gen.G + its Samsung/KSV names, ranked by games played
-    alsoValid: GENG_PLAYERS,
+    sources: ["Leaguepedia: Gen.G + its Samsung/KSV names, ranked by games played"],
+    alsoValid: "GENG_PLAYERS",
     answers: [
       { text: "Chovy", tier: "plankton", points: 10 },
       { text: "Ruler", tier: "plankton", points: 10 },
@@ -4114,7 +4096,7 @@ export const PROMPTS: Prompt[] = [
     category: "Our Campaign",
     prompt: "Name an item from your Halloween D&D shop",
     hint: "Oct 2021. The Haunted Retirement House. You were the DM.",
-    closed: true, // Matt's own item posts in #dungeons-and-weebs, 2021-10-30 03:08 to 06:15 (complete list)
+    sources: ["Matt's own item posts in #dungeons-and-weebs, 2021-10-30 03:08 to 06:15 (complete list)"],
     answers: [
       // 2021-10-30 05:50: "I'll be on in 20 minutes: ... On failure the target subtract -20 from their initiative." Line said in chat since 2017 (10 msgs).
       { text: "I'll be on in 20 minutes", aliases: ["On in 20", "I'll be on in 20", "Ill be on in 20 minutes", "I'll be on in 20 mins", "On in 20 minutes", "Be on in 20"], tier: "plankton", points: 10,
@@ -4160,7 +4142,7 @@ export const PROMPTS: Prompt[] = [
     category: "Our Campaign",
     prompt: "Name something on the menu at Alex's D&D tavern",
     hint: "Our 2020 campaign. Gross food counts.",
-    closed: true, // every menu Alex posted in #dungeons-and-weebs, 2020-06-17 to 2020-11-14 (7 menus)
+    sources: ["every menu Alex posted in #dungeons-and-weebs, 2020-06-17 to 2020-11-14 (7 menus)"],
     answers: [
       // 2020-06-17 Braedan: "Roasted Maggots + special lemonade"; Berke: "Maggot and water"
       { text: "Roasted Maggot", aliases: ["Maggot", "Maggots", "Roasted Maggots"], tier: "plankton", points: 10,
@@ -4225,7 +4207,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "It's ___over! Name one of the boys' doom words",
     hint: "A team or player name + \"over\". Mostly Alex.",
-    closed: true, // every "<name>over" pun in the export (grep -i "[a-z]+over\b", hand-checked), 2023-2026
+    sources: ["every \"<name>over\" pun in the export (grep -i \"[a-z]+over\\b\", hand-checked), 2023-2026"],
     answers: [
       // 10 msgs; Matt 2023-06-30 (D&D): "...or its joever for this week"
       { text: "Joever", aliases: ["Jover", "Its joever"], tier: "plankton", points: 10,
@@ -4259,7 +4241,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name a hockey guy the boys gave a roast name",
     hint: "Type the roast name or his real name.",
-    closed: true, // every pun found in #motor-sports-ball/#general/#news-room (count.py), 2022-2024
+    sources: ["every pun found in #motor-sports-ball/#general/#news-room (count.py), 2022-2024"],
     answers: [
       // 6 msgs; Alex 2022-03-18 "DO NOT acquire Laffrenbust"; 2023-08-23 "Laffrenbust isn't even a 3m player"
       { text: "Laffrenbust", aliases: ["Lafrenbust", "Lafreniere", "Alexis Lafreniere", "Laff"], tier: "plankton", points: 10,
@@ -4298,7 +4280,7 @@ export const PROMPTS: Prompt[] = [
     category: "Senators",
     prompt: "Name a Sens nickname from our chat",
     hint: "The nickname, not the real name.",
-    closed: true, // nicknames for Sens players in the export (count.py, 2022-2026), hand-checked
+    sources: ["nicknames for Sens players in the export (count.py, 2022-2026), hand-checked"],
     answers: [
       // ~27 msgs (Stu/Timmy/Timy); Matt 2026-07-29: "id rather stu and the sandman most of the time"
       { text: "Stu", aliases: ["Stutz", "Timmy", "Timy"], tier: "plankton", points: 10 },
@@ -4332,7 +4314,7 @@ export const PROMPTS: Prompt[] = [
     id: "dead-game",
     category: "Friend Group",
     prompt: "Name a game the boys called a \"dead game\"",
-    closed: true, // every "dead game" / "<game> is dead" message about a game in the export, 2017-2026
+    sources: ["every \"dead game\" / \"<game> is dead\" message about a game in the export, 2017-2026"],
     answers: [
       // 2018-05-22: Matt posted the OW anniversary event -> "dead game / trash player"; Matt: "It's not a dead game / Owl has 100k viewers a stream"
       // also Berke 2018-05-24 (OWL), Alex 2022-10-03 (OW1), Berke 2024-07-16 (OW2)
@@ -4367,7 +4349,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name something in Big Smoke's order",
     hint: "Alex posted it 42 times in Nov 2016.",
-    closed: true, // the copypasta as posted in #general, 2016-10-31 to 2016-11-04 (Alex 42x, Berke 3x)
+    sources: ["the copypasta as posted in #general, 2016-10-31 to 2016-11-04 (Alex 42x, Berke 3x)"],
     answers: [
       { text: "Two number 9s", aliases: ["Number 9", "Number 9s", "2 number 9s", "Two number nines", "Number nine", "Two 9s"], tier: "plankton", points: 10 },
       { text: "Large soda", aliases: ["Soda"], tier: "too-clever", points: 15, note: "The big finish. Spin-o-rama." },
@@ -4385,7 +4367,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name a rule from the boys' drinking games",
     hint: "When do you take a drink?",
-    closed: true, // Berke's League rules (2020-06-06), the 2017 Worlds rules (2017-11-04), Alex 2020-10-21, movie-night ideas 2021-08-31
+    sources: ["Berke's League rules (2020-06-06), the 2017 Worlds rules (2017-11-04), Alex 2020-10-21, movie-night ideas 2021-08-31"],
     answers: [
       { text: "You die", aliases: ["Dying", "Die", "Death", "When you die", "If you die"], tier: "plankton", points: 10 },
       { text: "Give first blood", aliases: ["First blood", "Giving first blood"], tier: "too-clever", points: 15 },
@@ -4421,7 +4403,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name an Apex club name the boys pitched",
     hint: "Oct 2020. Alex wanted a 4-letter tag.",
-    closed: true, // the naming thread in #general, 2020-10-30 20:25-21:16 (slur-based pitches left out on purpose)
+    sources: ["the naming thread in #general, 2020-10-30 20:25-21:16 (slur-based pitches left out on purpose)"],
     answers: [
       // chosen 21:15; Nov 26 Alex was kicked from his own club, Berke: "Coup"
       { text: "TTV Hunters", aliases: ["TTVH", "TTV Hunter"], tier: "plankton", points: 10,
@@ -4446,7 +4428,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Alex got a cat. Name a name the boys pitched for her",
     hint: "Sept 2026. Alex: \"You guys suck at this\".",
-    closed: true, // the thread in #general, 2026-09-02 00:03-04:05 (every pitch)
+    sources: ["the thread in #general, 2026-09-02 00:03-04:05 (every pitch)"],
     answers: [
       // James 01:10: name her "Jetpack Cat"
       { text: "Jetpack Cat", aliases: ["Jet pack cat"], tier: "plankton", points: 10, note: "James, of course. Empty netter." },
@@ -4471,7 +4453,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "How do the boys say Merry Christmas?",
     hint: "Real messages from our Discord. Merry Christmas, Matt.",
-    closed: true, // every Christmas greeting in the export, 2018-2025
+    sources: ["every Christmas greeting in the export, 2018-2025"],
     answers: [
       // Matt 2025-12-25 "merry Christmas"; Berke 2018/2023/2025; Josh 2025
       { text: "Merry Christmas", aliases: ["Merry"], tier: "plankton", points: 10, note: "You, Christmas 2025: \"merry Christmas\". Classic. Empty netter." },
@@ -4500,7 +4482,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name a title Alex gave himself",
     hint: "\"I am the ___\"",
-    closed: true, // Alex's own messages, 2017-2026 (count.py)
+    sources: ["Alex's own messages, 2017-2026 (count.py)"],
     answers: [
       // 3 msgs, 2022-2023 ("The Goalie Whisperer prevails again 😎")
       { text: "Goalie Whisperer", aliases: ["The Goalie Whisperer"], tier: "plankton", points: 10 },
@@ -4527,7 +4509,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a Worlds Finals MVP",
     hint: "Any year. Same player twice counts once.",
-    closed: true, // Wikipedia "League of Legends World Championship" history (2011, 2014-2025) + Inven Global/Insider Gaming for 2026 (knight), Dec 2026
+    sources: ["Wikipedia \"League of Legends World Championship\" history (2011, 2014-2025) + Inven Global/Insider Gaming for 2026 (knight), Dec 2026"],
     answers: [
       { text: "Faker", aliases: ["Lee Sang-hyeok", "Sanghyeok"], tier: "plankton", points: 10,
         note: "Faker. 2016 and 2024. First player with two Finals MVPs. Empty netter." },
@@ -4554,7 +4536,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a player who won Worlds 2+ times",
     hint: "Players only, not coaches. Through Worlds 2026.",
-    closed: true, // Leaguepedia Cargo: TournamentPlayers of every Worlds winner (TournamentResults Place=1), 2011-2026
+    sources: ["Leaguepedia Cargo: TournamentPlayers of every Worlds winner (TournamentResults Place=1), 2011-2026"],
     answers: [
       { text: "Faker", aliases: ["Lee Sang-hyeok", "Sanghyeok"], tier: "plankton", points: 10,
         note: "Faker. Six titles. Obviously. Empty netter." },
@@ -4580,7 +4562,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that beat T1 in a Worlds game",
     hint: "Any single game counts, 2013 to 2026. SKT counts as T1.",
-    closed: true, // Leaguepedia Cargo: ScoreboardGames at every Worlds (incl. Play-In) where T1/SKT lost, 2013-2026
+    sources: ["Leaguepedia Cargo: ScoreboardGames at every Worlds (incl. Play-In) where T1/SKT lost, 2013-2026"],
     answers: [
       { text: "DRX", aliases: ["Kingzone DragonX"], tier: "plankton", points: 10,
         note: "DRX. 2022 final. Deft. Still hurts. Empty netter." },
@@ -4619,7 +4601,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a city that hosted a Worlds final",
     hint: "2011 to 2026.",
-    closed: true, // Wikipedia "League of Legends World Championship" list of finals (location column) + 2026 section (Barclays Center, NYC)
+    sources: ["Wikipedia \"League of Legends World Championship\" list of finals (location column) + 2026 section (Barclays Center, NYC)"],
     answers: [
       { text: "Seoul", tier: "plankton", points: 10 },
       { text: "Los Angeles", aliases: ["LA", "L.A."], tier: "plankton", points: 10,
@@ -4646,7 +4628,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that LOST a Worlds final",
     hint: "Runners-up, 2011 to 2026.",
-    closed: true, // Wikipedia Worlds list of finals (runner-up column) + Leaguepedia TournamentResults Place=2, 2011-2026
+    sources: ["Wikipedia Worlds list of finals (runner-up column) + Leaguepedia TournamentResults Place=2, 2011-2026"],
     answers: [
       { text: "T1", aliases: ["SKT", "SK Telecom T1", "SKT T1"], tier: "plankton", points: 10,
         note: "T1. 2017 and 2022. Empty netter." },
@@ -4674,7 +4656,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a champion Faker played at Worlds",
     hint: "Any Worlds game, 2013 to 2026.",
-    closed: true, // Leaguepedia Cargo: ScoreboardPlayers Link=Faker at Worlds main events + play-ins (184 games), grouped by champion
+    sources: ["Leaguepedia Cargo: ScoreboardPlayers Link=Faker at Worlds main events + play-ins (184 games), grouped by champion"],
     answers: [
       { text: "Orianna", aliases: ["Ori"], tier: "plankton", points: 10,
         note: "Orianna. His most played Worlds champ: 21 games. Empty netter." },
@@ -4725,7 +4707,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a player who got a pentakill at Worlds",
     hint: "Any stage, Play-In counts. 2011 to 2026.",
-    closed: true, // Leaguepedia Cargo: Pentakills table at Worlds (excluding IEM/IeSF "World Championships"), Dec 2026
+    sources: ["Leaguepedia Cargo: Pentakills table at Worlds (excluding IEM/IeSF \"World Championships\"), Dec 2026"],
     answers: [
       { text: "Bin", aliases: ["Chen Zebin", "Chen Ze-Bin"], tier: "plankton", points: 10,
         note: "Bin. Fiora, 2020, the first pentakill in a Worlds final. Empty netter." },
@@ -4759,7 +4741,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that won an LCS title",
     hint: "NA LCS / LCS split or championship finals, 2013 to 2026. LTA North 2025 counts.",
-    closed: true, // Leaguepedia Cargo: TournamentResults Place=1 for NA LCS/LCS playoffs + championships + LTA North 2025 (regular seasons, Lock In, showmatches excluded)
+    sources: ["Leaguepedia Cargo: TournamentResults Place=1 for NA LCS/LCS playoffs + championships + LTA North 2025 (regular seasons, Lock In, showmatches excluded)"],
     answers: [
       { text: "TSM", aliases: ["Team SoloMid", "Team Solo Mid"], tier: "plankton", points: 10,
         note: "TSM. Seven titles. Empty netter." },
@@ -4783,7 +4765,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a Western team that made top 4 at Worlds",
     hint: "From Europe or North America. 2011 to 2026.",
-    closed: true, // Leaguepedia Cargo: TournamentResults Place 1-4 at every Worlds; filtered to EU/NA teams
+    sources: ["Leaguepedia Cargo: TournamentResults Place 1-4 at every Worlds; filtered to EU/NA teams"],
     answers: [
       { text: "G2 Esports", aliases: ["G2"], tier: "plankton", points: 10,
         note: "G2. Three years in a row, 2018 to 2020. Empty netter." },
@@ -4807,7 +4789,7 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that played in an MSI final",
     hint: "Winners or losers, 2015 to 2026.",
-    closed: true, // Leaguepedia Cargo: TournamentResults Place 1 and 2 at every Mid-Season Invitational, 2015-2026
+    sources: ["Leaguepedia Cargo: TournamentResults Place 1 and 2 at every Mid-Season Invitational, 2015-2026"],
     answers: [
       { text: "T1", aliases: ["SKT", "SK Telecom T1", "SKT T1"], tier: "plankton", points: 10 },
       { text: "G2 Esports", aliases: ["G2"], tier: "too-clever", points: 15 },
@@ -4833,7 +4815,7 @@ export const PROMPTS: Prompt[] = [
     category: "Caedrel",
     prompt: "Name a team Caedrel played for",
     hint: "As a player, any league.",
-    closed: true, // Leaguepedia Cargo: TournamentPlayers + ScoreboardPlayers for Link=Caedrel (Marc Robert Lamont); showmatch-only teams excluded
+    sources: ["Leaguepedia Cargo: TournamentPlayers + ScoreboardPlayers for Link=Caedrel (Marc Robert Lamont); showmatch-only teams excluded"],
     answers: [
       { text: "Excel Esports", aliases: ["Excel", "XL"], tier: "plankton", points: 10,
         note: "Excel. His LEC jungle days, 75 games. Empty netter." },
@@ -4861,7 +4843,7 @@ export const PROMPTS: Prompt[] = [
     category: "Caedrel",
     prompt: "Name a Los Ratones player or coach",
     hint: "Caedrel's team. Any event.",
-    closed: true, // Leaguepedia Cargo: TournamentPlayers Team=Los Ratones (Red Bull League of Its Own 2024-25, NLC 2025, EMEA Masters 2025, LEC 2026)
+    sources: ["Leaguepedia Cargo: TournamentPlayers Team=Los Ratones (Red Bull League of Its Own 2024-25, NLC 2025, EMEA Masters 2025, LEC 2026)"],
     answers: [
       { text: "Caedrel", aliases: ["Marc Lamont"], tier: "plankton", points: 10,
         note: "Caedrel. The boss. Empty netter." },
@@ -4882,7 +4864,7 @@ export const PROMPTS: Prompt[] = [
     category: "League of Legends",
     prompt: "Name a League summoner spell",
     hint: "Any era. Not Arena or event-only spells.",
-    closed: true, // Data Dragon 16.24.1 summoner.json + League wiki "Summoner spell" (current + removed default spells)
+    sources: ["Data Dragon 16.24.1 summoner.json + League wiki \"Summoner spell\" (current + removed default spells)"],
     answers: [
       { text: "Flash", tier: "plankton", points: 10, note: "Flash. On D or F? Doesn't matter. Empty netter." },
       { text: "Ignite", aliases: ["Dot"], tier: "plankton", points: 10 },
@@ -4914,7 +4896,7 @@ export const PROMPTS: Prompt[] = [
     category: "League of Legends",
     prompt: "Name a keystone rune in League",
     hint: "Since runes came back in 2017. Removed ones count.",
-    closed: true, // Data Dragon 16.24.1 runesReforged.json (17 current keystones) + League wiki Rune page patch history (removed keystones)
+    sources: ["Data Dragon 16.24.1 runesReforged.json (17 current keystones) + League wiki Rune page patch history (removed keystones)"],
     answers: [
       { text: "Conqueror", aliases: ["Conq"], tier: "plankton", points: 10 },
       { text: "Electrocute", aliases: ["Elec"], tier: "plankton", points: 10 },
@@ -4946,7 +4928,7 @@ export const PROMPTS: Prompt[] = [
     category: "League of Legends",
     prompt: "Name an epic monster on Summoner's Rift",
     hint: "Any era. Each drake type counts.",
-    closed: true, // League wiki "Monster" (epic list) + "Atakhan" (added V25.S1.1, removed V26.01)
+    sources: ["League wiki \"Monster\" (epic list) + \"Atakhan\" (added V25.S1.1, removed V26.01)"],
     answers: [
       { text: "Baron Nashor", aliases: ["Baron", "Nashor"], tier: "plankton", points: 10 },
       { text: "Dragon", aliases: ["Drake", "Drag"], tier: "plankton", points: 10 },
@@ -4969,7 +4951,7 @@ export const PROMPTS: Prompt[] = [
     category: "TFT",
     prompt: "Name a TFT item component",
     hint: "The basic items you combine.",
-    closed: true, // Community Dragon TFT data (latest): base component items TFT_Item_* incl. Spatula + Frying Pan
+    sources: ["Community Dragon TFT data (latest): base component items TFT_Item_* incl. Spatula + Frying Pan"],
     answers: [
       { text: "B.F. Sword", aliases: ["BF Sword", "BF", "Sword"], tier: "plankton", points: 10 },
       { text: "Recurve Bow", aliases: ["Bow"], tier: "plankton", points: 10 },
@@ -4990,7 +4972,7 @@ export const PROMPTS: Prompt[] = [
     category: "TFT",
     prompt: "Name a TFT item made with a B.F. Sword",
     hint: "Full items. Not emblems.",
-    closed: true, // Community Dragon TFT data: item compositions containing TFT_Item_BFSword (same in Set 16 and Set 17)
+    sources: ["Community Dragon TFT data: item compositions containing TFT_Item_BFSword (same in Set 16 and Set 17)"],
     answers: [
       { text: "Infinity Edge", aliases: ["IE"], tier: "plankton", points: 10, note: "IE. Sword plus Gloves. Empty netter." },
       { text: "Bloodthirster", aliases: ["BT"], tier: "plankton", points: 10 },
@@ -5009,7 +4991,7 @@ export const PROMPTS: Prompt[] = [
     category: "Overwatch",
     prompt: "Name an Overwatch Control map",
     hint: "King of the hill. The point maps.",
-    closed: true, // OverFast API /maps (gamemodes contains "control"), Dec 2026
+    sources: ["OverFast API /maps (gamemodes contains \"control\"), Dec 2026"],
     answers: [
       { text: "Lijiang Tower", aliases: ["Lijiang"], tier: "plankton", points: 10,
         note: "Lijiang Tower. Like the Discord server. Empty netter." },
@@ -5031,7 +5013,7 @@ export const PROMPTS: Prompt[] = [
     category: "Overwatch",
     prompt: "Name an Overwatch game mode",
     hint: "Map types like Escort or Control.",
-    closed: true, // OverFast API /gamemodes (Practice Range + Workshop excluded), Dec 2026
+    sources: ["OverFast API /gamemodes (Practice Range + Workshop excluded), Dec 2026"],
     answers: [
       { text: "Escort", aliases: ["Payload"], tier: "plankton", points: 10 },
       { text: "Control", aliases: ["King of the Hill", "KOTH"], tier: "plankton", points: 10 },
@@ -5054,7 +5036,7 @@ export const PROMPTS: Prompt[] = [
     category: "Valorant",
     prompt: "Name a Valorant map",
     hint: "Normal maps or Team Deathmatch maps.",
-    closed: true, // valorant-api.com /v1/maps (Range, Basic Training and Skirmish maps excluded), Dec 2026
+    sources: ["valorant-api.com /v1/maps (Range, Basic Training and Skirmish maps excluded), Dec 2026"],
     answers: [
       { text: "Ascent", tier: "plankton", points: 10 },
       { text: "Bind", tier: "plankton", points: 10 },
@@ -5083,7 +5065,7 @@ export const PROMPTS: Prompt[] = [
     category: "Valorant",
     prompt: "Name a Valorant gun",
     hint: "Anything you can buy.",
-    closed: true, // valorant-api.com /v1/weapons (20 guns + shop costs; Melee excluded), Dec 2026
+    sources: ["valorant-api.com /v1/weapons (20 guns + shop costs; Melee excluded), Dec 2026"],
     answers: [
       { text: "Vandal", tier: "plankton", points: 10 },
       { text: "Phantom", tier: "plankton", points: 10 },
@@ -5114,7 +5096,7 @@ export const PROMPTS: Prompt[] = [
     category: "Valorant",
     prompt: "Name a Valorant agent's ultimate",
     hint: "The ult's name, not the agent.",
-    closed: true, // valorant-api.com /v1/agents?isPlayableCharacter=true, slot "Ultimate" for all 30 agents, Dec 2026
+    sources: ["valorant-api.com /v1/agents?isPlayableCharacter=true, slot \"Ultimate\" for all 30 agents, Dec 2026"],
     answers: [
       { text: "Blade Storm", aliases: ["Bladestorm"], tier: "plankton", points: 10, note: "Blade Storm. Jett's knives. Empty netter." },
       { text: "Showstopper", aliases: ["Show Stopper"], tier: "plankton", points: 10 },
@@ -5155,7 +5137,7 @@ export const PROMPTS: Prompt[] = [
     category: "Destiny 2",
     prompt: "Name a Destiny 2 Super",
     hint: "Any class, any element.",
-    closed: true, // Bungie API Destiny 2 manifest (DestinyInventoryItemDefinition, itemTypeDisplayName "Super Ability"), Dec 2026
+    sources: ["Bungie API Destiny 2 manifest (DestinyInventoryItemDefinition, itemTypeDisplayName \"Super Ability\"), Dec 2026"],
     answers: [
       { text: "Golden Gun", aliases: ["GG", "Golden Gun: Deadshot", "Golden Gun: Marksman"], tier: "plankton", points: 10 },
       { text: "Nova Bomb", aliases: ["Nova", "Nova Bomb: Cataclysm", "Nova Bomb: Vortex"], tier: "plankton", points: 10 },
@@ -5193,7 +5175,7 @@ export const PROMPTS: Prompt[] = [
     category: "Destiny 2",
     prompt: "Name a Destiny subclass",
     hint: "By name, like Gunslinger. Destiny 1 counts.",
-    closed: true, // Bungie API D2 manifest (itemType 16 subclasses) + Destinypedia Broodweaver page (full Hunter/Titan/Warlock list incl. D1-only)
+    sources: ["Bungie API D2 manifest (itemType 16 subclasses) + Destinypedia Broodweaver page (full Hunter/Titan/Warlock list incl. D1-only)"],
     answers: [
       { text: "Gunslinger", tier: "plankton", points: 10 },
       { text: "Voidwalker", tier: "plankton", points: 10 },
@@ -5223,7 +5205,7 @@ export const PROMPTS: Prompt[] = [
     category: "Apex Legends",
     prompt: "Name an Apex Legends map",
     hint: "Any mode: Battle Royale, Arenas, Mixtape.",
-    closed: true, // Apex Legends Wiki (wiki.gg) "Maps": BR, Arenas, Control, Gun Run, TDM, Lockdown, limited-time maps, Dec 2026
+    sources: ["Apex Legends Wiki (wiki.gg) \"Maps\": BR, Arenas, Control, Gun Run, TDM, Lockdown, limited-time maps, Dec 2026"],
     answers: [
       { text: "Kings Canyon", aliases: ["King's Canyon", "KC"], tier: "plankton", points: 10 },
       { text: "World's Edge", aliases: ["Worlds Edge", "WE"], tier: "plankton", points: 10 },
@@ -5268,7 +5250,7 @@ export const PROMPTS: Prompt[] = [
     category: "Apex Legends",
     prompt: "Name an Apex Legends gun",
     hint: "Any class. Not legend abilities.",
-    closed: true, // Apex Legends Wiki (wiki.gg) "Weapons": 32 weapons by class, Dec 2026
+    sources: ["Apex Legends Wiki (wiki.gg) \"Weapons\": 32 weapons by class, Dec 2026"],
     answers: [
       { text: "R-99 SMG", aliases: ["R-99", "R99"], tier: "plankton", points: 10 },
       { text: "Wingman", tier: "plankton", points: 10 },
@@ -5310,7 +5292,7 @@ export const PROMPTS: Prompt[] = [
     category: "Rainbow Six Siege",
     prompt: "Name a Rainbow Six Siege map",
     hint: "Any mode. Event and cut maps count.",
-    closed: true, // Rainbow Six wiki (fandom) Template:Maps/Siege + Category:Siege Maps, Dec 2026
+    sources: ["Rainbow Six wiki (fandom) Template:Maps/Siege + Category:Siege Maps, Dec 2026"],
     answers: [
       { text: "Bank", tier: "plankton", points: 10 },
       { text: "Clubhouse", tier: "plankton", points: 10 },
@@ -5352,7 +5334,7 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D condition",
     hint: "5e rules. Like Prone.",
-    closed: true, // D&D 5e SRD API (dnd5eapi.co /api/2014/conditions), 15 conditions
+    sources: ["D&D 5e SRD API (dnd5eapi.co /api/2014/conditions), 15 conditions"],
     answers: [
       { text: "Prone", tier: "plankton", points: 10 },
       { text: "Poisoned", tier: "plankton", points: 10 },
@@ -5378,7 +5360,7 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D damage type",
     hint: "5e rules. Like Fire.",
-    closed: true, // D&D 5e SRD API (dnd5eapi.co /api/2014/damage-types), 13 types
+    sources: ["D&D 5e SRD API (dnd5eapi.co /api/2014/damage-types), 13 types"],
     answers: [
       { text: "Fire", tier: "plankton", points: 10 },
       { text: "Cold", aliases: ["Ice", "Frost"], tier: "plankton", points: 10 },
@@ -5402,7 +5384,7 @@ export const PROMPTS: Prompt[] = [
     category: "Hearthstone",
     prompt: "Name a legendary from Hearthstone's Classic set",
     hint: "The 2014 originals.",
-    closed: true, // HearthstoneJSON cards.collectible.json: set VANILLA (Classic format), rarity LEGENDARY, 36 cards
+    sources: ["HearthstoneJSON cards.collectible.json: set VANILLA (Classic format), rarity LEGENDARY, 36 cards"],
     answers: [
       { text: "Leeroy Jenkins", aliases: ["Leeroy", "Leroy Jenkins"], tier: "plankton", points: 10, note: "LEEEROOOY. Empty netter." },
       { text: "Ragnaros the Firelord", aliases: ["Ragnaros", "Rag"], tier: "plankton", points: 10 },
@@ -5449,8 +5431,8 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a Cloud9 League player, ever",
     hint: "Any role, any year.",
-    closed: true, // Leaguepedia: everyone who played a pro game for Cloud9, ranked by games played
-    alsoValid: C9_PLAYERS,
+    sources: ["Leaguepedia: everyone who played a pro game for Cloud9, ranked by games played"],
+    alsoValid: "C9_PLAYERS",
     answers: [
       { text: "Sneaky", tier: "plankton", points: 10 },
       { text: "Jensen", tier: "schooler", points: 30 },
@@ -5467,7 +5449,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a gun from Black Ops 1",
     hint: "Multiplayer. Primary or secondary.",
-    closed: true, // Call of Duty Wiki, Template:CoD7 Weapons (multiplayer guns, no SP/ZM-only), Dec 2026
+    sources: ["Call of Duty Wiki, Template:CoD7 Weapons (multiplayer guns, no SP/ZM-only), Dec 2026"],
     answers: [
       { text: "Famas", tier: "plankton", points: 10 },
       { text: "AK74u", aliases: ["AK-74u", "AK 74u", "74u", "AK74 u"], tier: "plankton", points: 10 },
@@ -5520,7 +5502,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a Black Ops 2 gun",
     hint: "Multiplayer. Any class slot.",
-    closed: true, // Call of Duty Wiki, Template:CoD9 Weapons (multiplayer guns, no SP/ZM-only), Dec 2026
+    sources: ["Call of Duty Wiki, Template:CoD9 Weapons (multiplayer guns, no SP/ZM-only), Dec 2026"],
     answers: [
       { text: "DSR 50", aliases: ["DSR", "DSR-50", "DSR50"], tier: "plankton", points: 10 },
       { text: "MSMC", tier: "plankton", points: 10 },
@@ -5569,7 +5551,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a Black Ops 1 perk",
     hint: "Multiplayer. Pro counts.",
-    closed: true, // Call of Duty Wiki, Template:CoD7 Perks (Tier 1-3), Dec 2026
+    sources: ["Call of Duty Wiki, Template:CoD7 Perks (Tier 1-3), Dec 2026"],
     answers: [
       { text: "Lightweight", aliases: ["Lightweight Pro"], tier: "plankton", points: 10 },
       { text: "Ghost", aliases: ["Ghost Pro"], tier: "plankton", points: 10 },
@@ -5593,7 +5575,7 @@ export const PROMPTS: Prompt[] = [
     id: "bo1-killstreak",
     category: "Black Ops",
     prompt: "Name a Black Ops 1 killstreak",
-    closed: true, // Call of Duty Wiki, Template:CoD7 Perks (Killstreaks group), Dec 2026
+    sources: ["Call of Duty Wiki, Template:CoD7 Perks (Killstreaks group), Dec 2026"],
     answers: [
       { text: "Attack Dogs", aliases: ["Dogs"], tier: "plankton", points: 10 },
       { text: "Spy Plane", aliases: ["UAV"], tier: "plankton", points: 10 },
@@ -5617,7 +5599,7 @@ export const PROMPTS: Prompt[] = [
     id: "bo2-scorestreak",
     category: "Black Ops",
     prompt: "Name a Black Ops 2 scorestreak",
-    closed: true, // Call of Duty Wiki, Template:CoD9 Perks (Scorestreaks group), Dec 2026
+    sources: ["Call of Duty Wiki, Template:CoD9 Perks (Scorestreaks group), Dec 2026"],
     answers: [
       { text: "UAV", aliases: ["UAV Recon"], tier: "plankton", points: 10 },
       { text: "Swarm", tier: "plankton", points: 10 },
@@ -5649,7 +5631,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a Black Ops 1 map",
     hint: "Multiplayer. DLC counts.",
-    closed: true, // Call of Duty Wiki, Template:CoD7 Maps (launch + First Strike, Escalation, Annihilation), Dec 2026
+    sources: ["Call of Duty Wiki, Template:CoD7 Maps (launch + First Strike, Escalation, Annihilation), Dec 2026"],
     answers: [
       { text: "Nuketown", tier: "plankton", points: 10 },
       { text: "Firing Range", tier: "too-clever", points: 15 },
@@ -5686,7 +5668,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a Black Ops 2 map",
     hint: "Multiplayer. DLC counts.",
-    closed: true, // Call of Duty Wiki, Template:CoD9 Maps (launch, bonus, Revolution, Uprising, Vengeance, Apocalypse), Dec 2026
+    sources: ["Call of Duty Wiki, Template:CoD9 Maps (launch, bonus, Revolution, Uprising, Vengeance, Apocalypse), Dec 2026"],
     answers: [
       { text: "Nuketown 2025", aliases: ["Nuketown"], tier: "plankton", points: 10 },
       { text: "Raid", tier: "plankton", points: 10 },
@@ -5728,7 +5710,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a Black Ops Zombies map",
     hint: "BO1 or BO2. DLC, Grief and Survival maps count.",
-    closed: true, // Call of Duty Wiki, Templates CoD7 Maps + CoD9 Maps (ZM entries), Dec 2026
+    sources: ["Call of Duty Wiki, Templates CoD7 Maps + CoD9 Maps (ZM entries), Dec 2026"],
     answers: [
       { text: "Kino der Toten", aliases: ["Kino"], tier: "plankton", points: 10 },
       { text: "Origins", tier: "plankton", points: 10 },
@@ -5762,7 +5744,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a Zombies perk",
     hint: "A Perk-a-Cola from BO1 or BO2.",
-    closed: true, // Call of Duty Wiki, Perk-a-Cola page (Classic Perks introduced in BO1/BO2), Dec 2026
+    sources: ["Call of Duty Wiki, Perk-a-Cola page (Classic Perks introduced in BO1/BO2), Dec 2026"],
     answers: [
       { text: "Juggernog", aliases: ["Jugg", "Jug"], tier: "plankton", points: 10 },
       { text: "Speed Cola", aliases: ["Speed"], tier: "too-clever", points: 15 },
@@ -5784,7 +5766,7 @@ export const PROMPTS: Prompt[] = [
     category: "Black Ops",
     prompt: "Name a Zombies Wonder Weapon",
     hint: "BO1 or BO2. Grenades and melee count.",
-    closed: true, // Call of Duty Wiki, Templates CoD7 Weapons + CoD9 Weapons (Wonder Weapons groups), Dec 2026
+    sources: ["Call of Duty Wiki, Templates CoD7 Weapons + CoD9 Weapons (Wonder Weapons groups), Dec 2026"],
     answers: [
       { text: "Ray Gun", aliases: ["Raygun"], tier: "plankton", points: 10 },
       { text: "Thundergun", aliases: ["Thunder Gun"], tier: "too-clever", points: 15 },
@@ -5821,7 +5803,7 @@ export const PROMPTS: Prompt[] = [
     category: "Halo Reach",
     prompt: "Name a member of Noble Team",
     hint: "Halo: Reach. Former members count.",
-    closed: true, // Halopedia, NOBLE Team (Composition: latest + former members), Dec 2026
+    sources: ["Halopedia, NOBLE Team (Composition: latest + former members), Dec 2026"],
     answers: [
       { text: "Noble Six", aliases: ["Six", "Noble 6", "B312", "SPARTAN-B312", "Spartan B312"], tier: "plankton", points: 10 },
       { text: "Jorge", aliases: ["Jorge-052", "Noble Five", "Noble 5"], tier: "plankton", points: 10 },
@@ -5840,7 +5822,7 @@ export const PROMPTS: Prompt[] = [
     category: "Halo Reach",
     prompt: "Name a Halo Reach weapon",
     hint: "Grenades and turrets count.",
-    closed: true, // Halopedia, Halo: Reach (Weapons: UNSC + Covenant usable) + 7 wood page, Dec 2026
+    sources: ["Halopedia, Halo: Reach (Weapons: UNSC + Covenant usable) + 7 wood page, Dec 2026"],
     answers: [
       { text: "Assault Rifle", aliases: ["AR", "MA37"], tier: "plankton", points: 10 },
       { text: "DMR", aliases: ["M392 DMR"], tier: "plankton", points: 10 },
@@ -5877,7 +5859,7 @@ export const PROMPTS: Prompt[] = [
     id: "reach-armor-ability",
     category: "Halo Reach",
     prompt: "Name a Halo Reach armor ability",
-    closed: true, // Halopedia, Armor ability (Reach has seven) + Halo: Reach equipment list, Dec 2026
+    sources: ["Halopedia, Armor ability (Reach has seven) + Halo: Reach equipment list, Dec 2026"],
     answers: [
       { text: "Sprint", tier: "plankton", points: 10 },
       { text: "Jetpack", aliases: ["Jet Pack"], tier: "plankton", points: 10 },
@@ -5894,7 +5876,7 @@ export const PROMPTS: Prompt[] = [
     category: "Halo Reach",
     prompt: "Name a Halo Reach map",
     hint: "Multiplayer or Firefight. DLC counts.",
-    closed: true, // Halopedia, Halo: Reach (Multiplayer: 24 multiplayer maps + 10 Firefight maps), Dec 2026
+    sources: ["Halopedia, Halo: Reach (Multiplayer: 24 multiplayer maps + 10 Firefight maps), Dec 2026"],
     answers: [
       { text: "Forge World", tier: "plankton", points: 10 },
       { text: "Sword Base", tier: "plankton", points: 10 },
@@ -5939,7 +5921,7 @@ export const PROMPTS: Prompt[] = [
     category: "Halo Reach",
     prompt: "Name a vehicle you can drive in Halo Reach",
     hint: "UNSC or Covenant.",
-    closed: true, // Halopedia, Halo: Reach (Vehicles: UNSC + Covenant usable), Dec 2026
+    sources: ["Halopedia, Halo: Reach (Vehicles: UNSC + Covenant usable), Dec 2026"],
     answers: [
       { text: "Warthog", aliases: ["Hog", "Chain Gun Warthog"], tier: "plankton", points: 10 },
       { text: "Banshee", tier: "too-clever", points: 15 },
@@ -5966,7 +5948,7 @@ export const PROMPTS: Prompt[] = [
     id: "reach-enemy",
     category: "Halo Reach",
     prompt: "Name a Covenant enemy in Halo Reach",
-    closed: true, // Halopedia, Halo: Reach (Species and entities: Covenant species), Dec 2026
+    sources: ["Halopedia, Halo: Reach (Species and entities: Covenant species), Dec 2026"],
     answers: [
       { text: "Grunt", aliases: ["Unggoy"], tier: "plankton", points: 10 },
       { text: "Elite", aliases: ["Sangheili"], tier: "plankton", points: 10 },
@@ -5984,7 +5966,7 @@ export const PROMPTS: Prompt[] = [
     category: "Smash Bros",
     prompt: "Name a Smash Ultimate fighter",
     hint: "DLC counts.",
-    closed: true, // SmashWiki, Template:SSBU character table (all 89 fighters + Pokémon Trainer), Dec 2026
+    sources: ["SmashWiki, Template:SSBU character table (all 89 fighters + Pokémon Trainer), Dec 2026"],
     answers: [
       { text: "Mario", tier: "plankton", points: 10 },
       { text: "Pikachu", tier: "plankton", points: 10 },
@@ -6084,7 +6066,7 @@ export const PROMPTS: Prompt[] = [
     category: "Smash Bros",
     prompt: "Name a Smash Ultimate item",
     hint: "Anything you can turn on in the item menu.",
-    closed: true, // SmashWiki, Item (Regular items table, SSBU column), Dec 2026
+    sources: ["SmashWiki, Item (Regular items table, SSBU column), Dec 2026"],
     answers: [
       { text: "Smash Ball", tier: "plankton", points: 10 },
       { text: "Home-Run Bat", aliases: ["Home Run Bat", "Bat", "Baseball Bat"], tier: "plankton", points: 10 },
@@ -6181,7 +6163,7 @@ export const PROMPTS: Prompt[] = [
     category: "Smash Bros",
     prompt: "Name a Smash Ultimate Assist Trophy",
     hint: "The character that pops out.",
-    closed: true, // SmashWiki, Assist Trophy (In Super Smash Bros. Ultimate table, 59 entries), Dec 2026
+    sources: ["SmashWiki, Assist Trophy (In Super Smash Bros. Ultimate table, 59 entries), Dec 2026"],
     answers: [
       { text: "Waluigi", tier: "plankton", points: 10 },
       { text: "Shadow", aliases: ["Shadow the Hedgehog"], tier: "plankton", points: 10 },
@@ -6250,7 +6232,7 @@ export const PROMPTS: Prompt[] = [
     category: "Smash Bros",
     prompt: "Name a Pokémon that pops out of a Poké Ball in Smash Ultimate",
     hint: "Master Balls count.",
-    closed: true, // SmashWiki, Poké Ball (List of Poké Ball Pokémon, Ultimate: 55), Dec 2026
+    sources: ["SmashWiki, Poké Ball (List of Poké Ball Pokémon, Ultimate: 55), Dec 2026"],
     answers: [
       { text: "Snorlax", aliases: ["Kabigon"], tier: "plankton", points: 10 },
       { text: "Goldeen", aliases: ["Tosakinto"], tier: "plankton", points: 10,
@@ -6317,7 +6299,7 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart Wii track",
     hint: "Retro tracks count. \"GCN\", \"N64\" etc. optional.",
-    closed: true, // Super Mario Wiki, Mario Kart Wii (Courses: Wii + Retro Grand Prix, 32 tracks), Dec 2026
+    sources: ["Super Mario Wiki, Mario Kart Wii (Courses: Wii + Retro Grand Prix, 32 tracks), Dec 2026"],
     answers: [
       { text: "Coconut Mall", tier: "plankton", points: 10 },
       { text: "Rainbow Road", tier: "plankton", points: 10 },
@@ -6359,7 +6341,7 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart item",
     hint: "Any game in the series, even Tour.",
-    closed: true, // Super Mario Wiki, List of items in the Mario Kart series (Main games table, 54 items), Dec 2026
+    sources: ["Super Mario Wiki, List of items in the Mario Kart series (Main games table, 54 items), Dec 2026"],
     answers: [
       { text: "Spiny Shell", aliases: ["Blue Shell", "Spiny"], tier: "plankton", points: 10 },
       { text: "Banana Peel", aliases: ["Banana"], tier: "plankton", points: 10 },
@@ -6424,7 +6406,7 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart 8 Deluxe driver",
     hint: "DLC drivers count.",
-    closed: true, // Super Mario Wiki, Mario Kart 8 Deluxe (Characters table, base + Booster Course Pass), Dec 2026
+    sources: ["Super Mario Wiki, Mario Kart 8 Deluxe (Characters table, base + Booster Course Pass), Dec 2026"],
     answers: [
       { text: "Mario", tier: "plankton", points: 10 },
       { text: "Luigi", tier: "plankton", points: 10 },
@@ -6484,7 +6466,7 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart cup",
     hint: "Any game except Tour.",
-    closed: true, // Super Mario Wiki, Cup (List of Mario Kart cups, all games except Tour), Dec 2026
+    sources: ["Super Mario Wiki, Cup (List of Mario Kart cups, all games except Tour), Dec 2026"],
     answers: [
       { text: "Mushroom Cup", aliases: ["Mushroom"], tier: "plankton", points: 10 },
       { text: "Star Cup", aliases: ["Star"], tier: "plankton", points: 10 },
@@ -6521,7 +6503,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a Pokémon type",
     hint: "Tera types count.",
-    closed: true, // PokéAPI /type list (minus 'unknown' and 'shadow') + Pokémon Wiki, Stellar type, Dec 2026
+    sources: ["PokéAPI /type list (minus 'unknown' and 'shadow') + Pokémon Wiki, Stellar type, Dec 2026"],
     answers: [
       { text: "Fire", tier: "plankton", points: 10 },
       { text: "Water", tier: "plankton", points: 10 },
@@ -6551,7 +6533,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a starter Pokémon",
     hint: "The first form you pick. Pikachu and Eevee count.",
-    closed: true, // Pokémon Wiki first partner Pokémon (Gen 1-9 main series) + Yellow/Let's Go partners; names via PokéAPI, Dec 2026
+    sources: ["Pokémon Wiki first partner Pokémon (Gen 1-9 main series) + Yellow/Let's Go partners; names via PokéAPI, Dec 2026"],
     answers: [
       { text: "Charmander", aliases: ["Hitokage"], tier: "plankton", points: 10 },
       { text: "Pikachu", tier: "plankton", points: 10 },
@@ -6595,7 +6577,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a Legendary Pokémon",
     hint: "Mythicals like Mew count too.",
-    closed: true, // PokéAPI GraphQL: all species with is_legendary or is_mythical (71 + 23), Dec 2026
+    sources: ["PokéAPI GraphQL: all species with is_legendary or is_mythical (71 + 23), Dec 2026"],
     answers: [
       { text: "Mewtwo", tier: "plankton", points: 10 },
       { text: "Mew", tier: "plankton", points: 10 },
@@ -6699,7 +6681,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a Kanto Gym Leader",
     hint: "Gen 1 or Gen 2 games.",
-    closed: true, // Pokémon Wiki, Gym Leader (Kanto table, incl. Gold/Silver replacements), Dec 2026
+    sources: ["Pokémon Wiki, Gym Leader (Kanto table, incl. Gold/Silver replacements), Dec 2026"],
     answers: [
       { text: "Brock", tier: "plankton", points: 10 },
       { text: "Misty", tier: "plankton", points: 10 },
@@ -6720,7 +6702,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a Pokémon Ash owned in Kanto",
     hint: "Original anime, up to the Orange Islands. Evolved forms count.",
-    closed: true, // Pokémon Wiki, Ash Ketchum/The Beginning (Pokémon: on hand, with Oak, in training, released, traded, traveled with), Dec 2026
+    sources: ["Pokémon Wiki, Ash Ketchum/The Beginning (Pokémon: on hand, with Oak, in training, released, traded, traveled with), Dec 2026"],
     answers: [
       { text: "Pikachu", tier: "plankton", points: 10 },
       { text: "Charizard", aliases: ["Charmander", "Charmeleon", "Hitokage", "Lizardon"], tier: "plankton", points: 10 },
@@ -6745,7 +6727,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a Pokémon region",
     hint: "Spin-offs and anime count.",
-    closed: true, // Pokémon Wiki, Region (main, spin-off and anime-exclusive regions), Dec 2026
+    sources: ["Pokémon Wiki, Region (main, spin-off and anime-exclusive regions), Dec 2026"],
     answers: [
       { text: "Kanto", tier: "plankton", points: 10 },
       { text: "Johto", tier: "too-clever", points: 15 },
@@ -6779,7 +6761,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name an NHL mascot",
     hint: "Any team, now or gone. The Rangers don't have one.",
-    closed: true, // Wikipedia "List of National Hockey League mascots" (current + past teams), Dec 2026
+    sources: ["Wikipedia \"List of National Hockey League mascots\" (current + past teams), Dec 2026"],
     answers: [
       { text: "Spartacat", tier: "plankton", points: 10, note: "Spartacat, the Sens' lion since 1992. Home ice. Empty netter." },
       { text: "Gritty", tier: "plankton", points: 10, note: "Gritty, the Flyers' orange mystery, since 2018. Empty netter." },
@@ -6848,7 +6830,7 @@ export const PROMPTS: Prompt[] = [
     category: "Senators",
     prompt: "Name a team the Sens played in the playoffs",
     hint: "Any series, 1997 to now.",
-    closed: true, // Wikipedia "List of Ottawa Senators seasons" postseason column (29 series, 1997–2026)
+    sources: ["Wikipedia \"List of Ottawa Senators seasons\" postseason column (29 series, 1997–2026)"],
     answers: [
       { text: "Toronto Maple Leafs", aliases: ["Leafs", "Maple Leafs", "Toronto"], tier: "plankton", points: 10,
         note: "Five series: 2000, 2001, 2002, 2004, 2025. The Battle of Ontario. Empty netter." },
@@ -6878,7 +6860,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name a piece of hockey gear",
     hint: "Players or goalies.",
-    closed: true, // Wikipedia "Ice hockey equipment" (players + goalies sections); "Skate guard"; "Hockey tape" redirects to "Ice hockey"
+    sources: ["Wikipedia \"Ice hockey equipment\" (players + goalies sections); \"Skate guard\"; \"Hockey tape\" redirects to \"Ice hockey\""],
     answers: [
       { text: "Skates", aliases: ["Skate", "Hockey skates"], tier: "plankton", points: 10 },
       { text: "Stick", aliases: ["Hockey stick", "Twig"], tier: "plankton", points: 10 },
@@ -6919,7 +6901,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name a flag in F1",
     hint: "The flags marshals wave at drivers.",
-    closed: true, // formula1.com "The beginner's guide to F1 flags" (2026) + Wikipedia "Racing flags" (national flag start)
+    sources: ["formula1.com \"The beginner's guide to F1 flags\" (2026) + Wikipedia \"Racing flags\" (national flag start)"],
     answers: [
       { text: "Chequered flag", aliases: ["Checkered flag", "Chequered", "Checkered", "Checker flag"], tier: "plankton", points: 10 },
       { text: "Red flag", aliases: ["Red"], tier: "plankton", points: 10 },
@@ -6949,7 +6931,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 tyre",
     hint: "Compound names count (C1, C2...).",
-    closed: true, // Wikipedia "Formula One tyres" (2026 table, C0/C6 history); Pirelli "rainbow tyre range" page (2018 names + vote); formula1.com 2016 ultrasoft
+    sources: ["Wikipedia \"Formula One tyres\" (2026 table, C0/C6 history); Pirelli \"rainbow tyre range\" page (2018 names + vote); formula1.com 2016 ultrasoft"],
     answers: [
       { text: "Soft", aliases: ["Softs", "Soft tyre"], tier: "plankton", points: 10 },
       { text: "Medium", aliases: ["Mediums", "Medium tyre"], tier: "plankton", points: 10 },
@@ -6977,7 +6959,7 @@ export const PROMPTS: Prompt[] = [
     category: "Swimming",
     prompt: "Name a swimming stroke",
     hint: "Any style, not just the Olympic four.",
-    closed: true, // Wikipedia "List of swimming styles" (all styles + special purpose styles), "Trudgen"
+    sources: ["Wikipedia \"List of swimming styles\" (all styles + special purpose styles), \"Trudgen\""],
     answers: [
       { text: "Freestyle", aliases: ["Front crawl", "Free", "Crawl"], tier: "plankton", points: 10 },
       { text: "Butterfly", aliases: ["Fly"], tier: "plankton", points: 10 },
@@ -7024,7 +7006,7 @@ export const PROMPTS: Prompt[] = [
     category: "Golf",
     prompt: "Name a bad golf shot",
     hint: "The ones you hit with the boys.",
-    closed: true, // Wikipedia "Glossary of golf" (mis-hit / errant-shot entries), Dec 2026
+    sources: ["Wikipedia \"Glossary of golf\" (mis-hit / errant-shot entries), Dec 2026"],
     answers: [
       { text: "Slice", aliases: ["Sliced"], tier: "plankton", points: 10 },
       { text: "Hook", aliases: ["Hooked"], tier: "plankton", points: 10 },
@@ -7060,7 +7042,7 @@ export const PROMPTS: Prompt[] = [
     category: "Golf",
     prompt: "Name a way to play golf with friends",
     hint: "Game formats and bets. Not shots.",
-    closed: true, // Wikipedia "Glossary of golf" (format / scoring / betting entries), Dec 2026
+    sources: ["Wikipedia \"Glossary of golf\" (format / scoring / betting entries), Dec 2026"],
     answers: [
       { text: "Scramble", tier: "plankton", points: 10 },
       { text: "Best ball", aliases: ["Bestball"], tier: "plankton", points: 10 },
@@ -7087,7 +7069,7 @@ export const PROMPTS: Prompt[] = [
     category: "Ottawa",
     prompt: "Name an O-Train station",
     hint: "Open or being built.",
-    closed: true, // Wikipedia "List of O-Train stations" (25 open + 16 under construction), Dec 2026; renames from station articles
+    sources: ["Wikipedia \"List of O-Train stations\" (25 open + 16 under construction), Dec 2026; renames from station articles"],
     answers: [
       { text: "Rideau", tier: "plankton", points: 10 },
       { text: "Parliament", tier: "plankton", points: 10 },
@@ -7143,7 +7125,7 @@ export const PROMPTS: Prompt[] = [
     category: "Ottawa",
     prompt: "Name a BeaverTails flavour",
     hint: "The pastry. The name or the toppings both count.",
-    closed: true, // beavertails.com/products?category=beavertails-pastry (Dec 2026) + Wikipedia "BeaverTails" (Obama Tail, Killaloe 1978)
+    sources: ["beavertails.com/products?category=beavertails-pastry (Dec 2026) + Wikipedia \"BeaverTails\" (Obama Tail, Killaloe 1978)"],
     answers: [
       { text: "The Classic", aliases: ["Classic", "Cinnamon sugar", "Cinnamon and sugar", "Cinnamon"], tier: "plankton", points: 10,
         note: "Cinnamon and sugar. The original. Empty netter." },
@@ -7173,7 +7155,7 @@ export const PROMPTS: Prompt[] = [
     category: "Blue Jays",
     prompt: "Name a team the Jays played in the playoffs",
     hint: "Any series, 1985 to now.",
-    closed: true, // Wikipedia "List of Toronto Blue Jays seasons" postseason column (1985–2026); series articles for notes
+    sources: ["Wikipedia \"List of Toronto Blue Jays seasons\" postseason column (1985–2026); series articles for notes"],
     answers: [
       { text: "Philadelphia Phillies", aliases: ["Phillies", "Philadelphia", "Philly"], tier: "plankton", points: 10,
         note: "1993 World Series: Joe Carter's walk-off homer in Game 6. Empty netter." },
@@ -7203,7 +7185,7 @@ export const PROMPTS: Prompt[] = [
     category: "Food",
     prompt: "Name a Frosty flavour",
     hint: "Wendy's, any year. US flavours count.",
-    closed: true, // Wikipedia "Frosty (frozen dairy dessert)", Specialty flavors section, Dec 2026
+    sources: ["Wikipedia \"Frosty (frozen dairy dessert)\", Specialty flavors section, Dec 2026"],
     answers: [
       { text: "Chocolate", aliases: ["Chocolate Frosty", "Original"], tier: "plankton", points: 10,
         note: "The original. Secretly part vanilla, so it wouldn't overpower the burgers. Empty netter." },
@@ -7235,7 +7217,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name an NHL team that's gone",
     hint: "Moved away or folded.",
-    closed: true, // Wikipedia "List of defunct and relocated National Hockey League teams" (20 teams), Dec 2026; "Hamilton Tigers (ice hockey)"
+    sources: ["Wikipedia \"List of defunct and relocated National Hockey League teams\" (20 teams), Dec 2026; \"Hamilton Tigers (ice hockey)\""],
     answers: [
       { text: "Hartford Whalers", aliases: ["Whalers", "Hartford"], tier: "plankton", points: 10, note: "Now the Carolina Hurricanes (1997). Empty netter." },
       { text: "Quebec Nordiques", aliases: ["Nordiques"], tier: "plankton", points: 10, note: "Moved to Denver in 1995: the Avalanche. Empty netter." },
@@ -7270,7 +7252,7 @@ export const PROMPTS: Prompt[] = [
     category: "Ottawa",
     prompt: "Name an Ottawa sports team, ever",
     hint: "Pro, junior or minor league. Gone teams count.",
-    closed: true, // Wikipedia "Sports in Ottawa" (pro, semi-pro/junior, defunct + past-teams tables), Dec 2026; "Ottawa Civics"
+    sources: ["Wikipedia \"Sports in Ottawa\" (pro, semi-pro/junior, defunct + past-teams tables), Dec 2026; \"Ottawa Civics\""],
     answers: [
       { text: "Ottawa Senators", aliases: ["Senators", "Sens"], tier: "plankton", points: 10 },
       { text: "Ottawa Redblacks", aliases: ["Redblacks", "Red Blacks"], tier: "plankton", points: 10 },
@@ -7318,7 +7300,7 @@ export const PROMPTS: Prompt[] = [
     category: "K-pop",
     prompt: "Name a TWICE single",
     hint: "Korean, Japanese or English.",
-    closed: true, // Wikipedia "Twice singles discography" (Korean/Japanese/English singles + promo singles), Dec 2026; "Takedown (song)"
+    sources: ["Wikipedia \"Twice singles discography\" (Korean/Japanese/English singles + promo singles), Dec 2026; \"Takedown (song)\""],
     answers: [
       { text: "Fancy", tier: "plankton", points: 10 },
       { text: "TT", tier: "plankton", points: 10 },

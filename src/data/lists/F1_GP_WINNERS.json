@@ -1,0 +1,44 @@
+{
+ "name": "F1_GP_WINNERS",
+ "source": "Jolpica F1 API: every Grand Prix winner since 2019, by wins",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "tiers": {
+  "schooler": [
+   "Lewis Hamilton",
+   "Max Verstappen",
+   "Lando Norris",
+   "Andrea Kimi Antonelli"
+  ],
+  "rare": [
+   "Valtteri Bottas",
+   "Charles Leclerc",
+   "Sergio Pérez",
+   "Carlos Sainz",
+   "George Russell",
+   "Oscar Piastri"
+  ],
+  "deep-cut": [
+   "Sebastian Vettel",
+   "Pierre Gasly",
+   "Esteban Ocon",
+   "Daniel Ricciardo"
+  ]
+ },
+ "aliases": {
+  "Bottas": "Valtteri Bottas",
+  "Hamilton": "Lewis Hamilton",
+  "Verstappen": "Max Verstappen",
+  "Leclerc": "Charles Leclerc",
+  "Vettel": "Sebastian Vettel",
+  "Gasly": "Pierre Gasly",
+  "Pérez": "Sergio Pérez",
+  "Ocon": "Esteban Ocon",
+  "Ricciardo": "Daniel Ricciardo",
+  "Sainz": "Carlos Sainz",
+  "Russell": "George Russell",
+  "Norris": "Lando Norris",
+  "Piastri": "Oscar Piastri",
+  "Antonelli": "Andrea Kimi Antonelli"
+ }
+}

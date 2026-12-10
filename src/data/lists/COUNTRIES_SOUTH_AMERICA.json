@@ -1,0 +1,28 @@
+{
+ "name": "COUNTRIES_SOUTH_AMERICA",
+ "source": "south america: UN members (+ transcontinental), ranked by Wikipedia views",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "shortForms": "nicknames",
+ "tiers": {
+  "schooler": [
+   "Brazil",
+   "Guyana",
+   "Argentina"
+  ],
+  "rare": [
+   "Colombia",
+   "Chile",
+   "Venezuela",
+   "Suriname"
+  ],
+  "deep-cut": [
+   "Paraguay",
+   "Peru",
+   "Uruguay",
+   "Bolivia",
+   "Ecuador"
+  ]
+ },
+ "aliases": {}
+}

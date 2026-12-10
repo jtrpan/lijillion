@@ -1,0 +1,29 @@
+{
+ "name": "T1_TOP",
+ "source": "Leaguepedia: every Top player in T1/SKT pro games, by games played",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "tiers": {
+  "schooler": [
+   "Zeus",
+   "Doran",
+   "Canna",
+   "MaRin",
+   "Khan",
+   "Duke",
+   "Impact"
+  ],
+  "rare": [
+   "Huni",
+   "Thal",
+   "Untara",
+   "Reapered"
+  ],
+  "deep-cut": [
+   "Haetae",
+   "Profit",
+   "Roach"
+  ]
+ },
+ "aliases": {}
+}

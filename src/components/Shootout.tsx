@@ -1,7 +1,8 @@
 import { useState } from "react";
 import type { Tier } from "../data/prompts.ts";
 import { PLAYABLE, shuffle } from "../lib/daily.ts";
-import { judge, key, TIERS } from "../lib/scoring.ts";
+import { loadLists } from "../lib/lists-browser.ts";
+import { key, TIERS, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { topAnswer } from "./Feedback.tsx";
@@ -36,11 +37,13 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     setTurn(r % names.length); // a different player opens each round
     setStage("ready");
   };
-  const start = () => {
+  const start = async () => {
     const players = names.map((n) => n.trim()).filter(Boolean);
     setNames(players);
     setScores(players.map(() => 0));
-    setDeck(shuffle(PLAYABLE));
+    const d = shuffle(PLAYABLE);
+    setDeck(d);
+    await loadLists(d.slice(0, 40)); // ponytail: the first 40 prompts' lists; nobody plays 40 shootout rounds
     newRound(0);
   };
   const pop = (why: string) => {
@@ -48,10 +51,9 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     setPopped(why);
     setStage("popped");
   };
-  const answer = (raw: string) => {
+  const answer = (o: Outcome) => {
     const name = names[turn];
-    if (!raw.trim()) return pop(`${name} ran out of time.`);
-    const o = judge(prompt, raw);
+    if (!o.input) return pop(`${name} ran out of time.`);
     if (o.tier === "miss") return pop(`${name} said “${o.input}”. ${o.message}`);
     const k = key(o.matched ?? o.input);
     const dupe = said.find((s) => s.k === k);

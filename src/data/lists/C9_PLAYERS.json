@@ -1,0 +1,57 @@
+{
+ "name": "C9_PLAYERS",
+ "source": "Leaguepedia: everyone who played a pro game for Cloud9, by games",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "tiers": {
+  "schooler": [
+   "Blaber",
+   "Sneaky",
+   "Zven",
+   "Vulcan",
+   "Jensen",
+   "Fudge",
+   "Meteos",
+   "Balls",
+   "Hai",
+   "Smoothie",
+   "LemonNation",
+   "Thanatos",
+   "Licorice",
+   "Berserker",
+   "Impact"
+  ],
+  "rare": [
+   "Contractz",
+   "Perkz",
+   "Nisqy",
+   "Zeyzal",
+   "Loki",
+   "Svenskeren",
+   "APA",
+   "EMENES",
+   "Jojopyun",
+   "Tactical",
+   "Incarnati0n",
+   "Ray",
+   "Summit",
+   "Rush"
+  ],
+  "deep-cut": [
+   "Winsome",
+   "Bunny FuFuu",
+   "Isles",
+   "k1ng",
+   "Goldenglue",
+   "Darshan",
+   "Diplex",
+   "Link",
+   "Keith",
+   "Kumo",
+   "Destiny",
+   "Deftly",
+   "Diamond"
+  ]
+ },
+ "aliases": {}
+}

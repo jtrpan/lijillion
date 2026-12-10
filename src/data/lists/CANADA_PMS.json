@@ -1,0 +1,59 @@
+{
+ "name": "CANADA_PMS",
+ "source": "Wikipedia: List of prime ministers of Canada",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "tiers": {
+  "schooler": [
+   "Mark Carney",
+   "Justin Trudeau",
+   "Pierre Trudeau",
+   "Jean Chrétien",
+   "Stephen Harper",
+   "Brian Mulroney"
+  ],
+  "rare": [
+   "William Lyon Mackenzie King",
+   "John A. Macdonald",
+   "Kim Campbell",
+   "Paul Martin",
+   "Lester B. Pearson",
+   "John Diefenbaker",
+   "Wilfrid Laurier",
+   "Joe Clark"
+  ],
+  "deep-cut": [
+   "John Turner",
+   "Robert Borden",
+   "Louis St. Laurent",
+   "John Abbott",
+   "R. B. Bennett",
+   "Charles Tupper",
+   "Alexander Mackenzie",
+   "Arthur Meighen",
+   "John Sparrow David Thompson",
+   "Mackenzie Bowell"
+  ]
+ },
+ "aliases": {
+  "Carney": "Mark Carney",
+  "Chrétien": "Jean Chrétien",
+  "Harper": "Stephen Harper",
+  "Mulroney": "Brian Mulroney",
+  "Campbell": "Kim Campbell",
+  "Martin": "Paul Martin",
+  "Pearson": "Lester B. Pearson",
+  "Diefenbaker": "John Diefenbaker",
+  "Laurier": "Wilfrid Laurier",
+  "Clark": "Joe Clark",
+  "Turner": "John Turner",
+  "Borden": "Robert Borden",
+  "Laurent": "Louis St. Laurent",
+  "Abbott": "John Abbott",
+  "Bennett": "R. B. Bennett",
+  "Tupper": "Charles Tupper",
+  "Mackenzie": "Alexander Mackenzie",
+  "Thompson": "John Sparrow David Thompson",
+  "Bowell": "Mackenzie Bowell"
+ }
+}

@@ -89,9 +89,9 @@ function draw() {
       <label>Question</label><input type="text" data-f="prompt" value="${esc(p.prompt)}">
       <label>Category</label><input type="text" data-f="category" list="cats" value="${esc(p.category)}">
       <label>Hint</label><input type="text" data-f="hint" value="${esc(p.hint)}" placeholder="optional small text under the question">
-      <label>Closed list</label><span><input type="checkbox" data-f="closed" ${p.closed ? "checked" : ""}> <span class="muted">the list is complete: any other answer is a Miss. Off: unknown answers score Plankton.</span></span>
+      <label>Rules</label><input type="text" data-f="rules" value="${esc(p.rules)}" placeholder="optional: exactly what counts and what doesn't (any answer not listed is a Miss)">
       <label>Placeholder</label><span><input type="checkbox" data-f="placeholder" ${p.placeholder ? "checked" : ""}> <span class="muted">still made-up, needs real answers</span></span>
-      <label>id</label><span class="muted">${esc(p.id)}${p.alsoValid ? ` · also accepts the generated list <b>${esc(p.alsoValid)}</b> (names not listed below still score)` : ""}</span>
+      <label>id</label><span class="muted">${esc(p.id)}${p.alsoValid ? ` · also accepts the generated list <b>${esc(p.alsoValid)}</b> (those names score too; answers below override their tiers)` : ""}</span>
     </div>
     <h2>Answers (${p.answers.filter((a) => a.tier !== "miss").length}) ${krillions !== 1 ? `<span class="err">· needs exactly 1 Michigan, has ${krillions}</span>` : ""}</h2>
     <table>

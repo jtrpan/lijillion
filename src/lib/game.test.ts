@@ -1,8 +1,11 @@
 // `npm test` / `npm run validate-prompts`. Also runs first in `npm run build`, so a broken prompt bank never ships.
+import "./lists-node.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Tier } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
+import { getList } from "./lists.ts";
+import JAMES from "../data/james.json" with { type: "json" };
 import { careerStats, cycleDives, PLAYABLE, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
@@ -24,12 +27,9 @@ test("prompt bank follows the rules", () => {
     const top = p.answers.filter((a) => a.tier === "one-in-a-krillion");
     assert.equal(top.length, 1, `${at} needs exactly one "one-in-a-krillion" answer, has ${top.length}`);
     assert.ok(top[0].funFact?.trim(), `${at} the one-in-a-krillion answer "${top[0].text}" needs a funFact`);
-    const { aliases = {}, ...generated } = p.alsoValid ?? {};
-    for (const [t, names] of Object.entries(generated)) {
-      assert.ok(t in TIERS && t !== "miss", `${at} alsoValid has unknown tier "${t}"`);
-      for (const s of names ?? []) assert.ok(key(s), `${at} alsoValid entry "${s}" has no letters or numbers`);
-    }
-    for (const a of Object.keys(aliases)) assert.ok(key(a), `${at} alias "${a}" has no letters or numbers`);
+    if (p.alsoValid) assert.ok(getList(p.alsoValid), `${at} alsoValid "${p.alsoValid}" has no file src/data/lists/${p.alsoValid}.json`);
+    for (const [short, full] of Object.entries(p.listAliases ?? {}))
+      assert.ok(valid.some((a) => key(a.text) === key(full)), `${at} listAliases "${short}" points at "${full}", which isn't an answer`);
     const owner = new Map<string, string>();
     for (const a of p.answers) {
       assert.ok(a.tier in TIERS, `${at} "${a.text}" has unknown tier "${a.tier}"`);
@@ -159,6 +159,34 @@ test("daily cycles never repeat a prompt and keep themes mixed", () => {
     assert.ok(sporty.length <= 1, `cycle ${c}: ${sporty.length} dives with 3+ sports prompts`);
   }
 });
+
+test("the James test: common names and words never get autocorrected into answers", () => {
+  // Krillion's "James method": type "James" everywhere and let autocorrect turn it into Deep Cuts. Here a common word
+  // only counts when it IS a listed name ("Jordan" the country), or a famous entry's short form (Wrister at most).
+  const bad: string[] = [];
+  let legit = 0;
+  for (const p of PLAYABLE)
+    for (const w of JAMES.words) {
+      const o = judge(p, w);
+      if (o.tier === "miss") continue;
+      const generated = o.how === "listAlias" && o.points > TIERS.schooler.points && getList(p.alsoValid)?.shortForms !== "nicknames";
+      if (o.how === "fuzzy" || o.how === "partial" || generated) bad.push(`${p.id}: "${w}" → ${o.matched} (${o.tier}, ${o.how})`);
+      else legit++;
+    }
+  assert.deepEqual(bad, [], `${bad.length} James-test failures`);
+  assert.ok(legit < 150, `${legit} exact hits on common words: lists are swallowing ordinary words`);
+});
+
+test("guardrails: typos need the first letter, word-by-word budgets and a unique winner; corrections are capped", () => {
+  const lol = get("lol-champion");
+  assert.equal(judge(lol, "Karen").tier, "miss"); // old engine: Garen (Krillion's James method)
+  assert.equal(judge(lol, "Ralph").tier, "miss"); // old engine: Malphite
+  assert.equal(judge(lol, "garden").tier, "miss");
+  assert.equal(judge(lol, "Heimerdinher").matched, "Heimerdinger"); // a real typo still counts
+  const corrected = judge(get("dnd-class"), "artficer"); // the Michigan, one letter off a 9-letter name: full points
+  assert.equal(corrected.tier, "one-in-a-krillion");
+  assert.equal(judge(get("dnd-class"), "artficer", { canRetry: true }).retry, undefined);
+}); 
 
 test("ranks and share text", () => {
   const bands: [number, string][] = [

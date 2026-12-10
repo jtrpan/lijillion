@@ -1,0 +1,28 @@
+{
+ "name": "CANADA_PROVINCES",
+ "source": "the 13 provinces & territories, ranked by Wikipedia views",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "tiers": {
+  "schooler": [
+   "Newfoundland and Labrador",
+   "Alberta",
+   "Quebec"
+  ],
+  "rare": [
+   "British Columbia",
+   "Ontario",
+   "Nunavut",
+   "Nova Scotia",
+   "Saskatchewan"
+  ],
+  "deep-cut": [
+   "New Brunswick",
+   "Yukon",
+   "Manitoba",
+   "Prince Edward Island",
+   "Northwest Territories"
+  ]
+ },
+ "aliases": {}
+}

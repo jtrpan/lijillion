@@ -1,0 +1,26 @@
+{
+ "name": "T1_BOT",
+ "source": "Leaguepedia: every Bot player in T1/SKT pro games, by games played",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "tiers": {
+  "schooler": [
+   "Gumayusi",
+   "Bang",
+   "Teddy",
+   "Peyz"
+  ],
+  "rare": [
+   "Piglet",
+   "Smash"
+  ],
+  "deep-cut": [
+   "Raven",
+   "Cypher",
+   "UandME",
+   "Leo",
+   "Berserker"
+  ]
+ },
+ "aliases": {}
+}

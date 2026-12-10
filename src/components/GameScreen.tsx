@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
-import { judge, refreshOutcome, SECONDS, total, type Outcome } from "../lib/scoring.ts";
+import { loadLists } from "../lib/lists-browser.ts";
+import { judge, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { ShotTracker } from "./Arena.tsx";
 import { Feedback } from "./Feedback.tsx";
@@ -15,27 +16,36 @@ export interface Run {
   outcomes: Outcome[];
 }
 
-/** One prompt: big text, countdown, one answer. No pause, no skip; an empty Enter does nothing. */
-export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; seconds: number; label: string; onSubmit: (answer: string) => void }) {
+/**
+ * One prompt: big text, countdown, one answer. No pause, no skip; an empty Enter does nothing.
+ * A risky correction ("did you mean…?" territory) gets ONE "check your spelling" while the clock keeps running.
+ */
+export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void }) {
   const [text, setText] = useState("");
+  const [hint, setHint] = useState("");
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
-  const send = (s: string) => {
+  const send = (o: Outcome) => {
     if (sent.current) return;
     sent.current = true;
-    onSubmit(s);
+    onSubmit(o);
   };
   useEffect(() => {
-    if (left === 0) send("");
+    if (left === 0) send(text.trim() && hint ? judge(prompt, text) : timeoutOutcome(prompt));
   });
+  const shoot = () => {
+    const o = judge(prompt, text, { canRetry: !hint });
+    if (o.retry) setHint(o.message);
+    else send(o);
+  };
 
   return (
     <form
       className="animate-rise-in"
       onSubmit={(e) => {
         e.preventDefault();
-        if (text.trim()) send(text);
+        if (text.trim()) shoot();
       }}
     >
       <div className="flex items-center justify-between gap-3">
@@ -56,6 +66,7 @@ export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; se
           autoFocus
           value={text}
           onChange={(e) => setText(e.target.value)}
+          aria-describedby={hint ? "spelling" : undefined}
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="words"
@@ -69,7 +80,13 @@ export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; se
           Shoot
         </button>
       </div>
-      <p className="mt-2 text-xs text-ink/50">Enter to submit · spelling doesn't need to be perfect · no take-backs</p>
+      {hint ? (
+        <p id="spelling" role="alert" className="mt-2 font-bold text-yellow-200">
+          {hint} Fix it and shoot again (one try).
+        </p>
+      ) : (
+        <p className="mt-2 text-xs text-ink/50">Enter to submit · small typos are OK · no take-backs</p>
+      )}
     </form>
   );
 }
@@ -77,6 +94,10 @@ export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; se
 export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; onDone: (os: Outcome[]) => void }) {
   const [outcomes, setOutcomes] = useState(run.outcomes);
   const [revealing, setRevealing] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    void loadLists(run.prompts).then(() => setReady(true));
+  }, [run.prompts]);
   const i = revealing ? outcomes.length - 1 : outcomes.length;
   const prompt = run.prompts[i];
   const points = total(outcomes);
@@ -87,8 +108,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
     if (!revealing) onProgress([...outcomes, refreshOutcome(prompt)]);
   }, [i, revealing]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const submit = (raw: string) => {
-    const o = judge(prompt, raw);
+  const submit = (o: Outcome) => {
     play(o.tier === "one-in-a-krillion" ? "horn" : o.points ? "puck" : "post");
     const next = [...outcomes, o];
     setOutcomes(next);
@@ -108,8 +128,10 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             last={outcomes.length >= run.prompts.length}
             onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : setRevealing(false))}
           />
-        ) : (
+        ) : ready ? (
           <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} />
+        ) : (
+          <p className="py-16 text-center text-ink/60">Lacing up the skates…</p>
         )}
       </div>
     </div>

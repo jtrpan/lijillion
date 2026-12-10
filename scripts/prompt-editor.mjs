@@ -1,5 +1,5 @@
 // Dev-only prompt editor: `npm run dev`, then open /editor.html.
-// GET  /__editor/prompts      → every prompt (alsoValid sent as its rosters.ts name)
+// GET  /__editor/prompts      → every prompt (alsoValid = the name of its generated list in src/data/lists/)
 // POST /__editor/save {prompt} → rewrites that prompt's block in prompts.ts (adds it if new), then runs the tests
 // POST /__editor/delete {id}  → removes the block, then runs the tests
 // Edits are line-based: untouched fields and answers keep their original lines and comments, so diffs stay small.
@@ -10,7 +10,7 @@ import path from "node:path";
 
 const FILE = path.resolve("src/data/prompts.ts");
 const POINTS = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
-const HEADER = ["id", "category", "prompt", "hint", "closed", "placeholder", "alsoValid"];
+const HEADER = ["id", "category", "prompt", "hint", "rules", "sources", "placeholder", "alsoValid", "listAliases", "nouns"];
 const q = JSON.stringify;
 
 async function load() {
@@ -30,7 +30,7 @@ function findBlock(lines, id) {
   return [s, e];
 }
 
-const val = (k, v) => (k === "alsoValid" ? v : q(v));
+const val = (k, v) => q(v);
 
 function answerLines(a) {
   const parts = [`text: ${q(a.text)}`];
@@ -47,8 +47,8 @@ const clean = (a) => ({ text: a.text, aliases: a.aliases?.length ? a.aliases : u
 /** Source lines for prompt `p`, reusing the old block's lines wherever nothing changed. */
 function render(p, oldLines, oldPrompt, alsoValidName) {
   const out = ["  {"];
-  const want = { ...p, alsoValid: alsoValidName, closed: p.closed || undefined, placeholder: p.placeholder || undefined,
-    hint: p.hint || undefined };
+  const want = { ...p, alsoValid: alsoValidName, placeholder: p.placeholder || undefined, nouns: p.nouns || undefined,
+    hint: p.hint || undefined, rules: p.rules || undefined };
   const done = new Set();
   let i = 1;
   // Header: keep line order and comments; rewrite only changed fields.
@@ -56,7 +56,7 @@ function render(p, oldLines, oldPrompt, alsoValidName) {
     const m = oldLines[i].match(/^    (\w+): /);
     if (!m) { out.push(oldLines[i]); continue; }
     const k = m[1]; done.add(k);
-    const before = k === "alsoValid" ? alsoValidName : oldPrompt[k];
+    const before = oldPrompt[k];
     if (want[k] === undefined) continue;
     out.push(same(before, want[k]) ? oldLines[i] : `    ${k}: ${val(k, want[k])},`);
   }
@@ -98,8 +98,7 @@ async function save(p) {
   const blk = findBlock(lines, p.id);
   if (blk) {
     const oldLines = lines.slice(blk[0], blk[1] + 1);
-    const av = oldLines.find((l) => l.startsWith("    alsoValid: "))?.match(/: (\w+)/)[1];
-    lines.splice(blk[0], blk[1] - blk[0] + 1, ...render(p, oldLines, oldPrompt, av));
+    lines.splice(blk[0], blk[1] - blk[0] + 1, ...render(p, oldLines, oldPrompt, oldPrompt.alsoValid));
   } else {
     // New prompts go just above the placeholders section (or at the end of the bank).
     let at = lines.findIndex((l) => l.startsWith("  // ── PLACEHOLDERS"));
@@ -132,12 +131,7 @@ export default function promptEditor() {
         const send = (o, code = 200) => { res.statusCode = code; res.setHeader("content-type", "application/json"); res.end(JSON.stringify(o)); };
         try {
           if (req.method === "GET" && req.url === "/prompts") {
-            const { prompts, lines } = await load();
-            return send(prompts.map((p) => {
-              const b = findBlock(lines, p.id);
-              const av = lines.slice(b[0], b[1]).find((l) => l.startsWith("    alsoValid: "))?.match(/: (\w+)/)[1];
-              return { ...p, alsoValid: av };
-            }));
+            return send((await load()).prompts);
           }
           if (req.method === "POST" && req.url === "/save") { await save((await body(req)).prompt); return send(await runTests()); }
           if (req.method === "POST" && req.url === "/delete") { await remove((await body(req)).id); return send(await runTests()); }

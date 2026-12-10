@@ -1,0 +1,71 @@
+{
+ "name": "COUNTRIES_ASIA",
+ "source": "asia: UN members (+ transcontinental), ranked by Wikipedia views",
+ "retrieved": "2026-12-09",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "shortForms": "nicknames",
+ "tiers": {
+  "schooler": [
+   "India",
+   "Israel",
+   "China",
+   "Russia",
+   "Singapore",
+   "Japan",
+   "North Korea",
+   "Turkey",
+   "Philippines",
+   "Indonesia",
+   "Iran",
+   "Egypt"
+  ],
+  "rare": [
+   "Pakistan",
+   "Bangladesh",
+   "United Arab Emirates",
+   "Azerbaijan",
+   "Vietnam",
+   "Saudi Arabia",
+   "Myanmar",
+   "Kazakhstan",
+   "Afghanistan",
+   "Malaysia",
+   "Georgia",
+   "Sri Lanka",
+   "South Korea",
+   "Armenia",
+   "Thailand",
+   "Cyprus",
+   "Uzbekistan"
+  ],
+  "deep-cut": [
+   "Yemen",
+   "Mongolia",
+   "Kyrgyzstan",
+   "Maldives",
+   "Syria",
+   "Nepal",
+   "Lebanon",
+   "Jordan",
+   "Cambodia",
+   "Turkmenistan",
+   "Oman",
+   "Brunei",
+   "Bhutan",
+   "Iraq",
+   "Qatar",
+   "Laos",
+   "Bahrain",
+   "Timor-Leste",
+   "Tajikistan",
+   "Kuwait"
+  ]
+ },
+ "aliases": {
+  "Türkiye": "Turkey",
+  "UAE": "United Arab Emirates",
+  "Burma": "Myanmar",
+  "Korea": "South Korea",
+  "East Timor": "Timor-Leste"
+ }
+}

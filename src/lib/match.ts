@@ -1,0 +1,223 @@
+// Answer matching: normalization, the per-prompt index, and typo/partial matching with anti-exploit guardrails.
+// Every rule and threshold is explained in docs/MATCHING_DESIGN.md; game.test.ts holds the James test and golden set.
+import type { Answer, Prompt, Tier, Tiered } from "../data/prompts.ts";
+import { getList, isCommon } from "./lists.ts";
+
+export const POINTS: Record<Tier, number> = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
+const TIER_ORDER: Tier[] = ["plankton", "too-clever", "schooler", "rare", "deep-cut", "one-in-a-krillion", "miss"];
+
+// ── normalization (identical for answers, aliases and input) ────────────────
+const LETTERS: Record<string, string> = { æ: "ae", œ: "oe", ø: "o", ł: "l", ß: "ss", đ: "d", ð: "d", þ: "th", ı: "i", ħ: "h" };
+const UNITS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const ORDINALS: Record<string, string> = { first: "1st", second: "2nd", third: "3rd", fourth: "4th", fifth: "5th", sixth: "6th", seventh: "7th", eighth: "8th", ninth: "9th", tenth: "10th" };
+// Roman numerals II–XX, only after another word ("Jarvan IV", "Elizabeth II"), never alone ("Malcolm X", "Xi Jinping" stay words).
+const ROMAN = Object.fromEntries("ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx".split(" ").map((r, i) => [r, String(i + 2)]).filter(([r]) => r.length > 1));
+
+function numbers(w: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < w.length; i++) {
+    const t = w[i];
+    const unit = UNITS.indexOf(t);
+    if (t in TENS) {
+      const next = UNITS.indexOf(w[i + 1] ?? "");
+      out.push(String(TENS[t] + (next > 0 && next < 10 ? (i++, next) : 0)));
+    } else if (unit >= 0) out.push(String(unit));
+    else if (t in ORDINALS) out.push(ORDINALS[t]);
+    else if (i > 0 && t in ROMAN) out.push(ROMAN[t]);
+    else out.push(t);
+  }
+  return out;
+}
+
+/** Normalised words: case, accents, punctuation, a leading "the/a/an", number words and II–XX don't matter. */
+export function norm(s: string): string {
+  const t = s
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[æœøłßđðþıħ]/g, (c) => LETTERS[c])
+    .replace(/&/g, " and ")
+    .replace(/\+/g, " plus ")
+    .replace(/#/g, " sharp ")
+    .replace(/['’‘`´ʻ.]/g, "") // apostrophes and dots join: Kai'Sa = Kaisa, A.J. = AJ, Dr. Mundo = Dr Mundo
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+  let w = t ? t.split(" ") : [];
+  if (w.length > 1 && /^(the|a|an)$/.test(w[0])) w = w.slice(1);
+  return numbers(w).join(" ");
+}
+/** Comparison key: like norm(), and spaces don't matter either. */
+export const key = (s: string) => norm(s).replace(/ /g, "");
+
+/** Light English plural folding, used only on prompts marked `nouns`: apples → apple, cherries → cherry, boxes → box. */
+const stem = (w: string) =>
+  w.length < 4 ? w : /ies$/.test(w) ? w.slice(0, -3) + "y" : /(ss|sh|ch|x|z|o)es$/.test(w) ? w.slice(0, -2) : /[^su]s$/.test(w) ? w.slice(0, -1) : w;
+const stemKey = (s: string) => norm(s).split(" ").map(stem).join("");
+
+/** Damerau-Levenshtein distance (optimal string alignment): a swap of two neighbouring letters is one typo. Stops early past `max`. */
+export function distance(a: string, b: string, max = 3): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let low = i;
+    for (let j = 1; j <= b.length; j++) {
+      let d = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+      cur.push(d);
+      low = Math.min(low, d);
+    }
+    if (low > max) return max + 1;
+    [prev2, prev] = [prev, cur];
+  }
+  return prev[b.length];
+}
+
+/** Typos forgiven, by length: none up to 4 letters, 1 up to 8, 2 from 9 on. */
+export const budget = (n: number) => (n <= 4 ? 0 : n <= 8 ? 1 : 2);
+
+// ── the per-prompt index ─────────────────────────────────────────────────────
+/** How an input matched: hand answer text, hand alias, generated-list name, generated short form, plural, typo, or part of a name. */
+export type How = "exact" | "alias" | "list" | "listAlias" | "stem" | "fuzzy" | "partial";
+interface Entry {
+  a: Answer;
+  k: string;
+  w: string[];
+  how: How;
+}
+interface Index {
+  exact: Map<string, Entry>;
+  stems?: Map<string, Entry | null>;
+  byFirst: Map<string, Entry[]>;
+  answers: Answer[];
+}
+
+const built = new Map<Prompt, { list?: Tiered; ix: Index }>();
+
+export function index(p: Prompt): Index {
+  const list = getList(p.alsoValid);
+  const hit = built.get(p);
+  if (hit && hit.list === list) return hit.ix;
+  const exact = new Map<string, Entry>();
+  const add = (s: string, a: Answer, how: How) => {
+    const k = key(s);
+    if (k && !exact.has(k)) exact.set(k, { a, k, w: norm(s).split(" "), how });
+  };
+  for (const a of p.answers) [a.text, ...(a.aliases ?? [])].forEach((s, i) => add(s, a, i ? "alias" : "exact"));
+  const byName = new Map<string, Answer>();
+  for (const e of exact.values()) byName.set(e.k, e.a);
+  if (list) {
+    for (const t of TIER_ORDER)
+      for (const text of (list[t] ?? []) as string[]) {
+        const k = key(text);
+        if (k && !byName.has(k)) {
+          const a = { text, tier: t, points: POINTS[t] };
+          byName.set(k, a);
+          add(text, a, "list");
+        }
+      }
+  }
+  // Short forms → full names. Hand-written ones first, so they beat generated ones.
+  for (const [short, full] of Object.entries(p.listAliases ?? {})) if (byName.has(key(full))) add(short, byName.get(key(full))!, "alias");
+  for (const [short, full] of Object.entries(list?.aliases ?? {})) {
+    const a = byName.get(key(full));
+    // A generated surname that's also a common word ("Paul", "House") only points at a famous entry (Wrister or better).
+    const generic = isCommon(key(short)) || /^\d+$/.test(key(short)); // "Six" is "6" by now
+    if (a && (list?.shortForms === "nicknames" || !generic || a.points <= POINTS.schooler)) add(short, a, "listAlias");
+  }
+
+  const byFirst = new Map<string, Entry[]>();
+  for (const e of exact.values()) byFirst.set(e.k[0], [...(byFirst.get(e.k[0]) ?? []), e]);
+  let stems: Map<string, Entry | null> | undefined;
+  if (p.nouns) {
+    stems = new Map();
+    for (const e of exact.values()) {
+      const s = stemKey(e.w.join(" "));
+      const other = stems.get(s);
+      stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
+    }
+  }
+  const answers = [...new Set([...exact.values()].map((e) => e.a))];
+  const ix = { exact, stems, byFirst, answers };
+  built.set(p, { list, ix });
+  return ix;
+}
+
+// ── matching ─────────────────────────────────────────────────────────────────
+export type Match =
+  | { kind: "hit"; a: Answer; how: How; dist?: number; long?: boolean }
+  | { kind: "ambiguous"; options: Answer[] }
+  | { kind: "none" };
+
+const digits = (k: string) => (k.match(/\d+/g) ?? []).join(",");
+
+/** Best typo match. Same first letter, same numbers, per-word budgets, and a unique winner, or nothing. */
+function fuzzy(ix: Index, ik: string, iw: string[]): Match {
+  if (ik.length < 5 || isCommon(ik)) return { kind: "none" }; // a real word typed on purpose is never "corrected" into another
+  const best = new Map<Answer, { d: number; e: Entry }>();
+  const want = digits(ik);
+  for (const e of ix.byFirst.get(ik[0]) ?? []) {
+    const max = budget(e.k.length);
+    if (!max || Math.abs(e.k.length - ik.length) > max || digits(e.k) !== want) continue;
+    let d: number;
+    if (e.w.length === iw.length && iw.length > 1) {
+      // word by word, so a shared common word can't carry the match ("James Ford" is not "James Bond")
+      d = 0;
+      for (let i = 0; i < iw.length && d <= max; i++) {
+        const di = distance(e.w[i], iw[i], budget(e.w[i].length));
+        d += di > budget(e.w[i].length) ? 99 : di;
+      }
+    } else d = distance(e.k, ik, max);
+    if (e.w.length !== iw.length && d > 1) continue; // a missing/extra space plus at most one letter
+    if (d > max) continue;
+    const cur = best.get(e.a);
+    if (!cur || d < cur.d) best.set(e.a, { d, e });
+  }
+  if (!best.size) return { kind: "none" };
+  const min = Math.min(...[...best.values()].map((b) => b.d));
+  const top = [...best].filter(([, b]) => b.d === min);
+  if (top.length > 1) return { kind: "ambiguous", options: top.map(([a]) => a) };
+  const [a, { d, e }] = top[0];
+  return { kind: "hit", a, how: "fuzzy", dist: d, long: e.k.length >= 9 };
+}
+
+/**
+ * Part of a listed name counts when it's at least half of it: "Bronze Dragon" → "Adult Bronze Dragon",
+ * "Brannstrom" → "Erik Brannstrom". Never a common word on its own ("James", "Dragon"), never just a number away
+ * ("Set" ≠ "Set 13"). One word must point at exactly one answer; a longer phrase picks the commonest family member.
+ */
+function partial(ix: Index, ik: string, iw: string[]): Match {
+  if (ik.length < 4 || (iw.length === 1 && (ik.length < 5 || isCommon(ik)))) return { kind: "none" };
+  const found = new Map<Answer, Entry>();
+  for (const e of ix.exact.values()) {
+    if (e.w.length <= iw.length || ik.length * 2 < e.k.length) continue;
+    const at = e.w.findIndex((_, i) => iw.every((x, j) => e.w[i + j] === x));
+    if (at < 0) continue;
+    if ([...e.w.slice(0, at), ...e.w.slice(at + iw.length)].some((x) => /\d/.test(x))) continue;
+    const cur = found.get(e.a);
+    if (!cur || e.k.length < cur.k.length) found.set(e.a, e);
+  }
+  if (!found.size) return { kind: "none" };
+  const options = [...found.keys()];
+  if (iw.length === 1 && options.length > 1) return { kind: "ambiguous", options };
+  const a = [...found].sort(([a1, e1], [a2, e2]) => e1.k.length - e2.k.length || a1.points - a2.points)[0][0];
+  return { kind: "hit", a, how: "partial" };
+}
+
+export function match(p: Prompt, input: string): Match {
+  const ix = index(p);
+  const k = key(input);
+  if (!k) return { kind: "none" };
+  const e = ix.exact.get(k);
+  if (e) return { kind: "hit", a: e.a, how: e.how };
+  const iw = norm(input).split(" ");
+  const s = ix.stems?.get(stemKey(input));
+  if (s) return { kind: "hit", a: s.a, how: "stem" };
+  const f = fuzzy(ix, k, iw);
+  return f.kind === "none" ? partial(ix, k, iw) : f;
+}
+
+/** Every valid (non-trap) answer, for the recap. */
+export const validAnswers = (p: Prompt) => index(p).answers.filter((a) => a.tier !== "miss");
