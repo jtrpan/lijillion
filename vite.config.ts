@@ -36,4 +36,5 @@ function veilAnswers(): Plugin {
 
 // base "./" = relative asset paths, so the same build works on Vercel, Netlify or a GitHub Pages sub-path.
 // promptEditor: dev-only (`npm run edit`), serves the /__editor API behind editor.html.
-export default defineConfig({ base: "./", plugins: [veilAnswers(), react(), tailwindcss(), promptEditor()] });
+// asset-manifest.json lists every chunk, so the service worker can precache all answer lists for offline play.
+export default defineConfig({ base: "./", build: { manifest: "asset-manifest.json" }, plugins: [veilAnswers(), react(), tailwindcss(), promptEditor()] });

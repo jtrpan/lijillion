@@ -7,7 +7,12 @@ self.addEventListener("install", (e) =>
       // Precache the page plus the hashed bundles it references, so the very first visit works offline next time.
       const html = await (await fetch("./", { cache: "reload" })).text();
       const assets = [...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map((m) => m[1]);
-      await (await caches.open(CACHE)).addAll(["./", ...assets]);
+      const cache = await caches.open(CACHE);
+      await cache.addAll(["./", ...assets]);
+      // Every answer list too (lazy chunks), so an offline game never marks a real answer wrong for want of its list.
+      const manifest = await fetch("./asset-manifest.json").then((r) => (r.ok ? r.json() : {}), () => ({}));
+      const chunks = new Set(Object.values(manifest).flatMap((f) => [f.file, ...(f.css ?? [])]));
+      await Promise.all([...chunks].map((f) => cache.add("./" + f).catch(() => undefined)));
       await self.skipWaiting();
     })(),
   ),
