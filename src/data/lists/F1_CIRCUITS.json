@@ -1,8 +1,18 @@
 {
  "name": "F1_CIRCUITS",
  "source": "Jolpica F1 API: every circuit raced since 2019, by races held",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "retrieved": "2026-12-10",
+ "method": "Tiers from the source's own ranking or Wikipedia page views (see this source in scripts/sources/).",
+ "fetched": [
+  "https://api.jolpi.ca/ergast/f1/2019/races/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2020/races/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2021/races/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2022/races/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2023/races/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2024/races/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2025/races/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2026/races/?limit=100"
+ ],
  "tiers": {
   "schooler": [
    "Albert Park Grand Prix Circuit",
@@ -46,16 +56,13 @@
  },
  "aliases": {
   "Melbourne": "Albert Park Grand Prix Circuit",
-  "Albert": "Albert Park Grand Prix Circuit",
   "Sakhir": "Bahrain International Circuit",
-  "Bahrain": "Bahrain International Circuit",
   "Shanghai": "Shanghai International Circuit",
   "Baku": "Baku City Circuit",
   "Baku City": "Baku City Circuit",
   "Barcelona": "Circuit de Barcelona-Catalunya",
   "Barcelona-Catalunya": "Circuit de Barcelona-Catalunya",
   "Monte Carlo": "Circuit de Monaco",
-  "Monaco": "Circuit de Monaco",
   "Montreal": "Circuit Gilles Villeneuve",
   "Gilles Villeneuve": "Circuit Gilles Villeneuve",
   "Le Castellet": "Circuit Paul Ricard",
@@ -73,7 +80,6 @@
   "Mexico City": "Autódromo Hermanos Rodríguez",
   "Hermanos Rodríguez": "Autódromo Hermanos Rodríguez",
   "Austin": "Circuit of the Americas",
-  "Americas": "Circuit of the Americas",
   "São Paulo": "Autódromo José Carlos Pace",
   "José Carlos Pace": "Autódromo José Carlos Pace",
   "Abu Dhabi": "Yas Marina Circuit",

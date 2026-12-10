@@ -1,0 +1,290 @@
+// Shared helpers for the data pipeline (scripts/build-data.mjs + scripts/sources/*.mjs).
+// Every request goes through get(): polite (≈1 request/second), retried, cached for a day in node_modules/.cache.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+
+const CACHE = new URL("../node_modules/.cache/mattillion-data/", import.meta.url);
+const HEADERS = { "User-Agent": "MattillionGiftGame/1.0 (personal project)" };
+const WP = "https://en.wikipedia.org/w";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** GET JSON with retries, plus a 1-day disk cache so re-runs don't hammer Wikipedia. */
+/** Every URL a source fetched (reset per source by build-data.mjs), recorded in its list file as provenance. */
+const fetched = [];
+async function get(url) {
+  fetched.push(url);
+  mkdirSync(CACHE, { recursive: true });
+  const file = new URL(createHash("sha1").update(url).digest("hex") + ".json", CACHE);
+  if (existsSync(file) && Date.now() - statSync(file).mtimeMs < 864e5) return JSON.parse(readFileSync(file, "utf8"));
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    await sleep(1000); // Wikipedia rate-limits fast clients; ~1 request/second is polite
+    const r = await fetch(url, { headers: HEADERS }).catch(() => null);
+    const json = r?.ok ? await r.json().catch(() => null) : null;
+    if (json && !json.error) {
+      writeFileSync(file, JSON.stringify(json));
+      return json;
+    }
+    // MediaWiki answers rate limits with HTTP 200 + {error}: retry those too, and never cache them
+    const wait = Number(r?.headers.get("retry-after")) * 1000 || 4000 * attempt; // be polite on 429s
+    console.warn(`  retry ${attempt} (${json?.error?.code ?? r?.status ?? "network"}) in ${wait / 1000}s`);
+    await sleep(wait);
+  }
+  throw new Error(`Gave up on ${url}`);
+}
+const api = (host, params) => get(`${host}/api.php?` + new URLSearchParams({ format: "json", formatversion: "2", ...params }));
+const wikitext = async (page, host = WP) => (await api(host, { action: "parse", prop: "wikitext", redirects: "1", page })).parse.wikitext;
+
+// ── wikitext helpers ─────────────────────────────────────────────────────────
+const clean = (s) => s.replace(/\{\{[^}]*\}\}|'''|''|<[^>]+>|[†‡*]|&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+const noParen = (s) => s.replace(/\s*\([^)]*\)\s*$/, "").trim();
+const LINK = /\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/;
+const link = (s) => {
+  const m = s?.match(LINK);
+  return m ? { title: m[1].trim(), name: noParen(clean(m[2] ?? m[1])) } : null;
+};
+const firstLinks = (t) => t.split("\n").filter((l) => /^[*|!]/.test(l) && !/^\*\*/.test(l)).map((l) => link(l.replace(/\[\[(File|Image):[^\]]*\]\]/gi, ""))).filter(Boolean);
+const firstCells = (t) => t.split(/\n\|-/).map((row) => link(row.split("\n").find((l) => /^[|!]/.test(l) && LINK.test(l) && !/\[\[(File|Image):/i.test(l)))).filter(Boolean);
+const bullets = (text) => text.split("\n").filter((l) => /^\*[^*]/.test(l)).map(link).filter(Boolean);
+const between = (text, from, to) => {
+  const i = Math.max(0, text.indexOf(from));
+  const j = to ? text.indexOf(to, i + 1) : -1;
+  return text.slice(i, j < 0 ? undefined : j);
+};
+const named = (names) => names.map((n) => ({ title: n, name: n }));
+
+async function category(cat, host = WP) {
+  const out = [];
+  let cont = {};
+  for (;;) {
+    const d = await api(host, { action: "query", list: "categorymembers", cmtitle: `Category:${cat}`, cmlimit: "500", cmnamespace: "0", ...cont });
+    out.push(...d.query.categorymembers.map((m) => ({ title: m.title, name: noParen(m.title) })));
+    if (!d.continue) return out;
+    cont = { cmcontinue: d.continue.cmcontinue };
+  }
+}
+
+// ── popularity ───────────────────────────────────────────────────────────────
+/** Wikipedia page views (last 60 days) per title, following redirects. Missing page = -1. */
+async function pageviews(titles) {
+  const out = new Map();
+  const unique = [...new Set(titles)];
+  for (let i = 0; i < unique.length; i += 50) {
+    const batch = unique.slice(i, i + 50);
+    const hop = new Map();
+    const views = new Map();
+    let cont = {};
+    for (;;) {
+      // The API only fills in views for part of each batch per call; keep following `continue` until done.
+      const d = await api(WP, { action: "query", prop: "pageviews", pvipdays: "60", redirects: "1", titles: batch.join("|"), ...cont });
+      for (const r of [...(d.query.normalized ?? []), ...(d.query.redirects ?? [])]) hop.set(r.from, r.to);
+      for (const p of d.query.pages) {
+        if (p.missing) views.set(p.title, -1);
+        else if (p.pageviews) views.set(p.title, Object.values(p.pageviews).reduce((a, b) => a + (b ?? 0), 0));
+      }
+      if (!d.continue) break;
+      cont = { continue: d.continue.continue, pvipcontinue: d.continue.pvipcontinue };
+    }
+    for (const t of batch) {
+      let k = t;
+      for (let n = 0; n < 4 && hop.has(k); n++) k = hop.get(k);
+      out.set(t, { views: views.get(k) ?? -1, page: k });
+    }
+  }
+  return out;
+}
+
+const key = (s) => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+/**
+ * Rank by views → tiers. Views measure general fame, not "first thing people say" (a hockey player with a
+ * famous spouse gets huge views), so the data never hands out Plankton: the obvious answers are hand-picked
+ * in prompts.ts. `floor: "rare"` is for big rosters where anyone not hand-tiered is genuinely obscure.
+ */
+async function tiered(entries, { floor = "schooler" } = {}) {
+  const seen = new Set();
+  const list = entries.filter((e) => e.name && !seen.has(key(e.name)) && seen.add(key(e.name)));
+  const pv = await pageviews(list.map((e) => e.title));
+  // A variant that only redirects to a sibling's page (Spaghettini → Spaghetti) doesn't inherit its fame.
+  const names = new Set(list.map((e) => key(e.name)));
+  const views = new Map(list.map((e) => {
+    const { views: v, page } = pv.get(e.title);
+    const borrowed = key(noParen(page)) !== key(e.name) && names.has(key(noParen(page)));
+    return [e.title, borrowed ? -1 : v];
+  }));
+  list.sort((a, b) => views.get(b.title) - views.get(a.title));
+  const n = list.length;
+  const s = floor === "rare" ? 0 : Math.round(n * 0.25);
+  const r = s + Math.round(n * (floor === "rare" ? 0.4 : 0.35));
+  const tiers = floor === "rare" ? { rare: [], "deep-cut": [] } : { schooler: [], rare: [], "deep-cut": [] };
+  const used = new Set(list.map((e) => key(e.name)));
+  const aliases = {};
+  list.forEach((e, i) => {
+    tiers[i < s ? "schooler" : i < r ? "rare" : "deep-cut"].push(e.name);
+    for (const a of e.aliases ?? []) if (!used.has(key(a)) && used.add(key(a))) aliases[a] = e.name; // short form → full answer
+  });
+  if (Object.keys(aliases).length) tiers.aliases = aliases;
+  return tiers;
+}
+
+/** Wikidata SPARQL rows as plain {var: value} objects. */
+const sparql = async (q) =>
+  (await get("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q))).results.bindings
+    .map((b) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v.value])));
+
+/**
+ * Huge open categories (thousands of answers, Krillion-style): entries already sorted most-familiar first,
+ * familiarity = number of Wikipedia language editions (Wikidata sitelinks). Tier by position, not percentage:
+ * the top few dozen are well known, the long tail is genuinely obscure. Hand answers in prompts.ts still win.
+ */
+function ranked(entries, { schooler = 40, rare = 300 } = {}) {
+  const tiers = { schooler: [], rare: [], "deep-cut": [] };
+  const used = new Set();
+  const aliases = {};
+  let i = 0;
+  for (const e of entries) {
+    if (!e.name || used.has(key(e.name))) continue;
+    used.add(key(e.name));
+    tiers[i < schooler ? "schooler" : i < schooler + rare ? "rare" : "deep-cut"].push(e.name);
+    i++;
+    for (const a of e.aliases ?? []) if (a && key(a) && !used.has(key(a)) && used.add(key(a))) aliases[a] = e.name;
+  }
+  tiers.aliases = aliases;
+  return tiers;
+}
+
+/** People with an occupation (Wikidata QID), most sitelinks first, with unique surnames as aliases. */
+async function people(occupation, limit, minLinks = 2) {
+  const rows = await sparql(`SELECT ?p ?l (MAX(?s) AS ?n) WHERE { ?p wdt:P106 wd:${occupation}; wdt:P31 wd:Q5; wikibase:sitelinks ?s;
+    rdfs:label ?l. FILTER(LANG(?l) = "en" && ?s >= ${minLinks}) } GROUP BY ?p ?l ORDER BY DESC(?n) LIMIT ${limit}`);
+  return withAliases(rows.map((r) => ({ name: noParen(r.l) })), surname);
+}
+
+/**
+ * Leaguepedia (lol.fandom.com, the LoL esports wiki's database): everyone who played pro games for these teams
+ * (in this role), most games first. Games played = familiarity: Faker's 1,000+ at mid vs a 3-game sub.
+ */
+async function lolPlayers(teams, role) {
+  const where = `SP.Team IN (${teams.map((t) => `'${t}'`).join(",")})` + (role ? ` AND SP.Role='${role}'` : "");
+  const d = await get("https://lol.fandom.com/api.php?" + new URLSearchParams({
+    action: "cargoquery", format: "json", tables: "ScoreboardPlayers=SP", fields: "SP.Link,COUNT(*)=N",
+    where, group_by: "SP.Link", order_by: "N DESC", limit: "500",
+  }));
+  const rows = d.cargoquery.map((r) => ({ name: noParen(r.title.Link), games: Number(r.title.N) }));
+  const top = rows[0]?.games ?? 1;
+  const tiers = { schooler: [], rare: [], "deep-cut": [] };
+  for (const r of rows) tiers[r.games >= top * 0.25 ? "schooler" : r.games >= top * 0.04 ? "rare" : "deep-cut"].push(r.name);
+  return tiers;
+}
+const T1 = ["T1", "SK Telecom T1", "SK Telecom T1 K", "SK Telecom T1 S", "SK Telecom T1 2", "SK Telecom T1 1"];
+
+/** Short forms people actually type ("Bruins", "Hamilton", "Monza"), kept only when unique within the list. */
+function withAliases(list, shorten) {
+  const count = new Map();
+  const cands = list.map((e) => [...new Set(shorten(e.name).map((a) => a.trim()).filter((a) => a.length > 2 && key(a) !== key(e.name)))]);
+  for (const k of [...list.map((e) => key(e.name)), ...cands.flat().map(key)]) count.set(k, (count.get(k) ?? 0) + 1);
+  return list.map((e, i) => ({ ...e, aliases: cands[i].filter((a) => count.get(key(a)) === 1) }));
+}
+// "Toronto Maple Leafs" → Maple Leafs, Leafs. Two-word cities are stripped whole so we never invent "Bay Rays".
+const CITY2 = /^(Los Angeles|San Francisco|Las Vegas|New York|Kansas City|New Orleans|New England|New Jersey|St\. Louis|San Jose|San Antonio|San Diego|Golden State|Oklahoma City|Green Bay|Tampa Bay|Salt Lake)\s+/;
+const lastWords = (n) => {
+  const rest = CITY2.test(n) ? n.replace(CITY2, "") : n.split(" ").slice(1).join(" ");
+  const w = rest.split(" ");
+  return [rest, ...(w.length > 1 ? [w.at(-1)] : [])];
+};
+const surname = (n) => [n.replace(/,?\s+(Jr\.?|Sr\.?|II|III|IV)$/, "").split(" ").at(-1)];
+const GENERIC = /\b(Circuit|Circuito|International|Internacional|Internazionale|Nazionale|Autodromo|Autódromo|Autodrome|Street|Racing|Course|Speedway|Raceway|Motor|Park|Grand Prix|Strip|de|di|del|do|of|the)\b/g;
+const coreName = (n) => [n.replace(GENERIC, "").replace(/\s+/g, " ").trim()];
+const F1_YEARS = () => Array.from({ length: new Date().getFullYear() - 2018 }, (_, i) => 2019 + i);
+const aliasMap = (entries) => Object.fromEntries(entries.flatMap((e) => e.aliases.map((al) => [al, e.name])));
+const flat = (tier, names) => ({ [tier]: [...new Set(names.filter(Boolean))] });
+
+
+// ── generic list builders (use these for new lists) ──────────────────────────
+// Each returns entries { name, aliases: [], score } where a higher score = more familiar. Then call byQuantile().
+import { execFileSync } from "node:child_process";
+const PY = new URL("../.venv/bin/python", import.meta.url).pathname;
+const WORDS = new URL("./words.py", import.meta.url).pathname;
+/** wordfreq / WordNet via scripts/words.py (setup: python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt). */
+const py = (...args) => JSON.parse(execFileSync(PY, [WORDS, ...args], { maxBuffer: 1 << 28 }).toString());
+/** Zipf word frequency (0–8) for each name: Krillion-style familiarity for common words. */
+const zipf = (names) => (names.length ? py("zipf", ...names) : {});
+
+/**
+ * Every word under WordNet synsets, one entry per synset (its most common lemma; synonyms become aliases),
+ * scored by word frequency. wordnet(["edible_fruit.n.01"], { exclude: ["edible_nut.n.01"], depth: 3 })
+ */
+function wordnet(roots, { exclude = [], depth } = {}) {
+  const rows = py("wordnet", ...roots, ...(depth ? ["--depth", String(depth)] : []), ...(exclude.length ? ["-x", ...exclude] : []));
+  const merged = new Map(); // the same word under two senses → one entry
+  for (const r of rows) {
+    const k = key(r.name);
+    const cur = merged.get(k);
+    if (cur) cur.aliases.push(...r.aliases), (cur.score = Math.max(cur.score, r.zipf));
+    else merged.set(k, { name: r.name, aliases: [...r.aliases], score: r.zipf, synset: r.synset });
+  }
+  return [...merged.values()];
+}
+
+/**
+ * Wikidata items matching a SPARQL pattern on ?item, with English label, aliases (skos:altLabel in `aliasLangs`)
+ * and familiarity = sitelinks (how many Wikipedias/Wikimedia sites cover it). Returns { entries, query }.
+ *   wikidata("?item wdt:P31 wd:Q5; wdt:P106 wd:Q10843402.", { min: 3, limit: 3000 })
+ */
+async function wikidata(where, { aliasLangs = ["en"], min = 1, limit = 20000, label = "en" } = {}) {
+  const query = `SELECT ?item ?l ?n (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?alts) WHERE {
+  { SELECT DISTINCT ?item WHERE { ${where} } }
+  ?item wikibase:sitelinks ?n. FILTER(?n >= ${min})
+  ?item rdfs:label ?l. FILTER(LANG(?l) = "${label}")
+  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (${aliasLangs.map((x) => `"${x}"`).join(", ")})) }
+} GROUP BY ?item ?l ?n ORDER BY DESC(?n) LIMIT ${limit}`;
+  const rows = await sparql(query);
+  const entries = rows.map((r) => ({ name: noParen(r.l), aliases: (r.alts ? r.alts.split("|") : []).map(noParen), score: Number(r.n), qid: r.item.split("/").pop() }));
+  return { entries, query };
+}
+
+let COMMON;
+/** True for very common English words/first names (src/data/common.json), the ones the matcher never autocorrects. */
+const isCommonWord = (s) => (COMMON ??= new Set(JSON.parse(readFileSync(new URL("../src/data/common.json", import.meta.url), "utf8")).words.split(" "))).has(key(s));
+
+const DEFAULT_CUTS = { plankton: 0.02, schooler: 0.15, rare: 0.45 };
+/**
+ * Familiarity → tiers by position (Krillion-style): top 2% Plankton (at most 12), to 15% Wrister, to 45% Snipe,
+ * the rest Bar Down. `cuts` overrides any boundary; `plankton: 0` leaves Plankton to the hand-picked answers.
+ * Aliases: kept only if unique (no two entries share one, none equals another entry's name), at least 3 letters,
+ * not just a number, and, unless `shortForms: "nicknames"`, not a common word unless the entry is Wrister or better.
+ * Returns a list-file object: { tiers, aliases, method } (spread it into the source's result).
+ */
+function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
+  const c = { ...DEFAULT_CUTS, ...cuts };
+  const seen = new Set();
+  const list = entries.filter((e) => e.name && key(e.name) && !seen.has(key(e.name)) && seen.add(key(e.name))).sort((a, b) => b.score - a.score);
+  const n = list.length;
+  const p = Math.min(maxPlankton, Math.round(n * c.plankton));
+  const bounds = { plankton: p, schooler: Math.max(p, Math.round(n * c.schooler)), rare: Math.max(p, Math.round(n * c.rare)) };
+  const tiers = { plankton: [], schooler: [], rare: [], "deep-cut": [] };
+  const tierOf = new Map();
+  list.forEach((e, i) => {
+    const t = i < bounds.plankton ? "plankton" : i < bounds.schooler ? "schooler" : i < bounds.rare ? "rare" : "deep-cut";
+    tiers[t].push(e.name);
+    tierOf.set(key(e.name), t);
+  });
+  for (const t of Object.keys(tiers)) if (!tiers[t].length) delete tiers[t];
+  const owners = new Map();
+  for (const e of list) for (const a of new Set(e.aliases ?? [])) {
+    const k = key(a);
+    if (!k || k === key(e.name) || seen.has(k)) continue;
+    owners.set(k, owners.has(k) && owners.get(k).e !== e ? null : { a, e });
+  }
+  const aliases = {};
+  for (const [k, o] of owners) {
+    if (!o || k.length < 3 || /^\d+$/.test(k) || o.a.length > 60) continue;
+    if (shortForms !== "nicknames" && isCommonWord(k) && !["plankton", "schooler"].includes(tierOf.get(key(o.e.name)))) continue;
+    aliases[o.a] = o.e.name;
+  }
+  const at = (i) => list[Math.min(i, n - 1)]?.score;
+  const method = `Ranked by familiarity score, then cut by position: Plankton = top ${p} (${(c.plankton * 100).toFixed(0)}%, max ${maxPlankton}), ` +
+    `Wrister to ${(c.schooler * 100).toFixed(0)}%, Snipe to ${(c.rare * 100).toFixed(0)}%, Bar Down after. ` +
+    `Score at the cuts: ${at(bounds.plankton)} / ${at(bounds.schooler)} / ${at(bounds.rare)}.`;
+  return { tiers, aliases, method, ...(shortForms ? { shortForms } : {}) };
+}
+
+export { isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, T1, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, lolPlayers, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };

@@ -3,9 +3,10 @@ import "./lists-node.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Tier } from "../data/prompts.ts";
-import { judge, key, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
-import { getList } from "./lists.ts";
+import { judge, rankFor, shareText, validAnswers } from "./scoring.ts";
+import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
+import GOLDEN from "../data/golden.json" with { type: "json" };
 import { careerStats, cycleDives, PLAYABLE, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
@@ -15,34 +16,13 @@ test("prompt bank follows the rules", () => {
   assert.ok(INTRO_MESSAGE.trim(), "INTRO_MESSAGE is empty");
   assert.match(LAUNCH_DATE, /^\d{4}-\d{2}-\d{2}$/, "LAUNCH_DATE must look like 2026-12-25");
   const ids = new Set<string>();
+  const issues: string[] = [];
   for (const p of PROMPTS) {
-    const at = `[${p.id}]`;
-    assert.ok(!ids.has(p.id), `${at} id is used twice`);
+    if (ids.has(p.id)) issues.push(`[${p.id}] id is used twice`);
     ids.add(p.id);
-    assert.ok(p.prompt.trim() && p.category.trim(), `${at} needs a prompt and a category`);
-    const valid = validAnswers(p);
-    assert.ok(valid.length >= 6, `${at} needs at least 6 valid answers, has ${valid.length}`);
-    const tiers = new Set(valid.map((a) => a.tier));
-    assert.ok(tiers.size >= 4, `${at} needs at least 4 different tiers, has ${[...tiers].join(", ")}`);
-    const top = p.answers.filter((a) => a.tier === "one-in-a-krillion");
-    assert.equal(top.length, 1, `${at} needs exactly one "one-in-a-krillion" answer, has ${top.length}`);
-    assert.ok(top[0].funFact?.trim(), `${at} the one-in-a-krillion answer "${top[0].text}" needs a funFact`);
-    if (p.alsoValid) assert.ok(getList(p.alsoValid), `${at} alsoValid "${p.alsoValid}" has no file src/data/lists/${p.alsoValid}.json`);
-    for (const [short, full] of Object.entries(p.listAliases ?? {}))
-      assert.ok(valid.some((a) => key(a.text) === key(full)), `${at} listAliases "${short}" points at "${full}", which isn't an answer`);
-    const owner = new Map<string, string>();
-    for (const a of p.answers) {
-      assert.ok(a.tier in TIERS, `${at} "${a.text}" has unknown tier "${a.tier}"`);
-      assert.equal(a.points, TIERS[a.tier].points, `${at} "${a.text}" is ${a.tier}, so points must be ${TIERS[a.tier].points}`);
-      for (const s of [a.text, ...(a.aliases ?? [])]) {
-        const k = key(s);
-        assert.ok(k, `${at} "${s}" has no letters or numbers to match on`);
-        const other = owner.get(k);
-        assert.ok(!other || other === a.text, `${at} "${s}" is the same as an answer/alias of "${other}"`);
-        owner.set(k, a.text);
-      }
-    }
+    issues.push(...problems(p));
   }
+  assert.deepEqual(issues, [], `\n${issues.join("\n")}`);
   for (const [date, list] of Object.entries(DAILY_DIVES)) {
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `DAILY_DIVES key "${date}" must look like 2026-12-25`);
     assert.equal(list.length, 7, `DAILY_DIVES["${date}"] needs exactly 7 prompt ids`);
@@ -163,18 +143,28 @@ test("daily cycles never repeat a prompt and keep themes mixed", () => {
 test("the James test: common names and words never get autocorrected into answers", () => {
   // Krillion's "James method": type "James" everywhere and let autocorrect turn it into Deep Cuts. Here a common word
   // only counts when it IS a listed name ("Jordan" the country), or a famous entry's short form (Wrister at most).
-  const bad: string[] = [];
-  let legit = 0;
-  for (const p of PLAYABLE)
-    for (const w of JAMES.words) {
-      const o = judge(p, w);
-      if (o.tier === "miss") continue;
-      const generated = o.how === "listAlias" && o.points > TIERS.schooler.points && getList(p.alsoValid)?.shortForms !== "nicknames";
-      if (o.how === "fuzzy" || o.how === "partial" || generated) bad.push(`${p.id}: "${w}" → ${o.matched} (${o.tier}, ${o.how})`);
-      else legit++;
-    }
-  assert.deepEqual(bad, [], `${bad.length} James-test failures`);
+  const bad = PLAYABLE.flatMap(jamesFailures);
+  assert.deepEqual(bad, [], `${bad.length} James-test failures:\n${bad.join("\n")}`);
+  const legit = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => judge(p, w).tier !== "miss")).length;
   assert.ok(legit < 150, `${legit} exact hits on common words: lists are swallowing ordinary words`);
+});
+
+test("golden set: answers a fan would give score, junk and near-misses don't", () => {
+  const golden = GOLDEN as unknown as Record<string, { accept?: string[]; reject?: string[] }>;
+  const bad = PROMPTS.flatMap((p) => goldenFailures(p, golden[p.id]));
+  assert.deepEqual(bad, [], `${bad.length} golden failures:\n${bad.join("\n")}`);
+});
+
+test("speed: judging stays well under a frame, even on the biggest lists", () => {
+  const slow: string[] = [];
+  for (const p of PLAYABLE) {
+    judge(p, "warm up"); // builds the index once
+    const t = performance.now();
+    for (const w of ["zqxv nonsense", "a", "Wayne Gretzky", "the the the"]) judge(p, w);
+    const ms = (performance.now() - t) / 4;
+    if (ms > 2) slow.push(`${p.id}: ${ms.toFixed(2)} ms per answer`); // a phone is ~10x slower: 2 ms here ≈ 20 ms there
+  }
+  assert.deepEqual(slow, []);
 });
 
 test("guardrails: typos need the first letter, word-by-word budgets and a unique winner; corrections are capped", () => {

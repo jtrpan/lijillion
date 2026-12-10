@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
+import { index } from "../lib/match.ts";
 import { judge, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { ShotTracker } from "./Arena.tsx";
@@ -26,6 +27,8 @@ export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; se
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
+  // Build the answer index (≈25 ms for the 2,000-name lists on a laptop) while Matt reads, not when he shoots.
+  useEffect(() => void setTimeout(() => index(prompt)), [prompt]);
   const send = (o: Outcome) => {
     if (sent.current) return;
     sent.current = true;

@@ -1,0 +1,59 @@
+// The prompt-bank rules, shared by `npm test` (game.test.ts) and `node scripts/check.mjs` (for drafts).
+import type { Prompt } from "../data/prompts.ts";
+import JAMES from "../data/james.json" with { type: "json" };
+import { getList } from "./lists.ts";
+import { judge, key, TIERS, validAnswers } from "./scoring.ts";
+
+/** Everything wrong with one prompt's shape: counts, tiers, the Michigan, collisions, list references. */
+export function problems(p: Prompt): string[] {
+  const out: string[] = [];
+  const at = `[${p.id}]`;
+  if (!/^[a-z0-9-]+$/.test(p.id)) out.push(`${at} id must be lowercase-with-dashes`);
+  if (!p.prompt?.trim() || !p.category?.trim()) out.push(`${at} needs a prompt and a category`);
+  if (p.alsoValid && !getList(p.alsoValid)) out.push(`${at} alsoValid "${p.alsoValid}" has no file src/data/lists/${p.alsoValid}.json`);
+  const valid = validAnswers(p);
+  if (valid.length < 6) out.push(`${at} needs at least 6 valid answers, has ${valid.length}`);
+  const tiers = new Set(valid.map((a) => a.tier));
+  if (tiers.size < 4) out.push(`${at} needs at least 4 different tiers, has ${[...tiers].join(", ")}`);
+  const top = p.answers.filter((a) => a.tier === "one-in-a-krillion");
+  if (top.length !== 1) out.push(`${at} needs exactly one "one-in-a-krillion" answer, has ${top.length}`);
+  else if (!top[0].funFact?.trim()) out.push(`${at} the one-in-a-krillion answer "${top[0].text}" needs a funFact`);
+  for (const [short, full] of Object.entries(p.listAliases ?? {}))
+    if (!valid.some((a) => key(a.text) === key(full))) out.push(`${at} listAliases "${short}" points at "${full}", which isn't an answer`);
+  const owner = new Map<string, string>();
+  for (const a of p.answers) {
+    if (!(a.tier in TIERS)) out.push(`${at} "${a.text}" has unknown tier "${a.tier}"`);
+    else if (a.points !== TIERS[a.tier].points) out.push(`${at} "${a.text}" is ${a.tier}, so points must be ${TIERS[a.tier].points}`);
+    for (const s of [a.text, ...(a.aliases ?? [])]) {
+      const k = key(s);
+      if (!k) out.push(`${at} "${s}" has no letters or numbers to match on`);
+      const other = owner.get(k);
+      if (other && other !== a.text) out.push(`${at} "${s}" is the same as an answer/alias of "${other}"`);
+      owner.set(k, a.text);
+    }
+  }
+  return out;
+}
+
+/** The James test for one prompt: no common name/word may be autocorrected into an answer. */
+export function jamesFailures(p: Prompt): string[] {
+  const out: string[] = [];
+  for (const w of JAMES.words) {
+    const o = judge(p, w);
+    if (o.tier === "miss") continue;
+    const generated = o.how === "listAlias" && o.points > TIERS.schooler.points && getList(p.alsoValid)?.shortForms !== "nicknames";
+    if (o.how === "fuzzy" || o.how === "partial" || generated) out.push(`[${p.id}] "${w}" → ${o.matched} (${o.tier}, ${o.how})`);
+  }
+  return out;
+}
+
+/** Golden inputs: every "accept" must score, every "reject" must be a Miss. */
+export function goldenFailures(p: Prompt, g?: { accept?: string[]; reject?: string[] }): string[] {
+  const out: string[] = [];
+  for (const s of g?.accept ?? []) if (judge(p, s).tier === "miss") out.push(`[${p.id}] should accept "${s}"`);
+  for (const s of g?.reject ?? []) {
+    const o = judge(p, s);
+    if (o.tier !== "miss") out.push(`[${p.id}] should reject "${s}" (matched ${o.matched}, ${o.tier}, ${o.how})`);
+  }
+  return out;
+}
