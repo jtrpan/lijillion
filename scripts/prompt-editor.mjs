@@ -91,7 +91,7 @@ function runTests() {
     }));
 }
 
-async function save(p) {
+export async function save(p) {
   if (!/^[a-z0-9-]+$/.test(p.id ?? "")) throw new Error("id must be lowercase-with-dashes");
   const { prompts, lines } = await load();
   const oldPrompt = prompts.find((x) => x.id === p.id);

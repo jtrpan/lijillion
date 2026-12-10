@@ -18,12 +18,20 @@ const DIR = new URL("./sources/", import.meta.url);
 const OUT = new URL("../src/data/lists/", import.meta.url);
 const SOURCES = {};
 const FILE_OF = {};
-for (const f of readdirSync(DIR).filter((f) => f.endsWith(".mjs")).sort())
-  for (const [name, fn] of Object.entries((await import(new URL(f, DIR))).default)) {
+for (const f of readdirSync(DIR).filter((f) => f.endsWith(".mjs")).sort()) {
+  let mod;
+  try {
+    mod = await import(new URL(f, DIR));
+  } catch (e) {
+    console.warn(`⚠️  skipping scripts/sources/${f}: ${e.message}`); // someone else's file mid-edit shouldn't block yours
+    continue;
+  }
+  for (const [name, fn] of Object.entries(mod.default)) {
     if (SOURCES[name]) throw new Error(`${name} is defined in both ${FILE_OF[name]} and ${f}`);
     SOURCES[name] = fn;
     FILE_OF[name] = f;
   }
+}
 
 const args = process.argv.slice(2);
 if (args.includes("--list")) {

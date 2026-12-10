@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Check draft prompts before they go into prompts.ts:  node scripts/check.mjs draft.ts [golden.json]
+// Check draft prompts before they go into prompts.ts:  node scripts/check.mjs draft.ts [golden.json] [--replace]
+// --replace: the drafts are rewrites of prompts already in the bank (same ids), so their ids MUST exist.
 // draft.ts:  import type { Prompt } from "<repo>/src/data/prompts.ts"; export default [ { id: ..., ... }, ... ] satisfies Prompt[];
 // golden.json: { "<id>": { "accept": [...], "reject": [...] } }
 // Runs the same rules as `npm test`: shape, the James test, the golden inputs, and id clashes with the bank.
@@ -10,7 +11,8 @@ import "../src/lib/lists-node.ts";
 import { PROMPTS } from "../src/data/prompts.ts";
 import { goldenFailures, jamesFailures, problems } from "../src/lib/validate.ts";
 
-const [draft, goldenFile] = process.argv.slice(2);
+const replace = process.argv.includes("--replace");
+const [draft, goldenFile] = process.argv.slice(2).filter((a) => a !== "--replace");
 if (!draft) {
   console.log("usage: node scripts/check.mjs draft.ts [golden.json]");
   process.exit(1);
@@ -21,7 +23,7 @@ const bank = new Set(PROMPTS.map((p) => p.id));
 const issues = [];
 const seen = new Set();
 for (const p of prompts) {
-  if (bank.has(p.id)) issues.push(`[${p.id}] id already exists in prompts.ts`);
+  if (bank.has(p.id) !== replace) issues.push(`[${p.id}] ${replace ? "is not in prompts.ts (nothing to replace)" : "id already exists in prompts.ts"}`);
   if (seen.has(p.id)) issues.push(`[${p.id}] id used twice in this draft`);
   seen.add(p.id);
   issues.push(...problems(p), ...jamesFailures(p), ...goldenFailures(p, golden[p.id]));

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Tier } from "../data/prompts.ts";
+import { loadLists } from "../lib/lists-browser.ts";
 import { MAX_POINTS, rankFor, shareText, TIERS, total, validAnswers } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { topAnswer } from "./Feedback.tsx";
@@ -27,6 +28,9 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
   const rank = rankFor(pts);
   const share = shareText(run.label, run.outcomes);
   const [copied, setCopied] = useState(false);
+  const [, setListsReady] = useState(false);
+  // Reopening a finished game skips GameScreen, so the big answer lists may not be loaded yet.
+  useEffect(() => void loadLists(run.prompts).then(() => setListsReady(true)), [run.prompts]);
   const daily = run.mode === "daily";
 
   return (

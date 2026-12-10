@@ -99,7 +99,11 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   const [revealing, setRevealing] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    void loadLists(run.prompts).then(() => setReady(true));
+    // Lists load, and answer indexes build, behind the loading line: big lists (films) take a moment on a phone.
+    void loadLists(run.prompts).then(() => {
+      run.prompts.forEach((p) => index(p));
+      setReady(true);
+    });
   }, [run.prompts]);
   const i = revealing ? outcomes.length - 1 : outcomes.length;
   const prompt = run.prompts[i];
