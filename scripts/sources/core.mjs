@@ -293,12 +293,14 @@ export default {
     return ["the 50 US states, ranked by Wikipedia views", await tiered(csv.split(",").map((x) => { const [title, name = title] = x.split("="); return { title, name }; }))];
   },
   async CANADIAN_CITIES() {
-    // Wikidata: every Canadian municipality with 5,000+ people (not regions/counties), biggest first.
-    const rows = await sparql(`SELECT ?l (MAX(?pop) AS ?p) WHERE { ?c wdt:P17 wd:Q16; wdt:P31/wdt:P279* wd:Q15284; wdt:P1082 ?pop;
+    // Wikidata: every Canadian municipality or city with 5,000+ people (not regions/counties), biggest first.
+    // Fredericton, Whitehorse and Iqaluit are filed only as "city" / "territorial capital", not as municipalities.
+    const rows = await sparql(`SELECT ?l (MAX(?pop) AS ?p) WHERE { ?c wdt:P17 wd:Q16; wdt:P1082 ?pop.
+      { ?c wdt:P31/wdt:P279* wd:Q15284 } UNION { ?c wdt:P31 wd:Q515 } UNION { ?c wdt:P31 wd:Q21507383 } ?c
       rdfs:label ?l. FILTER(LANG(?l) = "en" && ?pop >= 5000) } GROUP BY ?l ORDER BY DESC(?p)`);
     const names = rows.map((r) => r.l.replace(/^(City|Town|Township|Municipality|Village) of /, "").replace(/,.*$/, ""))
       .filter((n) => !/Regional|District|County|Region|United Counties|Division/.test(n));
-    return [`Wikidata: ${names.length} Canadian municipalities with 5,000+ people, biggest first`, ranked(names.map((name) => ({ name })), { schooler: 25, rare: 100 })];
+    return [`Wikidata: ${names.length} Canadian municipalities and cities with 5,000+ people, biggest first`, ranked(names.map((name) => ({ name })), { schooler: 25, rare: 100 })];
   },
   // ponytail: Wikipedia food tables (burgers, dim sum, Thai, Vietnamese) parse too noisily; those stay hand lists.
   async HOCKEY_TERMS() {
