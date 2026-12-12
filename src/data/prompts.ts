@@ -1653,8 +1653,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name an NHL team",
     alsoValid: "NHL_TEAMS",
     headByHand: true,
-    listAliases: {"Preds":"Nashville Predators","Nashville":"Nashville Predators","VGK":"Vegas Golden Knights","Vegas":"Vegas Golden Knights","Mighty Ducks":"Anaheim Ducks","Anaheim":"Anaheim Ducks","LA Kings":"Los Angeles Kings","Los Angeles":"Los Angeles Kings","Columbus":"Columbus Blue Jackets","Detroit":"Detroit Red Wings","Boston":"Boston Bruins","Seattle":"Seattle Kraken","Chicago":"Chicago Blackhawks","Hawks":"Chicago Blackhawks","Isles":"New York Islanders","Buffalo":"Buffalo Sabres","Dallas":"Dallas Stars","Minnesota":"Minnesota Wild","Philadelphia":"Philadelphia Flyers","Philly":"Philadelphia Flyers","Pittsburgh":"Pittsburgh Penguins","Tampa Bay":"Tampa Bay Lightning","Tampa":"Tampa Bay Lightning","San Jose":"San Jose Sharks","St. Louis":"St. Louis Blues","Florida":"Florida Panthers","New Jersey":"New Jersey Devils","Carolina":"Carolina Hurricanes","Colorado":"Colorado Avalanche","Calgary":"Calgary Flames","Edmonton":"Edmonton Oilers","Vancouver":"Vancouver Canucks","Nucks":"Vancouver Canucks","Winnipeg":"Winnipeg Jets","Washington":"Washington Capitals"},
+    listAliases: {"Preds":"Nashville Predators","Nashville":"Nashville Predators","VGK":"Vegas Golden Knights","Vegas":"Vegas Golden Knights","Mighty Ducks":"Anaheim Ducks","Anaheim":"Anaheim Ducks","LA Kings":"Los Angeles Kings","Los Angeles":"Los Angeles Kings","Columbus":"Columbus Blue Jackets","Detroit":"Detroit Red Wings","Boston":"Boston Bruins","Seattle":"Seattle Kraken","Chicago":"Chicago Blackhawks","Hawks":"Chicago Blackhawks","Isles":"New York Islanders","Buffalo":"Buffalo Sabres","Dallas":"Dallas Stars","Minnesota":"Minnesota Wild","Philadelphia":"Philadelphia Flyers","Philly":"Philadelphia Flyers","Pittsburgh":"Pittsburgh Penguins","Tampa Bay":"Tampa Bay Lightning","Tampa":"Tampa Bay Lightning","San Jose":"San Jose Sharks","St. Louis":"St. Louis Blues","Florida":"Florida Panthers","New Jersey":"New Jersey Devils","Carolina":"Carolina Hurricanes","Colorado":"Colorado Avalanche","Calgary":"Calgary Flames","Edmonton":"Edmonton Oilers","Vancouver":"Vancouver Canucks","Nucks":"Vancouver Canucks","Winnipeg":"Winnipeg Jets","Washington":"Washington Capitals" },
     answers: [
+      { text: "Quebec Nordiques", aliases: ["Nordiques", "Hartford Whalers", "Whalers", "Atlanta Thrashers", "Thrashers", "Arizona Coyotes", "Coyotes", "Phoenix Coyotes", "Minnesota North Stars", "North Stars", "Atlanta Flames", "Kansas City Scouts", "Colorado Rockies", "California Golden Seals", "Cleveland Barons", "Montreal Maroons"], tier: "miss", points: 0, note: "Not in the league any more: today's 32 teams only. Off the post." },
       { text: "Boston Bruins", tier: "schooler", points: 30 },
       { text: "Detroit Red Wings", tier: "schooler", points: 30 },
       { text: "Chicago Blackhawks", tier: "rare", points: 60 },
@@ -1675,7 +1676,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Carolina Hurricanes", aliases: ["Hurricanes", "Canes"], tier: "deep-cut", points: 85 },
       { text: "Columbus Blue Jackets", aliases: ["Blue Jackets", "CBJ"], tier: "deep-cut", points: 85 },
       { text: "Utah Mammoth", aliases: ["Mammoth", "Utah", "Utah Hockey Club"], tier: "one-in-a-krillion", points: 100,
-        funFact: "The Utah Mammoth are the NHL's newest name: the Arizona Coyotes moved to Salt Lake City in 2024, played a season as Utah Hockey Club, then became the Mammoth in 2025." },
+        funFact: "The Utah Mammoth are the NHL's newest name: when the Arizona Coyotes shut down in 2024, their players moved to Salt Lake City, played a season as Utah Hockey Club, then became the Mammoth in 2025." },
     ],
   },
   {
@@ -1683,8 +1684,10 @@ export const PROMPTS: Prompt[] = [
     category: "NBA",
     prompt: "Name an NBA team",
     alsoValid: "NBA_TEAMS",
+    listAliases: { "Dubs": "Golden State Warriors", "Sixers": "Philadelphia 76ers", "Cavs": "Cleveland Cavaliers", "Wolves": "Minnesota Timberwolves", "T-Wolves": "Minnesota Timberwolves", "OKC": "Oklahoma City Thunder", "Sonics": "Oklahoma City Thunder", "Mavs": "Dallas Mavericks", "Blazers": "Portland Trail Blazers" },
     headByHand: true,
     answers: [
+      { text: "Toronto Huskies", tier: "deep-cut", points: 85 },
       { text: "Miami Heat", tier: "schooler", points: 30 },
       { text: "New York Knicks", tier: "schooler", points: 30 },
       { text: "San Antonio Spurs", tier: "schooler", points: 30 },
@@ -1713,6 +1716,7 @@ export const PROMPTS: Prompt[] = [
     category: "NFL",
     prompt: "Name an NFL team",
     alsoValid: "NFL_TEAMS",
+    listAliases: { "Bucs": "Tampa Bay Buccaneers", "Niners": "San Francisco 49ers", "Jags": "Jacksonville Jaguars", "Pats": "New England Patriots" },
     headByHand: true,
     answers: [
       { text: "Pittsburgh Steelers", tier: "schooler", points: 30 },
@@ -1741,6 +1745,7 @@ export const PROMPTS: Prompt[] = [
     category: "MLB",
     prompt: "Name an MLB team",
     alsoValid: "MLB_TEAMS",
+    listAliases: { "D-backs": "Arizona Diamondbacks", "Sacramento Athletics": "Athletics", "A's": "Athletics" },
     headByHand: true,
     answers: [
       { text: "Chicago Cubs", tier: "schooler", points: 30 },

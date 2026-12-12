@@ -2,6 +2,14 @@
 import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
 
+/** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
+ * type, so the common-word guard is off; an earlier name (and its nickname) counts as today's team. */
+function teams(source, names, moved = []) {
+  const nick = (n) => (CITY2.test(n) ? n.replace(CITY2, "") : n.split(" ").slice(1).join(" "));
+  const old = Object.fromEntries(moved.flatMap(([o, n]) => [[o, n], [nick(o), n]]).filter(([o]) => o && !names.includes(o)));
+  return { source, shortForms: "nicknames", tiers: flat("deep-cut", names), aliases: { ...old, ...aliasMap(withAliases(named(names), lastWords)) } };
+}
+
 /** Every player in an NHL franchise's history (NHL stats API franchise id), by games played for it. */
 const franchise = (id, label) => async () => {
   const all = await nhl(`franchiseId=${id} and gameTypeId=2`);
@@ -157,26 +165,36 @@ export default {
     return ["Wikipedia: List of neighbourhoods in Ottawa", await tiered(list)];
   },
   // ── sports ──
+  // Today's teams only: old NHL names (Whalers, Nordiques, Coyotes) are their own prompt, and nhl-team's golden set
+  // rejects them. MLB keeps every earlier name of a franchise as today's team (Expos → Nationals, Indians → Guardians).
   async NHL_TEAMS() {
     const names = (await get("https://api-web.nhle.com/v1/standings/now")).standings.map((t) => t.teamName.default);
-    return ["NHL API (api-web.nhle.com/v1/standings/now): the 32 current teams, ranked by Wikipedia views", await tiered(withAliases(named(names), lastWords))];
+    return teams("NHL API (api-web.nhle.com/v1/standings/now): the 32 current teams", names);
   },
   async MLB_TEAMS() {
-    const names = (await get("https://statsapi.mlb.com/api/v1/teams?sportId=1")).teams.map((t) => t.name);
-    return ["MLB Stats API (statsapi.mlb.com/api/v1/teams?sportId=1): the 30 current teams, ranked by Wikipedia views", await tiered(withAliases(named(names), lastWords))];
+    const cur = (await get("https://statsapi.mlb.com/api/v1/teams?sportId=1")).teams;
+    const hist = (await get(`https://statsapi.mlb.com/api/v1/teams/history?teamIds=${cur.map((t) => t.id).join(",")}`)).teams;
+    const now = new Map(cur.map((t) => [t.id, t.name]));
+    return teams("MLB Stats API: the 30 current teams (v1/teams?sportId=1) + every earlier name of each (v1/teams/history)",
+      cur.map((t) => t.name), hist.filter((t) => t.name !== now.get(t.id)).map((t) => [t.name, now.get(t.id)]));
   },
   async NBA_TEAMS() {
-    return ["the 30 NBA teams, ranked by Wikipedia views", await tiered(withAliases(named(["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
+    return teams("the 30 NBA teams", ["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
       "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers", "Los Angeles Clippers",
       "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder",
-      "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors", "Utah Jazz", "Washington Wizards"]), lastWords))];
+      "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors", "Utah Jazz", "Washington Wizards"], [["Seattle SuperSonics", "Oklahoma City Thunder"], ["Vancouver Grizzlies", "Memphis Grizzlies"],
+      ["New Jersey Nets", "Brooklyn Nets"], ["Washington Bullets", "Washington Wizards"], ["Charlotte Bobcats", "Charlotte Hornets"], ["New Orleans Hornets", "New Orleans Pelicans"],
+      ["Kansas City Kings", "Sacramento Kings"], ["Buffalo Braves", "Los Angeles Clippers"], ["San Diego Clippers", "Los Angeles Clippers"], ["Minneapolis Lakers", "Los Angeles Lakers"]]);
   },
   async NFL_TEAMS() {
-    return ["the 32 NFL teams, ranked by Wikipedia views", await tiered(withAliases(named(["Arizona Cardinals", "Atlanta Falcons", "Baltimore Ravens", "Buffalo Bills", "Carolina Panthers",
+    return teams("the 32 NFL teams", ["Arizona Cardinals", "Atlanta Falcons", "Baltimore Ravens", "Buffalo Bills", "Carolina Panthers",
       "Chicago Bears", "Cincinnati Bengals", "Cleveland Browns", "Dallas Cowboys", "Denver Broncos", "Detroit Lions", "Green Bay Packers", "Houston Texans", "Indianapolis Colts",
       "Jacksonville Jaguars", "Kansas City Chiefs", "Las Vegas Raiders", "Los Angeles Chargers", "Los Angeles Rams", "Miami Dolphins", "Minnesota Vikings", "New England Patriots",
       "New Orleans Saints", "New York Giants", "New York Jets", "Philadelphia Eagles", "Pittsburgh Steelers", "San Francisco 49ers", "Seattle Seahawks", "Tampa Bay Buccaneers",
-      "Tennessee Titans", "Washington Commanders"]), lastWords))];
+      "Tennessee Titans", "Washington Commanders"], [["Washington Redskins", "Washington Commanders"], ["Washington Football Team", "Washington Commanders"],
+      ["St. Louis Rams", "Los Angeles Rams"], ["Oakland Raiders", "Las Vegas Raiders"], ["Los Angeles Raiders", "Las Vegas Raiders"], ["San Diego Chargers", "Los Angeles Chargers"],
+      ["Baltimore Colts", "Indianapolis Colts"], ["Houston Oilers", "Tennessee Titans"], ["St. Louis Cardinals", "Arizona Cardinals"], ["Phoenix Cardinals", "Arizona Cardinals"],
+      ["Boston Patriots", "New England Patriots"]]);
   },
   // F1 from 2019 on only (Matt knows the Drive to Survive era). Jolpica = the Ergast F1 database. Tiers come from the data.
   async F1_DRIVERS() {
