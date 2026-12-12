@@ -60,6 +60,12 @@ export default {
   RANGERS_PLAYERS: franchise(10, "Rangers"),
   BLACKHAWKS_PLAYERS: franchise(11, "Blackhawks"),
   RED_WINGS_PLAYERS: franchise(12, "Red Wings"),
+  JETS_PLAYERS: franchise(35, "Jets (Atlanta Thrashers and today's Winnipeg Jets)"),
+  CAPITALS_PLAYERS: franchise(24, "Capitals"),
+  FLYERS_PLAYERS: franchise(16, "Flyers"),
+  AVALANCHE_PLAYERS: franchise(27, "Avalanche (Quebec Nordiques and Colorado)"),
+  LIGHTNING_PLAYERS: franchise(31, "Lightning"),
+  GOLDEN_KNIGHTS_PLAYERS: franchise(38, "Golden Knights"),
   async NHL_GOALIES() {
     const all = await nhl("gameTypeId=2", ["goalie"]);
     return [`NHL stats API: all ${all.length} NHL goalies, by regular-season games played (500+ = Wrister, 100+ = Snipe)`, byGames(all, 500, 100)];

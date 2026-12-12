@@ -5278,5 +5278,383 @@
       "Old",
       "King"
     ]
+  },
+  "jets-player": {
+    "accept": [
+      "Selanne",
+      "Hawerchuk",
+      "Scheifele",
+      "Hellebuyck",
+      "Kovalchuk",
+      "Byfuglien",
+      "Laine",
+      "Patrik Stefan"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "capitals-player": {
+    "accept": [
+      "Ovechkin",
+      "Ovi",
+      "Backstrom",
+      "Oshie",
+      "Holtby",
+      "Rod Langway"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "flyers-player": {
+    "accept": [
+      "Bobby Clarke",
+      "Lindros",
+      "Giroux",
+      "Hextall",
+      "The Hammer",
+      "Dave Schultz"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "avalanche-player": {
+    "accept": [
+      "Sakic",
+      "MacKinnon",
+      "Makar",
+      "Forsberg",
+      "Patrick Roy",
+      "Peter Stastny"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "lightning-player": {
+    "accept": [
+      "Stamkos",
+      "Kucherov",
+      "Vasilevskiy",
+      "Hedman",
+      "Lecavalier",
+      "St. Louis",
+      "Chris Kontos"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "golden-knights-player": {
+    "accept": [
+      "Fleury",
+      "Eichel",
+      "Mark Stone",
+      "Marchessault",
+      "Engelland"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid",
+      "Gretzky"
+    ]
+  },
+  "pokemon-gen5": {
+    "accept": [
+      "Snivy",
+      "Zekrom",
+      "Stunfisk",
+      "Zoroark",
+      "Victini"
+    ],
+    "reject": [
+      "Pikachu",
+      "Mewtwo",
+      "Charizard"
+    ]
+  },
+  "pokemon-gen6": {
+    "accept": [
+      "Froakie",
+      "Greninja",
+      "Sylveon",
+      "Klefki",
+      "Xerneas"
+    ],
+    "reject": [
+      "Pikachu",
+      "Mewtwo",
+      "Eevee"
+    ]
+  },
+  "pokemon-gen7": {
+    "accept": [
+      "Rowlet",
+      "Mimikyu",
+      "Cosmog",
+      "Nebby",
+      "Incineroar"
+    ],
+    "reject": [
+      "Pikachu",
+      "Raichu",
+      "Mewtwo"
+    ]
+  },
+  "pokemon-gen8": {
+    "accept": [
+      "Grookey",
+      "Scorbunny",
+      "Zacian",
+      "Falinks",
+      "Cinderace"
+    ],
+    "reject": [
+      "Pikachu",
+      "Mewtwo",
+      "Charizard"
+    ]
+  },
+  "pokemon-gen9": {
+    "accept": [
+      "Sprigatito",
+      "Fuecoco",
+      "Koraidon",
+      "Wiglett",
+      "Quaxly"
+    ],
+    "reject": [
+      "Pikachu",
+      "Diglett",
+      "Mewtwo"
+    ]
+  },
+  "movie-scorsese": {
+    "accept": [
+      "Goodfellas",
+      "Taxi Driver",
+      "The Departed",
+      "Casino",
+      "Hugo",
+      "Boxcar Bertha"
+    ],
+    "reject": [
+      "The Godfather",
+      "Scarface",
+      "Heat"
+    ]
+  },
+  "movie-kubrick": {
+    "accept": [
+      "The Shining",
+      "2001",
+      "A Clockwork Orange",
+      "Full Metal Jacket",
+      "Spartacus",
+      "Fear and Desire"
+    ],
+    "reject": [
+      "Alien",
+      "Jaws",
+      "Apocalypse Now"
+    ]
+  },
+  "movie-burton": {
+    "accept": [
+      "Beetlejuice",
+      "Edward Scissorhands",
+      "Batman",
+      "Corpse Bride",
+      "Pee-wee"
+    ],
+    "reject": [
+      "Nightmare Before Christmas",
+      "Wednesday",
+      "Coraline"
+    ]
+  },
+  "movie-villeneuve": {
+    "accept": [
+      "Dune",
+      "Dune 2",
+      "Arrival",
+      "Sicario",
+      "Incendies",
+      "Maelstrom"
+    ],
+    "reject": [
+      "Interstellar",
+      "Blade Runner",
+      "Inception"
+    ]
+  },
+  "movie-cronenberg": {
+    "accept": [
+      "The Fly",
+      "Videodrome",
+      "Scanners",
+      "Crash",
+      "Shivers"
+    ],
+    "reject": [
+      "Alien",
+      "The Thing",
+      "Saw"
+    ]
+  },
+  "movie-jackson": {
+    "accept": [
+      "Fellowship of the Ring",
+      "Return of the King",
+      "Two Towers",
+      "King Kong",
+      "Bad Taste",
+      "The Hobbit"
+    ],
+    "reject": [
+      "Avatar",
+      "Narnia",
+      "Harry Potter"
+    ]
+  },
+  "simpsons-character": {
+    "accept": [
+      "Homer",
+      "Burns",
+      "Smithers",
+      "Flanders",
+      "Milhouse",
+      "Moe",
+      "Apu",
+      "Krusty",
+      "Grimey"
+    ],
+    "reject": [
+      "Peter Griffin",
+      "Stewie",
+      "SpongeBob"
+    ]
+  },
+  "constellation": {
+    "accept": [
+      "Orion",
+      "Ursa Major",
+      "Cassiopeia",
+      "Leo",
+      "Draco",
+      "Southern Cross",
+      "Ophiuchus"
+    ],
+    "reject": [
+      "Big Dipper",
+      "Mars",
+      "Polaris",
+      "Sirius"
+    ]
+  },
+  "harry-potter-movie": {
+    "accept": [
+      "Philosopher's Stone",
+      "Sorcerer's Stone",
+      "Goblet of Fire",
+      "Deathly Hallows",
+      "Half Blood Prince"
+    ],
+    "reject": [
+      "Fantastic Beasts",
+      "The Hobbit",
+      "Narnia"
+    ]
+  },
+  "jurassic-movie": {
+    "accept": [
+      "Jurassic Park",
+      "Jurassic World",
+      "The Lost World",
+      "Fallen Kingdom",
+      "Jurassic Park 3"
+    ],
+    "reject": [
+      "King Kong",
+      "Godzilla",
+      "Avatar"
+    ]
+  },
+  "mission-impossible-movie": {
+    "accept": [
+      "Mission Impossible",
+      "Ghost Protocol",
+      "Fallout",
+      "Rogue Nation",
+      "MI3",
+      "Dead Reckoning"
+    ],
+    "reject": [
+      "Top Gun",
+      "Jack Reacher",
+      "John Wick"
+    ]
+  },
+  "zelda-game": {
+    "accept": [
+      "BOTW",
+      "Ocarina of Time",
+      "Majora's Mask",
+      "Wind Waker",
+      "Minish Cap",
+      "Faces of Evil"
+    ],
+    "reject": [
+      "Smash",
+      "Zelda",
+      "Metroid",
+      "Mario Kart"
+    ]
+  },
+  "gta-game": {
+    "accept": [
+      "GTA 5",
+      "San Andreas",
+      "Vice City",
+      "GTA 4",
+      "GTA 6",
+      "Chinatown Wars",
+      "London 1969"
+    ],
+    "reject": [
+      "Saints Row",
+      "Red Dead Redemption",
+      "Mafia"
+    ]
+  },
+  "pokemon-game": {
+    "accept": [
+      "Red",
+      "Pokemon Red",
+      "Emerald",
+      "Let's Go Pikachu",
+      "Legends Arceus",
+      "Black 2",
+      "Pokemon Green"
+    ],
+    "reject": [
+      "Pokemon Go",
+      "Pokemon Snap",
+      "Go",
+      "Pokemon Stadium"
+    ]
   }
 }

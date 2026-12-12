@@ -1,0 +1,40 @@
+{
+ "name": "MOVIES_CRONENBERG",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 20 films directed by David Cronenberg (Wikidata P57 Q55422) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 282065 / 73817 / 42513.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ55422.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "Eastern Promises",
+   "A History of Violence",
+   "The Fly",
+   "Videodrome",
+   "eXistenZ",
+   "A Dangerous Method",
+   "The Dead Zone"
+  ],
+  "rare": [
+   "Crash",
+   "Scanners",
+   "Naked Lunch",
+   "Dead Ringers",
+   "Cosmopolis",
+   "Crimes of the Future",
+   "Maps to the Stars"
+  ],
+  "deep-cut": [
+   "Spider",
+   "The Brood",
+   "Shivers",
+   "Rabid",
+   "M. Butterfly",
+   "The Shrouds"
+  ]
+ },
+ "aliases": {}
+}

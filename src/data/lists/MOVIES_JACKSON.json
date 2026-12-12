@@ -1,0 +1,44 @@
+{
+ "name": "MOVIES_JACKSON",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 15 films directed by Peter Jackson (Wikidata P57 Q4465) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 2258404 / 630801 / 52034.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ4465.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "The Lord of the Rings: The Fellowship of the Ring",
+   "The Lord of the Rings: The Return of the King",
+   "The Lord of the Rings: The Two Towers",
+   "The Hobbit: An Unexpected Journey",
+   "The Hobbit: The Desolation of Smaug"
+  ],
+  "rare": [
+   "The Hobbit: The Battle of the Five Armies",
+   "King Kong",
+   "The Lovely Bones",
+   "Braindead",
+   "The Frighteners",
+   "Heavenly Creatures"
+  ],
+  "deep-cut": [
+   "Bad Taste",
+   "They Shall Not Grow Old",
+   "Meet the Feebles",
+   "Forgotten Silver"
+  ]
+ },
+ "aliases": {
+  "The Lord of the Rings": "The Lord of the Rings: The Fellowship of the Ring",
+  "The Fellowship of the Ring": "The Lord of the Rings: The Fellowship of the Ring",
+  "The Return of the King": "The Lord of the Rings: The Return of the King",
+  "The Two Towers": "The Lord of the Rings: The Two Towers",
+  "The Hobbit": "The Hobbit: An Unexpected Journey",
+  "An Unexpected Journey": "The Hobbit: An Unexpected Journey",
+  "The Desolation of Smaug": "The Hobbit: The Desolation of Smaug",
+  "The Battle of the Five Armies": "The Hobbit: The Battle of the Five Armies"
+ }
+}

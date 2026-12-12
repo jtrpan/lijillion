@@ -1,0 +1,43 @@
+{
+ "name": "MOVIES_BURTON",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 20 films directed by Tim Burton (Wikidata P57 Q56008) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 583754 / 411857 / 191822.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ56008.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "Charlie and the Chocolate Factory",
+   "Edward Scissorhands",
+   "Big Fish",
+   "Alice in Wonderland",
+   "Batman",
+   "Beetlejuice",
+   "Sleepy Hollow"
+  ],
+  "rare": [
+   "Sweeney Todd: The Demon Barber of Fleet Street",
+   "Batman Returns",
+   "Corpse Bride",
+   "Dark Shadows",
+   "Mars Attacks!",
+   "Planet of the Apes",
+   "Miss Peregrine's Home for Peculiar Children"
+  ],
+  "deep-cut": [
+   "Ed Wood",
+   "Beetlejuice Beetlejuice",
+   "Frankenweenie",
+   "Big Eyes",
+   "Dumbo",
+   "Pee-wee's Big Adventure"
+  ]
+ },
+ "aliases": {
+  "Sweeney Todd": "Sweeney Todd: The Demon Barber of Fleet Street",
+  "The Demon Barber of Fleet Street": "Sweeney Todd: The Demon Barber of Fleet Street"
+ }
+}

@@ -3,7 +3,7 @@ import { byGames, byQuantile, isCommonWord, key, surname, wikidata, wikitext } f
 
 const SRC = "Wikidata (query.wikidata.org)";
 /** One Wikidata list: `where` binds ?item; `min` sitelinks drops the obscure long tail; `cuts` as in byQuantile. */
-const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, plainWords = !people } = {}) => async () => {
+const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, plainWords = !people } = {}) => async () => {
   const { entries, query } = await wikidata(where, { min, aliasLangs });
   // "Persian cat" → also "Persian"
   if (strip) for (const e of entries) for (const n of [e.name, ...e.aliases]) if (strip.test(n)) e.aliases.push(n.replace(strip, ""));
@@ -11,6 +11,8 @@ const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"],
   // are junk for people and places. Names stay: "Daniel" the mountain is a real one.
   if (plainWords === false) for (const e of entries) e.aliases = e.aliases.filter((a) => !isCommonWord(key(a)));
   if (people) for (const e of entries) e.aliases.push(...surname(e.name)); // shared surnames are dropped by byQuantile
+  // "Homer Simpson" → Homer, unless the first word is a title (`first` matches it): "Mr. Burns", "Chief Wiggum"
+  if (first) for (const e of entries) { const [w, ...rest] = e.name.split(" "); if (rest.length && !first.test(w)) e.aliases.push(w); }
   return { source: `${SRC}: ${entries.length} ${what}, ranked by sitelinks`, query, ...byQuantile(entries, { cuts, shortForms }) };
 };
 // "Current" = no end date on the statement.
@@ -56,6 +58,8 @@ export default {
   LAKES: wd("lakes (Q23397) with 35+ sitelinks", "?item wdt:P31 wd:Q23397.", { min: 35, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, plainWords: false, strip: /^Lake /}),
   DESERTS: wd("deserts (Q8514) with 10+ sitelinks", "?item wdt:P31 wd:Q8514.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: / Desert$/ }),
   TENNIS_PLAYERS: wd("tennis players (occupation Q10833314) with 25+ sitelinks", "?item wdt:P106 wd:Q10833314; wdt:P31 wd:Q5.", { min: 25, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 }, people: true }),
+  SIMPSONS_CHARACTERS: wd("characters from The Simpsons (P1441 Q886)", "?item wdt:P1441 wd:Q886; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, first: /\.$|^(Principal|Chief|Mayor|Groundskeeper|Sideshow|Captain|Professor|Reverend|Superintendent|Rabbi|Lunchlady|Squeaky-Voiced|Bleeding|Radioactive|Crazy|Rich|Baby|Comic|Fat|Disco|Yes)$/ }),
+  CONSTELLATIONS: wd("constellations (Q8928)", "?item wdt:P31 wd:Q8928.", { cuts: { plankton: 0, schooler: 0.15, rare: 0.5 } }),
   CAR_BRANDS: wd("car brands and makers (car brand Q10429667 / automobile manufacturer Q786820)",
     "{ ?item wdt:P31 wd:Q10429667 } UNION { ?item wdt:P31 wd:Q786820 }",
     { min: 10, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 }, strip: / (AG|Motor Company|Motor Corporation|Motors|Automobiles|Group|Auto|Cars)$/ }),

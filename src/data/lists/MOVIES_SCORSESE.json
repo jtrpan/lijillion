@@ -1,0 +1,57 @@
+{
+ "name": "MOVIES_SCORSESE",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 32 films directed by Martin Scorsese (Wikidata P57 Q41148) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 1843787 / 317829 / 30988.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ41148.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "The Wolf of Wall Street",
+   "Shutter Island",
+   "The Departed",
+   "GoodFellas",
+   "Taxi Driver",
+   "Casino",
+   "Gangs of New York",
+   "The Irishman",
+   "Raging Bull",
+   "The Aviator",
+   "Hugo"
+  ],
+  "rare": [
+   "Killers of the Flower Moon",
+   "Cape Fear",
+   "Silence",
+   "The King of Comedy",
+   "Mean Streets",
+   "The Color of Money",
+   "After Hours",
+   "Bringing Out the Dead",
+   "The Age of Innocence",
+   "The Last Temptation of Christ",
+   "Kundun"
+  ],
+  "deep-cut": [
+   "Alice Doesn't Live Here Anymore",
+   "New York, New York",
+   "The Last Waltz",
+   "New York Stories",
+   "Woodstock",
+   "George Harrison: Living in the Material World",
+   "Boxcar Bertha",
+   "Shine a Light",
+   "Who's That Knocking at My Door",
+   "Rolling Thunder Revue: A Bob Dylan Story by Martin Scorsese"
+  ]
+ },
+ "aliases": {
+  "George Harrison": "George Harrison: Living in the Material World",
+  "Living in the Material World": "George Harrison: Living in the Material World",
+  "Rolling Thunder Revue": "Rolling Thunder Revue: A Bob Dylan Story by Martin Scorsese",
+  "A Bob Dylan Story by Martin Scorsese": "Rolling Thunder Revue: A Bob Dylan Story by Martin Scorsese"
+ }
+}
