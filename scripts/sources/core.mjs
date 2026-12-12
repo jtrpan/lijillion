@@ -1,5 +1,6 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
 import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
+import { castOf } from "./wikis.mjs";
 
 /** Every player in an NHL franchise's history (NHL stats API franchise id), by games played for it. */
 const franchise = (id, label) => async () => {
@@ -269,13 +270,17 @@ export default {
     return ["Wikipedia: List of pasta", await tiered(rows)];
   },
   // ── batch 3 ──
+  // The SRD is only the free part of 5e (no Hex, Absorb Elements, Kenku, Tiamat): the Forgotten Realms Wiki's spell and
+  // creature categories cover every edition and book. All Bar Down; the famous head is hand-tiered.
   async DND_SPELLS() {
     const d = await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500");
-    return ["D&D 5e SRD (the free official rules) via open5e.com", flat("rare", d.results.map((s) => s.name))];
+    const fr = await castOf(["https://forgottenrealms.fandom.com", ["Spells", "Cantrips"]])();
+    return [`D&D 5e SRD via open5e.com + ${fr.source}`, flat("deep-cut", [...d.results.map((s) => s.name), ...fr.entries.map((e) => e.name)])];
   },
   async DND_MONSTERS() {
     const d = await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500");
-    return ["D&D 5e SRD (the free official rules) via open5e.com", flat("rare", d.results.map((m) => m.name))];
+    const fr = await castOf(["https://forgottenrealms.fandom.com", ["Creatures"], { depth: 1 }])();
+    return [`D&D 5e SRD via open5e.com + ${fr.source}`, flat("deep-cut", [...d.results.map((m) => m.name), ...fr.entries.map((e) => e.name)])];
   },
   async DESTINY_EXOTICS() {
     const w = await category("Exotic weapons", "https://www.destinypedia.com");
