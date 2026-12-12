@@ -5006,5 +5006,277 @@
       "Halo",
       "Medal of Honor"
     ]
+  },
+  "bruins-player": {
+    "accept": [
+      "Bobby Orr",
+      "Bergeron",
+      "Marchand",
+      "Chara",
+      "Bourque",
+      "Willie O'Ree"
+    ],
+    "reject": [
+      "Gretzky",
+      "Crosby",
+      "Alfredsson"
+    ]
+  },
+  "penguins-player": {
+    "accept": [
+      "Crosby",
+      "Lemieux",
+      "Malkin",
+      "Fleury",
+      "Kessel",
+      "Syl Apps"
+    ],
+    "reject": [
+      "Gretzky",
+      "Ovechkin",
+      "Alfredsson"
+    ]
+  },
+  "rangers-player": {
+    "accept": [
+      "Lundqvist",
+      "Messier",
+      "Panarin",
+      "Leetch",
+      "Gump Worsley"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "Brady"
+    ]
+  },
+  "blackhawks-player": {
+    "accept": [
+      "Patrick Kane",
+      "Toews",
+      "Bedard",
+      "Bobby Hull",
+      "Glenn Hall"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "Michael Jordan"
+    ]
+  },
+  "red-wings-player": {
+    "accept": [
+      "Gordie Howe",
+      "Yzerman",
+      "Lidstrom",
+      "Datsyuk",
+      "Ted Lindsay",
+      "Alfredsson"
+    ],
+    "reject": [
+      "Crosby",
+      "Eminem",
+      "Gretzky"
+    ]
+  },
+  "movie-spielberg": {
+    "accept": [
+      "Jaws",
+      "E.T.",
+      "Jurassic Park",
+      "Indiana Jones",
+      "Duel",
+      "Hook"
+    ],
+    "reject": [
+      "Star Wars",
+      "Titanic",
+      "Gremlins"
+    ]
+  },
+  "movie-tarantino": {
+    "accept": [
+      "Pulp Fiction",
+      "Kill Bill",
+      "Django Unchained",
+      "Death Proof",
+      "Reservoir Dogs",
+      "Sin City"
+    ],
+    "reject": [
+      "Scarface",
+      "Goodfellas",
+      "Jaws"
+    ]
+  },
+  "movie-cameron": {
+    "accept": [
+      "Titanic",
+      "Avatar",
+      "Terminator 2",
+      "Aliens",
+      "Piranha II",
+      "True Lies"
+    ],
+    "reject": [
+      "Alien",
+      "Jaws",
+      "Predator"
+    ]
+  },
+  "star-wars-movie": {
+    "accept": [
+      "Star Wars",
+      "Empire Strikes Back",
+      "Episode 3",
+      "Rogue One",
+      "Solo",
+      "Clone Wars"
+    ],
+    "reject": [
+      "The Mandalorian",
+      "Star Trek",
+      "Dune"
+    ]
+  },
+  "fast-furious-movie": {
+    "accept": [
+      "Fast and Furious",
+      "Tokyo Drift",
+      "Fast 5",
+      "Furious 7",
+      "Hobbs and Shaw",
+      "Fast X"
+    ],
+    "reject": [
+      "Need for Speed",
+      "Gone in 60 Seconds"
+    ]
+  },
+  "office-character": {
+    "accept": [
+      "Michael",
+      "Dwight",
+      "Creed",
+      "Mose",
+      "Holly",
+      "Toby"
+    ],
+    "reject": [
+      "Rachel",
+      "Ross",
+      "Sheldon"
+    ]
+  },
+  "friends-character": {
+    "accept": [
+      "Rachel",
+      "Chandler",
+      "Gunther",
+      "Janice",
+      "Ugly Naked Guy",
+      "Phoebe"
+    ],
+    "reject": [
+      "Dwight",
+      "Michael Scott",
+      "Sheldon"
+    ]
+  },
+  "spongebob-character": {
+    "accept": [
+      "SpongeBob",
+      "Patrick",
+      "Squidward",
+      "Plankton",
+      "Gary",
+      "DoodleBob"
+    ],
+    "reject": [
+      "Nemo",
+      "Dory",
+      "Mickey Mouse"
+    ]
+  },
+  "pokemon-professor": {
+    "accept": [
+      "Oak",
+      "Professor Oak",
+      "Elm",
+      "Kukui",
+      "Ivy",
+      "Willow"
+    ],
+    "reject": [
+      "Ash",
+      "Brock",
+      "Misty",
+      "Pikachu"
+    ]
+  },
+  "lake": {
+    "accept": [
+      "Lake Ontario",
+      "Ontario",
+      "Superior",
+      "Loch Ness",
+      "Lake Louise",
+      "Great Slave Lake",
+      "Lake Manitou"
+    ],
+    "reject": [
+      "Pacific Ocean",
+      "Niagara Falls",
+      "Ottawa River"
+    ]
+  },
+  "desert": {
+    "accept": [
+      "Sahara",
+      "Gobi",
+      "Mojave",
+      "Atacama",
+      "Antarctica",
+      "Carcross Desert"
+    ],
+    "reject": [
+      "Everest",
+      "Amazon",
+      "Dessert"
+    ]
+  },
+  "tennis-player": {
+    "accept": [
+      "Federer",
+      "Nadal",
+      "Serena",
+      "Shapovalov",
+      "Raonic",
+      "Andreescu",
+      "Nestor"
+    ],
+    "reject": [
+      "Tiger Woods",
+      "Gretzky",
+      "Messi"
+    ]
+  },
+  "hs-legendary": {
+    "accept": [
+      "Leeroy",
+      "Ragnaros",
+      "Sylvanas",
+      "Mechathun",
+      "Zilliax",
+      "Brann",
+      "Elise"
+    ],
+    "reject": [
+      "Fireball",
+      "Murloc",
+      "Old",
+      "King"
+    ]
   }
 }

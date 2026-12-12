@@ -145,10 +145,11 @@ test("the James test: common names and words never get autocorrected into answer
   // only counts when it IS a listed name ("Jordan" the country), or a famous entry's short form (Wrister at most).
   const bad = PLAYABLE.flatMap(jamesFailures);
   assert.deepEqual(bad, [], `${bad.length} James-test failures:\n${bad.join("\n")}`);
-  const legit = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => judge(p, w).tier !== "miss")).length;
-  // ~140 from games/people lists + ~20 famous one-word films ("Logan", "Ghost") + ~60 heroes/breeds/players/shows/games
-  // ("Storm", "Billy" the French hound, "Hunter" the Oiler, "Turbo") as of 12 Dec 2026. Check new hits are real before raising.
-  assert.ok(legit < 230, `${legit} exact hits on common words: lists are swallowing ordinary words`);
+  // Hand answers and their aliases are deliberate ("Michael" = Michael Scott on the Office prompt); only count words a
+  // generated list accepts. ~130 as of 12 Dec 2026, all real: surnames ("Roy"), titles ("Logan", "Turbo"), breeds ("Billy").
+  // Check new hits are real before raising.
+  const fromLists = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => { const j = judge(p, w); return j.tier !== "miss" && j.how !== "exact" && j.how !== "alias"; }));
+  assert.ok(fromLists.length < 150, `${fromLists.length} list hits on common words: lists are swallowing ordinary words`);
 });
 
 test("golden set: answers a fan would give score, junk and near-misses don't", () => {

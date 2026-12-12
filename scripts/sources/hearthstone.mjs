@@ -3,10 +3,21 @@
 // tier 1-3 → Wrister (you see them every game), today's pool at tier 4-7 → Snipe, removed minions → Bar Down
 // (minus one-word common-word names like the "Snake" token, so a random word can't score).
 // Heroes: in order of release (card id), so the 2019 originals are the most familiar.
-import { get, isCommonWord } from "../lib.mjs";
+import { get, isCommonWord, key } from "../lib.mjs";
 
 const URL = "https://api.hearthstonejson.com/v1/latest/enUS/cards.json";
 const SOURCE = "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json)";
+
+/**
+ * "Sylvanas Windrunner" → Sylvanas, "Kel'Thuzad, the Inevitable" → Kel'Thuzad. Any card with that name is a right answer,
+ * so a shared short name goes to the oldest card (names come oldest first). Common words ("King", "Old") never.
+ */
+function shortNames(names) {
+  const full = new Set(names.map(key)), out = {};
+  for (const n of names) for (const a of [n.split(/,| the /)[0], n.split(" ")[0]])
+    if (a.length > 2 && !full.has(key(a)) && !isCommonWord(a) && !Object.keys(out).some((k) => key(k) === key(a))) out[a] = n;
+  return out;
+}
 
 const tribe = (race, label) => async () => {
   const cards = (await get(URL)).filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId && (c.races ?? []).includes(race));
@@ -31,6 +42,17 @@ export default {
     const cut = (f) => Math.round(names.length * f);
     return { source: `${SOURCE}: ${names.length} Battlegrounds heroes`, method: "Release order (card id): first 30% → Wrister, to 65% → Snipe, newest → Bar Down.",
       tiers: { schooler: names.slice(0, cut(0.3)), rare: names.slice(cut(0.3), cut(0.65)), "deep-cut": names.slice(cut(0.65)) }, aliases: {} };
+  },
+  async HS_LEGENDARIES() {
+    // Collectible legendary minions, oldest first: Classic/Legacy → Wrister, then release order (first half → Snipe).
+    const cards = (await get(URL)).filter((c) => c.collectible && c.rarity === "LEGENDARY" && c.type === "MINION").sort((a, b) => a.dbfId - b.dbfId);
+    const classic = new Set(cards.filter((c) => ["EXPERT1", "LEGACY", "VANILLA", "CORE"].includes(c.set) && c.dbfId < 3000).map((c) => c.name));
+    const rest = [...new Set(cards.map((c) => c.name))].filter((n) => !classic.has(n));
+    const half = Math.round(rest.length / 2);
+    return { source: `${SOURCE}: ${classic.size + rest.length} collectible legendary minions`,
+      method: "Classic/Legacy set → Wrister; the rest by release order (card id): older half → Snipe, newer → Bar Down.",
+      tiers: { schooler: [...classic], rare: rest.slice(0, half), "deep-cut": rest.slice(half) },
+      aliases: shortNames([...classic, ...rest]) };
   },
   HSBG_BEASTS: tribe("BEAST", "Beasts"),
   HSBG_DEMONS: tribe("DEMON", "Demons"),
