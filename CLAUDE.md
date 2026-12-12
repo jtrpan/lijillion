@@ -117,6 +117,14 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   moved to one lazy-loaded JSON each with provenance. Bank 98 → 424 prompts (421 playable, 259 with golden cases):
   34 NHL franchises, films by studio/director/franchise, TV, Pokémon, Hearthstone, geography, characters, closed lists.
   Drafts were written with scratch generators (gen*.py) and merged with scripts/merge.mjs after check.mjs.
+- **2026-12-12 (later)**: James: "don't use Wikipedia if it isn't reliable; reverse-engineer Krillion". Done:
+  retry after a miss (Krillion's rule), Krillion tier sizes on every list (`krillionShape`) and hand-ranked heads,
+  `headByHand` on 31 prompts whose list order was poor. Purpose-built sources replaced Wikipedia for NHL/MLB teams
+  (league APIs), Overwatch (its wiki), Linux (DistroWatch), casts (fan wikis), LoL champion picks (Leaguepedia), NFL QBs
+  (+ nflverse). Coverage passes with ~2,500 answers everyone knows found real misses in ~40 lists (Pomeranian, Dutch,
+  Lake Simcoe, the Hudson, Carcassonne, Fredericton, Blue Rodeo, Network, Pokémon, Survivor, unagi, garam masala,
+  blender, bender, celly, tilly): queries widened, the rest hand answers. Raptors games-played parse fixed. 424
+  prompts, 8,525 hand answers, 226 lists; golden set 0/0, James test 0 failures (list-hit cap 200).
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
