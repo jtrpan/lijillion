@@ -1,8 +1,13 @@
 {
  "name": "CANADA_PMS",
  "source": "Wikipedia: List of prime ministers of Canada",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+prime+ministers+of+Canada",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=pageviews&pvipdays=60&redirects=1&titles=John+A.+Macdonald%7CAlexander+Mackenzie+%28politician%29%7CJohn+Abbott%7CJohn+Sparrow+David+Thompson%7CMackenzie+Bowell%7CCharles+Tupper%7CWilfrid+Laurier%7CRobert+Borden%7CArthur+Meighen%7CWilliam+Lyon+Mackenzie+King%7CR.+B.+Bennett%7CLouis+St.+Laurent%7CJohn+Diefenbaker%7CLester+B.+Pearson%7CPierre+Trudeau%7CJoe+Clark%7CJohn+Turner%7CBrian+Mulroney%7CKim+Campbell%7CJean+Chr%C3%A9tien%7CPaul+Martin%7CStephen+Harper%7CJustin+Trudeau%7CMark+Carney"
+ ],
+ "shortForms": "nicknames",
  "tiers": {
   "schooler": [
    "Mark Carney",
@@ -19,18 +24,18 @@
    "Paul Martin",
    "Lester B. Pearson",
    "John Diefenbaker",
-   "Wilfrid Laurier"
+   "Joe Clark"
   ],
   "deep-cut": [
-   "Joe Clark",
+   "Wilfrid Laurier",
    "John Turner",
    "Robert Borden",
    "Louis St. Laurent",
    "John Abbott",
    "R. B. Bennett",
    "Charles Tupper",
-   "Alexander Mackenzie",
    "Arthur Meighen",
+   "Alexander Mackenzie",
    "John Sparrow David Thompson",
    "Mackenzie Bowell"
   ]
@@ -44,8 +49,8 @@
   "Martin": "Paul Martin",
   "Pearson": "Lester B. Pearson",
   "Diefenbaker": "John Diefenbaker",
-  "Laurier": "Wilfrid Laurier",
   "Clark": "Joe Clark",
+  "Laurier": "Wilfrid Laurier",
   "Turner": "John Turner",
   "Borden": "Robert Borden",
   "Laurent": "Louis St. Laurent",

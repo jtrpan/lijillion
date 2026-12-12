@@ -206,8 +206,9 @@ export default {
     }
     const tiers = { schooler: [], rare: [], "deep-cut": [] };
     for (const [name, n] of [...seasons].sort((a, b) => b[1] - a[1])) tiers[n >= 5 ? "schooler" : n >= 2 ? "rare" : "deep-cut"].push(name);
-    return [`Jolpica F1 API: every driver who raced since ${F1_YEARS()[0]}, by seasons (5+ = Wrister, 2-4 = Snipe, 1 = Bar Down)`,
-      { ...tiers, aliases: aliasMap(withAliases([...seasons.keys()].map((name) => ({ name })), surname)) }];
+    // Fans name drivers by surname, common word or not ("Russell", "Pérez", "Lawson").
+    return { source: `Jolpica F1 API: every driver who raced since ${F1_YEARS()[0]}, by seasons (5+ = Wrister, 2-4 = Snipe, 1 = Bar Down)`, tiers,
+      aliases: aliasMap(withAliases([...seasons.keys()].map((name) => ({ name })), surname)), shortForms: "nicknames" };
   },
   async NHL_PLAYERS() {
     const all = await nhl("gameTypeId=2");
@@ -221,7 +222,7 @@ export default {
     }
     const tiers = { schooler: [], rare: [], "deep-cut": [] };
     for (const [name, n] of [...wins].sort((a, b) => b[1] - a[1])) tiers[n >= 10 ? "schooler" : n >= 3 ? "rare" : "deep-cut"].push(name);
-    return [`Jolpica F1 API: every Grand Prix winner since ${F1_YEARS()[0]}, by wins`, { ...tiers, aliases: aliasMap(withAliases([...wins.keys()].map((name) => ({ name })), surname)) }];
+    return { source: `Jolpica F1 API: every Grand Prix winner since ${F1_YEARS()[0]}, by wins`, tiers, aliases: aliasMap(withAliases([...wins.keys()].map((name) => ({ name })), surname)), shortForms: "nicknames" };
   },
   async F1_CONSTRUCTORS() {
     const seasons = new Map(), years = F1_YEARS();
@@ -271,7 +272,8 @@ export default {
   },
   async CANADA_PMS() {
     const pms = (await wikitext("List of prime ministers of Canada")).split("\n").filter((l) => /^\|\s*name\s*=/.test(l)).map(link).filter(Boolean);
-    return ["Wikipedia: List of prime ministers of Canada", await tiered(withAliases(pms, surname))];
+    const { aliases, ...tiers } = await tiered(withAliases(pms, surname)); // "Pearson", "Clark", "Turner": surnames are how PMs are named
+    return { source: "Wikipedia: List of prime ministers of Canada", tiers, aliases, shortForms: "nicknames" };
   },
   // ── tech, games, food ──
   async LINUX_DISTROS() {

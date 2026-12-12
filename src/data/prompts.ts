@@ -2017,7 +2017,7 @@ export const PROMPTS: Prompt[] = [
     category: "Canada",
     prompt: "Name a Canadian prime minister",
     alsoValid: "CANADA_PMS",
-    listAliases: { "John Thompson": "John Sparrow David Thompson" },
+    listAliases: { "John Thompson": "John Sparrow David Thompson", "Mackenzie King": "William Lyon Mackenzie King", "St. Laurent": "Louis St. Laurent", "Saint Laurent": "Louis St. Laurent", "Laurent": "Louis St. Laurent" },
     answers: [
       { text: "Justin Trudeau", aliases: ["Trudeau", "Justin"], tier: "plankton", points: 10 },
       { text: "Mark Carney", aliases: ["Carney"], tier: "plankton", points: 10 },
@@ -8438,7 +8438,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any film with 6,000+ votes on IMDb.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10"],
     alsoValid: "MOVIES",
-    listAliases: { F1: "F1: The Movie", "Life of Brian": "Monty Python's Life of Brian", "Animal House": "National Lampoon's Animal House", "2001": "2001: A Space Odyssey", "Le Mans '66": "Ford v Ferrari", "Le Mans 66": "Ford v Ferrari" },
+    listAliases: { F1: "F1: The Movie", "Life of Brian": "Monty Python's Life of Brian", "Animal House": "National Lampoon's Animal House", "2001": "2001: A Space Odyssey", "Le Mans '66": "Ford v Ferrari", "Le Mans 66": "Ford v Ferrari", "L\u00e9on": "L\u00e9on: The Professional", "The Professional": "L\u00e9on: The Professional", "Solo": "Solo: A Star Wars Story", "Homecoming": "Spider-Man: Homecoming" },
     answers: [
       { text: "Titanic", tier: "plankton", points: 10 },
       { text: "Avatar", tier: "plankton", points: 10 },
@@ -8644,6 +8644,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any series with 8,000+ votes on IMDb.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10 (TV series and miniseries)"],
     alsoValid: "TV_SHOWS",
+    listAliases: { "Avatar": "Avatar: The Last Airbender", "Discovery": "Star Trek: Discovery" },
     answers: [
       { text: "Survivor", tier: "rare", points: 60 },
       { text: "Jeopardy!", tier: "rare", points: 60 },
@@ -9368,6 +9369,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any breed.",
     sources: ["Wikidata (query.wikidata.org) (what counts; the top tiers are picked by hand), retrieved 2026-12-12"],
     alsoValid: "DOG_BREEDS",
+    listAliases: { "Aussie": "Australian Shepherd", "Pointer": "English Pointer", "Sammy": "Samoyed" },
     headByHand: true,
     answers: [
       { text: "Bulldog", tier: "schooler", points: 30 },
@@ -9564,7 +9566,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Hero or villain, from the comics or the movies.",
     sources: ["Wikidata: fictional characters from Marvel's Earth-616, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "MARVEL_CHARACTERS",
-    listAliases: { "Kang": "Kang the Conqueror" },
+    listAliases: { "Kang": "Kang the Conqueror", "Angel": "Warren Worthington III" },
     answers: [
       { text: "Ant-Man", aliases: ["Scott Lang", "Hank Pym"], tier: "rare", points: 60 },
       { text: "Rocket Raccoon", aliases: ["Rocket"], tier: "rare", points: 60 },
@@ -9590,7 +9592,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Hero or villain, from the comics or the movies.",
     sources: ["Wikidata: fictional characters from the DC Universe, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "DC_CHARACTERS",
-    listAliases: {"Harley":"Harley Quinn", "Alfred": "Alfred Pennyworth", "Etrigan": "Etrigan the Demon" },
+    listAliases: {"Harley":"Harley Quinn", "Alfred": "Alfred Pennyworth", "Etrigan": "Etrigan the Demon", "Oracle": "Barbara Gordon" },
     answers: [
       { text: "Reverse-Flash", aliases: ["Reverse Flash", "Eobard Thawne", "Professor Zoom"], tier: "deep-cut", points: 85 },
       { text: "Batman", aliases: ["Bruce Wayne"], tier: "plankton", points: 10 },
@@ -9615,7 +9617,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for an NBA team.",
     sources: ["Wikidata: people who played for an NBA team, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "NBA_PLAYERS",
-    listAliases: {"Giannis":"Giannis Antetokounmpo","Greek Freak":"Giannis Antetokounmpo", "Luka": "Luka Dončić" },
+    listAliases: {"Giannis":"Giannis Antetokounmpo","Greek Freak":"Giannis Antetokounmpo", "Luka": "Luka Dončić", "The Beard": "James Harden", "Harden": "James Harden", "The Logo": "Jerry West", "The Doctor": "Julius Erving", "the Joker": "Nikola Joki\u0107", "The Truth": "Paul Pierce", "The Admiral": "David Robinson", "Lin": "Jeremy Lin", "The Glove": "Gary Payton", "Noah": "Joakim Noah", "Marion": "Shawn Marion", "Mourning": "Alonzo Mourning", "Towns": "Karl-Anthony Towns", "Worthy": "James Worthy", "Parish": "Robert Parish", "The Unicorn": "Kristaps Porzi\u0146\u0123is", "Cousins": "DeMarcus Cousins", "Roy": "Brandon Roy", "Brand": "Elton Brand", "Prince": "Tayshaun Prince" },
     answers: [
       { text: "Tacko Fall", tier: "deep-cut", points: 85 },
       { text: "Michael Jordan", aliases: ["MJ", "Jordan"], tier: "plankton", points: 10 },
@@ -9675,7 +9677,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played net in the NHL.",
     sources: ["Wikidata: NHL goaltenders, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "NHL_GOALIES",
-    listAliases: { "Flower": "Marc-Andre Fleury", "MAF": "Marc-Andre Fleury", "King Henrik": "Henrik Lundqvist", "Vasy": "Andrei Vasilevskiy", "The Dominator": "Dominik Hasek", "Cujo": "Curtis Joseph", "Marty": "Martin Brodeur", "Saint Patrick": "Patrick Roy", "Bobrovsky": "Sergei Bobrovsky", "Bob": "Sergei Bobrovsky", "Shesty": "Igor Shesterkin", "Helle": "Connor Hellebuyck", "Lu": "Roberto Luongo" },
+    listAliases: { "Flower": "Marc-Andre Fleury", "MAF": "Marc-Andre Fleury", "King Henrik": "Henrik Lundqvist", "Vasy": "Andrei Vasilevskiy", "The Dominator": "Dominik Hasek", "Cujo": "Curtis Joseph", "Marty": "Martin Brodeur", "Saint Patrick": "Patrick Roy", "Bobrovsky": "Sergei Bobrovsky", "Bob": "Sergei Bobrovsky", "Shesty": "Igor Shesterkin", "Helle": "Connor Hellebuyck", "Lu": "Roberto Luongo", "Crawford": "Corey Crawford", "Ward": "Cam Ward", "Bishop": "Ben Bishop", "Vernon": "Mike Vernon", "Hall": "Glenn Hall", "Theodore": "Jose Theodore", "Joseph": "Curtis Joseph", "Howard": "Jimmy Howard", "Elliott": "Brian Elliott", "Schneider": "Cory Schneider", "Hart": "Carter Hart", "Burke": "Sean Burke", "Skinner": "Stuart Skinner", "Campbell": "Jack Campbell", "Allen": "Jake Allen" },
     answers: [
       { text: "Patrick Roy", aliases: ["Roy"], tier: "plankton", points: 10 },
       { text: "Martin Brodeur", aliases: ["Brodeur", "Marty Brodeur"], tier: "plankton", points: 10 },
@@ -9694,7 +9696,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played QB in the NFL.",
     sources: ["Wikidata: NFL quarterbacks, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "NFL_QUARTERBACKS",
-    listAliases: {"Lamar":"Lamar Jackson"},
+    listAliases: {"Lamar":"Lamar Jackson", "Newton": "Cam Newton", "Bradford": "Sam Bradford", "Stafford": "Matthew Stafford", "Hurts": "Jalen Hurts", "Dalton": "Andy Dalton", "Cousins": "Kirk Cousins", "Sanchez": "Mark Sanchez", "Watson": "Deshaun Watson", "Dawson": "Len Dawson", "Moon": "Warren Moon" },
     answers: [
       { text: "Justin Herbert", tier: "rare", points: 60 },
       { text: "C.J. Stroud", aliases: ["CJ Stroud", "C. J. Stroud"], tier: "rare", points: 60 },
@@ -10409,7 +10411,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["Wikidata (query.wikidata.org): sports (what counts; the top tiers are picked by hand), retrieved 2026-12-12"],
     alsoValid: "SPORTS",
     headByHand: true,
-    listAliases: {"F1":"Formula One","Formula 1":"Formula One"},
+    listAliases: {"F1":"Formula One","Formula 1":"Formula One", "MMA": "mixed martial arts", "AFL": "Australian rules football", "breaking": "breakdance" },
     answers: [
       { text: "Golf", tier: "schooler", points: 30 },
       { text: "Volleyball", tier: "schooler", points: 30 },
@@ -10552,7 +10554,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any home or handheld console, old or new.",
     sources: ["Wikidata (query.wikidata.org): video game consoles, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "CONSOLES",
-    listAliases: { "Jaguar": "Atari Jaguar", "Magnavox Odyssey": "Odyssey" },
+    listAliases: { "Jaguar": "Atari Jaguar", "Magnavox Odyssey": "Odyssey", "Vita": "PlayStation Vita", "Genesis": "Sega Genesis/Mega Drive", "Saturn": "Sega Saturn" },
     answers: [
       { text: "PlayStation 2", aliases: ["PS2"], tier: "plankton", points: 10 },
       { text: "Nintendo Switch", aliases: ["Switch"], tier: "plankton", points: 10 },
@@ -11172,7 +11174,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played an NHL regular-season game.",
     sources: ["NHL stats API (api.nhle.com), every skater and goalie, retrieved 2026-12-12"],
     alsoValid: "NHL_PLAYERS",
-    listAliases: { "Pasta": "David Pastrnak", "Vasy": "Andrei Vasilevskiy", "Hossa": "Marian Hossa", "EK65": "Erik Karlsson", "Sid": "Sidney Crosby", "Gretz": "Wayne Gretzky", "Mario": "Mario Lemieux", "Mr. Hockey": "Gordie Howe", "Super Mario": "Mario Lemieux", "The Rocket": "Maurice Richard", "Rocket Richard": "Maurice Richard", "Golden Brett": "Brett Hull", "The Golden Jet": "Bobby Hull", "Mess": "Mark Messier", "The Moose": "Mark Messier", "Bread Man": "Artemi Panarin", "Breadman": "Artemi Panarin", "Flower": "Marc-Andre Fleury", "MAF": "Marc-Andre Fleury", "King Henrik": "Henrik Lundqvist", "The Dominator": "Dominik Hasek", "The Finnish Flash": "Teemu Selanne", "Sid the Kid": "Sidney Crosby", "Ovi": "Alex Ovechkin", "The Great 8": "Alex Ovechkin", "Geno": "Evgeni Malkin", "Kuch": "Nikita Kucherov", "Mackinnon": "Nathan MacKinnon", "Mac": "Nathan MacKinnon" },
+    listAliases: { "Pasta": "David Pastrnak", "Vasy": "Andrei Vasilevskiy", "Hossa": "Marian Hossa", "EK65": "Erik Karlsson", "Sid": "Sidney Crosby", "Gretz": "Wayne Gretzky", "Mario": "Mario Lemieux", "Mr. Hockey": "Gordie Howe", "Super Mario": "Mario Lemieux", "The Rocket": "Maurice Richard", "Rocket Richard": "Maurice Richard", "Golden Brett": "Brett Hull", "The Golden Jet": "Bobby Hull", "Mess": "Mark Messier", "The Moose": "Mark Messier", "Bread Man": "Artemi Panarin", "Breadman": "Artemi Panarin", "Flower": "Marc-Andre Fleury", "MAF": "Marc-Andre Fleury", "King Henrik": "Henrik Lundqvist", "The Dominator": "Dominik Hasek", "The Finnish Flash": "Teemu Selanne", "Sid the Kid": "Sidney Crosby", "Ovi": "Alex Ovechkin", "The Great 8": "Alex Ovechkin", "Geno": "Evgeni Malkin", "Kuch": "Nikita Kucherov", "Mackinnon": "Nathan MacKinnon", "Mac": "Nathan MacKinnon", "Matthews": "Auston Matthews", "Point": "Brayden Point", "Nurse": "Darnell Nurse", "Weight": "Doug Weight", "Wheeler": "Blake Wheeler", "Rust": "Bryan Rust" },
     answers: [
       { text: "Wayne Gretzky", aliases: ["Gretzky", "The Great One"], tier: "plankton", points: 10 },
       { text: "Sidney Crosby", aliases: ["Crosby", "Sid the Kid"], tier: "plankton", points: 10 },
@@ -11474,6 +11476,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Video games on Wikidata with articles in 20+ languages.",
     sources: ["Wikidata (query.wikidata.org): video games, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "VIDEO_GAMES",
+    listAliases: { "Zelda": "The Legend of Zelda", "CoD": "Call of Duty", "Apex": "Apex Legends", "LoU": "The Last of Us", "The Division": "Tom Clancy's The Division" },
     answers: [
       { text: "Overwatch 2", tier: "deep-cut", points: 85 },
       { text: "Deadlock", tier: "deep-cut", points: 85 },
@@ -11519,7 +11522,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Airlines on Wikidata (articles in 12+ languages), plus Canadian ones.",
     sources: ["Wikidata (query.wikidata.org): airlines (what counts; the top tiers are picked by hand), retrieved 2026-12-12"],
     alsoValid: "AIRLINES",
-    listAliases: { "Spirit": "Spirit Airlines", "Frontier": "Frontier Airlines", "ANA": "All Nippon Airways", "LATAM": "LATAM Airlines" },
+    listAliases: { "Spirit": "Spirit Airlines", "Frontier": "Frontier Airlines", "ANA": "All Nippon Airways", "LATAM": "LATAM Airlines", "Turkish": "Turkish Airlines", "Norwegian": "Norwegian Air Shuttle", "Austrian": "Austrian Airlines", "Thai": "Thai Airways", "Swiss": "Swiss International Air Lines", "Ethiopian": "Ethiopian Airlines", "LOT": "LOT Polish Airlines", "TAP": "TAP Air Portugal" },
     headByHand: true,
     answers: [
       { text: "Southwest Airlines", tier: "schooler", points: 30 },
@@ -12529,7 +12532,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata (from The Simpsons), plus a few it misses.",
     sources: ["Wikidata (query.wikidata.org): Simpsons characters, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "SIMPSONS_CHARACTERS",
-    listAliases: { "Patty": "Patty Bouvier", "Gil": "Gil Gunderson", "Jasper": "Jasper Beardly", "Ms. Hoover": "Elizabeth Hoover", "Miss Hoover": "Elizabeth Hoover" },
+    listAliases: { "Patty": "Patty Bouvier", "Gil": "Gil Gunderson", "Jasper": "Jasper Beardly", "Ms. Hoover": "Elizabeth Hoover", "Miss Hoover": "Elizabeth Hoover", "Bob": "Sideshow Bob", "Ralph": "Ralph Wiggum", "Skinner": "Principal Skinner", "Willie": "Groundskeeper Willie" },
     answers: [
       { text: "Homer Simpson", aliases: ["Homer"], tier: "plankton", points: 10 },
       { text: "Bart Simpson", aliases: ["Bart"], tier: "plankton", points: 10 },
@@ -12912,7 +12915,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata from the show or the books, plus the Game of Thrones fan wiki's full cast.",
     sources: ["Wikidata (query.wikidata.org): Game of Thrones characters, ranked by sitelinks, retrieved 2026-12-12", "Game of Thrones Wiki (gameofthrones.fandom.com): Individuals from Game of Thrones"],
     alsoValid: "GOT_CHARACTERS",
-    listAliases: { "The Mountain": "Gregor Clegane", "Mountain": "Gregor Clegane", "Viserys": "Viserys Targaryen", "Septa Unella": "Unella", "Maester Pycelle": "Pycelle", "Grand Maester Pycelle": "Pycelle", "Dunk": "Duncan the Tall", "Ser Duncan": "Duncan the Tall", "Egg": "Aegon V Targaryen" },
+    listAliases: { "The Mountain": "Gregor Clegane", "Mountain": "Gregor Clegane", "Viserys": "Viserys Targaryen", "Septa Unella": "Unella", "Maester Pycelle": "Pycelle", "Grand Maester Pycelle": "Pycelle", "Dunk": "Duncan the Tall", "Ser Duncan": "Duncan the Tall", "Egg": "Aegon V Targaryen", "The Spider": "Varys" },
     answers: [
       { text: "Ghost", aliases: ["Jon's direwolf"], tier: "rare", points: 60 },
       { text: "Summer", tier: "deep-cut", points: 85 },
@@ -12936,7 +12939,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Star Wars characters on Wikidata (pages in 3+ languages).",
     sources: ["Wikidata (query.wikidata.org): Star Wars characters, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "STAR_WARS_CHARACTERS",
-    listAliases: { "Emperor": "Palpatine", "The Emperor": "Palpatine", "Emperor Palpatine": "Palpatine", "Kanan Jarrah": "Kanan Jarrus" },
+    listAliases: { "Emperor": "Palpatine", "The Emperor": "Palpatine", "Emperor Palpatine": "Palpatine", "Kanan Jarrah": "Kanan Jarrus", "The Child": "Grogu" },
     answers: [
       { text: "Stormtrooper", aliases: ["Stormtroopers", "Rancor"], tier: "miss", points: 0, note: "A kind of soldier (or monster), not one character. Off the post." },
       { text: "Kuiil", tier: "deep-cut", points: 85 },
@@ -12990,7 +12993,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata from Harry Potter, plus every witch, wizard, ghost, elf and goblin on the Harry Potter fan wiki.",
     sources: ["Wikidata (query.wikidata.org): Harry Potter characters, ranked by sitelinks, retrieved 2026-12-12", "Harry Potter Wiki (harrypotter.fandom.com): Wizards, House-elves, Goblins, Ghosts and more"],
     alsoValid: "HP_CHARACTERS",
-    listAliases: { "McGonagall": "Minerva McGonagall", "Professor McGonagall": "Minerva McGonagall", "Tonks": "Nymphadora Tonks", "Trelawney": "Sybill Trelawney", "Crabbe": "Vincent Crabbe", "Goyle": "Gregory Goyle", "Madam Pomfrey": "Poppy Pomfrey", "Pomfrey": "Poppy Pomfrey", "Professor Sprout": "Pomona Sprout", "Sprout": "Pomona Sprout" },
+    listAliases: { "McGonagall": "Minerva McGonagall", "Professor McGonagall": "Minerva McGonagall", "Tonks": "Nymphadora Tonks", "Trelawney": "Sybill Trelawney", "Crabbe": "Vincent Crabbe", "Goyle": "Gregory Goyle", "Madam Pomfrey": "Poppy Pomfrey", "Pomfrey": "Poppy Pomfrey", "Professor Sprout": "Pomona Sprout", "Sprout": "Pomona Sprout", "Percy": "Percy Weasley", "Viktor": "Viktor Krum", "Vernon": "Vernon Dursley", "Rita": "Rita Skeeter", "Dean": "Dean Thomas", "Colin": "Colin Creevey" },
     answers: [
       { text: "Gellert Grindelwald", aliases: ["Grindelwald"], tier: "rare", points: 60 },
       { text: "Fluffy", tier: "rare", points: 60 },

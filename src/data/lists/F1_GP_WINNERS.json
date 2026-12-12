@@ -13,6 +13,7 @@
   "https://api.jolpi.ca/ergast/f1/2025/results/1/?limit=100",
   "https://api.jolpi.ca/ergast/f1/2026/results/1/?limit=100"
  ],
+ "shortForms": "nicknames",
  "tiers": {
   "schooler": [
    "Max Verstappen",
