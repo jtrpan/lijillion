@@ -29,16 +29,20 @@ const SOVEREIGN = "?country wdt:P31 wd:Q3624078. FILTER NOT EXISTS { ?country wd
 export default {
   WORLD_CAPITALS: wd("capitals of sovereign states", `${SOVEREIGN} ?country p:P36 ?st. ?st ps:P36 ?item. ${now()}`, { cuts: { plankton: 0, schooler: 0.25, rare: 0.6 }, plainWords: false }),
   WORLD_COUNTRIES: wd("sovereign states", `?item wdt:P31 wd:Q3624078. FILTER NOT EXISTS { ?item wdt:P576 [] }`, { cuts: { plankton: 0, schooler: 0.25, rare: 0.6 }, shortForms: "nicknames" }),
-  DOG_BREEDS: wd("dog breeds (Q39367)", "?item wdt:P31 wd:Q39367.", { min: 3, strip: / dog$/i }),
+  // Pomeranian is filed as a "dog variety".
+  DOG_BREEDS: wd("dog breeds (Q39367) and dog varieties (Q15852455)", "{ ?item wdt:P31 wd:Q39367 } UNION { ?item wdt:P31 wd:Q15852455 } UNION { ?item wdt:P279 wd:Q39367 }", { min: 3, strip: / dog$/i }),
   CAT_BREEDS: wd("cat breeds (Q43577)", "?item wdt:P31 wd:Q43577.", { min: 2, strip: / cat$/i }),
   US_STATE_CAPITALS: wd("capitals of US states", "?state wdt:P31 wd:Q35657; p:P36 ?st. ?st ps:P36 ?item. FILTER NOT EXISTS { ?st pq:P582 [] }",
     { cuts: { plankton: 0, schooler: 0.3, rare: 0.7 }, plainWords: false, strip: /,.*$/ }),
   DINOSAURS: wd("dinosaur genera (rank genus, extinct, under Dinosauria Q430)",
     "?item wdt:P31 wd:Q23038290; wdt:P105 wd:Q34740; wdt:P171+ wd:Q430.", { min: 15, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 } }),
-  INSTRUMENTS: wd("musical instruments (type of musical instrument Q110295396, or subclass of Q34379 up to 3 levels)",
-    "{ ?item wdt:P31 wd:Q110295396 } UNION { ?item wdt:P279/wdt:P279?/wdt:P279? wd:Q34379 }", { min: 12, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
-  SPORTS: wd("sports (instances of sport Q349 / type of sport Q31629)", "{ ?item wdt:P31 wd:Q349 } UNION { ?item wdt:P31 wd:Q31629 }",
-    { min: 15, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  // Lute and erhu are instances of "musical instrument", lyre is 4 subclass levels down.
+  INSTRUMENTS: wd("musical instruments (type of musical instrument Q110295396, instance of Q34379, or subclass of it up to 4 levels) with 8+ sitelinks",
+    "{ ?item wdt:P31 wd:Q110295396 } UNION { ?item wdt:P31 wd:Q34379 } UNION { ?item wdt:P279/wdt:P279?/wdt:P279?/wdt:P279? wd:Q34379 }", { min: 8, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  // American football and snooker aren't direct instances of "sport": take one class level more, and sports disciplines.
+  SPORTS: wd("sports (instances of sport Q349 or a subclass of it, type of sport Q31629, sports discipline Q2312410, subclasses of sport) with 10+ sitelinks",
+    "{ ?item wdt:P31/wdt:P279? wd:Q349 } UNION { ?item wdt:P31 wd:Q31629 } UNION { ?item wdt:P31 wd:Q2312410 } UNION { ?item wdt:P279 wd:Q349 }",
+    { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   // Carcassonne, Dixit and Hive are filed as "tabletop game", Shogi as "chess variant", Reversi as "game on cell board".
   BOARD_GAMES: wd("board games (instances of board game Q131436, tabletop game Q3244175, abstract strategy game Q573573, chess variant Q299191 or game on cell board Q18703581) with 3+ sitelinks",
     "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 3, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
