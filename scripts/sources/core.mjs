@@ -281,7 +281,8 @@ export default {
     // Its names are short ("Mint", "Arch"): the "X Linux" / "Linux X" forms people type are aliases.
     const h = await get("https://distrowatch.com/search.php?ostype=Linux&category=All&origin=All&basedon=All&notbasedon=None&desktop=All&architecture=All&package=All&rolling=All&isosize=All&netinstall=All&language=All&defaultinit=All&status=All", { text: true });
     const names = [...h.matchAll(/<b>\d+\. <a href="[^"]+">([^<]+)<\/a>/g)].map((m) => clean(m[1]));
-    const entries = names.map((name) => ({ name, aliases: /linux/i.test(name) ? [] : [`${name} Linux`, `Linux ${name}`] }));
+    const short = (n) => n.replace(/ (GNU[/+])?Linux$| (OS|Project|Lx)$/, ""); // "Garuda Linux", "AlmaLinux OS", "Nobara Project" → the name people say
+    const entries = names.map((name) => ({ name, aliases: [short(name), ...(/linux/i.test(name) ? [] : [`${name} Linux`, `Linux ${name}`])].filter((a) => a !== name) }));
     return [`DistroWatch: all ${names.length} Linux distributions (search.php, every status), by its page-hit ranking`, ranked(entries, { schooler: 40, rare: 150 })];
   },
   async KPOP_GIRL_GROUPS() {
