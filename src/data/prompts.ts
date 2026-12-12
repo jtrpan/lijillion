@@ -9593,6 +9593,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Raps since 1995.",
     sources: ["Wikidata: people who played for the Toronto Raptors, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "RAPTORS_PLAYERS",
+    listAliases: { "FVV": "Fred VanVleet", "Steady Freddy": "Fred VanVleet", "JV": "Jonas Valanciunas", "T-Mac": "Tracy McGrady", "Mo Pete": "Morris Peterson", "Spicy P": "Pascal Siakam", "The Claw": "Kawhi Leonard", "Air Canada": "Vince Carter", "Junkyard Dog": "Jerome Williams", "JYD": "Jerome Williams" },
     answers: [
       { text: "Kawhi Leonard", aliases: ["Kawhi"], tier: "plankton", points: 10 },
       { text: "Vince Carter", aliases: ["Vinsanity", "VC"], tier: "plankton", points: 10 },
@@ -12499,6 +12500,8 @@ export const PROMPTS: Prompt[] = [
     sources: ["Wikidata (query.wikidata.org): constellations, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "CONSTELLATIONS",
     answers: [
+      { text: "Cancer", aliases: ["The Crab"], tier: "rare", points: 60 },
+      { text: "Aries", aliases: ["The Ram"], tier: "rare", points: 60 },
       { text: "Orion", tier: "plankton", points: 10 },
       { text: "Ursa Major", aliases: ["Great Bear"], tier: "plankton", points: 10 },
       { text: "Ursa Minor", aliases: ["Little Bear"], tier: "schooler", points: 30 },
