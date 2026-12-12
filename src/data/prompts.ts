@@ -1851,6 +1851,8 @@ export const PROMPTS: Prompt[] = [
     listAliases: { "Sao Tome": "S\u00e3o Tom\u00e9 and Pr\u00edncipe" },
     headByHand: true,
     answers: [
+      { text: "Western Sahara", tier: "miss", points: 0, note: "Not a UN member: Morocco runs most of it, and who it belongs to is still disputed. Off the post." },
+      { text: "Zaire", tier: "miss", points: 0, note: "Zaire is the old name of DR Congo (it changed in 1997). Off the post." },
       { text: "Ethiopia", tier: "schooler", points: 30 },
       { text: "Ghana", tier: "schooler", points: 30 },
       { text: "Algeria", tier: "schooler", points: 30 },
@@ -1892,6 +1894,7 @@ export const PROMPTS: Prompt[] = [
     alsoValid: "COUNTRIES_ASIA",
     headByHand: true,
     answers: [
+      { text: "Macau", aliases: ["Macao"], tier: "miss", points: 0, note: "Part of China (a special region), like Hong Kong. Off the post." },
       { text: "North Korea", tier: "schooler", points: 30 },
       { text: "Thailand", tier: "schooler", points: 30 },
       { text: "Vietnam", tier: "schooler", points: 30 },
@@ -1923,6 +1926,7 @@ export const PROMPTS: Prompt[] = [
     listAliases: { "Bosnia": "Bosnia and Herzegovina" },
     headByHand: true,
     answers: [
+      { text: "Yugoslavia", aliases: ["Czechoslovakia", "Soviet Union", "USSR", "East Germany"], tier: "miss", points: 0, note: "Gone! That country doesn't exist any more. Off the post." },
       { text: "Portugal", tier: "schooler", points: 30 },
       { text: "Netherlands", tier: "schooler", points: 30 },
       { text: "Switzerland", tier: "schooler", points: 30 },
@@ -1964,6 +1968,7 @@ export const PROMPTS: Prompt[] = [
     alsoValid: "COUNTRIES_SOUTH_AMERICA",
     headByHand: true,
     answers: [
+      { text: "Falkland Islands", aliases: ["Falklands"], tier: "miss", points: 0, note: "Run by the UK, not its own country. Off the post." },
       { text: "Colombia", tier: "schooler", points: 30 },
       { text: "Chile", tier: "schooler", points: 30 },
       { text: "Peru", tier: "schooler", points: 30 },
@@ -13040,6 +13045,7 @@ export const PROMPTS: Prompt[] = [
     alsoValid: "COUNTRIES_NORTH_AMERICA",
     listAliases: { "Trinidad": "Trinidad and Tobago", "Antigua": "Antigua and Barbuda", "Saint Kitts": "Saint Kitts and Nevis", "St Kitts": "Saint Kitts and Nevis", "St Vincent": "Saint Vincent and the Grenadines" },
     answers: [
+      { text: "Bermuda", tier: "miss", points: 0, note: "A British territory, not its own country. Off the post." },
       { text: "Canada", tier: "plankton", points: 10 },
       { text: "United States", aliases: ["USA", "US", "America"], tier: "plankton", points: 10 },
       { text: "Mexico", tier: "plankton", points: 10 },
