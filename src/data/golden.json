@@ -3018,7 +3018,8 @@
       "Mark Stone",
       "JG Pageau",
       "Daniel Alfredson",
-      "Brady Tkachuck"
+      "Brady Tkachuck",
+      "Alexei Kovalev"
     ],
     "reject": [
       "Frank Finnigan",
@@ -4674,12 +4675,17 @@
       "Latifi",
       "Stroll",
       "Fittipaldi",
-      "Mick Schumacher"
+      "Mick Schumacher",
+      "Alex Albon",
+      "Ollie Bearman",
+      "Kimi Antonelli"
     ],
     "reject": [
       "Michael Schumacher",
       "Senna",
-      "Prost"
+      "Prost",
+      "Alex Bearman",
+      "Max Albon"
     ]
   },
   "nhl-player-ever": {
@@ -6515,6 +6521,30 @@
       "Murder",
       "Theft",
       "Lying"
+    ]
+  },
+  "burger-chain": {
+    "accept": [
+      "The Works",
+      "Burger Priest"
+    ]
+  },
+  "hockey-slang": {
+    "accept": [
+      "Celly",
+      "Bender",
+      "Tilly"
+    ]
+  },
+  "wendys-menu": {
+    "accept": [
+      "Nuggets",
+      "JBC"
+    ]
+  },
+  "bbq-meat": {
+    "reject": [
+      "Steak"
     ]
   }
 }

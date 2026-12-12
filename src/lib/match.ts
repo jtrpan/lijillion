@@ -85,7 +85,7 @@ export const budget = (n: number) => (n <= 4 ? 0 : n <= 8 ? 1 : 2);
 
 // ── the per-prompt index ─────────────────────────────────────────────────────
 /** How an input matched: hand answer text, hand alias, generated-list name, generated short form, plural, typo, or part of a name. */
-export type How = "exact" | "alias" | "list" | "listAlias" | "stem" | "fuzzy" | "partial";
+export type How = "exact" | "alias" | "list" | "listAlias" | "stem" | "fuzzy" | "partial" | "nick";
 interface Entry {
   a: Answer;
   k: string;
@@ -215,6 +215,24 @@ function partial(ix: Index, ik: string, iw: string[]): Match {
   return { kind: "hit", a, how: "partial" };
 }
 
+// Short and long forms of one first name. Prefixes ("Alex" = Alexander/Alexei, "Matt" = Matthew) need no entry.
+const NICKS: Record<string, string> = { mike: "michael", bill: "william", billy: "william", will: "william", bob: "robert",
+  bobby: "robert", rob: "robert", jim: "james", jimmy: "james", ollie: "oliver", tony: "anthony", andy: "andrew",
+  dick: "richard", rick: "richard", ted: "edward", eddie: "edward", sasha: "alexander", kate: "katherine", liz: "elizabeth" };
+const sameFirst = (a: string, b: string) => {
+  const [s, l] = a.length <= b.length ? [a, b] : [b, a];
+  return s !== l && ((s.length >= 3 && l.startsWith(s)) || NICKS[s] === l || NICKS[l] === s);
+};
+/** "Alex Albon" → Alexander Albon, "Alexei Kovalev" → Alex Kovalev: the same name with a short or long first name. */
+function nick(ix: Index, iw: string[]): Match {
+  if (iw.length < 2) return { kind: "none" };
+  const found = new Set<Answer>();
+  for (const e of ix.exact.values())
+    if (e.w.length === iw.length && iw.every((x, i) => (i ? x === e.w[i] : sameFirst(x, e.w[0])))) found.add(e.a);
+  if (found.size > 1) return { kind: "ambiguous", options: [...found] };
+  return found.size ? { kind: "hit", a: [...found][0], how: "nick" } : { kind: "none" };
+}
+
 export function match(p: Prompt, input: string): Match {
   const ix = index(p);
   const k = key(input);
@@ -228,6 +246,8 @@ export function match(p: Prompt, input: string): Match {
   // An exact word of exactly one name ("Rallo" → Rallo Tubbs) beats a typo guess at some other name.
   const pa = partial(ix, k, iw);
   if (pa.kind === "hit") return pa;
+  const ni = nick(ix, iw);
+  if (ni.kind !== "none") return ni;
   const f = fuzzy(ix, k, iw);
   return f.kind === "none" ? pa : f;
 }

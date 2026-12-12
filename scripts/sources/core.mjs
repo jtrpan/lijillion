@@ -14,10 +14,20 @@ async function nhl(filter, kinds = ["skater", "goalie"]) {
       const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/summary?isAggregate=true&isGame=false&start=${start}&limit=100&` +
         `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"},{"property":"playerId","direction":"ASC"}]')}` + // playerId: ties otherwise repeat/skip across pages
         `&cayenneExp=${encodeURIComponent(filter)}`);
-      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed })));
+      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId) })));
       if (d.data.length < 100) break;
     }
   return out.sort((a, b) => b.gp - a.gp);
+}
+
+/** League-wide lists, best known first: Wikidata sitelinks (via the NHL.com player ID, P3522) × log(games). Games alone
+ *  made Glen Wesley a Wrister and Bobby Orr, Mike Bossy and Auston Matthews Bar Down; sitelinks alone favour Europeans
+ *  with a few NHL games (many-language Wikipedias). */
+async function byFame(all) {
+  const links = new Map((await sparql("SELECT ?id ?n WHERE { ?p wdt:P3522 ?id; wikibase:sitelinks ?n. }")).map((r) => [r.id, +r.n]));
+  const order = all.map((p) => ({ ...p, n: (links.get(p.id) ?? 0) * Math.log10(p.gp + 10) })).sort((a, b) => b.n - a.n || b.gp - a.gp);
+  const names = [...new Set(order.map((p) => p.name))]; // two players can share a name: the better-known one counts
+  return { schooler: names, aliases: aliasMap(withAliases(order, surname)) }; // krillionShape cuts this to Krillion's sizes
 }
 
 export default {
@@ -76,7 +86,7 @@ export default {
   KRAKEN_PLAYERS: franchise(39, "Kraken"),
   async NHL_GOALIES() {
     const all = await nhl("gameTypeId=2", ["goalie"]);
-    return [`NHL stats API: all ${all.length} NHL goalies, by regular-season games played (500+ = Wrister, 100+ = Snipe)`, byGames(all, 500, 100)];
+    return [`NHL stats API: all ${all.length} NHL goalies, best known first (Wikidata sitelinks × log games)`, await byFame(all)];
   },
   async BLUE_JAYS_PLAYERS() {
     // MLB's own Stats API: every Blue Jay (1977 to now), by games played for Toronto (hitting + pitching, summed per season).
@@ -182,7 +192,7 @@ export default {
   },
   async NHL_PLAYERS() {
     const all = await nhl("gameTypeId=2");
-    return [`NHL stats API: all ${all.length} NHL players ever (skaters + goalies), by regular-season games (800+ = Wrister, 200+ = Snipe)`, byGames(all, 800, 200)];
+    return [`NHL stats API: all ${all.length} NHL players ever (skaters + goalies), best known first (Wikidata sitelinks × log games)`, await byFame(all)];
   },
   async F1_GP_WINNERS() {
     const wins = new Map();
