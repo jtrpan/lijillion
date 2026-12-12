@@ -146,10 +146,10 @@ test("the James test: common names and words never get autocorrected into answer
   const bad = PLAYABLE.flatMap(jamesFailures);
   assert.deepEqual(bad, [], `${bad.length} James-test failures:\n${bad.join("\n")}`);
   // Hand answers and their aliases are deliberate ("Michael" = Michael Scott on the Office prompt); only count words a
-  // generated list accepts. ~130 as of 12 Dec 2026, all real: surnames ("Roy"), titles ("Logan", "Turbo"), breeds ("Billy").
-  // Check new hits are real before raising.
+  // generated list accepts. ~150 as of 12 Dec 2026 (34 NHL teams), all real: surnames ("Roy", "Little"), titles ("Logan",
+  // "Turbo"), breeds ("Billy"). Check new hits are real before raising (node scratch script: list hits per prompt).
   const fromLists = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => { const j = judge(p, w); return j.tier !== "miss" && j.how !== "exact" && j.how !== "alias"; }));
-  assert.ok(fromLists.length < 150, `${fromLists.length} list hits on common words: lists are swallowing ordinary words`);
+  assert.ok(fromLists.length < 175, `${fromLists.length} list hits on common words: lists are swallowing ordinary words`);
 });
 
 test("golden set: answers a fan would give score, junk and near-misses don't", () => {

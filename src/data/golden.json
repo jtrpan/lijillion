@@ -5656,5 +5656,369 @@
       "Go",
       "Pokemon Stadium"
     ]
+  },
+  "sabres-player": {
+    "accept": [
+      "Perreault",
+      "Hasek",
+      "Dahlin",
+      "Eichel",
+      "Rick Martin",
+      "Rene Robert"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "Taro Tsujimoto"
+    ]
+  },
+  "kings-player": {
+    "accept": [
+      "Gretzky",
+      "Kopitar",
+      "Quick",
+      "Doughty",
+      "Dionne",
+      "Bernie Nicholls"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "LeBron James"
+    ]
+  },
+  "islanders-player": {
+    "accept": [
+      "Bossy",
+      "Trottier",
+      "Potvin",
+      "Tavares",
+      "Barzal",
+      "Nystrom"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "Lundqvist"
+    ]
+  },
+  "devils-player": {
+    "accept": [
+      "Brodeur",
+      "Elias",
+      "Jack Hughes",
+      "Hischier",
+      "Scott Stevens",
+      "Daneyko",
+      "Lanny McDonald"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "hurricanes-player": {
+    "accept": [
+      "Brind'Amour",
+      "Eric Staal",
+      "Aho",
+      "Ron Francis",
+      "Gordie Howe",
+      "Svechnikov"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "stars-player": {
+    "accept": [
+      "Modano",
+      "Benn",
+      "Seguin",
+      "Brett Hull",
+      "Neal Broten",
+      "Dino Ciccarelli"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "Dak Prescott"
+    ]
+  },
+  "blues-player": {
+    "accept": [
+      "Brett Hull",
+      "Tarasenko",
+      "Binnington",
+      "Pietrangelo",
+      "Red Berenson",
+      "Pronger"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "panthers-player": {
+    "accept": [
+      "Barkov",
+      "Matthew Tkachuk",
+      "Bobrovsky",
+      "Luongo",
+      "Bure",
+      "Mellanby",
+      "Brady Tkachuk"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "Chabot"
+    ]
+  },
+  "got-character": {
+    "accept": [
+      "Jon Snow",
+      "Jon",
+      "Daenerys",
+      "Khaleesi",
+      "Tyrion",
+      "Arya",
+      "Ned",
+      "Hodor",
+      "The Hound",
+      "Hot Pie"
+    ],
+    "reject": [
+      "Frodo",
+      "Gandalf",
+      "Geralt"
+    ]
+  },
+  "star-wars-character": {
+    "accept": [
+      "Vader",
+      "Luke",
+      "Han Solo",
+      "Yoda",
+      "Leia",
+      "Chewie",
+      "R2",
+      "Baby Yoda",
+      "Wicket"
+    ],
+    "reject": [
+      "Spock",
+      "Ewok",
+      "Porg",
+      "Gandalf"
+    ]
+  },
+  "lotr-character": {
+    "accept": [
+      "Frodo",
+      "Gandalf",
+      "Aragorn",
+      "Gollum",
+      "Sam",
+      "Merry",
+      "Pippin",
+      "Legolas",
+      "Tom Bombadil"
+    ],
+    "reject": [
+      "Smaug",
+      "Dumbledore",
+      "Harry Potter"
+    ]
+  },
+  "hp-character": {
+    "accept": [
+      "Harry",
+      "Hermione",
+      "Ron",
+      "Dumbledore",
+      "Snape",
+      "Voldemort",
+      "Hagrid",
+      "Dobby",
+      "Peeves"
+    ],
+    "reject": [
+      "Gandalf",
+      "Frodo",
+      "Merlin"
+    ]
+  },
+  "canadian-musician": {
+    "accept": [
+      "Drake",
+      "Bieber",
+      "The Weeknd",
+      "Celine Dion",
+      "The Hip",
+      "Shania Twain",
+      "Avril",
+      "Nickelback",
+      "Tom Cochrane"
+    ],
+    "reject": [
+      "Taylor Swift",
+      "Eminem",
+      "Ed Sheeran"
+    ]
+  },
+  "country-north-america": {
+    "accept": [
+      "Canada",
+      "USA",
+      "Mexico",
+      "Cuba",
+      "Jamaica",
+      "St. Lucia",
+      "St. Kitts"
+    ],
+    "reject": [
+      "Greenland",
+      "Puerto Rico",
+      "Brazil",
+      "Hawaii"
+    ]
+  },
+  "country-oceania": {
+    "accept": [
+      "Australia",
+      "NZ",
+      "Fiji",
+      "PNG",
+      "Samoa",
+      "Tuvalu",
+      "Nauru"
+    ],
+    "reject": [
+      "Hawaii",
+      "Guam",
+      "Indonesia",
+      "Japan"
+    ]
+  },
+  "minecraft-mob": {
+    "accept": [
+      "Creeper",
+      "Creepers",
+      "Enderman",
+      "Zombie Pigman",
+      "Warden",
+      "Axolotl",
+      "Happy Ghast",
+      "Giant"
+    ],
+    "reject": [
+      "Steve",
+      "Herobrine",
+      "Diamond"
+    ]
+  },
+  "rocky-movie": {
+    "accept": [
+      "Rocky",
+      "Rocky 4",
+      "Rocky Balboa",
+      "Creed",
+      "Creed 2",
+      "Creed 3"
+    ],
+    "reject": [
+      "Raging Bull",
+      "Rambo",
+      "Cinderella Man"
+    ]
+  },
+  "transformers-movie": {
+    "accept": [
+      "Transformers",
+      "Bumblebee",
+      "Dark of the Moon",
+      "Age of Extinction",
+      "Transformers One",
+      "Transformers: The Movie"
+    ],
+    "reject": [
+      "Pacific Rim",
+      "Real Steel",
+      "Godzilla"
+    ]
+  },
+  "toy-story-character": {
+    "accept": [
+      "Woody",
+      "Buzz",
+      "Jessie",
+      "Rex",
+      "Hamm",
+      "Slinky",
+      "Forky",
+      "Lotso",
+      "Zurg",
+      "Wheezy"
+    ],
+    "reject": [
+      "Nemo",
+      "Shrek",
+      "Lightning McQueen"
+    ]
+  },
+  "breaking-bad-character": {
+    "accept": [
+      "Walter White",
+      "Heisenberg",
+      "Jesse",
+      "Saul",
+      "Gus",
+      "Hank",
+      "Mike",
+      "Tuco",
+      "Tortuga"
+    ],
+    "reject": [
+      "Tony Soprano",
+      "Dexter",
+      "Kim Wexler"
+    ]
+  },
+  "moon-phase": {
+    "accept": [
+      "Full moon",
+      "New moon",
+      "Half moon",
+      "Crescent",
+      "First quarter",
+      "Waxing gibbous"
+    ],
+    "reject": [
+      "Blue moon",
+      "Eclipse",
+      "Supermoon"
+    ]
+  },
+  "canadian-food": {
+    "accept": [
+      "Poutine",
+      "Maple syrup",
+      "Butter tart",
+      "Nanaimo bar",
+      "KD",
+      "Ketchup chips",
+      "Hawaiian pizza"
+    ],
+    "reject": [
+      "Tim Hortons",
+      "Pancakes",
+      "Hamburger",
+      "Sushi"
+    ]
   }
 }
