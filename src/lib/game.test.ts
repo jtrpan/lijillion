@@ -146,7 +146,8 @@ test("the James test: common names and words never get autocorrected into answer
   const bad = PLAYABLE.flatMap(jamesFailures);
   assert.deepEqual(bad, [], `${bad.length} James-test failures:\n${bad.join("\n")}`);
   const legit = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => judge(p, w).tier !== "miss")).length;
-  assert.ok(legit < 150, `${legit} exact hits on common words: lists are swallowing ordinary words`);
+  // ~140 from games/people lists + ~20 famous one-word films ("Logan", "Ghost") as of Dec 2026
+  assert.ok(legit < 175, `${legit} exact hits on common words: lists are swallowing ordinary words`);
 });
 
 test("golden set: answers a fan would give score, junk and near-misses don't", () => {

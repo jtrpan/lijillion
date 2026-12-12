@@ -54,6 +54,7 @@ const THEME: Record<string, string> = {
   "League of Legends": "games", "LoL Esports": "esports", Caedrel: "esports", "Black Ops": "games", "Halo Reach": "games", "Smash Bros": "games", "Mario Kart": "games", "Pokémon": "games", "Rainbow Six Siege": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
   Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "esports",
   Cybersecurity: "tech", Code: "tech", AI: "tech", Ottawa: "places", Geography: "places", Canada: "places", "D&D": "dnd", "Our Campaign": "dnd",
+  Movies: "screen", TV: "screen", Science: "science", Christmas: "holiday",
 };
 const CAP: Record<string, number> = { games: 3 }; // games are his biggest interest; every other theme max 2 per dive
 const themeOf = (p: Prompt) => THEME[p.category] ?? p.category;

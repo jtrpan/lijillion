@@ -98,12 +98,12 @@ export async function save(p) {
   const blk = findBlock(lines, p.id);
   if (blk) {
     const oldLines = lines.slice(blk[0], blk[1] + 1);
-    lines.splice(blk[0], blk[1] - blk[0] + 1, ...render(p, oldLines, oldPrompt, oldPrompt.alsoValid));
+    lines.splice(blk[0], blk[1] - blk[0] + 1, ...render(p, oldLines, oldPrompt, "alsoValid" in p ? p.alsoValid : oldPrompt.alsoValid));
   } else {
     // New prompts go just above the placeholders section (or at the end of the bank).
     let at = lines.findIndex((l) => l.startsWith("  // ── PLACEHOLDERS"));
     if (at < 0) at = lines.lastIndexOf("];");
-    lines.splice(at, 0, ...render(p, null, null, undefined), "");
+    lines.splice(at, 0, ...render(p, null, null, p.alsoValid), "");
   }
   writeFileSync(FILE, lines.join("\n"));
 }
