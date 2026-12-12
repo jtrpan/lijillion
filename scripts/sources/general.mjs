@@ -1,10 +1,13 @@
 // General-knowledge and sports lists from Wikidata. Familiarity = sitelinks (how many language Wikipedias cover it).
-import { byGames, byQuantile, isCommonWord, key, surname, wikidata, wikitext } from "../lib.mjs";
+import { byGames, byQuantile, get, isCommonWord, key, surname, wikidata, wikitext } from "../lib.mjs";
 
 const SRC = "Wikidata (query.wikidata.org)";
 /** One Wikidata list: `where` binds ?item; `min` sitelinks drops the obscure long tail; `cuts` as in byQuantile. */
-const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people } = {}) => async () => {
+const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more } = {}) => async () => {
   const { entries, query } = await wikidata(where, { min, aliasLangs });
+  // `more`: entries from a second source for what Wikidata lacks; score 0 puts them in Bar Down, and Wikidata's copy wins.
+  const extra = more ? await more() : null;
+  if (extra) entries.push(...extra.entries);
   // People: the English Wikipedia title is the name (labels get vandalised), the label stays as an alias.
   if (people) for (const e of entries) if (e.title && e.title !== e.name) { e.aliases.push(e.name); e.name = e.title; }
   // Sitelinks measure fame, not fame FOR THIS: George VI played Wimbledon, Keanu Reeves plays bass. Anyone whose
@@ -20,8 +23,18 @@ const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"],
   // "Homer Simpson" → Homer, unless the first word is a title (`first` matches it): "Mr. Burns", "Chief Wiggum"
   if (first) for (const e of entries) { const [w, ...rest] = e.name.split(" "); if (rest.length && !first.test(w)) e.aliases.push(w); }
   const how = role ? `, ranked by sitelinks among those whose description says ${role} (the rest are Bar Down)` : ", ranked by sitelinks";
-  return { source: `${SRC}: ${entries.length} ${what}${how}`, query, ...byQuantile(entries, { cuts, shortForms }) };
+  return { source: `${SRC}: ${entries.length - (extra?.entries.length ?? 0)} ${what}${how}${extra ? ` + ${extra.source}` : ""}`, query, ...byQuantile(entries, { cuts, shortForms }) };
 };
+/** Every QB in nflverse's player file (github.com/nflverse/nflverse-data, players release) with an NFL season. */
+async function nflverseQBs() {
+  const NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv";
+  const [head, ...lines] = (await get(NFLVERSE, { text: true })).trim().split("\n");
+  const cells = (l) => [...l.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map((m) => m[1].replace(/^"|"$/g, "")); // quoted URLs hold commas
+  const h = cells(head), col = (n) => h.indexOf(n);
+  const qbs = lines.map(cells).filter((c) => c[col("position")] === "QB" && c[col("last_season")]).map((c) => c[col("display_name")]);
+  return { source: `nflverse players.csv (${NFLVERSE.replace("https://", "")}): ${qbs.length} QBs with an NFL season`,
+    entries: qbs.map((name) => ({ name, aliases: [], score: 0, desc: "American football quarterback" })) };
+}
 // "Current" = no end date on the statement.
 const now = () => "FILTER NOT EXISTS { ?st pq:P582 [] }";
 const SOVEREIGN = "?country wdt:P31 wd:Q3624078. FILTER NOT EXISTS { ?country wdt:P576 [] }";
@@ -106,6 +119,7 @@ export default {
     }).sort((a, b) => b.gp - a.gp);
     return [`Wikipedia: List of Toronto Raptors players (all ${all.length}, by games played for Toronto: 300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
   },
+  // Wikidata lacks the NFL team claims of most QBs since ~2020 (Herbert, Stroud, Caleb Williams): nflverse has them.
   NFL_QUARTERBACKS: wd("NFL quarterbacks (position Q622747, played for an NFL team)",
-    "?team wdt:P118 wd:Q1215884. ?item wdt:P54 ?team; wdt:P413 wd:Q622747; wdt:P31 wd:Q5.", { min: 2, cuts: { plankton: 0, schooler: 0.06, rare: 0.3 }, people: true, role: /quarterback|football/i }),
+    "?team wdt:P118 wd:Q1215884. ?item wdt:P54 ?team; wdt:P413 wd:Q622747; wdt:P31 wd:Q5.", { min: 2, cuts: { plankton: 0, schooler: 0.06, rare: 0.3 }, people: true, role: /quarterback|football/i, more: nflverseQBs }),
 };
