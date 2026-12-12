@@ -6737,5 +6737,20 @@
     "accept": [
       "Columbia"
     ]
+  },
+  "bingo-2025": {
+    "accept": [
+      "ski",
+      "5070",
+      "mustache",
+      "Salvations Edge",
+      "David",
+      "scuba",
+      "FF14"
+    ],
+    "reject": [
+      "Lottery",
+      "Marriage"
+    ]
   }
 }
