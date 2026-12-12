@@ -2088,7 +2088,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Girl's Day", tier: "rare", points: 60 },
       { text: "Brown Eyed Girls", tier: "rare", points: 60 },
       { text: "I.O.I", tier: "rare", points: 60 },
-      { text: "Iz*One", tier: "rare", points: 60 },
+      { text: "Iz*One", aliases: ["Izone", "IZONE"], tier: "rare", points: 60 },
       { text: "TripleS", tier: "rare", points: 60 },
       { text: "Weki Meki", tier: "rare", points: 60 },
       { text: "Billlie", tier: "rare", points: 60 },
@@ -4432,7 +4432,10 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name an LCK team, any era",
     hint: "Korea's league. Old names count.",
-    // Open: Wikipedia's LCK article (current teams, finals results, old team names), Dec 2026. Other real teams still score.
+    // Famous names by hand; every team that ever played an LCK/OGN Champions game counts (Leaguepedia), Dec 2026.
+    sources: ["Leaguepedia Cargo (lol.fandom.com): every team in LCK and OGN Champions games, retrieved 2026-12-12"],
+    alsoValid: "LCK_TEAMS",
+    listAliases: { KDF: "Kwangdong Freecs", FearX: "BNK FEARX", Damwon: "DAMWON Gaming", Kingzone: "Kingzone DragonX" },
     answers: [
       { text: "T1", aliases: ["SKT", "SK Telecom T1", "SKT T1"], tier: "plankton", points: 10 },
       { text: "Gen.G", aliases: ["GenG", "Gen G"], tier: "plankton", points: 10 },

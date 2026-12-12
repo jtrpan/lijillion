@@ -82,7 +82,22 @@ const rosterList = (teams, role, cuts) => async () => {
     "PlayerRedirects + Players for old handles and real names. Score = games played (+1 per tournament roster).", ...byQuantile(entries, { cuts: { plankton: 0, ...cuts } }) };
 };
 
+/** Every team that played an LCK (or OGN Champions, its old name) game, by games played. Invited foreign teams from the
+ *  early OGN seasons are left out. Leaguepedia names its sub-rosters ("SK Telecom T1 K"): those stay, as real names. */
+async function lckTeams() {
+  const games = new Map();
+  for (const side of ["Team1", "Team2"])
+    for (const r of await cargo({ tables: "ScoreboardGames", fields: `${side}=T, COUNT(*)=N`, group_by: side,
+      where: 'OverviewPage LIKE "LCK/%" OR OverviewPage LIKE "Champions/%"' }))
+      games.set(noParen(r.T), (games.get(noParen(r.T)) ?? 0) + Number(r.N));
+  const FOREIGN = /^(Counter Logic Gaming|CLG|Fnatic|Dignitas|Team WE|ahq|Alienware|Team Hunters)/;
+  const entries = [...games].filter(([t]) => !FOREIGN.test(t)).map(([name, score]) => ({ name, score, aliases: [] }));
+  return { source: `Leaguepedia Cargo (ScoreboardGames): ${entries.length} teams that played LCK or OGN Champions games, by games`,
+    ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
+}
+
 export default {
+  LCK_TEAMS: lckTeams,
   T1_TOP: rosterList(TEAMS.T1, "Top", { schooler: 0.3, rare: 0.6 }),
   T1_JUNGLE: rosterList(TEAMS.T1, "Jungle", { schooler: 0.3, rare: 0.6 }),
   T1_MID: rosterList(TEAMS.T1, "Mid", { schooler: 0.3, rare: 0.6 }),
