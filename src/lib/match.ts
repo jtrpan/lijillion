@@ -218,7 +218,8 @@ function partial(ix: Index, ik: string, iw: string[]): Match {
 // Short and long forms of one first name. Prefixes ("Alex" = Alexander/Alexei, "Matt" = Matthew) need no entry.
 const NICKS: Record<string, string> = { mike: "michael", bill: "william", billy: "william", will: "william", bob: "robert",
   bobby: "robert", rob: "robert", jim: "james", jimmy: "james", ollie: "oliver", tony: "anthony", andy: "andrew",
-  dick: "richard", rick: "richard", ted: "edward", eddie: "edward", sasha: "alexander", kate: "katherine", liz: "elizabeth" };
+  dick: "richard", rick: "richard", ted: "edward", eddie: "edward", sasha: "alexander", kate: "katherine", liz: "elizabeth",
+  danny: "daniel", joe: "joseph", joey: "joseph", jake: "jacob", zach: "zachary", zack: "zachary", johnny: "john", steve: "steven" };
 const sameFirst = (a: string, b: string) => {
   const [s, l] = a.length <= b.length ? [a, b] : [b, a];
   return s !== l && ((s.length >= 3 && l.startsWith(s)) || NICKS[s] === l || NICKS[l] === s);

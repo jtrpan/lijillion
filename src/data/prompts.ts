@@ -12790,6 +12790,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Sabres.",
     sources: ["NHL stats API (api.nhle.com): every Sabres player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "SABRES_PLAYERS",
+    listAliases: { "Miller": "Ryan Miller", "UPL": "Ukko-Pekka Luukkonen" },
     answers: [
       { text: "Gilbert Perreault", aliases: ["Perreault"], tier: "plankton", points: 10 },
       { text: "Dominik Hašek", aliases: ["Hasek", "Dominik Hasek", "The Dominator"], tier: "plankton", points: 10 },
@@ -12810,6 +12811,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Kings.",
     sources: ["NHL stats API (api.nhle.com): every Kings player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "KINGS_PLAYERS",
+    listAliases: { "Lucky Luc": "Luc Robitaille", "Kopi": "Anze Kopitar", "Quickie": "Jonathan Quick", "Mr. Game 7": "Justin Williams" },
     answers: [
       { text: "Wayne Gretzky", aliases: ["Gretzky", "The Great One"], tier: "plankton", points: 10 },
       { text: "Anže Kopitar", aliases: ["Kopitar", "Anze Kopitar"], tier: "plankton", points: 10 },
@@ -12828,6 +12830,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Isles.",
     sources: ["NHL stats API (api.nhle.com): every Islanders player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "ISLANDERS_PLAYERS",
+    listAliases: { "Battlin' Billy": "Billy Smith", "Barzy": "Mathew Barzal", "Zigmund Palffy": "Ziggy Palffy" },
     answers: [
       { text: "Mike Bossy", aliases: ["Bossy"], tier: "plankton", points: 10 },
       { text: "Bryan Trottier", aliases: ["Trottier"], tier: "plankton", points: 10 },
@@ -12846,6 +12849,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Also counts the Kansas City Scouts and Colorado Rockies: same team.",
     sources: ["NHL stats API (api.nhle.com): every Devils/Rockies/Scouts player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "DEVILS_PLAYERS",
+    listAliases: { "Kovy": "Ilya Kovalchuk" },
     answers: [
       { text: "Martin Brodeur", aliases: ["Brodeur", "Marty"], tier: "plankton", points: 10 },
       { text: "Patrik Eliáš", aliases: ["Elias", "Patrik Elias"], tier: "plankton", points: 10 },
@@ -12882,6 +12886,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Same team: the North Stars moved to Dallas in 1993.",
     sources: ["NHL stats API (api.nhle.com): every North Stars/Stars player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "STARS_PLAYERS",
+    listAliases: { "Segs": "Tyler Seguin", "Eddie the Eagle": "Ed Belfour", "Otter": "Jake Oettinger" },
     answers: [
       { text: "Mike Modano", aliases: ["Modano"], tier: "plankton", points: 10 },
       { text: "Jamie Benn", aliases: ["Benn"], tier: "plankton", points: 10 },
@@ -12900,6 +12905,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Blues.",
     sources: ["NHL stats API (api.nhle.com): every Blues player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "BLUES_PLAYERS",
+    listAliases: { "Golden Brett": "Brett Hull", "ROR": "Ryan O'Reilly", "Tank": "Vladimir Tarasenko", "Petro": "Alex Pietrangelo", "Binner": "Jordan Binnington" },
     answers: [
       { text: "Brett Hull", tier: "plankton", points: 10 },
       { text: "Vladimir Tarasenko", aliases: ["Tarasenko"], tier: "plankton", points: 10 },
@@ -12918,6 +12924,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Cats.",
     sources: ["NHL stats API (api.nhle.com): every Panthers player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "PANTHERS_PLAYERS",
+    listAliases: { "Beezer": "John Vanbiesbrouck", "Sasha": "Aleksander Barkov", "Huby": "Jonathan Huberdeau" },
     answers: [
       { text: "Aleksander Barkov", aliases: ["Barkov", "Sasha Barkov"], tier: "plankton", points: 10 },
       { text: "Matthew Tkachuk", tier: "plankton", points: 10 },
@@ -13495,6 +13502,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Mighty Ducks era counts too.",
     sources: ["NHL stats API (api.nhle.com): every Ducks player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "DUCKS_PLAYERS",
+    listAliases: { "Getzy": "Ryan Getzlaf" },
     answers: [
       { text: "Ryan Getzlaf", aliases: ["Getzlaf"], tier: "plankton", points: 10 },
       { text: "Corey Perry", aliases: ["Perry"], tier: "plankton", points: 10 },
@@ -13531,6 +13539,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Wild (since 2000).",
     sources: ["NHL stats API (api.nhle.com): every Wild player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "WILD_PLAYERS",
+    listAliases: { "Zucc": "Mats Zuccarello" },
     answers: [
       { text: "Kirill Kaprizov", aliases: ["Kaprizov", "Kaprisoff"], tier: "plankton", points: 10 },
       { text: "Zach Parise", aliases: ["Parise"], tier: "plankton", points: 10 },

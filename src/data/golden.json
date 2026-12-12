@@ -80,7 +80,8 @@
       "learning rate",
       "latent space",
       "Backpropogation",
-      "Hallucinaton"
+      "Hallucinaton",
+      "Prompt"
     ],
     "reject": [
       "Blockchain",
@@ -2276,7 +2277,11 @@
       "Nashvile Predators",
       "canes",
       "the kraken",
-      "Montréal Canadiens"
+      "Montréal Canadiens",
+      "Panthers",
+      "Stars",
+      "Wild",
+      "Kings"
     ],
     "reject": [
       "Belleville Senators",
@@ -4696,7 +4701,8 @@
       "Alfredsson",
       "Brady Tkachuk",
       "Bobby Orr",
-      "Billy Smith"
+      "Billy Smith",
+      "Matthews"
     ],
     "reject": [
       "LeBron James",
@@ -4922,7 +4928,9 @@
       "GTA 5",
       "League of Legends",
       "E.T.",
-      "Halo"
+      "Halo",
+      "Zelda",
+      "CoD"
     ],
     "reject": [
       "Monopoly",
@@ -5670,7 +5678,10 @@
       "Dahlin",
       "Eichel",
       "Rick Martin",
-      "Rene Robert"
+      "Rene Robert",
+      "Danny Briere",
+      "Miller",
+      "UPL"
     ],
     "reject": [
       "Crosby",
@@ -6546,5 +6557,67 @@
     "reject": [
       "Steak"
     ]
+  },
+  "mlb-team": {
+    "accept": [
+      "Rays",
+      "Tigers",
+      "Royals",
+      "Cleveland Indians",
+      "Expos"
+    ],
+    "reject": []
+  },
+  "nba-team": {
+    "accept": [
+      "Sixers",
+      "Cavs",
+      "Seattle SuperSonics"
+    ],
+    "reject": []
+  },
+  "nfl-team": {
+    "accept": [
+      "Niners",
+      "Oakland Raiders"
+    ],
+    "reject": []
+  },
+  "dnd-spell": {
+    "accept": [
+      "Hex",
+      "Absorb Elements",
+      "Toll the Dead"
+    ],
+    "reject": []
+  },
+  "dnd-monster": {
+    "accept": [
+      "Kenku",
+      "Tiamat",
+      "Dracolich"
+    ],
+    "reject": []
+  },
+  "f1-circuit": {
+    "accept": [
+      "Budapest",
+      "Madrid"
+    ],
+    "reject": []
+  },
+  "canada-pm": {
+    "accept": [
+      "Pearson",
+      "Clark"
+    ],
+    "reject": []
+  },
+  "hsbg-hero": {
+    "accept": [
+      "Illidan",
+      "Sylvanas"
+    ],
+    "reject": []
   }
 }
