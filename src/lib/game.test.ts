@@ -7,7 +7,7 @@ import { judge, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
-import { careerStats, cycleDives, PLAYABLE, diveFor, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { careerStats, cycleDives, PLAYABLE, diveFor, freshDive, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -230,3 +230,16 @@ test("trophy case: career stats", () => {
   assert.equal(s.tiers.schooler, 2);
   assert.deepEqual(s.michigans, [{ k: "2027-01-02", id: "sens-captain", answer: "Gord Dineen" }]);
 });
+
+test("a dive never repeats a prompt he played in the last 60 days, even after the bank changes", () => {
+  const k = "2027-01-20";
+  const played = diveFor(k).slice(0, 4).map((p) => p.id); // as if a reshuffle had dealt these to him last week
+  const dives: Dives = { "2027-01-13": { ids: played, outcomes: [], playedOn: "2027-01-13" } };
+  const fresh = freshDive(k, dives, k).map((p) => p.id);
+  assert.equal(new Set(fresh).size, 7);
+  assert.deepEqual(fresh.filter((id) => played.includes(id)), []);
+  assert.deepEqual(fresh.slice(4), diveFor(k).slice(4).map((p) => p.id)); // only the repeats change
+  assert.deepEqual(fresh, freshDive(k, dives, k).map((p) => p.id)); // same history, same dive
+  assert.deepEqual(freshDive(k, {}, k), diveFor(k));
+});
+

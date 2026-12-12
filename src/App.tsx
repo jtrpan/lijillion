@@ -6,7 +6,7 @@ import { Shootout } from "./components/Shootout.tsx";
 import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
-import { dateKey, diveFor, diveLabel, isComplete, loadDives, pickSeven, promptById, saveDive, streak } from "./lib/daily.ts";
+import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, saveDive, streak } from "./lib/daily.ts";
 import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
 
@@ -27,8 +27,8 @@ export default function App() {
 
   const openDaily = (k: string) => {
     const rec = dives[k];
-    // Saved dives replay their own prompts (even if the bank changed since); unplayed days get the dive for that date.
-    const prompts = rec ? rec.ids.flatMap((id) => promptById(id) ?? []) : diveFor(k);
+    // Saved dives replay their own prompts (even if the bank changed since); unplayed days get the dive for that date, minus recent repeats.
+    const prompts = rec ? rec.ids.flatMap((id) => promptById(id) ?? []) : freshDive(k, dives);
     const outcomes = rec ? rec.outcomes.filter((o) => promptById(o.id)) : [];
     const run: Run = { mode: "daily", key: k, label: diveLabel(k), prompts, outcomes };
     setLivePoints(total(outcomes));

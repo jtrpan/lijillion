@@ -96,6 +96,24 @@ export const diveFor = (k: string): Prompt[] => {
   return cycleDives(Math.floor(day / perCycle))[day % perCycle];
 };
 
+/**
+ * The dive for date k, minus anything he played in the last 60 days. Adding prompts reshuffles every cycle, so
+ * without this a bank change after launch would deal him repeats. Swaps come from a seeded shuffle, so the same
+ * history always gives the same dive. Pinned dives (DAILY_DIVES) are left alone.
+ */
+export function freshDive(k: string, dives: Dives, today = dateKey()): Prompt[] {
+  const dive = diveFor(k);
+  if (DAILY_DIVES[k]) return dive;
+  const since = addDays(today, -60);
+  const recent = new Set(Object.entries(dives).flatMap(([d, r]) => (d !== k && r.playedOn >= since ? r.ids : [])));
+  const spare = shuffle(PLAYABLE, seeded(`fresh-${k}`)).filter((p) => !recent.has(p.id) && !dive.includes(p));
+  return dive.map((p, i) => {
+    if (!recent.has(p.id) || !spare.length) return p;
+    const j = Math.max(0, spare.findIndex((q) => !dive.some((d, n) => n !== i && d.category === q.category)));
+    return (dive[i] = spare.splice(j, 1)[0]);
+  });
+}
+
 // ── saved results (localStorage only) ───────────────────────────────────────
 export interface DiveRecord {
   ids: string[];
