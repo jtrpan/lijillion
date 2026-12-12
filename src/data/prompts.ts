@@ -207,7 +207,7 @@ export const PROMPTS: Prompt[] = [
       { text: "I Like It", tier: "deep-cut", points: 85 },
       { text: "Locked In", tier: "deep-cut", points: 85 },
       { text: "Woke Up in Tokyo", tier: "one-in-a-krillion", points: 100,
-        funFact: "Woke Up in Tokyo is a Japanese-language unit song sung by just Ruka and Asa, tucked away on the DRIP album. Your bias's side quest." },
+        funFact: "Woke Up in Tokyo is a unit song sung by just Ruka and Asa, the two Japanese members, tucked away on the DRIP album. Your bias's side quest." },
     ],
   },
   {
@@ -595,7 +595,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Tacos", tier: "rare", points: 60 },
       { text: "Dumplings", tier: "deep-cut", points: 85 },
       { text: "Sandwiches", tier: "deep-cut", points: 85,
-        note: "Sandwiches, the newest main, added in the Buffet Update (December 2025). Bar Down." },
+        note: "Sandwiches, a main added in the Buffet Update (December 2025). Bar Down." },
       { text: "Turkey", tier: "one-in-a-krillion", points: 100,
         funFact: "Turkey joined PlateUp!'s menu in the late-2022 holiday updates. A Christmas dish, for a Christmas gift. Merry Christmas, Matt." },
       { text: "Fish", tier: "rare", points: 60,
@@ -1647,7 +1647,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Changeling", tier: "one-in-a-krillion", points: 100,
         funFact: "Overseers spawn Changelings: shapeshifting spies that look like your opponent's units, and enemy units won't auto-attack them. Garrick could never pass as an elf." },
       { text: "Reaver", tier: "miss", points: 0,
-        note: "Reavers are StarCraft 1 (Brood War) only." },
+        note: "Reavers are a StarCraft 1 unit. In StarCraft 2 they only show up in the Legacy of the Void campaign." },
     ],
   },
 
@@ -3919,7 +3919,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Since 1992. Co-captains count.",
     sources: ["Wikipedia's Ottawa Senators \"Team captains\" list, Dec 2026"],
     answers: [
-      { text: "Daniel Alfredsson", aliases: ["Alfredsson", "Alfie", "Alfy"], tier: "plankton", points: 10, note: "Alfie. Captain for 14 seasons. Of course. Empty netter." },
+      { text: "Daniel Alfredsson", aliases: ["Alfredsson", "Alfie", "Alfy"], tier: "plankton", points: 10, note: "Alfie. Captain for 13 seasons. Of course. Empty netter." },
       { text: "Brady Tkachuk", aliases: ["Brady", "Tkachuk"], tier: "plankton", points: 10 },
       { text: "Erik Karlsson", aliases: ["Karlsson", "EK65", "EK"], tier: "schooler", points: 30 },
       { text: "Thomas Chabot", aliases: ["Chabot", "Chabby"], tier: "schooler", points: 30,
@@ -3931,7 +3931,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Mark Lamb", aliases: ["Lamb"], tier: "deep-cut", points: 85 },
       { text: "Brad Shaw", aliases: ["Shaw"], tier: "deep-cut", points: 85 },
       { text: "Gord Dineen", aliases: ["Dineen", "Gordon Dineen"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Gord Dineen wore the C in 1994, right after co-captains Mark Lamb and Brad Shaw. Three captains in two years. Then from 2018 to 2021 the Sens had none at all." },
+        funFact: "Gord Dineen wore the C in 1993-94, after co-captains Mark Lamb and Brad Shaw: three captains in one season. Then from 2018 to 2021 the Sens had none at all." },
     ],
   },
   {
@@ -4065,7 +4065,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Throwing objects onto the ice", aliases: ["Throwing objects"], tier: "deep-cut", points: 85 },
       { text: "Refusing to start play", tier: "deep-cut", points: 85 },
       { text: "Starting the wrong lineup", aliases: ["Wrong lineup", "Improper starting lineup", "Improper starting line-up"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Starting the wrong lineup is a real (very rare) bench minor. It only gets called if the other team's captain spots it and tells the ref at the first stoppage." },
+        funFact: "Starting the wrong lineup is a real (very rare) bench minor. It only gets called if the other team spots it and tells the ref before the second face-off." },
     ],
   },
   {
@@ -4397,7 +4397,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Tom", tier: "deep-cut", points: 85, aliases: ["T0M"] },
       { text: "Piccaboo", tier: "deep-cut", points: 85 },
       { text: "Lava", tier: "deep-cut", points: 85 },
-      { text: "Scout", tier: "deep-cut", points: 85, note: "Scout was Faker's backup mid for a month in 2016. Bar down." },
+      { text: "Scout", tier: "deep-cut", points: 85, note: "Scout was Faker's backup mid at SKT. He played just 2 pro games for them. Bar down." },
       { text: "Profit", tier: "deep-cut", points: 85 },
       { text: "Blossom", tier: "deep-cut", points: 85 },
       { text: "Pirean", tier: "deep-cut", points: 85 },
@@ -4414,7 +4414,7 @@ export const PROMPTS: Prompt[] = [
       { text: "UandME", tier: "deep-cut", points: 85 },
       { text: "StarLast", tier: "deep-cut", points: 85 },
       { text: "Rekkles", tier: "one-in-a-krillion", points: 100,
-        funFact: "Rekkles never played a game for T1's main team. But he went to Worlds 2024 as their substitute, and there's a photo of him lifting the trophy with Keria." },
+        funFact: "Rekkles never played a game for T1's main team. But he went to Worlds 2024 as their substitute, and there's a photo of him lifting the trophy." },
     ],
   },
 
@@ -4458,7 +4458,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Crusader", tier: "deep-cut", points: 85, note: "Crusader: an agent Riot scrapped before release. Bar down." },
       { text: "Shatter", tier: "deep-cut", points: 85, note: "Shatter: an agent Riot scrapped before release. Bar down." },
       { text: "Joules", tier: "one-in-a-krillion", points: 100,
-        funFact: "Joules was scrapped early, but her kit lived on: her Lockdown became Killjoy's ult, her Drone Dart became Sova's Owl Drone, and her Blink became Jett's dash." },
+        funFact: "Joules was scrapped early. Data miners think her kit lived on: her Lockdown became Killjoy's ult, her Drone Dart became Sova's Owl Drone, and her Blink became Jett's dash." },
     ],
   },
 
@@ -4568,7 +4568,7 @@ export const PROMPTS: Prompt[] = [
       { text: "SleightlyMusical", aliases: ["Sleightly Musical", "Albert Chang", "Albert"], tier: "rare", points: 60 },
       { text: "Seanic", tier: "deep-cut", points: 85 },
       { text: "BasedYoona", aliases: ["Based Yoona", "Yoona"], tier: "one-in-a-krillion", points: 100,
-        funFact: "OfflineTV's first three members were Scarra, Pokimane... and BasedYoona. Everyone forgets the third one." },
+        funFact: "OfflineTV started in 2017 with Scarra, Pokimane, manager Chris Chan... and BasedYoona. Everyone forgets her." },
     ],
   },
 
@@ -5088,7 +5088,7 @@ export const PROMPTS: Prompt[] = [
       { text: "WildTurtle", aliases: ["Turtle", "Wild Turtle"], tier: "schooler", points: 30 },
       { text: "Huni", tier: "rare", points: 60 },
       { text: "Reginald", tier: "one-in-a-krillion", points: 100,
-        funFact: "Reginald founded TSM and was its first mid laner. He came back for one week in 2014 when Bjergsen had to go home to renew his US visa." },
+        funFact: "Reginald founded TSM and was its first mid laner. He came back for two weeks in 2014 when Bjergsen had to go home to renew his US visa." },
     ],
   },
   {
@@ -6043,7 +6043,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Zeke's Herald", aliases: ["Zekes Herald", "Zekes"], tier: "deep-cut", points: 85,
         note: "B.F. Sword + Giant's Belt in early sets." },
       { text: "Sword of the Divine", tier: "deep-cut", points: 85,
-        note: "B.F. Sword + Spatula, Set 1." },
+        note: "Set 1's version: B.F. Sword + Recurve Bow." },
     ],
   },
 
@@ -6353,7 +6353,7 @@ export const PROMPTS: Prompt[] = [
       { text: "RE-45 Burst", tier: "deep-cut", points: 85 },
       { text: "Hemlok Breach AR", aliases: ["Hemlok Breach", "Breach AR"], tier: "deep-cut", points: 85 },
       { text: "Nemesis Burst AR", aliases: ["Nemesis"], tier: "one-in-a-krillion", points: 100,
-        funFact: "The Nemesis Burst AR is the only gun added during a season that has never been moved into the Care Package." },
+        funFact: "The Nemesis Burst AR came in Season 16. It's a 4-round burst energy rifle that keeps firing while you hold the trigger, and it speeds up as it charges." },
     ],
   },
 
@@ -7133,7 +7133,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Pyra", aliases: ["Aegis", "Pyra and Mythra"], tier: "deep-cut", points: 85 },
       { text: "Mythra", tier: "deep-cut", points: 85 },
       { text: "R.O.B.", aliases: ["ROB", "Robot", "R.O.B"], tier: "one-in-a-krillion", points: 100,
-        funFact: "R.O.B. is the only Smash fighter who isn't from a video game. He was a real robot toy for the NES (1985), and only two games ever worked with him: Gyromite and Stack-Up." },
+        funFact: "R.O.B. isn't really from a video game: he was a real robot toy for the NES (1985), and only two games ever worked with him: Gyromite and Stack-Up." },
     ],
   },
   {
@@ -7848,7 +7848,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Youppi!", aliases: ["Youppi"], tier: "plankton", points: 10,
         note: "Youppi! was the Expos' mascot first: the first mascot ever to switch leagues. Empty netter." },
       { text: "Harvey the Hound", aliases: ["Harvey"], tier: "too-clever", points: 15,
-        note: "Harvey, the NHL's first mascot. In 2003 Oilers coach Craig MacTavish ripped out his tongue. Spin-o-rama." },
+        note: "Harvey, often called the NHL's first mascot (1983). In 2003 Oilers coach Craig MacTavish ripped out his tongue. Spin-o-rama." },
       { text: "Al the Octopus", aliases: ["Al", "The Octopus", "Octopus"], tier: "too-clever", points: 15,
         note: "Al the Octopus: the only NHL mascot that isn't a costume. Spin-o-rama." },
       { text: "Wild Wing", tier: "schooler", points: 30, note: "In 1995 Wild Wing caught fire trying to jump over a wall of flames. Wrister." },
@@ -8164,7 +8164,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Scotch foursomes", aliases: ["Scotch"], tier: "deep-cut", points: 85 },
       { text: "Rowan match play", aliases: ["Rowan"], tier: "deep-cut", points: 85 },
       { text: "Bisque", tier: "one-in-a-krillion", points: 100,
-        funFact: "In a 'bisque' match, the worse golfer picks which holes they get their free shots on. The official rules of golf don't allow it." },
+        funFact: "In a 'bisque' match, the worse golfer picks which holes they get their free shots on. The official rules of golf don't recognize it." },
     ],
   },
 
@@ -8250,7 +8250,7 @@ export const PROMPTS: Prompt[] = [
       { text: "BeaverDog", aliases: ["Beaver Dog", "Poutine", "Rizzy Glizzy"], tier: "miss", points: 0,
         note: "On the menu, but that's not a pastry. Off the post." },
       { text: "Obama Tail", aliases: ["ObamaTail", "Obama"], tier: "one-in-a-krillion", points: 100,
-        funFact: "In 2009 Barack Obama bought a BeaverTail in the ByWard Market. They made an 'Obama Tail' for him: cinnamon sugar, maple eyes and a chocolate hazelnut 'O'." },
+        funFact: "In 2009 Barack Obama got a BeaverTail in the ByWard Market. It's now the 'Obama Tail': cinnamon sugar, maple eyes and a chocolate hazelnut 'O'." },
     ],
   },
 
@@ -8312,7 +8312,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Banana", aliases: ["Banana swirl", "Minions"], tier: "deep-cut", points: 85,
         note: "June 2026, for the Minions & Monsters movie. Bar down." },
       { text: "Raven's Blood", aliases: ["Ravens Blood", "Black cherry", "Wednesday"], tier: "one-in-a-krillion", points: 100,
-        funFact: "August 2025: Wendy's sold a 'Raven's Blood' Frosty, a black cherry swirl, for the TV show Wednesday." },
+        funFact: "August 2025: Wendy's sold a 'Raven's Blood' Frosty, a dark cherry swirl, for the TV show Wednesday." },
     ],
   },
 
@@ -14161,7 +14161,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Adam West", aliases: ["West"], tier: "rare", points: 60 },
       { text: "Robert Lowery", aliases: ["Lowery"], tier: "deep-cut", points: 85 },
       { text: "Kevin Conroy", tier: "miss", points: 0,
-        note: "The voice of Batman in the cartoons, never live action. Off the post." },
+        note: "The voice of Batman in the cartoons. His only live-action turn was an old Bruce Wayne in 2019. Off the post." },
       { text: "Jack Nicholson", tier: "miss", points: 0,
         note: "He played the Joker. Off the post." },
       { text: "Lewis Wilson", tier: "one-in-a-krillion", points: 100,
