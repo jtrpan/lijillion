@@ -11290,7 +11290,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Wikidata credits to Studio Ghibli (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata production company, retrieved 2026-12-12"],
     alsoValid: "MOVIES_GHIBLI",
-    listAliases: {"Arrietty":"The Secret World of Arrietty"},
+    listAliases: {"Arrietty":"The Secret World of Arrietty", "Laputa": "Castle in the Sky", "Howl": "Howl's Moving Castle", "Kiki": "Kiki's Delivery Service", "Mononoke": "Princess Mononoke", "Princess Kaguya": "The Tale of The Princess Kaguya", "Kaguya": "The Tale of The Princess Kaguya" },
     answers: [
       { text: "Spirited Away", tier: "plankton", points: 10 },
       { text: "My Neighbor Totoro", aliases: ["Totoro", "My Neighbour Totoro"], tier: "plankton", points: 10 },
