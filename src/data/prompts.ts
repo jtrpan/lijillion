@@ -8413,7 +8413,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any film with 6,000+ votes on IMDb.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10"],
     alsoValid: "MOVIES",
-    listAliases: { F1: "F1: The Movie" },
+    listAliases: { F1: "F1: The Movie", "Life of Brian": "Monty Python's Life of Brian", "Animal House": "National Lampoon's Animal House", "2001": "2001: A Space Odyssey", "Le Mans '66": "Ford v Ferrari", "Le Mans 66": "Ford v Ferrari" },
     answers: [
       { text: "Titanic", tier: "plankton", points: 10 },
       { text: "Avatar", tier: "plankton", points: 10 },
@@ -8471,6 +8471,7 @@ export const PROMPTS: Prompt[] = [
     hint: "If IMDb calls it a comedy, it counts.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10 (genre Comedy)"],
     alsoValid: "MOVIES_COMEDY",
+    listAliases: { "Life of Brian": "Monty Python's Life of Brian", "Animal House": "National Lampoon's Animal House" },
     answers: [
       { text: "The Hangover", aliases: ["Hangover"], tier: "plankton", points: 10 },
       { text: "Superbad", tier: "plankton", points: 10 },
@@ -8488,7 +8489,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a sci-fi movie",
     hint: "If IMDb calls it sci-fi, it counts. Superhero films often do.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10 (genre Sci-Fi)"],
-    listAliases: {"E.T.":"E.T. the Extra-Terrestrial","ET":"E.T. the Extra-Terrestrial"},
+    listAliases: {"E.T.":"E.T. the Extra-Terrestrial","ET":"E.T. the Extra-Terrestrial", "2001": "2001: A Space Odyssey" },
     alsoValid: "MOVIES_SCIFI",
     answers: [
       { text: "Star Wars", tier: "plankton", points: 10 },
@@ -8509,8 +8510,18 @@ export const PROMPTS: Prompt[] = [
     hint: "If IMDb calls it a sport film, it counts.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10 (genre Sport)"],
     alsoValid: "MOVIES_SPORT",
-    listAliases: { F1: "F1: The Movie" },
+    listAliases: { F1: "F1: The Movie", "Le Mans '66": "Ford v Ferrari", "Le Mans 66": "Ford v Ferrari", "Escape to Victory": "Color of Victory" },
     answers: [
+      { text: "The Rocket", aliases: ["Maurice Richard"], tier: "rare", points: 60 },
+      { text: "Battle of the Sexes", tier: "deep-cut", points: 85 },
+      { text: "The Express", tier: "deep-cut", points: 85 },
+      { text: "Angels in the Outfield", tier: "deep-cut", points: 85 },
+      { text: "The Rookie", tier: "deep-cut", points: 85 },
+      { text: "Sudden Death", tier: "deep-cut", points: 85 },
+      { text: "Les Boys", tier: "deep-cut", points: 85 },
+      { text: "Breakaway", tier: "deep-cut", points: 85 },
+      { text: "Score: A Hockey Musical", aliases: ["Score"], tier: "deep-cut", points: 85 },
+      { text: "Goal! The Dream Begins", aliases: ["Goal!", "Goal"], tier: "deep-cut", points: 85 },
       { text: "Rocky", tier: "plankton", points: 10 },
       { text: "Happy Gilmore", tier: "plankton", points: 10 },
       { text: "Space Jam", tier: "plankton", points: 10 },
@@ -8533,6 +8544,8 @@ export const PROMPTS: Prompt[] = [
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10 (genre War)"],
     alsoValid: "MOVIES_WAR",
     answers: [
+      { text: "Life Is Beautiful", tier: "deep-cut", points: 85 },
+      { text: "Devotion", tier: "deep-cut", points: 85 },
       { text: "Saving Private Ryan", tier: "plankton", points: 10 },
       { text: "1917", tier: "plankton", points: 10 },
       { text: "Dunkirk", tier: "plankton", points: 10 },
@@ -12395,6 +12408,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Stanley Kubrick directed (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata director, retrieved 2026-12-12"],
     alsoValid: "MOVIES_KUBRICK",
+    listAliases: { "2001": "2001: A Space Odyssey" },
     answers: [
       { text: "The Shining", tier: "plankton", points: 10 },
       { text: "2001: A Space Odyssey", aliases: ["2001"], tier: "plankton", points: 10 },
