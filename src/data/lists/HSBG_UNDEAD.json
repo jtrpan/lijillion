@@ -165,5 +165,11 @@
    "Recurring Nightmare"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Anub'arak": "Anub'arak, Nerubian King",
+  "Moroes": "Moroes, Steward of Death",
+  "Nightbane": "Nightbane, Ignited",
+  "Oranomonos": "Oranomonos, the Wilted",
+  "Bolvar": "Bolvar, Fireblood"
+ }
 }

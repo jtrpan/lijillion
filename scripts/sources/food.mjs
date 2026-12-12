@@ -1,0 +1,116 @@
+// Food track: fruit, vegetables, dishes by cuisine, menus, chains... (James's rule: purpose-built data first).
+// Familiarity (Krillion-style): one-word names use wordfreq Zipf; multi-word names use Wikipedia page views of their
+// own article, mapped onto the Zipf scale by a straight-line fit on the same list's one-word names (wordfreq can't
+// rate phrases: it scores "sweet cup" like "cup"). Plankton is always left to the hand answers in prompts.ts.
+import { execFileSync } from "node:child_process";
+import { between, byQuantile, clean, firstCells, isCommonWord, key, link, noParen, pageviews, wikitext, zipf } from "../lib.mjs";
+
+const ROOT = new URL("../../", import.meta.url).pathname;
+const PY = ROOT + ".venv/bin/python";
+
+/**
+ * WordNet nouns under `roots`, down to `depth` levels; anything deeper (cultivars like "Granny Smith") becomes an alias
+ * of its ancestor at that depth, so a variety scores as its fruit. One entry per synset, most common lemma as the name.
+ */
+function wn(roots, { exclude = [], depth = 2 } = {}) {
+  const code = `
+import json, re, sys
+import nltk
+nltk.data.path.insert(0, ${JSON.stringify(ROOT + ".venv/nltk_data")})
+from nltk.corpus import wordnet as wn
+from wordfreq import zipf_frequency as z
+roots, exclude, depth = json.loads(sys.argv[1])
+banned = set()
+for x in exclude:
+    s = wn.synset(x); banned |= {s, *s.closure(lambda t: t.hyponyms() + t.instance_hyponyms())}
+out, seen = {}, set()
+def lem(s):
+    ls = [l.name().replace("_", " ") for l in s.lemmas()]
+    return [l for l in dict.fromkeys(ls) if not re.search(r"\\d", l) and len(l) > 1]
+def walk(s, d, anchor):
+    for c in s.hyponyms() + s.instance_hyponyms():
+        if c in banned or c in seen: continue
+        seen.add(c)
+        if d < depth:
+            ls = sorted(lem(c), key=lambda l: z(l, "en"), reverse=True)
+            if not ls: continue
+            out[c.name()] = {"name": ls[0], "aliases": ls[1:], "zipf": round(z(ls[0], "en"), 2), "synset": c.name()}
+            walk(c, d + 1, c.name())
+        else:
+            if anchor in out: out[anchor]["aliases"] += lem(c)
+            walk(c, d + 1, anchor)
+for r in roots:
+    walk(wn.synset(r), 0, None)
+print(json.dumps(list(out.values())))
+`;
+  return JSON.parse(execFileSync(PY, ["-c", code, JSON.stringify([roots, exclude, depth])], { maxBuffer: 1 << 28 }).toString());
+}
+
+const isMulti = (n) => /[\s-]/.test(n.trim());
+/**
+ * Sets e.score on every entry (see the header). Entries: { name, title?, aliases? }. A page view only counts when the
+ * name's article is its own: a redirect into a "List of …" page, a `generic` page, or a sibling entry's page doesn't.
+ */
+async function familiarity(entries, { generic = [] } = {}) {
+  const z = zipf([...new Set(entries.map((e) => e.name))]);
+  const pv = await pageviews(entries.map((e) => e.title ?? e.name));
+  const names = new Set(entries.map((e) => key(e.name)));
+  const gen = new Set(generic.map(key));
+  const views = (e) => {
+    const { views: v, page } = pv.get(e.title ?? e.name);
+    const own = key(noParen(page));
+    if (/^List of|^Lists of|^Glossary/.test(page) || gen.has(own)) return -1;
+    if (own !== key(e.name) && names.has(own) && !(e.title && key(noParen(e.title)) === own)) return -1; // a sibling's page
+    return v;
+  };
+  const pts = entries.filter((e) => !isMulti(e.name) && z[e.name] > 0 && views(e) > 0).map((e) => [Math.log10(views(e)), z[e.name]]);
+  const n = pts.length, mx = pts.reduce((s, p) => s + p[0], 0) / n, my = pts.reduce((s, p) => s + p[1], 0) / n;
+  const b = pts.reduce((s, p) => s + (p[0] - mx) * (p[1] - my), 0) / (pts.reduce((s, p) => s + (p[0] - mx) ** 2, 0) || 1);
+  const a = my - b * mx;
+  const top = Math.max(...entries.filter((e) => !isMulti(e.name)).map((e) => z[e.name] ?? 0));
+  for (const e of entries) {
+    const v = views(e);
+    const fit = v > 0 ? Math.min(top, Math.max(0, a + b * Math.log10(v))) : 0;
+    e.score = Math.round((isMulti(e.name) || !(z[e.name] > 0) ? fit : z[e.name]) * 100) / 100;
+  }
+  return { fit: `zipf ≈ ${a.toFixed(2)} + ${b.toFixed(2)}·log10(views), from ${n} one-word names` };
+}
+
+/** Merge entries that share a name (keeping every alias and the first title), drop names in `drop`, apply `rename`. */
+function merge(entries, { drop = [], rename = {} } = {}) {
+  const out = new Map();
+  const banned = new Set(drop.map(key));
+  const ren = Object.fromEntries(Object.entries(rename).map(([k, v]) => [key(k), v]));
+  for (const e0 of entries) {
+    const name = ren[key(e0.name)] ?? e0.name;
+    const e = { ...e0, name, aliases: [...(e0.aliases ?? []), ...(name !== e0.name ? [e0.name] : [])] };
+    if (!key(name) || banned.has(key(name))) continue;
+    const cur = out.get(key(name));
+    if (cur) cur.aliases.push(...e.aliases);
+    else out.set(key(name), e);
+  }
+  for (const e of out.values()) e.aliases = [...new Set(e.aliases)].filter((a) => !banned.has(key(a)) && key(a) !== key(e.name));
+  return [...out.values()];
+}
+
+/** Rows of every wikitable: the first linked cell, as { title, name }. */
+const tableNames = (t) => firstCells(t).filter((x) => !/^(File|Image|Category):/i.test(x.title));
+
+export default {
+  async FRUITS() {
+    // WordNet "edible fruit" (cultivars fold into their fruit) + Wikipedia's List of culinary fruits (species table).
+    const fromWn = wn(["edible_fruit.n.01"], { depth: 2 }).map((e) => ({ name: e.name, aliases: e.aliases }));
+    const fromWp = tableNames(await wikitext("List of culinary fruits")).map((x) => ({ name: x.name, title: x.title, aliases: [] }));
+    const entries = merge([...fromWn, ...fromWp], FRUIT_FIX);
+    const { fit } = await familiarity(entries, { generic: ["Fruit", "Berry", "Citrus"] });
+    const r = byQuantile(entries, { cuts: { plankton: 0, schooler: 0.05, rare: 0.2 } });
+    return { source: "WordNet 3.0 (edible_fruit.n.01, varieties folded into their fruit) + Wikipedia: List of culinary fruits", ...r, method: r.method + " " + fit };
+  },
+};
+
+const FRUIT_FIX = {
+  // not a fruit you can name on its own (a state, a part, a dish) or a duplicate under a worse name
+  drop: ["windfall", "melon ball", "dried fruit", "cling", "freestone", "seeded raisin", "slipskin grape", "vinifera grape", "sweet cup",
+    "blade apple", "heart cherry", "net melon", "sweet melon", "eating apple", "cooking apple", "native peach", "river pear", "sour gourd", "emperor"],
+  rename: { jack: "jackfruit", "dragon's eye": "longan", pitahaya: "dragon fruit", kiwi: "kiwi" },
+};

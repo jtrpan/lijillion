@@ -94,3 +94,15 @@ The service worker precaches every list chunk, so the first visit downloads ~2 M
 Wi-Fi; if it matters on mobile data, precache lazily.
 
 Per-prompt failures of the old engine (the failure catalogue) are in `docs/audit-catalogue.md`.
+
+## Held-out test (2026-12-12)
+The golden set was written while fixing things, so its 0/0 flatters the engine. For an honest number, 1,116 fresh
+cases (920 accept, 196 reject) were written for 50 random prompts *without looking at their lists*, then judged.
+- 35 failures. 22 were the tester's own mistakes, settled by the sources (Leaguepedia: no Flash Wolves MSI final;
+  SmashWiki: no Celebi in Ultimate's Poké Balls; HearthstoneJSON: Titus Rivendare and Nadina have no tribe; Worlds
+  Finals MVPs only exist since 2016...).
+- 7 debatable, left as they are: Egypt counts for Asia (transcontinental), HTML and Android are deliberate Spin-o-ramas,
+  "Vince" alone isn't Vince Carter, "Gyarados X" fuzzes to Gyarados.
+- 6 real, all fixed: "Kalecgos"/"Razorgore" (Battlegrounds minions now get their short names), hockey-slang accepted
+  penalties (23 traps), "Columbia", "Mcdonald".
+Real error rate ≈ 0.5% (6 of ~1,094 valid cases), ≤ 1.2% counting the debatable ones.

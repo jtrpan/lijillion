@@ -12,10 +12,10 @@ const SOURCE = "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.js
  * "Sylvanas Windrunner" → Sylvanas, "Kel'Thuzad, the Inevitable" → Kel'Thuzad. Any card with that name is a right answer,
  * so a shared short name goes to the oldest card (names come oldest first). Common words ("King", "Old") never.
  */
-function shortNames(names) {
+function shortNames(names, firstWord = true) {
   const full = new Set(names.map(key)), out = {};
-  for (const n of names) for (const a of [n.split(/,| the /)[0], n.split(" ")[0]])
-    if (a.length > 2 && !full.has(key(a)) && !isCommonWord(a) && !Object.keys(out).some((k) => key(k) === key(a))) out[a] = n;
+  for (const n of names) for (const a of [n.split(/,| the /)[0], firstWord && n.split(" ")[0]].filter(Boolean))
+    if (a.length > 2 && !/ (of|in|on|to|at|for|from|with)$/i.test(a) && !full.has(key(a)) && !isCommonWord(a) && !Object.keys(out).some((k) => key(k) === key(a))) out[a] = n;
   return out;
 }
 
@@ -32,7 +32,8 @@ const tribe = (race, label) => async () => {
   const tiers = { schooler: [], rare: [], "deep-cut": [] };
   for (const [name, [t]] of [...best].sort((a, b) => a[1][1] - b[1][1])) tiers[t].push(name);
   return { source: `${SOURCE}: ${best.size} ${label} that have been Battlegrounds minions`,
-    method: "Today's pool, tavern tier 1-3 → Wrister, 4-7 → Snipe; removed from the pool → Bar Down.", tiers, aliases: {} };
+    method: "Today's pool, tavern tier 1-3 → Wrister, 4-7 → Snipe; removed from the pool → Bar Down.", tiers,
+    aliases: shortNames([...best.keys()], false) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
 };
 
 export default {

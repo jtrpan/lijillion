@@ -125,5 +125,12 @@
    "Heroic Broodmother"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Waxadred": "Waxadred, the Drippy",
+  "Veranus": "Veranus, Stormlord's Mount",
+  "Yu'lon": "Yu'lon, Fortune Granter",
+  "Nightbane": "Nightbane, Ignited",
+  "Razorgore": "Razorgore, the Untamed",
+  "Kalecgos": "Kalecgos, Arcane Aspect"
+ }
 }
