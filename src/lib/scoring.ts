@@ -43,7 +43,7 @@ function outcome(p: Prompt, input: string, tier: Tier, message: string, matched?
 export const timeoutOutcome = (p: Prompt) => outcome(p, "", "miss", line(ROASTS.timeout));
 export const refreshOutcome = (p: Prompt) => outcome(p, "", "miss", line(ROASTS.refresh));
 
-export const retryOutcome = (p: Prompt, input: string): Outcome => ({ ...outcome(p, input, "miss", "Check your spelling!"), retry: true });
+export const retryOutcome = (p: Prompt, input: string, message = "Check your spelling!"): Outcome => ({ ...outcome(p, input, "miss", message), retry: true });
 
 /**
  * Score one answer. With `canRetry`, a risky correction (a typo or part of a name that would score above a Snipe,
@@ -65,7 +65,9 @@ export function judge(p: Prompt, raw: string, { canRetry = false } = {}): Outcom
     const message = tier === a.tier ? (a.note ?? line(lines, a.text)) : `${line(lines, a.text)} (Spelling fixed, so it counts as a ${TIERS[tier].label}.)`;
     return { ...outcome(p, input, tier, message, a.text), how };
   }
-  if (m.kind === "ambiguous" && canRetry) return retryOutcome(p, input);
+  // Part of two names ("New York": Rangers or Islanders) needs more words; a typo that fits two needs a fix.
+  if (m.kind === "ambiguous" && canRetry)
+    return retryOutcome(p, input, m.options.some((a) => key(a.text).includes(key(input))) ? "Which one? Be more specific!" : undefined);
   const k = key(input);
   if (k === "asa" || k === "enamiasa") return outcome(p, input, "miss", line(ROASTS.asa));
   // Like Krillion: not on the list = no goal. (Gaps get fixed by growing the lists, not by trusting any input.)

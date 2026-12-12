@@ -40,6 +40,7 @@ export function norm(s: string): string {
     .replace(/&/g, " and ")
     .replace(/\+/g, " plus ")
     .replace(/#/g, " sharp ")
+    .replace(/(\d)\.(\d)/g, "$1 point $2") // decimals stay decimals: "Set 1.5" isn't "Set 15"
     .replace(/['’‘`´ʻ.]/g, "") // apostrophes and dots join: Kai'Sa = Kaisa, A.J. = AJ, Dr. Mundo = Dr Mundo
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
@@ -50,7 +51,11 @@ export function norm(s: string): string {
 /** Comparison key: like norm(), and spaces don't matter either. */
 export const key = (s: string) => norm(s).replace(/ /g, "");
 
-/** Light English plural folding, used only on prompts marked `nouns`: apples → apple, cherries → cherry, boxes → box. */
+/**
+ * Light English plural folding: apples → apple, cherries → cherry, boxes → box. A plural typed for a singular answer
+ * always counts ("Posters" = Poster); a singular for a plural answer only on `nouns` prompts and team nicknames
+ * ("Burger" = Burgers, "Rocket" = Rockets), never for names ("Edward" ≠ Edwards, "yellow" ≠ YellowS).
+ */
 const stem = (w: string) =>
   w.length < 4 ? w : /ies$/.test(w) ? w.slice(0, -3) + "y" : /(ss|sh|ch|x|z|o)es$/.test(w) ? w.slice(0, -2) : /[^su]s$/.test(w) ? w.slice(0, -1) : w;
 const stemKey = (s: string) => norm(s).split(" ").map(stem).join("");
@@ -89,7 +94,7 @@ interface Entry {
 }
 interface Index {
   exact: Map<string, Entry>;
-  stems?: Map<string, Entry | null>;
+  stems: Map<string, Entry | null>;
   byFirst: Map<string, Entry[]>;
   answers: Answer[];
 }
@@ -130,14 +135,11 @@ export function index(p: Prompt): Index {
 
   const byFirst = new Map<string, Entry[]>();
   for (const e of exact.values()) byFirst.set(e.k[0], [...(byFirst.get(e.k[0]) ?? []), e]);
-  let stems: Map<string, Entry | null> | undefined;
-  if (p.nouns) {
-    stems = new Map();
-    for (const e of exact.values()) {
-      const s = stemKey(e.w.join(" "));
-      const other = stems.get(s);
-      stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
-    }
+  const stems = new Map<string, Entry | null>();
+  for (const e of exact.values()) {
+    const s = stemKey(e.w.join(" "));
+    const other = stems.get(s);
+    stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
   }
   const answers = [...new Set([...exact.values()].map((e) => e.a))];
   const ix = { exact, stems, byFirst, answers };
@@ -151,6 +153,8 @@ export type Match =
   | { kind: "ambiguous"; options: Answer[] }
   | { kind: "none" };
 
+/** Same letters, one neighbouring pair swapped ("teh" / "the"): forgiven inside a longer name even on short words. */
+const swapped = (a: string, b: string) => a.length === b.length && a.length >= 3 && [...a].sort().join() === [...b].sort().join();
 const digits = (k: string) => (k.match(/\d+/g) ?? []).join(",");
 
 /** Best typo match. Same first letter, same numbers, per-word budgets, and a unique winner, or nothing. */
@@ -167,7 +171,7 @@ function fuzzy(ix: Index, ik: string, iw: string[]): Match {
       d = 0;
       for (let i = 0; i < iw.length && d <= max; i++) {
         const di = distance(e.w[i], iw[i], budget(e.w[i].length));
-        d += di > budget(e.w[i].length) ? 99 : di;
+        d += di > budget(e.w[i].length) && !(di === 1 && swapped(e.w[i], iw[i])) ? 99 : di;
       }
     } else d = distance(e.k, ik, max);
     if (e.w.length !== iw.length && d > 1) continue; // a missing/extra space plus at most one letter
@@ -186,22 +190,26 @@ function fuzzy(ix: Index, ik: string, iw: string[]): Match {
 /**
  * Part of a listed name counts when it's at least half of it: "Bronze Dragon" → "Adult Bronze Dragon",
  * "Brannstrom" → "Erik Brannstrom". Never a common word on its own ("James", "Dragon"), never just a number away
- * ("Set" ≠ "Set 13"). One word must point at exactly one answer; a longer phrase picks the commonest family member.
+ * ("Set" ≠ "Set 13"). One word must point at exactly one answer; a longer phrase picks the commonest family member
+ * when it's at least half of every name it's part of ("Bronze Dragon"), else it's ambiguous ("New York": Rangers, Islanders).
  */
 function partial(ix: Index, ik: string, iw: string[]): Match {
   if (ik.length < 4 || (iw.length === 1 && (ik.length < 5 || isCommon(ik)))) return { kind: "none" };
   const found = new Map<Answer, Entry>();
+  const all = new Set<Answer>(); // every answer containing the phrase, even ones it's too short to pick
   for (const e of ix.exact.values()) {
-    if (e.w.length <= iw.length || ik.length * 2 < e.k.length) continue;
+    if (e.w.length <= iw.length) continue;
     const at = e.w.findIndex((_, i) => iw.every((x, j) => e.w[i + j] === x));
     if (at < 0) continue;
     if ([...e.w.slice(0, at), ...e.w.slice(at + iw.length)].some((x) => /\d/.test(x))) continue;
+    all.add(e.a);
+    if (ik.length * 2 < e.k.length) continue;
     const cur = found.get(e.a);
     if (!cur || e.k.length < cur.k.length) found.set(e.a, e);
   }
   if (!found.size) return { kind: "none" };
-  const options = [...found.keys()];
-  if (iw.length === 1 && options.length > 1) return { kind: "ambiguous", options };
+  const options = [...all];
+  if ((iw.length === 1 || all.size > found.size) && options.length > 1) return { kind: "ambiguous", options };
   const a = [...found].sort(([a1, e1], [a2, e2]) => e1.k.length - e2.k.length || a1.points - a2.points)[0][0];
   return { kind: "hit", a, how: "partial" };
 }
@@ -213,8 +221,9 @@ export function match(p: Prompt, input: string): Match {
   const e = ix.exact.get(k);
   if (e) return { kind: "hit", a: e.a, how: e.how };
   const iw = norm(input).split(" ");
-  const s = ix.stems?.get(stemKey(input));
-  if (s) return { kind: "hit", a: s.a, how: "stem" };
+  const sk = stemKey(input);
+  const s = ix.stems.get(sk);
+  if (s && (sk !== k || p.nouns || getList(p.alsoValid)?.shortForms === "nicknames")) return { kind: "hit", a: s.a, how: "stem" };
   const f = fuzzy(ix, k, iw);
   return f.kind === "none" ? partial(ix, k, iw) : f;
 }

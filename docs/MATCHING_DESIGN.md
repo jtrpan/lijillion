@@ -28,8 +28,10 @@ host, and keeps Matt's games in localStorage. The cost is that answers ship to t
 5. Number words become digits ("twenty one" = "21", "first" = "1st"); Roman numerals II–XX after another word
    become digits ("Jarvan IV" = "Jarvan 4"). A lone numeral stays a word ("Malcolm X", "Xi").
 6. `key` = normalised words without spaces ("Spiderman" = "Spider-Man" = "spider man").
-7. Prompts marked `nouns: true` also fold English plurals word by word (apples, cherries, boxes) when the folded
-   form points at exactly one answer.
+7. English plurals fold word by word (apples, cherries, boxes) when the folded form points at exactly one answer.
+   A plural typed for a singular answer counts on every prompt ("Posters" = Poster). A singular typed for a plural
+   answer counts only on `nouns: true` prompts and team-nickname lists ("Burger" = Burgers, "Rocket" = Rockets):
+   for names it would accept "Edward" for Edwards and "yellow" for the player YellowS.
 
 ## The index (built once per prompt, cached; built behind the loading screen)
 - **Hand answers** (`prompts.ts`): text and `aliases`. They always win: a list entry with the same key is skipped.
@@ -44,7 +46,7 @@ host, and keeps Matt's games in localStorage. The cost is that answers ship to t
 
 ## Matching order (first hit wins)
 1. **Exact** key (answer, alias, list name, short form).
-2. **Plural** (nouns prompts only).
+2. **Plural** (folded form, unique answer only).
 3. **Typo** (`fuzzy`), all of these at once:
    - Damerau-Levenshtein (adjacent swaps are one edit) with a budget by the answer's length: **0 edits up to
      4 letters, 1 for 5–8, 2 for 9+**.
