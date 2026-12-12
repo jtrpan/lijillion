@@ -8,13 +8,23 @@ let PICKS;
 const picks = async () => (PICKS ??= new Map((await cargo({ tables: "ScoreboardPlayers", fields: "Champion, COUNT(*)=N",
   where: 'DateTime_UTC >= "2019-01-01"', group_by: "Champion", order_by: "COUNT(*) DESC" })).map((r) => [r.Champion, Number(r.N)])));
 
+// What players call them in chat. Every League prompt gets these, so they live here, not in each prompt.
+const NICKS = { Panth: "Pantheon", Mumu: "Amumu", Shyv: "Shyvana", Sej: "Sejuani", Mord: "Mordekaiser", J4: "Jarvan IV",
+  Jarvan: "Jarvan IV", TF: "Twisted Fate", MF: "Miss Fortune", Ez: "Ezreal", GP: "Gangplank", Heimer: "Heimerdinger",
+  Donger: "Heimerdinger", Fiddle: "Fiddlesticks", Cass: "Cassiopeia", Blitz: "Blitzcrank", Morg: "Morgana", Malph: "Malphite",
+  Noc: "Nocturne", Kat: "Katarina", Trynd: "Tryndamere", Zil: "Zilean", Voli: "Volibear", Naut: "Nautilus", Ali: "Alistar",
+  Kass: "Kassadin", ASol: "Aurelion Sol", WW: "Warwick", Cait: "Caitlyn", Kog: "Kog'Maw", Aph: "Aphelios", Trist: "Tristana",
+  Liss: "Lissandra", Mundo: "Dr. Mundo", Yi: "Master Yi", Xin: "Xin Zhao", Lee: "Lee Sin", Tahm: "Tahm Kench", TK: "Tahm Kench",
+  Vlad: "Vladimir", Ori: "Orianna", Leo: "Leona", Raka: "Soraka", Nid: "Nidalee", Hec: "Hecarim", Eve: "Evelynn",
+  "Monkey King": "Wukong", Nunu: "Nunu & Willump", Renata: "Renata Glasc", Kha: "Kha'Zix", Mao: "Maokai" };
 const ranked = (tag) => async () => {
   const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
   const champs = Object.values((await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`)).data).filter((c) => !tag || c.tags.includes(tag));
   const n = await picks();
   const names = champs.map((c) => c.name).sort((a, b) => (n.get(b) ?? 0) - (n.get(a) ?? 0));
   return { source: `Riot Data Dragon v${v}: ${champs.length} champions${tag ? ` tagged ${tag} (first or second tag)` : ""}`,
-    method: "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion).", tiers: { schooler: names }, aliases: {} };
+    method: "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion).", tiers: { schooler: names },
+    aliases: Object.fromEntries(Object.entries(NICKS).filter(([nick, name]) => nick !== name && names.includes(name))), shortForms: "nicknames" };
 };
 
 export default {

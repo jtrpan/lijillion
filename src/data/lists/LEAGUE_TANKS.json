@@ -8,6 +8,7 @@
   "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
   "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers&fields=Champion%2C+COUNT%28*%29%3DN&where=DateTime_UTC+%3E%3D+%222019-01-01%22&group_by=Champion&order_by=COUNT%28*%29+DESC"
  ],
+ "shortForms": "nicknames",
  "tiers": {
   "schooler": [
    "Nautilus",
@@ -62,5 +63,26 @@
    "Rammus"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Mumu": "Amumu",
+  "Shyv": "Shyvana",
+  "Sej": "Sejuani",
+  "J4": "Jarvan IV",
+  "Jarvan": "Jarvan IV",
+  "Blitz": "Blitzcrank",
+  "Malph": "Malphite",
+  "Voli": "Volibear",
+  "Naut": "Nautilus",
+  "Ali": "Alistar",
+  "WW": "Warwick",
+  "Mundo": "Dr. Mundo",
+  "Xin": "Xin Zhao",
+  "Tahm": "Tahm Kench",
+  "TK": "Tahm Kench",
+  "Leo": "Leona",
+  "Hec": "Hecarim",
+  "Monkey King": "Wukong",
+  "Nunu": "Nunu & Willump",
+  "Mao": "Maokai"
+ }
 }

@@ -8,6 +8,7 @@
   "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
   "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers&fields=Champion%2C+COUNT%28*%29%3DN&where=DateTime_UTC+%3E%3D+%222019-01-01%22&group_by=Champion&order_by=COUNT%28*%29+DESC"
  ],
+ "shortForms": "nicknames",
  "tiers": {
   "schooler": [
    "Nautilus",
@@ -59,5 +60,22 @@
    "Fiddlesticks"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Mumu": "Amumu",
+  "Heimer": "Heimerdinger",
+  "Donger": "Heimerdinger",
+  "Fiddle": "Fiddlesticks",
+  "Blitz": "Blitzcrank",
+  "Morg": "Morgana",
+  "Zil": "Zilean",
+  "Naut": "Nautilus",
+  "Ali": "Alistar",
+  "Tahm": "Tahm Kench",
+  "TK": "Tahm Kench",
+  "Ori": "Orianna",
+  "Leo": "Leona",
+  "Raka": "Soraka",
+  "Renata": "Renata Glasc",
+  "Mao": "Maokai"
+ }
 }

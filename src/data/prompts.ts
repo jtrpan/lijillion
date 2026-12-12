@@ -476,7 +476,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Volibear", aliases: ["Voli"], tier: "schooler", points: 30 },
       { text: "Miss Fortune", aliases: ["MF"], tier: "schooler", points: 30 },
       { text: "Blitzcrank", aliases: ["Blitz"], tier: "schooler", points: 30 },
-      { text: "Mordekaiser", aliases: ["Morde"], tier: "schooler", points: 30 },
+      { text: "Mordekaiser", aliases: ["Mord", "Morde"], tier: "schooler", points: 30 },
       { text: "Twisted Fate", aliases: ["TF"], tier: "schooler", points: 30 },
       { text: "Tryndamere", aliases: ["Trynd"], tier: "schooler", points: 30 },
       { text: "Dr. Mundo", aliases: ["Mundo"], tier: "schooler", points: 30 },
