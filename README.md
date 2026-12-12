@@ -137,19 +137,15 @@ Near the top of `prompts.ts`:
 - Any date **not** listed gets a game from the current *cycle*: the whole bank is shuffled (seeded) and dealt out 7 at a time, so no prompt repeats until nearly every prompt has had a turn. Each game mixes topics (max 2 sports or K-pop prompts, max 3 games).
 - **`INTRO_MESSAGE`** is the note from James on the start screen.
 
-Adding a prompt automatically puts it into the random rotation. Note that this reshuffles the random picks for future days. Games already played keep their own prompts.
+Adding a prompt automatically puts it into the random rotation. That reshuffles the random picks for future days, but
+a day's game never re-deals a prompt Matt played in the last 60 days, and games already played keep their own prompts.
 
 ---
 
-## Deploy (static `dist/`, one command each)
+## Deploy
 
-The build uses relative paths, so the same `dist/` works anywhere, including a GitHub Pages sub-path.
-
-| Host | Command |
-|---|---|
-| **Vercel** | `npx vercel --prod` (auto-detects Vite) |
-| **Netlify** | `npm run build && npx netlify deploy --prod --dir dist` |
-| **GitHub Pages** | `npm run build && npx gh-pages -d dist` (then set Pages to the `gh-pages` branch) |
+**Live at https://jtrpan.ca/mattillion/** (GitHub Pages). Every push to `main` rebuilds and publishes it
+(`.github/workflows/pages.yml`, about a minute). Run `npm run build` before pushing: CI only builds, the tests gate locally.
 
 On his iPhone: open the link, then **Share → Add to Home Screen**. It opens like an app (puck icon and all) and works offline after the first load.
 
