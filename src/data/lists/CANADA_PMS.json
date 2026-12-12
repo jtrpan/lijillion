@@ -2,27 +2,27 @@
  "name": "CANADA_PMS",
  "source": "Wikipedia: List of prime ministers of Canada",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Mark Carney",
    "Justin Trudeau",
    "Pierre Trudeau",
    "Jean Chrétien",
-   "Stephen Harper",
-   "Brian Mulroney"
+   "Stephen Harper"
   ],
   "rare": [
+   "Brian Mulroney",
    "William Lyon Mackenzie King",
    "John A. Macdonald",
    "Kim Campbell",
    "Paul Martin",
    "Lester B. Pearson",
    "John Diefenbaker",
-   "Wilfrid Laurier",
-   "Joe Clark"
+   "Wilfrid Laurier"
   ],
   "deep-cut": [
+   "Joe Clark",
    "John Turner",
    "Robert Borden",
    "Louis St. Laurent",

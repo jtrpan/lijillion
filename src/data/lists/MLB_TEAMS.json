@@ -2,7 +2,7 @@
  "name": "MLB_TEAMS",
  "source": "Wikipedia: Category:Major League Baseball teams",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "shortForms": "nicknames",
  "tiers": {
   "schooler": [
@@ -10,25 +10,25 @@
    "Tampa Bay Rays",
    "Cleveland Guardians",
    "New York Yankees",
-   "Los Angeles Dodgers",
-   "Boston Red Sox",
-   "Atlanta Braves",
-   "New York Mets"
+   "Los Angeles Dodgers"
   ],
   "rare": [
+   "Boston Red Sox",
+   "Atlanta Braves",
+   "New York Mets",
    "Chicago Cubs",
    "Chicago White Sox",
    "San Diego Padres",
    "Athletics",
-   "Seattle Mariners",
+   "Seattle Mariners"
+  ],
+  "deep-cut": [
    "Los Angeles Angels",
    "St. Louis Cardinals",
    "San Francisco Giants",
    "Miami Marlins",
    "Toronto Blue Jays",
-   "Philadelphia Phillies"
-  ],
-  "deep-cut": [
+   "Philadelphia Phillies",
    "Houston Astros",
    "Baltimore Orioles",
    "Texas Rangers",

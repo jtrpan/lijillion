@@ -2,7 +2,7 @@
  "name": "F1_DRIVERS",
  "source": "Jolpica F1 API: every driver who raced since 2019, by seasons (5+ = Wrister, 2-4 = Snipe, 1 = Bar Down)",
  "retrieved": "2026-12-12",
- "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.jolpi.ca/ergast/f1/2019/driverStandings/?limit=100",
   "https://api.jolpi.ca/ergast/f1/2020/driverStandings/?limit=100",
@@ -19,17 +19,19 @@
    "Max Verstappen",
    "Charles Leclerc",
    "Carlos Sainz",
-   "Pierre Gasly",
-   "Lando Norris",
-   "Lance Stroll",
-   "George Russell"
+   "Pierre Gasly"
   ],
   "rare": [
+   "Lando Norris",
+   "Lance Stroll",
+   "George Russell",
    "Valtteri Bottas",
    "Alexander Albon",
    "Sergio Pérez",
    "Nico Hülkenberg",
-   "Esteban Ocon",
+   "Esteban Ocon"
+  ],
+  "deep-cut": [
    "Daniel Ricciardo",
    "Fernando Alonso",
    "Yuki Tsunoda",
@@ -38,9 +40,7 @@
    "Oscar Piastri",
    "Liam Lawson",
    "Kimi Räikkönen",
-   "Antonio Giovinazzi"
-  ],
-  "deep-cut": [
+   "Antonio Giovinazzi",
    "Nicholas Latifi",
    "Guanyu Zhou",
    "Oliver Bearman",

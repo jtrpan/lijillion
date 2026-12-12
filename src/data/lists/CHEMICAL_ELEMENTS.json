@@ -2,7 +2,7 @@
  "name": "CHEMICAL_ELEMENTS",
  "source": "PubChem periodic table (pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON), ranked by Wikipedia page views (60 days)",
  "retrieved": "2026-12-10",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 15%, Snipe to 45%, Bar Down after. Score at the cuts: 118286 / 56544 / 32321. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 15%, Snipe to 45%, Bar Down after. Score at the cuts: 118286 / 56544 / 32321. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/JSON",
   "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&prop=pageviews&pvipdays=60&redirects=1&titles=Hydrogen%7CHelium%7CLithium%7CBeryllium%7CBoron%7CCarbon%7CNitrogen%7COxygen%7CFluorine%7CNeon%7CSodium%7CMagnesium%7CAluminum%7CSilicon%7CPhosphorus%7CSulfur%7CChlorine%7CArgon%7CPotassium%7CCalcium%7CScandium%7CTitanium%7CVanadium%7CChromium%7CManganese%7CIron%7CCobalt%7CNickel%7CCopper%7CZinc%7CGallium%7CGermanium%7CArsenic%7CSelenium%7CBromine%7CKrypton%7CRubidium%7CStrontium%7CYttrium%7CZirconium%7CNiobium%7CMolybdenum%7CTechnetium%7CRuthenium%7CRhodium%7CPalladium%7CSilver%7CCadmium%7CIndium%7CTin",

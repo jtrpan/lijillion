@@ -313,15 +313,19 @@ export { LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, z
  */
 export function krillionShape(tiers) {
   const n = Object.values(tiers).reduce((a, l) => a + l.length, 0);
-  const out = { ...tiers }, cap = { schooler: Math.round(3.1 * n ** 0.26), rare: Math.round(1.7 * n ** 0.56) };
+  // Small lists (≤ 50) run about 5 Wristers and 8 Snipes in Krillion's archive; the power law fits the bigger ones.
+  const out = { ...tiers }, cap = n <= 50 ? { schooler: 5, rare: 8 } : { schooler: Math.round(3.1 * n ** 0.26), rare: Math.round(1.7 * n ** 0.56) };
   for (const [t, next] of [["schooler", "rare"], ["rare", "deep-cut"]]) {
     const l = out[t] ?? [];
-    if (l.length <= cap[t] || alphabetical(l)) continue; // an A-Z tier has no ranking to cut by: leave it to the source
-    out[t] = l.slice(0, cap[t]);
-    out[next] = [...l.slice(cap[t]), ...(out[next] ?? [])];
+    if (l.length <= cap[t]) continue;
+    // An A-Z tier has no ranking to cut by, so none of it earns the bigger points: it all moves down, and the famous
+    // head comes from the hand tiers in prompts.ts.
+    const keep = alphabetical(l) ? 0 : cap[t];
+    out[t] = l.slice(0, keep);
+    out[next] = [...l.slice(keep), ...(out[next] ?? [])];
   }
   return out;
 }
 // ponytail: "mostly A-Z" heuristic; a source that ranks should just return its tiers best-first.
 const alphabetical = (l) => l.length > 5 && l.slice(1).filter((x, i) => l[i].toLowerCase() <= x.toLowerCase()).length / (l.length - 1) > 0.9;
-export const SHAPE_NOTE = "Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).";
+export const SHAPE_NOTE = "Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).";

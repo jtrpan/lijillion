@@ -2,9 +2,10 @@
  "name": "HEARTHSTONE_SETS",
  "source": "hearthstone.wiki.gg Category:Expansions",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "tiers": {
-  "rare": [
+  "rare": [],
+  "deep-cut": [
    "Across the Timeways",
    "Ashes of Outland",
    "CATACLYSM",

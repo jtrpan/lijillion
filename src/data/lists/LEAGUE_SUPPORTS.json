@@ -2,7 +2,7 @@
  "name": "LEAGUE_SUPPORTS",
  "source": "Riot Data Dragon v16.24.1: 43 champions tagged Support (first or second tag)",
  "retrieved": "2026-12-12",
- "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
   "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json",
@@ -14,17 +14,19 @@
    "Rakan",
    "Leona",
    "Rell",
-   "Orianna",
-   "Alistar",
-   "Braum",
-   "Thresh"
+   "Orianna"
   ],
   "rare": [
+   "Alistar",
+   "Braum",
+   "Thresh",
    "Karma",
    "Ashe",
    "Taliyah",
    "Maokai",
-   "Lulu",
+   "Lulu"
+  ],
+  "deep-cut": [
    "Senna",
    "Tahm Kench",
    "Neeko",
@@ -33,9 +35,7 @@
    "Nami",
    "Bard",
    "Yuumi",
-   "Hwei"
-  ],
-  "deep-cut": [
+   "Hwei",
    "Annie",
    "Milio",
    "Morgana",

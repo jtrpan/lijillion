@@ -2,7 +2,7 @@
  "name": "NFL_TEAMS",
  "source": "the 32 NFL teams, ranked by Wikipedia views",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "shortForms": "nicknames",
  "tiers": {
   "schooler": [
@@ -10,25 +10,25 @@
    "Washington Commanders",
    "Green Bay Packers",
    "Chicago Bears",
-   "Las Vegas Raiders",
-   "Dallas Cowboys",
-   "Buffalo Bills",
-   "Pittsburgh Steelers"
+   "Las Vegas Raiders"
   ],
   "rare": [
+   "Dallas Cowboys",
+   "Buffalo Bills",
+   "Pittsburgh Steelers",
    "New England Patriots",
    "New York Giants",
    "Minnesota Vikings",
    "Philadelphia Eagles",
-   "Los Angeles Rams",
+   "Los Angeles Rams"
+  ],
+  "deep-cut": [
    "Seattle Seahawks",
    "Kansas City Chiefs",
    "Cleveland Browns",
    "Detroit Lions",
    "Arizona Cardinals",
-   "Los Angeles Chargers"
-  ],
-  "deep-cut": [
+   "Los Angeles Chargers",
    "Baltimore Ravens",
    "Jacksonville Jaguars",
    "Denver Broncos",

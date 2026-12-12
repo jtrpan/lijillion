@@ -118,7 +118,8 @@ export function index(p: Prompt): Index {
       for (const text of (list[t] ?? []) as string[]) {
         const k = key(text);
         if (k && !byName.has(k)) {
-          const a = { text, tier: t, points: POINTS[t] };
+          const tier = p.headByHand ? "deep-cut" : t;
+          const a = { text, tier, points: POINTS[tier] };
           byName.set(k, a);
           add(text, a, "list");
         }
