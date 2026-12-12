@@ -1,0 +1,62 @@
+{
+ "name": "LEAGUE_SUPPORTS",
+ "source": "Riot Data Dragon v16.24.1: 43 champions tagged Support (first or second tag)",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the hand tiers of lol-champion in prompts.ts (unlisted champions are Snipes).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json"
+ ],
+ "tiers": {
+  "schooler": [
+   "Annie",
+   "Ashe",
+   "Bard",
+   "Blitzcrank",
+   "Heimerdinger",
+   "Leona",
+   "Lux",
+   "Morgana",
+   "Nami",
+   "Pyke",
+   "Senna",
+   "Sona",
+   "Soraka",
+   "Tahm Kench",
+   "Thresh"
+  ],
+  "rare": [
+   "Alistar",
+   "Amumu",
+   "Brand",
+   "Braum",
+   "Hwei",
+   "Janna",
+   "Karma",
+   "Lulu",
+   "Mel",
+   "Milio",
+   "Nautilus",
+   "Neeko",
+   "Orianna",
+   "Rakan",
+   "Seraphine",
+   "Swain",
+   "Xerath",
+   "Yuumi",
+   "Zyra"
+  ],
+  "deep-cut": [
+   "Fiddlesticks",
+   "Ivern",
+   "Maokai",
+   "Rell",
+   "Renata Glasc",
+   "Taliyah",
+   "Taric",
+   "Vel'Koz",
+   "Zilean"
+  ]
+ },
+ "aliases": {}
+}

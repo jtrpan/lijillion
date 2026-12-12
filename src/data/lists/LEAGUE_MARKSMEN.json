@@ -1,0 +1,52 @@
+{
+ "name": "LEAGUE_MARKSMEN",
+ "source": "Riot Data Dragon v16.24.1: 33 champions tagged Marksman (first or second tag)",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the hand tiers of lol-champion in prompts.ts (unlisted champions are Snipes).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json"
+ ],
+ "tiers": {
+  "schooler": [
+   "Ashe",
+   "Caitlyn",
+   "Draven",
+   "Ezreal",
+   "Jayce",
+   "Jhin",
+   "Jinx",
+   "Kai'Sa",
+   "Miss Fortune",
+   "Samira",
+   "Senna",
+   "Teemo",
+   "Twisted Fate",
+   "Vayne"
+  ],
+  "rare": [
+   "Akshan",
+   "Aphelios",
+   "Graves",
+   "Kayle",
+   "Kindred",
+   "Lucian",
+   "Sivir",
+   "Smolder",
+   "Tristana",
+   "Twitch",
+   "Varus",
+   "Xayah",
+   "Yunara",
+   "Zeri"
+  ],
+  "deep-cut": [
+   "Azir",
+   "Corki",
+   "Kalista",
+   "Kog'Maw",
+   "Quinn"
+  ]
+ },
+ "aliases": {}
+}

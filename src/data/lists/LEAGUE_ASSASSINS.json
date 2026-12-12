@@ -1,0 +1,65 @@
+{
+ "name": "LEAGUE_ASSASSINS",
+ "source": "Riot Data Dragon v16.24.1: 46 champions tagged Assassin (first or second tag)",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the hand tiers of lol-champion in prompts.ts (unlisted champions are Snipes).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json"
+ ],
+ "tiers": {
+  "schooler": [
+   "Ahri",
+   "Akali",
+   "Ekko",
+   "Evelynn",
+   "Katarina",
+   "Kayn",
+   "Kha'Zix",
+   "Lee Sin",
+   "Master Yi",
+   "Nidalee",
+   "Pyke",
+   "Rengar",
+   "Riven",
+   "Samira",
+   "Shaco",
+   "Sylas",
+   "Tryndamere",
+   "Vayne",
+   "Vi",
+   "Viego",
+   "Yasuo",
+   "Yone",
+   "Zed"
+  ],
+  "rare": [
+   "Akshan",
+   "Ambessa",
+   "Aurora",
+   "Briar",
+   "Camille",
+   "Diana",
+   "Elise",
+   "Fiora",
+   "Fizz",
+   "Irelia",
+   "Kassadin",
+   "LeBlanc",
+   "Locke",
+   "Lucian",
+   "Naafiri",
+   "Nilah",
+   "Nocturne",
+   "Pantheon",
+   "Qiyana",
+   "Talon",
+   "Tristana",
+   "Twitch"
+  ],
+  "deep-cut": [
+   "Quinn"
+  ]
+ },
+ "aliases": {}
+}

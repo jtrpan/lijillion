@@ -1,0 +1,65 @@
+{
+ "name": "LEAGUE_TANKS",
+ "source": "Riot Data Dragon v16.24.1: 46 champions tagged Tank (first or second tag)",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the hand tiers of lol-champion in prompts.ts (unlisted champions are Snipes).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json"
+ ],
+ "tiers": {
+  "schooler": [
+   "Blitzcrank",
+   "Darius",
+   "Dr. Mundo",
+   "Garen",
+   "Jarvan IV",
+   "Leona",
+   "Malphite",
+   "Wukong",
+   "Nasus",
+   "Rammus",
+   "Sett",
+   "Singed",
+   "Tahm Kench",
+   "Thresh",
+   "Volibear",
+   "Warwick",
+   "Xin Zhao"
+  ],
+  "rare": [
+   "Alistar",
+   "Amumu",
+   "Braum",
+   "Gnar",
+   "Hecarim",
+   "Nautilus",
+   "Olaf",
+   "Poppy",
+   "Renekton",
+   "Sejuani",
+   "Shen",
+   "Shyvana",
+   "Sion",
+   "Udyr",
+   "Zac"
+  ],
+  "deep-cut": [
+   "Cho'Gath",
+   "Galio",
+   "Illaoi",
+   "K'Sante",
+   "Maokai",
+   "Nunu & Willump",
+   "Ornn",
+   "Rek'Sai",
+   "Rell",
+   "Skarner",
+   "Taric",
+   "Trundle",
+   "Urgot",
+   "Yorick"
+  ]
+ },
+ "aliases": {}
+}
