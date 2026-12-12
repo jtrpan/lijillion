@@ -73,6 +73,10 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   GROUP_CONCAT queries time out: fetch flat rows and group in JS. Deep class trees need `P31/P279*`; consoles are classes.
   Classes are patchy for some things (US cities miss LA; islands miss Hawaii; Canadian TV misses Letterkenny): run
   `has.ts`-style coverage checks with 20+ answers you know before trusting a list.
+- **`shortForms: "nicknames"` must come from the source**, not just the JSON: several lists were migrated with it and
+  a rebuild silently dropped it (team and continent lists did; fixed). Set it where short forms are the normal name
+  (teams, F1 drivers, PMs, circuits by city); elsewhere famous common-word short forms go in prompts.ts listAliases.
+- **norm() turns number words into digits** ("Iz*One" → "iz 1"), drops apostrophes/dots and a leading "the/a/an".
 - **NHL stats API:** page with a secondary sort on playerId (ties repeat/skip players otherwise). It files the old
   Winnipeg Jets (1979-96) under today's Jets (franchise 35). Rosters are live: Brady Tkachuk is a Panther in 2026-27.
 - **WordNet + word frequency can't rank common nouns** ("date", "jack" come out as top fruits). Noun prompts (fruit,
@@ -125,6 +129,15 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Lake Simcoe, the Hudson, Carcassonne, Fredericton, Blue Rodeo, Network, Pokémon, Survivor, unagi, garam masala,
   blender, bender, celly, tilly): queries widened, the rest hand answers. Raptors games-played parse fixed. 424
   prompts, 8,525 hand answers, 226 lists; golden set 0/0, James test 0 failures (list-hit cap 200).
+- **2026-12-12 (night)**: coverage passes 4-6 (~4,000 known answers over ~200 prompts) and fixes at the source:
+  `nick()` in match.ts ("Alex Albon", "Ollie Bearman": short first names), NHL players ranked by fame (sitelinks ×
+  log games), full casts from fan wikis (`castOf` in wikis.mjs: GoT/LotR/HP), League nicknames (riot.mjs NICKS),
+  LCK_TEAMS from Leaguepedia, "X and the Y" film subtitles, D&D spells/monsters from every edition (Forgotten Realms
+  Wiki on top of the SRD), team lists via `teams()` in core.mjs (nicknames on, MLB's old names from its team-history API,
+  NBA/NFL moves by hand; nhl-team stays today's 32 with an old-teams trap), HSBG hero short names, distro/browser
+  suffixes stripped, HS sets by place name. An alias scan (every generated alias judged on its own prompt) found the
+  common-word guard eating famous short forms (Matthews, Harden, Zelda, CoD, Swiss): fixed with hand listAliases, not
+  by loosening the guard (Snipe-level let "Ryan" = Bobby Ryan through on team rosters). Pushed: no (~55 commits).
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
