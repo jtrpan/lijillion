@@ -8673,6 +8673,10 @@ export const PROMPTS: Prompt[] = [
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10 (TV series, genre Reality-TV)"],
     alsoValid: "TV_REALITY",
     answers: [
+      { text: "America's Got Talent", aliases: ["AGT"], tier: "rare", points: 60 },
+      { text: "Dancing with the Stars", aliases: ["DWTS"], tier: "rare", points: 60 },
+      { text: "Chopped", tier: "deep-cut", points: 85 },
+      { text: "The Circle", tier: "deep-cut", points: 85 },
       { text: "Survivor", tier: "plankton", points: 10 },
       { text: "The Bachelor", aliases: ["Bachelor"], tier: "plankton", points: 10 },
       { text: "Keeping Up with the Kardashians", aliases: ["Kardashians", "The Kardashians", "KUWTK"], tier: "plankton", points: 10 },
@@ -9926,6 +9930,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata Christmas film genre, retrieved 2026-12-12"],
     alsoValid: "MOVIES_CHRISTMAS",
     answers: [
+      { text: "Iron Man 3", tier: "deep-cut", points: 85 },
       { text: "Home Alone", tier: "plankton", points: 10 },
       { text: "Elf", tier: "plankton", points: 10 },
       { text: "Die Hard", tier: "plankton", points: 10 },
@@ -9988,8 +9993,12 @@ export const PROMPTS: Prompt[] = [
     rules: "Series IMDb lists as Comedy, or Wikidata as a sitcom (with 3,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata sitcom genre, retrieved 2026-12-12"],
     alsoValid: "TV_COMEDY",
-    listAliases: {"Always Sunny":"It's Always Sunny in Philadelphia","B99":"Brooklyn Nine-Nine","Brooklyn 99":"Brooklyn Nine-Nine"},
+    listAliases: {"Always Sunny":"It's Always Sunny in Philadelphia","B99":"Brooklyn Nine-Nine","Brooklyn 99":"Brooklyn Nine-Nine", "I Think You Should Leave": "I Think You Should Leave with Tim Robinson", "Jury Duty": "Jury Duty Presents", "Sunny": "It's Always Sunny in Philadelphia" },
     answers: [
+      { text: "Mom", tier: "deep-cut", points: 85 },
+      { text: "Corner Gas Animated", tier: "deep-cut", points: 85 },
+      { text: "Little Mosque on the Prairie", tier: "deep-cut", points: 85 },
+      { text: "Review", aliases: ["Review with Forrest MacNeil"], tier: "deep-cut", points: 85 },
       { text: "Friends", tier: "plankton", points: 10 },
       { text: "The Office", aliases: ["Office"], tier: "plankton", points: 10 },
       { text: "Seinfeld", tier: "plankton", points: 10 },
@@ -11336,7 +11345,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Series whose original network on Wikidata is Netflix (3,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata original broadcaster, retrieved 2026-12-12"],
     alsoValid: "TV_NETFLIX",
-    listAliases: {"Drive to Survive":"Formula 1: Drive to Survive"},
+    listAliases: {"Drive to Survive":"Formula 1: Drive to Survive", "La Casa de Papel": "Money Heist" },
     answers: [
       { text: "Stranger Things", tier: "plankton", points: 10 },
       { text: "Squid Game", tier: "plankton", points: 10 },
@@ -11363,6 +11372,8 @@ export const PROMPTS: Prompt[] = [
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata original broadcaster, retrieved 2026-12-12"],
     alsoValid: "TV_HBO",
     answers: [
+      { text: "Hacks", aliases: ["Peacemaker", "The Pitt", "Station Eleven", "Our Flag Means Death", "Tokyo Vice", "The Flight Attendant"], tier: "miss", points: 0, note: "A Max original: it never aired on HBO first. Off the post." },
+      { text: "Winning Time", tier: "deep-cut", points: 85 },
       { text: "Game of Thrones", aliases: ["GoT"], tier: "plankton", points: 10 },
       { text: "The Sopranos", aliases: ["Sopranos"], tier: "plankton", points: 10 },
       { text: "The Last of Us", tier: "plankton", points: 10 },
