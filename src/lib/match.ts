@@ -224,8 +224,11 @@ export function match(p: Prompt, input: string): Match {
   const sk = stemKey(input);
   const s = ix.stems.get(sk);
   if (s && (sk !== k || p.nouns || getList(p.alsoValid)?.shortForms === "nicknames")) return { kind: "hit", a: s.a, how: "stem" };
+  // An exact word of exactly one name ("Rallo" → Rallo Tubbs) beats a typo guess at some other name.
+  const pa = partial(ix, k, iw);
+  if (pa.kind === "hit") return pa;
   const f = fuzzy(ix, k, iw);
-  return f.kind === "none" ? partial(ix, k, iw) : f;
+  return f.kind === "none" ? pa : f;
 }
 
 /** Every valid (non-trap) answer, for the recap. */

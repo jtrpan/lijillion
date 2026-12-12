@@ -58,7 +58,7 @@ export function judge(p: Prompt, raw: string, { canRetry = false } = {}): Outcom
     let tier = a.tier;
     const corrected = how === "fuzzy" || how === "partial";
     if (corrected && tier !== "miss" && POINTS[tier] > POINTS[CORRECTION_CAP] && !(how === "fuzzy" && m.dist! <= 1 && m.long)) {
-      if (canRetry) return retryOutcome(p, input);
+      if (canRetry) return retryOutcome(p, input, how === "partial" ? "Full name, please!" : undefined);
       tier = CORRECTION_CAP;
     }
     const lines = tier === "miss" ? ROASTS.wrong : ROASTS[tier];

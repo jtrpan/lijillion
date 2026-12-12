@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
-import { index } from "../lib/match.ts";
+import { index, key } from "../lib/match.ts";
 import { judge, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { ShotTracker } from "./Arena.tsx";
@@ -30,6 +30,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
+  const retried = useRef("");
   // Build the answer index (≈25 ms for the 2,000-name lists on a laptop) while Matt reads, not when he shoots.
   useEffect(() => void setTimeout(() => index(prompt)), [prompt]);
   const send = (o: Outcome) => {
@@ -44,8 +45,12 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
     send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
   });
   const shoot = () => {
-    const o = judge(prompt, text, { canRetry: keepShooting || !hint });
-    if (o.retry) return setHint(`${o.message} Fix it and shoot again.`);
+    // After "check your spelling", the same text again counts (capped at a Snipe) instead of asking forever.
+    const o = judge(prompt, text, { canRetry: keepShooting ? key(text) !== retried.current : !hint });
+    if (o.retry) {
+      retried.current = key(text);
+      return setHint(keepShooting ? `${o.message} Fix it, or shoot it again as is for a Snipe.` : o.message);
+    }
     if (o.tier === "miss" && keepShooting) {
       lastMiss.current = o;
       setText("");
