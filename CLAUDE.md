@@ -113,7 +113,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   apex-legend (Apex wiki), f1-nickname (chat). Then yg-artist, t1-player (Liquipedia; Rekkles = Michigan),
   valorant-agent, lck-team, and alex-banned (real, from chat; replaced its placeholder). 98 prompts.
   Placeholders are now kept out of every game (PLAYABLE in daily.ts) so made-up "facts" never reach Matt.
-  Headless screenshots: Chrome over CDP (no extension needed). DMON: only aggregate counts used; it's private
+  Headless screenshots: Chrome over CDP (no extension needed). DMON: only aggregate counts used; it is private
   (2026 messages get personal), don't mine it further without James.
 - **2026-12-10 → 12-12**: Rebuilt the answer engine (match.ts: same-first-letter typos, unique winner, common-word
   guards, "Which one?" for ambiguous partials, correction cap at Snipe; old engine had 3.9% false rejects, 2.0% false
