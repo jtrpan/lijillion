@@ -2,7 +2,7 @@
  "name": "MOVIES_PIXAR",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 40 Pixar films (Wikidata production company Pixar Q127552) with 6,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 1353071 / 434619 / 112171. 1 less-known one-word titles that are common words or first names were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 1353071 / 434619 / 112171. 0 one-word titles that are common words or first names with < 50,000 votes were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP272%20wd%3AQ127552.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -44,6 +44,7 @@
    "Lightyear",
    "Toy Story 5",
    "Hoppers",
+   "Planes",
    "Elio",
    "Jack-Jack Attack",
    "Mike's New Car",

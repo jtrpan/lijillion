@@ -110,19 +110,21 @@ function uniqueAliases(entries) {
 }
 /**
  * After byQuantile: a one-word title that's a common word or first name ("Karen", "House", "The Glass") stays only if
- * it's famous (Wrister). Otherwise typing any ordinary word would score: Krillion's "James method" with real titles.
+ * it's famous: a Wrister, or 50,000+ IMDb votes (Network, Roma, Bolt, Sing). Otherwise typing any ordinary word would
+ * score: Krillion's "James method" with real titles.
  */
-function capCommon(result) {
-  const t = result.tiers;
+const FAMOUS = 50000;
+function capCommon(result, entries) {
+  const t = result.tiers, votes = new Map(entries.map((e) => [key(e.name), e.score]));
   let dropped = 0;
   for (const tier of ["rare", "deep-cut"]) {
-    const keep = (t[tier] ?? []).filter((n) => !isCommonWord(key(n))); // "Angel-A" is "angela" too
+    const keep = (t[tier] ?? []).filter((n) => !isCommonWord(key(n)) || votes.get(key(n)) >= FAMOUS); // "Angel-A" is "angela" too
     dropped += (t[tier]?.length ?? 0) - keep.length;
     t[tier] = keep;
   }
   const names = new Set(Object.values(t).flat().map(key));
   result.aliases = Object.fromEntries(Object.entries(result.aliases ?? {}).filter(([, full]) => names.has(key(full))));
-  result.method += ` ${dropped} less-known one-word titles that are common words or first names were left out.`;
+  result.method += ` ${dropped} one-word titles that are common words or first names with < ${FAMOUS.toLocaleString("en")} votes were left out.`;
   return result;
 }
 
@@ -134,14 +136,14 @@ const films = (what, keep, cuts = { plankton: 0, schooler: 0.08, rare: 0.35 }, c
   if (keep.length === 0) keep = await keep(); // a genre() filter loads its Wikidata ids first
   const entries = imdbEntries((await imdbTitles()).filter((r) => FILM.includes(r.type) && r.votes >= FILM_FLOOR && keep(r)));
   return { source: `IMDb non-commercial datasets (title.basics + title.ratings): ${entries.length} ${what} with ${FILM_FLOOR.toLocaleString("en")}+ votes; familiarity = IMDb votes`,
-    ...(cap ? capCommon : (r) => r)(byQuantile(entries, { cuts })) };
+    ...(cap ? (r) => capCommon(r, entries) : (r) => r)(byQuantile(entries, { cuts })) };
 };
 /** A TV list: IMDb series and miniseries with `floor`+ votes that pass `keep`, ranked by votes. */
 const shows = (what, keep, floor = 4000, cap = true) => async () => {
   if (keep.length === 0) keep = await keep();
   const entries = imdbEntries((await imdbTitles()).filter((r) => /^tv(Series|MiniSeries)$/.test(r.type) && r.votes >= floor && keep(r)));
   return { source: `IMDb non-commercial datasets (title.basics + title.ratings): ${entries.length} ${what} with ${floor.toLocaleString("en")}+ votes; familiarity = IMDb votes`,
-    ...(cap ? capCommon : (r) => r)(byQuantile(entries, { cuts: { plankton: 0, schooler: 0.08, rare: 0.35 } })) };
+    ...(cap ? (r) => capCommon(r, entries) : (r) => r)(byQuantile(entries, { cuts: { plankton: 0, schooler: 0.08, rare: 0.35 } })) };
 };
 /**
  * IMDb's data file keeps only the first 3 genres in alphabetical order, so late-alphabet genres (Sport, Sci-Fi, War)
@@ -205,7 +207,7 @@ export default {
     const entries = imdbEntries(rows);
     return {
       source: `IMDb non-commercial datasets (title.basics + title.ratings): ${entries.length} films (movie, TV movie, direct-to-video) with ${FILM_FLOOR.toLocaleString("en")}+ votes; familiarity = IMDb votes`,
-      ...capCommon(byQuantile(entries, { cuts: { plankton: 0, schooler: 0.08, rare: 0.35 } })),
+      ...capCommon(byQuantile(entries, { cuts: { plankton: 0, schooler: 0.08, rare: 0.35 } }), entries),
     };
   },
 };

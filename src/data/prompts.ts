@@ -8069,6 +8069,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any film with 6,000+ votes on IMDb.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10"],
     alsoValid: "MOVIES",
+    listAliases: { F1: "F1: The Movie" },
     answers: [
       { text: "Titanic", tier: "plankton", points: 10 },
       { text: "Avatar", tier: "plankton", points: 10 },
@@ -8164,6 +8165,7 @@ export const PROMPTS: Prompt[] = [
     hint: "If IMDb calls it a sport film, it counts.",
     sources: ["IMDb non-commercial datasets, retrieved 2026-12-10 (genre Sport)"],
     alsoValid: "MOVIES_SPORT",
+    listAliases: { F1: "F1: The Movie" },
     answers: [
       { text: "Rocky", tier: "plankton", points: 10 },
       { text: "Happy Gilmore", tier: "plankton", points: 10 },
