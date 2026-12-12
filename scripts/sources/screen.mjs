@@ -152,6 +152,11 @@ const genre = (g, wd) => async () => {
   return (r) => r.genres.includes(g) || ids.has(r.id);
 };
 const years = (a, b) => (r) => r.year >= a && r.year <= b;
+/** Only titles Wikidata puts in `where` (binding ?f), e.g. made by Pixar. */
+const only = (where) => async () => {
+  const ids = new Set((await sparql(`SELECT DISTINCT ?i WHERE { ${where} ?f wdt:P345 ?i }`)).map((r) => r.i));
+  return (r) => ids.has(r.id);
+};
 
 export default {
   MOVIES_HORROR: films("horror films (IMDb genre Horror, or Wikidata horror film Q200092)", genre("Horror", "Q200092")),
@@ -160,10 +165,15 @@ export default {
   MOVIES_SCIFI: films("sci-fi films (IMDb genre Sci-Fi, or Wikidata science fiction film Q471839)", genre("Sci-Fi", "Q471839")),
   MOVIES_SPORT: films("sports films (IMDb genre Sport, or Wikidata sport film Q1339864)", genre("Sport", "Q1339864")),
   MOVIES_WAR: films("war films (IMDb genre War, or Wikidata war film Q369747)", genre("War", "Q369747")),
+  MOVIES_CHRISTMAS: films("Christmas films (Wikidata Christmas film Q28026639)", only("?f wdt:P136/wdt:P279* wd:Q28026639."), { plankton: 0, schooler: 0.15, rare: 0.5 }),
+  MOVIES_SUPERHERO: films("superhero films (Wikidata superhero film Q1535153)", only("?f wdt:P136/wdt:P279* wd:Q1535153."), { plankton: 0, schooler: 0.15, rare: 0.5 }),
+  MOVIES_PIXAR: films("Pixar films (Wikidata production company Pixar Q127552)", only("?f wdt:P272 wd:Q127552."), { plankton: 0, schooler: 0.35, rare: 0.7 }),
   MOVIES_80S: films("films released 1980-1989", years(1980, 1989)),
   MOVIES_90S: films("films released 1990-1999", years(1990, 1999)),
   MOVIES_2000S: films("films released 2000-2009", years(2000, 2009)),
   TV_SHOWS: shows("TV series", (_r) => true, 8000),
+  TV_COMEDY: shows("comedy series (IMDb genre Comedy, or Wikidata sitcom Q170238)", genre("Comedy", "Q170238"), 3000),
+  TV_ANIME: shows("anime series (Wikidata anime television series Q63952888, or IMDb Animation from a Wikidata anime)", only("{ ?f wdt:P31 wd:Q63952888 } UNION { ?f wdt:P136 wd:Q1107 }"), 2000),
   TV_CARTOONS: shows("animated TV series (IMDb genre Animation)", genre("Animation")),
   TV_REALITY: shows("reality TV series (IMDb genre Reality-TV, or Wikidata reality television Q182415)", genre("Reality-TV", "Q182415"), 1500),
   async MOVIES() {

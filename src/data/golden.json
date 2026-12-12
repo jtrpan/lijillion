@@ -3970,5 +3970,353 @@
       "Jerry Rice",
       "Gretzky"
     ]
+  },
+  "pokemon-fairy": {
+    "accept": [
+      "Jigglypuff",
+      "Sylveon",
+      "Klefki",
+      "Clefairy"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charmander"
+    ]
+  },
+  "pokemon-steel": {
+    "accept": [
+      "Lucario",
+      "Steelix",
+      "Bronzor",
+      "Magnemite"
+    ],
+    "reject": [
+      "Onix",
+      "Pikachu"
+    ]
+  },
+  "pokemon-ice": {
+    "accept": [
+      "Articuno",
+      "Lapras",
+      "Delibird",
+      "Glaceon"
+    ],
+    "reject": [
+      "Squirtle",
+      "Pikachu"
+    ]
+  },
+  "pokemon-rock": {
+    "accept": [
+      "Onix",
+      "Geodude",
+      "Sudowoodo",
+      "Aerodactyl"
+    ],
+    "reject": [
+      "Steelix",
+      "Pikachu"
+    ]
+  },
+  "pokemon-ground": {
+    "accept": [
+      "Diglett",
+      "Cubone",
+      "Stunfisk",
+      "Onix",
+      "Garchomp"
+    ],
+    "reject": [
+      "Wiglett",
+      "Pikachu"
+    ]
+  },
+  "pokemon-fighting": {
+    "accept": [
+      "Machamp",
+      "Lucario",
+      "Sirfetchd",
+      "Hitmonlee"
+    ],
+    "reject": [
+      "Farfetch'd",
+      "Pikachu"
+    ]
+  },
+  "pokemon-poison": {
+    "accept": [
+      "Gengar",
+      "Bulbasaur",
+      "Garbodor",
+      "Ekans"
+    ],
+    "reject": [
+      "Charmander",
+      "Pikachu"
+    ]
+  },
+  "pokemon-dark": {
+    "accept": [
+      "Umbreon",
+      "Absol",
+      "Spiritomb",
+      "Tyranitar"
+    ],
+    "reject": [
+      "Espeon",
+      "Pikachu"
+    ]
+  },
+  "pokemon-normal": {
+    "accept": [
+      "Eevee",
+      "Snorlax",
+      "Smeargle",
+      "Meowth"
+    ],
+    "reject": [
+      "Pikachu",
+      "Gengar"
+    ]
+  },
+  "pokemon-flying": {
+    "accept": [
+      "Charizard",
+      "Pidgey",
+      "Hawlucha",
+      "Gyarados",
+      "Dragonite"
+    ],
+    "reject": [
+      "Pikachu",
+      "Bulbasaur"
+    ]
+  },
+  "hsbg-elemental": {
+    "accept": [
+      "Sellemental",
+      "Wildfire Elemental",
+      "Lieutenant Garr"
+    ],
+    "reject": [
+      "Roadboar",
+      "Ragnaros"
+    ]
+  },
+  "hsbg-dragon": {
+    "accept": [
+      "Tarecgosa",
+      "Blue Whelp",
+      "Vaelastrasz"
+    ],
+    "reject": [
+      "Sellemental",
+      "Deathwing"
+    ]
+  },
+  "hsbg-quilboar": {
+    "accept": [
+      "Roadboar",
+      "Charlga",
+      "Captain Flat Tusk"
+    ],
+    "reject": [
+      "Sellemental",
+      "Pig"
+    ]
+  },
+  "movie-christmas": {
+    "accept": [
+      "Home Alone",
+      "Elf",
+      "Die Hard",
+      "Love Actually",
+      "Klaus",
+      "Rare Exports",
+      "The Santa Clause"
+    ],
+    "reject": [
+      "Halloween",
+      "Titanic",
+      "Christmas"
+    ]
+  },
+  "movie-superhero": {
+    "accept": [
+      "The Dark Knight",
+      "Avengers",
+      "Iron Man",
+      "Logan",
+      "Mystery Men",
+      "Deadpool",
+      "Batman"
+    ],
+    "reject": [
+      "Titanic",
+      "Star Wars",
+      "Toy Story"
+    ]
+  },
+  "movie-pixar": {
+    "accept": [
+      "Toy Story",
+      "Up",
+      "Wall-E",
+      "Monsters Inc",
+      "Turning Red",
+      "Coco"
+    ],
+    "reject": [
+      "Shrek",
+      "Frozen",
+      "Despicable Me",
+      "Zootopia"
+    ]
+  },
+  "tv-comedy": {
+    "accept": [
+      "Friends",
+      "The Office",
+      "Cheers",
+      "Family Guy",
+      "Arrested Development",
+      "Letterkenny",
+      "Corner Gas",
+      "B99"
+    ],
+    "reject": [
+      "Breaking Bad",
+      "Game of Thrones",
+      "The Wire"
+    ]
+  },
+  "tv-anime": {
+    "accept": [
+      "Naruto",
+      "DBZ",
+      "One Piece",
+      "JJK",
+      "JoJo",
+      "Doraemon",
+      "Pokemon",
+      "Haikyu"
+    ],
+    "reject": [
+      "Spirited Away",
+      "Avatar: The Last Airbender",
+      "SpongeBob"
+    ]
+  },
+  "planet": {
+    "accept": [
+      "Earth",
+      "Mars",
+      "Neptune",
+      "Uranus",
+      "Mercury"
+    ],
+    "reject": [
+      "Pluto",
+      "Sun",
+      "Moon",
+      "Ceres"
+    ]
+  },
+  "zodiac-sign": {
+    "accept": [
+      "Leo",
+      "Scorpio",
+      "Capricorn",
+      "Sagittarius"
+    ],
+    "reject": [
+      "Ophiuchus",
+      "Dragon",
+      "Rat"
+    ]
+  },
+  "chess-piece": {
+    "accept": [
+      "King",
+      "Horse",
+      "Castle",
+      "Rook",
+      "Pawn"
+    ],
+    "reject": [
+      "Checker",
+      "Ace"
+    ]
+  },
+  "rainbow-colour": {
+    "accept": [
+      "Red",
+      "Purple",
+      "Indigo",
+      "Orange"
+    ],
+    "reject": [
+      "Pink",
+      "Black",
+      "White",
+      "Brown"
+    ]
+  },
+  "continent": {
+    "accept": [
+      "Asia",
+      "Oceania",
+      "Antarctica",
+      "North America"
+    ],
+    "reject": [
+      "America",
+      "Canada",
+      "Greenland"
+    ]
+  },
+  "poker-hand": {
+    "accept": [
+      "Full house",
+      "Two pair",
+      "Quads",
+      "Royal flush",
+      "Straight"
+    ],
+    "reject": [
+      "Blackjack",
+      "Ace",
+      "Bluff"
+    ]
+  },
+  "greek-letter": {
+    "accept": [
+      "Sigma",
+      "Pi",
+      "Omicron",
+      "Omega",
+      "Xi"
+    ],
+    "reject": [
+      "Zed",
+      "Aleph"
+    ]
+  },
+  "nhl-original-six": {
+    "accept": [
+      "Habs",
+      "Leafs",
+      "Blackhawks",
+      "Red Wings",
+      "Bruins",
+      "Rangers"
+    ],
+    "reject": [
+      "Sens",
+      "Penguins",
+      "Maroons",
+      "Islanders"
+    ]
   }
 }

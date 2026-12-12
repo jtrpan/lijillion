@@ -38,4 +38,8 @@ export default {
   HSBG_MURLOCS: tribe("MURLOC", "Murlocs"),
   HSBG_PIRATES: tribe("PIRATE", "Pirates"),
   HSBG_UNDEAD: tribe("UNDEAD", "Undead"),
+  HSBG_ELEMENTALS: tribe("ELEMENTAL", "Elementals"),
+  HSBG_DRAGONS: tribe("DRAGON", "Dragons"),
+  HSBG_NAGAS: tribe("NAGA", "Naga"),
+  HSBG_QUILBOAR: tribe("QUILBOAR", "Quilboar"),
 };
