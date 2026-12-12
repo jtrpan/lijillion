@@ -256,12 +256,13 @@ export default {
     EUROPE: "Albania,Andorra,Austria,Belarus,Belgium,Bosnia and Herzegovina,Bulgaria,Croatia,Cyprus,Czech Republic=Czechia,Denmark,Estonia,Finland,France,Germany,Greece,Hungary,Iceland,Republic of Ireland=Ireland,Italy,Latvia,Liechtenstein,Lithuania,Luxembourg,Malta,Moldova,Monaco,Montenegro,Netherlands,North Macedonia,Norway,Poland,Portugal,Romania,Russia,San Marino,Serbia,Slovakia,Slovenia,Spain,Sweden,Switzerland,Ukraine,United Kingdom,Turkey,Georgia (country)=Georgia,Armenia,Azerbaijan,Kazakhstan,England,Scotland,Wales,Northern Ireland",
     SOUTH_AMERICA: "Argentina,Bolivia,Brazil,Chile,Colombia,Ecuador,Guyana,Paraguay,Peru,Suriname,Uruguay,Venezuela",
   }).map(([continent, csv]) => [`COUNTRIES_${continent}`, async () => {
-    const ALT = { Czechia: ["Czech Republic"], "Ivory Coast": ["Côte d'Ivoire"], "DR Congo": ["Democratic Republic of the Congo", "Congo-Kinshasa"],
+    const ALT = { Czechia: ["Czech Republic"], "Ivory Coast": ["Côte d'Ivoire"], "DR Congo": ["Democratic Republic of the Congo", "Congo-Kinshasa", "DRC"], "Central African Republic": ["CAR"],
       "Republic of the Congo": ["Congo", "Congo-Brazzaville"], Eswatini: ["Swaziland"], Myanmar: ["Burma"], "Timor-Leste": ["East Timor"], "Cape Verde": ["Cabo Verde"],
       "North Macedonia": ["Macedonia"], "United Kingdom": ["UK", "Great Britain", "Britain"], "United Arab Emirates": ["UAE"], Turkey: ["Türkiye"],
       "South Korea": ["Korea"], Netherlands: ["Holland"], Gambia: ["The Gambia"], "São Tomé and Príncipe": ["Sao Tome and Principe", "São Tomé"] };
     const list = csv.split(",").map((x) => { const [title, name = title] = x.split("="); return { title, name, aliases: ALT[name] ?? [] }; });
-    return [`${continent.replace("_", " ").toLowerCase()}: UN members (+ transcontinental), ranked by Wikipedia views`, await tiered(list)];
+    const { aliases, ...tiers } = await tiered(list); // "Chad", "Jordan", "Georgia": common words that must still count
+    return { source: `${continent.replace("_", " ").toLowerCase()}: UN members (+ transcontinental), ranked by Wikipedia views`, tiers, aliases, shortForms: "nicknames" };
   }])),
   async CANADA_PROVINCES() {
     return ["the 13 provinces & territories, ranked by Wikipedia views", await tiered(named(["Ontario", "Quebec", "British Columbia", "Alberta", "Manitoba", "Saskatchewan",
