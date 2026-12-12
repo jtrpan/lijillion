@@ -20,12 +20,20 @@ async function members(host, cats, depth, seen = new Set()) {
   return pages;
 }
 
-const wiki = (host, cats, { depth = 0, drop } = {}) => async () => {
-  const names = [...await members(host, cats, depth)]
+const label = (host, cats, depth) => `${host.replace(/^https:\/\/|\/w$/g, "")}: ${cats.map((c) => `Category:${c}`).join(", ")}${depth ? " (and subcategories)" : ""}`;
+async function cast(host, cats, { depth = 0, drop } = {}) {
+  return [...await members(host, cats, depth)]
     .filter((t) => !/^(Portal|List of|Template)|\//.test(t)) // portals, lists, subpages
     .map(noParen)
-    .filter((n) => !isCommonWord(n) && !drop?.test(n)); // "Animal", "Character": category pages that aren't characters
-  return [`${host.replace("https://", "")}: ${cats.map((c) => `Category:${c}`).join(", ")}${depth ? " (and subcategories)" : ""}`, flat("deep-cut", names)];
+    .filter((n) => !isCommonWord(n) && !drop?.test(n)) // "Animal", "Character": category pages that aren't characters
+    .filter((n) => !/'s? (father|mother|parents|son|daughter|wife|husband|brother|sister|grand\w+|uncle|aunt|cousin|family|friend|bodyguard|servant|guard|owl|wand)$/i.test(n)); // unnamed
+}
+const wiki = (host, cats, opts = {}) => async () => [label(host, cats, opts.depth), flat("deep-cut", await cast(host, cats, opts))];
+/** For wd()'s `more`: a fan wiki's full cast added under a Wikidata list (whose sitelinks still rank the famous head). */
+export const castOf = (...wikis) => async () => {
+  const entries = [];
+  for (const [host, cats, opts = {}] of wikis) for (const name of await cast(host, cats, opts)) entries.push({ name, score: 0, aliases: [] });
+  return { entries, source: wikis.map(([host, cats, opts = {}]) => label(host, cats, opts.depth)).join(" + ") };
 };
 
 export default {

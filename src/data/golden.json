@@ -5851,12 +5851,12 @@
       "Voldemort",
       "Hagrid",
       "Dobby",
-      "Peeves"
+      "Peeves",
+      "Merlin"
     ],
     "reject": [
       "Gandalf",
-      "Frodo",
-      "Merlin"
+      "Frodo"
     ]
   },
   "canadian-musician": {
