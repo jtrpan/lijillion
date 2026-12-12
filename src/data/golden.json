@@ -4697,5 +4697,314 @@
       "Tom Brady",
       "Messi"
     ]
+  },
+  "canadiens-player": {
+    "accept": [
+      "Carey Price",
+      "Rocket Richard",
+      "Caufield",
+      "Suzuki",
+      "Koivu",
+      "Patrick Roy",
+      "Dryden",
+      "Vezina"
+    ],
+    "reject": [
+      "Gretzky",
+      "Alfredsson",
+      "Crosby"
+    ]
+  },
+  "oilers-player": {
+    "accept": [
+      "Gretzky",
+      "McDavid",
+      "Draisaitl",
+      "Messier",
+      "Taylor Hall",
+      "Semenko"
+    ],
+    "reject": [
+      "Crosby",
+      "Ovechkin",
+      "Alfredsson"
+    ]
+  },
+  "canucks-player": {
+    "accept": [
+      "Sedin",
+      "Henrik Sedin",
+      "Daniel Sedin",
+      "Bure",
+      "Luongo",
+      "Quinn Hughes",
+      "Odjick",
+      "Naslund"
+    ],
+    "reject": [
+      "Gretzky",
+      "Crosby",
+      "Alfredsson"
+    ]
+  },
+  "flames-player": {
+    "accept": [
+      "Iginla",
+      "Kiprusoff",
+      "Lanny McDonald",
+      "Gaudreau",
+      "Makarov"
+    ],
+    "reject": [
+      "Gretzky",
+      "Crosby",
+      "Alfredsson"
+    ]
+  },
+  "movie-disney": {
+    "accept": [
+      "Frozen",
+      "The Lion King",
+      "Aladdin",
+      "Moana",
+      "Snow White",
+      "Bambi",
+      "101 Dalmatians",
+      "The Black Cauldron"
+    ],
+    "reject": [
+      "Toy Story",
+      "Shrek",
+      "Up"
+    ]
+  },
+  "movie-dreamworks": {
+    "accept": [
+      "Shrek",
+      "Madagascar",
+      "Kung Fu Panda",
+      "Trolls",
+      "Spirit",
+      "Antz"
+    ],
+    "reject": [
+      "Toy Story",
+      "Frozen",
+      "Moana"
+    ]
+  },
+  "movie-ghibli": {
+    "accept": [
+      "Spirited Away",
+      "Totoro",
+      "Howl's Moving Castle",
+      "Nausicaa",
+      "Arrietty",
+      "Ocean Waves",
+      "Ponyo"
+    ],
+    "reject": [
+      "Your Name",
+      "Akira",
+      "Frozen"
+    ]
+  },
+  "movie-mcu": {
+    "accept": [
+      "Iron Man",
+      "Avengers",
+      "Endgame",
+      "Black Panther",
+      "Shang-Chi",
+      "The Incredible Hulk",
+      "Thor"
+    ],
+    "reject": [
+      "Logan",
+      "The Dark Knight",
+      "Superman"
+    ]
+  },
+  "movie-nolan": {
+    "accept": [
+      "The Dark Knight",
+      "Inception",
+      "Interstellar",
+      "Oppenheimer",
+      "The Prestige",
+      "Memento",
+      "Following",
+      "Tenet"
+    ],
+    "reject": [
+      "Avatar",
+      "Titanic",
+      "Jaws"
+    ]
+  },
+  "tv-netflix": {
+    "accept": [
+      "Stranger Things",
+      "Squid Game",
+      "Wednesday",
+      "The Witcher",
+      "Lilyhammer",
+      "Drive to Survive",
+      "Arcane"
+    ],
+    "reject": [
+      "Breaking Bad",
+      "The Office",
+      "Friends"
+    ]
+  },
+  "tv-hbo": {
+    "accept": [
+      "Game of Thrones",
+      "GoT",
+      "Sopranos",
+      "The Last of Us",
+      "Euphoria",
+      "Oz",
+      "Succession"
+    ],
+    "reject": [
+      "Breaking Bad",
+      "Stranger Things",
+      "Friends"
+    ]
+  },
+  "nintendo-game": {
+    "accept": [
+      "Super Mario Bros.",
+      "Mario Kart 8",
+      "BOTW",
+      "Smash",
+      "Animal Crossing",
+      "Mother 3",
+      "EarthBound"
+    ],
+    "reject": [
+      "Halo",
+      "Fortnite",
+      "God of War"
+    ]
+  },
+  "valve-game": {
+    "accept": [
+      "Half-Life",
+      "Portal 2",
+      "CS",
+      "CSGO",
+      "CS2",
+      "TF2",
+      "Dota 2",
+      "Deadlock",
+      "Ricochet"
+    ],
+    "reject": [
+      "Steam",
+      "Fortnite",
+      "League of Legends"
+    ]
+  },
+  "video-game": {
+    "accept": [
+      "Minecraft",
+      "Fortnite",
+      "Tetris",
+      "GTA 5",
+      "League of Legends",
+      "E.T.",
+      "Halo"
+    ],
+    "reject": [
+      "Monopoly",
+      "Chess",
+      "Netflix"
+    ]
+  },
+  "language": {
+    "accept": [
+      "English",
+      "French",
+      "Mandarin",
+      "Cantonese",
+      "Cree",
+      "Latin",
+      "Klingon",
+      "Inuktitut"
+    ],
+    "reject": [
+      "Elvish",
+      "Canadian",
+      "American"
+    ]
+  },
+  "airline": {
+    "accept": [
+      "Air Canada",
+      "WestJet",
+      "Porter",
+      "Delta",
+      "United",
+      "Flair",
+      "Canada 3000",
+      "Lufthansa"
+    ],
+    "reject": [
+      "Boeing",
+      "Airbus",
+      "Pearson"
+    ]
+  },
+  "canada-capital": {
+    "accept": [
+      "Toronto",
+      "Quebec City",
+      "Victoria",
+      "Iqaluit",
+      "Whitehorse",
+      "St. John's"
+    ],
+    "reject": [
+      "Ottawa",
+      "Vancouver",
+      "Calgary",
+      "Montreal",
+      "Saint John"
+    ]
+  },
+  "bond-movie": {
+    "accept": [
+      "GoldenEye",
+      "Skyfall",
+      "License to Kill",
+      "Octopussy",
+      "OHMSS",
+      "Dr. No"
+    ],
+    "reject": [
+      "Mission: Impossible",
+      "Kingsman",
+      "Bond"
+    ]
+  },
+  "cod-game": {
+    "accept": [
+      "BO2",
+      "MW2",
+      "Black Ops",
+      "Cold War",
+      "Warzone",
+      "CoD 4",
+      "Big Red One",
+      "World at War"
+    ],
+    "reject": [
+      "Battlefield",
+      "Halo",
+      "Medal of Honor"
+    ]
   }
 }

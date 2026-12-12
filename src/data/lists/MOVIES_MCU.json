@@ -1,0 +1,79 @@
+{
+ "name": "MOVIES_MCU",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 39 Marvel Cinematic Universe films (Wikidata part of the series / universe Q642878) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 65%, Bar Down after. Score at the cuts: 1596778 / 960877 / 513679.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%7B%20%3Ff%20wdt%3AP179%20wd%3AQ642878%20%7D%20UNION%20%7B%20%3Ff%20wdt%3AP1434%20wd%3AQ642878%20%7D%20UNION%20%7B%20%3Ff%20wdt%3AP361%20wd%3AQ642878%20%7D%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "The Avengers",
+   "Avengers: Endgame",
+   "Avengers: Infinity War",
+   "Guardians of the Galaxy",
+   "Iron Man",
+   "Spider-Man: No Way Home",
+   "Avengers: Age of Ultron",
+   "Captain America: The Winter Soldier",
+   "Captain America: The First Avenger",
+   "Thor",
+   "Iron Man 3",
+   "Iron Man 2"
+  ],
+  "rare": [
+   "Captain America: Civil War",
+   "Black Panther",
+   "Thor: Ragnarok",
+   "Doctor Strange",
+   "Guardians of the Galaxy: Vol. 2",
+   "Spider-Man: Homecoming",
+   "Ant-Man",
+   "Thor: The Dark World",
+   "Spider-Man: Far from Home",
+   "Captain Marvel",
+   "Deadpool & Wolverine",
+   "The Incredible Hulk",
+   "Doctor Strange in the Multiverse of Madness"
+  ],
+  "deep-cut": [
+   "Ant-Man and the Wasp",
+   "Shang-Chi and the Legend of the Ten Rings",
+   "Guardians of the Galaxy Vol. 3",
+   "Black Widow",
+   "Thor: Love and Thunder",
+   "Eternals",
+   "Spider-Man: Brand New Day",
+   "Black Panther: Wakanda Forever",
+   "Thunderbolts*",
+   "The Fantastic Four: First Steps",
+   "Ant-Man and the Wasp: Quantumania",
+   "Captain America: Brave New World",
+   "The Marvels",
+   "Werewolf by Night"
+  ]
+ },
+ "aliases": {
+  "Endgame": "Avengers: Endgame",
+  "Infinity War": "Avengers: Infinity War",
+  "Spider-Man": "Spider-Man: No Way Home",
+  "No Way Home": "Spider-Man: No Way Home",
+  "Age of Ultron": "Avengers: Age of Ultron",
+  "Captain America": "Captain America: The Winter Soldier",
+  "The Winter Soldier": "Captain America: The Winter Soldier",
+  "The First Avenger": "Captain America: The First Avenger",
+  "Civil War": "Captain America: Civil War",
+  "Ragnarok": "Thor: Ragnarok",
+  "The Dark World": "Thor: The Dark World",
+  "Far from Home": "Spider-Man: Far from Home",
+  "Love and Thunder": "Thor: Love and Thunder",
+  "Brand New Day": "Spider-Man: Brand New Day",
+  "Wakanda Forever": "Black Panther: Wakanda Forever",
+  "The Fantastic Four": "The Fantastic Four: First Steps",
+  "First Steps": "The Fantastic Four: First Steps",
+  "Quantumania": "Ant-Man and the Wasp: Quantumania",
+  "Brave New World": "Captain America: Brave New World"
+ }
+}

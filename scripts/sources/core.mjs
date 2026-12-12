@@ -1,6 +1,11 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
 import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
 
+/** Every player in an NHL franchise's history (NHL stats API franchise id), by games played for it. */
+const franchise = (id, label) => async () => {
+  const all = await nhl(`franchiseId=${id} and gameTypeId=2`);
+  return [`NHL stats API: all ${all.length} ${label} players, by games played for the team (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+};
 // NHL's own stats API: every skater and/or goalie matching a cayenne filter, by regular-season games played.
 async function nhl(filter, kinds = ["skater", "goalie"]) {
   const out = [];
@@ -46,6 +51,10 @@ export default {
     const all = await nhl("franchiseId=5 and gameTypeId=2");
     return [`NHL stats API: all ${all.length} Maple Leafs players, by games played for Toronto (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
   },
+  CANADIENS_PLAYERS: franchise(1, "Canadiens"),
+  OILERS_PLAYERS: franchise(25, "Oilers"),
+  CANUCKS_PLAYERS: franchise(20, "Canucks"),
+  FLAMES_PLAYERS: franchise(21, "Flames (Atlanta and Calgary)"),
   async NHL_GOALIES() {
     const all = await nhl("gameTypeId=2", ["goalie"]);
     return [`NHL stats API: all ${all.length} NHL goalies, by regular-season games played (500+ = Wrister, 100+ = Snipe)`, byGames(all, 500, 100)];

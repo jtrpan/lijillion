@@ -129,18 +129,19 @@ function capCommon(result) {
 const FILM_FLOOR = 6000;
 const FILM = ["movie", "tvMovie", "video"];
 /** A films list: IMDb films with FILM_FLOOR+ votes that pass `keep`, ranked by votes. */
-const films = (what, keep, cuts = { plankton: 0, schooler: 0.08, rare: 0.35 }) => async () => {
+// cap: drop less-known common-word titles (big lists only: a studio's or director's list is small and hand-checkable).
+const films = (what, keep, cuts = { plankton: 0, schooler: 0.08, rare: 0.35 }, cap = true) => async () => {
   if (keep.length === 0) keep = await keep(); // a genre() filter loads its Wikidata ids first
   const entries = imdbEntries((await imdbTitles()).filter((r) => FILM.includes(r.type) && r.votes >= FILM_FLOOR && keep(r)));
   return { source: `IMDb non-commercial datasets (title.basics + title.ratings): ${entries.length} ${what} with ${FILM_FLOOR.toLocaleString("en")}+ votes; familiarity = IMDb votes`,
-    ...capCommon(byQuantile(entries, { cuts })) };
+    ...(cap ? capCommon : (r) => r)(byQuantile(entries, { cuts })) };
 };
 /** A TV list: IMDb series and miniseries with `floor`+ votes that pass `keep`, ranked by votes. */
-const shows = (what, keep, floor = 4000) => async () => {
+const shows = (what, keep, floor = 4000, cap = true) => async () => {
   if (keep.length === 0) keep = await keep();
   const entries = imdbEntries((await imdbTitles()).filter((r) => /^tv(Series|MiniSeries)$/.test(r.type) && r.votes >= floor && keep(r)));
   return { source: `IMDb non-commercial datasets (title.basics + title.ratings): ${entries.length} ${what} with ${floor.toLocaleString("en")}+ votes; familiarity = IMDb votes`,
-    ...capCommon(byQuantile(entries, { cuts: { plankton: 0, schooler: 0.08, rare: 0.35 } })) };
+    ...(cap ? capCommon : (r) => r)(byQuantile(entries, { cuts: { plankton: 0, schooler: 0.08, rare: 0.35 } })) };
 };
 /**
  * IMDb's data file keeps only the first 3 genres in alphabetical order, so late-alphabet genres (Sport, Sci-Fi, War)
@@ -152,10 +153,10 @@ const genre = (g, wd) => async () => {
   return (r) => r.genres.includes(g) || ids.has(r.id);
 };
 const years = (a, b) => (r) => r.year >= a && r.year <= b;
-/** Only titles Wikidata puts in `where` (binding ?f), e.g. made by Pixar. */
-const only = (where) => async () => {
+/** Only titles Wikidata puts in `where` (binding ?f), e.g. made by Pixar, that also pass `and`. */
+const only = (where, and = () => true) => async () => {
   const ids = new Set((await sparql(`SELECT DISTINCT ?i WHERE { ${where} ?f wdt:P345 ?i }`)).map((r) => r.i));
-  return (r) => ids.has(r.id);
+  return (r) => ids.has(r.id) && and(r);
 };
 
 export default {
@@ -168,12 +169,21 @@ export default {
   MOVIES_CHRISTMAS: films("Christmas films (Wikidata Christmas film Q28026639)", only("?f wdt:P136/wdt:P279* wd:Q28026639."), { plankton: 0, schooler: 0.15, rare: 0.5 }),
   MOVIES_SUPERHERO: films("superhero films (Wikidata superhero film Q1535153)", only("?f wdt:P136/wdt:P279* wd:Q1535153."), { plankton: 0, schooler: 0.15, rare: 0.5 }),
   MOVIES_PIXAR: films("Pixar films (Wikidata production company Pixar Q127552)", only("?f wdt:P272 wd:Q127552."), { plankton: 0, schooler: 0.35, rare: 0.7 }),
+  MOVIES_DISNEY: films("Disney animated films (Wikidata production company Walt Disney Animation Studios / Pictures / Productions / Company, not Pixar; IMDb genre Animation)",
+    only("?f wdt:P272 ?c. VALUES ?c { wd:Q1047410 wd:Q191224 wd:Q7414 wd:Q122950077 } FILTER NOT EXISTS { ?f wdt:P272 wd:Q127552 }", (r) => r.genres.includes("Animation")),
+    { plankton: 0, schooler: 0.3, rare: 0.65 }, false),
+  MOVIES_DREAMWORKS: films("DreamWorks Animation films (Wikidata production company Q500088)", only("?f wdt:P272 wd:Q500088."), { plankton: 0, schooler: 0.3, rare: 0.65 }, false),
+  MOVIES_GHIBLI: films("Studio Ghibli films (Wikidata production company Q182950)", only("?f wdt:P272 wd:Q182950."), { plankton: 0, schooler: 0.3, rare: 0.65 }, false),
+  MOVIES_MCU: films("Marvel Cinematic Universe films (Wikidata part of the series / universe Q642878)", only("{ ?f wdt:P179 wd:Q642878 } UNION { ?f wdt:P1434 wd:Q642878 } UNION { ?f wdt:P361 wd:Q642878 }"), { plankton: 0, schooler: 0.3, rare: 0.65 }, false),
+  MOVIES_NOLAN: films("films directed by Christopher Nolan (Wikidata P57 Q25191)", only("?f wdt:P57 wd:Q25191."), { plankton: 0, schooler: 0.4, rare: 0.75 }, false),
   MOVIES_80S: films("films released 1980-1989", years(1980, 1989)),
   MOVIES_90S: films("films released 1990-1999", years(1990, 1999)),
   MOVIES_2000S: films("films released 2000-2009", years(2000, 2009)),
   TV_SHOWS: shows("TV series", (_r) => true, 8000),
   TV_COMEDY: shows("comedy series (IMDb genre Comedy, or Wikidata sitcom Q170238)", genre("Comedy", "Q170238"), 3000),
   TV_ANIME: shows("anime series (Wikidata anime television series Q63952888, or IMDb Animation from a Wikidata anime)", only("{ ?f wdt:P31 wd:Q63952888 } UNION { ?f wdt:P136 wd:Q1107 }"), 2000),
+  TV_NETFLIX: shows("Netflix original series (Wikidata original broadcaster Netflix Q907311)", only("?f wdt:P449 wd:Q907311."), 3000),
+  TV_HBO: shows("HBO series (Wikidata original broadcaster HBO Q23633)", only("?f wdt:P449 wd:Q23633."), 3000, false),
   TV_CARTOONS: shows("animated TV series (IMDb genre Animation)", genre("Animation")),
   TV_REALITY: shows("reality TV series (IMDb genre Reality-TV, or Wikidata reality television Q182415)", genre("Reality-TV", "Q182415"), 1500),
   async MOVIES() {
