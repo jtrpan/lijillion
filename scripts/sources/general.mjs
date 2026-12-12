@@ -39,12 +39,14 @@ export default {
     "{ ?item wdt:P31 wd:Q110295396 } UNION { ?item wdt:P279/wdt:P279?/wdt:P279? wd:Q34379 }", { min: 12, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   SPORTS: wd("sports (instances of sport Q349 / type of sport Q31629)", "{ ?item wdt:P31 wd:Q349 } UNION { ?item wdt:P31 wd:Q31629 }",
     { min: 15, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
-  BOARD_GAMES: wd("board games (Q131436)", "?item wdt:P31 wd:Q131436.", { min: 6, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  // Carcassonne, Dixit and Hive are filed as "tabletop game", Shogi as "chess variant", Reversi as "game on cell board".
+  BOARD_GAMES: wd("board games (instances of board game Q131436, tabletop game Q3244175, abstract strategy game Q573573, chess variant Q299191 or game on cell board Q18703581) with 3+ sitelinks",
+    "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 3, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   CONSOLES: wd("video game consoles (instance or subclass of home Q17589470 / handheld Q941818 console, or console model Q56682555/Q115187350)",
     "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 }", { min: 5, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   GREEK_GODS: wd("Greek deities (Q22989102 and subclasses)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   NORSE_GODS: wd("Norse deities (Q16513881 / Æsir Q170358)", "{ ?item wdt:P31/wdt:P279* wd:Q16513881 } UNION { ?item wdt:P31 wd:Q170358 }", { min: 5, cuts: { plankton: 0, schooler: 0.2, rare: 0.5 } }),
-  WEB_BROWSERS: wd("web browsers (Q6368)", "?item wdt:P31 wd:Q6368.", { min: 6, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  WEB_BROWSERS: wd("web browsers (Q6368 and subclasses) with 4+ sitelinks", "?item wdt:P31/wdt:P279* wd:Q6368.", { min: 4, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   SOCIAL_APPS: wd("social networking services (Q3220391) and social media (Q202833)", "{ ?item wdt:P31 wd:Q3220391 } UNION { ?item wdt:P31 wd:Q202833 }", { min: 8, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   RIVERS: wd("rivers (Q4022) with 20+ sitelinks", "?item wdt:P31 wd:Q4022.", { min: 20, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false }),
   MOUNTAINS: wd("mountains (Q8502) with 15+ sitelinks", "?item wdt:P31 wd:Q8502.", { min: 15, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: /^Mount /}),
@@ -91,7 +93,7 @@ export default {
     // Row: {{sortname|First|Last}} || pos || from || yrs || years || G || ...
     const all = t.split("\n").filter((l) => l.includes("{{sortname|")).map((l) => {
       const [, first, last] = l.match(/\{\{sortname\|([^|}]+)\|([^|}]+)/);
-      return { name: `${first} ${last}`.trim(), gp: Number(l.split("||")[5].replace(/[^\d]/g, "")) };
+      return { name: `${first} ${last}`.trim(), gp: Number(l.replace(/\{\{sortname[^}]*\}\}/, "").split("||")[5].replace(/[^\d]/g, "")) }; // "{{sortname|Ron|Harper Jr.||Harper, Ron Jr.}}" has its own ||
     }).sort((a, b) => b.gp - a.gp);
     return [`Wikipedia: List of Toronto Raptors players (all ${all.length}, by games played for Toronto: 300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
   },

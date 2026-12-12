@@ -123,18 +123,9 @@ export default {
     return ["Wikipedia: List of culinary herbs and spices", await tiered(out)];
   },
   async OVERWATCH_HEROES() {
-    const nav = between(await wikitext("Template:Overwatch"), "group2 = [[Characters", "group3 = Maps");
-    const fromNav = bullets(nav);
-    const article = between(await wikitext("Characters of the Overwatch franchise"), "==Characters==", "==Notes==");
-    let role = "";
-    const fromArticle = [];
-    for (const l of article.split("\n")) {
-      const m = l.match(/^(={3,5})\s*(.+?)\s*={3,5}\s*$/);
-      if (!m) continue;
-      if (m[1].length === 3) role = m[2];
-      else if (/hero/i.test(role)) fromArticle.push({ title: `${m[2]} (Overwatch)`, name: m[2] });
-    }
-    return ["Wikipedia: Characters of the Overwatch franchise + its navbox", await tiered([...fromNav, ...fromArticle])];
+    // The game's own wiki. Ranking comes from the hand tiers (overwatch-hero is headByHand).
+    const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");
+    return ["Overwatch Wiki (overwatch.fandom.com): Category:Heroes", flat("deep-cut", heroes)];
   },
   async TWITCH_STREAMERS() {
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
@@ -156,10 +147,12 @@ export default {
   },
   // ── sports ──
   async NHL_TEAMS() {
-    return ["Wikipedia: Category:National Hockey League teams", await tiered(withAliases((await category("National Hockey League teams")).filter((t) => t.title !== "Arizona Coyotes"), lastWords))];
+    const names = (await get("https://api-web.nhle.com/v1/standings/now")).standings.map((t) => t.teamName.default);
+    return ["NHL API (api-web.nhle.com/v1/standings/now): the 32 current teams, ranked by Wikipedia views", await tiered(withAliases(named(names), lastWords))];
   },
   async MLB_TEAMS() {
-    return ["Wikipedia: Category:Major League Baseball teams", await tiered(withAliases(await category("Major League Baseball teams"), lastWords))];
+    const names = (await get("https://statsapi.mlb.com/api/v1/teams?sportId=1")).teams.map((t) => t.name);
+    return ["MLB Stats API (statsapi.mlb.com/api/v1/teams?sportId=1): the 30 current teams, ranked by Wikipedia views", await tiered(withAliases(named(names), lastWords))];
   },
   async NBA_TEAMS() {
     return ["the 30 NBA teams, ranked by Wikipedia views", await tiered(withAliases(named(["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
@@ -251,8 +244,12 @@ export default {
   },
   // ── tech, games, food ──
   async LINUX_DISTROS() {
-    const d = (await category("Linux distributions")).filter((x) => !/^(Comparison|List) of|^Linux distribution$/.test(x.title));
-    return ["Wikipedia: Category:Linux distributions", await tiered(d)];
+    // DistroWatch's Linux-only search, every status, sorted by its page-hit ranking (purpose-built popularity).
+    // Its names are short ("Mint", "Arch"): the "X Linux" / "Linux X" forms people type are aliases.
+    const h = await get("https://distrowatch.com/search.php?ostype=Linux&category=All&origin=All&basedon=All&notbasedon=None&desktop=All&architecture=All&package=All&rolling=All&isosize=All&netinstall=All&language=All&defaultinit=All&status=All", { text: true });
+    const names = [...h.matchAll(/<b>\d+\. <a href="[^"]+">([^<]+)<\/a>/g)].map((m) => clean(m[1]));
+    const entries = names.map((name) => ({ name, aliases: /linux/i.test(name) ? [] : [`${name} Linux`, `Linux ${name}`] }));
+    return [`DistroWatch: all ${names.length} Linux distributions (search.php, every status), by its page-hit ranking`, ranked(entries, { schooler: 40, rare: 150 })];
   },
   async KPOP_GIRL_GROUPS() {
     return ["Wikipedia: Category:South Korean girl groups", await tiered((await category("South Korean girl groups")).filter((g) => !g.title.startsWith("List of")))];
