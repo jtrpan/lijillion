@@ -14728,9 +14728,54 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "discord-name",
+    category: "Friend Group",
+    prompt: "Name a Discord name from Lijiang Tower",
+    hint: "People or bots. Old names count too.",
+    rules: "Names that posted in the Lijiang Tower server, plus the boys' older display names.",
+    sources: ["Lijiang Tower export: messages per name (SwolePtrl 87,049, Deleted User 23,061, Vintagetanker 10,720, ProfPancakess 7,254, Trissin 6,314, 1v1 Champion 4,671, Avrae 4,294, The Person 3,524...); older names from the game-show decks"],
+    answers: [
+      { text: "SwolePtrl", aliases: ["Swole Ptrl", "SwolePatrol", "Swole Patrol"], tier: "plankton", points: 10,
+        note: "Alex. 87,049 messages. Empty netter." },
+      { text: "The Person", tier: "plankton", points: 10,
+        note: "You." },
+      { text: "Trissin", tier: "plankton", points: 10 },
+      { text: "Vintagetanker", aliases: ["Vintage tanker", "Vintage"], tier: "schooler", points: 30 },
+      { text: "ProfPancakess", aliases: ["ProfPancakes", "Prof Pancakes"], tier: "schooler", points: 30 },
+      { text: "1v1 Champion", aliases: ["1v1Champion", "1v1 Champ"], tier: "schooler", points: 30 },
+      { text: "King Vonathon III", aliases: ["King Vonathon"], tier: "rare", points: 60 },
+      { text: "SpacePlanet", aliases: ["Space Planet"], tier: "rare", points: 60 },
+      { text: "Avrae", tier: "rare", points: 60,
+        note: "The D&D dice bot. 4,294 messages, more than you." },
+      { text: "Pokétwo", aliases: ["Poketwo", "Poke two"], tier: "rare", points: 60 },
+      { text: "Rythm", aliases: ["Rhythm"], tier: "rare", points: 60 },
+      { text: "Feedersen", tier: "rare", points: 60 },
+      { text: "Jamie", tier: "rare", points: 60 },
+      { text: "Spiky_Dude", aliases: ["Spiky Dude"], tier: "rare", points: 60 },
+      { text: "half&half", aliases: ["half and half"], tier: "deep-cut", points: 85 },
+      { text: "easternwhitepine", aliases: ["eastern white pine"], tier: "deep-cut", points: 85 },
+      { text: "Festive BroThePro", aliases: ["BroThePro"], tier: "deep-cut", points: 85 },
+      { text: "IzayoiRabbit", aliases: ["Izayoi Rabbit"], tier: "deep-cut", points: 85 },
+      { text: "waffleskek", aliases: ["waffles kek"], tier: "deep-cut", points: 85 },
+      { text: "Sif", tier: "deep-cut", points: 85 },
+      { text: "Tatsu", tier: "deep-cut", points: 85 },
+      { text: "Jockie Music", aliases: ["Jockie"], tier: "deep-cut", points: 85 },
+      { text: "Yuki", tier: "deep-cut", points: 85 },
+      { text: "Trissin Bot", tier: "deep-cut", points: 85 },
+      { text: "COPIUM", tier: "deep-cut", points: 85,
+        note: "Yours, on the game-show decks. Bar down." },
+      { text: "chaewon husband", tier: "deep-cut", points: 85 },
+      { text: "T.B.D.", aliases: ["TBD"], tier: "deep-cut", points: 85 },
+      { text: "Baker", tier: "deep-cut", points: 85 },
+      { text: "Deleted User", tier: "one-in-a-krillion", points: 100,
+        funFact: "The second-biggest poster in the server's history, with 23,061 messages. Only Alex (87,049) posted more." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
-  // These are playable with made-up example answers. Swap in the real inside
-  // jokes, then delete the `placeholder: true` line from each one.
+  // Hidden from every game while `placeholder: true` is set (the answers below are
+  // made up). Swap in the real inside jokes, then delete that line to turn one on.
   {
     id: "placeholder-dish",
     placeholder: true, // TODO: James to fill in
