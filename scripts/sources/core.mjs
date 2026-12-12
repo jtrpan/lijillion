@@ -311,7 +311,10 @@ export default {
   },
   async HEARTHSTONE_SETS() {
     const e = await category("Expansions", "https://hearthstone.wiki.gg");
-    return ["hearthstone.wiki.gg Category:Expansions", flat("rare", e.map((x) => x.name).filter((n) => n !== "Expansion"))];
+    const names = e.map((x) => x.name).filter((n) => n !== "Expansion");
+    // Players use the place: "Mean Streets of Gadgetzan" → Gadgetzan, "Showdown in the Badlands" → Badlands.
+    const aliases = Object.fromEntries(names.map((n) => [n.replace(/^.* (of|in|to|at) (the )?/, ""), n]).filter(([a, n]) => a !== n));
+    return { source: "hearthstone.wiki.gg Category:Expansions", tiers: flat("rare", names), aliases };
   },
   async JAPANESE_DISHES() {
     const NOT_JAPANESE = new Set(["Pan", "Ice cream", "Pizza", "Monosodium glutamate"]);

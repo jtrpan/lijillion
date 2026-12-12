@@ -1,8 +1,11 @@
 {
  "name": "HEARTHSTONE_SETS",
  "source": "hearthstone.wiki.gg Category:Expansions",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://hearthstone.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExpansions&cmlimit=500&cmnamespace=0"
+ ],
  "tiers": {
   "rare": [],
   "deep-cut": [
@@ -42,5 +45,25 @@
    "Whizbang's Workshop"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Outland": "Ashes of Outland",
+  "Dragons": "Descent of Dragons",
+  "Legends": "Festival of Legends",
+  "Barrens": "Forged in the Barrens",
+  "Alterac Valley": "Fractured in Alterac Valley",
+  "Un'Goro": "The Lost City of Un'Goro",
+  "Frozen Throne": "Knights of the Frozen Throne",
+  "Darkmoon Faire": "Madness at the Darkmoon Faire",
+  "Lich King": "March of the Lich King",
+  "Gadgetzan": "Mean Streets of Gadgetzan",
+  "Castle Nathria": "Murder at Castle Nathria",
+  "Paradise": "Perils in Paradise",
+  "Black Empire": "Reign of the Black Empire",
+  "Shadows": "Rise of Shadows",
+  "Uldum": "Saviors of Uldum",
+  "Badlands": "Showdown in the Badlands",
+  "Stormwind": "United in Stormwind",
+  "Sunken City": "Voyage to the Sunken City",
+  "Old Gods": "Whispers of the Old Gods"
+ }
 }
