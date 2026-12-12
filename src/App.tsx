@@ -37,7 +37,7 @@ export default function App() {
 
   const playUnlimited = () => {
     setLivePoints(0);
-    setView({ name: "play", run: { mode: "unlimited", key: "unlimited", label: "Unlimited", prompts: pickSeven(Math.random), outcomes: [] } });
+    setView({ name: "play", run: { mode: "unlimited", key: "unlimited", label: "Practice", prompts: pickSeven(Math.random), outcomes: [] } });
   };
 
   const progress = (run: Run) => (outcomes: Outcome[]) => {
@@ -48,7 +48,7 @@ export default function App() {
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
   const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : view.name === "party" ? 200 : 0;
-  const badge = run ? (run.mode === "daily" ? `${run.label} · Daily` : "Unlimited · practice") : view.name === "party" ? "Shootout" : undefined;
+  const badge = run ? (run.mode === "daily" ? `${run.label} · Daily` : "Practice") : view.name === "party" ? "Shootout" : undefined;
 
   return (
     <div className="relative isolate min-h-dvh">

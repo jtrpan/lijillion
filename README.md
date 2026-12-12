@@ -173,7 +173,7 @@ public/sw.js               tiny offline cache (+ manifest and icons for Add to H
 ## Modes
 
 - **Daily Game**: one per day. You can't replay it the same day, and refreshing mid-prompt counts as a Miss, so a reload isn't a pause button. Half-finished games resume where you left off. The Archive lists every past game, and unplayed ones can still be played.
-- **Unlimited**: practice with 7 random prompts, replayable forever. It never touches the daily streak.
+- **Practice**: 7 random prompts, replayable forever. It never touches the daily streak.
 - **Shootout**: pass-and-play for 2–6 people on one device. Everyone gets the same prompt and takes turns naming a new answer in 15 seconds. Repeat an answer, give a wrong one, or run out of time and the goalie makes the save. Points are kept across rounds.
 - **Trophy Case**: lifetime stats from daily games: games, average, best, streaks, every shot by goal type, and every Michigan you've found.
 

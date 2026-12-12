@@ -73,7 +73,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
 
       <div className="grid grid-cols-2 gap-2">
         <button className={BTN_GHOST} onClick={onUnlimited}>
-          ♾️ Unlimited <span className="text-xs font-normal opacity-70">practice</span>
+          ♾️ Practice
         </button>
         <button className={BTN_GHOST} onClick={onArchive}>
           🗓️ Archive
@@ -93,7 +93,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
           <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>
           <li>Rarer answer = prettier goal = more points. Perfect game: 700.</li>
           <li>Each prompt has one secret answer that scores The Michigan.</li>
-          <li>Unlimited is practice. Play forever, streak stays safe.</li>
+          <li>Practice: play forever, your streak stays safe.</li>
           <li>Shootout: pass the phone. Repeat an answer, say a wrong one or run out of time and the goalie stops you.</li>
         </ul>
         <p className="mt-4 font-black">The goal ladder (worst to best)</p>

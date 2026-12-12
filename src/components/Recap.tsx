@@ -38,7 +38,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
       {pts >= 351 && <Celebrate count={pts >= 450 ? 90 : 40} hats horn={pts >= 450} />}
       <section className={`${CARD} space-y-3 text-center`}>
         <p className="text-sm tracking-widest text-ink/60 uppercase">
-          {daily ? `${run.label} · Daily Game` : "Unlimited (practice)"}
+          {daily ? `${run.label} · Daily Game` : "Practice"}
         </p>
         <Puck className="mx-auto w-28 animate-bob drop-shadow-[0_0_16px_rgba(227,24,55,.55)]" />
         <h2 className="glow-text text-4xl font-black sm:text-5xl">{rank.title}</h2>
@@ -111,7 +111,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
 
       <div className="grid gap-2 sm:grid-cols-2">
         <button className={BTN_PRIMARY} onClick={onUnlimited}>
-          {daily ? "♾️ Play Unlimited" : "♾️ Play again"}
+          {daily ? "♾️ Practice" : "♾️ Play again"}
         </button>
         <button className={BTN_GHOST} onClick={onHome}>
           {daily ? "🌙 Come back tomorrow" : "Home"}

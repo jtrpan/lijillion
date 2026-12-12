@@ -47,6 +47,11 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - Rarity (Krillion's method, reverse-engineered: it ranks by IMDb votes / Goodreads / Linguabase familiarity, then
   calibrates with player data). We use games played / IMDb votes / Wikidata sitelinks (Wikipedia page views are 429'd).
   The data never assigns Plankton; Plankton answers are hand-picked in prompts.ts.
+- **Krillion's tier sizes** (docs/KRILLION_RESEARCH.md): ~3 Plankton, 0-2 Spin-o-rama, then Wristers ≈ 3.1·n^0.26 and
+  Snipes ≈ 1.7·n^0.56 (5 and 8 when n ≤ 50), the rest Bar Down. build-data cuts every list to this (`krillionShape`).
+  Where a list's own order is poor (sitelinks for common nouns, ID order, recent page hits) the prompt sets
+  `headByHand: true`: the list only says what counts (all Bar Down) and every tier above is a hand answer.
+  lol-champion's tiers and the friend-group prompts are James's: don't re-tier them.
 
 ## Gotchas
 - Tests run TS natively in Node: import with `.ts` extensions, erasable syntax only (no enums/namespaces).
@@ -57,6 +62,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   not permitted" listing the project root / scripts/, while files stamped with com.apple.macl (e.g. src/) still work.
   Fix: give the claude binary Full Disk Access, or move the project out of ~/Documents (e.g. ~/Developer).
 
+- **Fan wikis:** their MediaWiki APIs work from scripts (`api(host, …)` in lib.mjs; fandom hosts are bare, Wikipedia
+  and Wiktionary need `/w`), but web-fetch agents get 402/403 from fandom, Bulbapedia and UESP. `scripts/sources/wikis.mjs`
+  builds full casts from wiki categories. Don't spoof browser headers to get past a bot block.
+- **Wikidata coverage:** check every class list with 30+ answers everyone knows before trusting it. Found so far:
+  Pomeranian is a "dog variety", Carcassonne a "tabletop game", the Hudson a subclass of river, Dutch not a "modern
+  language", lakes needed < 35 sitelinks for Lake Simcoe. People lists rank by sitelinks among those whose description
+  says the role first (`role:` in general.mjs), else George VI is a top tennis player.
 - **Wikidata:** many people now have only a `mul` label (Kevin Durant): `wikidata()`/`LABEL` in lib.mjs fall back to it.
   GROUP_CONCAT queries time out: fetch flat rows and group in JS. Deep class trees need `P31/P279*`; consoles are classes.
   Classes are patchy for some things (US cities miss LA; islands miss Hawaii; Canadian TV misses Letterkenny): run
