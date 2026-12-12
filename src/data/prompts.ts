@@ -2384,6 +2384,8 @@ export const PROMPTS: Prompt[] = [
     hint: "Any edition, any class.",
     alsoValid: "DND_SPELLS",
     answers: [
+      { text: "Hex", tier: "rare", points: 60 },
+      { text: "Hunter's Mark", tier: "rare", points: 60 },
       { text: "Fireball", tier: "plankton", points: 10 },
       { text: "Magic Missile", tier: "plankton", points: 10 },
       { text: "Cure Wounds", tier: "plankton", points: 10 },
