@@ -1134,7 +1134,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name an Ottawa Senators player (1992 to now)",
     sources: ["every modern Senator, from Wikipedia's all-time player list"],
     alsoValid: "SENATORS_PLAYERS",
-    listAliases: {"Storm":"Erik Brannstrom","Brannstorm":"Erik Brannstrom","Kasty":"Mark Kastelic","Soggy":"Mads Sogaard","DCat":"Alex DeBrincat","Hamburglar":"Andrew Hammond"},
+    listAliases: {"Storm":"Erik Brannstrom","Brannstorm":"Erik Brannstrom","Kasty":"Mark Kastelic","Soggy":"Mads Sogaard","DCat":"Alex DeBrincat","Hamburglar":"Andrew Hammond", "Norris": "Josh Norris", "Alfie": "Daniel Alfredsson", "EK65": "Erik Karlsson", "EK": "Erik Karlsson" },
     answers: [
       { text: "Brady Tkachuk", aliases: ["Tkachuk", "Brady"], tier: "plankton", points: 10 },
       { text: "Tim Stützle", aliases: ["Stutzle", "Stuetzle", "Stutz"], tier: "plankton", points: 10 },
@@ -9607,6 +9607,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Yes, the enemy. Anyone who played for the Leafs.",
     sources: ["Wikidata: people who played for the Toronto Maple Leafs, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "LEAFS_PLAYERS",
+    listAliases: { "Domi": "Tie Domi", "Cujo": "Curtis Joseph", "Freddie Andersen": "Frederik Andersen", "JVR": "James van Riemsdyk", "Mo Rielly": "Morgan Rielly", "Willy": "William Nylander" },
     answers: [
       { text: "Auston Matthews", aliases: ["Matthews"], tier: "plankton", points: 10 },
       { text: "Mitch Marner", aliases: ["Mitchell Marner", "Marner"], tier: "plankton", points: 10 },
@@ -9625,6 +9626,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played net in the NHL.",
     sources: ["Wikidata: NHL goaltenders, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "NHL_GOALIES",
+    listAliases: { "Flower": "Marc-Andre Fleury", "MAF": "Marc-Andre Fleury", "King Henrik": "Henrik Lundqvist", "Vasy": "Andrei Vasilevskiy", "The Dominator": "Dominik Hasek", "Cujo": "Curtis Joseph", "Marty": "Martin Brodeur", "Saint Patrick": "Patrick Roy", "Bobrovsky": "Sergei Bobrovsky", "Bob": "Sergei Bobrovsky", "Shesty": "Igor Shesterkin", "Helle": "Connor Hellebuyck", "Lu": "Roberto Luongo" },
     answers: [
       { text: "Patrick Roy", aliases: ["Roy"], tier: "plankton", points: 10 },
       { text: "Martin Brodeur", aliases: ["Brodeur", "Marty Brodeur"], tier: "plankton", points: 10 },
@@ -11116,6 +11118,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played an NHL regular-season game.",
     sources: ["NHL stats API (api.nhle.com), every skater and goalie, retrieved 2026-12-12"],
     alsoValid: "NHL_PLAYERS",
+    listAliases: { "Pasta": "David Pastrnak", "Vasy": "Andrei Vasilevskiy", "Hossa": "Marian Hossa", "EK65": "Erik Karlsson", "Sid": "Sidney Crosby", "Gretz": "Wayne Gretzky", "Mario": "Mario Lemieux", "Mr. Hockey": "Gordie Howe", "Super Mario": "Mario Lemieux", "The Rocket": "Maurice Richard", "Rocket Richard": "Maurice Richard", "Golden Brett": "Brett Hull", "The Golden Jet": "Bobby Hull", "Mess": "Mark Messier", "The Moose": "Mark Messier", "Bread Man": "Artemi Panarin", "Breadman": "Artemi Panarin", "Flower": "Marc-Andre Fleury", "MAF": "Marc-Andre Fleury", "King Henrik": "Henrik Lundqvist", "The Dominator": "Dominik Hasek", "The Finnish Flash": "Teemu Selanne", "Sid the Kid": "Sidney Crosby", "Ovi": "Alex Ovechkin", "The Great 8": "Alex Ovechkin", "Geno": "Evgeni Malkin", "Kuch": "Nikita Kucherov", "Mackinnon": "Nathan MacKinnon", "Mac": "Nathan MacKinnon" },
     answers: [
       { text: "Wayne Gretzky", aliases: ["Gretzky", "The Great One"], tier: "plankton", points: 10 },
       { text: "Sidney Crosby", aliases: ["Crosby", "Sid the Kid"], tier: "plankton", points: 10 },
@@ -11134,6 +11137,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Habs.",
     sources: ["NHL stats API (api.nhle.com): every Canadiens player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "CANADIENS_PLAYERS",
+    listAliases: { "Weber": "Shea Weber", "The Rocket": "Maurice Richard", "Rocket": "Maurice Richard", "Le Gros Bill": "Jean Beliveau", "Flower": "Guy Lafleur", "Patty": "Max Pacioretty" },
     answers: [
       { text: "Carey Price", aliases: ["Price"], tier: "plankton", points: 10 },
       { text: "Maurice Richard", aliases: ["Rocket Richard", "The Rocket", "Rocket"], tier: "plankton", points: 10 },
@@ -11152,6 +11156,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Oilers in the NHL.",
     sources: ["NHL stats API (api.nhle.com): every Oilers player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "OILERS_PLAYERS",
+    listAliases: { "RNH": "Ryan Nugent-Hopkins", "Nuge": "Ryan Nugent-Hopkins", "Leon": "Leon Draisaitl", "Gretz": "Wayne Gretzky", "The Great One": "Wayne Gretzky" },
     answers: [
       { text: "Wayne Gretzky", aliases: ["Gretzky", "The Great One"], tier: "plankton", points: 10 },
       { text: "Connor McDavid", aliases: ["McDavid"], tier: "plankton", points: 10 },
@@ -11170,7 +11175,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone who played for the Canucks.",
     sources: ["NHL stats API (api.nhle.com): every Canucks player, by games for the team, retrieved 2026-12-12"],
     alsoValid: "CANUCKS_PLAYERS",
-    listAliases: {"Sedin":"Henrik Sedin"},
+    listAliases: {"Sedin":"Henrik Sedin", "Petey": "Elias Pettersson", "Hughes": "Quinn Hughes", "Bertuzzi": "Todd Bertuzzi", "The Russian Rocket": "Pavel Bure", "Bure": "Pavel Bure", "Lu": "Roberto Luongo" },
     answers: [
       { text: "Henrik Sedin", aliases: ["Henrik"], tier: "plankton", points: 10 },
       { text: "Daniel Sedin", tier: "plankton", points: 10 },
