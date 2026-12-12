@@ -1,26 +1,55 @@
 {
  "name": "T1_MID",
- "source": "Leaguepedia: every Mid player in T1/SKT pro games, by games played",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "source": "Leaguepedia Cargo: ScoreboardPlayers (games) + TournamentPlayers (rosters) for T1 / SK Telecom T1 / SK Telecom T1 1 / SK Telecom T1 2 / SK Telecom T1 K / SK Telecom T1 S, role Mid; PlayerRedirects + Players for old handles and real names. Score = games played (+1 per tournament roster).",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 60%, Bar Down after. Score at the cuts: 1868 / 26 / 10.",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers%3DSP&fields=SP.Link%2CCOUNT%28*%29%3DN&group_by=SP.Link&where=SP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29+AND+SP.Role%3D%27Mid%27",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=500&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.AllName%2CPR.OverviewPage&where=PR.AllName+IN+%28%27Clozer%27%2C%27Easyhoon%27%2C%27Faker%27%2C%27Gori%27%2C%27Guti+%28Moon+Jeong-hwan%29%27%2C%27MighTiLy%27%2C%27Mireu%27%2C%27Pirean%27%2C%27Poby%27%2C%27Scout%27%2C%27SuNo%27%2C%27Ezhoon%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Players%3DP&fields=P.OverviewPage%2CP.ID%2CP.Name&where=P.OverviewPage+IN+%28%27Clozer%27%2C%27Easyhoon%27%2C%27Faker%27%2C%27Gori%27%2C%27Guti+%28Moon+Jeong-hwan%29%27%2C%27MighTiLy%27%2C%27Mireu%27%2C%27Pirean%27%2C%27Poby%27%2C%27Scout%27%2C%27SuNo%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.OverviewPage%2CPR.ID&where=PR.OverviewPage+IN+%28%27Clozer%27%2C%27Easyhoon%27%2C%27Faker%27%2C%27Gori%27%2C%27Guti+%28Moon+Jeong-hwan%29%27%2C%27MighTiLy%27%2C%27Mireu%27%2C%27Pirean%27%2C%27Poby%27%2C%27Scout%27%2C%27SuNo%27%29"
+ ],
  "tiers": {
   "schooler": [
-   "Faker"
+   "Faker",
+   "Easyhoon",
+   "Clozer"
   ],
   "rare": [
-   "Easyhoon"
+   "SuNo",
+   "Poby",
+   "Pirean",
+   "Guti"
   ],
   "deep-cut": [
-   "Clozer",
-   "Poby",
-   "SuNo",
-   "Pirean",
-   "Guti",
    "MighTiLy",
    "Mireu",
    "Scout",
    "Gori"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "LEElS": "Faker",
+  "S LEE": "Faker",
+  "Lee Sang-hyeok": "Faker",
+  "Easy": "Easyhoon",
+  "Eazyhoon": "Easyhoon",
+  "Ezhoon": "Easyhoon",
+  "Lee Ji-hoon": "Easyhoon",
+  "Claire": "Clozer",
+  "Closer": "Clozer",
+  "Lee Ju-hyeon": "Clozer",
+  "An Sun-ho": "SuNo",
+  "Yoon Sung-won": "Poby",
+  "Choi Jun-sik": "Pirean",
+  "Winthor": "Guti",
+  "Moon Jeong-hwan": "Guti",
+  "An Jeong-uk": "MighTiLy",
+  "Mir": "Mireu",
+  "Jeong Jo-bin": "Mireu",
+  "Lee Ye-chan": "Scout",
+  "Kim Tae-woo": "Gori"
+ }
 }

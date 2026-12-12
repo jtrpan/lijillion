@@ -1,29 +1,61 @@
 {
  "name": "T1_TOP",
- "source": "Leaguepedia: every Top player in T1/SKT pro games, by games played",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "source": "Leaguepedia Cargo: ScoreboardPlayers (games) + TournamentPlayers (rosters) for T1 / SK Telecom T1 / SK Telecom T1 1 / SK Telecom T1 2 / SK Telecom T1 K / SK Telecom T1 S, role Top; PlayerRedirects + Players for old handles and real names. Score = games played (+1 per tournament roster).",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 60%, Bar Down after. Score at the cuts: 518 / 153 / 84.",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers%3DSP&fields=SP.Link%2CCOUNT%28*%29%3DN&group_by=SP.Link&where=SP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29+AND+SP.Role%3D%27Top%27",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=500&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.AllName%2CPR.OverviewPage&where=PR.AllName+IN+%28%27Canna%27%2C%27Doran+%28Choi+Hyeon-jun%29%27%2C%27Duke+%28Lee+Ho-seong%29%27%2C%27Haetae%27%2C%27Huni%27%2C%27Impact%27%2C%27Khan%27%2C%27MaRin%27%2C%27Profit%27%2C%27Reapered%27%2C%27Roach%27%2C%27Thal%27%2C%27Untara%27%2C%27Zeus%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Players%3DP&fields=P.OverviewPage%2CP.ID%2CP.Name&where=P.OverviewPage+IN+%28%27Canna%27%2C%27Doran+%28Choi+Hyeon-jun%29%27%2C%27Duke+%28Lee+Ho-seong%29%27%2C%27Haetae%27%2C%27Huni%27%2C%27Impact%27%2C%27Khan%27%2C%27MaRin%27%2C%27Profit%27%2C%27Reapered%27%2C%27Roach%27%2C%27Thal%27%2C%27Untara%27%2C%27Zeus%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.OverviewPage%2CPR.ID&where=PR.OverviewPage+IN+%28%27Canna%27%2C%27Doran+%28Choi+Hyeon-jun%29%27%2C%27Duke+%28Lee+Ho-seong%29%27%2C%27Haetae%27%2C%27Huni%27%2C%27Impact%27%2C%27Khan%27%2C%27MaRin%27%2C%27Profit%27%2C%27Reapered%27%2C%27Roach%27%2C%27Thal%27%2C%27Untara%27%2C%27Zeus%27%29"
+ ],
  "tiers": {
   "schooler": [
    "Zeus",
    "Doran",
    "Canna",
-   "MaRin",
-   "Khan",
-   "Duke",
-   "Impact"
+   "MaRin"
   ],
   "rare": [
-   "Huni",
-   "Thal",
-   "Untara",
-   "Reapered"
+   "Khan",
+   "Duke",
+   "Impact",
+   "Huni"
   ],
   "deep-cut": [
+   "Thal",
+   "Untara",
+   "Reapered",
    "Haetae",
    "Profit",
    "Roach"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "CHOI": "Zeus",
+  "W CHOI": "Zeus",
+  "Wooje": "Zeus",
+  "Choi Woo-je": "Zeus",
+  "Choi Hyeon-jun": "Doran",
+  "Kim Chang-dong": "Canna",
+  "Jang Gyeong-hwan": "MaRin",
+  "Hanlabong": "Khan",
+  "Kim Dong-ha": "Khan",
+  "Lee Ho-seong": "Duke",
+  "Jeong Eon-young": "Impact",
+  "DefinitelyNotHuni": "Huni",
+  "Heo Seung-hoon": "Huni",
+  "Park Kwon-hyuk": "Thal",
+  "EuiJin": "Untara",
+  "Uijin": "Untara",
+  "Yizhen": "Untara",
+  "Park Ui-jin": "Untara",
+  "FantasyStar": "Reapered",
+  "Bok Han-gyu": "Reapered",
+  "Sim Su-hyeon": "Haetae",
+  "Kim Jun-hyung": "Profit",
+  "Kim Kang-hee": "Roach"
+ }
 }

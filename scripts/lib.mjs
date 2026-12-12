@@ -11,14 +11,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** GET JSON with retries, plus a 1-day disk cache so re-runs don't hammer Wikipedia. */
 /** Every URL a source fetched (reset per source by build-data.mjs), recorded in its list file as provenance. */
 const fetched = [];
-async function get(url) {
+/** Fetch JSON (or text, for CSV files) politely: ~1 request/second, retries, a 1-day disk cache. */
+async function get(url, { text = false } = {}) {
   fetched.push(url);
   mkdirSync(CACHE, { recursive: true });
   const file = new URL(createHash("sha1").update(url).digest("hex") + ".json", CACHE);
-  if (existsSync(file) && Date.now() - statSync(file).mtimeMs < 864e5) return JSON.parse(readFileSync(file, "utf8"));
+  if (existsSync(file) && Date.now() - statSync(file).mtimeMs < 864e5) {
+    const cached = JSON.parse(readFileSync(file, "utf8"));
+    return text ? cached.text : cached;
+  }
   for (let attempt = 1; attempt <= 6; attempt++) {
     await sleep(1000); // Wikipedia rate-limits fast clients; ~1 request/second is polite
     const r = await fetch(url, { headers: HEADERS }).catch(() => null);
+    if (text && r?.ok) {
+      const body = await r.text();
+      writeFileSync(file, JSON.stringify({ text: body }));
+      return body;
+    }
     const json = r?.ok ? await r.json().catch(() => null) : null;
     if (json && !json.error) {
       writeFileSync(file, JSON.stringify(json));
@@ -158,23 +167,6 @@ async function people(occupation, limit, minLinks = 2) {
   return withAliases(rows.map((r) => ({ name: noParen(r.l) })), surname);
 }
 
-/**
- * Leaguepedia (lol.fandom.com, the LoL esports wiki's database): everyone who played pro games for these teams
- * (in this role), most games first. Games played = familiarity: Faker's 1,000+ at mid vs a 3-game sub.
- */
-async function lolPlayers(teams, role) {
-  const where = `SP.Team IN (${teams.map((t) => `'${t}'`).join(",")})` + (role ? ` AND SP.Role='${role}'` : "");
-  const d = await get("https://lol.fandom.com/api.php?" + new URLSearchParams({
-    action: "cargoquery", format: "json", tables: "ScoreboardPlayers=SP", fields: "SP.Link,COUNT(*)=N",
-    where, group_by: "SP.Link", order_by: "N DESC", limit: "500",
-  }));
-  const rows = d.cargoquery.map((r) => ({ name: noParen(r.title.Link), games: Number(r.title.N) }));
-  const top = rows[0]?.games ?? 1;
-  const tiers = { schooler: [], rare: [], "deep-cut": [] };
-  for (const r of rows) tiers[r.games >= top * 0.25 ? "schooler" : r.games >= top * 0.04 ? "rare" : "deep-cut"].push(r.name);
-  return tiers;
-}
-const T1 = ["T1", "SK Telecom T1", "SK Telecom T1 K", "SK Telecom T1 S", "SK Telecom T1 2", "SK Telecom T1 1"];
 
 /** Short forms people actually type ("Bruins", "Hamilton", "Monza"), kept only when unique within the list. */
 function withAliases(list, shorten) {
@@ -287,4 +279,4 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
   return { tiers, aliases, method, ...(shortForms ? { shortForms } : {}) };
 }
 
-export { isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, T1, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, lolPlayers, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
+export { isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };

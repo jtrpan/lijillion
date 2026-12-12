@@ -1,32 +1,70 @@
 {
  "name": "T1_JUNGLE",
- "source": "Leaguepedia: every Jungle player in T1/SKT pro games, by games played",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "source": "Leaguepedia Cargo: ScoreboardPlayers (games) + TournamentPlayers (rosters) for T1 / SK Telecom T1 / SK Telecom T1 1 / SK Telecom T1 2 / SK Telecom T1 K / SK Telecom T1 S, role Jungle; PlayerRedirects + Players for old handles and real names. Score = games played (+1 per tournament roster).",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 60%, Bar Down after. Score at the cuts: 937 / 108 / 15.",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers%3DSP&fields=SP.Link%2CCOUNT%28*%29%3DN&group_by=SP.Link&where=SP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29+AND+SP.Role%3D%27Jungle%27",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=500&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.AllName%2CPR.OverviewPage&where=PR.AllName+IN+%28%27Beelzehan%27%2C%27Bengi%27%2C%27Blank+%28Kang+Sun-gu%29%27%2C%27Blossom+%28Park+Beom-chan%29%27%2C%27Clid%27%2C%27Cuzz%27%2C%27Ellim%27%2C%27Guwon%27%2C%27H0R0%27%2C%27Haru%27%2C%27Mowgli%27%2C%27Oner%27%2C%27Painter%27%2C%27Peanut%27%2C%27T0M+%28Im+Jae-hyeon%29%27%2C%27Vincenzo+%28Ha+Seung-min%29%27%2C%27Wolf+%28Lee+Jae-wan%29%27%2C%27Bee1zehan%27%2C%27bengi%27%2C%27rtey%27%2C%27Tom+%28Im+Jae-hyeon%29%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Players%3DP&fields=P.OverviewPage%2CP.ID%2CP.Name&where=P.OverviewPage+IN+%28%27H0R0%27%2C%27Bengi%27%2C%27Blank+%28Kang+Sun-gu%29%27%2C%27Blossom+%28Park+Beom-chan%29%27%2C%27Clid%27%2C%27Cuzz%27%2C%27Ellim%27%2C%27Guwon%27%2C%27Haru%27%2C%27Mowgli%27%2C%27Oner%27%2C%27Painter%27%2C%27Peanut%27%2C%27Tom+%28Im+Jae-hyeon%29%27%2C%27Vincenzo+%28Ha+Seung-min%29%27%2C%27Wolf+%28Lee+Jae-wan%29%27%2C%27bengi%27%2C%27rtey%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.OverviewPage%2CPR.ID&where=PR.OverviewPage+IN+%28%27H0R0%27%2C%27Bengi%27%2C%27Blank+%28Kang+Sun-gu%29%27%2C%27Blossom+%28Park+Beom-chan%29%27%2C%27Clid%27%2C%27Cuzz%27%2C%27Ellim%27%2C%27Guwon%27%2C%27Haru%27%2C%27Mowgli%27%2C%27Oner%27%2C%27Painter%27%2C%27Peanut%27%2C%27Tom+%28Im+Jae-hyeon%29%27%2C%27Vincenzo+%28Ha+Seung-min%29%27%2C%27Wolf+%28Lee+Jae-wan%29%27%2C%27bengi%27%2C%27rtey%27%29"
+ ],
  "tiers": {
   "schooler": [
    "Oner",
    "Bengi",
-   "Blank"
+   "Blank",
+   "Clid",
+   "Cuzz"
   ],
   "rare": [
-   "Clid",
-   "Cuzz",
    "Peanut",
    "H0R0",
-   "Ellim"
+   "Ellim",
+   "Blossom",
+   "Tom"
   ],
   "deep-cut": [
-   "Blossom",
-   "Beelzehan",
-   "T0M",
    "Painter",
    "Haru",
    "Vincenzo",
-   "Wolf",
    "Mowgli",
-   "Guwon"
+   "Wolf",
+   "Guwon",
+   "rtey"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Mun Hyeon-jun": "Oner",
+  "JangTa": "Bengi",
+  "Bae Seong-woong": "Bengi",
+  "Kang Sun-gu": "Blank",
+  "Kim Tae-min": "Clid",
+  "Moon Woo-chan": "Cuzz",
+  "Peanut0": "Peanut",
+  "Peanuto": "Peanut",
+  "Han Wang-ho": "Peanut",
+  "Bee1zehan": "H0R0",
+  "Beelzehan": "H0R0",
+  "Beeizehan": "H0R0",
+  "HoRo": "H0R0",
+  "Cho Jae-hwan": "H0R0",
+  "Choi El-lim": "Ellim",
+  "Chaeng": "Blossom",
+  "Park Beom-chan": "Blossom",
+  "T0M": "Tom",
+  "Im Jae-hyeon": "Tom",
+  "Kim Eun-hoo": "Painter",
+  "Kang Min-seung": "Haru",
+  "Ha Seung-min": "Vincenzo",
+  "Jaeha": "Mowgli",
+  "Lee Jae-ha": "Mowgli",
+  "A Wolf": "Wolf",
+  "Lee Jae-wan": "Wolf",
+  "Oman": "Guwon",
+  "Seonbi": "Guwon",
+  "Koo Kwan-mo": "Guwon"
+ }
 }

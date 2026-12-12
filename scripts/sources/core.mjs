@@ -1,5 +1,5 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
-import { isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, T1, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, lolPlayers, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
+import { isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
 
 export default {
   async LEAGUE_CHAMPIONS() {
@@ -116,14 +116,6 @@ export default {
   async SWIMMERS() {
     return ["Wikidata: swimmers (occupation Q10843402), top 3000 by sitelinks", ranked(await people("Q10843402", 3000, 3))];
   },
-  // ── LoL esports (Leaguepedia) ──
-  ...Object.fromEntries(["Top", "Jungle", "Mid", "Bot", "Support"].map((role) => [`T1_${role.toUpperCase()}`,
-    async () => [`Leaguepedia: every ${role} player in T1/SKT pro games, by games played`, await lolPlayers(T1, role)]])),
-  async TSM_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for TSM, by games", await lolPlayers(["TSM", "Team SoloMid"])]; },
-  async GENG_PLAYERS() { return ["Leaguepedia: Gen.G and its Samsung/KSV names, by games", await lolPlayers(["Gen.G", "Samsung Galaxy", "Samsung White", "Samsung Blue", "Samsung Ozone", "KSV eSports", "KSV"])]; },
-  async FNATIC_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for Fnatic, by games", await lolPlayers(["Fnatic"])]; },
-  async C9_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for Cloud9, by games", await lolPlayers(["Cloud9"])]; },
-  async G2_PLAYERS() { return ["Leaguepedia: everyone who played a pro game for G2 (and Gamers2), by games", await lolPlayers(["G2 Esports", "Gamers2"])]; },
   async OTTAWA_NEIGHBOURHOODS() {
     const t = await wikitext("List of neighbourhoods in Ottawa");
     const list = bullets(between(t, "==Old City of Ottawa==", "==See also")).map((e) => ({ ...e, name: e.name.replace(/,\s*Ontario$/, "") }));

@@ -1,0 +1,98 @@
+// LoL esports team rosters (Leaguepedia Cargo), with old handles, leet-free spellings and real names as aliases.
+// Every list: a familiarity score per entry, then byQuantile(). Hand answers in prompts.ts still win.
+import { byQuantile, get, isCommonWord, key, noParen, wikidata } from "../lib.mjs";
+
+// ── Leaguepedia (lol.fandom.com) Cargo ─────────────────────────────────────────
+const LP = "https://lol.fandom.com/api.php?";
+/** Every row of a Cargo query (pages of 500). get() retries Leaguepedia's HTTP-200 {error} rate limits. */
+async function cargo(p) {
+  const out = [];
+  for (let offset = 0; ; offset += 500) {
+    const d = await get(LP + new URLSearchParams({ action: "cargoquery", format: "json", limit: "500", offset: String(offset), ...p }));
+    const rows = d.cargoquery.map((r) => r.title);
+    out.push(...rows);
+    if (rows.length < 500) return out;
+  }
+}
+const q = (s) => `'${s.replace(/'/g, "\\'")}'`;
+const inList = (field, xs) => `${field} IN (${xs.map(q).join(",")})`;
+const chunks = (xs, n) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
+
+/** "H0R0" → "HORO", "Incarnati0n" → "Incarnation": fans type letters for leetspeak digits. */
+const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t" };
+const unleet = (s) => (/[a-z]/i.test(s) && /[013457]/.test(s) ? s.replace(/[013457]/g, (d) => LEET[d]) : null);
+
+/**
+ * Resolve Leaguepedia player links (which may be old names / redirects) to one entry per person:
+ * name = current handle (Players.ID), aliases = every other handle they played under, the leet-free spelling and
+ * their real name ("Lee Sang-hyeok"). `score` adds up per link.
+ */
+async function people(scores) {
+  const links = [...scores.keys()];
+  const canon = new Map();
+  for (const c of chunks(links, 60)) {
+    for (const r of await cargo({ tables: "PlayerRedirects=PR", fields: "PR.AllName,PR.OverviewPage", where: inList("PR.AllName", c) }))
+      canon.set(r.AllName, r.OverviewPage);
+  }
+  const pages = new Map(); // OverviewPage → { score }
+  for (const [l, s] of scores) {
+    const pg = canon.get(l) ?? l;
+    pages.set(pg, (pages.get(pg) ?? 0) + s);
+  }
+  const info = new Map();
+  const alts = new Map();
+  for (const c of chunks([...pages.keys()], 60)) {
+    for (const r of await cargo({ tables: "Players=P", fields: "P.OverviewPage,P.ID,P.Name", where: inList("P.OverviewPage", c) })) info.set(r.OverviewPage, r);
+    for (const r of await cargo({ tables: "PlayerRedirects=PR", fields: "PR.OverviewPage,PR.ID", where: inList("PR.OverviewPage", c) }))
+      alts.set(r.OverviewPage, [...(alts.get(r.OverviewPage) ?? []), r.ID]);
+  }
+  return [...pages].map(([pg, score]) => {
+    const p = info.get(pg);
+    const name = noParen(p?.ID || pg);
+    const handles = [...new Set([...(alts.get(pg) ?? []).map(noParen), name])];
+    const aliases = [...handles, ...handles.map(unleet), p?.Name && /\s/.test(p.Name.trim()) ? p.Name.trim() : null].filter((a) => a && key(a) !== key(name));
+    return { name, aliases: [...new Set(aliases)], score, page: pg };
+  });
+}
+
+/** Everyone who played for these teams: scoreboard games (+1 per roster listing, so 2012-13 players without scoreboards count). */
+async function roster(teams, { role, extraWhere = "" } = {}) {
+  const scores = new Map();
+  const add = (l, n) => l && scores.set(l, (scores.get(l) ?? 0) + n);
+  const sp = await cargo({ tables: "ScoreboardPlayers=SP", fields: "SP.Link,COUNT(*)=N", group_by: "SP.Link",
+    where: inList("SP.Team", teams) + (role ? ` AND SP.Role=${q(role)}` : "") + extraWhere });
+  for (const r of sp) add(r.Link, Number(r.N));
+  const tp = await cargo({ tables: "TournamentPlayers=TP", fields: "TP.Link,TP.Role,TP.OverviewPage", where: inList("TP.Team", teams) });
+  const PLAYER = /^(Top|Jungle|Mid|Bot|Support)$/;
+  for (const r of tp) if (role ? r.Role === role : PLAYER.test(r.Role)) add(r.Link, 1);
+  return people(scores);
+}
+
+const TEAMS = {
+  T1: ["T1", "SK Telecom T1", "SK Telecom T1 1", "SK Telecom T1 2", "SK Telecom T1 K", "SK Telecom T1 S"],
+  GENG: ["Gen.G", "KSV eSports", "KSV", "Samsung Galaxy", "Samsung Blue", "Samsung White", "Samsung Ozone"],
+  TSM: ["TSM", "Team SoloMid"],
+  G2: ["G2 Esports", "Gamers2"],
+  FNATIC: ["Fnatic"],
+  C9: ["Cloud9"],
+};
+const rosterList = (teams, role, cuts) => async () => {
+  const entries = await roster(teams, { role });
+  return { source: `Leaguepedia Cargo: ScoreboardPlayers (games) + TournamentPlayers (rosters) for ${teams.join(" / ")}${role ? `, role ${role}` : ""}; ` +
+    "PlayerRedirects + Players for old handles and real names. Score = games played (+1 per tournament roster).", ...byQuantile(entries, { cuts: { plankton: 0, ...cuts } }) };
+};
+
+export default {
+  T1_TOP: rosterList(TEAMS.T1, "Top", { schooler: 0.3, rare: 0.6 }),
+  T1_JUNGLE: rosterList(TEAMS.T1, "Jungle", { schooler: 0.3, rare: 0.6 }),
+  T1_MID: rosterList(TEAMS.T1, "Mid", { schooler: 0.3, rare: 0.6 }),
+  T1_BOT: rosterList(TEAMS.T1, "Bot", { schooler: 0.3, rare: 0.6 }),
+  T1_SUPPORT: rosterList(TEAMS.T1, "Support", { schooler: 0.3, rare: 0.6 }),
+  T1_PLAYERS: rosterList(TEAMS.T1, null, { schooler: 0.25, rare: 0.55 }),
+  TSM_PLAYERS: rosterList(TEAMS.TSM, null, { schooler: 0.2, rare: 0.55 }),
+  G2_PLAYERS: rosterList(TEAMS.G2, null, { schooler: 0.2, rare: 0.55 }),
+  FNATIC_PLAYERS: rosterList(TEAMS.FNATIC, null, { schooler: 0.2, rare: 0.55 }),
+  GENG_PLAYERS: rosterList(TEAMS.GENG, null, { schooler: 0.2, rare: 0.55 }),
+  C9_PLAYERS: rosterList(TEAMS.C9, null, { schooler: 0.2, rare: 0.55 }),
+};
+

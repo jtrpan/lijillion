@@ -1,26 +1,58 @@
 {
  "name": "T1_SUPPORT",
- "source": "Leaguepedia: every Support player in T1/SKT pro games, by games played",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "source": "Leaguepedia Cargo: ScoreboardPlayers (games) + TournamentPlayers (rosters) for T1 / SK Telecom T1 / SK Telecom T1 1 / SK Telecom T1 2 / SK Telecom T1 K / SK Telecom T1 S, role Support; PlayerRedirects + Players for old handles and real names. Score = games played (+1 per tournament roster).",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 60%, Bar Down after. Score at the cuts: 1006 / 100 / 14.",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers%3DSP&fields=SP.Link%2CCOUNT%28*%29%3DN&group_by=SP.Link&where=SP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29+AND+SP.Role%3D%27Support%27",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=500&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.AllName%2CPR.OverviewPage&where=PR.AllName+IN+%28%27Asper%27%2C%27Casper+%28Kwon+Ji-min%29%27%2C%27Cloud+%28Moon+Hyeon-ho%29%27%2C%27Effort%27%2C%27Keria%27%2C%27Kuri%27%2C%27Mata%27%2C%27Piccaboo%27%2C%27PoohManDu%27%2C%27StarLast%27%2C%27Wolf+%28Lee+Jae-wan%29%27%2C%27Caps%27%2C%27PiccaBoo%27%2C%27Poohmandu%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Players%3DP&fields=P.OverviewPage%2CP.ID%2CP.Name&where=P.OverviewPage+IN+%28%27Asper%27%2C%27Wraith%27%2C%27Cloud+%28Moon+Hyeon-ho%29%27%2C%27Effort%27%2C%27Keria%27%2C%27Kuri%27%2C%27Mata%27%2C%27Piccaboo%27%2C%27PoohManDu%27%2C%27StarLast%27%2C%27Wolf+%28Lee+Jae-wan%29%27%2C%27Caps%27%2C%27PiccaBoo%27%2C%27Poohmandu%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.OverviewPage%2CPR.ID&where=PR.OverviewPage+IN+%28%27Asper%27%2C%27Wraith%27%2C%27Cloud+%28Moon+Hyeon-ho%29%27%2C%27Effort%27%2C%27Keria%27%2C%27Kuri%27%2C%27Mata%27%2C%27Piccaboo%27%2C%27PoohManDu%27%2C%27StarLast%27%2C%27Wolf+%28Lee+Jae-wan%29%27%2C%27Caps%27%2C%27PiccaBoo%27%2C%27Poohmandu%27%29"
+ ],
  "tiers": {
   "schooler": [
    "Keria",
-   "Wolf"
+   "Wolf",
+   "Effort",
+   "PoohManDu"
   ],
   "rare": [
-   "Effort",
-   "PoohManDu",
-   "Mata"
+   "Mata",
+   "StarLast",
+   "Cloud"
   ],
   "deep-cut": [
-   "StarLast",
-   "Cloud",
    "Piccaboo",
-   "Casper",
+   "Wraith",
    "Kuri",
-   "Asper"
+   "Asper",
+   "Caps"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "M RYU": "Keria",
+  "RYU": "Keria",
+  "Ryu Min-seok": "Keria",
+  "A Wolf": "Wolf",
+  "Lee Jae-wan": "Wolf",
+  "Lee Sang-ho": "Effort",
+  "ManDu": "PoohManDu",
+  "Lee Jeong-hyeon": "PoohManDu",
+  "Cho Se-hyeong": "Mata",
+  "Han Jin-hui": "StarLast",
+  "Moon Hyeon-ho": "Cloud",
+  "Picaboo": "Piccaboo",
+  "Lee Jong-beom": "Piccaboo",
+  "Casper": "Wraith",
+  "IceBear": "Wraith",
+  "Loray": "Wraith",
+  "Kwon Ji-min": "Wraith",
+  "Doran": "Kuri",
+  "Choi Won-yeong": "Kuri",
+  "Kim Tae-gi": "Asper",
+  "Craps": "Caps",
+  "Rasmus Borregaard Winther": "Caps"
+ }
 }
