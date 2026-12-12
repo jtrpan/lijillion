@@ -1,0 +1,42 @@
+{
+ "name": "MOVIES_ZEMECKIS",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 22 films directed by Robert Zemeckis (Wikidata P57 Q187364) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 2558966 / 237252 / 114244.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ187364.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "Forrest Gump",
+   "Back to the Future",
+   "Cast Away",
+   "Back to the Future Part II",
+   "Back to the Future Part III",
+   "Flight",
+   "Contact",
+   "The Polar Express"
+  ],
+  "rare": [
+   "Who Framed Roger Rabbit",
+   "Allied",
+   "Beowulf",
+   "Death Becomes Her",
+   "What Lies Beneath",
+   "A Christmas Carol",
+   "The Walk"
+  ],
+  "deep-cut": [
+   "Romancing the Stone",
+   "The Witches",
+   "Pinocchio",
+   "Here",
+   "Welcome to Marwen",
+   "Used Cars",
+   "I Wanna Hold Your Hand"
+  ]
+ },
+ "aliases": {}
+}

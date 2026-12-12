@@ -68,6 +68,7 @@ export default {
     "{ ?item wdt:P31 wd:Q5; wdt:P27 wd:Q16; wdt:P106 ?job. VALUES ?job { wd:Q177220 wd:Q639669 wd:Q488205 wd:Q2252262 wd:Q855091 wd:Q183945 wd:Q386854 wd:Q584301 wd:Q130857 wd:Q486748 } } UNION { ?item wdt:P31/wdt:P279* wd:Q215380; wdt:P495 wd:Q16 }", { min: 15, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 }, people: true }),
   COUNTRIES_NORTH_AMERICA: wd("UN members in North America (P30 Q49: incl. Central America and the Caribbean)", "?item wdt:P463 wd:Q1065; wdt:P30 wd:Q49.", { cuts: { plankton: 0, schooler: 0.2, rare: 0.5 }, shortForms: "nicknames" }),
   COUNTRIES_OCEANIA: wd("UN members in Oceania (P30 Q538 or Q3960)", "?item wdt:P463 wd:Q1065. { ?item wdt:P30 wd:Q538 } UNION { ?item wdt:P30 wd:Q3960 }", { cuts: { plankton: 0, schooler: 0.2, rare: 0.5 }, shortForms: "nicknames" }),
+  BOXERS: wd("boxers (occupation Q11338576) with 12+ sitelinks", "?item wdt:P106 wd:Q11338576; wdt:P31 wd:Q5.", { min: 12, cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true }),
   CONSTELLATIONS: wd("constellations (Q8928)", "?item wdt:P31 wd:Q8928.", { cuts: { plankton: 0, schooler: 0.15, rare: 0.5 } }),
   CAR_BRANDS: wd("car brands and makers (car brand Q10429667 / automobile manufacturer Q786820)",
     "{ ?item wdt:P31 wd:Q10429667 } UNION { ?item wdt:P31 wd:Q786820 }",

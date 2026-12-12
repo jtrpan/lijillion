@@ -1,0 +1,57 @@
+{
+ "name": "MOVIES_RIDLEY_SCOTT",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 31 films directed by Ridley Scott (Wikidata P57 Q56005) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 1899124 / 300558 / 93499.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ56005.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "Gladiator",
+   "Alien",
+   "The Martian",
+   "Blade Runner",
+   "Prometheus",
+   "American Gangster",
+   "Black Hawk Down",
+   "Kingdom of Heaven",
+   "Alien: Covenant",
+   "Hannibal",
+   "Gladiator II"
+  ],
+  "rare": [
+   "Robin Hood",
+   "Body of Lies",
+   "The Last Duel",
+   "Thelma & Louise",
+   "Napoleon",
+   "Exodus: Gods and Kings",
+   "House of Gucci",
+   "Matchstick Men",
+   "The Counselor",
+   "A Good Year",
+   "All the Money in the World"
+  ],
+  "deep-cut": [
+   "G.I. Jane",
+   "Legend",
+   "Black Rain",
+   "The Dog Stars",
+   "1492: Conquest of Paradise",
+   "The Duellists",
+   "White Squall",
+   "Someone to Watch Over Me",
+   "Alien: Covenant - Prologue: The Crossing"
+  ]
+ },
+ "aliases": {
+  "Covenant": "Alien: Covenant",
+  "Gods and Kings": "Exodus: Gods and Kings",
+  "Conquest of Paradise": "1492: Conquest of Paradise",
+  "Covenant - Prologue: The Crossing": "Alien: Covenant - Prologue: The Crossing",
+  "Prologue: The Crossing": "Alien: Covenant - Prologue: The Crossing"
+ }
+}

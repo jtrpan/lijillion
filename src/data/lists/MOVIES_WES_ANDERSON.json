@@ -1,0 +1,35 @@
+{
+ "name": "MOVIES_WES_ANDERSON",
+ "source": "IMDb non-commercial datasets (title.basics + title.ratings): 13 films directed by Wes Anderson (Wikidata P57 Q223687) with 6,000+ votes; familiarity = IMDb votes",
+ "retrieved": "2026-12-12",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 994622 / 223243 / 148423.",
+ "fetched": [
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ223687.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
+  "https://datasets.imdbws.com/title.basics.tsv.gz",
+  "https://datasets.imdbws.com/title.ratings.tsv.gz"
+ ],
+ "tiers": {
+  "schooler": [
+   "The Grand Budapest Hotel",
+   "Moonrise Kingdom",
+   "The Royal Tenenbaums",
+   "Fantastic Mr. Fox",
+   "The Darjeeling Limited"
+  ],
+  "rare": [
+   "The Life Aquatic with Steve Zissou",
+   "Isle of Dogs",
+   "Rushmore",
+   "The French Dispatch"
+  ],
+  "deep-cut": [
+   "Asteroid City",
+   "Bottle Rocket",
+   "The Phoenician Scheme",
+   "The Wonderful Story of Henry Sugar and Three More"
+  ]
+ },
+ "aliases": {
+  "The French Dispatch of the Liberty, Kansas Evening Sun": "The French Dispatch"
+ }
+}

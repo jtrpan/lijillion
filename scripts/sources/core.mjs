@@ -74,6 +74,11 @@ export default {
   STARS_PLAYERS: franchise(15, "Stars (Minnesota North Stars and Dallas)"),
   BLUES_PLAYERS: franchise(18, "Blues"),
   PANTHERS_PLAYERS: franchise(33, "Panthers"),
+  SHARKS_PLAYERS: franchise(29, "Sharks"),
+  DUCKS_PLAYERS: franchise(32, "Ducks (Mighty Ducks of Anaheim and Anaheim)"),
+  PREDATORS_PLAYERS: franchise(34, "Predators"),
+  WILD_PLAYERS: franchise(37, "Wild"),
+  KRAKEN_PLAYERS: franchise(39, "Kraken"),
   async NHL_GOALIES() {
     const all = await nhl("gameTypeId=2", ["goalie"]);
     return [`NHL stats API: all ${all.length} NHL goalies, by regular-season games played (500+ = Wrister, 100+ = Snipe)`, byGames(all, 500, 100)];

@@ -6020,5 +6020,451 @@
       "Hamburger",
       "Sushi"
     ]
+  },
+  "sharks-player": {
+    "accept": [
+      "Thornton",
+      "Jumbo Joe",
+      "Marleau",
+      "Pavelski",
+      "Brent Burns",
+      "Celebrini",
+      "Irbe"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "ducks-player": {
+    "accept": [
+      "Getzlaf",
+      "Perry",
+      "Selanne",
+      "Kariya",
+      "Giguere",
+      "Guy Hebert"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "predators-player": {
+    "accept": [
+      "Weber",
+      "Rinne",
+      "Josi",
+      "Subban",
+      "Filip Forsberg",
+      "Tootoo"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "wild-player": {
+    "accept": [
+      "Kaprizov",
+      "Parise",
+      "Mikko Koivu",
+      "Suter",
+      "Gaborik"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "kraken-player": {
+    "accept": [
+      "Beniers",
+      "McCann",
+      "Eberle",
+      "Grubauer",
+      "Ryan Donato"
+    ],
+    "reject": [
+      "Crosby",
+      "Alfredsson",
+      "McDavid"
+    ]
+  },
+  "movie-ridley-scott": {
+    "accept": [
+      "Gladiator",
+      "Alien",
+      "Blade Runner",
+      "The Martian",
+      "Black Hawk Down",
+      "The Duellists"
+    ],
+    "reject": [
+      "Aliens",
+      "Blade Runner 2049",
+      "Avatar"
+    ]
+  },
+  "movie-wes-anderson": {
+    "accept": [
+      "Grand Budapest Hotel",
+      "Fantastic Mr Fox",
+      "Moonrise Kingdom",
+      "Rushmore",
+      "Bottle Rocket",
+      "Isle of Dogs"
+    ],
+    "reject": [
+      "Amelie",
+      "Juno",
+      "Lady Bird"
+    ]
+  },
+  "movie-zemeckis": {
+    "accept": [
+      "Back to the Future",
+      "Forrest Gump",
+      "Cast Away",
+      "Roger Rabbit",
+      "Polar Express",
+      "I Wanna Hold Your Hand"
+    ],
+    "reject": [
+      "Jaws",
+      "E.T.",
+      "Big"
+    ]
+  },
+  "movie-michael-bay": {
+    "accept": [
+      "Transformers",
+      "Armageddon",
+      "Bad Boys",
+      "The Rock",
+      "Pearl Harbor",
+      "Pain and Gain"
+    ],
+    "reject": [
+      "Fast Five",
+      "Top Gun",
+      "Speed"
+    ]
+  },
+  "movie-del-toro": {
+    "accept": [
+      "Pan's Labyrinth",
+      "Shape of Water",
+      "Pacific Rim",
+      "Hellboy",
+      "Crimson Peak",
+      "Cronos"
+    ],
+    "reject": [
+      "Coraline",
+      "Godzilla",
+      "Alien"
+    ]
+  },
+  "boxer": {
+    "accept": [
+      "Ali",
+      "Tyson",
+      "Mayweather",
+      "Canelo",
+      "Tyson Fury",
+      "Jake Paul",
+      "Chuvalo",
+      "Lennox Lewis",
+      "Conor McGregor"
+    ],
+    "reject": [
+      "Rocky Balboa",
+      "Rocky",
+      "Bruce Lee",
+      "Hulk Hogan"
+    ]
+  },
+  "hockey-position": {
+    "accept": [
+      "Goalie",
+      "Center",
+      "Defence",
+      "D",
+      "Left wing",
+      "Wing",
+      "Rover"
+    ],
+    "reject": [
+      "Enforcer",
+      "Captain",
+      "Pitcher",
+      "Striker"
+    ]
+  },
+  "canadian-coin": {
+    "accept": [
+      "Loonie",
+      "Toonie",
+      "Twoonie",
+      "Quarter",
+      "Dime",
+      "Nickel",
+      "Penny",
+      "50 cent piece"
+    ],
+    "reject": [
+      "Bitcoin",
+      "Euro",
+      "Five dollar bill"
+    ]
+  },
+  "shape": {
+    "accept": [
+      "Circle",
+      "Square",
+      "Triangle",
+      "Hexagon",
+      "Sphere",
+      "Rhombus",
+      "Hendecagon"
+    ],
+    "reject": [
+      "Blob",
+      "Red",
+      "Line"
+    ]
+  },
+  "disney-princess": {
+    "accept": [
+      "Cinderella",
+      "Ariel",
+      "Belle",
+      "Sleeping Beauty",
+      "Moana",
+      "Merida",
+      "Tiana"
+    ],
+    "reject": [
+      "Elsa",
+      "Anna",
+      "Tinker Bell"
+    ]
+  },
+  "infinity-stone": {
+    "accept": [
+      "Time",
+      "Time Stone",
+      "Space Stone",
+      "Tesseract",
+      "Mind",
+      "Soul Stone"
+    ],
+    "reject": [
+      "Gauntlet",
+      "Infinity Gauntlet",
+      "Thanos"
+    ]
+  },
+  "halo-game": {
+    "accept": [
+      "Halo",
+      "Halo 3",
+      "Reach",
+      "ODST",
+      "Halo 5",
+      "Halo Wars",
+      "MCC",
+      "Spartan Assault"
+    ],
+    "reject": [
+      "Halo 6",
+      "Destiny",
+      "Gears of War"
+    ]
+  },
+  "assassins-creed-game": {
+    "accept": [
+      "Black Flag",
+      "AC2",
+      "Brotherhood",
+      "Unity",
+      "Origins",
+      "Valhalla",
+      "Altair's Chronicles"
+    ],
+    "reject": [
+      "Prince of Persia",
+      "Hitman",
+      "Far Cry"
+    ]
+  },
+  "batman-arkham-game": {
+    "accept": [
+      "Arkham Asylum",
+      "Arkham City",
+      "Arkham Knight",
+      "Arkham Origins",
+      "Blackgate",
+      "Suicide Squad"
+    ],
+    "reject": [
+      "Gotham Knights",
+      "Batman Begins",
+      "Injustice"
+    ]
+  },
+  "elder-scrolls-game": {
+    "accept": [
+      "Skyrim",
+      "Oblivion",
+      "Morrowind",
+      "ESO",
+      "Daggerfall",
+      "Battlespire"
+    ],
+    "reject": [
+      "Fallout",
+      "Witcher",
+      "Dark Souls"
+    ]
+  },
+  "stranger-things-character": {
+    "accept": [
+      "Eleven",
+      "El",
+      "Dustin",
+      "Steve",
+      "Hopper",
+      "Eddie",
+      "Vecna",
+      "Demogorgon",
+      "Alexei"
+    ],
+    "reject": [
+      "Spock",
+      "Wednesday",
+      "Hodor"
+    ]
+  },
+  "avatar-character": {
+    "accept": [
+      "Aang",
+      "Katara",
+      "Sokka",
+      "Zuko",
+      "Toph",
+      "Iroh",
+      "Appa",
+      "Cabbage Merchant"
+    ],
+    "reject": [
+      "Korra",
+      "Neytiri",
+      "Jake Sully"
+    ]
+  },
+  "spider-man-movie": {
+    "accept": [
+      "Spider-Man",
+      "No Way Home",
+      "Into the Spider-Verse",
+      "Homecoming",
+      "Spider-Man 2",
+      "Amazing Spider-Man 2"
+    ],
+    "reject": [
+      "Venom",
+      "Morbius",
+      "Iron Man"
+    ]
+  },
+  "batman-actor": {
+    "accept": [
+      "Christian Bale",
+      "Keaton",
+      "Pattinson",
+      "Affleck",
+      "Clooney",
+      "Val Kilmer",
+      "Adam West",
+      "Lewis Wilson"
+    ],
+    "reject": [
+      "Kevin Conroy",
+      "Jack Nicholson",
+      "Heath Ledger"
+    ]
+  },
+  "pizza-topping": {
+    "accept": [
+      "Pepperoni",
+      "Pineapple",
+      "Mushroom",
+      "Green pepper",
+      "Olives",
+      "Bacon",
+      "Anchovies",
+      "Corn"
+    ],
+    "reject": [
+      "Pizza",
+      "Hawaiian",
+      "Ice cream"
+    ]
+  },
+  "south-park-character": {
+    "accept": [
+      "Cartman",
+      "Kenny",
+      "Kyle",
+      "Stan",
+      "Butters",
+      "Randy",
+      "Mr. Garrison",
+      "Towelie"
+    ],
+    "reject": [
+      "Homer",
+      "Peter Griffin",
+      "Bart"
+    ]
+  },
+  "family-guy-character": {
+    "accept": [
+      "Peter",
+      "Stewie",
+      "Brian",
+      "Lois",
+      "Meg",
+      "Quagmire",
+      "Giant Chicken"
+    ],
+    "reject": [
+      "Homer",
+      "Cartman",
+      "Bart"
+    ]
+  },
+  "spider-man-villain": {
+    "accept": [
+      "Green Goblin",
+      "Doc Ock",
+      "Venom",
+      "Sandman",
+      "Vulture",
+      "Mysterio",
+      "The Spot",
+      "Big Wheel"
+    ],
+    "reject": [
+      "Thanos",
+      "Joker",
+      "Magneto"
+    ]
   }
 }
