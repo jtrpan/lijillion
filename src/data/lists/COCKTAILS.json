@@ -2,7 +2,7 @@
  "name": "COCKTAILS",
  "source": "Wikidata (query.wikidata.org): 252 cocktails (instance or subclass of cocktail Q134768, any depth), ranked by sitelinks",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 12%, Snipe to 40%, Bar Down after. Score at the cuts: 67 / 24 / 11.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 12%, Snipe to 40%, Bar Down after. Score at the cuts: 67 / 24 / 11. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "query": "SELECT ?item ?l ?n ?alt WHERE {\n  { ?item wdt:P279+ wd:Q134768 } UNION { ?item wdt:P31/wdt:P279* wd:Q134768 }\n  ?item wikibase:sitelinks ?n. FILTER(?n >= 4)\n  OPTIONAL { ?item rdfs:label ?own. FILTER(LANG(?own) = \"en\") }\n  OPTIONAL { ?item rdfs:label ?mul. FILTER(LANG(?mul) = \"mul\") }\n  BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))\n  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (\"en\", \"mul\")) }\n}",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fl%20%3Fn%20%3Falt%20WHERE%20%7B%0A%20%20%7B%20%3Fitem%20wdt%3AP279%2B%20wd%3AQ134768%20%7D%20UNION%20%7B%20%3Fitem%20wdt%3AP31%2Fwdt%3AP279*%20wd%3AQ134768%20%7D%0A%20%20%3Fitem%20wikibase%3Asitelinks%20%3Fn.%20FILTER(%3Fn%20%3E%3D%204)%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fown.%20FILTER(LANG(%3Fown)%20%3D%20%22en%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fmul.%20FILTER(LANG(%3Fmul)%20%3D%20%22mul%22)%20%7D%0A%20%20BIND(COALESCE(%3Fown%2C%20%3Fmul)%20AS%20%3Fl)%20FILTER(BOUND(%3Fl))%0A%20%20OPTIONAL%20%7B%20%3Fitem%20skos%3AaltLabel%20%3Falt.%20FILTER(LANG(%3Falt)%20IN%20(%22en%22%2C%20%22mul%22))%20%7D%0A%7D"
@@ -21,7 +21,9 @@
    "gin and tonic",
    "Daiquiri",
    "Cosmopolitan",
-   "Pisco Sour",
+   "Pisco Sour"
+  ],
+  "rare": [
    "spritz",
    "Sex on the Beach",
    "Long Island iced tea",
@@ -38,9 +40,7 @@
    "Singapore Sling",
    "Black Russian",
    "Moscow mule",
-   "Kir"
-  ],
-  "rare": [
+   "Kir",
    "radler",
    "B-52",
    "kogel mogel",
@@ -61,7 +61,9 @@
    "long drink",
    "shooter",
    "IBA official cocktail type",
-   "Zombie",
+   "Zombie"
+  ],
+  "deep-cut": [
    "Tom Collins",
    "Agua de Valencia",
    "hot toddy",
@@ -111,9 +113,7 @@
    "Paradise",
    "Porto flip",
    "Snaps",
-   "Porn star martini"
-  ],
-  "deep-cut": [
+   "Porn star martini",
    "hugo drink",
    "karsk",
    "fizz",

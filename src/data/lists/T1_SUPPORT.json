@@ -2,7 +2,7 @@
  "name": "T1_SUPPORT",
  "source": "Leaguepedia Cargo: ScoreboardPlayers (games) + TournamentPlayers (rosters) for T1 / SK Telecom T1 / SK Telecom T1 1 / SK Telecom T1 2 / SK Telecom T1 K / SK Telecom T1 S, role Support; PlayerRedirects + Players for old handles and real names. Score = games played (+1 per tournament roster).",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 60%, Bar Down after. Score at the cuts: 1006 / 100 / 14.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 60%, Bar Down after. Score at the cuts: 1006 / 100 / 14. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers%3DSP&fields=SP.Link%2CCOUNT%28*%29%3DN&group_by=SP.Link&where=SP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29+AND+SP.Role%3D%27Support%27",
   "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentPlayers%3DTP&fields=TP.Link%2CTP.Role%2CTP.OverviewPage&where=TP.Team+IN+%28%27T1%27%2C%27SK+Telecom+T1%27%2C%27SK+Telecom+T1+1%27%2C%27SK+Telecom+T1+2%27%2C%27SK+Telecom+T1+K%27%2C%27SK+Telecom+T1+S%27%29",

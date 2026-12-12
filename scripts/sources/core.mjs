@@ -21,11 +21,6 @@ async function nhl(filter, kinds = ["skater", "goalie"]) {
 }
 
 export default {
-  async LEAGUE_CHAMPIONS() {
-    const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
-    const d = await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`);
-    return [`Riot Data Dragon v${v}`, flat("rare", Object.values(d.data).map((c) => c.name))];
-  },
   async LEAGUE_ITEMS_WITH_S() {
     const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
     const d = await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/item.json`);
@@ -154,9 +149,6 @@ export default {
     for (const r of rows) byItem.set(r.p, { name: noParen(r.l), aliases: [...(byItem.get(r.p)?.aliases ?? []), ...(/^\d+$/.test(r.h) ? [] : [r.h])] }); // numeric ids aren't handles
     return ["Wikipedia most-followed Twitch channels + Wikidata streamers/YouTubers/pro gamers with a Twitch channel, by sitelinks", ranked([...top, ...byItem.values()], { schooler: top.length, rare: 400 })];
   },
-  async SWIMMERS() {
-    return ["Wikidata: swimmers (occupation Q10843402), top 3000 by sitelinks", ranked(await people("Q10843402", 3000, 3))];
-  },
   async OTTAWA_NEIGHBOURHOODS() {
     const t = await wikitext("List of neighbourhoods in Ottawa");
     const list = bullets(between(t, "==Old City of Ottawa==", "==See also")).map((e) => ({ ...e, name: e.name.replace(/,\s*Ontario$/, "") }));
@@ -191,7 +183,7 @@ export default {
       seasons.set(name, (seasons.get(name) ?? 0) + 1);
     }
     const tiers = { schooler: [], rare: [], "deep-cut": [] };
-    for (const [name, n] of seasons) tiers[n >= 5 ? "schooler" : n >= 2 ? "rare" : "deep-cut"].push(name);
+    for (const [name, n] of [...seasons].sort((a, b) => b[1] - a[1])) tiers[n >= 5 ? "schooler" : n >= 2 ? "rare" : "deep-cut"].push(name);
     return [`Jolpica F1 API: every driver who raced since ${F1_YEARS()[0]}, by seasons (5+ = Wrister, 2-4 = Snipe, 1 = Bar Down)`,
       { ...tiers, aliases: aliasMap(withAliases([...seasons.keys()].map((name) => ({ name })), surname)) }];
   },
@@ -206,7 +198,7 @@ export default {
       wins.set(name, (wins.get(name) ?? 0) + 1);
     }
     const tiers = { schooler: [], rare: [], "deep-cut": [] };
-    for (const [name, n] of wins) tiers[n >= 10 ? "schooler" : n >= 3 ? "rare" : "deep-cut"].push(name);
+    for (const [name, n] of [...wins].sort((a, b) => b[1] - a[1])) tiers[n >= 10 ? "schooler" : n >= 3 ? "rare" : "deep-cut"].push(name);
     return [`Jolpica F1 API: every Grand Prix winner since ${F1_YEARS()[0]}, by wins`, { ...tiers, aliases: aliasMap(withAliases([...wins.keys()].map((name) => ({ name })), surname)) }];
   },
   async F1_CONSTRUCTORS() {
@@ -215,7 +207,7 @@ export default {
       seasons.set(c.name, [...(seasons.get(c.name) ?? []), y]);
     const last = Math.max(...[...seasons.values()].flat());
     const tiers = { schooler: [], rare: [] }; // still racing = Wrister; an old name (Toro Rosso, Racing Point) = Snipe
-    for (const [name, ys] of seasons) tiers[ys.includes(last) ? "schooler" : "rare"].push(name);
+    for (const [name, ys] of [...seasons].sort((a, b) => b[1].length - a[1].length)) tiers[ys.includes(last) ? "schooler" : "rare"].push(name);
     const aliases = {};
     for (const name of seasons.keys()) for (const al of coreName(name)) if (al !== name && al.length * 2 >= name.length) aliases[al] = name; // not "Point"
     return [`Jolpica F1 API: every F1 team since ${years[0]}`, { ...tiers, aliases }];
@@ -227,7 +219,7 @@ export default {
       races.set(r.Circuit.circuitName, (races.get(r.Circuit.circuitName) ?? 0) + 1); info.set(r.Circuit.circuitName, r.Circuit);
     }
     const tiers = { schooler: [], rare: [], "deep-cut": [] }, aliases = {};
-    for (const [name, n] of races) {
+    for (const [name, n] of [...races].sort((a, b) => b[1] - a[1])) {
       tiers[n >= 6 ? "schooler" : n >= 2 ? "rare" : "deep-cut"].push(name);
       // City names count ("Melbourne", "Monza"); a stripped core name that's just a common word ("Albert") doesn't.
       for (const al of [info.get(name).Location.locality, ...coreName(name).filter((c) => !isCommonWord(c))]) if (al && al !== name) aliases[al] = name;

@@ -2,7 +2,7 @@
  "name": "PASTA_SHAPES",
  "source": "Wikipedia: List of pasta",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Caccavelle",
@@ -16,7 +16,9 @@
    "Ravioli",
    "Tagliatelle",
    "Tortellini",
-   "Fettuccine",
+   "Fettuccine"
+  ],
+  "rare": [
    "Cavatappi",
    "Spaghetti alla chitarra",
    "Rigatoni",
@@ -47,11 +49,11 @@
    "Cappelletti",
    "Su Filindeu",
    "Campanelle",
-   "Rotelle",
-   "Pici",
-   "Ditali"
+   "Rotelle"
   ],
-  "rare": [
+  "deep-cut": [
+   "Pici",
+   "Ditali",
    "Testaroli",
    "Cascatelli",
    "Tortelloni",
@@ -113,9 +115,7 @@
    "Boccoli",
    "Cappelli da chef",
    "Castellane",
-   "Chifferi"
-  ],
-  "deep-cut": [
+   "Chifferi",
    "Cicioneddos",
    "Creste di gallo",
    "Fagioloni",

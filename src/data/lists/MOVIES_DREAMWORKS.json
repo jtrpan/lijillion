@@ -2,7 +2,7 @@
  "name": "MOVIES_DREAMWORKS",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 57 DreamWorks Animation films (Wikidata production company Q500088) with 6,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 65%, Bar Down after. Score at the cuts: 916645 / 217387 / 65576.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 65%, Bar Down after. Score at the cuts: 916645 / 217387 / 65576. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP272%20wd%3AQ500088.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -18,7 +18,9 @@
    "How to Train Your Dragon 2",
    "Shrek the Third",
    "Kung Fu Panda 2",
-   "Megamind",
+   "Megamind"
+  ],
+  "rare": [
    "Madagascar: Escape 2 Africa",
    "The Croods",
    "Shrek Forever After",
@@ -26,9 +28,7 @@
    "Puss in Boots: The Last Wish",
    "Kung Fu Panda 3",
    "Madagascar 3: Europe's Most Wanted",
-   "Shark Tale"
-  ],
-  "rare": [
+   "Shark Tale",
    "Puss in Boots",
    "Rise of the Guardians",
    "Over the Hedge",
@@ -36,7 +36,9 @@
    "Monsters vs. Aliens",
    "How to Train Your Dragon: The Hidden World",
    "Antz",
-   "The Prince of Egypt",
+   "The Prince of Egypt"
+  ],
+  "deep-cut": [
    "The Boss Baby",
    "Wallace & Gromit: The Curse of the Were-Rabbit",
    "Flushed Away",
@@ -48,9 +50,7 @@
    "Spirit: Stallion of the Cimarron",
    "Kung Fu Panda 4",
    "Mr. Peabody & Sherman",
-   "The Bad Guys"
-  ],
-  "deep-cut": [
+   "The Bad Guys",
    "Sinbad: Legend of the Seven Seas",
    "The Croods: A New Age",
    "Abominable",

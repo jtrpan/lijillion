@@ -2,7 +2,7 @@
  "name": "KOREAN_DISHES",
  "source": "Wikipedia: List of Korean dishes",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Soju",
@@ -14,7 +14,9 @@
    "Makgeolli",
    "Jjajangmyeon",
    "Budae-jjigae",
-   "Naengmyeon",
+   "Naengmyeon"
+  ],
+  "rare": [
    "Japchae",
    "Bori-cha",
    "Sundubu jjigae",
@@ -30,16 +32,16 @@
    "Sundae",
    "Chinese bellflower",
    "Samgyeopsal",
-   "Mandu"
-  ],
-  "rare": [
+   "Mandu",
    "Gukbap",
    "Yukhoe",
    "Kimchi jjigae",
    "Bungeoppang",
    "Yukgaejang",
    "Seolleongtang",
-   "Ssamjang",
+   "Ssamjang"
+  ],
+  "deep-cut": [
    "Pajeon",
    "Yuja-cha",
    "Samgyetang",
@@ -68,9 +70,7 @@
    "Galbitang",
    "Kongnamul",
    "Daktoritang",
-   "Saeujeot"
-  ],
-  "deep-cut": [
+   "Saeujeot",
    "Baek kimchi",
    "Galbijjim",
    "Andong jjimdak",

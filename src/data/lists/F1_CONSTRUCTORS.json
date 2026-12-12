@@ -1,8 +1,18 @@
 {
  "name": "F1_CONSTRUCTORS",
  "source": "Jolpica F1 API: every F1 team since 2019",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.jolpi.ca/ergast/f1/2019/constructors/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2020/constructors/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2021/constructors/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2022/constructors/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2023/constructors/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2024/constructors/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2025/constructors/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2026/constructors/?limit=100"
+ ],
  "tiers": {
   "schooler": [
    "Ferrari",
@@ -10,20 +20,22 @@
    "McLaren",
    "Mercedes",
    "Red Bull",
-   "Williams",
+   "Williams"
+  ],
+  "rare": [
    "Alpine F1 Team",
    "Aston Martin",
    "RB F1 Team",
    "Audi",
-   "Cadillac F1 Team"
-  ],
-  "rare": [
+   "Cadillac F1 Team",
    "Alfa Romeo",
-   "Racing Point",
-   "Renault",
-   "Toro Rosso",
    "AlphaTauri",
-   "Sauber"
+   "Racing Point"
+  ],
+  "deep-cut": [
+   "Renault",
+   "Sauber",
+   "Toro Rosso"
   ]
  },
  "aliases": {}

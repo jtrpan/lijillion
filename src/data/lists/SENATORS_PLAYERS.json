@@ -2,7 +2,7 @@
  "name": "SENATORS_PLAYERS",
  "source": "NHL stats API: all 484 Senators players, by games played (300+ = Wrister, a season+ = Snipe)",
  "retrieved": "2026-12-12",
- "method": "Tiers from the source's own ranking or Wikipedia page views (see this source in scripts/sources/).",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D2",
   "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=100&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D2",
@@ -27,7 +27,9 @@
    "Chris Kelly",
    "Alexei Yashin",
    "Drake Batherson",
-   "Tim Stützle",
+   "Tim Stützle"
+  ],
+  "rare": [
    "Marian Hossa",
    "Shaun Van Allen",
    "Bobby Ryan",
@@ -53,9 +55,7 @@
    "Shane Pinto",
    "Peter Schaefer",
    "Marc Methot",
-   "Alexandre Daigle"
-  ],
-  "rare": [
+   "Alexandre Daigle",
    "Zdeno Chara",
    "Erik Condra",
    "Martin Havlat",
@@ -83,7 +83,9 @@
    "Vinny Prospal",
    "Patrick Wiercioch",
    "Jarkko Ruutu",
-   "Nikita Zaitsev",
+   "Nikita Zaitsev"
+  ],
+  "deep-cut": [
    "Derick Brassard",
    "Travis Hamonic",
    "Curtis Leschyshyn",
@@ -183,9 +185,7 @@
    "Scott Levins",
    "Chris Murray",
    "Colin Forbes",
-   "Alex DeBrincat"
-  ],
-  "deep-cut": [
+   "Alex DeBrincat",
    "Mike Peluso",
    "David Legwand",
    "Tom Preissing",

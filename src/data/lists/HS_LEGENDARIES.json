@@ -2,7 +2,7 @@
  "name": "HS_LEGENDARIES",
  "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 884 collectible legendary minions",
  "retrieved": "2026-12-12",
- "method": "Classic/Legacy set → Wrister; the rest by release order (card id): older half → Snipe, newer → Bar Down.",
+ "method": "Classic/Legacy set → Wrister; the rest by release order (card id): older half → Snipe, newer → Bar Down. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json"
  ],
@@ -25,7 +25,9 @@
    "Leeroy Jenkins",
    "Tinkmaster Overspark",
    "Alexstrasza",
-   "Hogger",
+   "Hogger"
+  ],
+  "rare": [
    "Old Murk-Eye",
    "Bloodmage Thalnos",
    "Deathwing",
@@ -42,9 +44,7 @@
    "The Black Knight",
    "King Mukla",
    "Sylvanas Windrunner",
-   "Elite Tauren Chieftain"
-  ],
-  "rare": [
+   "Elite Tauren Chieftain",
    "Maexxna",
    "Kel'Thuzad",
    "Stalagg",
@@ -103,7 +103,9 @@
    "Arch-Thief Rafaam",
    "Y'Shaarj, Rage Unbound",
    "Fandral Staghelm",
-   "Xaril, Poisoned Mind",
+   "Xaril, Poisoned Mind"
+  ],
+  "deep-cut": [
    "Anomalus",
    "Cho'gall",
    "Mukla, Tyrant of the Vale",
@@ -469,9 +471,7 @@
    "Priestess Valishj",
    "The Leviathan",
    "Blademaster Okani",
-   "Lady Naz'jar"
-  ],
-  "deep-cut": [
+   "Lady Naz'jar",
    "Radiance of Azshara",
    "Blackwater Behemoth",
    "Pirate Admiral Hooktusk",

@@ -2,7 +2,7 @@
  "name": "SPICES_AND_HERBS",
  "source": "Wikipedia: List of culinary herbs and spices",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Saffron",
@@ -16,7 +16,9 @@
    "Turmeric",
    "Chicory",
    "Capers",
-   "Paprika",
+   "Paprika"
+  ],
+  "rare": [
    "Chili pepper",
    "Ginger",
    "Fenugreek",
@@ -47,10 +49,10 @@
    "Silphium",
    "Oregano",
    "Sorrel",
-   "Poppy seed",
-   "Kaffir lime leaves"
+   "Poppy seed"
   ],
-  "rare": [
+  "deep-cut": [
+   "Kaffir lime leaves",
    "Makrud lime leaves",
    "Lavender",
    "Celery",
@@ -111,9 +113,7 @@
    "Aidan fruit",
    "Aridan",
    "Wormwood",
-   "Huacatay"
-  ],
-  "deep-cut": [
+   "Huacatay",
    "Alexanders",
    "Tasmannia lanceolata",
    "Zedoary",

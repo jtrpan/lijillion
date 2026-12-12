@@ -2,7 +2,7 @@
  "name": "MOVIES_SPIELBERG",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 36 films directed by Steven Spielberg (Wikidata P57 Q8877) with 6,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 1676624 / 486490 / 145948.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 35%, Snipe to 70%, Bar Down after. Score at the cuts: 1676624 / 486490 / 145948. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP57%20wd%3AQ8877.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -17,14 +17,14 @@
    "Raiders of the Lost Ark",
    "Indiana Jones and the Last Crusade",
    "Jaws",
-   "Minority Report",
+   "Minority Report"
+  ],
+  "rare": [
    "Indiana Jones and the Temple of Doom",
    "Ready Player One",
    "The Terminal",
    "Indiana Jones and the Kingdom of the Crystal Skull",
-   "War of the Worlds"
-  ],
-  "rare": [
+   "War of the Worlds",
    "The Lost World: Jurassic Park",
    "E.T. the Extra-Terrestrial",
    "Bridge of Spies",
@@ -32,13 +32,13 @@
    "Hook",
    "Lincoln",
    "The Adventures of Tintin",
-   "Munich",
+   "Munich"
+  ],
+  "deep-cut": [
    "Close Encounters of the Third Kind",
    "Disclosure Day",
    "War Horse",
-   "The Post"
-  ],
-  "deep-cut": [
+   "The Post",
    "Empire of the Sun",
    "West Side Story",
    "The Fabelmans",

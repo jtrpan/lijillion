@@ -2,7 +2,7 @@
  "name": "MOVIES_MCU",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 39 Marvel Cinematic Universe films (Wikidata part of the series / universe Q642878) with 6,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 65%, Bar Down after. Score at the cuts: 1596778 / 960877 / 513679.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 65%, Bar Down after. Score at the cuts: 1596778 / 960877 / 513679. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%7B%20%3Ff%20wdt%3AP179%20wd%3AQ642878%20%7D%20UNION%20%7B%20%3Ff%20wdt%3AP1434%20wd%3AQ642878%20%7D%20UNION%20%7B%20%3Ff%20wdt%3AP361%20wd%3AQ642878%20%7D%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -17,13 +17,13 @@
    "Iron Man",
    "Spider-Man: No Way Home",
    "Avengers: Age of Ultron",
-   "Captain America: The Winter Soldier",
+   "Captain America: The Winter Soldier"
+  ],
+  "rare": [
    "Captain America: The First Avenger",
    "Thor",
    "Iron Man 3",
-   "Iron Man 2"
-  ],
-  "rare": [
+   "Iron Man 2",
    "Captain America: Civil War",
    "Black Panther",
    "Thor: Ragnarok",
@@ -32,13 +32,13 @@
    "Spider-Man: Homecoming",
    "Ant-Man",
    "Thor: The Dark World",
-   "Spider-Man: Far from Home",
+   "Spider-Man: Far from Home"
+  ],
+  "deep-cut": [
    "Captain Marvel",
    "Deadpool & Wolverine",
    "The Incredible Hulk",
-   "Doctor Strange in the Multiverse of Madness"
-  ],
-  "deep-cut": [
+   "Doctor Strange in the Multiverse of Madness",
    "Ant-Man and the Wasp",
    "Shang-Chi and the Legend of the Ten Rings",
    "Guardians of the Galaxy Vol. 3",

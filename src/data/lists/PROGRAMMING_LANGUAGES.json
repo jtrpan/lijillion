@@ -2,7 +2,7 @@
  "name": "PROGRAMMING_LANGUAGES",
  "source": "Wikipedia: List of programming languages",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "rare": [
    "PHP",
@@ -68,7 +68,9 @@
    "Logo",
    "Clojure",
    "S2",
-   "Legoscript",
+   "Legoscript"
+  ],
+  "deep-cut": [
    "Not Quite C",
    "AutoHotkey",
    "SAS",
@@ -263,9 +265,7 @@
    "Alef",
    "P4",
    "OpenEdge Advanced Business Language",
-   "Kodu"
-  ],
-  "deep-cut": [
+   "Kodu",
    "High Level Assembly",
    "Apache Pig latin",
    "Futhark",

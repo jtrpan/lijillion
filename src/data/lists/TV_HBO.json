@@ -2,7 +2,7 @@
  "name": "TV_HBO",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 165 HBO series (Wikidata original broadcaster HBO Q23633) with 3,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2691405 / 274668 / 36438.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2691405 / 274668 / 36438. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP449%20wd%3AQ23633.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -21,10 +21,10 @@
    "The Wire",
    "Succession",
    "The White Lotus",
-   "Euphoria",
-   "A Knight of the Seven Kingdoms"
+   "Euphoria"
   ],
   "rare": [
+   "A Knight of the Seven Kingdoms",
    "True Blood",
    "The Penguin",
    "Big Little Lies",
@@ -53,7 +53,9 @@
    "Lanterns",
    "His Dark Materials",
    "Girls",
-   "Task",
+   "Task"
+  ],
+  "deep-cut": [
    "Ballers",
    "Veep",
    "Dune: Prophecy",
@@ -69,9 +71,7 @@
    "The Rehearsal",
    "John Adams",
    "Vice Principals",
-   "The Deuce"
-  ],
-  "deep-cut": [
+   "The Deuce",
    "Bored to Death",
    "Scenes from a Marriage",
    "We Own This City",

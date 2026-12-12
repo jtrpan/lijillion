@@ -2,7 +2,7 @@
  "name": "BLUE_JAYS_PLAYERS",
  "source": "MLB Stats API: all 1004 Blue Jays, by games played for Toronto",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Tony Fernández",
@@ -23,7 +23,9 @@
    "Adam Lind",
    "Garth Iorg",
    "Kelly Gruber",
-   "John Olerud",
+   "John Olerud"
+  ],
+  "rare": [
    "Shannon Stewart",
    "Dámaso García",
    "Alex Gonzalez",
@@ -65,9 +67,7 @@
    "Otto Velez",
    "Duane Ward",
    "Roy Howell",
-   "Dan Plesac"
-  ],
-  "rare": [
+   "Dan Plesac",
    "Cavan Biggio",
    "Ernie Clement",
    "Randal Grichuk",
@@ -107,7 +107,9 @@
    "Rajai Davis",
    "Yunel Escobar",
    "Ezequiel Carrera",
-   "Tony Batista",
+   "Tony Batista"
+  ],
+  "deep-cut": [
    "Davis Schneider",
    "Raúl Mondesi",
    "Nelson Liriano",
@@ -321,9 +323,7 @@
    "Rafael Dolis",
    "Kevin Cash",
    "Felipe Crespo",
-   "Bradley Zimmer"
-  ],
-  "deep-cut": [
+   "Bradley Zimmer",
    "Jim Gott",
    "Jesús Sánchez",
    "Turner Ward",

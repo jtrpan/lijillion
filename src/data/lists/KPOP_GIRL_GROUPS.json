@@ -2,7 +2,7 @@
  "name": "KPOP_GIRL_GROUPS",
  "source": "Wikipedia: Category:South Korean girl groups",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Blackpink",
@@ -17,7 +17,9 @@
    "Ive",
    "Unis",
    "I-dle",
-   "Iz*One",
+   "Iz*One"
+  ],
+  "rare": [
    "Meovv",
    "Hearts2Hearts",
    "Tuide",
@@ -54,7 +56,9 @@
    "Ablume",
    "AtHeart",
    "OWIS",
-   "Chocolat",
+   "Chocolat"
+  ],
+  "deep-cut": [
    "GFriend",
    "Oh My Girl",
    "Artms",
@@ -66,9 +70,7 @@
    "Girl's Day",
    "Viviz",
    "Dreamcatcher",
-   "After School"
-  ],
-  "rare": [
+   "After School",
    "STAYC",
    "The Kim Sisters",
    "Say My Name",
@@ -154,9 +156,7 @@
    "Berry Good",
    "Odd Youth",
    "GWSN",
-   "JQT"
-  ],
-  "deep-cut": [
+   "JQT",
    "Acid Angel from Asia",
    "Uni.T",
    "Hot Issue",

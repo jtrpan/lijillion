@@ -90,7 +90,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
         <summary className="cursor-pointer text-lg font-black">How to play</summary>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/85">
           <li>One game a day: 7 shots (prompts), 25 seconds each.</li>
-          <li>Type one answer. Spelling doesn't have to be perfect.</li>
+          <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>
           <li>Rarer answer = prettier goal = more points. Perfect game: 700.</li>
           <li>Each prompt has one secret answer that scores The Michigan.</li>
           <li>Unlimited is practice. Play forever, streak stays safe.</li>

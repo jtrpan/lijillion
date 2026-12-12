@@ -2,7 +2,7 @@
  "name": "CANADIAN_CITIES",
  "source": "Wikidata: 476 Canadian municipalities with 5,000+ people, biggest first",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Toronto",
@@ -19,7 +19,9 @@
    "Surrey",
    "Laval",
    "Halifax",
-   "London",
+   "London"
+  ],
+  "rare": [
    "Markham",
    "Vaughan",
    "Gatineau",
@@ -29,9 +31,7 @@
    "Burnaby",
    "Windsor",
    "Regina",
-   "Oakville"
-  ],
-  "rare": [
+   "Oakville",
    "Richmond",
    "Richmond Hill",
    "Burlington",
@@ -75,7 +75,9 @@
    "Maple Ridge",
    "North Vancouver",
    "Niagara Falls",
-   "Repentigny",
+   "Repentigny"
+  ],
+  "deep-cut": [
    "Newmarket",
    "Chilliwack",
    "Drummondville",
@@ -131,9 +133,7 @@
    "Mission",
    "St. Thomas",
    "Charlottetown",
-   "Prince Albert"
-  ],
-  "deep-cut": [
+   "Prince Albert",
    "Spruce Grove",
    "Penticton",
    "Lakeshore",

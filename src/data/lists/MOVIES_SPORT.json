@@ -2,7 +2,7 @@
  "name": "MOVIES_SPORT",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 504 sports films (IMDb genre Sport, or Wikidata sport film Q1339864) with 6,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2558616 / 195075 / 36768. 61 less-known one-word titles that are common words or first names were left out.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2558616 / 195075 / 36768. 61 less-known one-word titles that are common words or first names were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP136%2Fwdt%3AP279*%20wd%3AQ1339864%3B%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -24,7 +24,9 @@
    "F1: The Movie",
    "The Blind Side",
    "Real Steel",
-   "Ace Ventura: Pet Detective",
+   "Ace Ventura: Pet Detective"
+  ],
+  "rare": [
    "Creed",
    "The Wrestler",
    "Jerry Maguire",
@@ -49,9 +51,7 @@
    "Air",
    "She's the Man",
    "Coach Carter",
-   "The Waterboy"
-  ],
-  "rare": [
+   "The Waterboy",
    "King Richard",
    "Blades of Glory",
    "Challengers",
@@ -78,7 +78,9 @@
    "The Karate Kid Part II",
    "42",
    "Eddie the Eagle",
-   "Days of Thunder",
+   "Days of Thunder"
+  ],
+  "deep-cut": [
    "Bloodsport",
    "White Men Can't Jump",
    "The Game Plan",
@@ -169,9 +171,7 @@
    "Mr. Woodcock",
    "Father Stu",
    "Borg vs. McEnroe",
-   "Hardball"
-  ],
-  "deep-cut": [
+   "Hardball",
    "The Greatest Game Ever Played",
    "Chasing Mavericks",
    "One Night in Miami...",

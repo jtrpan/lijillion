@@ -2,7 +2,7 @@
  "name": "HSBG_HEROES",
  "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 125 Battlegrounds heroes",
  "retrieved": "2026-12-12",
- "method": "Release order (card id): first 30% → Wrister, to 65% → Snipe, newest → Bar Down.",
+ "method": "Release order (card id): first 30% → Wrister, to 65% → Snipe, newest → Bar Down. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json"
  ],
@@ -18,7 +18,9 @@
    "George the Fallen",
    "A. F. Kay",
    "Millificent Manastorm",
-   "Patches the Pirate",
+   "Patches the Pirate"
+  ],
+  "rare": [
    "The Great Akazamzarak",
    "The Lich King",
    "Shudderwock",
@@ -43,11 +45,11 @@
    "Deathwing",
    "Ysera",
    "Fungalmancer Flurgl",
-   "Alexstrasza",
-   "Nozdormu",
-   "Malygos"
+   "Alexstrasza"
   ],
-  "rare": [
+  "deep-cut": [
+   "Nozdormu",
+   "Malygos",
    "Aranna Starseeker",
    "Kael'thas Sunstrider",
    "Maiev Shadowsong",
@@ -90,9 +92,7 @@
    "Vanndar Stormpike",
    "Ini Stormcoil",
    "Ambassador Faelin",
-   "Onyxia"
-  ],
-  "deep-cut": [
+   "Onyxia",
    "Murloc Holmes",
    "Lady Vashj",
    "Ozumat",

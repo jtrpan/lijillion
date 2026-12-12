@@ -2,7 +2,7 @@
  "name": "MOVIES_CHRISTMAS",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 285 Christmas films (Wikidata Christmas film Q28026639) with 6,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 15%, Snipe to 50%, Bar Down after. Score at the cuts: 1047997 / 134265 / 22978. 14 less-known one-word titles that are common words or first names were left out.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 15%, Snipe to 50%, Bar Down after. Score at the cuts: 1047997 / 134265 / 22978. 14 less-known one-word titles that are common words or first names were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP136%2Fwdt%3AP279*%20wd%3AQ28026639.%20%3Ff%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -22,7 +22,9 @@
    "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
    "Eyes Wide Shut",
    "The Nightmare Before Christmas",
-   "Shazam!",
+   "Shazam!"
+  ],
+  "rare": [
    "Die Hard 2",
    "The Holiday",
    "Batman Returns",
@@ -52,9 +54,7 @@
    "A Christmas Carol",
    "Home Alone 3",
    "Why Him?",
-   "Just Friends"
-  ],
-  "rare": [
+   "Just Friends",
    "Serendipity",
    "Jingle All the Way",
    "The Family Man",
@@ -63,7 +63,9 @@
    "Little Fockers",
    "Violent Night",
    "The Grinch",
-   "On Her Majesty's Secret Service",
+   "On Her Majesty's Secret Service"
+  ],
+  "deep-cut": [
    "Last Christmas",
    "Alvin and the Chipmunks",
    "Ghosts of Girlfriends Past",
@@ -148,9 +150,7 @@
    "Candy Cane Lane",
    "A Christmas Prince",
    "Dear Santa",
-   "The Knight Before Christmas"
-  ],
-  "deep-cut": [
+   "The Knight Before Christmas",
    "Merry Christmas Mr. Lawrence",
    "Silent Night, Deadly Night",
    "The Noel Diary",

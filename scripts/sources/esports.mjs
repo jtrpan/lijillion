@@ -5,7 +5,7 @@ import { byQuantile, get, isCommonWord, key, noParen, wikidata } from "../lib.mj
 // ── Leaguepedia (lol.fandom.com) Cargo ─────────────────────────────────────────
 const LP = "https://lol.fandom.com/api.php?";
 /** Every row of a Cargo query (pages of 500). get() retries Leaguepedia's HTTP-200 {error} rate limits. */
-async function cargo(p) {
+export async function cargo(p) {
   const out = [];
   for (let offset = 0; ; offset += 500) {
     const d = await get(LP + new URLSearchParams({ action: "cargoquery", format: "json", limit: "500", offset: String(offset), ...p }));

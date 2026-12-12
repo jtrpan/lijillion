@@ -2,7 +2,7 @@
  "name": "OTTAWA_NEIGHBOURHOODS",
  "source": "Wikipedia: List of neighbourhoods in Ottawa",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Ottawa",
@@ -18,7 +18,9 @@
    "Rockcliffe Park",
    "The Glebe",
    "Barrhaven",
-   "Vanier",
+   "Vanier"
+  ],
+  "rare": [
    "Gloucester",
    "Centretown West",
    "Manotick",
@@ -59,7 +61,9 @@
    "Kars",
    "Old Ottawa East",
    "Munster",
-   "North Gower",
+   "North Gower"
+  ],
+  "deep-cut": [
    "Fallowfield",
    "Overbrook",
    "Britannia Village",
@@ -78,9 +82,7 @@
    "Riverview",
    "Burritts Rapids",
    "Goulbourn",
-   "Leitrim"
-  ],
-  "rare": [
+   "Leitrim",
    "Whitehaven",
    "Hunt Club",
    "Kanata Lakes",
@@ -184,9 +186,7 @@
    "Chaperal",
    "Kempark",
    "Kenson Park",
-   "Gloucester Glen"
-  ],
-  "deep-cut": [
+   "Gloucester Glen",
    "Tanglewood",
    "Malakoff",
    "Sheffield Glen",

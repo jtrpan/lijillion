@@ -2,7 +2,7 @@
  "name": "SHARKS_PLAYERS",
  "source": "NHL stats API: all 476 Sharks players, by games played for the team (300+ = Wrister, a season+ = Snipe)",
  "retrieved": "2026-12-12",
- "method": "Tiers from the source's own ranking or Wikipedia page views (see this source in scripts/sources/).",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D29%20and%20gameTypeId%3D2",
   "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=100&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D29%20and%20gameTypeId%3D2",
@@ -27,7 +27,9 @@
    "Evgeni Nabokov",
    "Marco Sturm",
    "Mike Ricci",
-   "Marcus Ragnarsson",
+   "Marcus Ragnarsson"
+  ],
+  "rare": [
    "Jeff Friesen",
    "Mario Ferraro",
    "Brad Stuart",
@@ -53,9 +55,7 @@
    "Milan Michalek",
    "Kyle McLaren",
    "Todd Harvey",
-   "Jason Demers"
-  ],
-  "rare": [
+   "Jason Demers",
    "Alexander Korolyuk",
    "Antti Niemi",
    "Erik Karlsson",
@@ -83,7 +83,9 @@
    "Jamie McGinn",
    "Ray Whitney",
    "Rob Zettler",
-   "Alexander Barabanov",
+   "Alexander Barabanov"
+  ],
+  "deep-cut": [
    "Tyler Toffoli",
    "Noah Gregor",
    "Jamie Baker",
@@ -190,9 +192,7 @@
    "Adam Gaudette",
    "Yaroslav Askarov",
    "Shakir Mukhamadullin",
-   "Brad Staubitz"
-  ],
-  "deep-cut": [
+   "Brad Staubitz",
    "Shawn Heins",
    "Andrei Zyuzin",
    "Adam Burish",

@@ -2,7 +2,7 @@
  "name": "COUNTRIES_ASIA",
  "source": "asia: UN members (+ transcontinental), ranked by Wikipedia views",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "shortForms": "nicknames",
  "tiers": {
   "schooler": [
@@ -14,12 +14,12 @@
    "Japan",
    "North Korea",
    "Turkey",
-   "Philippines",
-   "Indonesia",
-   "Iran",
-   "Egypt"
+   "Philippines"
   ],
   "rare": [
+   "Indonesia",
+   "Iran",
+   "Egypt",
    "Pakistan",
    "Bangladesh",
    "United Arab Emirates",
@@ -31,14 +31,14 @@
    "Afghanistan",
    "Malaysia",
    "Georgia",
-   "Sri Lanka",
+   "Sri Lanka"
+  ],
+  "deep-cut": [
    "South Korea",
    "Armenia",
    "Thailand",
    "Cyprus",
-   "Uzbekistan"
-  ],
-  "deep-cut": [
+   "Uzbekistan",
    "Yemen",
    "Mongolia",
    "Kyrgyzstan",

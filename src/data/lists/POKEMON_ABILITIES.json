@@ -2,7 +2,7 @@
  "name": "POKEMON_ABILITIES",
  "source": "PokéAPI database (abilities.csv): 315 main-series abilities; familiarity = the generation it came in",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 25%, Snipe to 50%, Bar Down after. Score at the cuts: 7 / 6 / 5.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 25%, Snipe to 50%, Bar Down after. Score at the cuts: 7 / 6 / 5. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/abilities.csv"
@@ -22,7 +22,9 @@
    "Water Absorb",
    "Oblivious",
    "Cloud Nine",
-   "Compound Eyes",
+   "Compound Eyes"
+  ],
+  "rare": [
    "Insomnia",
    "Color Change",
    "Immunity",
@@ -65,7 +67,9 @@
    "Truant",
    "Hustle",
    "Cute Charm",
-   "Plus",
+   "Plus"
+  ],
+  "deep-cut": [
    "Minus",
    "Forecast",
    "Sticky Hold",
@@ -87,9 +91,7 @@
    "Air Lock",
    "Tangled Feet",
    "Motor Drive",
-   "Rivalry"
-  ],
-  "rare": [
+   "Rivalry",
    "Steadfast",
    "Snow Cloak",
    "Gluttony",
@@ -167,9 +169,7 @@
    "Justified",
    "Rattled",
    "Magic Bounce",
-   "Sap Sipper"
-  ],
-  "deep-cut": [
+   "Sap Sipper",
    "Prankster",
    "Sand Force",
    "Iron Barbs",

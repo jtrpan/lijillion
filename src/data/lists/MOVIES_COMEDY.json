@@ -2,7 +2,7 @@
  "name": "MOVIES_COMEDY",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 6627 comedies (IMDb genre Comedy, or Wikidata comedy film Q157443) with 6,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2558616 / 186821 / 33938. 465 less-known one-word titles that are common words or first names were left out.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2558616 / 186821 / 33938. 465 less-known one-word titles that are common words or first names were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP136%2Fwdt%3AP279*%20wd%3AQ157443%3B%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -39,7 +39,9 @@
    "Ratatouille",
    "The Hangover",
    "A Clockwork Orange",
-   "Inside Out",
+   "Inside Out"
+  ],
+  "rare": [
    "The Big Lebowski",
    "Donnie Darko",
    "The Incredibles",
@@ -264,7 +266,9 @@
    "Grown Ups",
    "Bad Boys",
    "Almost Famous",
-   "BlacKkKlansman",
+   "BlacKkKlansman"
+  ],
+  "deep-cut": [
    "Jerry Maguire",
    "Serenity",
    "The Intern",
@@ -539,9 +543,7 @@
    "Zack and Miri Make a Porno",
    "The Princess Diaries",
    "Challengers",
-   "M3GAN"
-  ],
-  "rare": [
+   "M3GAN",
    "Team America: World Police",
    "Trading Places",
    "Four Weddings and a Funeral",
@@ -2159,9 +2161,7 @@
    "Lisa Frankenstein",
    "An Action Hero",
    "Stewie Griffin: The Untold Story",
-   "Bharat"
-  ],
-  "deep-cut": [
+   "Bharat",
    "Heavyweights",
    "Son of Rambow",
    "The Rules of the Game",

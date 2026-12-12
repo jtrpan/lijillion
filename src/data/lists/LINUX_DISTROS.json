@@ -2,7 +2,7 @@
  "name": "LINUX_DISTROS",
  "source": "Wikipedia: Category:Linux distributions",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Android",
@@ -18,7 +18,9 @@
    "LineageOS",
    "SteamOS",
    "Proxmox Virtual Environment",
-   "CachyOS",
+   "CachyOS"
+  ],
+  "rare": [
    "Red Hat Enterprise Linux",
    "OpenWrt",
    "Xiaomi HyperOS",
@@ -62,7 +64,9 @@
    "Elementary OS",
    "SUSE Linux Enterprise",
    "Tiny Core Linux",
-   "CalyxOS",
+   "CalyxOS"
+  ],
+  "deep-cut": [
    "Linux for PlayStation 2",
    "DiskStation Manager",
    "Xubuntu",
@@ -89,9 +93,7 @@
    "Azure Linux",
    "Garuda Linux",
    "PCLinuxOS",
-   "DivestOS"
-  ],
-  "rare": [
+   "DivestOS",
    "Solus",
    "Mobian",
    "GendBuntu",
@@ -209,9 +211,7 @@
    "Debian Pure Blend",
    "Twister OS",
    "Rocks Cluster Distribution",
-   "VectorLinux"
-  ],
-  "deep-cut": [
+   "VectorLinux",
    "Emmabuntüs",
    "LXLE Linux",
    "Gargoyle",

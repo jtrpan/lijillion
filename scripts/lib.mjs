@@ -237,17 +237,21 @@ function wordnet(roots, { exclude = [], depth } = {}) {
 async function wikidata(where, { aliasLangs = ["en"], min = 1, label = "en" } = {}) {
   // Flat rows (one per alias), grouped here: GROUP_CONCAT + a sub-select times out on today's query service.
   // Many people now have only a "mul" (all-languages) label, e.g. Kevin Durant: fall back to it.
-  const query = `SELECT ?item ?l ?n ?alt WHERE {
+  // Also the English description ("Canadian singer": what the item is known for) and the English Wikipedia title (patrolled,
+  // so it survives label vandalism like "agsjnKzyw," on a tennis player).
+  const query = `SELECT ?item ?l ?n ?alt ?d ?t WHERE {
   ${where}
   ?item wikibase:sitelinks ?n. FILTER(?n >= ${min})
   OPTIONAL { ?item rdfs:label ?own. FILTER(LANG(?own) = "${label}") }
   OPTIONAL { ?item rdfs:label ?mul. FILTER(LANG(?mul) = "mul") }
   BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))
+  OPTIONAL { ?item schema:description ?d. FILTER(LANG(?d) = "en") }
+  OPTIONAL { ?art schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?t }
   OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (${[...aliasLangs, "mul"].map((x) => `"${x}"`).join(", ")})) }
 }`;
   const byItem = new Map();
   for (const r of await sparql(query)) {
-    const e = byItem.get(r.item) ?? byItem.set(r.item, { name: noParen(r.l), aliases: [], score: Number(r.n), qid: r.item.split("/").pop() }).get(r.item);
+    const e = byItem.get(r.item) ?? byItem.set(r.item, { name: noParen(r.l), aliases: [], score: Number(r.n), qid: r.item.split("/").pop(), desc: r.d ?? "", title: r.t ? noParen(r.t) : "" }).get(r.item);
     if (r.alt && !e.aliases.includes(noParen(r.alt))) e.aliases.push(noParen(r.alt));
   }
   return { entries: [...byItem.values()].sort((a, b) => b.score - a.score), query };
@@ -300,3 +304,24 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
 }
 
 export { LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
+
+/**
+ * Krillion's tier sizes, fitted on 37 of its archive prompts (docs/KRILLION_RESEARCH.md §8): the head barely grows with
+ * the list. Wrister ≈ 3.1·n^0.26 (10 at n=100, 18 at 1,000), Snipe ≈ 1.7·n^0.56 (23 at 100, 83 at 1,000), Bar Down is the
+ * rest (92-99 % of big lists). Plankton stays hand-picked in prompts.ts. Tiers come in rank order, so this only moves the
+ * boundaries down: the tail of an oversized Wrister tier becomes the top of Snipe, and so on. It never promotes.
+ */
+export function krillionShape(tiers) {
+  const n = Object.values(tiers).reduce((a, l) => a + l.length, 0);
+  const out = { ...tiers }, cap = { schooler: Math.round(3.1 * n ** 0.26), rare: Math.round(1.7 * n ** 0.56) };
+  for (const [t, next] of [["schooler", "rare"], ["rare", "deep-cut"]]) {
+    const l = out[t] ?? [];
+    if (l.length <= cap[t] || alphabetical(l)) continue; // an A-Z tier has no ranking to cut by: leave it to the source
+    out[t] = l.slice(0, cap[t]);
+    out[next] = [...l.slice(cap[t]), ...(out[next] ?? [])];
+  }
+  return out;
+}
+// ponytail: "mostly A-Z" heuristic; a source that ranks should just return its tiers best-first.
+const alphabetical = (l) => l.length > 5 && l.slice(1).filter((x, i) => l[i].toLowerCase() <= x.toLowerCase()).length / (l.length - 1) > 0.9;
+export const SHAPE_NOTE = "Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).";

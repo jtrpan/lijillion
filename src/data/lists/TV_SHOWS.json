@@ -2,7 +2,7 @@
  "name": "TV_SHOWS",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 3306 TV series with 8,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2713719 / 136812 / 29387. 419 less-known one-word titles that are common words or first names were left out.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 2713719 / 136812 / 29387. 419 less-known one-word titles that are common words or first names were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://datasets.imdbws.com/title.basics.tsv.gz",
   "https://datasets.imdbws.com/title.ratings.tsv.gz"
@@ -33,7 +33,9 @@
    "The Queen's Gambit",
    "Prison Break",
    "The Mandalorian",
-   "Vikings",
+   "Vikings"
+  ],
+  "rare": [
    "The Witcher",
    "Money Heist",
    "Band of Brothers",
@@ -180,7 +182,9 @@
    "The Last Dance",
    "Entourage",
    "Silicon Valley",
-   "Dragon Ball Z",
+   "Dragon Ball Z"
+  ],
+  "deep-cut": [
    "Teen Wolf",
    "Beef",
    "The Pitt",
@@ -272,9 +276,7 @@
    "Adventure Time",
    "The Newsroom",
    "Lie to Me",
-   "The Killing"
-  ],
-  "rare": [
+   "The Killing",
    "Supergirl",
    "The Leftovers",
    "Ms. Marvel",
@@ -1014,9 +1016,7 @@
    "A Good Girl's Guide to Murder",
    "Heeramandi: The Diamond Bazaar",
    "Blood of Zeus",
-   "Quicksand"
-  ],
-  "deep-cut": [
+   "Quicksand",
    "Lois & Clark: The New Adventures of Superman",
    "'Allo 'Allo!",
    "Rascal Does Not Dream of Bunny Girl Senpai",

@@ -2,7 +2,7 @@
  "name": "POKEMON_GEN3",
  "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 135 Generation III species (Hoenn, #252-386); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 23.07 / 11.07 / 6.07.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 23.07 / 11.07 / 6.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
@@ -23,12 +23,12 @@
    "Groudon",
    "Jirachi",
    "Blaziken",
-   "Regirock",
-   "Registeel",
-   "Latios",
-   "Mawile"
+   "Regirock"
   ],
   "rare": [
+   "Registeel",
+   "Latios",
+   "Mawile",
    "Absol",
    "Latias",
    "Swampert",
@@ -52,7 +52,9 @@
    "Salamence",
    "Ludicolo",
    "Seedot",
-   "Wailmer",
+   "Wailmer"
+  ],
+  "deep-cut": [
    "Flygon",
    "Cacturne",
    "Seviper",
@@ -61,9 +63,7 @@
    "Metagross",
    "Combusken",
    "Wurmple",
-   "Lotad"
-  ],
-  "deep-cut": [
+   "Lotad",
    "Lombre",
    "Nuzleaf",
    "Shiftry",

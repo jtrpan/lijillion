@@ -75,7 +75,7 @@ test("Asa easter egg, closed lists, unlisted answers, timeouts", () => {
 test("big sourced lists: obscure real names score, wrong names miss", () => {
   assert.equal(judge(get("jays-player"), "Danny Ainge").tier, "deep-cut"); // yes, the NBA guy (hand-tiered: his fame is from basketball)
   assert.equal(judge(get("jays-player"), "Mike Trout").tier, "miss");
-  assert.equal(judge(get("lol-champion"), "Locke").tier, "rare");
+  assert.equal(judge(get("lol-champion"), "Locke").tier, "deep-cut"); // 2026 champion, few pro picks yet
   assert.equal(judge(get("lol-champion"), "Faker").tier, "miss");
   assert.equal(judge(get("lol-champion"), "kaisa").matched, "Kai'Sa");
   assert.equal(judge(get("deadlock-hero"), "rat king").tier, "deep-cut");

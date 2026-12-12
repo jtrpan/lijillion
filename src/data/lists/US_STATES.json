@@ -2,7 +2,7 @@
  "name": "US_STATES",
  "source": "the 50 US states, ranked by Wikipedia views",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Texas",
@@ -13,13 +13,13 @@
    "Florida",
    "Michigan",
    "Pennsylvania",
-   "New York",
+   "New York"
+  ],
+  "rare": [
    "Ohio",
    "Georgia",
    "Massachusetts",
-   "North Carolina"
-  ],
-  "rare": [
+   "North Carolina",
    "New Jersey",
    "Minnesota",
    "Washington",
@@ -30,16 +30,16 @@
    "Alabama",
    "Missouri",
    "Kansas",
-   "Maine",
+   "Maine"
+  ],
+  "deep-cut": [
    "Montana",
    "Illinois",
    "Colorado",
    "Connecticut",
    "Maryland",
    "Louisiana",
-   "Tennessee"
-  ],
-  "deep-cut": [
+   "Tennessee",
    "Arizona",
    "Iowa",
    "Utah",

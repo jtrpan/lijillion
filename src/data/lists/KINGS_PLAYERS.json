@@ -2,7 +2,7 @@
  "name": "KINGS_PLAYERS",
  "source": "NHL stats API: all 729 Kings players, by games played for the team (300+ = Wrister, a season+ = Snipe)",
  "retrieved": "2026-12-12",
- "method": "Tiers from the source's own ranking or Wikipedia page views (see this source in scripts/sources/).",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D14%20and%20gameTypeId%3D2",
   "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=100&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D14%20and%20gameTypeId%3D2",
@@ -31,7 +31,9 @@
    "Kyle Clifford",
    "Mark Hardy",
    "Jay Wells",
-   "Bernie Nicholls",
+   "Bernie Nicholls"
+  ],
+  "rare": [
    "Alec Martinez",
    "Ian Laperriere",
    "Jeff Carter",
@@ -93,15 +95,15 @@
    "Doug Smith",
    "Glen Murray",
    "Tim Watters",
-   "Kevin Fiala"
-  ],
-  "rare": [
+   "Kevin Fiala",
    "Michael Cammalleri",
    "Bryan Smolinski",
    "Jordan Nolan",
    "Darryl Sydor",
    "Yanic Perreault",
-   "Phil Sykes",
+   "Phil Sykes"
+  ],
+  "deep-cut": [
    "Aki Berg",
    "Raitis Ivanans",
    "Glenn Goldup",
@@ -307,9 +309,7 @@
    "Trent Klatt",
    "Jason Blake",
    "Pierre-Luc Dubois",
-   "Wayne Rutledge"
-  ],
-  "deep-cut": [
+   "Wayne Rutledge",
    "Brent Thompson",
    "Ilya Kovalchuk",
    "Milan Lucic",

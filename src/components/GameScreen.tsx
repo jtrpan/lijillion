@@ -18,12 +18,15 @@ export interface Run {
 }
 
 /**
- * One prompt: big text, countdown, one answer. No pause, no skip; an empty Enter does nothing.
- * A risky correction ("did you mean…?" territory) gets ONE "check your spelling" while the clock keeps running.
+ * One prompt: big text, countdown, one answer that scores. No pause, no skip; an empty Enter does nothing.
+ * A risky correction ("did you mean…?" territory) asks "check your spelling" while the clock keeps running.
+ * With `keepShooting` (the daily game), a wrong answer doesn't end the shot either, like Krillion: only the first answer
+ * that scores locks in, and the clock is the only limit. Shootout leaves it off: there a miss ends your turn.
  */
-export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void }) {
+export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
+  const lastMiss = useRef<Outcome>(undefined); // shown in the recap if time runs out: the trap note beats "time's up"
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
@@ -35,12 +38,20 @@ export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; se
     onSubmit(o);
   };
   useEffect(() => {
-    if (left === 0) send(text.trim() && hint ? judge(prompt, text) : timeoutOutcome(prompt));
+    if (left > 0) return;
+    // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else the last miss stands.
+    const o = text.trim() ? judge(prompt, text) : undefined;
+    send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
   });
   const shoot = () => {
-    const o = judge(prompt, text, { canRetry: !hint });
-    if (o.retry) setHint(o.message);
-    else send(o);
+    const o = judge(prompt, text, { canRetry: keepShooting || !hint });
+    if (o.retry) return setHint(`${o.message} Fix it and shoot again.`);
+    if (o.tier === "miss" && keepShooting) {
+      lastMiss.current = o;
+      setText("");
+      return setHint(`${o.message} Keep shooting!`);
+    }
+    send(o);
   };
 
   return (
@@ -85,10 +96,10 @@ export function Round({ prompt, seconds, label, onSubmit }: { prompt: Prompt; se
       </div>
       {hint ? (
         <p id="spelling" role="alert" className="mt-2 font-bold text-yellow-200">
-          {hint} Fix it and shoot again (one try).
+          {keepShooting ? hint : `${hint} Fix it and shoot again (one try).`}
         </p>
       ) : (
-        <p className="mt-2 text-xs text-ink/50">Enter to submit · small typos are OK · no take-backs</p>
+        <p className="mt-2 text-xs text-ink/50">{keepShooting ? "Enter to shoot · wrong answers just cost time · first goal counts" : "Enter to submit · small typos are OK · no take-backs"}</p>
       )}
     </form>
   );
@@ -136,7 +147,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : setRevealing(false))}
           />
         ) : ready ? (
-          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} />
+          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} keepShooting />
         ) : (
           <p className="py-16 text-center text-ink/60">Lacing up the skates…</p>
         )}

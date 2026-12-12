@@ -2,7 +2,7 @@
  "name": "TV_CARTOONS",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 853 animated TV series (IMDb genre Animation) with 4,000+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 764824 / 66117 / 16494. 29 less-known one-word titles that are common words or first names were left out.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 764824 / 66117 / 16494. 29 less-known one-word titles that are common words or first names were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://datasets.imdbws.com/title.basics.tsv.gz",
   "https://datasets.imdbws.com/title.ratings.tsv.gz"
@@ -26,7 +26,9 @@
    "Naruto: Shippuden",
    "Love, Death & Robots",
    "One Punch Man",
-   "Jujutsu Kaisen",
+   "Jujutsu Kaisen"
+  ],
+  "rare": [
    "Hunter X Hunter",
    "Gravity Falls",
    "Dragon Ball Z",
@@ -76,9 +78,7 @@
    "Mushoku Tensei: Jobless Reincarnation",
    "King of the Hill",
    "Spy x Family",
-   "Parasyte: The Maxim"
-  ],
-  "rare": [
+   "Parasyte: The Maxim",
    "Sword Art Online",
    "Samurai Champloo",
    "JoJo's Bizarre Adventure",
@@ -101,7 +101,9 @@
    "Robot Chicken",
    "Scooby Doo, Where Are You!",
    "I Am Groot",
-   "The Seven Deadly Sins",
+   "The Seven Deadly Sins"
+  ],
+  "deep-cut": [
    "Dragon Ball Super",
    "Dr. Stone",
    "Star Wars: Tales of the Jedi",
@@ -303,9 +305,7 @@
    "Hilda",
    "Ranking of Kings",
    "Dragons: Riders of Berk",
-   "Mushi-Shi"
-  ],
-  "deep-cut": [
+   "Mushi-Shi",
    "Steins;Gate 0",
    "Ben 10: Ultimate Alien",
    "Popeye the Sailor",

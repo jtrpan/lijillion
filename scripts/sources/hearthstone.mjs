@@ -26,11 +26,11 @@ const tribe = (race, label) => async () => {
     if (/\[/.test(c.name)) continue; // "[BGTEMPLATE] VFX Dummy"
     if (!c.isBattlegroundsPoolMinion && isCommonWord(c.name)) continue; // old tokens: "Snake", "Crab", "Beetle"
     const tier = c.isBattlegroundsPoolMinion ? (c.techLevel <= 3 ? "schooler" : "rare") : "deep-cut";
-    const cur = best.get(c.name);
-    if (!cur || ["schooler", "rare", "deep-cut"].indexOf(tier) < ["schooler", "rare", "deep-cut"].indexOf(cur)) best.set(c.name, tier);
+    const rank = ["schooler", "rare", "deep-cut"].indexOf(tier) * 10 + (c.techLevel ?? 9); // low tavern tiers are seen most
+    if (!best.has(c.name) || rank < best.get(c.name)[1]) best.set(c.name, [tier, rank]);
   }
   const tiers = { schooler: [], rare: [], "deep-cut": [] };
-  for (const [name, t] of best) tiers[t].push(name);
+  for (const [name, [t]] of [...best].sort((a, b) => a[1][1] - b[1][1])) tiers[t].push(name);
   return { source: `${SOURCE}: ${best.size} ${label} that have been Battlegrounds minions`,
     method: "Today's pool, tavern tier 1-3 → Wrister, 4-7 → Snipe; removed from the pool → Bar Down.", tiers, aliases: {} };
 };

@@ -2,7 +2,7 @@
  "name": "TV_REALITY",
  "source": "IMDb non-commercial datasets (title.basics + title.ratings): 454 reality TV series (IMDb genre Reality-TV, or Wikidata reality television Q182415) with 1,500+ votes; familiarity = IMDb votes",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 92251 / 11793 / 3984. 21 less-known one-word titles that are common words or first names were left out.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 8%, Snipe to 35%, Bar Down after. Score at the cuts: 92251 / 11793 / 3984. 21 less-known one-word titles that are common words or first names were left out. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Ff%20wdt%3AP136%2Fwdt%3AP279*%20wd%3AQ182415%3B%20wdt%3AP345%20%3Fi%20%7D",
   "https://datasets.imdbws.com/title.basics.tsv.gz",
@@ -24,7 +24,9 @@
    "The Eric Andre Show",
    "Man vs. Wild",
    "Glitch",
-   "Beast Games",
+   "Beast Games"
+  ],
+  "rare": [
    "Drawn Together",
    "Squid Game: The Challenge",
    "American Idol",
@@ -45,9 +47,7 @@
    "Big Brother",
    "Car Masters: Rust to Riches",
    "The Apprentice",
-   "Shark Tank"
-  ],
-  "rare": [
+   "Shark Tank",
    "Duck Dynasty",
    "RuPaul's Drag Race All Stars",
    "Storage Wars",
@@ -77,7 +77,9 @@
    "Face Off",
    "Dance Moms",
    "The Curse of Oak Island",
-   "Love on the Spectrum U.S.",
+   "Love on the Spectrum U.S."
+  ],
+  "deep-cut": [
    "Here Comes Honey Boo Boo",
    "Ghost Hunters",
    "Ramsay's Kitchen Nightmares",
@@ -160,9 +162,7 @@
    "Ice Road Truckers",
    "Undercover Boss",
    "Magic for Humans",
-   "Judy Justice"
-  ],
-  "deep-cut": [
+   "Judy Justice",
    "RuPaul's Drag Race: Untucked!",
    "I'm a Celebrity, Get Me Out of Here!",
    "Bling Empire",

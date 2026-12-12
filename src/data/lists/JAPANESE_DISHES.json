@@ -2,7 +2,7 @@
  "name": "JAPANESE_DISHES",
  "source": "Wikipedia: List of Japanese dishes",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "Matcha",
@@ -15,7 +15,9 @@
    "Uni",
    "Mochi",
    "Sake",
-   "Sesame seed",
+   "Sesame seed"
+  ],
+  "rare": [
    "Okayu",
    "Yakult",
    "Hōjicha",
@@ -40,11 +42,11 @@
    "Bento",
    "Oden",
    "Shōchū",
-   "Spam musubi"
-  ],
-  "rare": [
+   "Spam musubi",
    "Kasutera",
-   "Hamburg steak",
+   "Hamburg steak"
+  ],
+  "deep-cut": [
    "Shabu-shabu",
    "Karaage",
    "Calpis",
@@ -92,9 +94,7 @@
    "Karasumi",
    "Katsu-sando",
    "Chanpurū",
-   "Mizuame"
-  ],
-  "deep-cut": [
+   "Mizuame",
    "Oronamin C Drink",
    "Kukicha",
    "Chāhan",

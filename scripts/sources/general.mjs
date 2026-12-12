@@ -3,8 +3,14 @@ import { byGames, byQuantile, isCommonWord, key, surname, wikidata, wikitext } f
 
 const SRC = "Wikidata (query.wikidata.org)";
 /** One Wikidata list: `where` binds ?item; `min` sitelinks drops the obscure long tail; `cuts` as in byQuantile. */
-const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, plainWords = !people } = {}) => async () => {
+const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people } = {}) => async () => {
   const { entries, query } = await wikidata(where, { min, aliasLangs });
+  // People: the English Wikipedia title is the name (labels get vandalised), the label stays as an alias.
+  if (people) for (const e of entries) if (e.title && e.title !== e.name) { e.aliases.push(e.name); e.name = e.title; }
+  // Sitelinks measure fame, not fame FOR THIS: George VI played Wimbledon, Keanu Reeves plays bass. Anyone whose
+  // description doesn't say the role ("Italian footballer") still counts, but drops to the bottom of the ranking.
+  // Only the first thing they're known for counts: "Italian actor and swimmer" isn't a swimmer first.
+  if (role) for (const e of entries) if (!role.test(e.desc.split(/,| and | who /)[0])) e.score = 0;
   // "Persian cat" → also "Persian"
   if (strip) for (const e of entries) for (const n of [e.name, ...e.aliases]) if (strip.test(n)) e.aliases.push(n.replace(strip, ""));
   // Wikidata alt labels that are ordinary words ("Billy" for Muggsy Bogues, "A'dam" → "Adam", "Mount Austin" → "Austin")
@@ -13,7 +19,8 @@ const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"],
   if (people) for (const e of entries) e.aliases.push(...surname(e.name)); // shared surnames are dropped by byQuantile
   // "Homer Simpson" → Homer, unless the first word is a title (`first` matches it): "Mr. Burns", "Chief Wiggum"
   if (first) for (const e of entries) { const [w, ...rest] = e.name.split(" "); if (rest.length && !first.test(w)) e.aliases.push(w); }
-  return { source: `${SRC}: ${entries.length} ${what}, ranked by sitelinks`, query, ...byQuantile(entries, { cuts, shortForms }) };
+  const how = role ? `, ranked by sitelinks among those whose description says ${role} (the rest are Bar Down)` : ", ranked by sitelinks";
+  return { source: `${SRC}: ${entries.length} ${what}${how}`, query, ...byQuantile(entries, { cuts, shortForms }) };
 };
 // "Current" = no end date on the statement.
 const now = () => "FILTER NOT EXISTS { ?st pq:P582 [] }";
@@ -57,7 +64,7 @@ export default {
   ISLANDS: wd("islands (Q23442) with 50+ sitelinks", "?item wdt:P31 wd:Q23442.", { min: 50, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, plainWords: false }),
   LAKES: wd("lakes (Q23397) with 35+ sitelinks", "?item wdt:P31 wd:Q23397.", { min: 35, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, plainWords: false, strip: /^Lake /}),
   DESERTS: wd("deserts (Q8514) with 10+ sitelinks", "?item wdt:P31 wd:Q8514.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: / Desert$/ }),
-  TENNIS_PLAYERS: wd("tennis players (occupation Q10833314) with 25+ sitelinks", "?item wdt:P106 wd:Q10833314; wdt:P31 wd:Q5.", { min: 25, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 }, people: true }),
+  TENNIS_PLAYERS: wd("tennis players (occupation Q10833314) with 25+ sitelinks", "?item wdt:P106 wd:Q10833314; wdt:P31 wd:Q5.", { min: 25, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 }, people: true, role: /tennis/i }),
   SIMPSONS_CHARACTERS: wd("characters from The Simpsons (P1441 Q886)", "?item wdt:P1441 wd:Q886; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, first: /\.$|^(Principal|Chief|Mayor|Groundskeeper|Sideshow|Captain|Professor|Reverend|Superintendent|Rabbi|Lunchlady|Squeaky-Voiced|Bleeding|Radioactive|Crazy|Rich|Baby|Comic|Fat|Disco|Yes)$/ }),
   GOT_CHARACTERS: wd("characters from Game of Thrones / A Song of Ice and Fire (P1441)", "{ ?item wdt:P1441 wd:Q23572 } UNION { ?item wdt:P1441 wd:Q45875 } ?item wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/ }),
   STAR_WARS_CHARACTERS: wd("Star Wars characters (P8345 Q462) with 3+ sitelinks", "?item wdt:P8345 wd:Q462; wdt:P31/wdt:P279* wd:Q95074.", { min: 3, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 }, people: true, first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/ }),
@@ -65,10 +72,11 @@ export default {
   HP_CHARACTERS: wd("characters from Harry Potter (P1441 Q8337)", "?item wdt:P1441 wd:Q8337; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/ }),
   CARD_GAMES: wd("card games (Q142714) with 5+ sitelinks", "?item wdt:P31 wd:Q142714.", { min: 5, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   CANADIAN_MUSICIANS: wd("Canadian singers, rappers, players and DJs (P27 Q16) and bands (P495 Q16) with 15+ sitelinks",
-    "{ ?item wdt:P31 wd:Q5; wdt:P27 wd:Q16; wdt:P106 ?job. VALUES ?job { wd:Q177220 wd:Q639669 wd:Q488205 wd:Q2252262 wd:Q855091 wd:Q183945 wd:Q386854 wd:Q584301 wd:Q130857 wd:Q486748 } } UNION { ?item wdt:P31/wdt:P279* wd:Q215380; wdt:P495 wd:Q16 }", { min: 15, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 }, people: true }),
+    "{ ?item wdt:P31 wd:Q5; wdt:P27 wd:Q16; wdt:P106 ?job. VALUES ?job { wd:Q177220 wd:Q639669 wd:Q488205 wd:Q2252262 wd:Q855091 wd:Q183945 wd:Q386854 wd:Q584301 wd:Q130857 wd:Q486748 } } UNION { ?item wdt:P31/wdt:P279* wd:Q215380; wdt:P495 wd:Q16 }", { min: 15, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 }, people: true, role: /sing|music|rapper|band|song|DJ|guitar|drum|bass|pian|compos|producer|group|duo|fiddl|recording artist/i }),
   COUNTRIES_NORTH_AMERICA: wd("UN members in North America (P30 Q49: incl. Central America and the Caribbean)", "?item wdt:P463 wd:Q1065; wdt:P30 wd:Q49.", { cuts: { plankton: 0, schooler: 0.2, rare: 0.5 }, shortForms: "nicknames" }),
   COUNTRIES_OCEANIA: wd("UN members in Oceania (P30 Q538 or Q3960)", "?item wdt:P463 wd:Q1065. { ?item wdt:P30 wd:Q538 } UNION { ?item wdt:P30 wd:Q3960 }", { cuts: { plankton: 0, schooler: 0.2, rare: 0.5 }, shortForms: "nicknames" }),
-  BOXERS: wd("boxers (occupation Q11338576) with 12+ sitelinks", "?item wdt:P106 wd:Q11338576; wdt:P31 wd:Q5.", { min: 12, cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true }),
+  BOXERS: wd("boxers (occupation Q11338576) with 12+ sitelinks", "?item wdt:P106 wd:Q11338576; wdt:P31 wd:Q5.", { min: 12, cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, role: /box/i }),
+  SWIMMERS: wd("swimmers (occupation Q10843402) with 4+ sitelinks", "?item wdt:P106 wd:Q10843402; wdt:P31 wd:Q5.", { min: 4, cuts: { plankton: 0 }, people: true, role: /swim/i }),
   CONSTELLATIONS: wd("constellations (Q8928)", "?item wdt:P31 wd:Q8928.", { cuts: { plankton: 0, schooler: 0.15, rare: 0.5 } }),
   CAR_BRANDS: wd("car brands and makers (car brand Q10429667 / automobile manufacturer Q786820)",
     "{ ?item wdt:P31 wd:Q10429667 } UNION { ?item wdt:P31 wd:Q786820 }",
@@ -76,7 +84,7 @@ export default {
   MARVEL_CHARACTERS: wd("Marvel characters (fictional characters from narrative universe Earth-616, Q2246088)",
     "?item wdt:P1080 wd:Q2246088; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 6 }),
   DC_CHARACTERS: wd("DC characters (fictional characters from the DC Universe, Q1152150)", "?item wdt:P1080 wd:Q1152150; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 6 }),
-  NBA_PLAYERS: wd("people who played for an NBA team", "?team wdt:P118 wd:Q155223; wdt:P31 wd:Q13393265. ?item wdt:P54 ?team; wdt:P31 wd:Q5.", { min: 4, cuts: { plankton: 0, schooler: 0.05, rare: 0.25 }, people: true }),
+  NBA_PLAYERS: wd("people who played for an NBA team", "?team wdt:P118 wd:Q155223; wdt:P31 wd:Q13393265. ?item wdt:P54 ?team; wdt:P31 wd:Q5.", { min: 4, cuts: { plankton: 0, schooler: 0.05, rare: 0.25 }, people: true, role: /basketball/i }),
   async RAPTORS_PLAYERS() {
     // Wikipedia's all-time roster table has games played for Toronto (Wikidata's team links miss ~80 Raptors; stats.nba.com blocks scripts).
     const t = await wikitext("List of Toronto Raptors players");
@@ -88,5 +96,5 @@ export default {
     return [`Wikipedia: List of Toronto Raptors players (all ${all.length}, by games played for Toronto: 300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
   },
   NFL_QUARTERBACKS: wd("NFL quarterbacks (position Q622747, played for an NFL team)",
-    "?team wdt:P118 wd:Q1215884. ?item wdt:P54 ?team; wdt:P413 wd:Q622747; wdt:P31 wd:Q5.", { min: 2, cuts: { plankton: 0, schooler: 0.06, rare: 0.3 }, people: true }),
+    "?team wdt:P118 wd:Q1215884. ?item wdt:P54 ?team; wdt:P413 wd:Q622747; wdt:P31 wd:Q5.", { min: 2, cuts: { plankton: 0, schooler: 0.06, rare: 0.3 }, people: true, role: /quarterback|football/i }),
 };

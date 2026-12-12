@@ -1,22 +1,32 @@
 {
  "name": "F1_GP_WINNERS",
  "source": "Jolpica F1 API: every Grand Prix winner since 2019, by wins",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.jolpi.ca/ergast/f1/2019/results/1/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2020/results/1/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2021/results/1/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2022/results/1/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2023/results/1/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2024/results/1/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2025/results/1/?limit=100",
+  "https://api.jolpi.ca/ergast/f1/2026/results/1/?limit=100"
+ ],
  "tiers": {
   "schooler": [
-   "Lewis Hamilton",
    "Max Verstappen",
+   "Lewis Hamilton",
    "Lando Norris",
    "Andrea Kimi Antonelli"
   ],
   "rare": [
-   "Valtteri Bottas",
    "Charles Leclerc",
-   "Sergio Pérez",
-   "Carlos Sainz",
+   "Oscar Piastri",
    "George Russell",
-   "Oscar Piastri"
+   "Valtteri Bottas",
+   "Sergio Pérez",
+   "Carlos Sainz"
   ],
   "deep-cut": [
    "Sebastian Vettel",

@@ -2,7 +2,7 @@
  "name": "US_STATE_CAPITALS",
  "source": "Wikidata (query.wikidata.org): 50 capitals of US states, ranked by sitelinks",
  "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 70%, Bar Down after. Score at the cuts: 218 / 145 / 130.",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 70%, Bar Down after. Score at the cuts: 218 / 145 / 130. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "query": "SELECT ?item ?l ?n ?alt WHERE {\n  ?state wdt:P31 wd:Q35657; p:P36 ?st. ?st ps:P36 ?item. FILTER NOT EXISTS { ?st pq:P582 [] }\n  ?item wikibase:sitelinks ?n. FILTER(?n >= 1)\n  OPTIONAL { ?item rdfs:label ?own. FILTER(LANG(?own) = \"en\") }\n  OPTIONAL { ?item rdfs:label ?mul. FILTER(LANG(?mul) = \"mul\") }\n  BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))\n  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (\"en\", \"mul\")) }\n}",
  "fetched": [
   "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fl%20%3Fn%20%3Falt%20WHERE%20%7B%0A%20%20%3Fstate%20wdt%3AP31%20wd%3AQ35657%3B%20p%3AP36%20%3Fst.%20%3Fst%20ps%3AP36%20%3Fitem.%20FILTER%20NOT%20EXISTS%20%7B%20%3Fst%20pq%3AP582%20%5B%5D%20%7D%0A%20%20%3Fitem%20wikibase%3Asitelinks%20%3Fn.%20FILTER(%3Fn%20%3E%3D%201)%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fown.%20FILTER(LANG(%3Fown)%20%3D%20%22en%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fmul.%20FILTER(LANG(%3Fmul)%20%3D%20%22mul%22)%20%7D%0A%20%20BIND(COALESCE(%3Fown%2C%20%3Fmul)%20AS%20%3Fl)%20FILTER(BOUND(%3Fl))%0A%20%20OPTIONAL%20%7B%20%3Fitem%20skos%3AaltLabel%20%3Falt.%20FILTER(LANG(%3Falt)%20IN%20(%22en%22%2C%20%22mul%22))%20%7D%0A%7D"
@@ -17,15 +17,15 @@
    "Sacramento",
    "Austin",
    "Indianapolis",
-   "Columbus",
+   "Columbus"
+  ],
+  "rare": [
    "Salt Lake City",
    "Oklahoma City",
    "Nashville",
    "Juneau",
    "Des Moines",
-   "Little Rock"
-  ],
-  "rare": [
+   "Little Rock",
    "Montgomery",
    "Tallahassee",
    "Hartford",
@@ -34,7 +34,9 @@
    "Springfield",
    "Jackson",
    "Raleigh",
-   "Saint Paul",
+   "Saint Paul"
+  ],
+  "deep-cut": [
    "Albany",
    "Topeka",
    "Providence",
@@ -45,9 +47,7 @@
    "Dover",
    "Lincoln",
    "Helena",
-   "Concord"
-  ],
-  "deep-cut": [
+   "Concord",
    "Bismarck",
    "Columbia",
    "Annapolis",

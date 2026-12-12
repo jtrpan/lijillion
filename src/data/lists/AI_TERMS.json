@@ -2,7 +2,7 @@
  "name": "AI_TERMS",
  "source": "Wikipedia: Glossary of artificial intelligence",
  "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order or Wikipedia page views (see source).",
+ "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes, the rest Bar Down (docs/KRILLION_RESEARCH.md).",
  "tiers": {
   "schooler": [
    "OpenAI",
@@ -19,7 +19,9 @@
    "superintelligence",
    "application programming interface",
    "API",
-   "DeepMind Technologies",
+   "DeepMind Technologies"
+  ],
+  "rare": [
    "Turing machine",
    "Markov chain",
    "transhumanism",
@@ -72,7 +74,9 @@
    "computer vision",
    "world model",
    "mechatronics",
-   "computational complexity theory",
+   "computational complexity theory"
+  ],
+  "deep-cut": [
    "data science",
    "knowledge distillation",
    "abductive reasoning",
@@ -122,9 +126,7 @@
    "Boltzmann machine",
    "futures studies",
    "Density-based spatial clustering of applications with noise",
-   "DBSCAN"
-  ],
-  "rare": [
+   "DBSCAN",
    "unsupervised learning",
    "Datalog",
    "regularization",
@@ -289,9 +291,7 @@
    "named graph",
    "glowworm swarm optimization",
    "action language",
-   "dialogue system"
-  ],
-  "deep-cut": [
+   "dialogue system",
    "discrete system",
    "Open Mind Common Sense",
    "lazy learning",
