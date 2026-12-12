@@ -160,10 +160,13 @@ function ranked(entries, { schooler = 40, rare = 300 } = {}) {
   return tiers;
 }
 
+/** ?p's English label as ?l, or its "mul" (all-languages) label: many people only have that now (Kevin Durant). */
+const LABEL = `OPTIONAL { ?p rdfs:label ?own. FILTER(LANG(?own) = "en") } OPTIONAL { ?p rdfs:label ?mul. FILTER(LANG(?mul) = "mul") }
+    BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))`;
 /** People with an occupation (Wikidata QID), most sitelinks first, with unique surnames as aliases. */
 async function people(occupation, limit, minLinks = 2) {
-  const rows = await sparql(`SELECT ?p ?l (MAX(?s) AS ?n) WHERE { ?p wdt:P106 wd:${occupation}; wdt:P31 wd:Q5; wikibase:sitelinks ?s;
-    rdfs:label ?l. FILTER(LANG(?l) = "en" && ?s >= ${minLinks}) } GROUP BY ?p ?l ORDER BY DESC(?n) LIMIT ${limit}`);
+  const rows = await sparql(`SELECT ?p ?l (MAX(?s) AS ?n) WHERE { ?p wdt:P106 wd:${occupation}; wdt:P31 wd:Q5; wikibase:sitelinks ?s.
+    FILTER(?s >= ${minLinks}) ${LABEL} } GROUP BY ?p ?l ORDER BY DESC(?n) LIMIT ${limit}`);
   return withAliases(rows.map((r) => ({ name: noParen(r.l) })), surname);
 }
 
@@ -189,6 +192,16 @@ const F1_YEARS = () => Array.from({ length: new Date().getFullYear() - 2018 }, (
 const aliasMap = (entries) => Object.fromEntries(entries.flatMap((e) => e.aliases.map((al) => [al, e.name])));
 const flat = (tier, names) => ({ [tier]: [...new Set(names.filter(Boolean))] });
 
+
+/** Players { name, gp } → tiers by games played (Wrister / Snipe thresholds), unique surnames as aliases. */
+function byGames(all, wrister, snipe) {
+  const tiers = { schooler: [], rare: [], "deep-cut": [] };
+  const seen = new Set(); // two players can share a name: the one with more games sets the tier
+  for (const p of all) if (!seen.has(p.name) && seen.add(p.name)) tiers[p.gp >= wrister ? "schooler" : p.gp >= snipe ? "rare" : "deep-cut"].push(p.name);
+  const aliases = {};
+  for (const e of withAliases(all, surname)) for (const al of e.aliases) aliases[al] = e.name;
+  return { ...tiers, aliases };
+}
 
 // ── generic list builders (use these for new lists) ──────────────────────────
 // Each returns entries { name, aliases: [], score } where a higher score = more familiar. Then call byQuantile().
@@ -221,16 +234,23 @@ function wordnet(roots, { exclude = [], depth } = {}) {
  * and familiarity = sitelinks (how many Wikipedias/Wikimedia sites cover it). Returns { entries, query }.
  *   wikidata("?item wdt:P31 wd:Q5; wdt:P106 wd:Q10843402.", { min: 3, limit: 3000 })
  */
-async function wikidata(where, { aliasLangs = ["en"], min = 1, limit = 20000, label = "en" } = {}) {
-  const query = `SELECT ?item ?l ?n (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?alts) WHERE {
-  { SELECT DISTINCT ?item WHERE { ${where} } }
+async function wikidata(where, { aliasLangs = ["en"], min = 1, label = "en" } = {}) {
+  // Flat rows (one per alias), grouped here: GROUP_CONCAT + a sub-select times out on today's query service.
+  // Many people now have only a "mul" (all-languages) label, e.g. Kevin Durant: fall back to it.
+  const query = `SELECT ?item ?l ?n ?alt WHERE {
+  ${where}
   ?item wikibase:sitelinks ?n. FILTER(?n >= ${min})
-  ?item rdfs:label ?l. FILTER(LANG(?l) = "${label}")
-  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (${aliasLangs.map((x) => `"${x}"`).join(", ")})) }
-} GROUP BY ?item ?l ?n ORDER BY DESC(?n) LIMIT ${limit}`;
-  const rows = await sparql(query);
-  const entries = rows.map((r) => ({ name: noParen(r.l), aliases: (r.alts ? r.alts.split("|") : []).map(noParen), score: Number(r.n), qid: r.item.split("/").pop() }));
-  return { entries, query };
+  OPTIONAL { ?item rdfs:label ?own. FILTER(LANG(?own) = "${label}") }
+  OPTIONAL { ?item rdfs:label ?mul. FILTER(LANG(?mul) = "mul") }
+  BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))
+  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (${[...aliasLangs, "mul"].map((x) => `"${x}"`).join(", ")})) }
+}`;
+  const byItem = new Map();
+  for (const r of await sparql(query)) {
+    const e = byItem.get(r.item) ?? byItem.set(r.item, { name: noParen(r.l), aliases: [], score: Number(r.n), qid: r.item.split("/").pop() }).get(r.item);
+    if (r.alt && !e.aliases.includes(noParen(r.alt))) e.aliases.push(noParen(r.alt));
+  }
+  return { entries: [...byItem.values()].sort((a, b) => b.score - a.score), query };
 }
 
 let COMMON;
@@ -264,7 +284,7 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
   for (const e of list) for (const a of new Set(e.aliases ?? [])) {
     const k = key(a);
     if (!k || k === key(e.name) || seen.has(k)) continue;
-    owners.set(k, owners.has(k) && owners.get(k).e !== e ? null : { a, e });
+    owners.set(k, owners.has(k) && owners.get(k)?.e !== e ? null : { a, e }); // null = shared, never used
   }
   const aliases = {};
   for (const [k, o] of owners) {
@@ -279,4 +299,4 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
   return { tiers, aliases, method, ...(shortForms ? { shortForms } : {}) };
 }
 
-export { isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
+export { LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };

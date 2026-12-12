@@ -1,5 +1,19 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
-import { isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
+import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
+
+// NHL's own stats API: every skater and/or goalie matching a cayenne filter, by regular-season games played.
+async function nhl(filter, kinds = ["skater", "goalie"]) {
+  const out = [];
+  for (const kind of kinds)
+    for (let start = 0; ; start += 100) { // the API returns at most 100 rows a page
+      const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/summary?isAggregate=true&isGame=false&start=${start}&limit=100&` +
+        `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"},{"property":"playerId","direction":"ASC"}]')}` + // playerId: ties otherwise repeat/skip across pages
+        `&cayenneExp=${encodeURIComponent(filter)}`);
+      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed })));
+      if (d.data.length < 100) break;
+    }
+  return out.sort((a, b) => b.gp - a.gp);
+}
 
 export default {
   async LEAGUE_CHAMPIONS() {
@@ -25,22 +39,16 @@ export default {
     return ["Wikipedia: List of songs recorded by Aespa", flat("deep-cut", songs)];
   },
   async SENATORS_PLAYERS() {
-    // NHL's own stats API: every skater + goalie who played a regular-season game for the Sens, by games played.
-    const q = async (kind, name) => {
-      const out = [];
-      for (let start = 0; ; start += 100) { // the API returns at most 100 rows a page
-        const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/summary?isAggregate=true&isGame=false&start=${start}&limit=100&` +
-          `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"}]')}&cayenneExp=${encodeURIComponent("franchiseId=30 and gameTypeId=2")}`);
-        out.push(...d.data.map((x) => ({ name: x[name], gp: x.gamesPlayed })));
-        if (d.data.length < 100) return out;
-      }
-    };
-    const all = [...(await q("skater", "skaterFullName")), ...(await q("goalie", "goalieFullName"))].sort((a, b) => b.gp - a.gp);
-    const tiers = { schooler: [], rare: [], "deep-cut": [] };
-    for (const p of all) tiers[p.gp >= 300 ? "schooler" : p.gp >= 82 ? "rare" : "deep-cut"].push(p.name); // 82 = one full season
-    const aliases = {};
-    for (const e of withAliases(all, surname)) for (const al of e.aliases) aliases[al] = e.name;
-    return [`NHL stats API: all ${all.length} Senators players, by games played (300+ = Wrister, a season+ = Snipe)`, { ...tiers, aliases }];
+    const all = await nhl("franchiseId=30 and gameTypeId=2");
+    return [`NHL stats API: all ${all.length} Senators players, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+  },
+  async LEAFS_PLAYERS() {
+    const all = await nhl("franchiseId=5 and gameTypeId=2");
+    return [`NHL stats API: all ${all.length} Maple Leafs players, by games played for Toronto (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+  },
+  async NHL_GOALIES() {
+    const all = await nhl("gameTypeId=2", ["goalie"]);
+    return [`NHL stats API: all ${all.length} NHL goalies, by regular-season games played (500+ = Wrister, 100+ = Snipe)`, byGames(all, 500, 100)];
   },
   async BLUE_JAYS_PLAYERS() {
     // MLB's own Stats API: every Blue Jay (1977 to now), by games played for Toronto (hitting + pitching, summed per season).
@@ -104,7 +112,7 @@ export default {
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");
     const top = [...t.matchAll(/\[https:\/\/www\.twitch\.tv\/\S+ ([^\]]+)\]/g)].map((m) => ({ name: m[1] })).filter((e) => !["Riot Games", "ESLCS", "Fortnite"].includes(e.name));
-    const rows = await sparql(`SELECT ?p ?l ?h (MAX(?s) AS ?n) WHERE { ?p wdt:P5797 ?h; wikibase:sitelinks ?s; rdfs:label ?l. FILTER(LANG(?l) = "en")
+    const rows = await sparql(`SELECT ?p ?l ?h (MAX(?s) AS ?n) WHERE { ?p wdt:P5797 ?h; wikibase:sitelinks ?s. ${LABEL}
       # streamer-ish occupations only (pro gamer, YouTuber, Twitch/online streamer, content creator, vlogger, influencer,
       # Internet celebrity, Minecraft YouTuber), or a VTuber/fictional streamer: not every politician with a channel
       { ?p wdt:P106 ?o. VALUES ?o { wd:Q4379701 wd:Q17125263 wd:Q50279140 wd:Q57414145 wd:Q109459317 wd:Q4110598 wd:Q2906862 wd:Q2045208 wd:Q120122399 } }

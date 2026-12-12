@@ -1,0 +1,43 @@
+// General-knowledge and sports lists from Wikidata. Familiarity = sitelinks (how many language Wikipedias cover it).
+import { byGames, byQuantile, isCommonWord, key, surname, wikidata, wikitext } from "../lib.mjs";
+
+const SRC = "Wikidata (query.wikidata.org)";
+/** One Wikidata list: `where` binds ?item; `min` sitelinks drops the obscure long tail; `cuts` as in byQuantile. */
+const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, plainWords = !people } = {}) => async () => {
+  const { entries, query } = await wikidata(where, { min, aliasLangs });
+  // "Persian cat" → also "Persian"
+  // Wikidata alt labels that are ordinary words ("Billy" for Muggsy Bogues, "A'dam" → "Adam") are junk for people and places.
+  if (plainWords === false) for (const e of entries) e.aliases = e.aliases.filter((a) => !isCommonWord(key(a)));
+  if (people) for (const e of entries) e.aliases.push(...surname(e.name)); // shared surnames are dropped by byQuantile
+  if (strip) for (const e of entries) for (const n of [e.name, ...e.aliases]) if (strip.test(n)) e.aliases.push(n.replace(strip, ""));
+  return { source: `${SRC}: ${entries.length} ${what}, ranked by sitelinks`, query, ...byQuantile(entries, { cuts, shortForms }) };
+};
+// "Current" = no end date on the statement.
+const now = () => "FILTER NOT EXISTS { ?st pq:P582 [] }";
+const SOVEREIGN = "?country wdt:P31 wd:Q3624078. FILTER NOT EXISTS { ?country wdt:P576 [] }";
+
+export default {
+  WORLD_CAPITALS: wd("capitals of sovereign states", `${SOVEREIGN} ?country p:P36 ?st. ?st ps:P36 ?item. ${now()}`, { cuts: { plankton: 0, schooler: 0.25, rare: 0.6 }, plainWords: false }),
+  WORLD_COUNTRIES: wd("sovereign states", `?item wdt:P31 wd:Q3624078. FILTER NOT EXISTS { ?item wdt:P576 [] }`, { cuts: { plankton: 0, schooler: 0.25, rare: 0.6 }, shortForms: "nicknames" }),
+  DOG_BREEDS: wd("dog breeds (Q39367)", "?item wdt:P31 wd:Q39367.", { min: 3, strip: / dog$/i }),
+  CAT_BREEDS: wd("cat breeds (Q43577)", "?item wdt:P31 wd:Q43577.", { min: 2, strip: / cat$/i }),
+  CAR_BRANDS: wd("car brands and makers (car brand Q10429667 / automobile manufacturer Q786820)",
+    "{ ?item wdt:P31 wd:Q10429667 } UNION { ?item wdt:P31 wd:Q786820 }",
+    { min: 10, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 }, strip: / (AG|Motor Company|Motor Corporation|Motors|Automobiles|Group|Auto|Cars)$/ }),
+  MARVEL_CHARACTERS: wd("Marvel characters (fictional characters from narrative universe Earth-616, Q2246088)",
+    "?item wdt:P1080 wd:Q2246088; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 6 }),
+  DC_CHARACTERS: wd("DC characters (fictional characters from the DC Universe, Q1152150)", "?item wdt:P1080 wd:Q1152150; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 6 }),
+  NBA_PLAYERS: wd("people who played for an NBA team", "?team wdt:P118 wd:Q155223; wdt:P31 wd:Q13393265. ?item wdt:P54 ?team; wdt:P31 wd:Q5.", { min: 4, cuts: { plankton: 0, schooler: 0.05, rare: 0.25 }, people: true }),
+  async RAPTORS_PLAYERS() {
+    // Wikipedia's all-time roster table has games played for Toronto (Wikidata's team links miss ~80 Raptors; stats.nba.com blocks scripts).
+    const t = await wikitext("List of Toronto Raptors players");
+    // Row: {{sortname|First|Last}} || pos || from || yrs || years || G || ...
+    const all = t.split("\n").filter((l) => l.includes("{{sortname|")).map((l) => {
+      const [, first, last] = l.match(/\{\{sortname\|([^|}]+)\|([^|}]+)/);
+      return { name: `${first} ${last}`.trim(), gp: Number(l.split("||")[5].replace(/[^\d]/g, "")) };
+    }).sort((a, b) => b.gp - a.gp);
+    return [`Wikipedia: List of Toronto Raptors players (all ${all.length}, by games played for Toronto: 300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+  },
+  NFL_QUARTERBACKS: wd("NFL quarterbacks (position Q622747, played for an NFL team)",
+    "?team wdt:P118 wd:Q1215884. ?item wdt:P54 ?team; wdt:P413 wd:Q622747; wdt:P31 wd:Q5.", { min: 2, cuts: { plankton: 0, schooler: 0.06, rare: 0.3 }, people: true }),
+};
