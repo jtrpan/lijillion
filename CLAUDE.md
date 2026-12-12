@@ -40,12 +40,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   So every list must be COMPLETE: thousands of answers for big categories, plus aliases (real names, nicknames, handles).
   Part of a listed name counts if it's ≥ half of it ("Bronze Dragon" → "Adult Bronze Dragon"), never just a number away.
 - **Sources: purpose-built databases first, Wikipedia last** (James's rule). NHL stats API (Sens, by games played), MLB
-  Stats API (Jays), Jolpica (F1), Leaguepedia Cargo (LoL esports: teams, roles, games played), Wikidata SPARQL (people:
-  streamers, swimmers; sitelinks = familiarity), Riot Data Dragon, Open5e. Leaguepedia/MediaWiki rate-limit with HTTP 200
+  Stats API (Jays), Jolpica (F1), Leaguepedia Cargo (LoL esports: teams, roles, games played), PokéAPI CSVs,
+  HearthstoneJSON, IMDb datasets + Wikidata (films/TV, `scripts/sources/screen.mjs`), Wikidata SPARQL for everything else
+  (`general.mjs`: sitelinks = familiarity), Riot Data Dragon, Open5e. Leaguepedia/MediaWiki rate-limit with HTTP 200
   + {error}: build-data retries and never caches those.
 - Rarity (Krillion's method, reverse-engineered: it ranks by IMDb votes / Goodreads / Linguabase familiarity, then
-  calibrates with player data). We use Wikipedia page views. The data never assigns Plankton (views measure general fame,
-  e.g. hockey players with famous spouses); Plankton answers are hand-picked in prompts.ts.
+  calibrates with player data). We use games played / IMDb votes / Wikidata sitelinks (Wikipedia page views are 429'd).
+  The data never assigns Plankton; Plankton answers are hand-picked in prompts.ts.
 
 ## Gotchas
 - Tests run TS natively in Node: import with `.ts` extensions, erasable syntax only (no enums/namespaces).
@@ -55,6 +56,17 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Access but `claude` is checked as its own app; access breaks after Homebrew updates claude-code. Symptom: "Operation
   not permitted" listing the project root / scripts/, while files stamped with com.apple.macl (e.g. src/) still work.
   Fix: give the claude binary Full Disk Access, or move the project out of ~/Documents (e.g. ~/Developer).
+
+- **Wikidata:** many people now have only a `mul` label (Kevin Durant): `wikidata()`/`LABEL` in lib.mjs fall back to it.
+  GROUP_CONCAT queries time out: fetch flat rows and group in JS. Deep class trees need `P31/P279*`; consoles are classes.
+  Classes are patchy for some things (US cities miss LA; islands miss Hawaii; Canadian TV misses Letterkenny): run
+  `has.ts`-style coverage checks with 20+ answers you know before trusting a list.
+- **NHL stats API:** page with a secondary sort on playerId (ties repeat/skip players otherwise). It files the old
+  Winnipeg Jets (1979-96) under today's Jets (franchise 35). Rosters are live: Brady Tkachuk is a Panther in 2026-27.
+- **WordNet + word frequency can't rank common nouns** ("date", "jack" come out as top fruits). Noun prompts (fruit,
+  bird, weapon) need word-association data (SWOW); none exist yet.
+- The James test counts only words a *generated list* accepts (hand aliases are deliberate). Cap in game.test.ts:
+  check new hits are real surnames/titles before raising it.
 
 ## Progress log
 - **2026-12-01**: Game built and verified end to end: daily/unlimited/archive/Puffer Party, recap, share text,
@@ -87,6 +99,12 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Placeholders are now kept out of every game (PLAYABLE in daily.ts) so made-up "facts" never reach Matt.
   Headless screenshots: Chrome over CDP (no extension needed). DMON: only aggregate counts used; it's private
   (2026 messages get personal), don't mine it further without James.
+- **2026-12-10 → 12-12**: Rebuilt the answer engine (match.ts: same-first-letter typos, unique winner, common-word
+  guards, "Which one?" for ambiguous partials, correction cap at Snipe; old engine had 3.9% false rejects, 2.0% false
+  accepts, 620 James-test accidents; new: 0/0/0 on the golden set, which isn't held-out: see docs/AUDIT.md). Lists
+  moved to one lazy-loaded JSON each with provenance. Bank 98 → 424 prompts (421 playable, 259 with golden cases):
+  34 NHL franchises, films by studio/director/franchise, TV, Pokémon, Hearthstone, geography, characters, closed lists.
+  Drafts were written with scratch generators (gen*.py) and merged with scripts/merge.mjs after check.mjs.
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
@@ -95,6 +113,6 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   sorted by popularity, with tier taken from position. No AI "simulated players" (they'd all give the same answers).
   Page views alone fail for common nouns (Durian 570k views beats Orange 484k). James reviews the top ~50 of each
   new list himself (not Matt: spoilers); fixes go in as prompts.ts overrides.
-  First step: pilot "Name a fruit" (word association data) + "Name a film" (IMDb), show James the tiers.
+  Films are done (IMDb votes). Fruit is not: page views are 429'd and word frequency failed (see Gotchas).
   Also waiting on James's answers to friend-group questions (late excuses, Alex's bans, Matt's dishes/disasters,
   Garrick, James's elf, Matt's gifts, group members, campaign NPCs, shared games/mains, Ottawa hangouts, running jokes).

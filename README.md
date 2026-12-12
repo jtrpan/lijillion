@@ -77,36 +77,48 @@ Mattillion does the same with **Wikipedia page views**. `npm run data` downloads
 It also adds the short forms people type: team nicknames ("Bruins"), driver surnames ("Hamilton") and circuit names ("Monza"), but only where they're unique within a list. Hand-written answers in `prompts.ts` always win.
 
 ```bash
-npm run data                              # rebuild src/data/rosters.ts (~5 min, polite to Wikipedia, cached for a day)
-node scripts/build-data.mjs NHL_TEAMS     # dry run of one list: prints the tiers, writes nothing
+npm run data                                      # rebuild every src/data/lists/<NAME>.json (cached for a day)
+node scripts/build-data.mjs NHL_TEAMS             # dry run of one list: prints the tiers, writes nothing
+node scripts/build-data.mjs --write NHL_TEAMS     # rebuild just that list
 ```
 
-**Where the answers come from.** Wherever a complete list exists, it comes from a real source, not memory. Those lists live in [`src/data/rosters.ts`](src/data/rosters.ts), and each prompt marks them `closed: true`, so a wrong answer is a clear **Miss** instead of a mystery 10 points:
+**Where the answers come from.** Every big category comes from a real database, not memory. Each list is one JSON file
+in [`src/data/lists/`](src/data/lists/) that records its source, query, date and how tiers were picked, and the game
+loads it only when that prompt comes up (so answers aren't sitting in the page). Sources, purpose-built first:
 
-- **Riot's Data Dragon** (v16.23.1): every League champion, and every item with 's in its name.
-- **Wikipedia:** every Senator since 1992, every Blue Jay ever, every aespa song, Overwatch heroes, Ottawa neighbourhoods, ~650 programming languages, the AI glossary, culinary herbs and spices, and the most-followed Twitch channels. It also supplied the BABYMONSTER discography, Red Bull drivers, TFT sets, Worlds winners and K-pop rosters.
-- **Other sources:** open5e.com (D&D spells and monsters from the free official rules), deadlock.wiki (Deadlock heroes), Liquipedia (StarCraft II units), Destinypedia (raids, exotic weapons), the League wiki (yordles) and the Hearthstone wiki (Battlegrounds minion types, expansions).
+- **Sports:** the NHL stats API (every player for all 34 teams that have a prompt, every NHL player and goalie, ranked
+  by games played), the MLB Stats API (Blue Jays), Jolpica (F1 drivers and circuits since 2019), Leaguepedia (LoL pros).
+- **Games:** Riot Data Dragon (League), PokéAPI's database (every Pokémon, move, ability and ball), HearthstoneJSON
+  (every card), open5e.com (D&D), Liquipedia, Destinypedia, deadlock.wiki.
+- **Movies and TV:** IMDb's free datasets (votes = how well known) joined to Wikidata (genre, studio, director, network).
+- **Everything else:** Wikidata (countries, capitals, breeds, characters, musicians, athletes, rivers...), ranked by how
+  many Wikipedias have a page on it. Wikipedia only where nothing better exists.
+- **Closed lists** (Bond films, coins, wonders, moon phases...) are hand-written in `prompts.ts`.
 
-A big list plugs into a prompt with `alsoValid: SENATORS_PLAYERS`. Every name in it scores its generated tier, unless you've hand-tiered it in `answers`, which always wins. When a new champion or hero comes out, re-run `npm run data`.
-
-Big categories use big databases instead: Leaguepedia (every pro by team and role, ranked by games played), the NHL and MLB stats APIs (every Senator and Blue Jay, by games played), Jolpica (every F1 circuit), Wikidata (2,600 streamers, 3,000 swimmers).
+A list plugs into a prompt with `list: "SENATORS_PLAYERS"`. Every name in it scores its generated tier, unless you've
+hand-tiered it in `answers`, which always wins. When a new player or champion shows up, re-run `npm run data`.
 
 **No in-game cosmetics** (skins and the like). Matt doesn't care about them.
 
-How matching works:
+How matching works (details: [`docs/MATCHING_DESIGN.md`](docs/MATCHING_DESIGN.md)):
 
-- Case, accents, spaces, punctuation and a leading "The" are ignored, and small typos are forgiven (1 for 4–6 letters, 2 for 7–11, 3 for longer).
-- Answers of 3 letters or fewer must be exact, and so must anything with a number in it, so "Set 3" never turns into "Set 13".
-- Names that come only from a big list get one fewer typo, so random words don't land on obscure entries.
-- Add `aliases` for nicknames and surnames, e.g. `"Checo"` or `"Verstappen"`.
-- Off-list answers are a **Miss**, like in Krillion: the lists are meant to be complete (thousands of answers where needed). Part of a listed name counts if it's at least half of it ("Bronze Dragon" → "Adult Bronze Dragon").
+- Case, accents, spaces, punctuation and a leading "The" are ignored. Plurals count ("Creepers" → Creeper).
+- Small typos are forgiven, but only when the fix is clear: same first letter, one best match, and the typed word isn't
+  a real word or a common name. Typing "Karen" never turns into Garen. A corrected answer scores at most a Snipe, unless
+  it's one letter off a long name.
+- Off-list answers are a **Miss**, like in Krillion: the lists are meant to be complete. Part of a listed name counts if
+  it's at least half of it ("Bronze Dragon" → "Adult Bronze Dragon"). If a part fits two answers, the game asks
+  "Which one?".
+- Add `aliases` for nicknames and short names, e.g. `"Checo"` or `"Verstappen"`.
 - A `tier: "miss"` answer is a known-wrong **trap** (e.g. Salt → "Salt is a rock, Matt"). Give it a `note`.
 
 To change a fun fact or a roast, edit the text in the same file. The generic roast lines live in `ROASTS` near the top.
 
-### ⚠️ Before you gift it: the 4 placeholders
+### ⚠️ Before you gift it: the 3 placeholders
 
-There are 4 prompts marked `placeholder: true // TODO: James to fill in`: Alex's bans, Matt's dishes, kitchen disasters and gifts. They're playable with made-up example answers. Swap in the real inside jokes, then delete the `placeholder: true` line. `npm test` lists any that are still left.
+There are 3 prompts marked `placeholder: true`: Matt's dishes, kitchen disasters and gifts. They're kept out of every
+game until you fill them in with the real answers and delete the `placeholder: true` line. `npm test` lists any that
+are still left.
 
 ---
 
