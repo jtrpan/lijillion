@@ -133,8 +133,11 @@
   ]
  },
  "aliases": {
+  "Seven Dwarfs": "Snow White and the Seven Dwarfs",
+  "Frog": "The Princess and the Frog",
   "Atlantis": "Atlantis: The Lost Empire",
   "The Lost Empire": "Atlantis: The Lost Empire",
+  "Hound": "The Fox and the Hound",
   "Mufasa": "Mufasa: The Lion King",
   "The Lion King II": "The Lion King II: Simba's Pride",
   "Simba's Pride": "The Lion King II: Simba's Pride",
@@ -149,18 +152,23 @@
   "Pocahontas 2": "Pocahontas 2: Journey to a New World",
   "Journey to a New World": "Pocahontas 2: Journey to a New World",
   "The Pirate Fairy": "Tinker Bell and the Pirate Fairy",
+  "Pirate Fairy": "Tinker Bell and the Pirate Fairy",
   "Cinderella II": "Cinderella II: Dreams Come True",
   "Dreams Come True": "Cinderella II: Dreams Come True",
   "Lady and the Tramp II": "Lady and the Tramp II: Scamp's Adventure",
   "Scamp's Adventure": "Lady and the Tramp II: Scamp's Adventure",
+  "Lost Treasure": "Tinker Bell and the Lost Treasure",
   "Tarzan II": "Tarzan 2: The Legend Begins",
   "Tarzan 2": "Tarzan 2: The Legend Begins",
   "The Legend Begins": "Tarzan 2: The Legend Begins",
   "The Enchanted Christmas": "Beauty and the Beast: The Enchanted Christmas",
   "Ariel's Beginning": "The Little Mermaid: Ariel's Beginning",
   "School's Out": "Recess: School's Out",
+  "Legend of the NeverBeast": "Tinker Bell and the Legend of the NeverBeast",
+  "Great Fairy Rescue": "Tinker Bell and the Great Fairy Rescue",
   "Miraculous - Le film": "Miraculous: Ladybug & Cat Noir, the Movie",
   "Miraculous": "Miraculous: Ladybug & Cat Noir, the Movie",
-  "Ladybug & Cat Noir, the Movie": "Miraculous: Ladybug & Cat Noir, the Movie"
+  "Ladybug & Cat Noir, the Movie": "Miraculous: Ladybug & Cat Noir, the Movie",
+  "Hound 2": "The Fox and the Hound 2"
  }
 }

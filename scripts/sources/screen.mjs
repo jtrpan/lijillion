@@ -53,12 +53,14 @@ async function imdbTitles() {
 }
 
 const LATIN = /^[\p{Script=Latin}\p{N}\p{P}\p{S}\s]+$/u;
-/** "Star Wars: Episode V - The Empire Strikes Back" → its parts: ["Star Wars", "The Empire Strikes Back"]. */
+/** "Star Wars: Episode V - The Empire Strikes Back" → its parts: ["Star Wars", "The Empire Strikes Back"]. Also
+ *  "Harry Potter and the Chamber of Secrets" → "Chamber of Secrets" (a two-word name, then "and the"). */
 const titleParts = (t) => {
   const m = t.match(/^(.+?):\s+(.+)$/);
-  if (!m) return { head: null, tails: [] };
-  const tails = [m[2], ...m[2].split(/\s+-\s+/).slice(1)].filter((x) => !/^(Episode|Part|Chapter|Volume|Vol\.)\s/i.test(x));
-  return { head: m[1], tails };
+  const tails = m ? [m[2], ...m[2].split(/\s+-\s+/).slice(1)].filter((x) => !/^(Episode|Part|Chapter|Volume|Vol\.)\s/i.test(x)) : [];
+  const and = (m ? m[1] : t).match(/^\p{Lu}\S* \p{Lu}\S* and the (.+)$/u);
+  if (and) tails.push(and[1]);
+  return { head: m ? m[1] : null, tails };
 };
 
 /**

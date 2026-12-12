@@ -1843,6 +1843,7 @@ export const PROMPTS: Prompt[] = [
     category: "Geography",
     prompt: "Name a country in Africa",
     alsoValid: "COUNTRIES_AFRICA",
+    listAliases: { "Sao Tome": "S\u00e3o Tom\u00e9 and Pr\u00edncipe" },
     headByHand: true,
     answers: [
       { text: "Ethiopia", tier: "schooler", points: 30 },
@@ -1914,6 +1915,7 @@ export const PROMPTS: Prompt[] = [
     category: "Geography",
     prompt: "Name a country in Europe",
     alsoValid: "COUNTRIES_EUROPE",
+    listAliases: { "Bosnia": "Bosnia and Herzegovina" },
     headByHand: true,
     answers: [
       { text: "Portugal", tier: "schooler", points: 30 },
@@ -9294,8 +9296,9 @@ export const PROMPTS: Prompt[] = [
     rules: "Sovereign states (Wikidata), plus the UK's four countries. Territories (Greenland, Puerto Rico, Hong Kong) are Misses.",
     sources: ["Wikidata (query.wikidata.org), ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "WORLD_COUNTRIES",
-    listAliases: {"Britain":"United Kingdom","Great Britain":"United Kingdom","Netherlands":"Kingdom of the Netherlands","Holland":"Kingdom of the Netherlands","Denmark":"Kingdom of Denmark","Burma":"Myanmar","Swaziland":"Eswatini","Congo":"Republic of the Congo","DRC":"Democratic Republic of the Congo","DR Congo":"Democratic Republic of the Congo","East Timor":"Timor-Leste","Micronesia":"Federated States of Micronesia"},
+    listAliases: {"Britain":"United Kingdom","Great Britain":"United Kingdom","Netherlands":"Kingdom of the Netherlands","Holland":"Kingdom of the Netherlands","Denmark":"Kingdom of Denmark","Burma":"Myanmar","Swaziland":"Eswatini","Congo":"Republic of the Congo","DRC":"Democratic Republic of the Congo","DR Congo":"Democratic Republic of the Congo","East Timor":"Timor-Leste","Micronesia":"Federated States of Micronesia", "Bosnia": "Bosnia and Herzegovina", "Trinidad": "Trinidad and Tobago", "Antigua": "Antigua and Barbuda", "Saint Kitts": "Saint Kitts and Nevis", "St Kitts": "Saint Kitts and Nevis", "Sao Tome": "S\u00e3o Tom\u00e9 and Pr\u00edncipe", "St Vincent": "Saint Vincent and the Grenadines" },
     answers: [
+      { text: "Soviet Union", aliases: ["USSR", "Yugoslavia", "Czechoslovakia", "East Germany", "Prussia", "Persia", "Zaire", "Rhodesia"], tier: "miss", points: 0, note: "That country doesn't exist anymore. Off the post." },
       { text: "Canada", tier: "plankton", points: 10 },
       { text: "United States", aliases: ["USA", "US", "America", "United States of America"], tier: "plankton", points: 10 },
       { text: "China", aliases: ["People's Republic of China", "PRC"], tier: "plankton", points: 10 },
@@ -12978,6 +12981,7 @@ export const PROMPTS: Prompt[] = [
     rules: "UN member countries in North America, Central America and the Caribbean.",
     sources: ["Wikidata (query.wikidata.org): UN members in North America, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "COUNTRIES_NORTH_AMERICA",
+    listAliases: { "Trinidad": "Trinidad and Tobago", "Antigua": "Antigua and Barbuda", "Saint Kitts": "Saint Kitts and Nevis", "St Kitts": "Saint Kitts and Nevis", "St Vincent": "Saint Vincent and the Grenadines" },
     answers: [
       { text: "Canada", tier: "plankton", points: 10 },
       { text: "United States", aliases: ["USA", "US", "America"], tier: "plankton", points: 10 },
