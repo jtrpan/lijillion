@@ -8825,6 +8825,7 @@ export const PROMPTS: Prompt[] = [
     rules: "All 1,025 species. Forms (Mega, Alolan, Gigantamax) aren't separate answers. MissingNo. is a glitch.",
     sources: ["PokéAPI database (species, types), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
     alsoValid: "POKEMON",
+    listAliases: { "Mister Mime": "Mr. Mime" },
     answers: [
       { text: "Pikachu", tier: "plankton", points: 10 },
       { text: "Charizard", tier: "plankton", points: 10 },
@@ -9176,6 +9177,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Every hero that has been playable in Hearthstone Battlegrounds.",
     sources: ["HearthstoneJSON (every card, from the game files), retrieved 2026-12-12"],
     alsoValid: "HSBG_HEROES",
+    listAliases: { "Finley": "Sir Finley Mrrgglton", "Sir Finley": "Sir Finley Mrrgglton", "Reno": "Reno Jackson", "Rafaam": "Arch-Villain Rafaam", "Cookie": "Cookie the Cook", "Wagtoggle": "Queen Wagtoggle" },
     answers: [
       { text: "The Lich King", aliases: ["Lich King"], tier: "plankton", points: 10 },
       { text: "Ragnaros the Firelord", aliases: ["Ragnaros", "Rag"], tier: "plankton", points: 10 },

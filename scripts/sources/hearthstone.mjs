@@ -41,7 +41,7 @@ export default {
     const names = [...new Set(heroes.map((c) => c.name))];
     const cut = (f) => Math.round(names.length * f);
     return { source: `${SOURCE}: ${names.length} Battlegrounds heroes`, method: "Release order (card id): first 30% → Wrister, to 65% → Snipe, newest → Bar Down.",
-      tiers: { schooler: names.slice(0, cut(0.3)), rare: names.slice(cut(0.3), cut(0.65)), "deep-cut": names.slice(cut(0.65)) }, aliases: {} };
+      tiers: { schooler: names.slice(0, cut(0.3)), rare: names.slice(cut(0.3), cut(0.65)), "deep-cut": names.slice(cut(0.65)) }, aliases: shortNames(names) };
   },
   async HS_LEGENDARIES() {
     // Collectible legendary minions, oldest first: Classic/Legacy → Wrister, then release order (first half → Snipe).
