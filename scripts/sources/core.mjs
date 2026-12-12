@@ -246,7 +246,8 @@ export default {
       // City names count ("Melbourne", "Monza"); a stripped core name that's just a common word ("Albert") doesn't.
       for (const al of [info.get(name).Location.locality, ...coreName(name).filter((c) => !isCommonWord(c))]) if (al && al !== name) aliases[al] = name;
     }
-    return [`Jolpica F1 API: every circuit raced since ${F1_YEARS()[0]}, by races held`, { ...tiers, aliases }];
+    // "City names work too" (the hint): Budapest, Istanbul, Madrid must get past the common-word guard.
+    return { source: `Jolpica F1 API: every circuit raced since ${F1_YEARS()[0]}, by races held`, tiers, aliases, shortForms: "nicknames" };
   },
   // ── geography & Canada ──
   // Country lists hardly ever change, so they live here (restcountries' free API was retired in 2026). Popularity still comes from Wikipedia.
