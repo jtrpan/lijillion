@@ -6466,5 +6466,55 @@
       "Joker",
       "Magneto"
     ]
+  },
+  "ancient-wonder": {
+    "accept": [
+      "Pyramids",
+      "Hanging Gardens",
+      "Colossus of Rhodes",
+      "Lighthouse of Alexandria",
+      "Statue of Zeus",
+      "Mausoleum"
+    ],
+    "reject": [
+      "Great Wall",
+      "Colosseum",
+      "Statue of Liberty",
+      "Petra"
+    ]
+  },
+  "new-wonder": {
+    "accept": [
+      "Great Wall",
+      "Taj Mahal",
+      "Colosseum",
+      "Machu Picchu",
+      "Christ the Redeemer",
+      "Petra",
+      "Chichen Itza"
+    ],
+    "reject": [
+      "Eiffel Tower",
+      "Colossus",
+      "Hanging Gardens",
+      "Stonehenge"
+    ]
+  },
+  "deadly-sin": {
+    "accept": [
+      "Greed",
+      "Pride",
+      "Lust",
+      "Envy",
+      "Wrath",
+      "Anger",
+      "Sloth",
+      "Gluttony"
+    ],
+    "reject": [
+      "Murder",
+      "Theft",
+      "Lying"
+    ]
   }
 }
