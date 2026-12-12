@@ -6619,5 +6619,96 @@
       "Sylvanas"
     ],
     "reject": []
+  },
+  "paolo-nickname": {
+    "accept": [
+      "Pinto",
+      "professor pancakes",
+      "profpancakess",
+      "puncakes",
+      "Baker"
+    ],
+    "reject": [
+      "Josh",
+      "Waffles"
+    ]
+  },
+  "josh-nickname": {
+    "accept": [
+      "shorty",
+      "dwarf",
+      "horny irish dwarf",
+      "leprechaun",
+      "gnome"
+    ],
+    "reject": [
+      "Tall",
+      "Giant"
+    ]
+  },
+  "group-energy-drink": {
+    "accept": [
+      "monster",
+      "redbull",
+      "celsius",
+      "gfuel",
+      "5 hour energy"
+    ],
+    "reject": [
+      "Coffee",
+      "Gatorade"
+    ]
+  },
+  "send-him-away": {
+    "accept": [
+      "belleville",
+      "china",
+      "KHL",
+      "kazakhstan",
+      "the airport"
+    ],
+    "reject": [
+      "Toronto",
+      "Florida"
+    ]
+  },
+  "fight-tier-list": {
+    "accept": [
+      "Cam",
+      "Alex",
+      "Matt",
+      "Paolo",
+      "Ergi"
+    ],
+    "reject": [
+      "James",
+      "Sanad"
+    ]
+  },
+  "halifax-moment": {
+    "accept": [
+      "Peggy's Cove",
+      "matt the mower",
+      "Playdium",
+      "Blue Jays comeback",
+      "pier 21"
+    ],
+    "reject": [
+      "Niagara Falls",
+      "CN Tower"
+    ]
+  },
+  "campaign-character-any": {
+    "accept": [
+      "King Vonathon III",
+      "garrick",
+      "Gnomeo",
+      "corrin",
+      "TBD"
+    ],
+    "reject": [
+      "Gandalf",
+      "Drizzt"
+    ]
   }
 }
