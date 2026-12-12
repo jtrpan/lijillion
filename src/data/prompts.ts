@@ -11762,6 +11762,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Steven Spielberg directed (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata director, retrieved 2026-12-12"],
     alsoValid: "MOVIES_SPIELBERG",
+    listAliases: { "A.I.": "A.I. Artificial Intelligence", "AI": "A.I. Artificial Intelligence", "Temple of Doom": "Indiana Jones and the Temple of Doom", "Last Crusade": "Indiana Jones and the Last Crusade", "Crystal Skull": "Indiana Jones and the Kingdom of the Crystal Skull", "Raiders": "Raiders of the Lost Ark", "Tintin": "The Adventures of Tintin", "Close Encounters": "Close Encounters of the Third Kind" },
     answers: [
       { text: "Jaws", tier: "plankton", points: 10 },
       { text: "Jurassic Park", tier: "plankton", points: 10 },
@@ -11781,7 +11782,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Quentin Tarantino directed (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata director, retrieved 2026-12-12"],
     alsoValid: "MOVIES_TARANTINO",
-    listAliases: {"Kill Bill 2":"Kill Bill: Vol. 2","Kill Bill: Volume 2":"Kill Bill: Vol. 2"},
+    listAliases: {"Kill Bill 2":"Kill Bill: Vol. 2","Kill Bill: Volume 2":"Kill Bill: Vol. 2", "Django": "Django Unchained", "Inglorious Bastards": "Inglourious Basterds", "Once Upon a Time": "Once Upon a Time in... Hollywood" },
     answers: [
       { text: "Pulp Fiction", tier: "plankton", points: 10 },
       { text: "Django Unchained", tier: "plankton", points: 10 },
@@ -12446,6 +12447,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Peter Jackson directed (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata director, retrieved 2026-12-12"],
     alsoValid: "MOVIES_JACKSON",
+    listAliases: { "Dead Alive": "Braindead" },
     answers: [
       { text: "The Lord of the Rings: The Fellowship of the Ring", aliases: ["Fellowship of the Ring", "The Fellowship of the Ring"], tier: "plankton", points: 10 },
       { text: "The Lord of the Rings: The Return of the King", aliases: ["Return of the King", "The Return of the King"], tier: "plankton", points: 10 },
@@ -13494,6 +13496,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Wes Anderson directed (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata director, retrieved 2026-12-12"],
     alsoValid: "MOVIES_WES_ANDERSON",
+    listAliases: { "The Life Aquatic": "The Life Aquatic with Steve Zissou", "Life Aquatic": "The Life Aquatic with Steve Zissou", "Tenenbaums": "The Royal Tenenbaums", "Darjeeling": "The Darjeeling Limited" },
     answers: [
       { text: "The Grand Budapest Hotel", tier: "plankton", points: 10 },
       { text: "Fantastic Mr. Fox", aliases: ["Fantastic Mr Fox"], tier: "plankton", points: 10 },
@@ -13512,6 +13515,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Robert Zemeckis directed (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata director, retrieved 2026-12-12"],
     alsoValid: "MOVIES_ZEMECKIS",
+    listAliases: { "Back to the Future 2": "Back to the Future Part II", "Back to the Future 3": "Back to the Future Part III", "Roger Rabbit": "Who Framed Roger Rabbit" },
     answers: [
       { text: "Back to the Future", tier: "plankton", points: 10 },
       { text: "Forrest Gump", tier: "plankton", points: 10 },
@@ -13548,6 +13552,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Films Guillermo del Toro directed (6,000+ IMDb votes).",
     sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata director, retrieved 2026-12-12"],
     alsoValid: "MOVIES_DEL_TORO",
+    listAliases: { "Pinocchio": "Guillermo del Toro's Pinocchio" },
     answers: [
       { text: "Pan's Labyrinth", tier: "plankton", points: 10 },
       { text: "The Shape of Water", tier: "plankton", points: 10 },
