@@ -155,7 +155,7 @@ test("golden set: answers a fan would give score, junk and near-misses don't", (
   const golden = GOLDEN as unknown as Record<string, { accept?: string[]; reject?: string[] }>;
   // Junk every prompt must reject, on top of each prompt's own cases.
   const junk = ["", "   ", "<script>alert(1)</script>", "'; DROP TABLE prompts; --", "asdfghjkl", "qwertyuiop", "zxcvbnm",
-    "lorem ipsum dolor", "xxxxxxxxxx", "?!?!", "a".repeat(500), "🏒🏒🏒", "undefined", "NaN"]; // not "null": KAY/O's ult is NULL/cmd
+    "lorem ipsum dolor", "xxxxxxxxxx", "?!?!", "a".repeat(500), "🏒🏒🏒", "undefined"]; // not "null" (KAY/O's ult is NULL/cmd) or "NaN" ("nan" is naan)
   const bad = PROMPTS.flatMap((p) => goldenFailures(p, { accept: golden[p.id]?.accept, reject: [...junk, ...(golden[p.id]?.reject ?? [])] }));
   assert.deepEqual(bad, [], `${bad.length} golden failures:\n${bad.join("\n")}`);
 });

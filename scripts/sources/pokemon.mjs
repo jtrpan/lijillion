@@ -32,6 +32,12 @@ const list = (what, keep, cuts = { plankton: 0, schooler: 0.1, rare: 0.35 }) => 
   const entries = (await species()).filter(keep).map((s) => ({ name: s.name, aliases: [], score: s.score }));
   return { source: `${SOURCE}: ${entries.length} ${what}; familiarity = Wikidata sitelinks (P1685 Pokémon index items)`, ...byQuantile(entries, { cuts }) };
 };
+/** Moves or abilities (a PokéAPI table + its English names), older generation = more familiar. */
+const byGen = (what, table, idCol, keep, cuts) => async () => {
+  const names = new Map((await rows(`${idCol.replace("_id", "")}_names.csv`)).filter((r) => r.local_language_id === "9").map((r) => [r[idCol], r.name]));
+  const entries = (await rows(table)).filter((r) => names.has(r.id) && keep(r)).map((r) => ({ name: names.get(r.id), aliases: [], score: 10 - Number(r.generation_id) }));
+  return { source: `PokéAPI database (${table}): ${entries.length} ${what}; familiarity = the generation it came in`, ...byQuantile(entries, { cuts }) };
+};
 const type = (t) => list(`species whose normal form is ${t} type`, (s) => s.types.includes(t));
 
 export default {
@@ -46,6 +52,17 @@ export default {
   POKEMON_GHOST: type("ghost"),
   POKEMON_DRAGON: type("dragon"),
   POKEMON_BUG: type("bug"),
+  POKEMON_GEN2: list("Generation II species (Johto, #152-251)", (s) => s.gen === 2),
+  POKEMON_GEN3: list("Generation III species (Hoenn, #252-386)", (s) => s.gen === 3),
+  POKEMON_GEN4: list("Generation IV species (Sinnoh, #387-493)", (s) => s.gen === 4),
+  POKEMON_MOVES: byGen("moves from the main games (not Z-Moves or Max Moves)", "moves.csv", "move_id", (r) => Number(r.id) < 10000 && !/^(max|g-max)-/.test(r.identifier),
+    { plankton: 0, schooler: 0.18, rare: 0.45 }),
+  POKEMON_ABILITIES: byGen("main-series abilities", "abilities.csv", "ability_id", (r) => r.is_main_series === "1", { plankton: 0, schooler: 0.25, rare: 0.5 }),
+  async POKE_BALLS() {
+    const names = new Map((await rows("item_names.csv")).filter((r) => r.local_language_id === "9").map((r) => [r.item_id, r.name]));
+    const balls = (await rows("items.csv")).filter((r) => ["33", "34", "39"].includes(r.category_id) && names.has(r.id)).map((r) => names.get(r.id));
+    return ["PokéAPI database (items.csv, item categories standard / special / Apricorn balls)", { "deep-cut": [...new Set(balls)], aliases: {} }];
+  },
   POKEMON_FAIRY: type("fairy"),
   POKEMON_STEEL: type("steel"),
   POKEMON_ICE: type("ice"),

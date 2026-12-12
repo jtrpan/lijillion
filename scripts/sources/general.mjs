@@ -6,10 +6,11 @@ const SRC = "Wikidata (query.wikidata.org)";
 const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, plainWords = !people } = {}) => async () => {
   const { entries, query } = await wikidata(where, { min, aliasLangs });
   // "Persian cat" → also "Persian"
-  // Wikidata alt labels that are ordinary words ("Billy" for Muggsy Bogues, "A'dam" → "Adam") are junk for people and places.
+  if (strip) for (const e of entries) for (const n of [e.name, ...e.aliases]) if (strip.test(n)) e.aliases.push(n.replace(strip, ""));
+  // Wikidata alt labels that are ordinary words ("Billy" for Muggsy Bogues, "A'dam" → "Adam", "Mount Austin" → "Austin")
+  // are junk for people and places. Names stay: "Daniel" the mountain is a real one.
   if (plainWords === false) for (const e of entries) e.aliases = e.aliases.filter((a) => !isCommonWord(key(a)));
   if (people) for (const e of entries) e.aliases.push(...surname(e.name)); // shared surnames are dropped by byQuantile
-  if (strip) for (const e of entries) for (const n of [e.name, ...e.aliases]) if (strip.test(n)) e.aliases.push(n.replace(strip, ""));
   return { source: `${SRC}: ${entries.length} ${what}, ranked by sitelinks`, query, ...byQuantile(entries, { cuts, shortForms }) };
 };
 // "Current" = no end date on the statement.
@@ -21,6 +22,30 @@ export default {
   WORLD_COUNTRIES: wd("sovereign states", `?item wdt:P31 wd:Q3624078. FILTER NOT EXISTS { ?item wdt:P576 [] }`, { cuts: { plankton: 0, schooler: 0.25, rare: 0.6 }, shortForms: "nicknames" }),
   DOG_BREEDS: wd("dog breeds (Q39367)", "?item wdt:P31 wd:Q39367.", { min: 3, strip: / dog$/i }),
   CAT_BREEDS: wd("cat breeds (Q43577)", "?item wdt:P31 wd:Q43577.", { min: 2, strip: / cat$/i }),
+  US_STATE_CAPITALS: wd("capitals of US states", "?state wdt:P31 wd:Q35657; p:P36 ?st. ?st ps:P36 ?item. FILTER NOT EXISTS { ?st pq:P582 [] }",
+    { cuts: { plankton: 0, schooler: 0.3, rare: 0.7 }, plainWords: false, strip: /,.*$/ }),
+  DINOSAURS: wd("dinosaur genera (rank genus, extinct, under Dinosauria Q430)",
+    "?item wdt:P31 wd:Q23038290; wdt:P105 wd:Q34740; wdt:P171+ wd:Q430.", { min: 15, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 } }),
+  INSTRUMENTS: wd("musical instruments (type of musical instrument Q110295396, or subclass of Q34379 up to 3 levels)",
+    "{ ?item wdt:P31 wd:Q110295396 } UNION { ?item wdt:P279/wdt:P279?/wdt:P279? wd:Q34379 }", { min: 12, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  SPORTS: wd("sports (instances of sport Q349 / type of sport Q31629)", "{ ?item wdt:P31 wd:Q349 } UNION { ?item wdt:P31 wd:Q31629 }",
+    { min: 15, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  BOARD_GAMES: wd("board games (Q131436)", "?item wdt:P31 wd:Q131436.", { min: 6, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  CONSOLES: wd("video game consoles (instance or subclass of home Q17589470 / handheld Q941818 console, or console model Q56682555/Q115187350)",
+    "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 }", { min: 5, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  GREEK_GODS: wd("Greek deities (Q22989102 and subclasses)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  NORSE_GODS: wd("Norse deities (Q16513881 / Æsir Q170358)", "{ ?item wdt:P31/wdt:P279* wd:Q16513881 } UNION { ?item wdt:P31 wd:Q170358 }", { min: 5, cuts: { plankton: 0, schooler: 0.2, rare: 0.5 } }),
+  WEB_BROWSERS: wd("web browsers (Q6368)", "?item wdt:P31 wd:Q6368.", { min: 6, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  SOCIAL_APPS: wd("social networking services (Q3220391) and social media (Q202833)", "{ ?item wdt:P31 wd:Q3220391 } UNION { ?item wdt:P31 wd:Q202833 }", { min: 8, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  RIVERS: wd("rivers (Q4022) with 20+ sitelinks", "?item wdt:P31 wd:Q4022.", { min: 20, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false }),
+  MOUNTAINS: wd("mountains (Q8502) with 15+ sitelinks", "?item wdt:P31 wd:Q8502.", { min: 15, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: /^Mount /}),
+  VOLCANOES: wd("volcanoes (Q8072 and subclasses) with 20+ sitelinks", "?item wdt:P31/wdt:P279? wd:Q8072.", { min: 20, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: /^Mount /}),
+  CHEESES: wd("cheeses (subclass or instance of cheese Q10943, any depth)", "{ ?item wdt:P279+ wd:Q10943 } UNION { ?item wdt:P31/wdt:P279* wd:Q10943 }",
+    { min: 6, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / (cheese|PDO|PGI)$/i }),
+  COCKTAILS: wd("cocktails (instance or subclass of cocktail Q134768, any depth)", "{ ?item wdt:P279+ wd:Q134768 } UNION { ?item wdt:P31/wdt:P279* wd:Q134768 }",
+    { min: 4, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  BREADS: wd("breads (instance or subclass of bread Q7802, any depth)", "{ ?item wdt:P279+ wd:Q7802 } UNION { ?item wdt:P31/wdt:P279* wd:Q7802 }",
+    { min: 6, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / bread$/i }),
   CAR_BRANDS: wd("car brands and makers (car brand Q10429667 / automobile manufacturer Q786820)",
     "{ ?item wdt:P31 wd:Q10429667 } UNION { ?item wdt:P31 wd:Q786820 }",
     { min: 10, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 }, strip: / (AG|Motor Company|Motor Corporation|Motors|Automobiles|Group|Auto|Cars)$/ }),

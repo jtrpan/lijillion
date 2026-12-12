@@ -150,6 +150,22 @@ export default {
       "Tennessee Titans", "Washington Commanders"]), lastWords))];
   },
   // F1 from 2019 on only (Matt knows the Drive to Survive era). Jolpica = the Ergast F1 database. Tiers come from the data.
+  async F1_DRIVERS() {
+    const seasons = new Map();
+    // Season standings list only drivers who started a race (the /drivers endpoint adds practice-only drivers).
+    for (const y of F1_YEARS()) for (const { Driver: d } of (await get(`https://api.jolpi.ca/ergast/f1/${y}/driverStandings/?limit=100`)).MRData.StandingsTable.StandingsLists[0]?.DriverStandings ?? []) {
+      const name = `${d.givenName} ${d.familyName}`;
+      seasons.set(name, (seasons.get(name) ?? 0) + 1);
+    }
+    const tiers = { schooler: [], rare: [], "deep-cut": [] };
+    for (const [name, n] of seasons) tiers[n >= 5 ? "schooler" : n >= 2 ? "rare" : "deep-cut"].push(name);
+    return [`Jolpica F1 API: every driver who raced since ${F1_YEARS()[0]}, by seasons (5+ = Wrister, 2-4 = Snipe, 1 = Bar Down)`,
+      { ...tiers, aliases: aliasMap(withAliases([...seasons.keys()].map((name) => ({ name })), surname)) }];
+  },
+  async NHL_PLAYERS() {
+    const all = await nhl("gameTypeId=2");
+    return [`NHL stats API: all ${all.length} NHL players ever (skaters + goalies), by regular-season games (800+ = Wrister, 200+ = Snipe)`, byGames(all, 800, 200)];
+  },
   async F1_GP_WINNERS() {
     const wins = new Map();
     for (const y of F1_YEARS()) for (const r of (await get(`https://api.jolpi.ca/ergast/f1/${y}/results/1/?limit=100`)).MRData.RaceTable.Races) {

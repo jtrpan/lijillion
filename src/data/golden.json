@@ -4318,5 +4318,384 @@
       "Maroons",
       "Islanders"
     ]
+  },
+  "us-state-capital": {
+    "accept": [
+      "Boston",
+      "Sacramento",
+      "Albany",
+      "Montpelier",
+      "Springfield",
+      "Olympia"
+    ],
+    "reject": [
+      "New York",
+      "Los Angeles",
+      "Chicago",
+      "Seattle",
+      "Washington DC"
+    ]
+  },
+  "dinosaur": {
+    "accept": [
+      "T. rex",
+      "T-Rex",
+      "Velociraptor",
+      "Raptor",
+      "Triceratops",
+      "Brontosaurus",
+      "Spinosaurus"
+    ],
+    "reject": [
+      "Pterodactyl",
+      "Mosasaurus",
+      "Dimetrodon",
+      "Mammoth"
+    ]
+  },
+  "instrument": {
+    "accept": [
+      "Guitar",
+      "Drums",
+      "Drum",
+      "Violin",
+      "Bagpipes",
+      "Kazoo",
+      "Theremin"
+    ],
+    "reject": [
+      "Microphone",
+      "Speaker",
+      "Radio"
+    ]
+  },
+  "sport": {
+    "accept": [
+      "Hockey",
+      "Soccer",
+      "Football",
+      "Curling",
+      "Lacrosse",
+      "F1",
+      "Bossaball"
+    ],
+    "reject": [
+      "Running shoe",
+      "Puck",
+      "Stadium"
+    ]
+  },
+  "board-game": {
+    "accept": [
+      "Monopoly",
+      "Catan",
+      "Clue",
+      "Cluedo",
+      "Scrabble",
+      "Risk",
+      "Ticket to Ride"
+    ],
+    "reject": [
+      "Jenga",
+      "Uno",
+      "Poker"
+    ]
+  },
+  "game-console": {
+    "accept": [
+      "PS2",
+      "PS5",
+      "Switch",
+      "Wii",
+      "GameCube",
+      "N64",
+      "Game Boy",
+      "Steam Deck",
+      "Virtual Boy"
+    ],
+    "reject": [
+      "iPhone",
+      "Atari",
+      "Steam"
+    ]
+  },
+  "greek-god": {
+    "accept": [
+      "Zeus",
+      "Hades",
+      "Athena",
+      "Hestia",
+      "Hercules",
+      "Ares"
+    ],
+    "reject": [
+      "Thor",
+      "Odin",
+      "Jupiter",
+      "Achilles",
+      "Medusa"
+    ]
+  },
+  "norse-god": {
+    "accept": [
+      "Thor",
+      "Odin",
+      "Loki",
+      "Freya",
+      "Bragi",
+      "Heimdall"
+    ],
+    "reject": [
+      "Zeus",
+      "Hercules",
+      "Ra"
+    ]
+  },
+  "web-browser": {
+    "accept": [
+      "Chrome",
+      "Firefox",
+      "Safari",
+      "Edge",
+      "IE",
+      "Netscape",
+      "Opera"
+    ],
+    "reject": [
+      "Google",
+      "Windows",
+      "Bing"
+    ]
+  },
+  "social-app": {
+    "accept": [
+      "Instagram",
+      "TikTok",
+      "Twitter",
+      "X",
+      "Snapchat",
+      "Discord",
+      "Vine",
+      "Reddit"
+    ],
+    "reject": [
+      "Google",
+      "Netflix",
+      "Spotify"
+    ]
+  },
+  "river": {
+    "accept": [
+      "Nile",
+      "Amazon",
+      "Ottawa River",
+      "Rideau",
+      "St. Lawrence",
+      "Mackenzie",
+      "Thames"
+    ],
+    "reject": [
+      "Lake Ontario",
+      "Pacific",
+      "Niagara Falls"
+    ]
+  },
+  "mountain": {
+    "accept": [
+      "Everest",
+      "K2",
+      "Kilimanjaro",
+      "Mount Logan",
+      "Matterhorn",
+      "Mont Blanc"
+    ],
+    "reject": [
+      "Rockies",
+      "Himalayas",
+      "Alps"
+    ]
+  },
+  "volcano": {
+    "accept": [
+      "Vesuvius",
+      "Etna",
+      "Krakatoa",
+      "Paricutin",
+      "Mount St. Helens",
+      "Kilauea"
+    ],
+    "reject": [
+      "Everest",
+      "K2"
+    ]
+  },
+  "cheese": {
+    "accept": [
+      "Cheddar",
+      "Swiss",
+      "Brie",
+      "Feta",
+      "Gouda",
+      "Casu marzu",
+      "Oka"
+    ],
+    "reject": [
+      "Milk",
+      "Butter",
+      "Yogurt"
+    ]
+  },
+  "cocktail": {
+    "accept": [
+      "Margarita",
+      "Mojito",
+      "Caesar",
+      "Old Fashioned",
+      "Pina Colada",
+      "Corpse Reviver"
+    ],
+    "reject": [
+      "Beer",
+      "Wine",
+      "Coke"
+    ]
+  },
+  "bread": {
+    "accept": [
+      "Baguette",
+      "Sourdough",
+      "Naan",
+      "Bagel",
+      "Bannock",
+      "Pita",
+      "Croissant"
+    ],
+    "reject": [
+      "Butter",
+      "Cake",
+      "Cookie"
+    ]
+  },
+  "pokemon-gen2": {
+    "accept": [
+      "Togepi",
+      "Lugia",
+      "Totodile",
+      "Dunsparce",
+      "Cyndaquil"
+    ],
+    "reject": [
+      "Pikachu",
+      "Mudkip"
+    ]
+  },
+  "pokemon-gen3": {
+    "accept": [
+      "Mudkip",
+      "Torchic",
+      "Rayquaza",
+      "Feebas",
+      "Milotic"
+    ],
+    "reject": [
+      "Pikachu",
+      "Lugia"
+    ]
+  },
+  "pokemon-gen4": {
+    "accept": [
+      "Piplup",
+      "Lucario",
+      "Garchomp",
+      "Chatot",
+      "Arceus"
+    ],
+    "reject": [
+      "Pikachu",
+      "Mudkip"
+    ]
+  },
+  "eeveelution": {
+    "accept": [
+      "Vaporeon",
+      "Umbreon",
+      "Sylveon",
+      "Leafeon",
+      "Glaceon"
+    ],
+    "reject": [
+      "Eevee",
+      "Pikachu"
+    ]
+  },
+  "pokemon-move": {
+    "accept": [
+      "Thunderbolt",
+      "Tackle",
+      "Splash",
+      "Struggle",
+      "Surf"
+    ],
+    "reject": [
+      "Pikachu",
+      "Potion"
+    ]
+  },
+  "pokemon-ability": {
+    "accept": [
+      "Levitate",
+      "Intimidate",
+      "Blaze",
+      "Wonder Guard"
+    ],
+    "reject": [
+      "Thunderbolt",
+      "Pikachu"
+    ]
+  },
+  "poke-ball": {
+    "accept": [
+      "Pokeball",
+      "Great Ball",
+      "Master Ball",
+      "Park Ball",
+      "Dusk Ball"
+    ],
+    "reject": [
+      "Potion",
+      "Rare Candy"
+    ]
+  },
+  "f1-driver": {
+    "accept": [
+      "Verstappen",
+      "Hamilton",
+      "Checo",
+      "Latifi",
+      "Stroll",
+      "Fittipaldi",
+      "Mick Schumacher"
+    ],
+    "reject": [
+      "Michael Schumacher",
+      "Senna",
+      "Prost"
+    ]
+  },
+  "nhl-player-ever": {
+    "accept": [
+      "Gretzky",
+      "Crosby",
+      "Ovi",
+      "Alfredsson",
+      "Brady Tkachuk",
+      "Bobby Orr",
+      "Billy Smith"
+    ],
+    "reject": [
+      "LeBron James",
+      "Tom Brady",
+      "Messi"
+    ]
   }
 }

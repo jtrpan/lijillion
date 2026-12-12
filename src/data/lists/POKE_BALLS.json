@@ -1,0 +1,49 @@
+{
+ "name": "POKE_BALLS",
+ "source": "PokéAPI database (items.csv, item categories standard / special / Apricorn balls)",
+ "retrieved": "2026-12-12",
+ "method": "Tiers from the source's own ranking or Wikipedia page views (see this source in scripts/sources/).",
+ "fetched": [
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/item_names.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/items.csv"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Master Ball",
+   "Ultra Ball",
+   "Great Ball",
+   "Poké Ball",
+   "Safari Ball",
+   "Net Ball",
+   "Dive Ball",
+   "Nest Ball",
+   "Repeat Ball",
+   "Timer Ball",
+   "Luxury Ball",
+   "Premier Ball",
+   "Dusk Ball",
+   "Heal Ball",
+   "Quick Ball",
+   "Cherish Ball",
+   "Lure Ball",
+   "Level Ball",
+   "Moon Ball",
+   "Heavy Ball",
+   "Fast Ball",
+   "Friend Ball",
+   "Love Ball",
+   "Park Ball",
+   "Sport Ball",
+   "Dream Ball",
+   "Beast Ball",
+   "Strange Ball",
+   "Leaden Ball",
+   "Gigaton Ball",
+   "Feather Ball",
+   "Wing Ball",
+   "Jet Ball",
+   "Origin Ball"
+  ]
+ },
+ "aliases": {}
+}
