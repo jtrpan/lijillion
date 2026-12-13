@@ -114,8 +114,8 @@ export const DAILY_DIVES: Record<string, string[]> = {
     "red-bull-driver",
     "dnd-class",
     "ottawa-landmark",
-    "lol-yordle",
     "sens-captain", // hockey night + the jerseys: the first game gets a Sens prompt
+    "merry-christmas", // the closer: the boys' own Christmas greetings
   ],
 };
 
@@ -5672,7 +5672,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Chengdu", tier: "rare", points: 60 },
       { text: "Incheon", tier: "deep-cut", points: 85 },
       { text: "Jönköping", aliases: ["Jonkoping"], tier: "one-in-a-krillion", points: 100,
-        funFact: "The first Worlds final, in 2011, was at DreamHack in Jönköping, Sweden. Fnatic beat Against All Authority 2-1." },
+        funFact: "The first Worlds final, in 2011, was played at DreamHack, the giant LAN party in Jönköping, Sweden." },
     ],
   },
 
