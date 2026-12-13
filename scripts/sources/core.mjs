@@ -56,6 +56,21 @@ export default {
     const ops = [...(await category("Attacker", host)), ...(await category("Defender", host))].map((o) => o.title).filter((t) => !skip.test(noParen(t)) && !skip.test(t));
     return ["Rainbow Six wiki (rainbowsix.fandom.com) Category:Attacker + Category:Defender", flat("deep-cut", [...new Set(ops.map(noParen))])];
   },
+  async TATE_MCRAE_SONGS() {
+    const me = 13817211; // Deezer's id for Tate McRae
+    const albums = [];
+    for (let u = `https://api.deezer.com/artist/${me}/albums?limit=100`; u; ) { const d = await get(u); albums.push(...d.data); u = d.next; }
+    const best = new Map(); // song → its most-played version (Deezer rank)
+    for (const a of albums)
+      for (const t of (await get(`https://api.deezer.com/album/${a.id}/tracks?limit=100`)).data) {
+        if (t.artist.id !== me) continue;
+        const name = clean(t.title.replace(/\s*[([].*$/, "").replace(/\s+-\s+.*$/, "").replace(/ (acoustic|sped up|slowed down)$/i, "")); // drop (feat. …), (Remix), - Live …
+        if (!/\w/.test(name) || /^(heather|hostage)$/i.test(name)) continue; // an untitled interlude; covers of Conan Gray and Billie Eilish
+        if ((best.get(name.toLowerCase())?.rank ?? -1) < t.rank) best.set(name.toLowerCase(), { name, rank: t.rank });
+      }
+    const songs = [...best.values()].sort((x, y) => y.rank - x.rank).map((x) => x.name);
+    return [`Deezer API: every song on Tate McRae's ${albums.length} albums, EPs and singles, most played first (Deezer rank)`, { schooler: songs }];
+  },
   async AESPA_SONGS() {
     const t = await wikitext("List of songs recorded by Aespa");
     const songs = t.split("\n").filter((l) => l.startsWith("!") && l.includes('scope="row"'))

@@ -6939,5 +6939,46 @@
       "Xur",
       "Zavala"
     ]
+  },
+  "tate-mcrae-song": {
+    "accept": [
+      "greedy",
+      "you broke me first",
+      "sports car",
+      "just keep watching",
+      "calgary",
+      "exes",
+      "uh oh",
+      "run for the hills",
+      "Housewife",
+      "tit for tat"
+    ],
+    "reject": [
+      "Espresso",
+      "Heather",
+      "Bad Guy",
+      "Driver's License"
+    ]
+  },
+  "joker-actor": {
+    "accept": [
+      "heath ledger",
+      "joaquin phoenix",
+      "nicholson",
+      "hamill",
+      "jared leto",
+      "keoghan",
+      "cesar romero",
+      "troy baker",
+      "galifianakis",
+      "storch",
+      "jerome"
+    ],
+    "reject": [
+      "Robert Pattinson",
+      "Margot Robbie",
+      "Christian Bale",
+      "Paul Dano"
+    ]
   }
 }
