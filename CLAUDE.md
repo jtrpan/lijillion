@@ -148,7 +148,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   fight tier list, Halifax moments, every D&D character, Discord names, 2025 bingo card): 433 prompts (430 playable).
 - **2026-12-13**: James keeps the repo public (decided; don't re-ask). 6 group prompts from the Discord export and
   the D&D vault: discord-channel, discord-bot, campaign-place/-creature/-item/-faction (vault Locations/Creatures/Items/
-  Factions; Correspondence/ is James's private roleplay: never use it). Daily dives now deal the friend-group and
+  Factions; Correspondence/, James's private roleplay, was left out: ask him before using it). Daily dives now deal the friend-group and
   campaign prompts first (`GROUP` in daily.ts), spread so Matt never goes two days without one (tested). Christmas Day
   ends on merry-christmas. Michigans are unique across the bank (6 duplicates swapped: Alomomola, Furfrou, Ball Fetch,
   Flin Flon, Briar, Mata). 439 prompts (436 playable, 50 group/campaign). Checked and skipped for thin data: group trips,
