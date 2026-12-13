@@ -6855,5 +6855,23 @@
       "Zhentarim",
       "Red Wizards"
     ]
+  },
+  "berke-roast": {
+    "accept": [
+      "berke time",
+      "late",
+      "berke takes",
+      "dead game",
+      "asleep",
+      "copper",
+      "lifeline",
+      "googler",
+      "mustache",
+      "hacker"
+    ],
+    "reject": [
+      "Being short",
+      "Gluten"
+    ]
   }
 }

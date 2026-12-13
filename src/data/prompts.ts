@@ -15028,6 +15028,36 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "berke-roast",
+    category: "Friend Group",
+    prompt: "Name something the boys roast Berke for",
+    hint: "Lijiang Tower, 2016-2026. A few words is enough.",
+    sources: ["Lijiang Tower export: each roast checked in the chat (dates in notes); Epic Mustache from the 2025 bingo card"],
+    answers: [
+      { text: "Berke time", aliases: ["Always late", "Being late", "Late", "Berke mins", "Berke minutes", "Pulled a Berke"], tier: "plankton", points: 10,
+        note: "\"10 berke mins\" (Alex, 2019). \"berke time or real time?\" Empty netter." },
+      { text: "Berke takes", aliases: ["Bad takes", "Berketake", "Berke take", "Takes", "Hot takes"], tier: "plankton", points: 10,
+        note: "Bad enough to get their own emote: :berketake:." },
+      { text: "Calling every game dead", aliases: ["Dead game", "Every game is dead", "Says dead game"], tier: "schooler", points: 30 },
+      { text: "Falling asleep", aliases: ["Asleep", "Sleeping", "Asleep on the couch", "Snoring", "Napping", "Nap time", "Nappy time"], tier: "schooler", points: 30,
+        note: "Alex, Nov 2018: \"berkes fuckin asleep on the couch again\". He also snored through Infinity War. He has his own Nappy-Time Room." },
+      { text: "Copper in Siege", aliases: ["Copper", "Copper rank", "Copper Siege"], tier: "rare", points: 60,
+        note: "Dec 2017: \"berke let me know when you arent copper in siege\"." },
+      { text: "Playing Lifeline", aliases: ["Lifeline", "Lifeline main"], tier: "rare", points: 60,
+        note: "Alex, 2020: \"Just need to convince berke to stop playing lifeline\"." },
+      { text: "His callouts", aliases: ["He's over there", "Over there", "Callouts", "Bad callouts"], tier: "rare", points: 60,
+        note: "Alex's impression: \"He's over T H E R E\"." },
+      { text: "Googling the Pokémon", aliases: ["The Googler", "Googler", "Googling", "Googling Pokemon"], tier: "rare", points: 60,
+        note: "Pokétwo, July 2022: \"HE GOOGLED HOW\". Berke embraced it: \"Googler\"." },
+      { text: "Epic Mustache", aliases: ["Mustache", "Moustache", "Berke's mustache"], tier: "deep-cut", points: 85 },
+      { text: "Vintage cringe", aliases: ["Cringe"], tier: "deep-cut", points: 85,
+        note: "Feedersen, Nov 2016, in the server's first week." },
+      { text: "Siege called him a hacker", aliases: ["Hacker", "Lost 88 points", "88 points"], tier: "one-in-a-krillion", points: 100,
+        funFact: "Sept 2019. The chat: \"BERKE LOST 88 POINTS LMAO\". Berke, nine minutes later: \"Im proud siege called me a hacker\"." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.
