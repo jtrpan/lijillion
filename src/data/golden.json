@@ -6980,5 +6980,50 @@
       "Christian Bale",
       "Paul Dano"
     ]
+  },
+  "ice-throw": {
+    "accept": [
+      "hats",
+      "octopus",
+      "teddy bears",
+      "stuffed animals",
+      "burgers",
+      "jerseys",
+      "rats",
+      "catfish",
+      "waffles",
+      "steak",
+      "shark",
+      "lobster"
+    ],
+    "reject": [
+      "Gloves",
+      "Pucks",
+      "Tomatoes",
+      "Confetti"
+    ]
+  },
+  "stanley-cup-winner": {
+    "accept": [
+      "habs",
+      "leafs",
+      "panthers",
+      "senators",
+      "oilers",
+      "bruins",
+      "red wings",
+      "hurricanes",
+      "kenora thistles",
+      "silver seven",
+      "montreal wanderers",
+      "seattle metropolitans"
+    ],
+    "reject": [
+      "Canucks",
+      "Sabres",
+      "Nordiques",
+      "Columbus Blue Jackets",
+      "Utah Mammoth"
+    ]
   }
 }
