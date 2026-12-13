@@ -8212,5 +8212,52 @@
       "Chris Neil",
       "Jake Sanderson"
     ]
+  },
+  "ow-hero-country": {
+    "accept": [
+      "usa",
+      "america",
+      "united states",
+      "japan",
+      "korea",
+      "south korea",
+      "canada",
+      "australia",
+      "china",
+      "uk",
+      "england",
+      "scotland",
+      "brazil",
+      "russia",
+      "egypt",
+      "germany",
+      "sweden",
+      "switzerland",
+      "france",
+      "mexico",
+      "india",
+      "ireland",
+      "netherlands",
+      "nigeria",
+      "haiti",
+      "thailand",
+      "peru",
+      "turkey",
+      "denmark",
+      "italy",
+      "samoa",
+      "zimbabwe"
+    ],
+    "reject": [
+      "Numbani",
+      "Mars",
+      "Moon",
+      "Nepal",
+      "Spain",
+      "Greece",
+      "Norway",
+      "Poland",
+      "Vietnam"
+    ]
   }
 }
