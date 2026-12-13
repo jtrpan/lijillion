@@ -7340,5 +7340,33 @@
       "Moritz Seider",
       "Rasmus Dahlin"
     ]
+  },
+  "nhl-500-goals": {
+    "accept": [
+      "gretzky",
+      "ovechkin",
+      "crosby",
+      "mike gartner",
+      "gordie howe",
+      "jagr",
+      "lemieux",
+      "yzerman",
+      "brett hull",
+      "stamkos",
+      "hossa",
+      "keith tkachuk",
+      "lanny mcdonald",
+      "maurice richard",
+      "teemu selanne",
+      "joe mullen"
+    ],
+    "reject": [
+      "Daniel Alfredsson",
+      "Glenn Anderson",
+      "Connor McDavid",
+      "Leon Draisaitl",
+      "Brady Tkachuk",
+      "Auston Matthews"
+    ]
   }
 }
