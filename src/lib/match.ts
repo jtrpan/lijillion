@@ -59,6 +59,7 @@ export const key = (s: string) => norm(s).replace(/ /g, "");
 const stem = (w: string) =>
   w.length < 4 ? w : /ies$/.test(w) ? w.slice(0, -3) + "y" : /(ss|sh|ch|x|z|o)es$/.test(w) ? w.slice(0, -2) : /[^su]s$/.test(w) ? w.slice(0, -1) : w;
 const stemKey = (s: string) => norm(s).split(" ").map(stem).join("");
+const NOT_PLURAL = new Set(["frances"]);
 
 /** Damerau-Levenshtein distance (optimal string alignment): a swap of two neighbouring letters is one typo. Stops early past `max`. */
 export function distance(a: string, b: string, max = 3): number {
@@ -243,7 +244,8 @@ export function match(p: Prompt, input: string): Match {
   const iw = norm(input).split(" ");
   const sk = stemKey(input);
   const s = ix.stems.get(sk);
-  if (s && (sk !== k || p.nouns || getList(p.alsoValid)?.shortForms === "nicknames")) return { kind: "hit", a: s.a, how: "stem" };
+  // ponytail: names that only look like plurals ("Frances" isn't two Frances); add one here if the James test finds it
+  if (s && !NOT_PLURAL.has(k) && (sk !== k || p.nouns || getList(p.alsoValid)?.shortForms === "nicknames")) return { kind: "hit", a: s.a, how: "stem" };
   // An exact word of exactly one name ("Rallo" → Rallo Tubbs) beats a typo guess at some other name.
   const pa = partial(ix, k, iw);
   if (pa.kind === "hit") return pa;

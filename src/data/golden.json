@@ -8394,5 +8394,39 @@
       "India",
       "Colombia"
     ]
+  },
+  "sens-birth-country": {
+    "accept": [
+      "canada",
+      "usa",
+      "sweden",
+      "germany",
+      "russia",
+      "czech republic",
+      "czechia",
+      "finland",
+      "slovakia",
+      "denmark",
+      "switzerland",
+      "latvia",
+      "austria",
+      "ukraine",
+      "france",
+      "australia",
+      "uk",
+      "england",
+      "poland",
+      "korea",
+      "uzbekistan",
+      "jamaica"
+    ],
+    "reject": [
+      "Norway",
+      "Belarus",
+      "Kazakhstan",
+      "Italy",
+      "Japan",
+      "Slovenia"
+    ]
   }
 }
