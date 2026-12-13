@@ -15441,7 +15441,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name an Overwatch hero's real name",
     hint: "Like Lena Oxton for Tracer. Up to Doctrine (Oct 2026).",
     rules: "Every hero real name on the Overwatch Wiki (50). Bastion, Orisa, Ramattra, Shion and Hudson have none listed. A hero name on its own (\"Hanzo\") doesn't count.",
-    sources: ["Overwatch Wiki (overwatch.fandom.com): each hero's infobox real name"],
+    alsoValid: "OVERWATCH_REAL_NAMES",
+    headByHand: true,
+    sources: ["Overwatch Wiki Category:Heroes and every hero page's realname infobox"],
     answers: [
       { text: "Hanzo Shimada", tier: "plankton", points: 10,
         note: "Hanzo." },

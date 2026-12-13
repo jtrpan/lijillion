@@ -126,7 +126,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `ow-ultimate` (LIST OVERWATCH_ULTIMATES + hand tiers): Name an Overwatch ultimate
 - [x] `owl-team` (LIST OVERWATCH_LEAGUE_TEAMS + hand tiers): Name an Overwatch League team
 - [x] `ow-hero-country` (LIST OVERWATCH_HERO_COUNTRIES + hand tiers): Name a country an Overwatch hero is from
-- [x] `ow-real-name` (HAND, 50 answers): Name an Overwatch hero's real name
+- [x] `ow-real-name` (LIST OVERWATCH_REAL_NAMES + hand tiers): Name an Overwatch hero's real name
 
 ### Riot
 - [x] `riot-game` (LIST RIOT_GAMES + hand tiers, 12 hand answers): Name a game made or published by Riot Games

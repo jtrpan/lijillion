@@ -291,6 +291,37 @@ export default {
       method: "Fetched the complete hero category and extracted country flag codes from each nationality field. Fictional Numbani and heroes without nationalities are excluded; England and Scotland are normalized to the United Kingdom.",
       tiers: flat("deep-cut", entries.map((e) => e.name)) };
   },
+  async OVERWATCH_REAL_NAMES() {
+    const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");
+    const names = new Set();
+    const aliases = {};
+    for (let i = 0; i < heroes.length; i += 5) {
+      const pages = await Promise.all(heroes.slice(i, i + 5).map((hero) => wikitext(hero, "https://overwatch.fandom.com")));
+      for (const page of pages) {
+        const raw = page.match(/^\|\s*realname[ \t]*=[ \t]*([^\n]*)/mi)?.[1]?.split(/<br\s*\/?\s*>/i)[0]?.trim();
+        if (!raw) continue;
+        const maiden = raw.match(/\bn(?:é|e)e\s+([^)<]+)/i)?.[1]?.trim();
+        let name = raw.replace(/<ref\b[^>]*\/\s*>/gi, "").replace(/<ref[\s\S]*?<\/ref>/gi, "").replace(/\([^)]*\)/g, "").trim();
+        name = name.replace(/\s+/g, " ").replace(/[;,]+$/, "").trim();
+        if (!name || /^\|/.test(name)) continue;
+        names.add(name);
+        if (maiden) {
+          const first = name.split(/\s+/)[0];
+          const alias = `${first} ${maiden}`;
+          if (alias !== name) aliases[alias] = name;
+        }
+        const nick = raw.match(/"([^"]+)"/);
+        if (nick) {
+          const parts = name.split(/\s+/);
+          const alias = `${nick[1]} ${parts.at(-1)}`;
+          if (alias !== name) aliases[alias] = name;
+        }
+      }
+    }
+    return { source: `Overwatch Wiki Category:Heroes and each hero page's realname infobox (${names.size} names)`,
+      method: "Fetched the full hero category, extracted each non-empty realname infobox value, and removed explanatory aliases in parentheses and reference markup. Bastion, Orisa, Ramattra, Shion, and Hudson have no listed real name.",
+      tiers: flat("deep-cut", [...names]), aliases };
+  },
   async TWITCH_STREAMERS() {
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");
