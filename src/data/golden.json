@@ -7524,5 +7524,30 @@
       "Paul Kariya",
       "Quinton Byfield"
     ]
+  },
+  "worlds-anthem": {
+    "accept": [
+      "legends never die",
+      "warriors",
+      "rise",
+      "gods",
+      "phoenix",
+      "ignite",
+      "star walkin",
+      "heavy is the crown",
+      "burn it all down",
+      "take over",
+      "worlds collide",
+      "know my name",
+      "sacrifice"
+    ],
+    "reject": [
+      "Pop/Stars",
+      "Enemy",
+      "Awaken",
+      "Get Jinxed",
+      "Paranoia",
+      "Imagine Dragons"
+    ]
   }
 }
