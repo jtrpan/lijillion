@@ -233,7 +233,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `wendys-menu` (HAND, 38 answers): Name something Wendy's sells (or sold)
 - [x] `burger-chain` (HAND, 37 answers): Name a burger chain
 - [x] `bbq-meat` (HAND, 26 answers): Name a BBQ meat or cut
-- [ ] `frosty-flavour` (HAND, 17 answers): Name a Frosty flavour
+- [x] `frosty-flavour` (HAND, 17 answers): Name a Frosty flavour
 - [ ] `cheese` (LIST CHEESES, 422 answers): Name a cheese
 - [ ] `cocktail` (LIST COCKTAILS, 252 answers): Name a cocktail
 - [ ] `bread` (LIST BREADS, 466 answers): Name a type of bread
