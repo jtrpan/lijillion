@@ -1,21 +1,22 @@
 {
  "name": "POKEMON_DARK",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 81 species with a dark-type form (regional and other forms count; megas, Gigantamax and totems don't); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 82 species with a dark-type form (every form counts: regional, Mega, Gigantamax, Primal...); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
  "retrieved": "2026-12-13",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 27.09 / 10.08 / 6.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 27.09 / 11.07 / 6.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [],
  "tiers": {
   "schooler": [
    "Meowth",
+   "Gyarados",
    "Moltres",
    "Umbreon",
    "Raticate",
    "Rattata",
    "Greninja",
-   "Persian",
-   "Absol"
+   "Persian"
   ],
   "rare": [
+   "Absol",
    "Tyranitar",
    "Darkrai",
    "Yveltal",
@@ -34,10 +35,10 @@
    "Qwilfish",
    "Nuzleaf",
    "Shiftry",
-   "Carvanha",
-   "Sharpedo"
+   "Carvanha"
   ],
   "deep-cut": [
+   "Sharpedo",
    "Crawdaunt",
    "Honchkrow",
    "Spiritomb",
@@ -95,6 +96,7 @@
  },
  "aliases": {
   "Alolan Meowth": "Meowth",
+  "Mega Gyarados": "Gyarados",
   "Galarian Moltres": "Moltres",
   "Alolan Raticate": "Raticate",
   "Alolan Rattata": "Rattata",

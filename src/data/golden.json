@@ -4367,11 +4367,21 @@
       "E.T.",
       "Halo",
       "Zelda",
-      "CoD"
-    ],
-    "reject": [
+      "CoD",
       "Monopoly",
       "Chess",
+      "Lethal Company",
+      "Balatro",
+      "HuniePop",
+      "Schedule I",
+      "R.E.P.O.",
+      "Hollow Knight: Silksong",
+      "Elden Ring",
+      "Helldivers 2",
+      "PlateUp!",
+      "Avorion"
+    ],
+    "reject": [
       "Netflix"
     ]
   },

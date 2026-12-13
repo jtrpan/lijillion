@@ -1,21 +1,22 @@
 {
  "name": "POKEMON_FIGHTING",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 80 species with a fighting-type form (regional and other forms count; megas, Gigantamax and totems don't); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 84 species with a fighting-type form (every form counts: regional, Mega, Gigantamax, Primal...); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
  "retrieved": "2026-12-13",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 19.06 / 10.09 / 6.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 32.09 / 10.09 / 6.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [],
  "tiers": {
   "schooler": [
+   "Mewtwo",
    "Lucario",
    "Zapdos",
    "Farfetch’d",
    "Hitmonlee",
    "Hitmonchan",
    "Blaziken",
-   "Heracross",
-   "Poliwrath"
+   "Heracross"
   ],
   "rare": [
+   "Poliwrath",
    "Machamp",
    "Tauros",
    "Tyrogue",
@@ -29,16 +30,18 @@
    "Keldeo",
    "Pawmot",
    "Sneasel",
+   "Lopunny",
    "Croagunk",
    "Gallade",
    "Emboar",
    "Pheromosa",
-   "Annihilape",
-   "Combusken",
-   "Breloom"
+   "Annihilape"
   ],
   "deep-cut": [
+   "Combusken",
+   "Breloom",
    "Monferno",
+   "Staraptor",
    "Pignite",
    "Meloetta",
    "Medicham",
@@ -73,6 +76,7 @@
    "Mienfoo",
    "Mienshao",
    "Pangoro",
+   "Barbaracle",
    "Stufful",
    "Bewear",
    "Passimian",
@@ -93,11 +97,15 @@
   ]
  },
  "aliases": {
+  "Mega Mewtwo": "Mewtwo",
   "Galarian Zapdos": "Zapdos",
   "Galarian Farfetch’d": "Farfetch’d",
   "Paldean Tauros": "Tauros",
   "Hisuian Sneasel": "Sneasel",
+  "Mega Lopunny": "Lopunny",
+  "Mega Staraptor": "Staraptor",
   "Hisuian Lilligant": "Lilligant",
-  "Hisuian Decidueye": "Decidueye"
+  "Hisuian Decidueye": "Decidueye",
+  "Mega Barbaracle": "Barbaracle"
  }
 }

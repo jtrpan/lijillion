@@ -92,11 +92,15 @@ interface Entry {
   k: string;
   w: string[];
   how: How;
+  /** Exact-only: a Bar Down name in a huge list (every Steam game). Typo and part-of-name matching skip it. */
+  x?: boolean;
 }
 interface Index {
   exact: Map<string, Entry>;
   stems: Map<string, Entry | null>;
   byFirst: Map<string, Entry[]>;
+  /** Entries that typo, part-of-name and nickname matching look at (everything but the exact-only ones). */
+  loose: Entry[];
   answers: Answer[];
 }
 
@@ -107,9 +111,12 @@ export function index(p: Prompt): Index {
   const hit = built.get(p);
   if (hit && hit.list === list) return hit.ix;
   const exact = new Map<string, Entry>();
+  // ponytail: past 50k names (225k games) an obscure name only matches exactly; typo-fixing would always find *some* game
+  // ("Sonos" → "Sono") and scanning them all is too slow. The famous head keeps typo and partial matching.
+  const huge = !!list && TIER_ORDER.reduce((n, t) => n + ((list[t] as string[] | undefined)?.length ?? 0), 0) > 50_000;
   const add = (s: string, a: Answer, how: How) => {
     const k = key(s);
-    if (k && !exact.has(k)) exact.set(k, { a, k, w: norm(s).split(" "), how });
+    if (k && !exact.has(k)) exact.set(k, { a, k, w: norm(s).split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
   };
   for (const a of p.answers) [a.text, ...(a.aliases ?? [])].forEach((s, i) => add(s, a, i ? "alias" : "exact"));
   const byName = new Map<string, Answer>();
@@ -135,8 +142,13 @@ export function index(p: Prompt): Index {
     if (a && (list?.shortForms === "nicknames" || !generic || a.points <= POINTS.schooler)) add(short, a, "listAlias");
   }
 
+  const loose = [...exact.values()].filter((e) => !e.x);
   const byFirst = new Map<string, Entry[]>();
-  for (const e of exact.values()) byFirst.set(e.k[0], [...(byFirst.get(e.k[0]) ?? []), e]);
+  for (const e of loose) {
+    const b = byFirst.get(e.k[0]);
+    if (b) b.push(e);
+    else byFirst.set(e.k[0], [e]);
+  }
   const stems = new Map<string, Entry | null>();
   for (const e of exact.values()) {
     const s = stemKey(e.w.join(" "));
@@ -144,7 +156,7 @@ export function index(p: Prompt): Index {
     stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
   }
   const answers = [...new Set([...exact.values()].map((e) => e.a))];
-  const ix = { exact, stems, byFirst, answers };
+  const ix = { exact, stems, byFirst, loose, answers };
   built.set(p, { list, ix });
   return ix;
 }
@@ -199,7 +211,7 @@ function partial(ix: Index, ik: string, iw: string[]): Match {
   if (ik.length < 4 || (iw.length === 1 && (ik.length < 5 || isCommon(ik)))) return { kind: "none" };
   const found = new Map<Answer, Entry>();
   const all = new Set<Answer>(); // every answer containing the phrase, even ones it's too short to pick
-  for (const e of ix.exact.values()) {
+  for (const e of ix.loose) {
     if (e.w.length <= iw.length) continue;
     const at = e.w.findIndex((_, i) => iw.every((x, j) => e.w[i + j] === x));
     if (at < 0) continue;
@@ -229,7 +241,7 @@ const sameFirst = (a: string, b: string) => {
 function nick(ix: Index, iw: string[]): Match {
   if (iw.length < 2) return { kind: "none" };
   const found = new Set<Answer>();
-  for (const e of ix.exact.values())
+  for (const e of ix.loose)
     if (e.w.length === iw.length && iw.every((x, i) => (i ? x === e.w[i] : sameFirst(x, e.w[0])))) found.add(e.a);
   if (found.size > 1) return { kind: "ambiguous", options: [...found] };
   return found.size ? { kind: "hit", a: [...found][0], how: "nick" } : { kind: "none" };

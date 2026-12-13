@@ -2,8 +2,8 @@
 import "./lists-node.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Tier } from "../data/prompts.ts";
-import { judge, rankFor, shareText, validAnswers } from "./scoring.ts";
+import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
+import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
@@ -149,7 +149,10 @@ test("the James test: common names and words never get autocorrected into answer
   // generated list accepts. ~150 as of 12 Dec 2026 (34 NHL teams), all real: surnames ("Roy", "Little"), titles ("Logan",
   // "Turbo"), breeds ("Billy"). 189 after one-word films with 50k+ IMDb votes came back (Lion, Arthur, Christine,
   // Abigail: real films). Check new hits are real before raising (node scratch script: list hits per prompt).
-  const fromLists = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => { const j = judge(p, w); return j.tier !== "miss" && j.how !== "exact" && j.how !== "alias"; }));
+  // "Name a video game" lists every Steam game, and "Chair", "Banana" and "Karen" really are games: exact titles there
+  // don't count. Typo-fixes there still do (huge lists match their Bar Down tail exactly, see match.ts).
+  const everyTitle = (p: Prompt, w: string, m?: string) => p.alsoValid === "VIDEO_GAMES" && !!m && key(w) === key(m);
+  const fromLists = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => { const j = judge(p, w); return j.tier !== "miss" && j.how !== "exact" && j.how !== "alias" && !everyTitle(p, w, j.matched); }));
   assert.ok(fromLists.length < 200, `${fromLists.length} list hits on common words: lists are swallowing ordinary words`);
 });
 

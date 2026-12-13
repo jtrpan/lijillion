@@ -4,11 +4,19 @@ import { castOf } from "./wikis.mjs";
 
 const SRC = "Wikidata (query.wikidata.org)";
 /** One Wikidata list: `where` binds ?item; `min` sitelinks drops the obscure long tail; `cuts` as in byQuantile. */
+/** Every game on Steam: github.com/jsnli/steamappidlist (daily dump of Steam's IStoreService/GetAppList, games only). */
+async function steamGames() {
+  const apps = await get("https://raw.githubusercontent.com/jsnli/steamappidlist/master/data/games_appid.json");
+  const junk = /\b(playtest|dedicated server|test server|soundtrack|benchmark|sdk)\b|\bdemo\s*\)?$/i;
+  const names = [...new Set(apps.map((a) => a.name.replace(/[™®©]/g, "").replace(/\s+/g, " ").trim()).filter((n) => n && key(n) && key(n) !== "undefined" && !junk.test(n)))];
+  return { entries: names.map((name) => ({ name, aliases: [], score: 0, desc: "" })) };
+}
+
 const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more } = {}) => async () => {
   const { entries, query } = await wikidata(where, { min, aliasLangs });
   // `more`: entries from a second source for what Wikidata lacks; score 0 puts them in Bar Down, and Wikidata's copy wins.
   const extra = more ? await more() : null;
-  if (extra) entries.push(...extra.entries);
+  if (extra) for (const e of extra.entries) entries.push(e); // not push(...): 200k Steam games overflow the stack
   // People: the English Wikipedia title is the name (labels get vandalised), the label stays as an alias.
   if (people) for (const e of entries) if (e.title && e.title !== e.name) { e.aliases.push(e.name); e.name = e.title; }
   // Sitelinks measure fame, not fame FOR THIS: George VI played Wimbledon, Keanu Reeves plays bass. Anyone whose
@@ -78,7 +86,9 @@ export default {
     { min: 6, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / bread$/i }),
   NINTENDO_GAMES: wd("video games published by Nintendo (Q8093)", "?item wdt:P31 wd:Q7889; wdt:P123 wd:Q8093.", { min: 8, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   VALVE_GAMES: wd("video games developed or published by Valve (Q193559)", "?item wdt:P31 wd:Q7889. { ?item wdt:P178 wd:Q193559 } UNION { ?item wdt:P123 wd:Q193559 }", { min: 3, cuts: { plankton: 0, schooler: 0.3, rare: 0.65 } }),
-  VIDEO_GAMES: wd("video games (Q7889) with 20+ sitelinks", "?item wdt:P31 wd:Q7889.", { min: 20, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 } }),
+  // Every game (James): Wikidata's video games for fame and the console/mobile/old ones, plus every game on Steam (a daily
+  // mirror of Steam's own IStoreService app list, games only, adult games included) at Bar Down.
+  VIDEO_GAMES: wd("video games (Q7889) + every Steam game", "?item wdt:P31 wd:Q7889.", { min: 1, cuts: { plankton: 0, schooler: 0.004, rare: 0.03 }, more: steamGames }),
   // Dutch is a "modern natural language", Latin a "dead language", Klingon a "constructed language": take them all.
   LANGUAGES: wd("languages (modern, natural, constructed, dead, ancient, historical, macro-, sign or plain language classes) with 30+ sitelinks",
     "?item wdt:P31 ?c. VALUES ?c { wd:Q1288568 wd:Q33742 wd:Q138638548 wd:Q33215 wd:Q45762 wd:Q436240 wd:Q2315359 wd:Q152559 wd:Q34770 wd:Q34228 }", { min: 30, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, strip: / language$/i }),

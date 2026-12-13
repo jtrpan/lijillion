@@ -1,6 +1,6 @@
 {
  "name": "POKEMON_WATER",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 159 species with a water-type form (regional and other forms count; megas, Gigantamax and totems don't); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 159 species with a water-type form (every form counts: regional, Mega, Gigantamax, Primal...); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
  "retrieved": "2026-12-13",
  "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 36.09 / 12.08 / 8.05. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [],
@@ -172,6 +172,7 @@
   ]
  },
  "aliases": {
-  "Paldean Tauros": "Tauros"
+  "Paldean Tauros": "Tauros",
+  "Gigantamax Urshifu": "Urshifu"
  }
 }

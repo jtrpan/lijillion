@@ -17,12 +17,11 @@ async function species() {
   if (ALL) return ALL;
   const names = new Map((await rows("pokemon_species_names.csv")).filter((r) => r.local_language_id === "9").map((r) => [r.pokemon_species_id, r.name]));
   const typeName = new Map((await rows("types.csv")).map((r) => [r.id, r.identifier]));
-  // Every real form counts (Alolan Rattata is Dark, Hoopa Unbound is Dark), not megas, Gigantamax or totems: a battle-only
-  // transformation doesn't make Gyarados a Dark type. types = the default form's; anyTypes = any form's.
-  const pokemon = (await rows("pokemon.csv")).filter((r) => !/-(mega|gmax|totem|primal|eternamax)(-|$)/.test(r.identifier));
+  // Every form counts (James): Alolan Rattata and Mega Gyarados are both Dark. types = the default form's; anyTypes = any form's.
+  const pokemon = await rows("pokemon.csv");
   const byForm = new Map(pokemon.map((r) => [r.id, r]));
   const types = new Map(), anyTypes = new Map(), regional = new Map(); // species → { type → "Alolan" } when only a regional form has it
-  const REGION = { alola: "Alolan", galar: "Galarian", hisui: "Hisuian", paldea: "Paldean" };
+  const REGION = { alola: "Alolan", galar: "Galarian", hisui: "Hisuian", paldea: "Paldean", mega: "Mega", gmax: "Gigantamax", primal: "Primal" };
   for (const r of await rows("pokemon_types.csv")) {
     const f = byForm.get(r.pokemon_id), t = typeName.get(r.type_id);
     if (!f) continue;
@@ -51,7 +50,7 @@ const byGen = (what, table, idCol, keep, cuts) => async () => {
   return { source: `PokéAPI database (${table}): ${entries.length} ${what}; familiarity = the generation it came in`, ...byQuantile(entries, { cuts }) };
 };
 // A regional form only counts under its own name too: "Alolan Raticate" as well as "Raticate".
-const type = (t) => list(`species with a ${t}-type form (regional and other forms count; megas, Gigantamax and totems don't)`, (s) => s.anyTypes.includes(t),
+const type = (t) => list(`species with a ${t}-type form (every form counts: regional, Mega, Gigantamax, Primal...)`, (s) => s.anyTypes.includes(t),
   undefined, (s) => (s.regional[t] && !s.types.includes(t) ? [`${s.regional[t]} ${s.name}`] : []));
 
 export default {

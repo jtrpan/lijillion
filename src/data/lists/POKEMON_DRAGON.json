@@ -1,20 +1,22 @@
 {
  "name": "POKEMON_DRAGON",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 72 species with a dragon-type form (regional and other forms count; megas, Gigantamax and totems don't); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 76 species with a dragon-type form (every form counts: regional, Mega, Gigantamax, Primal...); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
  "retrieved": "2026-12-13",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 17.07 / 11.07 / 5.05. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 37.09 / 11.09 / 6.02. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [],
  "tiers": {
   "schooler": [
+   "Charizard",
    "Rayquaza",
    "Dragonite",
    "Dragonair",
+   "Feraligatr",
    "Latios",
    "Dialga",
-   "Giratina",
-   "Dratini"
+   "Giratina"
   ],
   "rare": [
+   "Dratini",
    "Latias",
    "Palkia",
    "Zekrom",
@@ -23,18 +25,20 @@
    "Kingdra",
    "Reshiram",
    "Kyurem",
+   "Sceptile",
    "Salamence",
+   "Ampharos",
    "Flygon",
    "Dracozolt",
    "Dragapult",
    "Regidrago",
    "Vibrava",
    "Altaria",
-   "Bagon",
-   "Flapple",
-   "Shelgon"
+   "Bagon"
   ],
   "deep-cut": [
+   "Flapple",
+   "Shelgon",
    "Axew",
    "Tyrantrum",
    "Zygarde",
@@ -85,6 +89,10 @@
   ]
  },
  "aliases": {
-  "Alolan Exeggutor": "Exeggutor"
+  "Mega Charizard": "Charizard",
+  "Mega Feraligatr": "Feraligatr",
+  "Alolan Exeggutor": "Exeggutor",
+  "Mega Sceptile": "Sceptile",
+  "Mega Ampharos": "Ampharos"
  }
 }
