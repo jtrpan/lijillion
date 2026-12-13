@@ -7282,5 +7282,35 @@
       "Capture the flag",
       "Wild Rift"
     ]
+  },
+  "calder-winner": {
+    "accept": [
+      "ovechkin",
+      "ovi",
+      "auston matthews",
+      "bedard",
+      "alfredsson",
+      "alfie",
+      "lemieux",
+      "bobby orr",
+      "malkin",
+      "makar",
+      "brodeur",
+      "selanne",
+      "makarov",
+      "berard",
+      "heatley",
+      "lane hutson",
+      "matthew schaefer",
+      "dave keon"
+    ],
+    "reject": [
+      "Sidney Crosby",
+      "Connor McDavid",
+      "Wayne Gretzky",
+      "Tim Stutzle",
+      "Brady Tkachuk",
+      "Macklin Celebrini"
+    ]
   }
 }
