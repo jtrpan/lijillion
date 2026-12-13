@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **Valorant — `valorant-agent-country` / `VALORANT_AGENT_COUNTRIES`:** Rebuilt from the VALORANT Wiki's shared `Template:Agent Infobox Shortcut`, extracting every agent origin flag and normalizing England/Scotland to the United Kingdom. It returned 22 countries; all sourced names passed live judging. Alternate Earths and agents with no listed origin were excluded. `npm test` passes (17/17).
+
 - **TV — `spongebob-character`:** SpongeBob Wiki `Category:Characters` returns 2,904 pages, including group/incidental indexes, and its page titles do not cover all accepted aliases/forms (for example, the canonical titles differ from SpongeBob SquarePants, Mr. Krabs, and Plankton). The wiki does not expose a complete character list with normalized names/aliases, so the category alone cannot establish the valid answer set. Left the prompt unchanged and open.
 
 - **TV — `friends-character`:** Friends Wiki `Category:Characters` covers 442 character pages, but several accepted hand answers are character identities/aliases (including Regina Phalange, Ken Adams, The Duck, and The Chick) that are absent from the category. The wiki has no complete index distinguishing character aliases and personas from ordinary nicknames, so the category cannot prove the prompt's full scope. Left the prompt unchanged and open.

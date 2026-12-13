@@ -1,0 +1,36 @@
+{
+ "name": "VALORANT_AGENT_COUNTRIES",
+ "source": "VALORANT Wiki Template:Agent Infobox Shortcut: all flagged agent origins (22 countries)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched the shared agent infobox shortcut, extracted every origin country flag, normalized England and Scotland flags to the United Kingdom, and excluded origins without country flags such as alternate Earths. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://valorant.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AAgent+Infobox+Shortcut"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Australia",
+   "Brazil",
+   "China",
+   "Colombia",
+   "Croatia",
+   "France",
+   "Germany",
+   "Ghana",
+   "India",
+   "Japan",
+   "Mexico",
+   "Morocco",
+   "Norway",
+   "Philippines",
+   "Russia",
+   "Senegal",
+   "South Korea",
+   "Sweden",
+   "Thailand",
+   "Türkiye",
+   "United Kingdom",
+   "United States"
+  ]
+ },
+ "aliases": {}
+}

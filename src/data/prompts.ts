@@ -15018,8 +15018,10 @@ export const PROMPTS: Prompt[] = [
     category: "Valorant",
     prompt: "Name a country a Valorant agent is from",
     hint: "Every agent up to Hush (Oct 2026).",
-    rules: "Every country in an agent's origin on the VALORANT wiki (23). Omen and KAY/O come from other Earths; Vyse has none.",
-    sources: ["VALORANT wiki (valorant.fandom.com): Template:Agent Infobox Shortcut origins; Hush, Veto, Miks"],
+    rules: "Every country in an agent's origin on the VALORANT wiki (22). Omen and KAY/O come from other Earths; Vyse has none.",
+    alsoValid: "VALORANT_AGENT_COUNTRIES",
+    headByHand: true,
+    sources: ["VALORANT Wiki Template:Agent Infobox Shortcut, agent origin fields"],
     answers: [
       { text: "United States", aliases: ["USA", "US", "America", "United States of America"], tier: "plankton", points: 10,
         note: "Brimstone, Viper, Gekko." },
