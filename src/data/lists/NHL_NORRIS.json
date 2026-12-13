@@ -1,0 +1,52 @@
+{
+ "name": "NHL_NORRIS",
+ "source": "NHL records API (records.nhl.com/site/api/award-details, trophyId 11): every Norris Trophy winner, 72 awards",
+ "retrieved": "2026-12-13",
+ "method": "Every Norris Trophy winner. Ranked by number of wins, then most recent. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://records.nhl.com/site/api/award-details?cayenneExp=trophyId=11&include=team.fullName"
+ ],
+ "tiers": {
+  "schooler": [
+   "Bobby Orr",
+   "Nicklas Lidstrom",
+   "Doug Harvey",
+   "Ray Bourque",
+   "Erik Karlsson"
+  ],
+  "rare": [
+   "Chris Chelios",
+   "Paul Coffey",
+   "Denis Potvin",
+   "Pierre Pilote",
+   "Cale Makar",
+   "Duncan Keith",
+   "Brian Leetch",
+   "Rod Langway"
+  ],
+  "deep-cut": [
+   "Larry Robinson",
+   "Zach Werenski",
+   "Quinn Hughes",
+   "Adam Fox",
+   "Roman Josi",
+   "Mark Giordano",
+   "Victor Hedman",
+   "Brent Burns",
+   "Drew Doughty",
+   "P.K. Subban",
+   "Zdeno Chara",
+   "Scott Niedermayer",
+   "Chris Pronger",
+   "Al MacInnis",
+   "Rob Blake",
+   "Doug Wilson",
+   "Randy Carlyle",
+   "Harry Howell",
+   "Jacques Laperriere",
+   "Tom Johnson",
+   "Red Kelly"
+  ]
+ },
+ "aliases": {}
+}

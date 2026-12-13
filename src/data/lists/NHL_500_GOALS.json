@@ -1,0 +1,68 @@
+{
+ "name": "NHL_500_GOALS",
+ "source": "NHL stats API (api.nhle.com skater summary, career regular season): all 50 players with 500+ career goals",
+ "retrieved": "2026-12-13",
+ "method": "Every player with 500+ career goals, most first. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22goals%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=gameTypeId%3D2"
+ ],
+ "tiers": {
+  "schooler": [
+   "Alex Ovechkin",
+   "Wayne Gretzky",
+   "Gordie Howe",
+   "Jaromir Jagr",
+   "Brett Hull"
+  ],
+  "rare": [
+   "Marcel Dionne",
+   "Phil Esposito",
+   "Mike Gartner",
+   "Mark Messier",
+   "Steve Yzerman",
+   "Mario Lemieux",
+   "Teemu Selanne",
+   "Luc Robitaille"
+  ],
+  "deep-cut": [
+   "Sidney Crosby",
+   "Brendan Shanahan",
+   "Steven Stamkos",
+   "Dave Andreychuk",
+   "Joe Sakic",
+   "Jarome Iginla",
+   "Bobby Hull",
+   "Dino Ciccarelli",
+   "Jari Kurri",
+   "Mark Recchi",
+   "Mike Bossy",
+   "Patrick Marleau",
+   "Joe Nieuwendyk",
+   "Mats Sundin",
+   "Mike Modano",
+   "Guy Lafleur",
+   "Johnny Bucyk",
+   "Ron Francis",
+   "Michel Goulet",
+   "Maurice Richard",
+   "Evgeni Malkin",
+   "Stan Mikita",
+   "Keith Tkachuk",
+   "Frank Mahovlich",
+   "John Tavares",
+   "Marian Hossa",
+   "Bryan Trottier",
+   "Pat Verbeek",
+   "Dale Hawerchuk",
+   "Pierre Turgeon",
+   "Jeremy Roenick",
+   "Gilbert Perreault",
+   "Patrick Kane",
+   "Jean Beliveau",
+   "Peter Bondra",
+   "Joe Mullen",
+   "Lanny McDonald"
+  ]
+ },
+ "aliases": {}
+}

@@ -1,0 +1,37 @@
+{
+ "name": "NHL_PRESIDENTS",
+ "source": "NHL records API (records.nhl.com/site/api/award-details, trophyId 14): every Presidents' Trophy winner, 40 awards",
+ "retrieved": "2026-12-13",
+ "method": "Every Presidents' Trophy winner. Ranked by number of wins, then most recent. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://records.nhl.com/site/api/award-details?cayenneExp=trophyId=14&include=team.fullName"
+ ],
+ "tiers": {
+  "schooler": [
+   "Detroit Red Wings",
+   "Colorado Avalanche",
+   "New York Rangers",
+   "Boston Bruins",
+   "Washington Capitals"
+  ],
+  "rare": [
+   "Chicago Blackhawks",
+   "Vancouver Canucks",
+   "Dallas Stars",
+   "Calgary Flames",
+   "Edmonton Oilers",
+   "Winnipeg Jets",
+   "Florida Panthers",
+   "Tampa Bay Lightning"
+  ],
+  "deep-cut": [
+   "Nashville Predators",
+   "San Jose Sharks",
+   "Buffalo Sabres",
+   "Ottawa Senators",
+   "St. Louis Blues",
+   "Pittsburgh Penguins"
+  ]
+ },
+ "aliases": {}
+}
