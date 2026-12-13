@@ -160,6 +160,12 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   TATE_MCRAE_SONGS (Deezer: rank = plays; MusicBrainz 503s without a contact UA), OVERWATCH_MAPS, CHESS_OPENINGS.
   Skipped: a generic superpower prompt (the Superpower Wiki names are formal, "Fire Manipulation", so "fire" or
   "laser eyes" would miss); NHL mascots already existed: grep the ids in prompts.ts for a topic before drafting.
+- **2026-12-13 (night)**: 14 more (468, 465 playable), each with a Matt/group hook from ALL_FINDS "|MATT]" lines:
+  super-bowl-mvp, nba-mvp, olympic-hockey-gold, calder-/norris-/vezina-winner (NHL records API award-details),
+  nhl-500-goals (stats API), ottawa-born-nhl (new OTTAWA_BORN_NHL: `nhl()` now takes a report, "bios" filters by
+  birthCity), hockey-movie, lol-game-mode (Riot queues.json), siege-season, marathon-shell, ow-ultimate, destiny-dungeon.
+  Matt's own quotes added as notes (Stützle OT, Norris PP, Jansen, Brandon Miller, Siakam, NewJeans, TFT). tft-set,
+  sens-nickname and the Sens playoff prompt already existed: read the full prompt list (grep "^    prompt: ") first.
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
