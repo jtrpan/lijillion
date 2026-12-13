@@ -68,10 +68,10 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `cyberattack-type` (LIST CAPEC_ATTACK_TYPES + hand tiers): Name a type of cyberattack
 
 ### Hearthstone
-- [x] `hearthstone-class` (HAND, 11 answers): Name a Hearthstone class
-- [ ] `hearthstone-set` (LIST HEARTHSTONE_SETS, 39 answers): Name a Hearthstone expansion or adventure
-- [ ] `hs-classic-legendary` (HAND, 36 answers): Name a legendary from Hearthstone's Classic set
-- [ ] `hs-legendary` (LIST HS_LEGENDARIES, 884 answers): Name a Hearthstone legendary minion
+- [x] `hearthstone-class` (LIST HS_CLASSES + hand tiers): Name a Hearthstone class
+- [ ] `hearthstone-set` (LIST HEARTHSTONE_SETS, 42 sourced names): Name a Hearthstone expansion or adventure
+- [x] `hs-classic-legendary` (LIST HS_CLASSIC_LEGENDARIES + hand tiers): Name a legendary from Hearthstone's Classic set
+- [x] `hs-legendary` (LIST HS_LEGENDARIES, 884 answers): Name a Hearthstone legendary minion
 
 ### League of Legends
 - [ ] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League

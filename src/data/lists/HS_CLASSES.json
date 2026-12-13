@@ -1,0 +1,25 @@
+{
+ "name": "HS_CLASSES",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): distinct player classes in the complete card dataset (11, Neutral excluded)",
+ "retrieved": "2026-12-13",
+ "method": "Canonical class names are derived from card class metadata; Neutral is not a playable class. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.hearthstonejson.com/v1/latest/enUS/cards.json"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Death Knight",
+   "Demon Hunter",
+   "Druid",
+   "Hunter",
+   "Mage",
+   "Paladin",
+   "Priest",
+   "Rogue",
+   "Shaman",
+   "Warlock",
+   "Warrior"
+  ]
+ },
+ "aliases": {}
+}

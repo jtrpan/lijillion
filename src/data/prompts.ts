@@ -2061,6 +2061,9 @@ export const PROMPTS: Prompt[] = [
     id: "hearthstone-class",
     category: "Hearthstone",
     prompt: "Name a Hearthstone class",
+    sources: ["HearthstoneJSON card class metadata; Neutral excluded"],
+    alsoValid: "HS_CLASSES",
+    headByHand: true,
     answers: [
       { text: "Mage", tier: "plankton", points: 10 },
       { text: "Warrior", tier: "plankton", points: 10, note: "Matt, 2019: \"the only way i get back into hearthstone if i can make terrorist warrior a working deck\". Empty netter." },
@@ -2358,7 +2361,7 @@ export const PROMPTS: Prompt[] = [
     id: "hearthstone-set",
     category: "Hearthstone",
     prompt: "Name a Hearthstone expansion or adventure",
-    sources: ["every expansion (Hearthstone wiki) + the adventures"],
+    sources: ["hearthstone.wiki.gg Category:Expansions, freshly fetched; adventures included"],
     alsoValid: "HEARTHSTONE_SETS",
     listAliases: { "Boomsday": "The Boomsday Project", "Scholomance": "Scholomance Academy", "Nathria": "Murder at Castle Nathria", "Barrens": "Forged in the Barrens", "Badlands": "Showdown in the Badlands", "Uldum": "Saviors of Uldum", "Gadgetzan": "Mean Streets of Gadgetzan" },
     answers: [
@@ -6036,7 +6039,9 @@ export const PROMPTS: Prompt[] = [
     category: "Hearthstone",
     prompt: "Name a legendary from Hearthstone's Classic set",
     hint: "The 2014 originals.",
-    sources: ["HearthstoneJSON cards.collectible.json: set VANILLA (Classic format), rarity LEGENDARY, 36 cards"],
+    sources: ["HearthstoneJSON: every set VANILLA minion with rarity LEGENDARY"],
+    alsoValid: "HS_CLASSIC_LEGENDARIES",
+    headByHand: true,
     answers: [
       { text: "Leeroy Jenkins", aliases: ["Leeroy", "Leroy Jenkins"], tier: "plankton", points: 10, note: "LEEEROOOY. Empty netter." },
       { text: "Ragnaros the Firelord", aliases: ["Ragnaros", "Rag"], tier: "plankton", points: 10 },

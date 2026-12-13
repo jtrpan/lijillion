@@ -389,10 +389,13 @@ export default {
   },
   async HEARTHSTONE_SETS() {
     const e = await category("Expansions", "https://hearthstone.wiki.gg");
-    const names = e.map((x) => x.name).filter((n) => n !== "Expansion");
+    const historical = await wikitext("List of Hearthstone expansions");
+    const excluded = /^(Background|Basic, Classic, Reward, Hall of Fame, and Core|Core(?: \d{4})?|References|External links)$/i;
+    const names = [...new Set([...e.map((x) => x.name), ...[...historical.matchAll(/^={3}\s*(.*?)\s*={3}\s*$/gm)].map((m) => clean(m[1]))]
+      .filter((n) => n !== "Expansion" && !excluded.test(n)))];
     // Players use the place: "Mean Streets of Gadgetzan" → Gadgetzan, "Showdown in the Badlands" → Badlands.
     const aliases = Object.fromEntries(names.map((n) => [n.replace(/^.* (of|in|to|at) (the )?/, ""), n]).filter(([a, n]) => a !== n));
-    return { source: "hearthstone.wiki.gg Category:Expansions", tiers: flat("rare", names), aliases };
+    return { source: "hearthstone.wiki.gg Category:Expansions + Wikipedia List of Hearthstone expansions (historical adventure headings)", tiers: flat("rare", names), aliases };
   },
   async JAPANESE_DISHES() {
     const NOT_JAPANESE = new Set(["Pan", "Ice cream", "Pizza", "Monosodium glutamate"]);
