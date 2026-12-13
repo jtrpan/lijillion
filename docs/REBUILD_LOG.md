@@ -3,6 +3,7 @@
 ## Codex lane continuation — esports — 2026-12-13
 
 - **LoL Esports — `worlds-winner` / `LEAGUE_WORLDS_WINNERS`:** Rebuilt from Leaguepedia Cargo first-place results on every main World Championship event page (2011–2026), excluding qualifiers, regional finals, and play-ins. Added the source-backed SK Telecom T1 → T1 rename alias. All 12 generated canonical names/aliases pass judging and cover every hand answer. `npm test` passes (17/17).
+- **Unable to source completely — `esports-org`:** The prompt is unrestricted across every game and era. Leaguepedia and Liquipedia catalogs are game-specific; Liquipedia's all-game Database API requires approved access, and public directories such as Setup.gg or Wikidata are not exhaustive historical registries. No complete public source covers all esports organizations, so no guesses or partial generated list were added and the prompt remains open.
 
 One section per tool/session: what was rebuilt (prompt ids, sources) and anything that could not be sourced.
 
