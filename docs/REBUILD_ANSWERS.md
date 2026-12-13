@@ -224,7 +224,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### Destiny 2
 - [x] `destiny-raid` (HAND, 16 answers): Name a Destiny raid
 - [x] `destiny-exotic` (LIST DESTINY_EXOTICS, 166 answers): Name a Destiny exotic weapon
-- [ ] `destiny-super` (HAND, 27 answers): Name a Destiny 2 Super
+- [x] `destiny-super` (HAND, 27 answers): Name a Destiny 2 Super
 - [ ] `destiny-subclass` (HAND, 24 answers): Name a Destiny subclass
 - [ ] `destiny-raid-boss` (HAND, 42 answers): Name a Destiny raid boss
 - [ ] `destiny-dungeon` (HAND, 11 answers): Name a Destiny 2 dungeon
