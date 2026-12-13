@@ -1,0 +1,55 @@
+{
+ "name": "LEAGUE_FAKER_WORLDS_CHAMPIONS",
+ "source": "Leaguepedia Cargo ScoreboardPlayers: Faker's champions in Worlds games (2013–2026; 37 champions)",
+ "retrieved": "2026-12-13",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 21 / 12 / 4. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers&fields=Champion%2COverviewPage%2CCOUNT%28*%29%3DN&where=Link%3D%22Faker%22+AND+OverviewPage+LIKE+%22%25World+Championship%25%22&group_by=Champion%2COverviewPage"
+ ],
+ "tiers": {
+  "schooler": [
+   "Orianna",
+   "Ryze",
+   "Azir",
+   "Sylas"
+  ],
+  "rare": [
+   "Ahri",
+   "Galio",
+   "Akali",
+   "Viktor",
+   "Taliyah",
+   "Lissandra",
+   "Cassiopeia",
+   "Gragas"
+  ],
+  "deep-cut": [
+   "Syndra",
+   "Twisted Fate",
+   "Anivia",
+   "Fizz",
+   "Kassadin",
+   "LeBlanc",
+   "Lulu",
+   "Yone",
+   "Annie",
+   "Mel",
+   "Neeko",
+   "Riven",
+   "Tristana",
+   "Varus",
+   "Aurora",
+   "Camille",
+   "Corki",
+   "Karma",
+   "Locke",
+   "Malzahar",
+   "Olaf",
+   "Qiyana",
+   "Zed",
+   "Zilean",
+   "Zoe"
+  ]
+ },
+ "aliases": {}
+}

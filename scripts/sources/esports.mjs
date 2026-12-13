@@ -150,6 +150,21 @@ export default {
       method: "Fetched all Place_Number=2 results on the 2011–2026 main World Championship overview pages; team renames are resolved when the successor is also a finalist.",
       tiers: { "deep-cut": names.sort() }, aliases };
   },
+  async LEAGUE_FAKER_WORLDS_CHAMPIONS() {
+    const rows = await cargo({ tables: "ScoreboardPlayers", fields: "Champion,OverviewPage,COUNT(*)=N",
+      where: 'Link="Faker" AND OverviewPage LIKE "%World Championship%"', group_by: "Champion,OverviewPage" });
+    const games = new Map();
+    for (const r of rows) {
+      const year = r.OverviewPage.match(/\b(20\d{2}) Season World Championship\b/)?.[1] ??
+        (r.OverviewPage.startsWith("Season 3 World Championship") ? "2013" : null);
+      if (!year || Number(year) > 2026 || !r.Champion) continue;
+      games.set(r.Champion, (games.get(r.Champion) ?? 0) + Number(r.N));
+    }
+    const entries = [...games].map(([name, score]) => ({ name, score }));
+    return { source: `Leaguepedia Cargo ScoreboardPlayers: Faker's champions in Worlds games (2013–2026; ${entries.length} champions)`,
+      method: "Fetched Faker's ScoreboardPlayers rows from World Championship pages, grouped by champion and event page, then included 2013–2026 event years only; ranked by Worlds games played.",
+      ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
+  },
   async LEAGUE_TEAMS_BEATING_T1_WORLDS() {
     const rows = await cargo({ tables: "ScoreboardGames", fields: "LossTeam,OverviewPage",
       where: 'OverviewPage LIKE "%World Championship%" AND LossTeam IN (\'T1\',\'SK Telecom T1\')' });

@@ -109,7 +109,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `beat-t1-worlds` (LIST LEAGUE_TEAMS_BEATING_T1_WORLDS + hand tiers): Name a team that beat T1 in a Worlds game
 - [x] `worlds-final-city` (LIST LEAGUE_WORLDS_FINAL_CITIES + hand tiers): Name a city that hosted a Worlds final
 - [x] `worlds-final-loser` (LIST LEAGUE_WORLDS_FINAL_LOSERS + hand tiers): Name a team that LOST a Worlds final
-- [x] `faker-worlds-champ` (HAND, 37 answers): Name a champion Faker played at Worlds
+- [x] `faker-worlds-champ` (LIST LEAGUE_FAKER_WORLDS_CHAMPIONS + hand tiers): Name a champion Faker played at Worlds
 - [ ] `worlds-pentakill` (HAND, 19 answers): Name a player who got a pentakill at Worlds
 - [ ] `msi-finalist` (HAND, 12 answers): Name a team that played in an MSI final
 - [x] `c9-player` (LIST C9_PLAYERS, 54 answers): Name a Cloud9 League player, ever
