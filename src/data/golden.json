@@ -4905,12 +4905,20 @@
       "Morrowind",
       "ESO",
       "Daggerfall",
-      "Battlespire"
+      "Battlespire",
+      "The Elder Scrolls VI: Sentinel",
+      "The Elder Scrolls Travels: Oblivion",
+      "Skyrim Legendary Edition",
+      "Skyrim Very Special Edition"
     ],
     "reject": [
       "Fallout",
       "Witcher",
-      "Dark Souls"
+      "Dark Souls",
+      "Call to Arms",
+      "The Elder Scrolls Adventures: Eye of Argonia",
+      "The Elder Scrolls Travels: Oblivion (PSP)",
+      "The Elder Scrolls V: Skyrim – Dawnguard"
     ]
   },
   "stranger-things-character": {
