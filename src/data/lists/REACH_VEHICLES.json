@@ -1,0 +1,52 @@
+{
+ "name": "REACH_VEHICLES",
+ "source": "Halopedia: Halo: Reach Vehicles featurelist (UNSC/Covenant Usable sections)",
+ "retrieved": "2026-12-13",
+ "method": "Every named vehicle and variant in the UNSC and Covenant Usable subsections, including named Sabre and Pelican craft; Unusable entries and linked Easter egg annotations are excluded. Pattern-template variants are aliases of their vehicle. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.halopedia.org/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Halo%3A+Reach"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Cart",
+   "M12 Warthog",
+   "M12 LRV Warthog",
+   "M12G1 Gauss Warthog",
+   "M12R Rocket Warthog",
+   "M274R Mongoose",
+   "M808C Scorpion",
+   "M831 Troop Transport Warthog",
+   "S-2 Traxus Cargo Transporter",
+   "Spade",
+   "Tractor unit",
+   "HuCiv HC1500",
+   "UH-144 Falcon",
+   "FSS-1000 Sabre",
+   "Bravo 029",
+   "Echo 001",
+   "Echo 002",
+   "Echo 003",
+   "Echo 004",
+   "D77 Pelican",
+   "Delta 15",
+   "Whiskey 035",
+   "Whiskey 036",
+   "Whiskey 037",
+   "Whiskey 039",
+   "Wraith",
+   "Banshee",
+   "Ghost",
+   "Revenant",
+   "Phantom"
+  ]
+ },
+ "aliases": {
+  "Forklift": "S-2 Traxus Cargo Transporter",
+  "Zurdo-pattern Wraith": "Wraith",
+  "Is'belox-pattern Banshee": "Banshee",
+  "Karo'etba-pattern Ghost": "Ghost",
+  "Rizvum-pattern Revenant": "Revenant",
+  "Ru'swum-pattern Phantom": "Phantom",
+  "Tractor": "Tractor unit"
+ }
+}
