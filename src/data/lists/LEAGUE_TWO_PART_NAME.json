@@ -1,0 +1,50 @@
+{
+ "name": "LEAGUE_TWO_PART_NAME",
+ "source": "Riot Data Dragon v16.24.1 champion.json: 19 names containing a space or apostrophe",
+ "retrieved": "2026-12-13",
+ "method": "Filtered the complete current champion catalog by the exact prompt rule. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion.json"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Aurelion Sol",
+   "Bel'Veth",
+   "Cho'Gath",
+   "Dr. Mundo",
+   "Jarvan IV",
+   "K'Sante",
+   "Kai'Sa",
+   "Kha'Zix",
+   "Kog'Maw",
+   "Lee Sin",
+   "Master Yi",
+   "Miss Fortune",
+   "Nunu & Willump",
+   "Rek'Sai",
+   "Renata Glasc",
+   "Tahm Kench",
+   "Twisted Fate",
+   "Vel'Koz",
+   "Xin Zhao"
+  ]
+ },
+ "aliases": {
+  "J4": "Jarvan IV",
+  "Jarvan": "Jarvan IV",
+  "TF": "Twisted Fate",
+  "MF": "Miss Fortune",
+  "ASol": "Aurelion Sol",
+  "Kog": "Kog'Maw",
+  "Mundo": "Dr. Mundo",
+  "Yi": "Master Yi",
+  "Xin": "Xin Zhao",
+  "Lee": "Lee Sin",
+  "Tahm": "Tahm Kench",
+  "TK": "Tahm Kench",
+  "Nunu": "Nunu & Willump",
+  "Renata": "Renata Glasc",
+  "Kha": "Kha'Zix"
+ }
+}

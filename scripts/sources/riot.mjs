@@ -55,4 +55,20 @@ export default {
   LEAGUE_SUPPORTS: ranked("Support"),
   LEAGUE_MAGES: ranked("Mage"),
   LEAGUE_FIGHTERS: ranked("Fighter"),
+  async LEAGUE_NO_MANA() {
+    const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
+    const data = (await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`)).data;
+    const names = Object.values(data).filter((c) => c.partype && c.partype !== "Mana").map((c) => c.name).sort();
+    return { source: `Riot Data Dragon v${v} champion.json: ${names.length} champions with a non-Mana resource`,
+      method: "Filtered the complete champion catalog by Riot's partype field; hand answers in prompts.ts tier the head.",
+      tiers: { "deep-cut": names }, aliases: Object.fromEntries(Object.entries(NICKS).filter(([a, n]) => names.includes(n) && a !== n)) };
+  },
+  async LEAGUE_TWO_PART_NAME() {
+    const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
+    const data = (await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`)).data;
+    const names = Object.values(data).map((c) => c.name).filter((n) => /[ ']/.test(n)).sort();
+    return { source: `Riot Data Dragon v${v} champion.json: ${names.length} names containing a space or apostrophe`,
+      method: "Filtered the complete current champion catalog by the exact prompt rule.", tiers: { "deep-cut": names },
+      aliases: Object.fromEntries(Object.entries(NICKS).filter(([a, n]) => names.includes(n) && a !== n)) };
+  },
 };
