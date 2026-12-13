@@ -111,9 +111,9 @@ export function index(p: Prompt): Index {
   const hit = built.get(p);
   if (hit && hit.list === list) return hit.ix;
   const exact = new Map<string, Entry>();
-  // ponytail: past 50k names (225k games) an obscure name only matches exactly; typo-fixing would always find *some* game
+  // ponytail: past 10k names (225k games, 17k swimmers) an obscure name only matches exactly; typo-fixing would always find *some* game
   // ("Sonos" → "Sono") and scanning them all is too slow. The famous head keeps typo and partial matching.
-  const huge = !!list && TIER_ORDER.reduce((n, t) => n + ((list[t] as string[] | undefined)?.length ?? 0), 0) > 50_000;
+  const huge = !!list && TIER_ORDER.reduce((n, t) => n + ((list[t] as string[] | undefined)?.length ?? 0), 0) > 10_000;
   const add = (s: string, a: Answer, how: How) => {
     const k = key(s);
     if (k && !exact.has(k)) exact.set(k, { a, k, w: norm(s).split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
