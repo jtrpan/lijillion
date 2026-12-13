@@ -176,6 +176,17 @@ export default {
       method: "Fetched the Pentakills Cargo table and kept entries whose OverviewPage is a World Championship event (including play-ins and main event), excluding IEM and other tournaments with 'World Championship' in their name. Player redirects and real names were resolved through Leaguepedia.",
       ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
   },
+  async LEAGUE_MSI_FINALISTS() {
+    const rows = await cargo({ tables: "TournamentResults", fields: "Team,Place_Number,OverviewPage",
+      where: '(Place_Number=1 OR Place_Number=2) AND OverviewPage LIKE "%Mid-Season Invitational%"', order_by: "OverviewPage ASC" });
+    const finals = rows.filter((r) => /^20(?:1[5-9]|2[0-6]) Mid-Season Invitational$/.test(r.OverviewPage));
+    const scores = new Map();
+    for (const r of finals) scores.set(r.Team, (scores.get(r.Team) ?? 0) + 1);
+    const entries = [...scores].map(([name, score]) => ({ name, score }));
+    return { source: `Leaguepedia Cargo TournamentResults: finalists (places 1 and 2) from ${new Set(finals.map((r) => r.OverviewPage)).size} MSI finals, 2015–2026`,
+      method: "Fetched TournamentResults for Mid-Season Invitational overview pages and retained only the 2015–2026 finals with Place_Number 1 or 2; teams are ranked by final appearances.",
+      ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.15, rare: 0.4 } }) };
+  },
   async LEAGUE_TEAMS_BEATING_T1_WORLDS() {
     const rows = await cargo({ tables: "ScoreboardGames", fields: "LossTeam,OverviewPage",
       where: 'OverviewPage LIKE "%World Championship%" AND LossTeam IN (\'T1\',\'SK Telecom T1\')' });

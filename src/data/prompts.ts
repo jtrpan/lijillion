@@ -5511,7 +5511,9 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that played in an MSI final",
     hint: "Winners or losers, 2015 to 2026.",
-    sources: ["Leaguepedia Cargo: TournamentResults Place 1 and 2 at every Mid-Season Invitational, 2015-2026"],
+    alsoValid: "LEAGUE_MSI_FINALISTS",
+    headByHand: true,
+    sources: ["Leaguepedia Cargo TournamentResults: Place_Number 1 and 2 at 2015-2026 Mid-Season Invitationals"],
     answers: [
       { text: "T1", aliases: ["SKT", "SK Telecom T1", "SKT T1"], tier: "plankton", points: 10 },
       { text: "G2 Esports", aliases: ["G2"], tier: "too-clever", points: 15 },

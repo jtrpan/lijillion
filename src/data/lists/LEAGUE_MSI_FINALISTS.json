@@ -1,0 +1,31 @@
+{
+ "name": "LEAGUE_MSI_FINALISTS",
+ "source": "Leaguepedia Cargo TournamentResults: finalists (places 1 and 2) from 11 MSI finals, 2015–2026",
+ "retrieved": "2026-12-13",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 15%, Snipe to 40%, Bar Down after. Score at the cuts: 3 / 3 / 2. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentResults&fields=Team%2CPlace_Number%2COverviewPage&where=%28Place_Number%3D1+OR+Place_Number%3D2%29+AND+OverviewPage+LIKE+%22%25Mid-Season+Invitational%25%22&order_by=OverviewPage+ASC"
+ ],
+ "tiers": {
+  "schooler": [
+   "SK Telecom T1",
+   "Royal Never Give Up"
+  ],
+  "rare": [
+   "Bilibili Gaming",
+   "G2 Esports",
+   "T1"
+  ],
+  "deep-cut": [
+   "Gen.G",
+   "EDward Gaming",
+   "Counter Logic Gaming",
+   "Kingzone DragonX",
+   "Team Liquid",
+   "DWG KIA",
+   "JD Gaming",
+   "Hanwha Life Esports"
+  ]
+ },
+ "aliases": {}
+}
