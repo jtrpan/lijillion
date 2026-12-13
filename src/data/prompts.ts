@@ -1650,6 +1650,7 @@ export const PROMPTS: Prompt[] = [
     id: "nba-team",
     category: "NBA",
     prompt: "Name an NBA team",
+    sources: ["nba_api static team index (30 current franchises); Wikipedia franchise histories for prior names; Toronto Huskies BAA team"],
     alsoValid: "NBA_TEAMS",
     listAliases: { "Dubs": "Golden State Warriors", "Sixers": "Philadelphia 76ers", "Cavs": "Cleveland Cavaliers", "Wolves": "Minnesota Timberwolves", "T-Wolves": "Minnesota Timberwolves", "OKC": "Oklahoma City Thunder", "Sonics": "Oklahoma City Thunder", "Mavs": "Dallas Mavericks", "Blazers": "Portland Trail Blazers" },
     headByHand: true,
@@ -8674,7 +8675,7 @@ export const PROMPTS: Prompt[] = [
     category: "NBA",
     prompt: "Name a Toronto Raptors player, ever",
     hint: "Anyone who played for the Raps since 1995.",
-    sources: ["Wikidata: people who played for the Toronto Raptors, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikipedia: List of Toronto Raptors players, full roster table ranked by games played for Toronto"],
     alsoValid: "RAPTORS_PLAYERS",
     listAliases: { "FVV": "Fred VanVleet", "Steady Freddy": "Fred VanVleet", "JV": "Jonas Valanciunas", "T-Mac": "Tracy McGrady", "Mo Pete": "Morris Peterson", "Spicy P": "Pascal Siakam", "The Claw": "Kawhi Leonard", "Air Canada": "Vince Carter", "Junkyard Dog": "Jerome Williams", "JYD": "Jerome Williams" },
     answers: [

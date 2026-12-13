@@ -245,12 +245,38 @@ export default {
       cur.map((t) => t.name), hist.filter((t) => t.name !== now.get(t.id)).map((t) => [t.name, now.get(t.id)]));
   },
   async NBA_TEAMS() {
-    return teams("the 30 NBA teams", ["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
-      "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers", "Los Angeles Clippers",
-      "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder",
-      "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors", "Utah Jazz", "Washington Wizards"], [["Seattle SuperSonics", "Oklahoma City Thunder"], ["Vancouver Grizzlies", "Memphis Grizzlies"],
-      ["New Jersey Nets", "Brooklyn Nets"], ["Washington Bullets", "Washington Wizards"], ["Charlotte Bobcats", "Charlotte Hornets"], ["New Orleans Hornets", "New Orleans Pelicans"],
-      ["Kansas City Kings", "Sacramento Kings"], ["Buffalo Braves", "Los Angeles Clippers"], ["San Diego Clippers", "Los Angeles Clippers"], ["Minneapolis Lakers", "Los Angeles Lakers"]]);
+    const url = "https://raw.githubusercontent.com/swar/nba_api/master/src/nba_api/stats/library/data.py";
+    const data = await get(url, { text: true });
+    const start = data.indexOf("teams = [");
+    const end = data.indexOf("wnba_teams = [", start);
+    if (start < 0 || end < 0) throw new Error("nba_api team index block is missing");
+    const names = [...data.slice(start, end).matchAll(/^\s*\[\s*\d+,\s*"[^"]+",\s*"[^"]+",\s*\d+,\s*"[^"]+",\s*"([^"]+)",/gm)]
+      .map((match) => match[1]);
+    if (names.length !== 30 || new Set(names).size !== 30)
+      throw new Error(`nba_api team index should contain 30 unique NBA teams, found ${names.length}`);
+    const history = [
+      ["Oklahoma City Thunder", ["Seattle SuperSonics"]],
+      ["Memphis Grizzlies", ["Vancouver Grizzlies"]],
+      ["Brooklyn Nets", ["New Jersey Nets"]],
+      ["Washington Wizards", ["Washington Bullets"]],
+      ["Charlotte Hornets", ["Charlotte Bobcats"]],
+      ["New Orleans Pelicans", ["New Orleans Hornets"]],
+      ["Sacramento Kings", ["Kansas City Kings"]],
+      ["Los Angeles Clippers", ["Buffalo Braves", "San Diego Clippers"]],
+      ["Los Angeles Lakers", ["Minneapolis Lakers"]],
+    ];
+    for (const [team, formerNames] of history) {
+      if (!names.includes(team)) throw new Error(`nba_api team index is missing ${team}`);
+      const article = await wikitext(team);
+      for (const former of formerNames)
+        if (!article.toLocaleLowerCase().includes(former.toLocaleLowerCase()))
+          throw new Error(`${team} no longer verifies former team name ${former}`);
+    }
+    const huskies = await wikitext("Toronto Huskies");
+    if (!/Basketball Association of America/i.test(huskies))
+      throw new Error("Toronto Huskies article no longer verifies its BAA history");
+    const moved = history.flatMap(([team, formerNames]) => formerNames.map((former) => [former, team]));
+    return teams(`nba_api static team index (30 current teams) + fetched Wikipedia histories and Toronto Huskies BAA team`, [...names, "Toronto Huskies"], moved);
   },
   async NFL_TEAMS() {
     const url = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=100";
