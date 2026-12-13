@@ -263,7 +263,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `reach-vehicle` (HAND, 18 answers): Name a vehicle you can drive in Halo Reach
 
 ### Mario Kart
-- [ ] `mkwii-track` (HAND, 32 answers): Name a Mario Kart Wii track
+- [x] `mkwii-track` (HAND, 32 answers): Name a Mario Kart Wii track
 - [ ] `mk-item` (HAND, 54 answers): Name a Mario Kart item
 - [ ] `mk8-driver` (HAND, 49 answers): Name a Mario Kart 8 Deluxe driver
 - [ ] `mk-cup` (HAND, 27 answers): Name a Mario Kart cup
