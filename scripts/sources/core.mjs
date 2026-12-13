@@ -230,11 +230,6 @@ export default {
     for (const r of rows) byItem.set(r.p, { name: noParen(r.l), aliases: [...(byItem.get(r.p)?.aliases ?? []), ...(/^\d+$/.test(r.h) ? [] : [r.h])] }); // numeric ids aren't handles
     return ["Wikipedia most-followed Twitch channels + Wikidata streamers/YouTubers/pro gamers with a Twitch channel, by sitelinks", ranked([...top, ...byItem.values()], { schooler: top.length, rare: 400 })];
   },
-  async OTTAWA_NEIGHBOURHOODS() {
-    const t = await wikitext("List of neighbourhoods in Ottawa");
-    const list = bullets(between(t, "==Old City of Ottawa==", "==See also")).map((e) => ({ ...e, name: e.name.replace(/,\s*Ontario$/, "") }));
-    return ["Wikipedia: List of neighbourhoods in Ottawa", await tiered(list)];
-  },
   // ── sports ──
   // Today's teams only: old NHL names (Whalers, Nordiques, Coyotes) are their own prompt, and nhl-team's golden set
   // rejects them. MLB keeps every earlier name of a franchise as today's team (Expos → Nationals, Indians → Guardians).

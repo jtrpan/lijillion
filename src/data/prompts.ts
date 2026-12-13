@@ -2928,6 +2928,7 @@ export const PROMPTS: Prompt[] = [
     category: "Ottawa",
     prompt: "Name an Ottawa neighbourhood",
     hint: "Anywhere inside the City of Ottawa counts.",
+    sources: ["Wikipedia: List of neighbourhoods in Ottawa (neighbourhood sections, historical names, former municipalities and villages)"],
     alsoValid: "OTTAWA_NEIGHBOURHOODS",
     headByHand: true,
     answers: [
@@ -7679,7 +7680,9 @@ export const PROMPTS: Prompt[] = [
     category: "Ottawa",
     prompt: "Name an O-Train station",
     hint: "Open or being built.",
-    sources: ["Wikipedia \"List of O-Train stations\" (25 open + 16 under construction), Dec 2026; renames from station articles"],
+    sources: ["Wikipedia: List of O-Train stations, operated and under-construction tables; hand aliases include former station names"],
+    alsoValid: "OTTAWA_O_TRAIN_STATIONS",
+    headByHand: true,
     answers: [
       { text: "Rideau", tier: "plankton", points: 10 },
       { text: "Parliament", tier: "plankton", points: 10 },

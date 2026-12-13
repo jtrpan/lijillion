@@ -439,9 +439,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
 
 ### Ottawa
-- [x] `ottawa-neighbourhood` (LIST OTTAWA_NEIGHBOURHOODS, 300 answers): Name an Ottawa neighbourhood
+- [x] `ottawa-neighbourhood` (LIST OTTAWA_NEIGHBOURHOODS, 336 answers): Name an Ottawa neighbourhood
 - [x] `ottawa-landmark` (HAND, 58 answers): Name an Ottawa landmark or attraction
-- [ ] `o-train-station` (HAND, 41 answers): Name an O-Train station
+- [x] `o-train-station` (LIST OTTAWA_O_TRAIN_STATIONS, 41 answers): Name an O-Train station
 - [ ] `beavertails-flavour` (HAND, 14 answers): Name a BeaverTails flavour
 - [ ] `ottawa-sports-team` (HAND, 36 answers): Name an Ottawa sports team, ever
 
