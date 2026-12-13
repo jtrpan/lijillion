@@ -1,0 +1,36 @@
+// K-pop: dbkpop.com is the purpose-built idol database (every idol: stage name, real name, group, country).
+// It has no popularity data and Wikidata sitelinks rank idols badly (Seulgi above Jungkook), so the prompts that use
+// these lists set headByHand: the list says who counts, the famous head is hand-tiered in prompts.ts.
+import { category, get, key, tiered } from "../lib.mjs";
+
+const cell = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/†/g, "").trim();
+
+async function idols() {
+  const out = new Map(); // stage name → real names
+  for (const sex of ["female", "male"]) {
+    const h = await get(`https://dbkpop.com/db/${sex}-k-pop-idols/`, { text: true });
+    for (const [, r] of h.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs)) {
+      const [, stage, full] = [...r.matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map((m) => cell(m[1]));
+      if (!stage) continue;
+      const e = out.get(key(stage)) ?? { name: stage, real: new Set() };
+      if (full && key(full) !== key(stage)) e.real.add(full); // "Kim Chaewon" for Chaewon
+      out.set(key(stage), e);
+    }
+  }
+  return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export default {
+  async KPOP_BOY_GROUPS() {
+    return ["Wikipedia: Category:South Korean boy bands", await tiered((await category("South Korean boy bands")).filter((g) => !g.title.startsWith("List of")))];
+  },
+  async KPOP_IDOLS() {
+    const all = await idols();
+    return {
+      source: `dbkpop.com female + male K-pop idol databases: ${all.length} stage names`,
+      method: "Every idol in dbkpop.com's idol tables (stage names; real names are aliases). No ranking: the prompt hand-tiers the head.",
+      tiers: { "deep-cut": all.map((e) => e.name) },
+      aliases: Object.fromEntries(all.flatMap((e) => [...e.real].map((a) => [a, e.name]))),
+    };
+  },
+};

@@ -251,67 +251,6 @@
       "pqzxw"
     ]
   },
-  "avorion-material": {
-    "accept": [
-      "Iron",
-      "Titanium",
-      "Naonite",
-      "Trinium",
-      "Xanion",
-      "Ogonite",
-      "Avorion",
-      "iron",
-      "XANION",
-      "Titanum"
-    ],
-    "reject": [
-      "Steel",
-      "Gold",
-      "Copper",
-      "Aluminium",
-      "Diamond",
-      "Carbon",
-      "Wood",
-      "Hull",
-      "Armor",
-      "Credits",
-      "James",
-      "table",
-      "qzxvb"
-    ]
-  },
-  "babymonster-member": {
-    "accept": [
-      "Ahyeon",
-      "ruka",
-      "Pharita",
-      "RORA",
-      "Rami",
-      "Chiquita",
-      "Kawai Ruka",
-      "Jung Ahyeon",
-      "Ahyun",
-      "Haram",
-      "Shin Haram",
-      "Chiqiuta",
-      "Jung Ah-hyeon"
-    ],
-    "reject": [
-      "Asa",
-      "Enami Asa",
-      "Jennie",
-      "Lisa",
-      "Haerin",
-      "Momo",
-      "Karina",
-      "Hanni",
-      "Jung",
-      "Monster",
-      "James",
-      "table",
-      "xqzvbn"
-    ]
-  },
   "babymonster-song": {
     "accept": [
       "Sheesh",
@@ -1709,40 +1648,6 @@
       "qzxvkj"
     ]
   },
-  "lesserafim-member": {
-    "accept": [
-      "Kim Chaewon",
-      "Chaewon",
-      "sakura",
-      "Miyawaki Sakura",
-      "Kazuha",
-      "Nakamura Kazuha",
-      "Huh Yunjin",
-      "Yunjin",
-      "Jennifer Huh",
-      "Hong Eunchae",
-      "Eunchae",
-      "Kim Garam",
-      "Garam",
-      "Heo Yunjin",
-      "Nakamura Kazhua"
-    ],
-    "reject": [
-      "Ahn Yujin",
-      "Wonyoung",
-      "Lee Chaeyeon",
-      "Chaeyoung",
-      "Minji",
-      "Hanni",
-      "Karina",
-      "Ryujin",
-      "Hyein",
-      "Fearnot",
-      "James",
-      "table",
-      "qzxvkj"
-    ]
-  },
   "lol-champion": {
     "accept": [
       "Ahri",
@@ -2005,43 +1910,6 @@
       "James",
       "table",
       "xvqzk"
-    ]
-  },
-  "los-ratones-member": {
-    "accept": [
-      "Caedrel",
-      "Rekkles",
-      "Baus",
-      "Thebausffs",
-      "Velja",
-      "Nemesis",
-      "crownie",
-      "YamatoCannon",
-      "Yamato",
-      "Odoamne",
-      "Shaves",
-      "Marc Lamont",
-      "Martin Larsson",
-      "Simon Hofverberg",
-      "Andrei Pascu",
-      "Jakob Mebdi",
-      "Tim Lipovsek",
-      "Thebausfs",
-      "Yamatocanon"
-    ],
-    "reject": [
-      "Caps",
-      "Jankos",
-      "Hylissang",
-      "Upset",
-      "Faker",
-      "Tyler1",
-      "Ratirl",
-      "Agurin",
-      "Ratones",
-      "James",
-      "mouse",
-      "qzvxw"
     ]
   },
   "matt-catchphrase": {
@@ -2582,79 +2450,6 @@
       "plmoknij"
     ]
   },
-  "reach-armor-ability": {
-    "accept": [
-      "Sprint",
-      "Jetpack",
-      "Jet Pack",
-      "Armor Lock",
-      "Armour Lock",
-      "Active Camouflage",
-      "Active Camo",
-      "Camo",
-      "Hologram",
-      "Holo",
-      "Drop Shield",
-      "Evade",
-      "Hologarm",
-      "Active Camoflage"
-    ],
-    "reject": [
-      "Thruster Pack",
-      "Promethean Vision",
-      "Autosentry",
-      "Grappleshot",
-      "Repulsor",
-      "Threat Sensor",
-      "Hardlight Shield",
-      "Regenerator",
-      "Power Drainer",
-      "Overshield",
-      "Teleport",
-      "James",
-      "table",
-      "xqzvw"
-    ]
-  },
-  "reach-enemy": {
-    "accept": [
-      "Grunt",
-      "Unggoy",
-      "Elite",
-      "Sangheili",
-      "Brute",
-      "Jiralhanae",
-      "Hunter",
-      "Mgalekgolo",
-      "Jackal",
-      "Kig-Yar",
-      "Skirmisher",
-      "Drone",
-      "Bugger",
-      "Engineer",
-      "Huragok",
-      "Elite Zealot",
-      "Brute Chieftain",
-      "Skirmsher",
-      "Sangheli",
-      "Jiralhane"
-    ],
-    "reject": [
-      "Flood",
-      "Sentinel",
-      "Knight",
-      "Crawler",
-      "Insurrectionist",
-      "Prophet of Truth",
-      "Arbiter",
-      "Covenant",
-      "Alien",
-      "Gravemind",
-      "James",
-      "table",
-      "qzxvk"
-    ]
-  },
   "reach-map": {
     "accept": [
       "Forge World",
@@ -2712,45 +2507,6 @@
       "James",
       "table",
       "kzqvx"
-    ]
-  },
-  "reach-noble": {
-    "accept": [
-      "Noble Six",
-      "Six",
-      "Noble 6",
-      "B312",
-      "Jorge",
-      "Kat",
-      "Catherine",
-      "Emile",
-      "Carter",
-      "Jun",
-      "Rosenda",
-      "Thom",
-      "Kat-B320",
-      "Jorge-052",
-      "Carter-A259",
-      "Noble 1",
-      "noble two",
-      "Catherin",
-      "Nobel Six"
-    ],
-    "reject": [
-      "Master Chief",
-      "Cortana",
-      "Johnson",
-      "Keyes",
-      "Halsey",
-      "Auntie Dot",
-      "Colonel Holland",
-      "Kelly",
-      "Arbiter",
-      "Noble Seven",
-      "Noble 7",
-      "James",
-      "table",
-      "zqvxk"
     ]
   },
   "reach-vehicle": {
@@ -2848,45 +2604,6 @@
       "James",
       "table",
       "qkzxv"
-    ]
-  },
-  "red-bull-driver": {
-    "accept": [
-      "Max Verstappen",
-      "Verstappen",
-      "Max",
-      "Sergio Perez",
-      "Sergio Pérez",
-      "Checo",
-      "Perez",
-      "Isack Hadjar",
-      "Hadjar",
-      "Yuki Tsunoda",
-      "Yuki",
-      "Alex Albon",
-      "Alexander Albon",
-      "Pierre Gasly",
-      "gasly",
-      "Liam Lawson",
-      "Lawson",
-      "Verstapen"
-    ],
-    "reject": [
-      "Daniel Ricciardo",
-      "Sebastian Vettel",
-      "Mark Webber",
-      "Daniil Kvyat",
-      "Carlos Sainz",
-      "Nyck de Vries",
-      "Arvid Lindblad",
-      "Lewis Hamilton",
-      "Lando Norris",
-      "Charles Leclerc",
-      "Jos Verstappen",
-      "Toro Rosso",
-      "James",
-      "table",
-      "qzxvkj"
     ]
   },
   "santa-reindeer": {
@@ -3191,42 +2908,6 @@
       "zqxjv"
     ]
   },
-  "tft-component": {
-    "accept": [
-      "B.F. Sword",
-      "BF Sword",
-      "Recurve Bow",
-      "Needlessly Large Rod",
-      "Rod",
-      "Tear of the Goddess",
-      "Tear",
-      "Chain Vest",
-      "Negatron Cloak",
-      "giants belt",
-      "Sparring Gloves",
-      "Glove",
-      "Spatula",
-      "Frying Pan",
-      "Bow",
-      "Needlesly Large Rod",
-      "Negatron Cloack"
-    ],
-    "reject": [
-      "Infinity Edge",
-      "Rabadon's Deathcap",
-      "Bramble Vest",
-      "Thief's Gloves",
-      "Guinsoo's Rageblade",
-      "Long Sword",
-      "Amplifying Tome",
-      "Cloth Armor",
-      "Doran's Blade",
-      "Large",
-      "James",
-      "table",
-      "fjkdlq"
-    ]
-  },
   "tft-set": {
     "accept": [
       "Into the Arcane",
@@ -3273,47 +2954,6 @@
       "Ruined King",
       "Summoner's Rift",
       "Auto Chess",
-      "James",
-      "table",
-      "qzxvkj"
-    ]
-  },
-  "twice-member": {
-    "accept": [
-      "Nayeon",
-      "Jeongyeon",
-      "momo",
-      "Sana",
-      "Jihyo",
-      "Mina",
-      "Dahyun",
-      "Chaeyoung",
-      "Tzuyu",
-      "Im Nayeon",
-      "Yoo Jeongyeon",
-      "Hirai Momo",
-      "Minatozaki Sana",
-      "Park Jihyo",
-      "Myoui Mina",
-      "Kim Dahyun",
-      "Son Chaeyoung",
-      "Chou Tzuyu",
-      "Jungyeon",
-      "Jeongyon",
-      "Chaeyong"
-    ],
-    "reject": [
-      "Somi",
-      "Chaeryeong",
-      "Natty",
-      "Ryujin",
-      "Yeji",
-      "Jennie",
-      "Lisa",
-      "Karina",
-      "Wendy",
-      "Irene",
-      "Once",
       "James",
       "table",
       "qzxvkj"
@@ -4168,21 +3808,6 @@
       "SpongeBob"
     ]
   },
-  "planet": {
-    "accept": [
-      "Earth",
-      "Mars",
-      "Neptune",
-      "Uranus",
-      "Mercury"
-    ],
-    "reject": [
-      "Pluto",
-      "Sun",
-      "Moon",
-      "Ceres"
-    ]
-  },
   "zodiac-sign": {
     "accept": [
       "Leo",
@@ -4194,46 +3819,6 @@
       "Ophiuchus",
       "Dragon",
       "Rat"
-    ]
-  },
-  "chess-piece": {
-    "accept": [
-      "King",
-      "Horse",
-      "Castle",
-      "Rook",
-      "Pawn"
-    ],
-    "reject": [
-      "Checker",
-      "Ace"
-    ]
-  },
-  "rainbow-colour": {
-    "accept": [
-      "Red",
-      "Purple",
-      "Indigo",
-      "Orange"
-    ],
-    "reject": [
-      "Pink",
-      "Black",
-      "White",
-      "Brown"
-    ]
-  },
-  "continent": {
-    "accept": [
-      "Asia",
-      "Oceania",
-      "Antarctica",
-      "North America"
-    ],
-    "reject": [
-      "America",
-      "Canada",
-      "Greenland"
     ]
   },
   "poker-hand": {
@@ -4261,22 +3846,6 @@
     "reject": [
       "Zed",
       "Aleph"
-    ]
-  },
-  "nhl-original-six": {
-    "accept": [
-      "Habs",
-      "Leafs",
-      "Blackhawks",
-      "Red Wings",
-      "Bruins",
-      "Rangers"
-    ],
-    "reject": [
-      "Sens",
-      "Penguins",
-      "Maroons",
-      "Islanders"
     ]
   },
   "us-state-capital": {
@@ -4573,19 +4142,6 @@
     "reject": [
       "Pikachu",
       "Mudkip"
-    ]
-  },
-  "eeveelution": {
-    "accept": [
-      "Vaporeon",
-      "Umbreon",
-      "Sylveon",
-      "Leafeon",
-      "Glaceon"
-    ],
-    "reject": [
-      "Eevee",
-      "Pikachu"
     ]
   },
   "pokemon-move": {
@@ -5555,21 +5111,6 @@
       "Kim Wexler"
     ]
   },
-  "moon-phase": {
-    "accept": [
-      "Full moon",
-      "New moon",
-      "Half moon",
-      "Crescent",
-      "First quarter",
-      "Waxing gibbous"
-    ],
-    "reject": [
-      "Blue moon",
-      "Eclipse",
-      "Supermoon"
-    ]
-  },
   "canadian-food": {
     "accept": [
       "Poutine",
@@ -5680,40 +5221,6 @@
       "Hulk Hogan"
     ]
   },
-  "hockey-position": {
-    "accept": [
-      "Goalie",
-      "Center",
-      "Defence",
-      "D",
-      "Left wing",
-      "Wing",
-      "Rover"
-    ],
-    "reject": [
-      "Enforcer",
-      "Captain",
-      "Pitcher",
-      "Striker"
-    ]
-  },
-  "canadian-coin": {
-    "accept": [
-      "Loonie",
-      "Toonie",
-      "Twoonie",
-      "Quarter",
-      "Dime",
-      "Nickel",
-      "Penny",
-      "50 cent piece"
-    ],
-    "reject": [
-      "Bitcoin",
-      "Euro",
-      "Five dollar bill"
-    ]
-  },
   "shape": {
     "accept": [
       "Circle",
@@ -5761,21 +5268,6 @@
       "Prince of Persia",
       "Hitman",
       "Far Cry"
-    ]
-  },
-  "batman-arkham-game": {
-    "accept": [
-      "Arkham Asylum",
-      "Arkham City",
-      "Arkham Knight",
-      "Arkham Origins",
-      "Blackgate",
-      "Suicide Squad"
-    ],
-    "reject": [
-      "Gotham Knights",
-      "Batman Begins",
-      "Injustice"
     ]
   },
   "elder-scrolls-game": {
@@ -5876,56 +5368,6 @@
       "Homer",
       "Cartman",
       "Bart"
-    ]
-  },
-  "ancient-wonder": {
-    "accept": [
-      "Pyramids",
-      "Hanging Gardens",
-      "Colossus of Rhodes",
-      "Lighthouse of Alexandria",
-      "Statue of Zeus",
-      "Mausoleum"
-    ],
-    "reject": [
-      "Great Wall",
-      "Colosseum",
-      "Statue of Liberty",
-      "Petra"
-    ]
-  },
-  "new-wonder": {
-    "accept": [
-      "Great Wall",
-      "Taj Mahal",
-      "Colosseum",
-      "Machu Picchu",
-      "Christ the Redeemer",
-      "Petra",
-      "Chichen Itza"
-    ],
-    "reject": [
-      "Eiffel Tower",
-      "Colossus",
-      "Hanging Gardens",
-      "Stonehenge"
-    ]
-  },
-  "deadly-sin": {
-    "accept": [
-      "Greed",
-      "Pride",
-      "Lust",
-      "Envy",
-      "Wrath",
-      "Anger",
-      "Sloth",
-      "Gluttony"
-    ],
-    "reject": [
-      "Murder",
-      "Theft",
-      "Lying"
     ]
   },
   "burger-chain": {
@@ -6397,25 +5839,6 @@
       "Utah Mammoth"
     ]
   },
-  "williams-driver": {
-    "accept": [
-      "albon",
-      "sainz",
-      "russell",
-      "latifi",
-      "sargeant",
-      "colapinto",
-      "kubica",
-      "de vries",
-      "aitken"
-    ],
-    "reject": [
-      "Stroll",
-      "Bottas",
-      "Massa",
-      "Lewis Hamilton"
-    ]
-  },
   "ow-map": {
     "accept": [
       "kings row",
@@ -6526,26 +5949,6 @@
       "Rob Gronkowski",
       "Josh Allen",
       "Lamar Jackson"
-    ]
-  },
-  "olympic-hockey-gold": {
-    "accept": [
-      "canada",
-      "usa",
-      "ussr",
-      "sweden",
-      "finland",
-      "czech republic",
-      "unified team",
-      "russia",
-      "great britain",
-      "england"
-    ],
-    "reject": [
-      "Germany",
-      "Slovakia",
-      "Switzerland",
-      "Latvia"
     ]
   },
   "nba-mvp": {
@@ -6737,26 +6140,6 @@
       "Doktor's Curse",
       "Year 1",
       "Arcade"
-    ]
-  },
-  "marathon-shell": {
-    "accept": [
-      "destroyer",
-      "thief",
-      "triage",
-      "vandal",
-      "recon",
-      "rook",
-      "sentinel",
-      "assassin",
-      "bishop"
-    ],
-    "reject": [
-      "Perimeter",
-      "Dire Marsh",
-      "Durandal",
-      "Medic",
-      "Tank"
     ]
   },
   "ow-ultimate": {
@@ -7066,27 +6449,6 @@
       "Oliver Bearman"
     ]
   },
-  "f1-sprint-winner": {
-    "accept": [
-      "verstappen",
-      "norris",
-      "hamilton",
-      "russell",
-      "piastri",
-      "bottas",
-      "antonelli",
-      "perez",
-      "checo"
-    ],
-    "reject": [
-      "Charles Leclerc",
-      "Carlos Sainz",
-      "Fernando Alonso",
-      "Lance Stroll",
-      "Pierre Gasly",
-      "Isack Hadjar"
-    ]
-  },
   "presidents-trophy": {
     "accept": [
       "red wings",
@@ -7151,24 +6513,6 @@
       "Leon Draisaitl",
       "Brad Marchand",
       "Eric Staal"
-    ]
-  },
-  "marathon-faction": {
-    "accept": [
-      "traxus",
-      "arachne",
-      "cyberacme",
-      "cyber acme",
-      "mida",
-      "sekiguchi",
-      "nucaloric"
-    ],
-    "reject": [
-      "UESC",
-      "Bungie",
-      "Durandal",
-      "Leela",
-      "Tau Ceti"
     ]
   },
   "world-series-mvp": {
@@ -7419,35 +6763,6 @@
       "Senators",
       "Blue Jays",
       "Golden Knights"
-    ]
-  },
-  "never-won-cup": {
-    "accept": [
-      "canucks",
-      "sabres",
-      "senators",
-      "sens",
-      "ottawa",
-      "mammoth",
-      "sharks",
-      "preds",
-      "jets",
-      "wild",
-      "kraken",
-      "blue jackets",
-      "columbus"
-    ],
-    "reject": [
-      "Maple Leafs",
-      "Hurricanes",
-      "Panthers",
-      "Golden Knights",
-      "Blues",
-      "Coyotes",
-      "Whalers",
-      "Nordiques",
-      "Oilers",
-      "Bruins"
     ]
   },
   "f1-grand-prix": {
@@ -8107,6 +7422,145 @@
       "Connor McDavid",
       "Brady Tkachuk",
       "Phil Kessel"
+    ]
+  },
+  "babymonster-member": {
+    "accept": [
+      "Ahyeon",
+      "ruka",
+      "Pharita",
+      "RORA",
+      "Rami",
+      "Chiquita",
+      "Kawai Ruka",
+      "Jung Ahyeon",
+      "Ahyun",
+      "Haram",
+      "Shin Haram",
+      "Chiqiuta",
+      "Jung Ah-hyeon"
+    ],
+    "reject": [
+      "Asa",
+      "Enami Asa",
+      "Jennie",
+      "Lisa",
+      "Haerin",
+      "Momo",
+      "Karina",
+      "Hanni",
+      "Jung",
+      "Monster",
+      "James",
+      "table",
+      "xqzvbn"
+    ]
+  },
+  "lol-champ-two-part-name": {
+    "accept": [
+      "lee sin",
+      "miss fortune",
+      "mf",
+      "master yi",
+      "twisted fate",
+      "tf",
+      "kaisa",
+      "kai'sa",
+      "khazix",
+      "chogath",
+      "jarvan",
+      "jarvan iv",
+      "xin zhao",
+      "kogmaw",
+      "velkoz",
+      "rek'sai",
+      "aurelion sol",
+      "tahm kench",
+      "dr mundo",
+      "mundo",
+      "ksante",
+      "nunu",
+      "belveth",
+      "renata glasc",
+      "renata"
+    ],
+    "reject": [
+      "Kassadin",
+      "Wukong",
+      "Malzahar",
+      "Ahri",
+      "Teemo",
+      "Kayn"
+    ]
+  },
+  "kpop-idol": {
+    "accept": [
+      "jennie",
+      "Lisa",
+      "jungkook",
+      "rose",
+      "Chaewon",
+      "kim chaewon",
+      "hanni",
+      "Pham Hanni",
+      "karina",
+      "winter",
+      "wonyoung",
+      "Asa",
+      "Pharita",
+      "Ahyeon",
+      "Iroha",
+      "Matthew",
+      "Seok Matthew",
+      "Taeyeon",
+      "IU",
+      "Felix",
+      "Bang Chan",
+      "Jay Park",
+      "Kazuha",
+      "Yunjin",
+      "Sullyoon",
+      "Haerin",
+      "Minji",
+      "James"
+    ],
+    "reject": [
+      "Taylor Swift",
+      "Matt",
+      "Ariana Grande",
+      "Blackpink",
+      "BTS",
+      "Kpop",
+      "xqzvb"
+    ]
+  },
+  "kpop-boy-group": {
+    "accept": [
+      "BTS",
+      "Stray Kids",
+      "SKZ",
+      "Seventeen",
+      "TXT",
+      "Enhypen",
+      "ZB1",
+      "Big Bang",
+      "Riize",
+      "Cortis",
+      "BoyNextDoor",
+      "H.O.T.",
+      "NCT 127",
+      "Exo",
+      "Ateez",
+      "TWS",
+      "Day6"
+    ],
+    "reject": [
+      "Blackpink",
+      "Twice",
+      "One Direction",
+      "Jungkook",
+      "NewJeans",
+      "xqzvb"
     ]
   }
 }
