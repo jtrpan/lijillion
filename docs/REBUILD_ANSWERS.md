@@ -227,7 +227,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `destiny-super` (HAND, 27 answers): Name a Destiny 2 Super
 - [x] `destiny-subclass` (HAND, 24 answers): Name a Destiny subclass
 - [x] `destiny-raid-boss` (HAND, 42 answers): Name a Destiny raid boss
-- [ ] `destiny-dungeon` (HAND, 11 answers): Name a Destiny 2 dungeon
+- [x] `destiny-dungeon` (HAND, 11 answers): Name a Destiny 2 dungeon
 
 ### Food
 - [ ] `wendys-menu` (HAND, 38 answers): Name something Wendy's sells (or sold)
