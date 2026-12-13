@@ -118,10 +118,12 @@ async function showList(p) {
   const mine = new Set(p.answers.flatMap((a) => [a.text, ...a.aliases]).map((s) => s.toLowerCase()));
   const chips = (t) => (l.tiers[t] ?? []).map((n) => `<button class="chip ${mine.has(n.toLowerCase()) ? "done" : ""}" data-take="${esc(n)}" data-tier="${t}">${esc(n)}</button>`).join(" ") || '<span class="muted">none</span>';
   const all = Object.values(l.tiers).flat().length;
-  el.innerHTML = `<h2>Generated list: ${esc(l.name)} (${all} names)</h2><p class="muted">${esc(l.source)}</p>` + (p.headByHand
+  el.innerHTML = `<h2>Generated list: ${esc(l.name)} (${all} names: every one of them is a right answer)</h2><p class="muted">${esc(l.source)}</p>` + (p.headByHand
     ? `<p class="muted">Hand-ranked prompt: every name on this list counts as 💥 Bar Down, and the answers above set every tier higher.</p>`
     : `<p class="muted">Its top tiers are below; the other ${(l.tiers["deep-cut"] ?? []).length} names are 💥 Bar Down. Tier wrong? Click the name to copy it into the answers above, then change its tier there. Greyed = already overridden above.</p>
-       <p><b>🏒 Wrister</b> ${chips("schooler")}</p><p><b>🎯 Snipe</b> ${chips("rare")}</p>`);
+       <p><b>🏒 Wrister</b> ${chips("schooler")}</p><p><b>🎯 Snipe</b> ${chips("rare")}</p>`)
+    + (p.headByHand ? `<details><summary><b>💥 Bar Down</b>: all ${all} names (click to show)</summary><p>${Object.keys(l.tiers).map(chips).join(" ")}</p></details>`
+      : `<details><summary><b>💥 Bar Down</b>: all ${(l.tiers["deep-cut"] ?? []).length} names (click to show)</summary><p>${chips("deep-cut")}</p></details>`);
 }
 
 // One delegated listener for every field.
