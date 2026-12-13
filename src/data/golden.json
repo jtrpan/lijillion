@@ -7899,5 +7899,39 @@
       "Mariano Rivera",
       "Nolan Ryan"
     ]
+  },
+  "nba-finals-mvp": {
+    "accept": [
+      "jordan",
+      "lebron",
+      "kawhi",
+      "sga",
+      "shai gilgeous-alexander",
+      "curry",
+      "kobe",
+      "shaq",
+      "duncan",
+      "magic johnson",
+      "durant",
+      "jokic",
+      "giannis",
+      "dirk",
+      "kareem",
+      "lew alcindor",
+      "iguodala",
+      "jerry west",
+      "cedric maxwell",
+      "jalen brunson",
+      "jaylen brown"
+    ],
+    "reject": [
+      "Pascal Siakam",
+      "Kyle Lowry",
+      "Vince Carter",
+      "Steve Nash",
+      "Charles Barkley",
+      "Allen Iverson",
+      "Scottie Pippen"
+    ]
   }
 }
