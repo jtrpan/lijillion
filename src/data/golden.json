@@ -7609,5 +7609,42 @@
       "Dominik Hasek",
       "Matt Murray"
     ]
+  },
+  "nhl-1000-points": {
+    "accept": [
+      "gretzky",
+      "crosby",
+      "ovechkin",
+      "alfredsson",
+      "jagr",
+      "lemieux",
+      "mcdavid",
+      "sakic",
+      "stamkos",
+      "giroux",
+      "marchand",
+      "dale hunter",
+      "keith tkachuk",
+      "jamie benn",
+      "lanny mcdonald",
+      "martin st louis",
+      "teemu selanne",
+      "nicklas lidstrom",
+      "rod brind'amour",
+      "henrik sedin",
+      "brett hull",
+      "bobby hull"
+    ],
+    "reject": [
+      "Jason Spezza",
+      "Phil Kessel",
+      "Paul Kariya",
+      "Maurice Richard",
+      "Erik Karlsson",
+      "Artemi Panarin",
+      "Brady Tkachuk",
+      "Chris Phillips",
+      "David Pastrnak"
+    ]
   }
 }
