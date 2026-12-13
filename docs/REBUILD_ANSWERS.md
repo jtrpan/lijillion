@@ -258,7 +258,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `game-rank` (HAND, 28 answers): Name a ranked tier in a game the boys play
 
 ### Halo Reach
-- [ ] `reach-weapon` (HAND, 28 answers): Name a Halo Reach weapon
+- [x] `reach-weapon` (HAND, 28 answers): Name a Halo Reach weapon
 - [ ] `reach-map` (HAND, 35 answers): Name a Halo Reach map
 - [ ] `reach-vehicle` (HAND, 18 answers): Name a vehicle you can drive in Halo Reach
 
