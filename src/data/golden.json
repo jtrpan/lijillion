@@ -7646,5 +7646,50 @@
       "Chris Phillips",
       "David Pastrnak"
     ]
+  },
+  "nhl-arena": {
+    "accept": [
+      "canadian tire centre",
+      "scotiabank place",
+      "corel centre",
+      "palladium",
+      "madison square garden",
+      "msg",
+      "air canada centre",
+      "scotiabank arena",
+      "td place",
+      "bell centre",
+      "td garden",
+      "rogers place",
+      "rexall place",
+      "montreal forum",
+      "maple leaf gardens",
+      "joe louis arena",
+      "staples center",
+      "saddledome",
+      "xcel energy center",
+      "the igloo",
+      "boston garden",
+      "chicago stadium",
+      "great western forum",
+      "dey's arena",
+      "ottawa auditorium",
+      "kemper arena",
+      "philips arena",
+      "thunderdome",
+      "amalie arena",
+      "wells fargo center",
+      "keyarena",
+      "nassau coliseum"
+    ],
+    "reject": [
+      "Scotia Place",
+      "Copps Coliseum",
+      "Rogers Centre",
+      "SkyDome",
+      "Fenway Park",
+      "Wrigley Field",
+      "BMO Field"
+    ]
   }
 }
