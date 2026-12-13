@@ -7968,5 +7968,47 @@
       "Patrick Roy",
       "Martin Brodeur"
     ]
+  },
+  "ea-nhl-cover": {
+    "accept": [
+      "ovechkin",
+      "mcdavid",
+      "matthews",
+      "brady tkachuk",
+      "matthew tkachuk",
+      "keith tkachuk",
+      "gretzky",
+      "celebrini",
+      "makar",
+      "quinn hughes",
+      "jack hughes",
+      "luke hughes",
+      "toews",
+      "patrick kane",
+      "stamkos",
+      "pk subban",
+      "alfredsson",
+      "alfie",
+      "sarah nurse",
+      "dany heatley",
+      "joe sakic",
+      "glenn healy",
+      "jagr",
+      "selanne",
+      "naslund",
+      "william karlsson",
+      "zegras",
+      "bergeron"
+    ],
+    "reject": [
+      "Sidney Crosby",
+      "Joe Thornton",
+      "Tim Stützle",
+      "Erik Karlsson",
+      "Karlsson",
+      "Mats Sundin",
+      "Patrick Roy",
+      "Jake Sanderson"
+    ]
   }
 }
