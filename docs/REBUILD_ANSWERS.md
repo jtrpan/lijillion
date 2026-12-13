@@ -416,7 +416,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### NHL
 - [ ] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
-- [ ] `nhl-award` (HAND, 29 answers): Name an NHL trophy or award
+- [x] `nhl-award` (HAND, 29 answers): Name an NHL trophy or award
 - [ ] `hockey-penalty` (HAND, 50 answers): Name a hockey penalty
 - [ ] `hockey-slang` (LIST HOCKEY_TERMS, 239 answers): Name a piece of hockey slang
 - [ ] `nhl-mascot` (HAND, 50 answers): Name an NHL mascot
@@ -512,8 +512,8 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `team-no-s` (HAND, 11 answers): Name a team whose name doesn't end in S
 
 ### Superheroes
-- [ ] `marvel-character` (LIST MARVEL_CHARACTERS, 550 answers): Name a Marvel character
-- [ ] `dc-character` (LIST DC_CHARACTERS, 368 answers): Name a DC character
+- [x] `marvel-character` (LIST MARVEL_CHARACTERS, 550 answers): Name a Marvel character
+- [x] `dc-character` (LIST DC_CHARACTERS, 368 answers): Name a DC character
 
 ### Swimming
 - [ ] `swim-event` (HAND, 19 answers): Name an Olympic swimming event
@@ -521,4 +521,4 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `swim-stroke` (HAND, 31 answers): Name a swimming stroke
 
 ### aespa
-- [ ] `aespa-song` (LIST AESPA_SONGS, 91 answers): Name an aespa song
+- [x] `aespa-song` (LIST AESPA_SONGS, 91 answers): Name an aespa song

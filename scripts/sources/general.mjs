@@ -116,15 +116,15 @@ export default {
   COUNTRIES_NORTH_AMERICA: wd("UN members in North America (P30 Q49: incl. Central America and the Caribbean)", "?item wdt:P463 wd:Q1065; wdt:P30 wd:Q49.", { cuts: { plankton: 0, schooler: 0.2, rare: 0.5 }, shortForms: "nicknames" }),
   COUNTRIES_OCEANIA: wd("UN members in Oceania (P30 Q538 or Q3960)", "?item wdt:P463 wd:Q1065. { ?item wdt:P30 wd:Q538 } UNION { ?item wdt:P30 wd:Q3960 }", { cuts: { plankton: 0, schooler: 0.2, rare: 0.5 }, shortForms: "nicknames" }),
   BOXERS: wd("boxers (occupation Q11338576) with 12+ sitelinks", "?item wdt:P106 wd:Q11338576; wdt:P31 wd:Q5.", { min: 12, cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, role: /box/i }),
-  SWIMMERS: wd("swimmers (occupation Q10843402) with 4+ sitelinks", "?item wdt:P106 wd:Q10843402; wdt:P31 wd:Q5.", { min: 4, cuts: { plankton: 0 }, people: true, role: /swim/i }),
+  SWIMMERS: wd("swimmers (occupation Q10843402)", "?item wdt:P106 wd:Q10843402; wdt:P31 wd:Q5.", { min: 1, cuts: { plankton: 0 }, people: true, role: /swim/i }),
   CONSTELLATIONS: wd("constellations (Q8928)", "?item wdt:P31 wd:Q8928.", { cuts: { plankton: 0, schooler: 0.15, rare: 0.5 } }),
   CAR_BRANDS: wd("car brands and makers (car brand Q10429667 / automobile manufacturer Q786820)",
     "{ ?item wdt:P31 wd:Q10429667 } UNION { ?item wdt:P31 wd:Q786820 }",
     { min: 10, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 }, strip: / (AG|Motor Company|Motor Corporation|Motors|Automobiles|Group|Auto|Cars)$/ }),
   MARVEL_CHARACTERS: wd("Marvel characters (fictional characters from narrative universe Earth-616, Q2246088)",
-    "?item wdt:P1080 wd:Q2246088; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 6 }),
-  DC_CHARACTERS: wd("DC characters (fictional characters from the DC Universe, Q1152150)", "?item wdt:P1080 wd:Q1152150; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 6 }),
-  NBA_PLAYERS: wd("people who played for an NBA team", "?team wdt:P118 wd:Q155223; wdt:P31 wd:Q13393265. ?item wdt:P54 ?team; wdt:P31 wd:Q5.", { min: 4, cuts: { plankton: 0, schooler: 0.05, rare: 0.25 }, people: true, role: /basketball/i }),
+    "?item wdt:P1080 wd:Q2246088; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 1 }),
+  DC_CHARACTERS: wd("DC characters (fictional characters from the DC Universe, Q1152150)", "?item wdt:P1080 wd:Q1152150; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 1 }),
+  NBA_PLAYERS: wd("people who played for an NBA team", "?team wdt:P118 wd:Q155223; wdt:P31 wd:Q13393265. ?item wdt:P54 ?team; wdt:P31 wd:Q5.", { min: 1, cuts: { plankton: 0, schooler: 0.05, rare: 0.25 }, people: true, role: /basketball/i }),
   async RAPTORS_PLAYERS() {
     // Wikipedia's all-time roster table has games played for Toronto (Wikidata's team links miss ~80 Raptors; stats.nba.com blocks scripts).
     const t = await wikitext("List of Toronto Raptors players");

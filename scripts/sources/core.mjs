@@ -96,13 +96,8 @@ export default {
     const all = withAliases([...names].map((name) => ({ name })), short);
     return ["Lichess chess-openings database (github.com/lichess-org/chess-openings), every family and named variation", { ...flat("deep-cut", [...names]), aliases: aliasMap(all) }];
   },
-  async AESPA_SONGS() {
-    const t = await wikitext("List of songs recorded by Aespa");
-    const songs = t.split("\n").filter((l) => l.startsWith("!") && l.includes('scope="row"'))
-      .map((l) => l.split("|").slice(1).join("|").match(/"(.+?)"/)?.[1]).filter(Boolean)
-      .map((s) => clean(s.replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1")));
-    return ["Wikipedia: List of songs recorded by Aespa", flat("deep-cut", songs)];
-  },
+  AESPA_SONGS: deezerSongs(113547672, "aespa"),
+
   async SENATORS_PLAYERS() {
     const all = await nhl("franchiseId=30 and gameTypeId=2");
     return [`NHL stats API: all ${all.length} Senators players, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
