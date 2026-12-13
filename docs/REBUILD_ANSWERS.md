@@ -339,7 +339,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `jays-30-homers` (HAND, 27 answers): Name a Blue Jay who hit 30 home runs in a season
 
 ### Canada
-- [ ] `canada-pm` (LIST CANADA_PMS, 24 answers): Name a Canadian prime minister
+- [x] `canada-pm` (LIST CANADA_PMS, 24 answers): Name a Canadian prime minister
 
 ### F1
 - [x] `f1-winner` (LIST F1_GP_WINNERS, 14 answers): Name an F1 driver who won a race since 2019
