@@ -6873,5 +6873,71 @@
       "Being short",
       "Gluten"
     ]
+  },
+  "sens-goalie": {
+    "accept": [
+      "anderson",
+      "ullmark",
+      "korpisalo",
+      "fourpisalo",
+      "hamburglar",
+      "hasek",
+      "emery",
+      "lalime",
+      "hellberg",
+      "merilainen",
+      "Mike Brodeur",
+      "Tom Barrasso"
+    ],
+    "reject": [
+      "Carey Price",
+      "Patrick Roy",
+      "Brady Tkachuk",
+      "Jason Spezza"
+    ]
+  },
+  "siege-operator": {
+    "accept": [
+      "ash",
+      "thermite",
+      "tachanka",
+      "valk",
+      "jager",
+      "iq",
+      "sens",
+      "nokk",
+      "capitao",
+      "caveira",
+      "Mozzie",
+      "Thunderbird"
+    ],
+    "reject": [
+      "Ghost",
+      "Sam Fisher",
+      "Soldier 76",
+      "Lifeline"
+    ]
+  },
+  "destiny-raid-boss": {
+    "accept": [
+      "oryx",
+      "atheon",
+      "crota",
+      "the witness",
+      "riven",
+      "calus",
+      "rhulk",
+      "taniks",
+      "ir yut",
+      "golgoroth",
+      "nezarec",
+      "templar"
+    ],
+    "reject": [
+      "Ghaul",
+      "Savathun",
+      "Xur",
+      "Zavala"
+    ]
   }
 }

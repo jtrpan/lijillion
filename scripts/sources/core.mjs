@@ -50,6 +50,12 @@ export default {
     const heroes = await category("Heroes", "https://deadlock.wiki");
     return ["deadlock.wiki Category:Heroes", flat("deep-cut", heroes.map((h) => h.title).filter((t) => !t.startsWith("Heroes")))];
   },
+  async SIEGE_OPERATORS() {
+    const host = "https://rainbowsix.fandom.com";
+    const skip = /^(Assaulter|Breacher|Pointman|Protector|Sentry \(Recruit\)|Striker \(Recruit\))$/; // role pages, not operators
+    const ops = [...(await category("Attacker", host)), ...(await category("Defender", host))].map((o) => o.title).filter((t) => !skip.test(noParen(t)) && !skip.test(t));
+    return ["Rainbow Six wiki (rainbowsix.fandom.com) Category:Attacker + Category:Defender", flat("deep-cut", [...new Set(ops.map(noParen))])];
+  },
   async AESPA_SONGS() {
     const t = await wikitext("List of songs recorded by Aespa");
     const songs = t.split("\n").filter((l) => l.startsWith("!") && l.includes('scope="row"'))
@@ -60,6 +66,10 @@ export default {
   async SENATORS_PLAYERS() {
     const all = await nhl("franchiseId=30 and gameTypeId=2");
     return [`NHL stats API: all ${all.length} Senators players, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+  },
+  async SENATORS_GOALIES() {
+    const all = await nhl("franchiseId=30 and gameTypeId=2", ["goalie"]);
+    return [`NHL stats API: all ${all.length} Senators goalies, by games played (150+ = Wrister, a half season+ = Snipe)`, byGames(all, 150, 41)];
   },
   async LEAFS_PLAYERS() {
     const all = await nhl("franchiseId=5 and gameTypeId=2");
