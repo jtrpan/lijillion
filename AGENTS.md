@@ -1,0 +1,20 @@
+# Instructions for AI coding agents (Codex, Gemini, Claude, Cursor, Copilot...)
+
+Mattillion is a Krillion-style daily trivia game ("name the rarest valid answer") built as a Christmas 2026 gift for
+Matt. Read `CLAUDE.md` for the project (commands, file layout, matching rules, gotchas). Your job right now:
+
+**Rebuild and verify every prompt's accepted answers from real, fetched data. Follow `docs/REBUILD_ANSWERS.md`
+exactly, and only the prompts in your lane** (the person who started you names it: codex, gemini or claude).
+
+Hard rules:
+- Never build an answer list from your own memory. Fetch the complete source. If no complete source exists, log it in
+  `docs/REBUILD_LOG.md` instead of guessing.
+- Work only in this checkout and on its branch. Commit often; `git push origin HEAD` pushes your branch. Never push to
+  or merge into `main` (Claude reviews and merges).
+- Don't touch `Friend Group` or `Our Campaign` prompts, and never read anything outside this repo except public web
+  sources: not `~/Documents/Personal/Journal`, not `trissin_bot/exports`, not `Mattillion-lore`, not other repos.
+- Don't print or commit secrets (tokens, keys, .env).
+- Don't edit `src/lib/*` or the test thresholds to make a test pass. If matching itself is wrong, log it.
+- `npm test` must pass before every commit. Generated lists (`src/data/lists/*.json`) are only written by
+  `node scripts/build-data.mjs --write NAME`, never by hand.
+- No in-game cosmetics prompts (skins etc). Matt's interests: see CLAUDE.md.

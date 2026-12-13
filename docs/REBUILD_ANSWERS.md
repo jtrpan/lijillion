@@ -1,254 +1,524 @@
-# Rebuild every answer list from real data
+# Rebuild and verify EVERY prompt's answers from real data
 
-James's rule (2026-12-13): **no prompt may accept only answers Claude typed from memory.** Every prompt's accepted answers
-come from a fetched, complete source: official API, purpose-built database, the game's fan wiki categories, Liquipedia,
-league stats APIs. Hand answers in prompts.ts only tier the famous head, add aliases/nicknames, notes and fun facts.
+James's rule (2026-12-13): **no prompt may accept only answers typed from memory.** Every prompt's accepted answers come
+from a fetched, complete source: official API, purpose-built database, the game's fan wiki categories (MediaWiki API),
+Liquipedia / Leaguepedia, league stats APIs. Hand answers in prompts.ts only tier the famous head and add aliases,
+nicknames, notes and fun facts. **If you can think of one real answer the prompt rejects, the prompt is broken.**
 
-## Method (per prompt)
-1. Find the complete source (fan wiki category via its MediaWiki API, official API, Liquipedia/Leaguepedia, NHL/MLB/Jolpica APIs).
-2. Write a source in `scripts/sources/<topic>.mjs` (see `cod.mjs`: `category(cat, host)` from scripts/lib.mjs, return
-   `{ source, method, tiers: { "deep-cut": names }, aliases }`). Build it: `node scripts/build-data.mjs --write NAME`.
-3. In prompts.ts set `alsoValid: "NAME"` and `headByHand: true` (unless the source has real popularity data); widen
-   `hint`/`rules` if the prompt text allows more than they said. Keep the hand answers (they tier the head).
-4. Add every form, variant, nickname and alias a fan would type (aliases in the source or `listAliases`).
-5. `npm test`. A golden 'should reject' that the source now accepts was wrong: move it to accept. Then commit + push.
+## Method, per prompt
+1. Read the prompt text, hint and rules. Decide the complete set of valid answers the *prompt text* allows (if the hint
+   is narrower than the prompt, widen the hint; e.g. "Name a Zombies perk" = every Perk-a-Cola in every game).
+2. Find the complete source. Fan wikis: `category(cat, host)` / `api(host, params)` in scripts/lib.mjs (fandom hosts are
+   bare, e.g. https://callofduty.fandom.com; wiki.gg and others need their api.php path). Purpose-built APIs first,
+   Wikipedia last. MediaWiki rate-limits with HTTP 200 + {error}: build-data retries.
+3. Write a source in `scripts/sources/<topic>.mjs` (copy `scripts/sources/cod.mjs`). Return
+   `{ source, method, tiers: { "deep-cut": names }, aliases: { short: full } }`; if the source has real popularity data
+   (play counts, games played, votes), return `tiers: { schooler: namesBestFirst }` instead and skip headByHand.
+4. Build it: `node scripts/build-data.mjs --write NAME` (dry run without --write).
+5. In src/data/prompts.ts set `alsoValid: "NAME"` and `headByHand: true` on the prompt, add the source to `sources`.
+   Keep the existing hand answers (they tier the head). Every prompt keeps exactly one `one-in-a-krillion` with a funFact.
+6. Aliases: every form, variant, nickname, abbreviation and old name a fan would type (Pokémon forms, "K9" for Attack
+   Dogs, "TF" for Twisted Fate). Put them in the source's `aliases` or the prompt's `listAliases`.
+7. For prompts that ALREADY have a list (LIST below): check it's complete. Remove any cutoff ("20+ sitelinks",
+   "top N", default forms only), then test 20+ answers you know with `node scripts/check.mjs`-style judging.
+8. `npm test` must pass. A golden.json "should reject" that the source now accepts was wrong: move it to accept.
+9. Commit per topic (`git commit`), push YOUR branch only. Log what you did and anything you could not source in
+   `docs/REBUILD_LOG.md` (append a section with your tool name).
 
-Done: Pokémon type/gen lists (all forms), video games (Steam + Wikidata), K-pop idols, Call of Duty (cod.mjs), Discord bots.
+## Lanes
+- **codex**: Riot and Blizzard games, esports, streamers, TV, music, tech.
+- **gemini**: Pokémon, Nintendo, shooters, other games, D&D, food, myths, history, Christmas.
+- **claude**: sports (NHL, Senators, F1, NBA, NFL, MLB, Jays, swimming), K-pop, Ottawa/Canada, and all Friend Group /
+  Our Campaign prompts (those need the private Discord export: Claude only).
 
-## Still hand-only (154 prompts)
+Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a generated list, verify it's complete.
 
-### Apex Legends
-- [ ] `apex-legend` (28 answers): Name an Apex Legends legend
-- [ ] `apex-map` (34 answers): Name an Apex Legends map
-- [ ] `apex-gun` (31 answers): Name an Apex Legends gun
+## Lane: codex (99 prompts)
 
-### Asian Food
-- [ ] `dim-sum` (36 answers): Name a dim sum dish
-- [ ] `vietnamese-food` (30 answers): Name a Vietnamese dish or drink
-- [ ] `thai-food` (41 answers): Name a Thai dish or drink
-
-### BABYMONSTER
-- [ ] `babymonster-member` (6 answers): Name a BABYMONSTER member who isn't Asa
-- [ ] `babymonster-song` (26 answers): Name a BABYMONSTER song
+### AI
+- [ ] `ai-term` (LIST AI_TERMS, 506 answers): Name an AI or machine learning term
 
 ### Battlegrounds
-- [ ] `hsbg-minion-type` (11 answers): Name a minion type in Hearthstone Battlegrounds
+- [ ] `hsbg-minion-type` (HAND, 11 answers): Name a minion type in Hearthstone Battlegrounds
+- [ ] `hsbg-hero` (LIST HSBG_HEROES, 125 answers): Name a Battlegrounds hero
+- [ ] `hsbg-beast` (LIST HSBG_BEASTS, 164 answers): Name a Beast in Battlegrounds
+- [ ] `hsbg-demon` (LIST HSBG_DEMONS, 118 answers): Name a Demon in Battlegrounds
+- [ ] `hsbg-mech` (LIST HSBG_MECHS, 152 answers): Name a Mech in Battlegrounds
+- [ ] `hsbg-murloc` (LIST HSBG_MURLOCS, 108 answers): Name a Murloc in Battlegrounds
+- [ ] `hsbg-pirate` (LIST HSBG_PIRATES, 114 answers): Name a Pirate in Battlegrounds
+- [ ] `hsbg-undead` (LIST HSBG_UNDEAD, 151 answers): Name an Undead minion in Battlegrounds
+- [ ] `hsbg-elemental` (LIST HSBG_ELEMENTALS, 110 answers): Name an Elemental minion in Battlegrounds
+- [ ] `hsbg-dragon` (LIST HSBG_DRAGONS, 111 answers): Name a Dragon minion in Battlegrounds
+- [ ] `hsbg-quilboar` (LIST HSBG_QUILBOAR, 94 answers): Name a Quilboar minion in Battlegrounds
 
 ### Blizzard
-- [ ] `blizzard-game` (43 answers): Name a Blizzard game
-
-### Blue Jays
-- [ ] `jays-playoff-foe` (13 answers): Name a team the Jays played in the playoffs
-- [ ] `jays-30-homers` (27 answers): Name a Blue Jay who hit 30 home runs in a season
+- [ ] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
 
 ### Caedrel
-- [ ] `caedrel-team` (15 answers): Name a team Caedrel played for
+- [ ] `caedrel-team` (HAND, 15 answers): Name a team Caedrel played for
 
-### Christmas
-- [ ] `santa-reindeer` (19 answers): Name one of Santa's reindeer
-
-### Cooking
-- [ ] `egg-cook` (44 answers): Name a way to cook an egg
+### Code
+- [ ] `programming-language` (LIST PROGRAMMING_LANGUAGES, 664 answers): Name a programming language
+- [ ] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
 
 ### Cybersecurity
-- [ ] `famous-hack` (84 answers): Name a famous hack or cyberattack
-- [ ] `cyberattack-type` (84 answers): Name a type of cyberattack
-
-### D&D
-- [ ] `dnd-class` (14 answers): Name a D&D class
-- [ ] `dnd-sea-monster` (23 answers): Name a D&D monster that lives in water
-- [ ] `dnd-condition` (15 answers): Name a D&D condition
-- [ ] `dnd-damage-type` (13 answers): Name a D&D damage type
-
-### Decor
-- [ ] `wall-decor` (54 answers): Name something people hang on a wall
-
-### Destiny 2
-- [ ] `destiny-raid` (16 answers): Name a Destiny raid
-- [ ] `destiny-super` (27 answers): Name a Destiny 2 Super
-- [ ] `destiny-subclass` (24 answers): Name a Destiny subclass
-- [ ] `destiny-raid-boss` (42 answers): Name a Destiny raid boss
-- [ ] `destiny-dungeon` (11 answers): Name a Destiny 2 dungeon
-
-### F1
-- [ ] `f1-flag` (13 answers): Name a flag in F1
-- [ ] `f1-tyre` (12 answers): Name an F1 tyre
-- [ ] `f1-pole` (15 answers): Name an F1 driver who took pole since 2019
-- [ ] `f1-grand-prix` (37 answers): Name an F1 Grand Prix since 2019
-- [ ] `f1-driver-country` (21 answers): Name a country an F1 driver is from
-- [ ] `f1-team-principal` (28 answers): Name an F1 team principal since 2019
-
-### Food
-- [ ] `wendys-menu` (38 answers): Name something Wendy's sells (or sold)
-- [ ] `burger-chain` (37 answers): Name a burger chain
-- [ ] `bbq-meat` (26 answers): Name a BBQ meat or cut
-- [ ] `frosty-flavour` (17 answers): Name a Frosty flavour
-- [ ] `canadian-food` (43 answers): Name a Canadian food
-- [ ] `pizza-topping` (50 answers): Name a pizza topping
-
-### Games
-- [ ] `poker-hand` (11 answers): Name a poker hand
-- [ ] `cod-game` (28 answers): Name a Call of Duty game
-- [ ] `zelda-game` (28 answers): Name a Legend of Zelda game
-- [ ] `gta-game` (17 answers): Name a Grand Theft Auto game
-- [ ] `halo-game` (17 answers): Name a Halo game
-- [ ] `assassins-creed-game` (25 answers): Name an Assassin's Creed game
-- [ ] `elder-scrolls-game` (13 answers): Name an Elder Scrolls game
-- [ ] `game-rank` (28 answers): Name a ranked tier in a game the boys play
-
-### Halo Reach
-- [ ] `reach-weapon` (28 answers): Name a Halo Reach weapon
-- [ ] `reach-map` (35 answers): Name a Halo Reach map
-- [ ] `reach-vehicle` (18 answers): Name a vehicle you can drive in Halo Reach
+- [ ] `famous-hack` (HAND, 84 answers): Name a famous hack or cyberattack
+- [ ] `cyberattack-type` (HAND, 84 answers): Name a type of cyberattack
 
 ### Hearthstone
-- [ ] `hearthstone-class` (11 answers): Name a Hearthstone class
-- [ ] `hs-classic-legendary` (36 answers): Name a legendary from Hearthstone's Classic set
-
-### K-pop
-- [ ] `katseye-meovv-member` (11 answers): Name a KATSEYE or MEOVV member
-- [ ] `yg-artist` (66 answers): Name a YG Entertainment artist
-- [ ] `twice-single` (53 answers): Name a TWICE single
+- [ ] `hearthstone-class` (HAND, 11 answers): Name a Hearthstone class
+- [ ] `hearthstone-set` (LIST HEARTHSTONE_SETS, 39 answers): Name a Hearthstone expansion or adventure
+- [ ] `hs-classic-legendary` (HAND, 36 answers): Name a legendary from Hearthstone's Classic set
+- [ ] `hs-legendary` (LIST HS_LEGENDARIES, 884 answers): Name a Hearthstone legendary minion
 
 ### League of Legends
-- [ ] `lol-yordle` (15 answers): Name a yordle champion in League
-- [ ] `lol-region` (18 answers): Name a region of Runeterra
-- [ ] `lol-summoner-spell` (22 answers): Name a League summoner spell
-- [ ] `lol-keystone` (21 answers): Name a keystone rune in League
-- [ ] `lol-epic-monster` (12 answers): Name an epic monster on Summoner's Rift
-- [ ] `lol-no-mana` (28 answers): Name a League champion who doesn't use mana
-- [ ] `lol-game-mode` (40 answers): Name a League of Legends game mode
-- [ ] `worlds-anthem` (13 answers): Name a League Worlds anthem
-- [ ] `lol-champ-two-part-name` (19 answers): Name a League champion with a space or an apostrophe in their name
+- [ ] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
+- [ ] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
+- [ ] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
+- [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
+- [ ] `lol-summoner-spell` (HAND, 22 answers): Name a League summoner spell
+- [ ] `lol-keystone` (HAND, 21 answers): Name a keystone rune in League
+- [ ] `lol-epic-monster` (HAND, 12 answers): Name an epic monster on Summoner's Rift
+- [ ] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin
+- [ ] `lol-marksman` (LIST LEAGUE_MARKSMEN, 33 answers): Name a League marksman (ADC)
+- [ ] `lol-tank` (LIST LEAGUE_TANKS, 46 answers): Name a League tank
+- [ ] `lol-support` (LIST LEAGUE_SUPPORTS, 43 answers): Name a League support champion
+- [ ] `lol-mage` (LIST LEAGUE_MAGES, 75 answers): Name a League mage
+- [ ] `lol-fighter` (LIST LEAGUE_FIGHTERS, 60 answers): Name a League fighter (bruiser)
+- [ ] `lol-no-mana` (HAND, 28 answers): Name a League champion who doesn't use mana
+- [ ] `lol-game-mode` (HAND, 40 answers): Name a League of Legends game mode
+- [ ] `worlds-anthem` (HAND, 13 answers): Name a League Worlds anthem
+- [ ] `lol-champ-two-part-name` (HAND, 19 answers): Name a League champion with a space or an apostrophe in their name
 
 ### LoL Esports
-- [ ] `worlds-winner` (11 answers): Name a team that won League Worlds
-- [ ] `esports-org` (115 answers): Name an esports organization
-- [ ] `worlds-finals-mvp` (13 answers): Name a Worlds Finals MVP
-- [ ] `worlds-multi-champ` (11 answers): Name a player who won Worlds 2+ times
-- [ ] `beat-t1-worlds` (23 answers): Name a team that beat T1 in a Worlds game
-- [ ] `worlds-final-city` (13 answers): Name a city that hosted a Worlds final
-- [ ] `worlds-final-loser` (14 answers): Name a team that LOST a Worlds final
-- [ ] `faker-worlds-champ` (37 answers): Name a champion Faker played at Worlds
-- [ ] `worlds-pentakill` (19 answers): Name a player who got a pentakill at Worlds
-- [ ] `msi-finalist` (12 answers): Name a team that played in an MSI final
+- [ ] `worlds-winner` (HAND, 11 answers): Name a team that won League Worlds
+- [ ] `esports-org` (HAND, 115 answers): Name an esports organization
+- [ ] `t1-player` (LIST T1_PLAYERS, 69 answers): Name a T1 League player, ever
+- [ ] `lck-team` (LIST LCK_TEAMS, 98 answers): Name an LCK team, any era
+- [ ] `t1-top` (LIST T1_TOP, 14 answers): Name a T1 top laner, ever
+- [ ] `t1-jungle` (LIST T1_JUNGLE, 17 answers): Name a T1 jungler, ever
+- [ ] `t1-support` (LIST T1_SUPPORT, 12 answers): Name a T1 support, ever
+- [ ] `tsm-player` (LIST TSM_PLAYERS, 58 answers): Name a TSM League player, ever
+- [ ] `g2-player` (LIST G2_PLAYERS, 59 answers): Name a G2 League player, ever
+- [ ] `fnatic-player` (LIST FNATIC_PLAYERS, 72 answers): Name a Fnatic League player, ever
+- [ ] `geng-player` (LIST GENG_PLAYERS, 75 answers): Name a Gen.G League player, ever
+- [ ] `worlds-finals-mvp` (HAND, 13 answers): Name a Worlds Finals MVP
+- [ ] `worlds-multi-champ` (HAND, 11 answers): Name a player who won Worlds 2+ times
+- [ ] `beat-t1-worlds` (HAND, 23 answers): Name a team that beat T1 in a Worlds game
+- [ ] `worlds-final-city` (HAND, 13 answers): Name a city that hosted a Worlds final
+- [ ] `worlds-final-loser` (HAND, 14 answers): Name a team that LOST a Worlds final
+- [ ] `faker-worlds-champ` (HAND, 37 answers): Name a champion Faker played at Worlds
+- [ ] `worlds-pentakill` (HAND, 19 answers): Name a player who got a pentakill at Worlds
+- [ ] `msi-finalist` (HAND, 12 answers): Name a team that played in an MSI final
+- [ ] `c9-player` (LIST C9_PLAYERS, 54 answers): Name a Cloud9 League player, ever
 
-### MLB
-- [ ] `world-series-mvp` (70 answers): Name a World Series MVP
-- [ ] `cy-young` (90 answers): Name a Cy Young winner
-
-### Mario Kart
-- [ ] `mkwii-track` (32 answers): Name a Mario Kart Wii track
-- [ ] `mk-item` (54 answers): Name a Mario Kart item
-- [ ] `mk8-driver` (49 answers): Name a Mario Kart 8 Deluxe driver
-- [ ] `mk-cup` (27 answers): Name a Mario Kart cup
-
-### NBA
-- [ ] `nba-mvp` (37 answers): Name an NBA MVP
-- [ ] `nba-finals-mvp` (37 answers): Name an NBA Finals MVP
-- [ ] `canadian-nba` (72 answers): Name a Canadian who played in the NBA
-
-### NFL
-- [ ] `super-bowl-mvp` (50 answers): Name a Super Bowl MVP
-
-### NHL
-- [ ] `nhl-award` (29 answers): Name an NHL trophy or award
-- [ ] `hockey-penalty` (50 answers): Name a hockey penalty
-- [ ] `nhl-mascot` (50 answers): Name an NHL mascot
-- [ ] `hockey-gear` (30 answers): Name a piece of hockey gear
-- [ ] `nhl-gone-team` (20 answers): Name an NHL team that's gone
-- [ ] `ice-throw` (14 answers): Name something hockey fans throw on the ice
-- [ ] `stanley-cup-winner` (36 answers): Name a team that has won the Stanley Cup
-- [ ] `nhl-gm` (32 answers): Name a current NHL general manager
-- [ ] `calder-winner` (93 answers): Name a Calder Trophy winner
-- [ ] `norris-winner` (34 answers): Name a Norris Trophy winner
-- [ ] `nhl-500-goals` (50 answers): Name an NHL player with 500 career goals
-- [ ] `vezina-winner` (60 answers): Name a Vezina Trophy winner
-- [ ] `first-overall-pick` (64 answers): Name a #1 overall NHL draft pick
-- [ ] `goalie-goal` (19 answers): Name an NHL goalie who scored a goal
-- [ ] `nhl-1000-points` (104 answers): Name an NHL player with 1,000 career points
-- [ ] `nhl-arena` (85 answers): Name an NHL arena
-- [ ] `presidents-trophy` (19 answers): Name a team that won the Presidents' Trophy
-- [ ] `conn-smythe` (54 answers): Name a Conn Smythe Trophy winner
-- [ ] `hart-winner` (63 answers): Name a Hart Trophy winner
-- [ ] `ea-nhl-cover` (89 answers): Name a player on an EA NHL game cover
-- [ ] `nhl-moved-team` (12 answers): Name an NHL team that moved to a new city
-- [ ] `nhl-50-goals` (102 answers): Name an NHL player who scored 50 goals in a season
-
-### Ottawa
-- [ ] `ottawa-landmark` (58 answers): Name an Ottawa landmark or attraction
-- [ ] `o-train-station` (41 answers): Name an O-Train station
-- [ ] `beavertails-flavour` (14 answers): Name a BeaverTails flavour
-- [ ] `ottawa-sports-team` (36 answers): Name an Ottawa sports team, ever
+### Music
+- [ ] `canadian-musician` (LIST CANADIAN_MUSICIANS, 1768 answers): Name a Canadian singer or band
+- [ ] `tate-mcrae-song` (LIST TATE_MCRAE_SONGS, 76 answers): Name a Tate McRae song
 
 ### Overwatch
-- [ ] `ow-control-map` (11 answers): Name an Overwatch Control map
-- [ ] `ow-game-mode` (12 answers): Name an Overwatch game mode
-- [ ] `ow-ultimate` (62 answers): Name an Overwatch ultimate
-- [ ] `owl-team` (22 answers): Name an Overwatch League team
-- [ ] `ow-hero-country` (27 answers): Name a country an Overwatch hero is from
-- [ ] `ow-real-name` (50 answers): Name an Overwatch hero's real name
-
-### PlateUp!
-- [ ] `plateup-dish` (14 answers): Name a main dish in PlateUp!
-
-### Pokémon
-- [ ] `pokemon-type` (21 answers): Name a Pokémon type
-- [ ] `pokemon-starter` (31 answers): Name a starter Pokémon
-- [ ] `ash-kanto-pokemon` (14 answers): Name a Pokémon Ash owned in Kanto
-- [ ] `pokemon-region` (34 answers): Name a Pokémon region
-- [ ] `pokemon-professor` (58 answers): Name a Pokémon professor
-- [ ] `pokemon-game` (39 answers): Name a main-series Pokémon game
-
-### Rainbow Six Siege
-- [ ] `siege-map` (31 answers): Name a Rainbow Six Siege map
-- [ ] `siege-season` (44 answers): Name a Rainbow Six Siege season
-- [ ] `siege-op-country` (43 answers): Name a country a Siege operator is from
+- [ ] `overwatch-hero` (LIST OVERWATCH_HEROES, 55 answers): Name an Overwatch hero
+- [ ] `ow-control-map` (HAND, 11 answers): Name an Overwatch Control map
+- [ ] `ow-game-mode` (HAND, 12 answers): Name an Overwatch game mode
+- [ ] `ow-map` (LIST OVERWATCH_MAPS, 66 answers): Name an Overwatch map
+- [ ] `ow-ultimate` (HAND, 62 answers): Name an Overwatch ultimate
+- [ ] `owl-team` (HAND, 22 answers): Name an Overwatch League team
+- [ ] `ow-hero-country` (HAND, 27 answers): Name a country an Overwatch hero is from
+- [ ] `ow-real-name` (HAND, 50 answers): Name an Overwatch hero's real name
 
 ### Riot
-- [ ] `riot-game` (12 answers): Name a game made or published by Riot Games
-
-### Senators
-- [ ] `sens-captain` (11 answers): Name a Senators captain
-- [ ] `sens-coach-gm` (22 answers): Name a Senators head coach or GM
-- [ ] `sens-nickname` (12 answers): Name a Sens nickname from our chat
-- [ ] `sens-playoff-foe` (13 answers): Name a team the Sens played in the playoffs
-- [ ] `sens-first-rounder` (39 answers): Name a Senators first-round draft pick
-- [ ] `sens-30-goals` (13 answers): Name a Senator who scored 30 goals in a season
-- [ ] `sens-birth-country` (20 answers): Name a country a Senator was born in
-
-### Smash Bros
-- [ ] `smash-fighter` (90 answers): Name a Smash Ultimate fighter
-- [ ] `smash-item` (87 answers): Name a Smash Ultimate item
-- [ ] `smash-assist-trophy` (59 answers): Name a Smash Ultimate Assist Trophy
-- [ ] `smash-pokeball` (55 answers): Name a Pokémon that pops out of a Poké Ball in Smash Ultimate
-
-### Sports
-- [ ] `team-colour` (16 answers): Name a pro team with a colour in its name
-- [ ] `team-no-s` (11 answers): Name a team whose name doesn't end in S
+- [ ] `riot-game` (HAND, 12 answers): Name a game made or published by Riot Games
 
 ### StarCraft II
-- [ ] `sc2-unit` (66 answers): Name a StarCraft II multiplayer unit
+- [ ] `sc2-unit` (HAND, 66 answers): Name a StarCraft II multiplayer unit
 
 ### Streamers
-- [ ] `offlinetv-member` (20 answers): Name an OfflineTV member, ever
-
-### Swimming
-- [ ] `swim-event` (19 answers): Name an Olympic swimming event
-- [ ] `swim-stroke` (31 answers): Name a swimming stroke
+- [ ] `twitch-streamer` (LIST TWITCH_STREAMERS, 2729 answers): Name a Twitch streamer
+- [ ] `offlinetv-member` (HAND, 20 answers): Name an OfflineTV member, ever
 
 ### TFT
-- [ ] `tft-set` (26 answers): Name a Teamfight Tactics set
-- [ ] `tft-bf-sword-item` (11 answers): Name a TFT item made with a B.F. Sword
+- [ ] `tft-set` (HAND, 26 answers): Name a Teamfight Tactics set
+- [ ] `tft-bf-sword-item` (HAND, 11 answers): Name a TFT item made with a B.F. Sword
 
 ### TV
-- [ ] `office-character` (47 answers): Name a character from The Office (US)
-- [ ] `friends-character` (52 answers): Name a character from Friends
-- [ ] `spongebob-character` (33 answers): Name a SpongeBob SquarePants character
+- [ ] `tv-show` (LIST TV_SHOWS, 2996 answers): Name a TV show
+- [ ] `tv-cartoon` (LIST TV_CARTOONS, 827 answers): Name a cartoon or anime series
+- [ ] `tv-reality` (LIST TV_REALITY, 441 answers): Name a reality TV show
+- [ ] `tv-comedy` (LIST TV_COMEDY, 2196 answers): Name a comedy TV show
+- [ ] `tv-anime` (LIST TV_ANIME, 601 answers): Name an anime
+- [ ] `tv-netflix` (LIST TV_NETFLIX, 734 answers): Name a Netflix original series
+- [ ] `tv-hbo` (LIST TV_HBO, 166 answers): Name an HBO show
+- [ ] `office-character` (HAND, 47 answers): Name a character from The Office (US)
+- [ ] `friends-character` (HAND, 52 answers): Name a character from Friends
+- [ ] `spongebob-character` (HAND, 33 answers): Name a SpongeBob SquarePants character
+- [ ] `simpsons-character` (LIST SIMPSONS_CHARACTERS, 214 answers): Name a Simpsons character
+- [ ] `got-character` (LIST GOT_CHARACTERS, 894 answers): Name a Game of Thrones character
+- [ ] `breaking-bad-character` (LIST BREAKING_BAD_CHARACTERS, 197 answers): Name a Breaking Bad character
+- [ ] `stranger-things-character` (LIST STRANGER_THINGS_CHARACTERS, 217 answers): Name a Stranger Things character
+- [ ] `avatar-character` (LIST AVATAR_CHARACTERS, 230 answers): Name an Avatar: The Last Airbender character
+- [ ] `south-park-character` (LIST SOUTH_PARK_CHARACTERS, 2139 answers): Name a South Park character
+- [ ] `family-guy-character` (LIST FAMILY_GUY_CHARACTERS, 896 answers): Name a Family Guy character
+
+### Tech
+- [ ] `web-browser` (LIST WEB_BROWSERS, 143 answers): Name a web browser
+- [ ] `social-app` (LIST SOCIAL_APPS, 144 answers): Name a social media app
 
 ### Valorant
-- [ ] `valorant-agent` (33 answers): Name a Valorant agent
-- [ ] `valorant-map` (18 answers): Name a Valorant map
-- [ ] `valorant-gun` (20 answers): Name a Valorant gun
-- [ ] `valorant-ult` (30 answers): Name a Valorant agent's ultimate
-- [ ] `valorant-agent-country` (22 answers): Name a country a Valorant agent is from
+- [ ] `valorant-agent` (HAND, 33 answers): Name a Valorant agent
+- [ ] `valorant-map` (HAND, 18 answers): Name a Valorant map
+- [ ] `valorant-gun` (HAND, 20 answers): Name a Valorant gun
+- [ ] `valorant-ult` (HAND, 30 answers): Name a Valorant agent's ultimate
+- [ ] `valorant-agent-country` (HAND, 22 answers): Name a country a Valorant agent is from
+
+## Lane: gemini (117 prompts)
+
+### Apex Legends
+- [ ] `apex-legend` (HAND, 28 answers): Name an Apex Legends legend
+- [ ] `apex-map` (HAND, 34 answers): Name an Apex Legends map
+- [ ] `apex-gun` (HAND, 31 answers): Name an Apex Legends gun
+
+### Asian Food
+- [ ] `dim-sum` (HAND, 36 answers): Name a dim sum dish
+- [ ] `vietnamese-food` (HAND, 30 answers): Name a Vietnamese dish or drink
+- [ ] `thai-food` (HAND, 41 answers): Name a Thai dish or drink
+
+### Black Ops
+- [x] `bo1-gun` (LIST BO1_GUNS, 66 answers): Name a gun from Black Ops 1
+- [x] `bo2-gun` (LIST BO2_GUNS, 70 answers): Name a Black Ops 2 gun
+- [x] `bo1-perk` (LIST BO1_PERKS, 15 answers): Name a Black Ops 1 perk
+- [x] `bo1-killstreak` (LIST BO1_KILLSTREAKS, 15 answers): Name a Black Ops 1 killstreak
+- [x] `bo2-scorestreak` (LIST BO2_SCORESTREAKS, 22 answers): Name a Black Ops 2 scorestreak
+- [x] `bo1-map` (LIST BO1_MAPS, 26 answers): Name a Black Ops 1 map
+- [x] `bo2-map` (LIST BO2_MAPS, 31 answers): Name a Black Ops 2 map
+- [x] `bo-zombies-map` (LIST BO_ZOMBIES_MAPS, 61 answers): Name a Black Ops Zombies map
+- [x] `zombies-perk` (LIST ZOMBIES_PERKS, 33 answers): Name a Zombies perk
+- [x] `wonder-weapon` (LIST WONDER_WEAPONS, 95 answers): Name a Zombies Wonder Weapon
+
+### Christmas
+- [ ] `santa-reindeer` (HAND, 19 answers): Name one of Santa's reindeer
+
+### Cooking
+- [ ] `egg-cook` (HAND, 44 answers): Name a way to cook an egg
+- [ ] `spice-herb` (LIST SPICES_AND_HERBS, 240 answers): Name a spice or herb
+- [ ] `pasta-shape` (LIST PASTA_SHAPES, 182 answers): Name a type of pasta
+- [ ] `japanese-food` (LIST JAPANESE_DISHES, 238 answers): Name a Japanese food or drink
+- [ ] `korean-food` (LIST KOREAN_DISHES, 153 answers): Name a Korean food or drink
+- [ ] `kitchen-tool` (LIST KITCHEN_UTENSILS, 192 answers): Name a kitchen tool or utensil
+
+### D&D
+- [ ] `dnd-spell` (LIST DND_SPELLS, 3790 answers): Name a D&D spell
+- [ ] `dnd-monster` (LIST DND_MONSTERS, 3287 answers): Name a D&D monster
+- [ ] `dnd-class` (HAND, 14 answers): Name a D&D class
+- [ ] `dnd-sea-monster` (HAND, 23 answers): Name a D&D monster that lives in water
+- [ ] `dnd-condition` (HAND, 15 answers): Name a D&D condition
+- [ ] `dnd-damage-type` (HAND, 13 answers): Name a D&D damage type
+
+### Deadlock
+- [ ] `deadlock-hero` (LIST DEADLOCK_HEROES, 44 answers): Name a Deadlock hero
+
+### Decor
+- [ ] `wall-decor` (HAND, 54 answers): Name something people hang on a wall
+
+### Destiny 2
+- [ ] `destiny-raid` (HAND, 16 answers): Name a Destiny raid
+- [ ] `destiny-exotic` (LIST DESTINY_EXOTICS, 166 answers): Name a Destiny exotic weapon
+- [ ] `destiny-super` (HAND, 27 answers): Name a Destiny 2 Super
+- [ ] `destiny-subclass` (HAND, 24 answers): Name a Destiny subclass
+- [ ] `destiny-raid-boss` (HAND, 42 answers): Name a Destiny raid boss
+- [ ] `destiny-dungeon` (HAND, 11 answers): Name a Destiny 2 dungeon
+
+### Food
+- [ ] `wendys-menu` (HAND, 38 answers): Name something Wendy's sells (or sold)
+- [ ] `burger-chain` (HAND, 37 answers): Name a burger chain
+- [ ] `bbq-meat` (HAND, 26 answers): Name a BBQ meat or cut
+- [ ] `frosty-flavour` (HAND, 17 answers): Name a Frosty flavour
+- [ ] `cheese` (LIST CHEESES, 422 answers): Name a cheese
+- [ ] `cocktail` (LIST COCKTAILS, 252 answers): Name a cocktail
+- [ ] `bread` (LIST BREADS, 466 answers): Name a type of bread
+- [ ] `canadian-food` (HAND, 43 answers): Name a Canadian food
+- [ ] `pizza-topping` (HAND, 50 answers): Name a pizza topping
+
+### Games
+- [ ] `poker-hand` (HAND, 11 answers): Name a poker hand
+- [ ] `board-game` (LIST BOARD_GAMES, 789 answers): Name a board game
+- [ ] `game-console` (LIST CONSOLES, 255 answers): Name a video game console
+- [ ] `nintendo-game` (LIST NINTENDO_GAMES, 587 answers): Name a Nintendo game
+- [ ] `valve-game` (LIST VALVE_GAMES, 52 answers): Name a Valve game
+- [ ] `video-game` (LIST VIDEO_GAMES, 224476 answers): Name a video game
+- [ ] `cod-game` (HAND, 28 answers): Name a Call of Duty game
+- [ ] `zelda-game` (HAND, 28 answers): Name a Legend of Zelda game
+- [ ] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
+- [ ] `minecraft-mob` (LIST MINECRAFT_MOBS, 137 answers): Name a Minecraft mob
+- [ ] `halo-game` (HAND, 17 answers): Name a Halo game
+- [ ] `assassins-creed-game` (HAND, 25 answers): Name an Assassin's Creed game
+- [ ] `elder-scrolls-game` (HAND, 13 answers): Name an Elder Scrolls game
+- [ ] `chess-opening` (LIST CHESS_OPENINGS, 2133 answers): Name a chess opening
+- [ ] `game-rank` (HAND, 28 answers): Name a ranked tier in a game the boys play
+
+### Halo Reach
+- [ ] `reach-weapon` (HAND, 28 answers): Name a Halo Reach weapon
+- [ ] `reach-map` (HAND, 35 answers): Name a Halo Reach map
+- [ ] `reach-vehicle` (HAND, 18 answers): Name a vehicle you can drive in Halo Reach
+
+### Mario Kart
+- [ ] `mkwii-track` (HAND, 32 answers): Name a Mario Kart Wii track
+- [ ] `mk-item` (HAND, 54 answers): Name a Mario Kart item
+- [ ] `mk8-driver` (HAND, 49 answers): Name a Mario Kart 8 Deluxe driver
+- [ ] `mk-cup` (HAND, 27 answers): Name a Mario Kart cup
+
+### Myths
+- [ ] `greek-god` (LIST GREEK_GODS, 331 answers): Name a Greek god or goddess
+- [ ] `norse-god` (LIST NORSE_GODS, 61 answers): Name a Norse god or goddess
+
+### PlateUp!
+- [ ] `plateup-dish` (HAND, 14 answers): Name a main dish in PlateUp!
+
+### Pokémon
+- [ ] `pokemon-type` (HAND, 21 answers): Name a Pokémon type
+- [ ] `pokemon-starter` (HAND, 31 answers): Name a starter Pokémon
+- [ ] `pokemon-legendary` (LIST POKEMON_LEGENDARY, 94 answers): Name a Legendary Pokémon
+- [ ] `ash-kanto-pokemon` (HAND, 14 answers): Name a Pokémon Ash owned in Kanto
+- [ ] `pokemon-region` (HAND, 34 answers): Name a Pokémon region
+- [ ] `pokemon-any` (LIST POKEMON, 1024 answers): Name a Pokémon
+- [ ] `pokemon-gen1` (LIST POKEMON_GEN1, 150 answers): Name one of the first 151 Pokémon
+- [ ] `pokemon-fire` (LIST POKEMON_FIRE, 87 answers): Name a Fire-type Pokémon
+- [ ] `pokemon-water` (LIST POKEMON_WATER, 159 answers): Name a Water-type Pokémon
+- [ ] `pokemon-grass` (LIST POKEMON_GRASS, 130 answers): Name a Grass-type Pokémon
+- [ ] `pokemon-electric` (LIST POKEMON_ELECTRIC, 73 answers): Name an Electric-type Pokémon
+- [ ] `pokemon-psychic` (LIST POKEMON_PSYCHIC, 109 answers): Name a Psychic-type Pokémon
+- [ ] `pokemon-ghost` (LIST POKEMON_GHOST, 74 answers): Name a Ghost-type Pokémon
+- [ ] `pokemon-dragon` (LIST POKEMON_DRAGON, 75 answers): Name a Dragon-type Pokémon
+- [ ] `pokemon-bug` (LIST POKEMON_BUG, 92 answers): Name a Bug-type Pokémon
+- [ ] `pokemon-fairy` (LIST POKEMON_FAIRY, 70 answers): Name a Fairy-type Pokémon
+- [ ] `pokemon-steel` (LIST POKEMON_STEEL, 79 answers): Name a Steel-type Pokémon
+- [ ] `pokemon-ice` (LIST POKEMON_ICE, 58 answers): Name an Ice-type Pokémon
+- [ ] `pokemon-rock` (LIST POKEMON_ROCK, 78 answers): Name a Rock-type Pokémon
+- [ ] `pokemon-ground` (LIST POKEMON_GROUND, 77 answers): Name a Ground-type Pokémon
+- [ ] `pokemon-fighting` (LIST POKEMON_FIGHTING, 84 answers): Name a Fighting-type Pokémon
+- [ ] `pokemon-poison` (LIST POKEMON_POISON, 86 answers): Name a Poison-type Pokémon
+- [ ] `pokemon-dark` (LIST POKEMON_DARK, 82 answers): Name a Dark-type Pokémon
+- [ ] `pokemon-normal` (LIST POKEMON_NORMAL, 133 answers): Name a Normal-type Pokémon
+- [ ] `pokemon-flying` (LIST POKEMON_FLYING, 113 answers): Name a Flying-type Pokémon
+- [ ] `pokemon-gen2` (LIST POKEMON_GEN2, 100 answers): Name a Gen 2 Pokémon
+- [ ] `pokemon-gen3` (LIST POKEMON_GEN3, 135 answers): Name a Gen 3 Pokémon
+- [ ] `pokemon-gen4` (LIST POKEMON_GEN4, 107 answers): Name a Gen 4 Pokémon
+- [ ] `pokemon-move` (LIST POKEMON_MOVES, 902 answers): Name a Pokémon move
+- [ ] `pokemon-ability` (LIST POKEMON_ABILITIES, 314 answers): Name a Pokémon ability
+- [ ] `poke-ball` (LIST POKE_BALLS, 37 answers): Name a type of Poké Ball
+- [ ] `pokemon-professor` (HAND, 58 answers): Name a Pokémon professor
+- [ ] `pokemon-gen5` (LIST POKEMON_GEN5, 156 answers): Name a Gen 5 Pokémon
+- [ ] `pokemon-gen6` (LIST POKEMON_GEN6, 72 answers): Name a Gen 6 Pokémon
+- [ ] `pokemon-gen7` (LIST POKEMON_GEN7, 88 answers): Name a Gen 7 Pokémon
+- [ ] `pokemon-gen8` (LIST POKEMON_GEN8, 96 answers): Name a Gen 8 Pokémon
+- [ ] `pokemon-gen9` (LIST POKEMON_GEN9, 120 answers): Name a Gen 9 Pokémon
+- [ ] `pokemon-game` (HAND, 39 answers): Name a main-series Pokémon game
+
+### Rainbow Six Siege
+- [ ] `siege-map` (HAND, 31 answers): Name a Rainbow Six Siege map
+- [ ] `siege-operator` (LIST SIEGE_OPERATORS, 79 answers): Name a Rainbow Six Siege operator
+- [ ] `siege-season` (HAND, 44 answers): Name a Rainbow Six Siege season
+- [ ] `siege-op-country` (HAND, 43 answers): Name a country a Siege operator is from
+
+### Smash Bros
+- [ ] `smash-fighter` (HAND, 90 answers): Name a Smash Ultimate fighter
+- [ ] `smash-item` (HAND, 87 answers): Name a Smash Ultimate item
+- [ ] `smash-assist-trophy` (HAND, 59 answers): Name a Smash Ultimate Assist Trophy
+- [ ] `smash-pokeball` (HAND, 55 answers): Name a Pokémon that pops out of a Poké Ball in Smash Ultimate
+
+## Lane: claude (164 prompts)
+
+### BABYMONSTER
+- [ ] `babymonster-member` (HAND, 6 answers): Name a BABYMONSTER member who isn't Asa
+- [ ] `babymonster-song` (HAND, 26 answers): Name a BABYMONSTER song
+
+### Blue Jays
+- [ ] `jays-player` (LIST BLUE_JAYS_PLAYERS, 1003 answers): Name a Toronto Blue Jays player (any era)
+- [ ] `jays-playoff-foe` (HAND, 13 answers): Name a team the Jays played in the playoffs
+- [ ] `jays-30-homers` (HAND, 27 answers): Name a Blue Jay who hit 30 home runs in a season
+
+### Canada
+- [ ] `canada-pm` (LIST CANADA_PMS, 24 answers): Name a Canadian prime minister
+
+### F1
+- [ ] `f1-winner` (LIST F1_GP_WINNERS, 14 answers): Name an F1 driver who won a race since 2019
+- [ ] `f1-team` (LIST F1_CONSTRUCTORS, 17 answers): Name an F1 team since 2019
+- [ ] `f1-circuit` (LIST F1_CIRCUITS, 33 answers): Name a track F1 has raced on since 2019
+- [ ] `f1-flag` (HAND, 13 answers): Name a flag in F1
+- [ ] `f1-tyre` (HAND, 12 answers): Name an F1 tyre
+- [ ] `f1-driver` (LIST F1_DRIVERS, 42 answers): Name an F1 driver since 2019
+- [ ] `f1-pole` (HAND, 15 answers): Name an F1 driver who took pole since 2019
+- [ ] `f1-grand-prix` (HAND, 37 answers): Name an F1 Grand Prix since 2019
+- [ ] `f1-driver-country` (HAND, 21 answers): Name a country an F1 driver is from
+- [ ] `f1-team-principal` (HAND, 28 answers): Name an F1 team principal since 2019
+
+### Friend Group
+- [ ] `group-games` (HAND, 12 answers): Name a game the group has played together
+- [ ] `game-night-round` (HAND, 9 answers): Name a round from our game show nights
+- [ ] `wheel-of-fun` (HAND, 7 answers): Name a Wheel of Fun punishment
+- [ ] `raid-late-excuse` (HAND, 19 answers): Name an excuse for being late to raid night
+- [ ] `matt-catchphrase` (HAND, 13 answers): Name something you always type on Discord
+- [ ] `alex-catchphrase` (HAND, 20 answers): Name something Alex always says
+- [ ] `discord-emote` (HAND, 40 answers): Name an emote from our Discord
+- [ ] `fantasy-baseball-team` (HAND, 8 answers): Name a team from our 2023 fantasy baseball league
+- [ ] `matt-main` (HAND, 18 answers): Name a character the boys caught you maining
+- [ ] `matt-roast` (HAND, 14 answers): Name something the boys roast you for
+- [ ] `group-restaurant` (HAND, 31 answers): Name a restaurant from our Discord
+- [ ] `group-copypasta` (HAND, 8 answers): Name a copypasta from our Discord
+- [ ] `f1-nickname` (HAND, 8 answers): Name a nickname the boys gave an F1 driver
+- [ ] `alex-banned` (HAND, 12 answers): Name something Alex has banned
+- [ ] `its-over` (HAND, 11 answers): It's ___over! Name one of the boys' doom words
+- [ ] `hockey-roast-name` (HAND, 12 answers): Name a hockey guy the boys gave a roast name
+- [ ] `dead-game` (HAND, 10 answers): Name a game the boys called a "dead game"
+- [ ] `big-smoke-order` (HAND, 7 answers): Name something in Big Smoke's order
+- [ ] `drinking-game` (HAND, 16 answers): Name a rule from the boys' drinking games
+- [ ] `apex-club` (HAND, 11 answers): Name an Apex club name the boys pitched
+- [ ] `alex-cat-name` (HAND, 12 answers): Alex got a cat. Name a name the boys pitched for her
+- [ ] `merry-christmas` (HAND, 10 answers): How do the boys say Merry Christmas?
+- [ ] `alex-title` (HAND, 7 answers): Name a title Alex gave himself
+- [ ] `paolo-nickname` (HAND, 7 answers): Name a nickname for Paolo
+- [ ] `josh-nickname` (HAND, 8 answers): Name something the boys call Josh
+- [ ] `group-energy-drink` (HAND, 10 answers): Name an energy drink from our Discord
+- [ ] `send-him-away` (HAND, 10 answers): Where do the boys send a bad player?
+- [ ] `fight-tier-list` (HAND, 11 answers): Alex ranked the boys by who'd win a fight. Name someone on his list
+- [ ] `halifax-moment` (HAND, 31 answers): Name a moment from the Halifax trip
+- [ ] `discord-name` (HAND, 29 answers): Name a Discord name from Lijiang Tower
+- [ ] `bingo-2025` (HAND, 25 answers): Name a square on the boys' 2025 bingo card
+- [ ] `discord-channel` (HAND, 24 answers): Name a channel in our Discord
+- [ ] `discord-bot` (HAND, 21 answers): Name a bot from our Discord
+- [ ] `berke-roast` (HAND, 11 answers): Name something the boys roast Berke for
+- [ ] `hockey-insider` (HAND, 14 answers): Name a hockey reporter the boys quote in the chat
+
+### K-pop
+- [ ] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
+- [ ] `katseye-meovv-member` (HAND, 11 answers): Name a KATSEYE or MEOVV member
+- [ ] `kpop-girl-group` (LIST KPOP_GIRL_GROUPS, 248 answers): Name a K-pop girl group
+- [ ] `yg-artist` (HAND, 66 answers): Name a YG Entertainment artist
+- [ ] `twice-single` (HAND, 53 answers): Name a TWICE single
+- [ ] `kpop-idol` (LIST KPOP_IDOLS, 816 answers): Name a K-pop girl group member
+
+### MLB
+- [ ] `mlb-team` (LIST MLB_TEAMS, 30 answers): Name an MLB team
+- [ ] `world-series-mvp` (HAND, 70 answers): Name a World Series MVP
+- [ ] `cy-young` (HAND, 90 answers): Name a Cy Young winner
+
+### NBA
+- [ ] `nba-team` (LIST NBA_TEAMS, 31 answers): Name an NBA team
+- [ ] `nba-player` (LIST NBA_PLAYERS, 4223 answers): Name an NBA player, ever
+- [ ] `raptors-player` (LIST RAPTORS_PLAYERS, 308 answers): Name a Toronto Raptors player, ever
+- [ ] `nba-mvp` (HAND, 37 answers): Name an NBA MVP
+- [ ] `nba-finals-mvp` (HAND, 37 answers): Name an NBA Finals MVP
+- [ ] `canadian-nba` (HAND, 72 answers): Name a Canadian who played in the NBA
+
+### NFL
+- [ ] `nfl-team` (LIST NFL_TEAMS, 32 answers): Name an NFL team
+- [ ] `nfl-qb` (LIST NFL_QUARTERBACKS, 1424 answers): Name an NFL quarterback, ever
+- [ ] `super-bowl-mvp` (HAND, 50 answers): Name a Super Bowl MVP
+
+### NHL
+- [ ] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
+- [ ] `nhl-award` (HAND, 29 answers): Name an NHL trophy or award
+- [ ] `hockey-penalty` (HAND, 50 answers): Name a hockey penalty
+- [ ] `hockey-slang` (LIST HOCKEY_TERMS, 239 answers): Name a piece of hockey slang
+- [ ] `nhl-mascot` (HAND, 50 answers): Name an NHL mascot
+- [ ] `hockey-gear` (HAND, 30 answers): Name a piece of hockey gear
+- [ ] `nhl-gone-team` (HAND, 20 answers): Name an NHL team that's gone
+- [ ] `leafs-player` (LIST LEAFS_PLAYERS, 1110 answers): Name a Toronto Maple Leafs player, ever
+- [ ] `nhl-goalie` (LIST NHL_GOALIES, 902 answers): Name an NHL goalie, ever
+- [ ] `nhl-player-ever` (LIST NHL_PLAYERS, 8772 answers): Name an NHL player, ever
+- [ ] `canadiens-player` (LIST CANADIENS_PLAYERS, 952 answers): Name a Montreal Canadiens player, ever
+- [ ] `oilers-player` (LIST OILERS_PLAYERS, 650 answers): Name an Edmonton Oilers player, ever
+- [ ] `canucks-player` (LIST CANUCKS_PLAYERS, 721 answers): Name a Vancouver Canucks player, ever
+- [ ] `flames-player` (LIST FLAMES_PLAYERS, 691 answers): Name a Calgary Flames player, ever
+- [ ] `bruins-player` (LIST BRUINS_PLAYERS, 1097 answers): Name a Boston Bruins player, ever
+- [ ] `penguins-player` (LIST PENGUINS_PLAYERS, 825 answers): Name a Pittsburgh Penguins player, ever
+- [ ] `rangers-player` (LIST RANGERS_PLAYERS, 1162 answers): Name a New York Rangers player, ever
+- [ ] `blackhawks-player` (LIST BLACKHAWKS_PLAYERS, 1051 answers): Name a Chicago Blackhawks player, ever
+- [ ] `red-wings-player` (LIST RED_WINGS_PLAYERS, 1028 answers): Name a Detroit Red Wings player, ever
+- [ ] `jets-player` (LIST JETS_PLAYERS, 600 answers): Name a Winnipeg Jets player, ever
+- [ ] `capitals-player` (LIST CAPITALS_PLAYERS, 628 answers): Name a Washington Capitals player, ever
+- [ ] `flyers-player` (LIST FLYERS_PLAYERS, 719 answers): Name a Philadelphia Flyers player, ever
+- [ ] `avalanche-player` (LIST AVALANCHE_PLAYERS, 656 answers): Name a Colorado Avalanche or Quebec Nordiques player
+- [ ] `lightning-player` (LIST LIGHTNING_PLAYERS, 486 answers): Name a Tampa Bay Lightning player, ever
+- [ ] `golden-knights-player` (LIST GOLDEN_KNIGHTS_PLAYERS, 123 answers): Name a Vegas Golden Knights player, ever
+- [ ] `sabres-player` (LIST SABRES_PLAYERS, 595 answers): Name a Buffalo Sabres player, ever
+- [ ] `kings-player` (LIST KINGS_PLAYERS, 729 answers): Name a Los Angeles Kings player, ever
+- [ ] `islanders-player` (LIST ISLANDERS_PLAYERS, 622 answers): Name a New York Islanders player, ever
+- [ ] `devils-player` (LIST DEVILS_PLAYERS, 661 answers): Name a New Jersey Devils player, ever
+- [ ] `hurricanes-player` (LIST HURRICANES_PLAYERS, 608 answers): Name a Carolina Hurricanes or Hartford Whalers player
+- [ ] `stars-player` (LIST STARS_PLAYERS, 732 answers): Name a Dallas Stars or Minnesota North Stars player
+- [ ] `blues-player` (LIST BLUES_PLAYERS, 744 answers): Name a St. Louis Blues player, ever
+- [ ] `panthers-player` (LIST PANTHERS_PLAYERS, 492 answers): Name a Florida Panthers player, ever
+- [ ] `sharks-player` (LIST SHARKS_PLAYERS, 475 answers): Name a San Jose Sharks player, ever
+- [ ] `ducks-player` (LIST DUCKS_PLAYERS, 485 answers): Name an Anaheim Ducks player, ever
+- [ ] `predators-player` (LIST PREDATORS_PLAYERS, 385 answers): Name a Nashville Predators player, ever
+- [ ] `wild-player` (LIST WILD_PLAYERS, 347 answers): Name a Minnesota Wild player, ever
+- [ ] `kraken-player` (LIST KRAKEN_PLAYERS, 83 answers): Name a Seattle Kraken player, ever
+- [ ] `ice-throw` (HAND, 14 answers): Name something hockey fans throw on the ice
+- [ ] `stanley-cup-winner` (HAND, 36 answers): Name a team that has won the Stanley Cup
+- [ ] `nhl-gm` (HAND, 32 answers): Name a current NHL general manager
+- [ ] `ottawa-born-nhl` (LIST OTTAWA_BORN_NHL, 194 answers): Name an NHL player born in Ottawa
+- [ ] `calder-winner` (HAND, 93 answers): Name a Calder Trophy winner
+- [ ] `norris-winner` (HAND, 34 answers): Name a Norris Trophy winner
+- [ ] `nhl-500-goals` (HAND, 50 answers): Name an NHL player with 500 career goals
+- [ ] `vezina-winner` (HAND, 60 answers): Name a Vezina Trophy winner
+- [ ] `first-overall-pick` (HAND, 64 answers): Name a #1 overall NHL draft pick
+- [ ] `goalie-goal` (HAND, 19 answers): Name an NHL goalie who scored a goal
+- [ ] `nhl-1000-points` (HAND, 104 answers): Name an NHL player with 1,000 career points
+- [ ] `nhl-arena` (HAND, 85 answers): Name an NHL arena
+- [ ] `presidents-trophy` (HAND, 19 answers): Name a team that won the Presidents' Trophy
+- [ ] `conn-smythe` (HAND, 54 answers): Name a Conn Smythe Trophy winner
+- [ ] `hart-winner` (HAND, 63 answers): Name a Hart Trophy winner
+- [ ] `ea-nhl-cover` (HAND, 89 answers): Name a player on an EA NHL game cover
+- [ ] `nhl-moved-team` (HAND, 12 answers): Name an NHL team that moved to a new city
+- [ ] `nhl-50-goals` (HAND, 102 answers): Name an NHL player who scored 50 goals in a season
+- [ ] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
+
+### Ottawa
+- [ ] `ottawa-neighbourhood` (LIST OTTAWA_NEIGHBOURHOODS, 300 answers): Name an Ottawa neighbourhood
+- [ ] `ottawa-landmark` (HAND, 58 answers): Name an Ottawa landmark or attraction
+- [ ] `o-train-station` (HAND, 41 answers): Name an O-Train station
+- [ ] `beavertails-flavour` (HAND, 14 answers): Name a BeaverTails flavour
+- [ ] `ottawa-sports-team` (HAND, 36 answers): Name an Ottawa sports team, ever
+
+### Our Campaign
+- [ ] `dnd-time-spell` (HAND, 12 answers): Name a D&D spell that messes with time
+- [ ] `infinity-blade` (HAND, 17 answers): Name something from the Infinity Blade games
+- [ ] `campaign-party` (HAND, 6 answers): Name a member of our D&D party
+- [ ] `garrick-spell` (HAND, 6 answers): Name a spell Garrick has cast
+- [ ] `campaign-npc` (HAND, 31 answers): Name an NPC from our D&D campaign
+- [ ] `campaign-running-joke` (HAND, 9 answers): Name a running joke from our D&D campaign
+- [ ] `matt-dm-item` (HAND, 23 answers): Name a magic item from Matt's D&D campaign
+- [ ] `matt-meme-shop` (HAND, 17 answers): Name an item from your Halloween D&D shop
+- [ ] `alex-tavern-menu` (HAND, 40 answers): Name something on the menu at Alex's D&D tavern
+- [ ] `campaign-character-any` (HAND, 20 answers): Name a D&D character from any of our campaigns
+- [ ] `campaign-place` (HAND, 19 answers): Name a place from our D&D campaign
+- [ ] `campaign-creature` (HAND, 17 answers): Name a monster from our D&D campaign
+- [ ] `campaign-item` (HAND, 14 answers): Name an item from our D&D campaign
+- [ ] `campaign-faction` (HAND, 9 answers): Name a faction from our D&D campaign
+
+### Senators
+- [ ] `sens-player` (LIST SENATORS_PLAYERS, 484 answers): Name an Ottawa Senators player (1992 to now)
+- [ ] `sens-captain` (HAND, 11 answers): Name a Senators captain
+- [ ] `sens-coach-gm` (HAND, 22 answers): Name a Senators head coach or GM
+- [ ] `sens-nickname` (HAND, 12 answers): Name a Sens nickname from our chat
+- [ ] `sens-playoff-foe` (HAND, 13 answers): Name a team the Sens played in the playoffs
+- [ ] `sens-goalie` (LIST SENATORS_GOALIES, 53 answers): Name a Senators goalie, ever
+- [ ] `sens-first-rounder` (HAND, 39 answers): Name a Senators first-round draft pick
+- [ ] `sens-30-goals` (HAND, 13 answers): Name a Senator who scored 30 goals in a season
+- [ ] `sens-birth-country` (HAND, 20 answers): Name a country a Senator was born in
+
+### Sports
+- [ ] `team-colour` (HAND, 16 answers): Name a pro team with a colour in its name
+- [ ] `team-no-s` (HAND, 11 answers): Name a team whose name doesn't end in S
+
+### Superheroes
+- [ ] `marvel-character` (LIST MARVEL_CHARACTERS, 550 answers): Name a Marvel character
+- [ ] `dc-character` (LIST DC_CHARACTERS, 368 answers): Name a DC character
+
+### Swimming
+- [ ] `swim-event` (HAND, 19 answers): Name an Olympic swimming event
+- [ ] `famous-swimmer` (LIST SWIMMERS, 7774 answers): Name a competitive swimmer
+- [ ] `swim-stroke` (HAND, 31 answers): Name a swimming stroke
+
+### aespa
+- [ ] `aespa-song` (LIST AESPA_SONGS, 91 answers): Name an aespa song
