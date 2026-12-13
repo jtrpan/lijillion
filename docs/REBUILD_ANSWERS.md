@@ -342,7 +342,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `canada-pm` (LIST CANADA_PMS, 24 answers): Name a Canadian prime minister
 
 ### F1
-- [ ] `f1-winner` (LIST F1_GP_WINNERS, 14 answers): Name an F1 driver who won a race since 2019
+- [x] `f1-winner` (LIST F1_GP_WINNERS, 14 answers): Name an F1 driver who won a race since 2019
 - [ ] `f1-team` (LIST F1_CONSTRUCTORS, 17 answers): Name an F1 team since 2019
 - [ ] `f1-circuit` (LIST F1_CIRCUITS, 33 answers): Name a track F1 has raced on since 2019
 - [ ] `f1-flag` (HAND, 13 answers): Name a flag in F1
