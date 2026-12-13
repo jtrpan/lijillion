@@ -7447,5 +7447,30 @@
       "Blink",
       "Jump Pack"
     ]
+  },
+  "vezina-winner": {
+    "accept": [
+      "carey price",
+      "brodeur",
+      "patrick roy",
+      "ullmark",
+      "hasek",
+      "lundqvist",
+      "fleury",
+      "vasilevskiy",
+      "hellebuyck",
+      "shesterkin",
+      "jim carey",
+      "gary smith",
+      "ken dryden",
+      "tim thomas"
+    ],
+    "reject": [
+      "Craig Anderson",
+      "Georges Vezina",
+      "Matt Murray",
+      "Ben Bishop",
+      "Robin Lehner"
+    ]
   }
 }
