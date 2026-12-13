@@ -17,6 +17,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 - **Not completed in Music:** `canadian-musician` / `CANADIAN_MUSICIANS` was refetched from Wikidata at its existing 5-sitelink cutoff (1,764 entries; 20 representative names accepted). That cutoff violates the rebuild completeness rule. I tried removing it, but the full Wikidata query timed out through all retries; the generated list remains the last successful 5+ sitelink result and the prompt is not marked complete. A complete musician database/source is still needed.
 - **Overwatch — `overwatch-hero`, `ow-map`:** Rebuilt the hero list from Riot/Overwatch game data and maps from the OverFast API plus Overwatch Wiki map category. Judged 20 entries from each list; `npm test` passes (17/17).
 - **TV — `tv-show`, `tv-cartoon`, `tv-reality`, `tv-comedy`, `tv-anime`, `tv-netflix`, `tv-hbo`:** Rebuilt all seven generated lists from IMDb title datasets and the existing Wikidata/IMDb filters for subcategories. Checked 140 names through their prompts; `npm test` passes (17/17).
+- **TV characters — `simpsons-character`, `got-character`, `breaking-bad-character`, `stranger-things-character`, `avatar-character`, `south-park-character`, `family-guy-character`:** Rebuilt the two Wikidata character lists and five fan-wiki category lists. 140 entries passed live prompt judging. The Simpsons refresh exposed the canonical spelling “Jasper Beardsley”; corrected its list alias, then `npm test` passed (17/17).
+- **Still open in TV characters:** `office-character`, `friends-character`, and `spongebob-character` are still hand-only. Their full cast datasets have not yet been connected to a complete source, so no additional names were guessed.
 
 ## Gemini lane (Antigravity)
 

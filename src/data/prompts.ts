@@ -10462,7 +10462,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata (from The Simpsons), plus a few it misses.",
     sources: ["Wikidata (query.wikidata.org): Simpsons characters, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "SIMPSONS_CHARACTERS",
-    listAliases: { "Patty": "Patty Bouvier", "Gil": "Gil Gunderson", "Jasper": "Jasper Beardly", "Ms. Hoover": "Elizabeth Hoover", "Miss Hoover": "Elizabeth Hoover", "Bob": "Sideshow Bob", "Ralph": "Ralph Wiggum", "Skinner": "Principal Skinner", "Willie": "Groundskeeper Willie" },
+    listAliases: { "Patty": "Patty Bouvier", "Gil": "Gil Gunderson", "Jasper": "Jasper Beardsley", "Ms. Hoover": "Elizabeth Hoover", "Miss Hoover": "Elizabeth Hoover", "Bob": "Sideshow Bob", "Ralph": "Ralph Wiggum", "Skinner": "Principal Skinner", "Willie": "Groundskeeper Willie" },
     answers: [
       { text: "Homer Simpson", aliases: ["Homer"], tier: "plankton", points: 10 },
       { text: "Bart Simpson", aliases: ["Bart"], tier: "plankton", points: 10 },

@@ -151,13 +151,13 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `office-character` (HAND, 47 answers): Name a character from The Office (US)
 - [ ] `friends-character` (HAND, 52 answers): Name a character from Friends
 - [ ] `spongebob-character` (HAND, 33 answers): Name a SpongeBob SquarePants character
-- [ ] `simpsons-character` (LIST SIMPSONS_CHARACTERS, 214 answers): Name a Simpsons character
-- [ ] `got-character` (LIST GOT_CHARACTERS, 894 answers): Name a Game of Thrones character
-- [ ] `breaking-bad-character` (LIST BREAKING_BAD_CHARACTERS, 197 answers): Name a Breaking Bad character
-- [ ] `stranger-things-character` (LIST STRANGER_THINGS_CHARACTERS, 217 answers): Name a Stranger Things character
-- [ ] `avatar-character` (LIST AVATAR_CHARACTERS, 230 answers): Name an Avatar: The Last Airbender character
-- [ ] `south-park-character` (LIST SOUTH_PARK_CHARACTERS, 2139 answers): Name a South Park character
-- [ ] `family-guy-character` (LIST FAMILY_GUY_CHARACTERS, 896 answers): Name a Family Guy character
+- [x] `simpsons-character` (LIST SIMPSONS_CHARACTERS, 214 answers): Name a Simpsons character
+- [x] `got-character` (LIST GOT_CHARACTERS, 894 answers): Name a Game of Thrones character
+- [x] `breaking-bad-character` (LIST BREAKING_BAD_CHARACTERS, 197 answers): Name a Breaking Bad character
+- [x] `stranger-things-character` (LIST STRANGER_THINGS_CHARACTERS, 217 answers): Name a Stranger Things character
+- [x] `avatar-character` (LIST AVATAR_CHARACTERS, 230 answers): Name an Avatar: The Last Airbender character
+- [x] `south-park-character` (LIST SOUTH_PARK_CHARACTERS, 2139 answers): Name a South Park character
+- [x] `family-guy-character` (LIST FAMILY_GUY_CHARACTERS, 896 answers): Name a Family Guy character
 
 ### Tech
 - [ ] `web-browser` (LIST WEB_BROWSERS, 143 answers): Name a web browser
