@@ -2,6 +2,10 @@
 
 One section per tool/session: what was rebuilt (prompt ids, sources) and anything that could not be sourced.
 
+## Codex lane continuation — 2026-12-13
+
+- **Blizzard — `blizzard-game` / `BLIZZARD_GAMES`:** Fetched the complete Wikipedia list page, extracted all 23 game title fields, then included linked expansion titles and remasters mentioned in the fetched game notes, for 50 generated names. This extends the prompt’s hand-ranked game head with sourced expansions and remastered releases. All 50 source names passed live judging; `npm test` passes (17/17).
+
 ## Codex lane — 2026-12-13
 
 - **AI — `ai-term` / `AI_TERMS`:** Refetched the full “Glossary of artificial intelligence” wikitext through the existing source in `scripts/sources/core.mjs` and rebuilt the generated list (471 source names across 15 schooler, 53 rare, and 403 deep-cut entries; aliases are empty). 25 representative AI/ML terms were judged against the live prompt and accepted. `npm test` passes (17/17).

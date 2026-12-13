@@ -1977,6 +1977,9 @@ export const PROMPTS: Prompt[] = [
     id: "blizzard-game",
     category: "Blizzard",
     prompt: "Name a Blizzard game",
+    sources: ["List of Blizzard Entertainment games: all Silicon & Synapse, Blizzard, ports, and canceled-game tables"],
+    alsoValid: "BLIZZARD_GAMES",
+    headByHand: true,
     hint: "Expansions and remasters count.",
     answers: [
       { text: "The Burning Crusade", aliases: ["Burning Crusade", "TBC"], tier: "rare", points: 60 },

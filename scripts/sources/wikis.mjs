@@ -1,6 +1,6 @@
 // Characters and mobs from each show's or game's own fan wiki (category members, one level of subcategories): the
 // complete cast, which a hand list can't be. All Bar Down; the famous head is hand-tiered in prompts.ts, which wins.
-import { api, flat, isCommonWord, noParen, wikitext } from "../lib.mjs";
+import { api, clean, flat, isCommonWord, noParen, wikitext } from "../lib.mjs";
 
 async function members(host, cats, depth, seen = new Set()) {
   const pages = new Set();
@@ -38,6 +38,21 @@ export const castOf = (...wikis) => async () => {
 };
 
 export default {
+  async BLIZZARD_GAMES() {
+    const page = await wikitext("List of Blizzard Entertainment games");
+    const names = new Set([...page.matchAll(/^\|\s*title\s*=\s*(.+?)\s*$/gim)]
+      .map((m) => clean(m[1]).replace(/<[^>]*>/g, "").trim()).filter(Boolean));
+    // Blizzard expansions are enumerated in prose on the fetched list page, outside its main title fields.
+    for (const line of page.split("\n")) if (/expansion pack/i.test(line))
+      for (const [, target, display] of line.matchAll(/''\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]''/g)) names.add(clean(display ?? target));
+    // Collect remaster/collection titles as well; they often appear only in the game's notes.
+    for (const line of page.split("\n")) if (/remastered version|remastered versions|StarCraft: Remastered/i.test(line))
+      for (const [, target, display, plain] of line.matchAll(/''(?:\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]|([^']+))''/g))
+        names.add(clean(display ?? target ?? plain));
+    return { source: "Wikipedia: List of Blizzard Entertainment games (all Silicon & Synapse, Blizzard, ports, and canceled-game tables)",
+      method: "Fetched every title field plus italicized linked expansion titles from all game records; hand answers in prompts.ts tier the head and provide aliases.",
+      tiers: { "deep-cut": [...names] } };
+  },
   async SC2_UNITS() {
     const host = "https://starcraft.fandom.com";
     const page = await wikitext("List of StarCraft II units", host);
