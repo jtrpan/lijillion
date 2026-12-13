@@ -7862,5 +7862,42 @@
       "Roberto Alomar",
       "Jose Bautista"
     ]
+  },
+  "cy-young": {
+    "accept": [
+      "kershaw",
+      "clemens",
+      "verlander",
+      "halladay",
+      "doc halladay",
+      "pedro",
+      "maddux",
+      "randy johnson",
+      "scherzer",
+      "degrom",
+      "koufax",
+      "gerrit cole",
+      "skenes",
+      "skubal",
+      "robbie ray",
+      "pat hentgen",
+      "ra dickey",
+      "fergie jenkins",
+      "eric gagne",
+      "gagne",
+      "king felix",
+      "cliff lee",
+      "chris sale",
+      "blake snell"
+    ],
+    "reject": [
+      "Kevin Gausman",
+      "Marcus Stroman",
+      "Shohei Ohtani",
+      "Cy Young",
+      "Jose Berrios",
+      "Mariano Rivera",
+      "Nolan Ryan"
+    ]
   }
 }
