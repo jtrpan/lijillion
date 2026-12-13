@@ -9931,7 +9931,7 @@ export const PROMPTS: Prompt[] = [
     category: "Games",
     prompt: "Name a Valve game",
     hint: "Any game Valve made or published.",
-    sources: ["Wikidata (query.wikidata.org): games developed or published by Valve, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): games developed or published by Valve, ranked by sitelinks, retrieved 2026-12-13"],
     alsoValid: "VALVE_GAMES",
     listAliases: {"CS:GO":"Counter-Strike: Global Offensive","CSGO":"Counter-Strike: Global Offensive","CS2":"Counter-Strike 2"},
     answers: [

@@ -1,11 +1,11 @@
 {
  "name": "VALVE_GAMES",
- "source": "Wikidata (query.wikidata.org): 50 video games developed or published by Valve (Q193559), ranked by sitelinks",
- "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 65%, Bar Down after. Score at the cuts: 72 / 34 / 13. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
- "query": "SELECT ?item ?l ?n ?alt WHERE {\n  ?item wdt:P31 wd:Q7889. { ?item wdt:P178 wd:Q193559 } UNION { ?item wdt:P123 wd:Q193559 }\n  ?item wikibase:sitelinks ?n. FILTER(?n >= 3)\n  OPTIONAL { ?item rdfs:label ?own. FILTER(LANG(?own) = \"en\") }\n  OPTIONAL { ?item rdfs:label ?mul. FILTER(LANG(?mul) = \"mul\") }\n  BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))\n  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (\"en\", \"mul\")) }\n}",
+ "source": "Wikidata (query.wikidata.org): 54 video games developed or published by Valve (Q193559), ranked by sitelinks",
+ "retrieved": "2026-12-13",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 30%, Snipe to 65%, Bar Down after. Score at the cuts: 72 / 34 / 12. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "query": "SELECT ?item ?l ?n ?alt ?d ?t WHERE {\n  ?item wdt:P31 wd:Q7889. { ?item wdt:P178 wd:Q193559 } UNION { ?item wdt:P123 wd:Q193559 }\n  ?item wikibase:sitelinks ?n. FILTER(?n >= 1)\n  OPTIONAL { ?item rdfs:label ?own. FILTER(LANG(?own) = \"en\") }\n  OPTIONAL { ?item rdfs:label ?mul. FILTER(LANG(?mul) = \"mul\") }\n  BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))\n  OPTIONAL { ?item schema:description ?d. FILTER(LANG(?d) = \"en\") }\n  OPTIONAL { ?art schema:about ?item; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?t }\n  OPTIONAL { ?item skos:altLabel ?alt. FILTER(LANG(?alt) IN (\"en\", \"mul\")) }\n}",
  "fetched": [
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fl%20%3Fn%20%3Falt%20WHERE%20%7B%0A%20%20%3Fitem%20wdt%3AP31%20wd%3AQ7889.%20%7B%20%3Fitem%20wdt%3AP178%20wd%3AQ193559%20%7D%20UNION%20%7B%20%3Fitem%20wdt%3AP123%20wd%3AQ193559%20%7D%0A%20%20%3Fitem%20wikibase%3Asitelinks%20%3Fn.%20FILTER(%3Fn%20%3E%3D%203)%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fown.%20FILTER(LANG(%3Fown)%20%3D%20%22en%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fmul.%20FILTER(LANG(%3Fmul)%20%3D%20%22mul%22)%20%7D%0A%20%20BIND(COALESCE(%3Fown%2C%20%3Fmul)%20AS%20%3Fl)%20FILTER(BOUND(%3Fl))%0A%20%20OPTIONAL%20%7B%20%3Fitem%20skos%3AaltLabel%20%3Falt.%20FILTER(LANG(%3Falt)%20IN%20(%22en%22%2C%20%22mul%22))%20%7D%0A%7D"
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fitem%20%3Fl%20%3Fn%20%3Falt%20%3Fd%20%3Ft%20WHERE%20%7B%0A%20%20%3Fitem%20wdt%3AP31%20wd%3AQ7889.%20%7B%20%3Fitem%20wdt%3AP178%20wd%3AQ193559%20%7D%20UNION%20%7B%20%3Fitem%20wdt%3AP123%20wd%3AQ193559%20%7D%0A%20%20%3Fitem%20wikibase%3Asitelinks%20%3Fn.%20FILTER(%3Fn%20%3E%3D%201)%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fown.%20FILTER(LANG(%3Fown)%20%3D%20%22en%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20rdfs%3Alabel%20%3Fmul.%20FILTER(LANG(%3Fmul)%20%3D%20%22mul%22)%20%7D%0A%20%20BIND(COALESCE(%3Fown%2C%20%3Fmul)%20AS%20%3Fl)%20FILTER(BOUND(%3Fl))%0A%20%20OPTIONAL%20%7B%20%3Fitem%20schema%3Adescription%20%3Fd.%20FILTER(LANG(%3Fd)%20%3D%20%22en%22)%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fart%20schema%3Aabout%20%3Fitem%3B%20schema%3AisPartOf%20%3Chttps%3A%2F%2Fen.wikipedia.org%2F%3E%3B%20schema%3Aname%20%3Ft%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fitem%20skos%3AaltLabel%20%3Falt.%20FILTER(LANG(%3Falt)%20IN%20(%22en%22%2C%20%22mul%22))%20%7D%0A%7D"
  ],
  "tiers": {
   "schooler": [
@@ -13,31 +13,31 @@
    "Team Fortress 2",
    "Counter-Strike",
    "Half-Life 2",
-   "Dota 2"
+   "Portal",
+   "Dota 2",
+   "Counter-Strike: Global Offensive",
+   "Portal 2",
+   "Left 4 Dead"
   ],
   "rare": [
-   "Counter-Strike: Global Offensive",
-   "Portal",
-   "Portal 2",
-   "Left 4 Dead",
    "Left 4 Dead 2",
    "Counter-Strike 2",
    "Garry's Mod",
-   "Half-Life 2: Episode One"
-  ],
-  "deep-cut": [
+   "Half-Life 2: Episode One",
    "Wolfenstein 3D",
    "Counter-Strike: Source",
    "Half-Life 2: Episode Two",
-   "Counter-Strike: Condition Zero",
    "Half-Life: Alyx",
+   "Counter-Strike: Condition Zero",
    "Return to Castle Wolfenstein",
    "Team Fortress Classic",
-   "Day of Defeat",
    "Half-Life 2: Lost Coast",
+   "Day of Defeat",
    "Counter-Strike Online",
    "Street Fighter IV",
-   "Day of Defeat: Source",
+   "Day of Defeat: Source"
+  ],
+  "deep-cut": [
    "Alien Swarm",
    "Half-Life: Decay",
    "Half-Life 2: Deathmatch",
@@ -51,8 +51,8 @@
    "Dota Underlords",
    "Zeno Clash",
    "Counter-Strike Online 2",
-   "Counter-Strike Neo",
    "Team Fortress",
+   "Counter-Strike Neo",
    "Half-Life 2: Survivor",
    "Half-Life: Source",
    "The Crossing",
@@ -62,13 +62,17 @@
    "The Graveyard",
    "Cargo! The Quest for Gravity",
    "Blueberry Garden",
-   "Aperture Hand Lab"
+   "Aperture Hand Lab",
+   "9th Company: Roots of Terror",
+   "Half-Life Deathmatch: Source",
+   "Prospero",
+   "Portal: Still Alive"
   ]
  },
  "aliases": {
+  "HL1": "Half-Life",
   "Half-Life 1": "Half-Life",
   "HλLF-LIFE": "Half-Life",
-  "HL1": "Half-Life",
   "TF 2": "Team Fortress 2",
   "Counter-Strike 1.6": "Counter-Strike",
   "CS1.6": "Counter-Strike",
@@ -93,13 +97,13 @@
   "CS:S": "Counter-Strike: Source",
   "CS: Source": "Counter-Strike: Source",
   "Half-Life 2: Episode 2": "Half-Life 2: Episode Two",
-  "Condition Zero": "Counter-Strike: Condition Zero",
-  "CSCZ": "Counter-Strike: Condition Zero",
-  "HL: Alyx": "Half-Life: Alyx",
   "Half-Life VR": "Half-Life: Alyx",
+  "HL: Alyx": "Half-Life: Alyx",
+  "CSCZ": "Counter-Strike: Condition Zero",
+  "Condition Zero": "Counter-Strike: Condition Zero",
   "RTCW": "Return to Castle Wolfenstein",
-  "DoD": "Day of Defeat",
   "Lost Coast": "Half-Life 2: Lost Coast",
+  "DoD": "Day of Defeat",
   "CSO": "Counter-Strike Online",
   "SF4": "Street Fighter IV",
   "SFIV": "Street Fighter IV",
@@ -113,11 +117,11 @@
   "Artifact Classic": "Artifact",
   "Dota card game": "Artifact",
   "Underlords": "Dota Underlords",
-  "CS: Neo": "Counter-Strike Neo",
   "Quake Team Fortress": "Team Fortress",
   "Quakeworld Team Fortress": "Team Fortress",
   "QWTF": "Team Fortress",
   "Team Fortress Quake Mod": "Team Fortress",
+  "CS: Neo": "Counter-Strike Neo",
   "HL: Source": "Half-Life: Source",
   "Half-Life 2D": "Codename: Gordon",
   "The Quest for Gravity": "Cargo! The Quest for Gravity"
