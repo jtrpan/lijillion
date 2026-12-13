@@ -73,8 +73,8 @@ export default {
     "{ ?item wdt:P31/wdt:P279? wd:Q349 } UNION { ?item wdt:P31 wd:Q31629 } UNION { ?item wdt:P31 wd:Q2312410 } UNION { ?item wdt:P279 wd:Q349 }",
     { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   // Carcassonne, Dixit and Hive are filed as "tabletop game", Shogi as "chess variant", Reversi as "game on cell board".
-  BOARD_GAMES: wd("board games (instances of board game Q131436, tabletop game Q3244175, abstract strategy game Q573573, chess variant Q299191 or game on cell board Q18703581) with 3+ sitelinks",
-    "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 3, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  BOARD_GAMES: wd("board games (instances of board game Q131436, tabletop game Q3244175, abstract strategy game Q573573, chess variant Q299191 or game on cell board Q18703581)",
+    "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   CONSOLES: wd("video game consoles (instance or subclass of home Q17589470 / handheld Q941818 console, or console model Q56682555/Q115187350, or plain video game console Q8076: Ouya, Atari Jaguar)",
     "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 wd:Q8076 }", { min: 5, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   GREEK_GODS: wd("Greek deities (Q22989102 and subclasses)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),

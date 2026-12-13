@@ -9149,7 +9149,7 @@ export const PROMPTS: Prompt[] = [
     category: "Games",
     prompt: "Name a board game",
     hint: "Any game played on a board.",
-    sources: ["Wikidata (query.wikidata.org): board games (what counts; the top tiers are picked by hand), retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): board games (what counts; the top tiers are picked by hand), retrieved 2026-12-13"],
     alsoValid: "BOARD_GAMES",
     listAliases: { "Chutes and Ladders": "snakes and ladders", "Life": "The Game of Life" },
     headByHand: true,
