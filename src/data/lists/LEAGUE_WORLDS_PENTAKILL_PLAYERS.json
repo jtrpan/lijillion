@@ -1,0 +1,74 @@
+{
+ "name": "LEAGUE_WORLDS_PENTAKILL_PLAYERS",
+ "source": "Leaguepedia Cargo Pentakills: 20 recorded pentakills at Worlds, by 19 player names",
+ "retrieved": "2026-12-13",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 2 / 1 / 1. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Pentakills&fields=Link%2COverviewPage&where=OverviewPage+LIKE+%22%25World+Championship%25%22",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.AllName%2CPR.OverviewPage&where=PR.AllName+IN+%28%27Balls%27%2C%27Bin+%28Chen+Ze-Bin%29%27%2C%27CndyPnda%27%2C%27Crownie%27%2C%27imp%27%2C%27Khan%27%2C%27NL+%28Hsiung+Wen-An%29%27%2C%27padden%27%2C%27Rekkles%27%2C%27Renyu%27%2C%27Route%27%2C%27Shogun+%28Nguy%E1%BB%85n+V%C4%83n+Huy%29%27%2C%27Slayder%27%2C%27Smash+%28Shin+Geum-jae%29%27%2C%27Soaz%27%2C%27Upset%27%2C%27Viper+%28Park+Do-hyeon%29%27%2C%27WhiteLotus%27%2C%27Zeitnot%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Players%3DP&fields=P.OverviewPage%2CP.ID%2CP.Name&where=P.OverviewPage+IN+%28%27Balls%27%2C%27Bin+%28Chen+Ze-Bin%29%27%2C%27CandyPanda%27%2C%27Crownie%27%2C%27imp%27%2C%27Khan%27%2C%27NL+%28Hsiung+Wen-An%29%27%2C%27padden%27%2C%27Rekkles%27%2C%27Renyu%27%2C%27Route%27%2C%27Shogun+%28Nguy%E1%BB%85n+V%C4%83n+Huy%29%27%2C%27Slayder%27%2C%27Smash+%28Shin+Geum-jae%29%27%2C%27Soaz%27%2C%27Upset%27%2C%27Viper+%28Park+Do-hyeon%29%27%2C%27WhiteLotus%27%2C%27Zeitnot%27%29",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=PlayerRedirects%3DPR&fields=PR.OverviewPage%2CPR.ID&where=PR.OverviewPage+IN+%28%27Balls%27%2C%27Bin+%28Chen+Ze-Bin%29%27%2C%27CandyPanda%27%2C%27Crownie%27%2C%27imp%27%2C%27Khan%27%2C%27NL+%28Hsiung+Wen-An%29%27%2C%27padden%27%2C%27Rekkles%27%2C%27Renyu%27%2C%27Route%27%2C%27Shogun+%28Nguy%E1%BB%85n+V%C4%83n+Huy%29%27%2C%27Slayder%27%2C%27Smash+%28Shin+Geum-jae%29%27%2C%27Soaz%27%2C%27Upset%27%2C%27Viper+%28Park+Do-hyeon%29%27%2C%27WhiteLotus%27%2C%27Zeitnot%27%29"
+ ],
+ "tiers": {
+  "schooler": [
+   "imp",
+   "BalIs"
+  ],
+  "rare": [
+   "Bin",
+   "CandyPanda",
+   "Crownie",
+   "Khan",
+   "NL"
+  ],
+  "deep-cut": [
+   "padden",
+   "Rekkles",
+   "Renyu",
+   "Route",
+   "Shogun",
+   "Slayder",
+   "Smash",
+   "Soaz",
+   "Upset",
+   "Viper",
+   "WhiteLotus",
+   "Zeitnot"
+  ]
+ },
+ "aliases": {
+  "Balls": "BalIs",
+  "An Van Le": "BalIs",
+  "Chen Ze-Bin": "Bin",
+  "CndyPnda": "CandyPanda",
+  "Adrian Wübbelmann": "CandyPanda",
+  "Crownshot": "Crownie",
+  "L33tderv": "Crownie",
+  "Leetderv": "Crownie",
+  "Juš Marušič": "Crownie",
+  "Hanlabong": "Khan",
+  "Kim Dong-ha": "Khan",
+  "NeVeR LosEs": "NL",
+  "NLXD": "NL",
+  "Hsiung Wen-An": "NL",
+  "Carl&nbsp;Martin&nbsp;Erik Larsson": "Rekkles",
+  "Niglet": "Renyu",
+  "Ren ˇuˇ": "Renyu",
+  "Renn": "Renyu",
+  "Renato&nbsp;Josue Gallegos Muñoz": "Renyu",
+  "EHTEL": "Route",
+  "Solder": "Route",
+  "Moon Geom-su": "Route",
+  "Nguyễn Văn Huy": "Shogun",
+  "Nguyễn Linh Vương": "Slayder",
+  "Shin Geum-jae": "Smash",
+  "Ohq v1": "Upset",
+  "Ohq vi": "Upset",
+  "Elias Lipp": "Upset",
+  "Park Do-hyeon": "Viper",
+  "MatiQQ": "WhiteLotus",
+  "Matías Musso": "WhiteLotus",
+  "Dantrag": "Zeitnot",
+  "Berkay Aşıkuzun": "Zeitnot"
+ }
+}

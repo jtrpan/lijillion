@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **LoL Esports — `worlds-pentakill` / `LEAGUE_WORLDS_PENTAKILL_PLAYERS`:** Rebuilt from Leaguepedia Cargo `Pentakills`, filtering to World Championship event pages (all stages, including play-ins) and excluding other tournaments with “World Championship” in their title. The source returned 20 records for 19 players, with Leaguepedia redirect/real-name aliases; every generated name and alias passed live prompt judging. `npm test` passes (17/17).
+
 - **LoL Esports — `faker-worlds-champ` / `LEAGUE_FAKER_WORLDS_CHAMPIONS`:** Rebuilt from Leaguepedia Cargo `ScoreboardPlayers`, grouped by champion and World Championship event page and filtered to 2013–2026. All 37 champions passed live prompt judging; existing hand tiers provide rarity ranking. `npm test` passes (17/17).
 
 - **LoL Esports — `worlds-final-loser` / `LEAGUE_WORLDS_FINAL_LOSERS`:** Rebuilt from Leaguepedia Cargo `TournamentResults` runner-up placements for all 16 main World Championship finals through 2026, resolving a team rename when both names appeared among the finalists. All 16 source names passed live prompt judging; `npm test` passes (17/17).

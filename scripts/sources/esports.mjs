@@ -165,6 +165,17 @@ export default {
       method: "Fetched Faker's ScoreboardPlayers rows from World Championship pages, grouped by champion and event page, then included 2013–2026 event years only; ranked by Worlds games played.",
       ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
   },
+  async LEAGUE_WORLDS_PENTAKILL_PLAYERS() {
+    const rows = await cargo({ tables: "Pentakills", fields: "Link,OverviewPage",
+      where: 'OverviewPage LIKE "%World Championship%"' });
+    const worlds = rows.filter((r) => /^(?:Season \d+ World Championship|\d{4} Season World Championship)(?:\/|$)/.test(r.OverviewPage));
+    const scores = new Map();
+    for (const r of worlds) scores.set(r.Link, (scores.get(r.Link) ?? 0) + 1);
+    const entries = await people(scores);
+    return { source: `Leaguepedia Cargo Pentakills: ${worlds.length} recorded pentakills at Worlds, by ${entries.length} player names`,
+      method: "Fetched the Pentakills Cargo table and kept entries whose OverviewPage is a World Championship event (including play-ins and main event), excluding IEM and other tournaments with 'World Championship' in their name. Player redirects and real names were resolved through Leaguepedia.",
+      ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
+  },
   async LEAGUE_TEAMS_BEATING_T1_WORLDS() {
     const rows = await cargo({ tables: "ScoreboardGames", fields: "LossTeam,OverviewPage",
       where: 'OverviewPage LIKE "%World Championship%" AND LossTeam IN (\'T1\',\'SK Telecom T1\')' });

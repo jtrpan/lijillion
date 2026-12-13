@@ -5473,7 +5473,9 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a player who got a pentakill at Worlds",
     hint: "Any stage, Play-In counts. 2011 to 2026.",
-    sources: ["Leaguepedia Cargo: Pentakills table at Worlds (excluding IEM/IeSF \"World Championships\"), Dec 2026"],
+    alsoValid: "LEAGUE_WORLDS_PENTAKILL_PLAYERS",
+    headByHand: true,
+    sources: ["Leaguepedia Cargo Pentakills: World Championship event pages, including Play-In"],
     answers: [
       { text: "Bin", aliases: ["Chen Zebin", "Chen Ze-Bin"], tier: "plankton", points: 10,
         note: "Bin. Fiora, 2020, the first pentakill in a Worlds final. Empty netter." },
