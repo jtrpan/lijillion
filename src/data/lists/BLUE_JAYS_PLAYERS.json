@@ -1,8 +1,30 @@
 {
  "name": "BLUE_JAYS_PLAYERS",
  "source": "MLB Stats API: all 1004 Blue Jays, by games played for Toronto",
- "retrieved": "2026-12-09",
- "method": "Migrated from rosters.ts: tiers from the source order (see source). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "retrieved": "2026-12-13",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1977&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1977&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1978&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1978&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1979&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1979&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1980&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1980&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1981&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1981&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1982&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1982&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1983&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1983&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1984&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1984&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1985&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1985&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=hitting&season=1986&teamId=141&playerPool=ALL&limit=500",
+  "https://statsapi.mlb.com/api/v1/stats?stats=season&group=pitching&season=1986&teamId=141&playerPool=ALL&limit=500"
+ ],
  "tiers": {
   "schooler": [
    "Tony Fernández",

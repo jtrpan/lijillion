@@ -23,7 +23,7 @@ async function nhl(filter, kinds = ["skater", "goalie"], report = "summary") { /
       const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/${report}?isAggregate=true&isGame=false&start=${start}&limit=100&` +
         `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"},{"property":"playerId","direction":"ASC"}]')}` + // playerId: ties otherwise repeat/skip across pages
         `&cayenneExp=${encodeURIComponent(filter)}`);
-      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId) })));
+      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId), birthCountryCode: x.birthCountryCode })));
       if (d.data.length < 100) break;
     }
   return out.sort((a, b) => b.gp - a.gp);
@@ -100,11 +100,31 @@ export default {
 
   async SENATORS_PLAYERS() {
     const all = await nhl("franchiseId=30 and gameTypeId=2");
-    return [`NHL stats API: all ${all.length} Senators players, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+    const unique = new Set(all.map((player) => player.name)).size;
+    return [`NHL stats API: ${unique} unique Senators player names from ${all.length} regular-season skater/goalie records, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
   },
   async SENATORS_GOALIES() {
     const all = await nhl("franchiseId=30 and gameTypeId=2", ["goalie"]);
-    return [`NHL stats API: all ${all.length} Senators goalies, by games played (150+ = Wrister, a half season+ = Snipe)`, byGames(all, 150, 41)];
+    const unique = new Set(all.map((player) => player.name)).size;
+    return [`NHL stats API: ${unique} unique Senators goalie names from ${all.length} regular-season goalie records, by games played (150+ = Wrister, a half season+ = Snipe)`, byGames(all, 150, 41)];
+  },
+  async SENATORS_BIRTH_COUNTRIES() {
+    const players = await nhl("franchiseId=30 and gameTypeId=2", ["skater", "goalie"], "bios");
+    const countries = await sparql(`SELECT ?code ?label WHERE {
+      ?country wdt:P298 ?code; rdfs:label ?label.
+      FILTER(LANG(?label) = "en")
+    }`);
+    const names = new Map(countries.map(({ code, label }) => [code, label]));
+    const codes = [...new Set(players.map((player) => player.birthCountryCode).filter(Boolean))];
+    const found = codes.map((code) => {
+      const name = names.get(code);
+      if (!name) throw new Error(`Wikidata has no English label for NHL birth-country code ${code}`);
+      return name;
+    });
+    return {
+      source: `NHL Stats API player bios (${players.length} Senators skaters and goalies, regular season, franchiseId=30) + Wikidata English labels by ISO alpha-3 code (P298)`,
+      tiers: flat("deep-cut", found),
+    };
   },
   async LEAFS_PLAYERS() {
     const all = await nhl("franchiseId=5 and gameTypeId=2");
@@ -237,11 +257,6 @@ export default {
     for (const r of rows) byItem.set(r.p, { name: noParen(r.l), aliases: [...(byItem.get(r.p)?.aliases ?? []), ...(/^\d+$/.test(r.h) ? [] : [r.h])] }); // numeric ids aren't handles
     return ["Wikipedia most-followed Twitch channels + Wikidata streamers/YouTubers/pro gamers with a Twitch channel, by sitelinks", ranked([...top, ...byItem.values()], { schooler: top.length, rare: 400 })];
   },
-  async OTTAWA_NEIGHBOURHOODS() {
-    const t = await wikitext("List of neighbourhoods in Ottawa");
-    const list = bullets(between(t, "==Old City of Ottawa==", "==See also")).map((e) => ({ ...e, name: e.name.replace(/,\s*Ontario$/, "") }));
-    return ["Wikipedia: List of neighbourhoods in Ottawa", await tiered(list)];
-  },
   // ── sports ──
   // Today's teams only: old NHL names (Whalers, Nordiques, Coyotes) are their own prompt, and nhl-team's golden set
   // rejects them. MLB keeps every earlier name of a franchise as today's team (Expos → Nationals, Indians → Guardians).
@@ -257,22 +272,64 @@ export default {
       cur.map((t) => t.name), hist.filter((t) => t.name !== now.get(t.id)).map((t) => [t.name, now.get(t.id)]));
   },
   async NBA_TEAMS() {
-    return teams("the 30 NBA teams", ["Atlanta Hawks", "Boston Celtics", "Brooklyn Nets", "Charlotte Hornets", "Chicago Bulls",
-      "Cleveland Cavaliers", "Dallas Mavericks", "Denver Nuggets", "Detroit Pistons", "Golden State Warriors", "Houston Rockets", "Indiana Pacers", "Los Angeles Clippers",
-      "Los Angeles Lakers", "Memphis Grizzlies", "Miami Heat", "Milwaukee Bucks", "Minnesota Timberwolves", "New Orleans Pelicans", "New York Knicks", "Oklahoma City Thunder",
-      "Orlando Magic", "Philadelphia 76ers", "Phoenix Suns", "Portland Trail Blazers", "Sacramento Kings", "San Antonio Spurs", "Toronto Raptors", "Utah Jazz", "Washington Wizards"], [["Seattle SuperSonics", "Oklahoma City Thunder"], ["Vancouver Grizzlies", "Memphis Grizzlies"],
-      ["New Jersey Nets", "Brooklyn Nets"], ["Washington Bullets", "Washington Wizards"], ["Charlotte Bobcats", "Charlotte Hornets"], ["New Orleans Hornets", "New Orleans Pelicans"],
-      ["Kansas City Kings", "Sacramento Kings"], ["Buffalo Braves", "Los Angeles Clippers"], ["San Diego Clippers", "Los Angeles Clippers"], ["Minneapolis Lakers", "Los Angeles Lakers"]]);
+    const url = "https://raw.githubusercontent.com/swar/nba_api/master/src/nba_api/stats/library/data.py";
+    const data = await get(url, { text: true });
+    const start = data.indexOf("teams = [");
+    const end = data.indexOf("wnba_teams = [", start);
+    if (start < 0 || end < 0) throw new Error("nba_api team index block is missing");
+    const names = [...data.slice(start, end).matchAll(/^\s*\[\s*\d+,\s*"[^"]+",\s*"[^"]+",\s*\d+,\s*"[^"]+",\s*"([^"]+)",/gm)]
+      .map((match) => match[1]);
+    if (names.length !== 30 || new Set(names).size !== 30)
+      throw new Error(`nba_api team index should contain 30 unique NBA teams, found ${names.length}`);
+    const history = [
+      ["Oklahoma City Thunder", ["Seattle SuperSonics"]],
+      ["Memphis Grizzlies", ["Vancouver Grizzlies"]],
+      ["Brooklyn Nets", ["New Jersey Nets"]],
+      ["Washington Wizards", ["Washington Bullets"]],
+      ["Charlotte Hornets", ["Charlotte Bobcats"]],
+      ["New Orleans Pelicans", ["New Orleans Hornets"]],
+      ["Sacramento Kings", ["Kansas City Kings"]],
+      ["Los Angeles Clippers", ["Buffalo Braves", "San Diego Clippers"]],
+      ["Los Angeles Lakers", ["Minneapolis Lakers"]],
+    ];
+    for (const [team, formerNames] of history) {
+      if (!names.includes(team)) throw new Error(`nba_api team index is missing ${team}`);
+      const article = await wikitext(team);
+      for (const former of formerNames)
+        if (!article.toLocaleLowerCase().includes(former.toLocaleLowerCase()))
+          throw new Error(`${team} no longer verifies former team name ${former}`);
+    }
+    const huskies = await wikitext("Toronto Huskies");
+    if (!/Basketball Association of America/i.test(huskies))
+      throw new Error("Toronto Huskies article no longer verifies its BAA history");
+    const moved = history.flatMap(([team, formerNames]) => formerNames.map((former) => [former, team]));
+    return teams(`nba_api static team index (30 current teams) + fetched Wikipedia histories and Toronto Huskies BAA team`, [...names, "Toronto Huskies"], moved);
   },
   async NFL_TEAMS() {
-    return teams("the 32 NFL teams", ["Arizona Cardinals", "Atlanta Falcons", "Baltimore Ravens", "Buffalo Bills", "Carolina Panthers",
-      "Chicago Bears", "Cincinnati Bengals", "Cleveland Browns", "Dallas Cowboys", "Denver Broncos", "Detroit Lions", "Green Bay Packers", "Houston Texans", "Indianapolis Colts",
-      "Jacksonville Jaguars", "Kansas City Chiefs", "Las Vegas Raiders", "Los Angeles Chargers", "Los Angeles Rams", "Miami Dolphins", "Minnesota Vikings", "New England Patriots",
-      "New Orleans Saints", "New York Giants", "New York Jets", "Philadelphia Eagles", "Pittsburgh Steelers", "San Francisco 49ers", "Seattle Seahawks", "Tampa Bay Buccaneers",
-      "Tennessee Titans", "Washington Commanders"], [["Washington Redskins", "Washington Commanders"], ["Washington Football Team", "Washington Commanders"],
-      ["St. Louis Rams", "Los Angeles Rams"], ["Oakland Raiders", "Las Vegas Raiders"], ["Los Angeles Raiders", "Las Vegas Raiders"], ["San Diego Chargers", "Los Angeles Chargers"],
-      ["Baltimore Colts", "Indianapolis Colts"], ["Houston Oilers", "Tennessee Titans"], ["St. Louis Cardinals", "Arizona Cardinals"], ["Phoenix Cardinals", "Arizona Cardinals"],
-      ["Boston Patriots", "New England Patriots"]]);
+    const url = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=100";
+    const directory = await get(url);
+    const names = directory.sports?.[0]?.leagues?.[0]?.teams?.map((row) => row.team.displayName);
+    if (!names || names.length !== 32 || new Set(names).size !== 32)
+      throw new Error(`ESPN NFL directory should contain 32 unique current teams, found ${names?.length ?? 0}`);
+    const history = [
+      ["Washington Commanders", ["Washington Redskins", "Washington Football Team"], "Washington Commanders"],
+      ["Los Angeles Rams", ["St. Louis Rams"], "Los Angeles Rams"],
+      ["Las Vegas Raiders", ["Oakland Raiders", "Los Angeles Raiders"], "Las Vegas Raiders"],
+      ["Los Angeles Chargers", ["San Diego Chargers"], "Los Angeles Chargers"],
+      ["Indianapolis Colts", ["Baltimore Colts"], "Indianapolis Colts"],
+      ["Tennessee Titans", ["Houston Oilers"], "Tennessee Titans"],
+      ["Arizona Cardinals", ["St. Louis Cardinals", "Phoenix Cardinals"], "Arizona Cardinals"],
+      ["New England Patriots", ["Boston Patriots"], "New England Patriots"],
+    ];
+    for (const [team, formerNames, page] of history) {
+      if (!names.includes(team)) throw new Error(`ESPN NFL directory is missing ${team}`);
+      const article = await wikitext(page);
+      for (const former of formerNames)
+        if (!article.toLocaleLowerCase().includes(former.toLocaleLowerCase()))
+          throw new Error(`${page} no longer verifies former team name ${former}`);
+    }
+    const moved = history.flatMap(([team, formerNames]) => formerNames.map((former) => [former, team]));
+    return teams(`ESPN NFL teams API (32 current franchises) + fetched Wikipedia histories for prior franchise names`, names, moved);
   },
   // F1 from 2019 on only (Matt knows the Drive to Survive era). Jolpica = the Ergast F1 database. Tiers come from the data.
   async F1_DRIVERS() {

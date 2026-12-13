@@ -1,9 +1,19 @@
 {
  "name": "NFL_TEAMS",
- "source": "the 32 NFL teams",
- "retrieved": "2026-12-12",
+ "source": "ESPN NFL teams API (32 current franchises) + fetched Wikipedia histories for prior franchise names",
+ "retrieved": "2026-12-13",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
- "fetched": [],
+ "fetched": [
+  "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=100",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Washington+Commanders",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Los+Angeles+Rams",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Las+Vegas+Raiders",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Los+Angeles+Chargers",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Indianapolis+Colts",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Tennessee+Titans",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Arizona+Cardinals",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=New+England+Patriots"
+ ],
  "shortForms": "nicknames",
  "tiers": {
   "deep-cut": [

@@ -1,0 +1,62 @@
+{
+ "name": "SENATORS_PLAYOFF_OPPONENTS",
+ "source": "NHL.com schedule API: every Ottawa playoff game (gameType=3), seasons 1992-93 through 2026-2027; the cancelled 2004-05 season has no schedule",
+ "retrieved": "2026-12-13",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19921993",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19931994",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19941995",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19951996",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19961997",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19971998",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19981999",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/19992000",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20002001",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20012002",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20022003",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20032004",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20052006",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20062007",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20072008",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20082009",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20092010",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20102011",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20112012",
+  "https://api-web.nhle.com/v1/club-schedule-season/OTT/20122013"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Buffalo Sabres",
+   "New Jersey Devils",
+   "Washington Capitals",
+   "Toronto Maple Leafs",
+   "Philadelphia Flyers",
+   "New York Islanders",
+   "Tampa Bay Lightning",
+   "Pittsburgh Penguins",
+   "Anaheim Ducks",
+   "New York Rangers",
+   "Montréal Canadiens",
+   "Boston Bruins",
+   "Carolina Hurricanes"
+  ]
+ },
+ "aliases": {
+  "Sabres": "Buffalo Sabres",
+  "Devils": "New Jersey Devils",
+  "Capitals": "Washington Capitals",
+  "Maple Leafs": "Toronto Maple Leafs",
+  "Leafs": "Toronto Maple Leafs",
+  "Flyers": "Philadelphia Flyers",
+  "Islanders": "New York Islanders",
+  "Lightning": "Tampa Bay Lightning",
+  "Penguins": "Pittsburgh Penguins",
+  "Ducks": "Anaheim Ducks",
+  "Rangers": "New York Rangers",
+  "Canadiens": "Montréal Canadiens",
+  "Bruins": "Boston Bruins",
+  "Hurricanes": "Carolina Hurricanes"
+ }
+}
