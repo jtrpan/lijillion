@@ -15,6 +15,7 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 - **LoL esports — `t1-player`, `lck-team`, `t1-top`, `t1-jungle`, `t1-support`, `tsm-player`, `g2-player`, `fnatic-player`, `geng-player`, `c9-player`:** Rebuilt all ten lists from Leaguepedia Cargo scoreboard and tournament roster records, including player redirects, alternate handles, and real names. Leaguepedia returned rate-limit responses during refresh; the configured retry policy recovered for every query. Judged 183 entries through their corresponding prompts; `npm test` passes (17/17).
 - **Music — `tate-mcrae-song` / `TATE_MCRAE_SONGS`:** Rebuilt from Deezer artist albums and track listings, ranked by Deezer play rank. Judged 20 entries through the prompt; `npm test` passes (17/17).
 - **Not completed in Music:** `canadian-musician` / `CANADIAN_MUSICIANS` was refetched from Wikidata at its existing 5-sitelink cutoff (1,764 entries; 20 representative names accepted). That cutoff violates the rebuild completeness rule. I tried removing it, but the full Wikidata query timed out through all retries; the generated list remains the last successful 5+ sitelink result and the prompt is not marked complete. A complete musician database/source is still needed.
+- **Overwatch — `overwatch-hero`, `ow-map`:** Rebuilt the hero list from Riot/Overwatch game data and maps from the OverFast API plus Overwatch Wiki map category. Judged 20 entries from each list; `npm test` passes (17/17).
 
 ## Gemini lane (Antigravity)
 

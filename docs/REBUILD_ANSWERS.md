@@ -117,10 +117,10 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `tate-mcrae-song` (LIST TATE_MCRAE_SONGS, 76 answers): Name a Tate McRae song
 
 ### Overwatch
-- [ ] `overwatch-hero` (LIST OVERWATCH_HEROES, 55 answers): Name an Overwatch hero
+- [x] `overwatch-hero` (LIST OVERWATCH_HEROES, 55 answers): Name an Overwatch hero
 - [ ] `ow-control-map` (HAND, 11 answers): Name an Overwatch Control map
 - [ ] `ow-game-mode` (HAND, 12 answers): Name an Overwatch game mode
-- [ ] `ow-map` (LIST OVERWATCH_MAPS, 66 answers): Name an Overwatch map
+- [x] `ow-map` (LIST OVERWATCH_MAPS, 66 answers): Name an Overwatch map
 - [ ] `ow-ultimate` (HAND, 62 answers): Name an Overwatch ultimate
 - [ ] `owl-team` (HAND, 22 answers): Name an Overwatch League team
 - [ ] `ow-hero-country` (HAND, 27 answers): Name a country an Overwatch hero is from
