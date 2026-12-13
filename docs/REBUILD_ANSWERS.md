@@ -200,7 +200,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `santa-reindeer` (HAND, 19 answers): Name one of Santa's reindeer
 
 ### Cooking
-- [ ] `egg-cook` (HAND, 44 answers): Name a way to cook an egg
+- [x] `egg-cook` (HAND, 44 answers): Name a way to cook an egg
 - [ ] `spice-herb` (LIST SPICES_AND_HERBS, 240 answers): Name a spice or herb
 - [ ] `pasta-shape` (LIST PASTA_SHAPES, 182 answers): Name a type of pasta
 - [ ] `japanese-food` (LIST JAPANESE_DISHES, 238 answers): Name a Japanese food or drink
