@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **Streamers — `offlinetv-member`:** The OfflineTV Wiki's current and former member categories are incomplete (they omit documented members and staff), and Wikipedia's member list does not catalog all historical staff. Because the prompt explicitly counts staff and says “ever,” no complete roster source is available; the hand answers remain unchanged and open.
+
 - **Overwatch — `ow-real-name` / `OVERWATCH_REAL_NAMES`:** Rebuilt from the complete Overwatch Wiki Heroes category and every hero's non-empty `realname` infobox. It returned 50 real names; heroes with no listed name are omitted. All source names and aliases passed live prompt judging; `npm test` passes (17/17).
 
 - **Overwatch — `ow-hero-country` / `OVERWATCH_HERO_COUNTRIES`:** Rebuilt from the complete Overwatch Wiki Heroes category and each hero's nationality infobox. Extracted 27 countries, including both countries for Pharah and Venture, normalized England and Scotland to the United Kingdom, and excluded fictional Numbani and heroes with no nationality. Every generated country passed live prompt judging; `npm test` passes (17/17).
