@@ -216,7 +216,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `dnd-damage-type` (HAND, 13 answers): Name a D&D damage type
 
 ### Deadlock
-- [ ] `deadlock-hero` (LIST DEADLOCK_HEROES, 44 answers): Name a Deadlock hero
+- [x] `deadlock-hero` (LIST DEADLOCK_HEROES, 44 answers): Name a Deadlock hero
 
 ### Decor
 - [ ] `wall-decor` (HAND, 54 answers): Name something people hang on a wall
