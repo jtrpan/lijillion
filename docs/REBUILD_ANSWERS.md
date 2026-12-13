@@ -127,7 +127,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `ow-real-name` (HAND, 50 answers): Name an Overwatch hero's real name
 
 ### Riot
-- [ ] `riot-game` (HAND, 12 answers): Name a game made or published by Riot Games
+- [x] `riot-game` (LIST RIOT_GAMES + hand tiers, 12 hand answers): Name a game made or published by Riot Games
 
 ### StarCraft II
 - [x] `sc2-unit` (LIST SC2_UNITS + hand tiers, 66 answers): Name a StarCraft II multiplayer unit

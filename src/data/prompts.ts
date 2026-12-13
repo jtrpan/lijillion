@@ -2023,6 +2023,9 @@ export const PROMPTS: Prompt[] = [
     id: "riot-game",
     category: "Riot",
     prompt: "Name a game made or published by Riot Games",
+    sources: ["Riot Games article: fetched all tables in the Games section, including Riot Forge and minigames"],
+    alsoValid: "RIOT_GAMES",
+    headByHand: true,
     answers: [
       { text: "Bandle Tale", tier: "deep-cut", points: 85 },
       { text: "League of Legends", aliases: ["League", "LoL"], tier: "plankton", points: 10 },
