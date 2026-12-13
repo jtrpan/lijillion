@@ -382,46 +382,46 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### NHL
 - [x] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
 - [x] `nhl-award` (HAND, 29 answers): Name an NHL trophy or award
-- [ ] `hockey-penalty` (HAND, 50 answers): Name a hockey penalty
+- [x] `hockey-penalty` (LIST HOCKEY_PENALTIES, 113 answers): Name a hockey penalty
 - [x] `hockey-slang` (LIST HOCKEY_TERMS, 239 answers): Name a piece of hockey slang
 - [ ] `nhl-mascot` (HAND, 50 answers): Name an NHL mascot
 - [ ] `hockey-gear` (HAND, 30 answers): Name a piece of hockey gear
 - [x] `nhl-gone-team` (HAND, 20 answers): Name an NHL team that's gone
-- [ ] `leafs-player` (LIST LEAFS_PLAYERS, 1110 answers): Name a Toronto Maple Leafs player, ever
-- [ ] `nhl-goalie` (LIST NHL_GOALIES, 902 answers): Name an NHL goalie, ever
-- [ ] `nhl-player-ever` (LIST NHL_PLAYERS, 8772 answers): Name an NHL player, ever
-- [ ] `canadiens-player` (LIST CANADIENS_PLAYERS, 952 answers): Name a Montreal Canadiens player, ever
-- [ ] `oilers-player` (LIST OILERS_PLAYERS, 650 answers): Name an Edmonton Oilers player, ever
-- [ ] `canucks-player` (LIST CANUCKS_PLAYERS, 721 answers): Name a Vancouver Canucks player, ever
-- [ ] `flames-player` (LIST FLAMES_PLAYERS, 691 answers): Name a Calgary Flames player, ever
-- [ ] `bruins-player` (LIST BRUINS_PLAYERS, 1097 answers): Name a Boston Bruins player, ever
-- [ ] `penguins-player` (LIST PENGUINS_PLAYERS, 825 answers): Name a Pittsburgh Penguins player, ever
-- [ ] `rangers-player` (LIST RANGERS_PLAYERS, 1162 answers): Name a New York Rangers player, ever
-- [ ] `blackhawks-player` (LIST BLACKHAWKS_PLAYERS, 1051 answers): Name a Chicago Blackhawks player, ever
-- [ ] `red-wings-player` (LIST RED_WINGS_PLAYERS, 1028 answers): Name a Detroit Red Wings player, ever
-- [ ] `jets-player` (LIST JETS_PLAYERS, 600 answers): Name a Winnipeg Jets player, ever
-- [ ] `capitals-player` (LIST CAPITALS_PLAYERS, 628 answers): Name a Washington Capitals player, ever
-- [ ] `flyers-player` (LIST FLYERS_PLAYERS, 719 answers): Name a Philadelphia Flyers player, ever
-- [ ] `avalanche-player` (LIST AVALANCHE_PLAYERS, 656 answers): Name a Colorado Avalanche or Quebec Nordiques player
-- [ ] `lightning-player` (LIST LIGHTNING_PLAYERS, 486 answers): Name a Tampa Bay Lightning player, ever
-- [ ] `golden-knights-player` (LIST GOLDEN_KNIGHTS_PLAYERS, 123 answers): Name a Vegas Golden Knights player, ever
-- [ ] `sabres-player` (LIST SABRES_PLAYERS, 595 answers): Name a Buffalo Sabres player, ever
-- [ ] `kings-player` (LIST KINGS_PLAYERS, 729 answers): Name a Los Angeles Kings player, ever
-- [ ] `islanders-player` (LIST ISLANDERS_PLAYERS, 622 answers): Name a New York Islanders player, ever
-- [ ] `devils-player` (LIST DEVILS_PLAYERS, 661 answers): Name a New Jersey Devils player, ever
-- [ ] `hurricanes-player` (LIST HURRICANES_PLAYERS, 608 answers): Name a Carolina Hurricanes or Hartford Whalers player
-- [ ] `stars-player` (LIST STARS_PLAYERS, 732 answers): Name a Dallas Stars or Minnesota North Stars player
-- [ ] `blues-player` (LIST BLUES_PLAYERS, 744 answers): Name a St. Louis Blues player, ever
-- [ ] `panthers-player` (LIST PANTHERS_PLAYERS, 492 answers): Name a Florida Panthers player, ever
-- [ ] `sharks-player` (LIST SHARKS_PLAYERS, 475 answers): Name a San Jose Sharks player, ever
-- [ ] `ducks-player` (LIST DUCKS_PLAYERS, 485 answers): Name an Anaheim Ducks player, ever
-- [ ] `predators-player` (LIST PREDATORS_PLAYERS, 385 answers): Name a Nashville Predators player, ever
-- [ ] `wild-player` (LIST WILD_PLAYERS, 347 answers): Name a Minnesota Wild player, ever
-- [ ] `kraken-player` (LIST KRAKEN_PLAYERS, 83 answers): Name a Seattle Kraken player, ever
+- [x] `leafs-player` (LIST LEAFS_PLAYERS, 1110 answers): Name a Toronto Maple Leafs player, ever
+- [x] `nhl-goalie` (LIST NHL_GOALIES, 902 answers): Name an NHL goalie, ever
+- [x] `nhl-player-ever` (LIST NHL_PLAYERS, 8773 answers): Name an NHL player, ever
+- [x] `canadiens-player` (LIST CANADIENS_PLAYERS, 952 answers): Name a Montreal Canadiens player, ever
+- [x] `oilers-player` (LIST OILERS_PLAYERS, 650 answers): Name an Edmonton Oilers player, ever
+- [x] `canucks-player` (LIST CANUCKS_PLAYERS, 721 answers): Name a Vancouver Canucks player, ever
+- [x] `flames-player` (LIST FLAMES_PLAYERS, 691 answers): Name a Calgary Flames player, ever
+- [x] `bruins-player` (LIST BRUINS_PLAYERS, 1097 answers): Name a Boston Bruins player, ever
+- [x] `penguins-player` (LIST PENGUINS_PLAYERS, 825 answers): Name a Pittsburgh Penguins player, ever
+- [x] `rangers-player` (LIST RANGERS_PLAYERS, 1162 answers): Name a New York Rangers player, ever
+- [x] `blackhawks-player` (LIST BLACKHAWKS_PLAYERS, 1051 answers): Name a Chicago Blackhawks player, ever
+- [x] `red-wings-player` (LIST RED_WINGS_PLAYERS, 1028 answers): Name a Detroit Red Wings player, ever
+- [x] `jets-player` (LIST JETS_PLAYERS, 600 answers): Name a Winnipeg Jets player, ever
+- [x] `capitals-player` (LIST CAPITALS_PLAYERS, 628 answers): Name a Washington Capitals player, ever
+- [x] `flyers-player` (LIST FLYERS_PLAYERS, 719 answers): Name a Philadelphia Flyers player, ever
+- [x] `avalanche-player` (LIST AVALANCHE_PLAYERS, 657 answers): Name a Colorado Avalanche or Quebec Nordiques player
+- [x] `lightning-player` (LIST LIGHTNING_PLAYERS, 486 answers): Name a Tampa Bay Lightning player, ever
+- [x] `golden-knights-player` (LIST GOLDEN_KNIGHTS_PLAYERS, 123 answers): Name a Vegas Golden Knights player, ever
+- [x] `sabres-player` (LIST SABRES_PLAYERS, 596 answers): Name a Buffalo Sabres player, ever
+- [x] `kings-player` (LIST KINGS_PLAYERS, 729 answers): Name a Los Angeles Kings player, ever
+- [x] `islanders-player` (LIST ISLANDERS_PLAYERS, 622 answers): Name a New York Islanders player, ever
+- [x] `devils-player` (LIST DEVILS_PLAYERS, 661 answers): Name a New Jersey Devils player, ever
+- [x] `hurricanes-player` (LIST HURRICANES_PLAYERS, 608 answers): Name a Carolina Hurricanes or Hartford Whalers player
+- [x] `stars-player` (LIST STARS_PLAYERS, 732 answers): Name a Dallas Stars or Minnesota North Stars player
+- [x] `blues-player` (LIST BLUES_PLAYERS, 744 answers): Name a St. Louis Blues player, ever
+- [x] `panthers-player` (LIST PANTHERS_PLAYERS, 492 answers): Name a Florida Panthers player, ever
+- [x] `sharks-player` (LIST SHARKS_PLAYERS, 475 answers): Name a San Jose Sharks player, ever
+- [x] `ducks-player` (LIST DUCKS_PLAYERS, 485 answers): Name an Anaheim Ducks player, ever
+- [x] `predators-player` (LIST PREDATORS_PLAYERS, 385 answers): Name a Nashville Predators player, ever
+- [x] `wild-player` (LIST WILD_PLAYERS, 347 answers): Name a Minnesota Wild player, ever
+- [x] `kraken-player` (LIST KRAKEN_PLAYERS, 83 answers): Name a Seattle Kraken player, ever
 - [ ] `ice-throw` (HAND, 14 answers): Name something hockey fans throw on the ice
 - [x] `stanley-cup-winner` (HAND, 36 answers): Name a team that has won the Stanley Cup
 - [x] `nhl-gm` (HAND, 32 answers): Name a current NHL general manager
-- [ ] `ottawa-born-nhl` (LIST OTTAWA_BORN_NHL, 194 answers): Name an NHL player born in Ottawa
+- [x] `ottawa-born-nhl` (LIST OTTAWA_BORN_NHL, 194 answers): Name an NHL player born in Ottawa
 - [x] `calder-winner` (HAND, 93 answers): Name a Calder Trophy winner
 - [x] `norris-winner` (HAND, 34 answers): Name a Norris Trophy winner
 - [x] `nhl-500-goals` (HAND, 50 answers): Name an NHL player with 500 career goals
@@ -429,14 +429,14 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `first-overall-pick` (HAND, 64 answers): Name a #1 overall NHL draft pick
 - [x] `goalie-goal` (HAND, 19 answers): Name an NHL goalie who scored a goal
 - [x] `nhl-1000-points` (HAND, 104 answers): Name an NHL player with 1,000 career points
-- [ ] `nhl-arena` (HAND, 85 answers): Name an NHL arena
+- [x] `nhl-arena` (LIST NHL_ARENAS, 85 answers): Name an NHL arena
 - [x] `presidents-trophy` (HAND, 19 answers): Name a team that won the Presidents' Trophy
 - [x] `conn-smythe` (HAND, 54 answers): Name a Conn Smythe Trophy winner
 - [x] `hart-winner` (HAND, 63 answers): Name a Hart Trophy winner
 - [ ] `ea-nhl-cover` (HAND, 89 answers): Name a player on an EA NHL game cover
 - [x] `nhl-moved-team` (HAND, 12 answers): Name an NHL team that moved to a new city
 - [x] `nhl-50-goals` (HAND, 102 answers): Name an NHL player who scored 50 goals in a season
-- [ ] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
+- [x] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
 
 ### Ottawa
 - [x] `ottawa-neighbourhood` (LIST OTTAWA_NEIGHBOURHOODS, 336 answers): Name an Ottawa neighbourhood

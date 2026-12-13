@@ -3777,7 +3777,9 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name a hockey penalty",
     hint: "Anything a ref can call.",
-    sources: ["Wikipedia: Penalty (ice hockey), list of infractions, Dec 2026"],
+    sources: ["Wikipedia: Penalty (ice hockey), all penalty-type headings and every item in the complete infraction lists, Dec 2026"],
+    alsoValid: "HOCKEY_PENALTIES",
+    headByHand: true,
     answers: [
       { text: "Misconduct", tier: "rare", points: 60 },
       { text: "Game misconduct", tier: "rare", points: 60 },
@@ -13765,7 +13767,10 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name an NHL arena",
     hint: "Any NHL team's home rink, today's or old. Old names count.",
     rules: "Every NHL home arena on Wikipedia's List of National Hockey League arenas (current, former and defunct teams); old sponsor names (from Wikidata) count for the same building. Outdoor and neutral-site games don't count.",
-    sources: ["Wikipedia: List of National Hockey League arenas; Canadian Tire Centre; TD Place Arena; Ottawa Auditorium; The Arena (Ottawa)","Wikidata: each arena's names and former names"],
+    sources: ["Wikipedia: List of National Hockey League arenas; Duquesne Gardens; The Arena (Ottawa); Canadian Tire Centre; TD Place Arena; Ottawa Auditorium","Wikidata: each arena's names and former names"],
+    alsoValid: "NHL_ARENAS",
+    headByHand: true,
+    listAliases: { "The Forum": "Kia Forum", "The Arena": "The Arena, Ottawa" },
     answers: [
       { text: "Madison Square Garden", aliases: ["MSG"], tier: "plankton", points: 10 },
       { text: "Scotiabank Arena", aliases: ["Air Canada Centre"], tier: "plankton", points: 10 },
