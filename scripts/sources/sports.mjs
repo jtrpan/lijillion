@@ -1,6 +1,6 @@
 // Sports answer lists from the leagues' own data: NHL records API (records.nhl.com: trophies, draft, franchises),
 // NHL stats API (api.nhle.com), MLB Stats API (statsapi.mlb.com). Ranked by how often / how recently, best known first.
-import { get } from "../lib.mjs";
+import { get, wikitext } from "../lib.mjs";
 
 const REC = "https://records.nhl.com/site/api";
 const rank = (rows) => { // rows: [{ name, year }] → names, most wins first, then most recent
@@ -57,6 +57,36 @@ const mlbAward = (ids, label) => async () => {
 };
 
 export default {
+  async SWIM_EVENTS() {
+    const page = await wikitext("Swimming at the 2024 Summer Olympics");
+    const linkedEvents = [...page.matchAll(/\[\[Swimming at the 2024 Summer Olympics\s*[–-]\s*((?:Men's|Women's|Mixed)[^\]|]+)(?:\|[^\]]*)?\]\]/g)]
+      .map((m) => m[1].trim());
+    const poolEvents = [...new Set(linkedEvents.map((name) => name.replace(/(\d)-metre/g, "$1 metre")))];
+    const marathonDistance = page.match(/Marathon swimming\]\] consisted of two events: the men's and women's (\d+) kilometer races/)?.[1];
+    if (poolEvents.length !== 35 || !marathonDistance) {
+      throw new Error(`Expected 35 pool events and a two-race marathon event, found ${poolEvents.length} pool names`);
+    }
+    const names = [
+      ...poolEvents,
+      `Men's ${marathonDistance} kilometre marathon swimming`,
+      `Women's ${marathonDistance} kilometre marathon swimming`,
+    ];
+    if (names.length !== 37) throw new Error(`Expected all 37 Paris 2024 swimming events, found ${names.length}`);
+    const aliases = {};
+    for (const name of names) {
+      for (const alias of [
+        name.replace(/\bmetre\b/g, "m").replaceAll(" × ", "x"),
+        name.replace(/\bkilometre\b/g, "km").replace(/\bmetre\b/g, "m").replaceAll(" × ", "x"),
+        name.replace(/\bmetre\b/g, "").replaceAll(" × ", "x").replace(/\bfreestyle\b/g, "free").replace(/\s+/g, " ").trim(),
+      ]) if (alias !== name && !aliases[alias]) aliases[alias] = name;
+    }
+    return {
+      source: "Wikipedia: Swimming at the 2024 Summer Olympics, all linked event pages; pool schedule cited to World Aquatics and marathon schedule cited to the IOC",
+      method: "All 35 pool events and both marathon swims, from the Paris 2024 event page.",
+      tiers: { "deep-cut": names },
+      aliases,
+    };
+  },
   MLB_WS_MVP: mlbAward(["WSMVP"], "World Series MVP"),
   MLB_CY_YOUNG: mlbAward(["MLBCY", "ALCY", "NLCY"], "Cy Young winner"),
   NHL_500_GOALS: career("goals", 500, "500+ career goals"),

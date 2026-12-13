@@ -465,7 +465,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `dc-character` (LIST DC_CHARACTERS, 368 answers): Name a DC character
 
 ### Swimming
-- [x] `swim-event` (HAND, 19 answers): Name an Olympic swimming event
+- [x] `swim-event` (LIST SWIM_EVENTS, 37 answers): Name an Olympic swimming event
 - [x] `famous-swimmer` (LIST SWIMMERS, 7774 answers): Name a competitive swimmer
 - [ ] `swim-stroke` (HAND, 31 answers): Name a swimming stroke
 

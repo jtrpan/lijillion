@@ -4307,7 +4307,9 @@ export const PROMPTS: Prompt[] = [
     category: "Swimming",
     prompt: "Name an Olympic swimming event",
     hint: "Paris 2024 counts. Like \"100 free\".",
-    sources: ["Wikipedia: Swimming at the 2024 Summer Olympics (35 pool events + 2 marathon swims)"],
+    alsoValid: "SWIM_EVENTS",
+    headByHand: true,
+    sources: ["All 37 event pages from Wikipedia: Swimming at the 2024 Summer Olympics; pool schedule cites World Aquatics, marathon schedule cites the IOC"],
     answers: [
       { text: "100m freestyle", aliases: ["100 free", "100 freestyle", "100m free"], tier: "plankton", points: 10 },
       { text: "50m freestyle", aliases: ["50 free", "50 freestyle", "50m free"], tier: "plankton", points: 10 },
