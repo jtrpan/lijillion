@@ -111,7 +111,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `worlds-final-loser` (LIST LEAGUE_WORLDS_FINAL_LOSERS + hand tiers): Name a team that LOST a Worlds final
 - [x] `faker-worlds-champ` (LIST LEAGUE_FAKER_WORLDS_CHAMPIONS + hand tiers): Name a champion Faker played at Worlds
 - [x] `worlds-pentakill` (LIST LEAGUE_WORLDS_PENTAKILL_PLAYERS + hand tiers): Name a player who got a pentakill at Worlds
-- [ ] `msi-finalist` (HAND, 12 answers): Name a team that played in an MSI final
+- [x] `msi-finalist` (HAND, 12 answers): Name a team that played in an MSI final
 - [x] `c9-player` (LIST C9_PLAYERS, 54 answers): Name a Cloud9 League player, ever
 
 ### Music
