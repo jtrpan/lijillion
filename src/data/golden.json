@@ -4874,10 +4874,18 @@
       "Halo 5",
       "Halo Wars",
       "MCC",
-      "Spartan Assault"
+      "Spartan Assault",
+      "Halo: Recruit",
+      "Halo 5 Forge",
+      "Halo Custom Edition",
+      "Halo Wars Definitive Edition",
+      "Halo 2 (Windows Vista)",
+      "Halo: Combat Evolved for Macintosh"
     ],
     "reject": [
       "Halo 6",
+      "Halo Online",
+      "Halo: Mission Command",
       "Destiny",
       "Gears of War"
     ]

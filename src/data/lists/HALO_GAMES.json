@@ -1,0 +1,41 @@
+{
+ "name": "HALO_GAMES",
+ "source": "Wikipedia: List of Halo media (Mainline games + Other games); Halopedia Category:Halo games for additional released titles and port variants",
+ "retrieved": "2026-12-13",
+ "method": "Fetched every title row in both video-game tables and verified additional releases and port variants against Halopedia. Included separately released Custom Edition, Forge, and Recruit; treated ports and Halo 3: Mythic as aliases; excluded canceled projects, map packs, tabletop games, and in-game-only modes. The famous head is hand-tiered in prompts.ts. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+Halo+media",
+  "https://www.halopedia.org/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AHalo+games&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Halo: Combat Evolved",
+   "Halo 2",
+   "Halo 3",
+   "Halo 4",
+   "Halo 5: Guardians",
+   "Halo Infinite",
+   "Halo Wars",
+   "Halo 3: ODST",
+   "Halo: Reach",
+   "Halo: Combat Evolved Anniversary",
+   "Halo: Spartan Assault",
+   "Halo: The Master Chief Collection",
+   "Halo: Spartan Strike",
+   "Halo Wars 2",
+   "Halo: Fireteam Raven",
+   "Halo: Campaign Evolved",
+   "Halo 2: Anniversary",
+   "Halo 5: Forge",
+   "Halo Custom Edition",
+   "Halo Recruit",
+   "Halo Wars: Definitive Edition"
+  ]
+ },
+ "aliases": {
+  "Halo: Combat Evolved for Macintosh": "Halo: Combat Evolved",
+  "Halo: Combat Evolved (PC port)": "Halo: Combat Evolved",
+  "Halo 2 (Windows Vista)": "Halo 2",
+  "Halo 3: Mythic": "Halo 3"
+ }
+}
