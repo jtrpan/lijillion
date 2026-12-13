@@ -4890,12 +4890,22 @@
       "Unity",
       "Origins",
       "Valhalla",
-      "Altair's Chronicles"
+      "Altair's Chronicles",
+      "Assassin's Creed: Multiplayer Rearmed",
+      "Assassin's Creed: Recollection",
+      "Assassin's Creed Memories",
+      "Arno's Chronicles",
+      "Ezio Collection",
+      "Assassin's Creed III Remastered",
+      "Rogue Remastered"
     ],
     "reject": [
       "Prince of Persia",
       "Hitman",
-      "Far Cry"
+      "Far Cry",
+      "Assassin's Creed: Project Legacy",
+      "Assassin's Creed Jade",
+      "Assassin's Creed: Utopia"
     ]
   },
   "elder-scrolls-game": {
