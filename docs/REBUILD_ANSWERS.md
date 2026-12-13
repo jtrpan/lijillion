@@ -273,7 +273,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `norse-god` (LIST NORSE_GODS, 61 answers): Name a Norse god or goddess
 
 ### PlateUp!
-- [x] `plateup-dish` (HAND, 14 answers): Name a main dish in PlateUp!
+- [x] `plateup-dish` (HAND, 15 answers): Name a main dish in PlateUp!
 
 ### Pokémon
 - [x] `pokemon-type` (HAND, 21 answers): Name a Pokémon type

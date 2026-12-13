@@ -568,6 +568,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a main dish in PlateUp!",
     hint: "The dish you pick when you open the restaurant.",
     nouns: true,
+    sources: ["Official PlateUp! Wiki, Recipes page (Mains column; 15 base recipes), retrieved 2026-12-13"],
     answers: [
       { text: "Burgers", tier: "plankton", points: 10 },
       { text: "Pizza", tier: "plankton", points: 10 },
@@ -579,7 +580,8 @@ export const PROMPTS: Prompt[] = [
       { text: "Stir Fry", tier: "rare", points: 60 },
       { text: "Tacos", tier: "rare", points: 60 },
       { text: "Dumplings", tier: "deep-cut", points: 85 },
-      { text: "Sandwiches", tier: "deep-cut", points: 85,
+      { text: "Fajitas", tier: "deep-cut", points: 85 },
+      { text: "Sandwiches", aliases: ["Sandwich"], tier: "deep-cut", points: 85,
         note: "Sandwiches, a main added in the Buffet Update (December 2025). Bar Down." },
       { text: "Turkey", tier: "one-in-a-krillion", points: 100,
         funFact: "Turkey joined PlateUp!'s menu in the late-2022 holiday updates. A Christmas dish, for a Christmas gift. Merry Christmas, Matt." },
