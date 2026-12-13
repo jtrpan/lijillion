@@ -238,7 +238,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `cocktail` (LIST COCKTAILS, 608 answers): Name a cocktail
 - [x] `bread` (LIST BREADS, 1,012 answers): Name a type of bread
 - [x] `canadian-food` (HAND, 43 answers): Name a Canadian food
-- [ ] `pizza-topping` (HAND, 50 answers): Name a pizza topping
+- [x] `pizza-topping` (HAND, 50 answers): Name a pizza topping
 
 ### Games
 - [ ] `poker-hand` (HAND, 11 answers): Name a poker hand
