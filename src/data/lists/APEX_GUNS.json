@@ -1,0 +1,51 @@
+{
+ "name": "APEX_GUNS",
+ "source": "Apex Legends Wiki (apexlegends.wiki.gg): Weapon + Template:Nav-Weapons",
+ "retrieved": "2026-12-13",
+ "method": "Every firearm in Apex Legends across all 7 weapon classes plus the EPG-1 Launcher (32). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://apexlegends.wiki.gg/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Weapon",
+  "https://apexlegends.wiki.gg/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3ANav-Weapons"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "30-30 Repeater",
+   "Alternator SMG",
+   "Bocek Compound Bow",
+   "C.A.R. SMG",
+   "Charge Rifle",
+   "Devotion LMG",
+   "EPG-1 Launcher",
+   "EVA-8 Auto",
+   "G7 Scout",
+   "HAVOC Rifle",
+   "Hemlok Breach AR",
+   "Hemlok Burst AR",
+   "Kraber .50-Cal Sniper",
+   "L-STAR EMG",
+   "Longbow DMR",
+   "M600 Spitfire",
+   "Mastiff Shotgun",
+   "Mozambique Shotgun",
+   "Nemesis Burst AR",
+   "P2020",
+   "Peacekeeper",
+   "Prowler Burst PDW",
+   "R-301 Carbine",
+   "R-99 SMG",
+   "RE-45 Auto",
+   "RE-45 Burst",
+   "Rampage LMG",
+   "Sentinel",
+   "Triple Take",
+   "VK-47 Flatline",
+   "Volt SMG",
+   "Wingman"
+  ]
+ },
+ "aliases": {
+  "EPG": "EPG-1 Launcher",
+  "EPG-1": "EPG-1 Launcher",
+  "Devo": "Devotion LMG"
+ }
+}

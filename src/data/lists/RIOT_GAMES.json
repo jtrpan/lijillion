@@ -1,0 +1,36 @@
+{
+ "name": "RIOT_GAMES",
+ "source": "Wikipedia: Riot Games article, all tables in the Games section (including Riot Forge and minigames)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched game title cells from all Games-section tables; hand answers in prompts.ts tier the head and supply aliases. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Riot+Games"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "2XKO",
+   "Astro Teemo",
+   "Bandle Tale",
+   "Blitzcrank's Poro Roundup",
+   "Cho'Gath Eats the World",
+   "Convergence",
+   "Golden Spatula",
+   "Hextech Mayhem",
+   "League of Legends",
+   "League of Legends: Wild Rift",
+   "Legends of Runeterra",
+   "LoL Esports Manager",
+   "Project F",
+   "Project.execute",
+   "Ruined King",
+   "Song of Nunu",
+   "Star Guardian: Insomnia",
+   "Super Zac Ball",
+   "Teamfight Tactics",
+   "The Mageseeker",
+   "Valorant",
+   "Ziggs Arcade Blast"
+  ]
+ },
+ "aliases": {}
+}
