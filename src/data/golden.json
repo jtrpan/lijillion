@@ -4134,54 +4134,6 @@
       "Pig"
     ]
   },
-  "movie-christmas": {
-    "accept": [
-      "Home Alone",
-      "Elf",
-      "Die Hard",
-      "Love Actually",
-      "Klaus",
-      "Rare Exports",
-      "The Santa Clause"
-    ],
-    "reject": [
-      "Halloween",
-      "Titanic",
-      "Christmas"
-    ]
-  },
-  "movie-superhero": {
-    "accept": [
-      "The Dark Knight",
-      "Avengers",
-      "Iron Man",
-      "Logan",
-      "Mystery Men",
-      "Deadpool",
-      "Batman"
-    ],
-    "reject": [
-      "Titanic",
-      "Star Wars",
-      "Toy Story"
-    ]
-  },
-  "movie-pixar": {
-    "accept": [
-      "Toy Story",
-      "Up",
-      "Wall-E",
-      "Monsters Inc",
-      "Turning Red",
-      "Coco"
-    ],
-    "reject": [
-      "Shrek",
-      "Frozen",
-      "Despicable Me",
-      "Zootopia"
-    ]
-  },
   "tv-comedy": {
     "accept": [
       "Friends",
@@ -4775,87 +4727,6 @@
       "Alfredsson"
     ]
   },
-  "movie-disney": {
-    "accept": [
-      "Frozen",
-      "The Lion King",
-      "Aladdin",
-      "Moana",
-      "Snow White",
-      "Bambi",
-      "101 Dalmatians",
-      "The Black Cauldron"
-    ],
-    "reject": [
-      "Toy Story",
-      "Shrek",
-      "Up"
-    ]
-  },
-  "movie-dreamworks": {
-    "accept": [
-      "Shrek",
-      "Madagascar",
-      "Kung Fu Panda",
-      "Trolls",
-      "Spirit",
-      "Antz"
-    ],
-    "reject": [
-      "Toy Story",
-      "Frozen",
-      "Moana"
-    ]
-  },
-  "movie-ghibli": {
-    "accept": [
-      "Spirited Away",
-      "Totoro",
-      "Howl's Moving Castle",
-      "Nausicaa",
-      "Arrietty",
-      "Ocean Waves",
-      "Ponyo"
-    ],
-    "reject": [
-      "Your Name",
-      "Akira",
-      "Frozen"
-    ]
-  },
-  "movie-mcu": {
-    "accept": [
-      "Iron Man",
-      "Avengers",
-      "Endgame",
-      "Black Panther",
-      "Shang-Chi",
-      "The Incredible Hulk",
-      "Thor"
-    ],
-    "reject": [
-      "Logan",
-      "The Dark Knight",
-      "Superman"
-    ]
-  },
-  "movie-nolan": {
-    "accept": [
-      "The Dark Knight",
-      "Inception",
-      "Interstellar",
-      "Oppenheimer",
-      "The Prestige",
-      "Memento",
-      "Following",
-      "Tenet"
-    ],
-    "reject": [
-      "Avatar",
-      "Titanic",
-      "Jaws"
-    ]
-  },
   "tv-netflix": {
     "accept": [
       "Stranger Things",
@@ -4991,21 +4862,6 @@
       "Saint John"
     ]
   },
-  "bond-movie": {
-    "accept": [
-      "GoldenEye",
-      "Skyfall",
-      "License to Kill",
-      "Octopussy",
-      "OHMSS",
-      "Dr. No"
-    ],
-    "reject": [
-      "Mission: Impossible",
-      "Kingsman",
-      "Bond"
-    ]
-  },
   "cod-game": {
     "accept": [
       "BO2",
@@ -5094,80 +4950,6 @@
       "Crosby",
       "Eminem",
       "Gretzky"
-    ]
-  },
-  "movie-spielberg": {
-    "accept": [
-      "Jaws",
-      "E.T.",
-      "Jurassic Park",
-      "Indiana Jones",
-      "Duel",
-      "Hook"
-    ],
-    "reject": [
-      "Star Wars",
-      "Titanic",
-      "Gremlins"
-    ]
-  },
-  "movie-tarantino": {
-    "accept": [
-      "Pulp Fiction",
-      "Kill Bill",
-      "Django Unchained",
-      "Death Proof",
-      "Reservoir Dogs",
-      "Sin City"
-    ],
-    "reject": [
-      "Scarface",
-      "Goodfellas",
-      "Jaws"
-    ]
-  },
-  "movie-cameron": {
-    "accept": [
-      "Titanic",
-      "Avatar",
-      "Terminator 2",
-      "Aliens",
-      "Piranha II",
-      "True Lies"
-    ],
-    "reject": [
-      "Alien",
-      "Jaws",
-      "Predator"
-    ]
-  },
-  "star-wars-movie": {
-    "accept": [
-      "Star Wars",
-      "Empire Strikes Back",
-      "Episode 3",
-      "Rogue One",
-      "Solo",
-      "Clone Wars"
-    ],
-    "reject": [
-      "The Mandalorian",
-      "Star Trek",
-      "Dune"
-    ]
-  },
-  "fast-furious-movie": {
-    "accept": [
-      "Fast and Furious",
-      "Tokyo Drift",
-      "Fast 5",
-      "Furious 7",
-      "Hobbs and Shaw",
-      "Fast X"
-    ],
-    "reject": [
-      "Need for Speed",
-      "Gone in 60 Seconds"
     ]
   },
   "office-character": {
@@ -5458,94 +5240,6 @@
       "Mewtwo"
     ]
   },
-  "movie-scorsese": {
-    "accept": [
-      "Goodfellas",
-      "Taxi Driver",
-      "The Departed",
-      "Casino",
-      "Hugo",
-      "Boxcar Bertha"
-    ],
-    "reject": [
-      "The Godfather",
-      "Scarface",
-      "Heat"
-    ]
-  },
-  "movie-kubrick": {
-    "accept": [
-      "The Shining",
-      "2001",
-      "A Clockwork Orange",
-      "Full Metal Jacket",
-      "Spartacus",
-      "Fear and Desire"
-    ],
-    "reject": [
-      "Alien",
-      "Jaws",
-      "Apocalypse Now"
-    ]
-  },
-  "movie-burton": {
-    "accept": [
-      "Beetlejuice",
-      "Edward Scissorhands",
-      "Batman",
-      "Corpse Bride",
-      "Pee-wee"
-    ],
-    "reject": [
-      "Nightmare Before Christmas",
-      "Wednesday",
-      "Coraline"
-    ]
-  },
-  "movie-villeneuve": {
-    "accept": [
-      "Dune",
-      "Dune 2",
-      "Arrival",
-      "Sicario",
-      "Incendies",
-      "Maelstrom"
-    ],
-    "reject": [
-      "Interstellar",
-      "Blade Runner",
-      "Inception"
-    ]
-  },
-  "movie-cronenberg": {
-    "accept": [
-      "The Fly",
-      "Videodrome",
-      "Scanners",
-      "Crash",
-      "Shivers"
-    ],
-    "reject": [
-      "Alien",
-      "The Thing",
-      "Saw"
-    ]
-  },
-  "movie-jackson": {
-    "accept": [
-      "Fellowship of the Ring",
-      "Return of the King",
-      "Two Towers",
-      "King Kong",
-      "Bad Taste",
-      "The Hobbit"
-    ],
-    "reject": [
-      "Avatar",
-      "Narnia",
-      "Harry Potter"
-    ]
-  },
   "simpsons-character": {
     "accept": [
       "Homer",
@@ -5579,49 +5273,6 @@
       "Mars",
       "Polaris",
       "Sirius"
-    ]
-  },
-  "harry-potter-movie": {
-    "accept": [
-      "Philosopher's Stone",
-      "Sorcerer's Stone",
-      "Goblet of Fire",
-      "Deathly Hallows",
-      "Half Blood Prince"
-    ],
-    "reject": [
-      "Fantastic Beasts",
-      "The Hobbit",
-      "Narnia"
-    ]
-  },
-  "jurassic-movie": {
-    "accept": [
-      "Jurassic Park",
-      "Jurassic World",
-      "The Lost World",
-      "Fallen Kingdom",
-      "Jurassic Park 3"
-    ],
-    "reject": [
-      "King Kong",
-      "Godzilla",
-      "Avatar"
-    ]
-  },
-  "mission-impossible-movie": {
-    "accept": [
-      "Mission Impossible",
-      "Ghost Protocol",
-      "Fallout",
-      "Rogue Nation",
-      "MI3",
-      "Dead Reckoning"
-    ],
-    "reject": [
-      "Top Gun",
-      "Jack Reacher",
-      "John Wick"
     ]
   },
   "zelda-game": {
@@ -5817,61 +5468,6 @@
       "Geralt"
     ]
   },
-  "star-wars-character": {
-    "accept": [
-      "Vader",
-      "Luke",
-      "Han Solo",
-      "Yoda",
-      "Leia",
-      "Chewie",
-      "R2",
-      "Baby Yoda",
-      "Wicket"
-    ],
-    "reject": [
-      "Spock",
-      "Ewok",
-      "Porg",
-      "Gandalf"
-    ]
-  },
-  "lotr-character": {
-    "accept": [
-      "Frodo",
-      "Gandalf",
-      "Aragorn",
-      "Gollum",
-      "Sam",
-      "Merry",
-      "Pippin",
-      "Legolas",
-      "Tom Bombadil"
-    ],
-    "reject": [
-      "Smaug",
-      "Dumbledore",
-      "Harry Potter"
-    ]
-  },
-  "hp-character": {
-    "accept": [
-      "Harry",
-      "Hermione",
-      "Ron",
-      "Dumbledore",
-      "Snape",
-      "Voldemort",
-      "Hagrid",
-      "Dobby",
-      "Peeves",
-      "Merlin"
-    ],
-    "reject": [
-      "Gandalf",
-      "Frodo"
-    ]
-  },
   "canadian-musician": {
     "accept": [
       "Drake",
@@ -5939,55 +5535,6 @@
       "Steve",
       "Herobrine",
       "Diamond"
-    ]
-  },
-  "rocky-movie": {
-    "accept": [
-      "Rocky",
-      "Rocky 4",
-      "Rocky Balboa",
-      "Creed",
-      "Creed 2",
-      "Creed 3"
-    ],
-    "reject": [
-      "Raging Bull",
-      "Rambo",
-      "Cinderella Man"
-    ]
-  },
-  "transformers-movie": {
-    "accept": [
-      "Transformers",
-      "Bumblebee",
-      "Dark of the Moon",
-      "Age of Extinction",
-      "Transformers One",
-      "Transformers: The Movie"
-    ],
-    "reject": [
-      "Pacific Rim",
-      "Real Steel",
-      "Godzilla"
-    ]
-  },
-  "toy-story-character": {
-    "accept": [
-      "Woody",
-      "Buzz",
-      "Jessie",
-      "Rex",
-      "Hamm",
-      "Slinky",
-      "Forky",
-      "Lotso",
-      "Zurg",
-      "Wheezy"
-    ],
-    "reject": [
-      "Nemo",
-      "Shrek",
-      "Lightning McQueen"
     ]
   },
   "breaking-bad-character": {
@@ -6114,81 +5661,6 @@
       "McDavid"
     ]
   },
-  "movie-ridley-scott": {
-    "accept": [
-      "Gladiator",
-      "Alien",
-      "Blade Runner",
-      "The Martian",
-      "Black Hawk Down",
-      "The Duellists"
-    ],
-    "reject": [
-      "Aliens",
-      "Blade Runner 2049",
-      "Avatar"
-    ]
-  },
-  "movie-wes-anderson": {
-    "accept": [
-      "Grand Budapest Hotel",
-      "Fantastic Mr Fox",
-      "Moonrise Kingdom",
-      "Rushmore",
-      "Bottle Rocket",
-      "Isle of Dogs"
-    ],
-    "reject": [
-      "Amelie",
-      "Juno",
-      "Lady Bird"
-    ]
-  },
-  "movie-zemeckis": {
-    "accept": [
-      "Back to the Future",
-      "Forrest Gump",
-      "Cast Away",
-      "Roger Rabbit",
-      "Polar Express",
-      "I Wanna Hold Your Hand"
-    ],
-    "reject": [
-      "Jaws",
-      "E.T.",
-      "Big"
-    ]
-  },
-  "movie-michael-bay": {
-    "accept": [
-      "Transformers",
-      "Armageddon",
-      "Bad Boys",
-      "The Rock",
-      "Pearl Harbor",
-      "Pain and Gain"
-    ],
-    "reject": [
-      "Fast Five",
-      "Top Gun",
-      "Speed"
-    ]
-  },
-  "movie-del-toro": {
-    "accept": [
-      "Pan's Labyrinth",
-      "Shape of Water",
-      "Pacific Rim",
-      "Hellboy",
-      "Crimson Peak",
-      "Cronos"
-    ],
-    "reject": [
-      "Coraline",
-      "Godzilla",
-      "Alien"
-    ]
-  },
   "boxer": {
     "accept": [
       "Ali",
@@ -6256,37 +5728,6 @@
       "Blob",
       "Red",
       "Line"
-    ]
-  },
-  "disney-princess": {
-    "accept": [
-      "Cinderella",
-      "Ariel",
-      "Belle",
-      "Sleeping Beauty",
-      "Moana",
-      "Merida",
-      "Tiana"
-    ],
-    "reject": [
-      "Elsa",
-      "Anna",
-      "Tinker Bell"
-    ]
-  },
-  "infinity-stone": {
-    "accept": [
-      "Time",
-      "Time Stone",
-      "Space Stone",
-      "Tesseract",
-      "Mind",
-      "Soul Stone"
-    ],
-    "reject": [
-      "Gauntlet",
-      "Infinity Gauntlet",
-      "Thanos"
     ]
   },
   "halo-game": {
@@ -6387,38 +5828,6 @@
       "Jake Sully"
     ]
   },
-  "spider-man-movie": {
-    "accept": [
-      "Spider-Man",
-      "No Way Home",
-      "Into the Spider-Verse",
-      "Homecoming",
-      "Spider-Man 2",
-      "Amazing Spider-Man 2"
-    ],
-    "reject": [
-      "Venom",
-      "Morbius",
-      "Iron Man"
-    ]
-  },
-  "batman-actor": {
-    "accept": [
-      "Christian Bale",
-      "Keaton",
-      "Pattinson",
-      "Affleck",
-      "Clooney",
-      "Val Kilmer",
-      "Adam West",
-      "Lewis Wilson"
-    ],
-    "reject": [
-      "Kevin Conroy",
-      "Jack Nicholson",
-      "Heath Ledger"
-    ]
-  },
   "pizza-topping": {
     "accept": [
       "Pepperoni",
@@ -6467,23 +5876,6 @@
       "Homer",
       "Cartman",
       "Bart"
-    ]
-  },
-  "spider-man-villain": {
-    "accept": [
-      "Green Goblin",
-      "Doc Ock",
-      "Venom",
-      "Sandman",
-      "Vulture",
-      "Mysterio",
-      "The Spot",
-      "Big Wheel"
-    ],
-    "reject": [
-      "Thanos",
-      "Joker",
-      "Magneto"
     ]
   },
   "ancient-wonder": {
@@ -6960,27 +6352,6 @@
       "Driver's License"
     ]
   },
-  "joker-actor": {
-    "accept": [
-      "heath ledger",
-      "joaquin phoenix",
-      "nicholson",
-      "hamill",
-      "jared leto",
-      "keoghan",
-      "cesar romero",
-      "troy baker",
-      "galifianakis",
-      "storch",
-      "jerome"
-    ],
-    "reject": [
-      "Robert Pattinson",
-      "Margot Robbie",
-      "Christian Bale",
-      "Paul Dano"
-    ]
-  },
   "ice-throw": {
     "accept": [
       "hats",
@@ -7197,33 +6568,6 @@
       "Luka Doncic",
       "Anthony Davis",
       "Vince Carter"
-    ]
-  },
-  "hockey-movie": {
-    "accept": [
-      "mighty ducks",
-      "miracle",
-      "slapshot",
-      "goon",
-      "inside out 2",
-      "tooth fairy",
-      "youngblood",
-      "mystery alaska",
-      "love guru",
-      "sudden death",
-      "the sweater",
-      "hockey sweater",
-      "d2",
-      "goon 2",
-      "red army",
-      "les boys"
-    ],
-    "reject": [
-      "Happy Gilmore",
-      "Blades of Glory",
-      "Cool Runnings",
-      "Rocky",
-      "Ice Princess"
     ]
   },
   "ottawa-born-nhl": {
