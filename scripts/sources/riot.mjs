@@ -1,7 +1,7 @@
 // League champions (Riot Data Dragon), ranked by how often pros picked them since 2019 (Leaguepedia ScoreboardPlayers):
 // what a LoL esports fan has actually seen. build-data then cuts that order to Krillion's tier sizes. The famous head
 // (Teemo is popular but rarely picked by pros) is hand-tiered in each prompt, which always wins.
-import { category, get, wikitext } from "../lib.mjs";
+import { api, category, get, wikitext } from "../lib.mjs";
 import { cargo } from "./esports.mjs";
 
 let PICKS;
@@ -73,12 +73,43 @@ export default {
   },
   async LEAGUE_GAME_MODES() {
     const host = "https://wiki.leagueoflegends.com/en-us";
-    const pages = await category("League of Legends game modes", host);
-    const excluded = /(?:\/|:).*(?:patch history|patch and buff history)|^(?:User:|League Classic$|Classic$|Custom game$|Featured game mode$|Rotating Game Mode$|Normal game$|Ranked game$|WR:)/i;
-    const names = pages.map((p) => p.name).filter((n) => !excluded.test(n)).sort();
-    return { source: `${host} Category:League of Legends game modes (${names.length} main-namespace pages)`,
-      method: "Fetched all main-namespace category members, excluding patch-history and administrative pages; existing prompt answers tier common modes.",
-      tiers: { "deep-cut": names } };
+    const members = async (cat, namespace) => {
+      const out = [];
+      let cont = {};
+      for (;;) {
+        const page = await api(host, { action: "query", list: "categorymembers", cmtitle: `Category:${cat}`,
+          cmlimit: "500", cmnamespace: String(namespace), ...cont });
+        out.push(...page.query.categorymembers.map((m) => m.title.replace(/^(?:Category|File):/, "")));
+        if (!page.continue) return out;
+        cont = { cmcontinue: page.continue.cmcontinue };
+      }
+    };
+    const categories = ["League of Legends game modes", "Temporary game modes"];
+    const grouped = await Promise.all(categories.map(async (cat) => [await members(cat, 0), await members(cat, 14)]));
+    const childCats = [...new Set(grouped.flatMap(([, children]) => children))];
+    const childPages = await Promise.all(childCats.map((cat) => members(cat, 0)));
+    const clashPage = await wikitext("Clash", host);
+    const modePages = [...grouped.flatMap(([pages]) => pages), ...childPages.flat(), ...(clashPage ? ["Clash"] : [])];
+    const [gameModes, queues] = await Promise.all([
+      get("https://static.developer.riotgames.com/docs/lol/gameModes.json"),
+      get("https://static.developer.riotgames.com/docs/lol/queues.json"),
+    ]);
+    const excluded = /(?:\/|:).*(?:patch history|patch and buff history)|^(?:User:|League Classic$|Featured game mode$|Rotating Game Mode$|WR:)/i;
+    const queueNames = queues.flatMap((q) => [q.map, q.description?.replace(/\s+games?$/i, "")]).filter(Boolean);
+    const names = [...new Set([
+      ...modePages.map((n) => n.replace(/\s+\(game\)$/i, "")).filter((n) => !excluded.test(n)),
+      ...gameModes.map((m) => m.description.replace(/\s+games?$/i, "")).filter((n) => n && !/ and /.test(n)),
+      ...queueNames,
+    ])].sort();
+    const aliases = {};
+    for (const full of queueNames) {
+      const short = full.replace(/^\d+v\d+\s+/, "");
+      if (short !== full && !names.includes(short)) aliases[short] ??= full;
+    }
+    if (names.includes("Ranked game")) aliases.Ranked = "Ranked game";
+    return { source: `${host} mode and temporary-mode categories + Riot gameModes.json (${gameModes.length}) and queues.json (${queues.length})`,
+      method: "Union of all main-namespace pages in the game-mode and temporary-mode categories (including their subcategories), every official Riot game-mode description, and every official queue map/name.",
+      tiers: { "deep-cut": names }, aliases };
   },
   async LEAGUE_SUMMONER_SPELLS() {
     const host = "https://wiki.leagueoflegends.com/en-us";

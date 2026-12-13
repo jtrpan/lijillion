@@ -88,7 +88,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `lol-mage` (LIST LEAGUE_MAGES, 75 answers): Name a League mage
 - [x] `lol-fighter` (LIST LEAGUE_FIGHTERS, 60 answers): Name a League fighter (bruiser)
 - [x] `lol-no-mana` (LIST LEAGUE_NO_MANA + hand tiers): Name a League champion who doesn't use mana
-- [ ] `lol-game-mode` (HAND, 40 answers): Name a League of Legends game mode
+- [x] `lol-game-mode` (LIST LEAGUE_GAME_MODES + hand tiers): Name a League of Legends game mode
 - [x] `worlds-anthem` (LIST LEAGUE_WORLDS_ANTHEMS + hand tiers): Name a League Worlds anthem
 - [x] `lol-champ-two-part-name` (LIST LEAGUE_TWO_PART_NAME + hand tiers): Name a League champion with a space or an apostrophe in their name
 
