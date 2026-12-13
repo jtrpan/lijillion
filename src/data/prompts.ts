@@ -2083,6 +2083,9 @@ export const PROMPTS: Prompt[] = [
     category: "Cybersecurity",
     prompt: "Name a type of cyberattack",
     hint: "The technique, not a specific famous hack.",
+    sources: ["MITRE CAPEC complete attack-pattern catalog: every non-deprecated pattern and unique official alternate term"],
+    alsoValid: "CAPEC_ATTACK_TYPES",
+    headByHand: true,
     answers: [
       { text: "Virus", tier: "rare", points: 60 },
       { text: "Backdoor", tier: "rare", points: 60 },

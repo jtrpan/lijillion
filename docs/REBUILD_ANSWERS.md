@@ -64,8 +64,8 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
 
 ### Cybersecurity
-- [x] `famous-hack` (HAND, 84 answers): Name a famous hack or cyberattack
-- [ ] `cyberattack-type` (HAND, 84 answers): Name a type of cyberattack
+- [ ] `famous-hack` (HAND, 84 answers): Name a famous hack or cyberattack
+- [x] `cyberattack-type` (LIST CAPEC_ATTACK_TYPES + hand tiers): Name a type of cyberattack
 
 ### Hearthstone
 - [ ] `hearthstone-class` (HAND, 11 answers): Name a Hearthstone class
