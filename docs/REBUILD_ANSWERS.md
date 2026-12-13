@@ -278,42 +278,42 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### Pokémon
 - [x] `pokemon-type` (HAND, 21 answers): Name a Pokémon type
 - [ ] `pokemon-starter` (HAND, 31 answers): Name a starter Pokémon
-- [ ] `pokemon-legendary` (LIST POKEMON_LEGENDARY, 94 answers): Name a Legendary Pokémon
-- [ ] `ash-kanto-pokemon` (HAND, 14 answers): Name a Pokémon Ash owned in Kanto
+- [x] `pokemon-legendary` (LIST POKEMON_LEGENDARY, 94 answers): Name a Legendary Pokémon
+- [x] `ash-kanto-pokemon` (HAND, 14 answers): Name a Pokémon Ash owned in Kanto
 - [ ] `pokemon-region` (HAND, 34 answers): Name a Pokémon region
-- [ ] `pokemon-any` (LIST POKEMON, 1024 answers): Name a Pokémon
-- [ ] `pokemon-gen1` (LIST POKEMON_GEN1, 150 answers): Name one of the first 151 Pokémon
-- [ ] `pokemon-fire` (LIST POKEMON_FIRE, 87 answers): Name a Fire-type Pokémon
-- [ ] `pokemon-water` (LIST POKEMON_WATER, 159 answers): Name a Water-type Pokémon
-- [ ] `pokemon-grass` (LIST POKEMON_GRASS, 130 answers): Name a Grass-type Pokémon
-- [ ] `pokemon-electric` (LIST POKEMON_ELECTRIC, 73 answers): Name an Electric-type Pokémon
-- [ ] `pokemon-psychic` (LIST POKEMON_PSYCHIC, 109 answers): Name a Psychic-type Pokémon
-- [ ] `pokemon-ghost` (LIST POKEMON_GHOST, 74 answers): Name a Ghost-type Pokémon
-- [ ] `pokemon-dragon` (LIST POKEMON_DRAGON, 75 answers): Name a Dragon-type Pokémon
-- [ ] `pokemon-bug` (LIST POKEMON_BUG, 92 answers): Name a Bug-type Pokémon
-- [ ] `pokemon-fairy` (LIST POKEMON_FAIRY, 70 answers): Name a Fairy-type Pokémon
-- [ ] `pokemon-steel` (LIST POKEMON_STEEL, 79 answers): Name a Steel-type Pokémon
-- [ ] `pokemon-ice` (LIST POKEMON_ICE, 58 answers): Name an Ice-type Pokémon
-- [ ] `pokemon-rock` (LIST POKEMON_ROCK, 78 answers): Name a Rock-type Pokémon
-- [ ] `pokemon-ground` (LIST POKEMON_GROUND, 77 answers): Name a Ground-type Pokémon
-- [ ] `pokemon-fighting` (LIST POKEMON_FIGHTING, 84 answers): Name a Fighting-type Pokémon
-- [ ] `pokemon-poison` (LIST POKEMON_POISON, 86 answers): Name a Poison-type Pokémon
-- [ ] `pokemon-dark` (LIST POKEMON_DARK, 82 answers): Name a Dark-type Pokémon
-- [ ] `pokemon-normal` (LIST POKEMON_NORMAL, 133 answers): Name a Normal-type Pokémon
-- [ ] `pokemon-flying` (LIST POKEMON_FLYING, 113 answers): Name a Flying-type Pokémon
-- [ ] `pokemon-gen2` (LIST POKEMON_GEN2, 100 answers): Name a Gen 2 Pokémon
-- [ ] `pokemon-gen3` (LIST POKEMON_GEN3, 135 answers): Name a Gen 3 Pokémon
-- [ ] `pokemon-gen4` (LIST POKEMON_GEN4, 107 answers): Name a Gen 4 Pokémon
-- [ ] `pokemon-move` (LIST POKEMON_MOVES, 902 answers): Name a Pokémon move
-- [ ] `pokemon-ability` (LIST POKEMON_ABILITIES, 314 answers): Name a Pokémon ability
-- [ ] `poke-ball` (LIST POKE_BALLS, 37 answers): Name a type of Poké Ball
+- [x] `pokemon-any` (LIST POKEMON, 1024 answers): Name a Pokémon
+- [x] `pokemon-gen1` (LIST POKEMON_GEN1, 150 answers): Name one of the first 151 Pokémon
+- [x] `pokemon-fire` (LIST POKEMON_FIRE, 87 answers): Name a Fire-type Pokémon
+- [x] `pokemon-water` (LIST POKEMON_WATER, 159 answers): Name a Water-type Pokémon
+- [x] `pokemon-grass` (LIST POKEMON_GRASS, 130 answers): Name a Grass-type Pokémon
+- [x] `pokemon-electric` (LIST POKEMON_ELECTRIC, 73 answers): Name an Electric-type Pokémon
+- [x] `pokemon-psychic` (LIST POKEMON_PSYCHIC, 109 answers): Name a Psychic-type Pokémon
+- [x] `pokemon-ghost` (LIST POKEMON_GHOST, 74 answers): Name a Ghost-type Pokémon
+- [x] `pokemon-dragon` (LIST POKEMON_DRAGON, 76 answers): Name a Dragon-type Pokémon
+- [x] `pokemon-bug` (LIST POKEMON_BUG, 92 answers): Name a Bug-type Pokémon
+- [x] `pokemon-fairy` (LIST POKEMON_FAIRY, 70 answers): Name a Fairy-type Pokémon
+- [x] `pokemon-steel` (LIST POKEMON_STEEL, 79 answers): Name a Steel-type Pokémon
+- [x] `pokemon-ice` (LIST POKEMON_ICE, 58 answers): Name an Ice-type Pokémon
+- [x] `pokemon-rock` (LIST POKEMON_ROCK, 78 answers): Name a Rock-type Pokémon
+- [x] `pokemon-ground` (LIST POKEMON_GROUND, 77 answers): Name a Ground-type Pokémon
+- [x] `pokemon-fighting` (LIST POKEMON_FIGHTING, 84 answers): Name a Fighting-type Pokémon
+- [x] `pokemon-poison` (LIST POKEMON_POISON, 86 answers): Name a Poison-type Pokémon
+- [x] `pokemon-dark` (LIST POKEMON_DARK, 82 answers): Name a Dark-type Pokémon
+- [x] `pokemon-normal` (LIST POKEMON_NORMAL, 133 answers): Name a Normal-type Pokémon
+- [x] `pokemon-flying` (LIST POKEMON_FLYING, 113 answers): Name a Flying-type Pokémon
+- [x] `pokemon-gen2` (LIST POKEMON_GEN2, 100 answers): Name a Gen 2 Pokémon
+- [x] `pokemon-gen3` (LIST POKEMON_GEN3, 135 answers): Name a Gen 3 Pokémon
+- [x] `pokemon-gen4` (LIST POKEMON_GEN4, 107 answers): Name a Gen 4 Pokémon
+- [x] `pokemon-move` (LIST POKEMON_MOVES, 902 answers): Name a Pokémon move
+- [x] `pokemon-ability` (LIST POKEMON_ABILITIES, 314 answers): Name a Pokémon ability
+- [x] `poke-ball` (LIST POKE_BALLS, 37 answers): Name a type of Poké Ball
 - [ ] `pokemon-professor` (HAND, 58 answers): Name a Pokémon professor
-- [ ] `pokemon-gen5` (LIST POKEMON_GEN5, 156 answers): Name a Gen 5 Pokémon
-- [ ] `pokemon-gen6` (LIST POKEMON_GEN6, 72 answers): Name a Gen 6 Pokémon
-- [ ] `pokemon-gen7` (LIST POKEMON_GEN7, 88 answers): Name a Gen 7 Pokémon
-- [ ] `pokemon-gen8` (LIST POKEMON_GEN8, 96 answers): Name a Gen 8 Pokémon
-- [ ] `pokemon-gen9` (LIST POKEMON_GEN9, 120 answers): Name a Gen 9 Pokémon
-- [ ] `pokemon-game` (HAND, 39 answers): Name a main-series Pokémon game
+- [x] `pokemon-gen5` (LIST POKEMON_GEN5, 156 answers): Name a Gen 5 Pokémon
+- [x] `pokemon-gen6` (LIST POKEMON_GEN6, 72 answers): Name a Gen 6 Pokémon
+- [x] `pokemon-gen7` (LIST POKEMON_GEN7, 88 answers): Name a Gen 7 Pokémon
+- [x] `pokemon-gen8` (LIST POKEMON_GEN8, 96 answers): Name a Gen 8 Pokémon
+- [x] `pokemon-gen9` (LIST POKEMON_GEN9, 120 answers): Name a Gen 9 Pokémon
+- [x] `pokemon-game` (HAND, 41 answers): Name a main-series Pokémon game
 
 ### Rainbow Six Siege
 - [x] `siege-map` (HAND, 31 answers): Name a Rainbow Six Siege map
