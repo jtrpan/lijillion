@@ -685,8 +685,9 @@ export const PROMPTS: Prompt[] = [
     id: "programming-language",
     category: "Code",
     prompt: "Name a programming language",
-    sources: ["Wikipedia's list of ~650 languages + the modern ones below"],
+    sources: ["Wikidata programming-language entities and subclasses + the complete fetched Wikipedia list of programming languages"],
     alsoValid: "PROGRAMMING_LANGUAGES",
+    headByHand: true,
     answers: [
       { text: "LOLCODE", tier: "deep-cut", points: 85 },
       { text: "Whitespace", tier: "deep-cut", points: 85 },

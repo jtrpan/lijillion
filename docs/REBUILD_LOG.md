@@ -5,6 +5,7 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 ## Codex lane continuation — 2026-12-13
 
 - **Blizzard — `blizzard-game` / `BLIZZARD_GAMES`:** Fetched the complete Wikipedia list page, extracted all 23 game title fields, then included linked expansion titles and remasters mentioned in the fetched game notes, for 50 generated names. This extends the prompt’s hand-ranked game head with sourced expansions and remastered releases. All 50 source names passed live judging; `npm test` passes (17/17).
+- **Code — `programming-language` / `PROGRAMMING_LANGUAGES`:** Rebuilt from the complete fetched Wikipedia language list (647 entries before union) plus all 1,671 Wikidata instances/subclasses of programming language Q9143, with Wikidata sitelinks as the familiarity order. The union yields 1,740 canonical names and 687 unambiguous aliases. Checked 49 common/modern languages through prompt judging; every name passed. Audited all golden rejects; none were accepted. This caught a bad Wikidata alias mapping JSON to ABC, which is now suppressed. `npm test` passes (17/17).
 
 ## Codex lane — 2026-12-13
 

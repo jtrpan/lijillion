@@ -1,5 +1,5 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
-import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
+import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
 
 /** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
@@ -159,8 +159,33 @@ export default {
   },
 
   async PROGRAMMING_LANGUAGES() {
-    const langs = bullets(await wikitext("List of programming languages")).filter((l) => !/^(Lists?|Comparison|History) of/.test(l.name));
-    return ["Wikipedia: List of programming languages", await tiered(langs, { floor: "rare" })];
+    const wiki = bullets(await wikitext("List of programming languages"))
+      .filter((l) => !/^(Lists?|Comparison|History) of/.test(l.name));
+    const wd = await wikidata("?item wdt:P31/wdt:P279* wd:Q9143.", { min: 1 });
+    const byName = new Map();
+    for (const e of [...wd.entries, ...wiki.map((e) => ({ ...e, score: 0, aliases: [] }))]) {
+      const k = key(e.name);
+      if (!k) continue;
+      const old = byName.get(k);
+      if (!old || e.score > old.score) byName.set(k, { name: e.name, score: e.score ?? 0, aliases: [...(old?.aliases ?? []), ...(e.aliases ?? [])] });
+      else old.aliases.push(...(e.aliases ?? []));
+    }
+    const entries = [...byName.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    const nameKeys = new Set(entries.map((e) => key(e.name)));
+    // Wikidata's historical alt-labels can be unrelated collisions (JSON was attached to ABC's item).
+    const rejectAliases = new Set(["json"]);
+    const aliasOwners = new Map();
+    for (const e of entries) for (const a of new Set(e.aliases.map((s) => s.trim()).filter(Boolean))) {
+      const k = key(a);
+      if (!k || nameKeys.has(k) || rejectAliases.has(k)) continue;
+      aliasOwners.set(k, (aliasOwners.get(k) ?? 0) + 1);
+    }
+    const aliases = {};
+    for (const e of entries) for (const a of new Set(e.aliases.map((s) => s.trim()).filter(Boolean)))
+      if (aliasOwners.get(key(a)) === 1 && !nameKeys.has(key(a)) && !rejectAliases.has(key(a))) aliases[a] = e.name;
+    return { source: `Wikidata: all programming-language instances/subclasses (${wd.entries.length}) + Wikipedia's fetched List of programming languages (${wiki.length})`,
+      method: "Wikidata sitelinks rank all available language entities; the complete fetched Wikipedia list adds language names Wikidata omits.",
+      tiers: { schooler: entries.map((e) => e.name) }, aliases };
   },
   async AI_TERMS() {
     const out = [];
