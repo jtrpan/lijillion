@@ -8318,5 +8318,44 @@
       "Chile",
       "Iran"
     ]
+  },
+  "valorant-agent-country": {
+    "accept": [
+      "usa",
+      "america",
+      "korea",
+      "south korea",
+      "russia",
+      "uk",
+      "england",
+      "scotland",
+      "china",
+      "brazil",
+      "japan",
+      "mexico",
+      "germany",
+      "france",
+      "australia",
+      "morocco",
+      "sweden",
+      "philippines",
+      "turkey",
+      "india",
+      "norway",
+      "ghana",
+      "colombia",
+      "thailand",
+      "croatia",
+      "senegal"
+    ],
+    "reject": [
+      "Canada",
+      "Ireland",
+      "Omega Earth",
+      "Spain",
+      "Nigeria",
+      "Italy",
+      "Poland"
+    ]
   }
 }
