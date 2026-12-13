@@ -134,3 +134,4 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 ## Gemini lane — 2026-12-13
 
 - **D&D — `dnd-spell` / `DND_SPELLS`:** Rebuilt from the full Open5e SRD spell endpoint plus the Forgotten Realms Wiki's complete Spells and Cantrips categories, covering 5e SRD and named spells from across editions/books. The fetched union returned 4,013 names; existing hand answers continue to tier the famous head. `npm test` passes (17/17).
+- **D&D — `dnd-monster` / `DND_MONSTERS`:** Rebuilt from the full Open5e SRD monster endpoint plus the Forgotten Realms Wiki's Creatures category (including subcategories), covering 5e SRD and named creatures from across editions/books. The fetched union returned 3,361 names; existing hand answers continue to tier the famous head. `npm test` passes (17/17).
