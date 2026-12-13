@@ -219,7 +219,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `deadlock-hero` (LIST DEADLOCK_HEROES, 44 answers): Name a Deadlock hero
 
 ### Decor
-- [ ] `wall-decor` (HAND, 54 answers): Name something people hang on a wall
+- [x] `wall-decor` (HAND, 54 answers): Name something people hang on a wall
 
 ### Destiny 2
 - [ ] `destiny-raid` (HAND, 16 answers): Name a Destiny raid
