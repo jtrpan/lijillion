@@ -5850,7 +5850,7 @@ export const PROMPTS: Prompt[] = [
     category: "Destiny 2",
     prompt: "Name a Destiny 2 Super",
     hint: "Any class, any element.",
-    sources: ["Bungie API Destiny 2 manifest (DestinyInventoryItemDefinition, itemTypeDisplayName \"Super Ability\"), Dec 2026"],
+    sources: ["Destinypedia: Super, Subclass Supers (Destiny 2) table (retrieved 2026-12-13)"],
     answers: [
       { text: "Golden Gun", aliases: ["GG", "Golden Gun: Deadshot", "Golden Gun: Marksman"], tier: "plankton", points: 10 },
       { text: "Nova Bomb", aliases: ["Nova", "Nova Bomb: Cataclysm", "Nova Bomb: Vortex"], tier: "plankton", points: 10 },
