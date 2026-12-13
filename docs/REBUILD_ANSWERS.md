@@ -74,7 +74,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `hs-legendary` (LIST HS_LEGENDARIES, 884 answers): Name a Hearthstone legendary minion
 
 ### League of Legends
-- [ ] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
+- [x] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
 - [x] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
 - [x] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
 - [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
