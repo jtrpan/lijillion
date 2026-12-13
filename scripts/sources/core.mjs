@@ -1,5 +1,5 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
-import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases } from "../lib.mjs";
+import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
 
 /** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
@@ -179,8 +179,35 @@ export default {
   },
 
   async PROGRAMMING_LANGUAGES() {
-    const langs = bullets(await wikitext("List of programming languages")).filter((l) => !/^(Lists?|Comparison|History) of/.test(l.name));
-    return ["Wikipedia: List of programming languages", await tiered(langs, { floor: "rare" })];
+    const wiki = bullets(await wikitext("List of programming languages"))
+      .filter((l) => !/^(Lists?|Comparison|History) of/.test(l.name));
+    const wd = await wikidata("?item wdt:P31/wdt:P279* wd:Q9143.", { min: 1 });
+    // Keep meaningful punctuation distinct: J/J#, Q/Q#, F/F*, and Charm/Charm++ are separate languages.
+    const languageKey = (name) => key(name.replace(/#/g, " sharp ").replace(/\+/g, " plus ").replace(/\*/g, " star "));
+    const byName = new Map();
+    for (const e of [...wd.entries, ...wiki.map((e) => ({ ...e, score: 0, aliases: [] }))]) {
+      const k = languageKey(e.name);
+      if (!k) continue;
+      const old = byName.get(k);
+      if (!old || e.score > old.score) byName.set(k, { name: e.name, score: e.score ?? 0, aliases: [...(old?.aliases ?? []), ...(e.aliases ?? [])] });
+      else old.aliases.push(...(e.aliases ?? []));
+    }
+    const entries = [...byName.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    const nameKeys = new Set(entries.map((e) => languageKey(e.name)));
+    // Wikidata's historical alt-labels can be unrelated collisions (JSON was attached to ABC's item).
+    const rejectAliases = new Set(["json"]);
+    const aliasOwners = new Map();
+    for (const e of entries) for (const a of new Set(e.aliases.map((s) => s.trim()).filter(Boolean))) {
+      const k = languageKey(a);
+      if (!k || nameKeys.has(k) || rejectAliases.has(k)) continue;
+      aliasOwners.set(k, (aliasOwners.get(k) ?? 0) + 1);
+    }
+    const aliases = {};
+    for (const e of entries) for (const a of new Set(e.aliases.map((s) => s.trim()).filter(Boolean)))
+      if (aliasOwners.get(languageKey(a)) === 1 && !nameKeys.has(languageKey(a)) && !rejectAliases.has(languageKey(a))) aliases[a] = e.name;
+    return { source: `Wikidata: all programming-language instances/subclasses (${wd.entries.length}) + Wikipedia's fetched List of programming languages (${wiki.length})`,
+      method: "Wikidata sitelinks rank all available language entities; the complete fetched Wikipedia list adds language names Wikidata omits.",
+      tiers: { schooler: entries.map((e) => e.name) }, aliases };
   },
   async AI_TERMS() {
     const out = [];
@@ -421,10 +448,13 @@ export default {
   },
   async HEARTHSTONE_SETS() {
     const e = await category("Expansions", "https://hearthstone.wiki.gg");
-    const names = e.map((x) => x.name).filter((n) => n !== "Expansion");
+    const historical = await wikitext("List of Hearthstone expansions");
+    const excluded = /^(Background|Basic, Classic, Reward, Hall of Fame, and Core|Core(?: \d{4})?|References|External links)$/i;
+    const names = [...new Set([...e.map((x) => x.name), ...[...historical.matchAll(/^={3}\s*(.*?)\s*={3}\s*$/gm)].map((m) => clean(m[1]))]
+      .filter((n) => n !== "Expansion" && !excluded.test(n)))];
     // Players use the place: "Mean Streets of Gadgetzan" → Gadgetzan, "Showdown in the Badlands" → Badlands.
     const aliases = Object.fromEntries(names.map((n) => [n.replace(/^.* (of|in|to|at) (the )?/, ""), n]).filter(([a, n]) => a !== n));
-    return { source: "hearthstone.wiki.gg Category:Expansions", tiers: flat("rare", names), aliases };
+    return { source: "hearthstone.wiki.gg Category:Expansions + Wikipedia List of Hearthstone expansions (historical adventure headings)", tiers: flat("rare", names), aliases };
   },
   async JAPANESE_DISHES() {
     const NOT_JAPANESE = new Set(["Pan", "Ice cream", "Pizza", "Monosodium glutamate"]);

@@ -54,43 +54,43 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `hsbg-quilboar` (LIST HSBG_QUILBOAR, 94 answers): Name a Quilboar minion in Battlegrounds
 
 ### Blizzard
-- [ ] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
+- [x] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
 
 ### Caedrel
 - [x] `caedrel-team` (LIST CAEDREL_TEAMS, plus hand-ranked answers): Name a team Caedrel played for
 
 ### Code
-- [ ] `programming-language` (LIST PROGRAMMING_LANGUAGES, 664 answers): Name a programming language
+- [x] `programming-language` (LIST PROGRAMMING_LANGUAGES, 1761 answers): Name a programming language
 - [x] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
 
 ### Cybersecurity
 - [ ] `famous-hack` (HAND, 84 answers): Name a famous hack or cyberattack
-- [ ] `cyberattack-type` (HAND, 84 answers): Name a type of cyberattack
+- [x] `cyberattack-type` (LIST CAPEC_ATTACK_TYPES + hand tiers): Name a type of cyberattack
 
 ### Hearthstone
-- [ ] `hearthstone-class` (HAND, 11 answers): Name a Hearthstone class
-- [ ] `hearthstone-set` (LIST HEARTHSTONE_SETS, 39 answers): Name a Hearthstone expansion or adventure
-- [ ] `hs-classic-legendary` (HAND, 36 answers): Name a legendary from Hearthstone's Classic set
-- [ ] `hs-legendary` (LIST HS_LEGENDARIES, 884 answers): Name a Hearthstone legendary minion
+- [x] `hearthstone-class` (LIST HS_CLASSES + hand tiers): Name a Hearthstone class
+- [ ] `hearthstone-set` (LIST HEARTHSTONE_SETS, 42 sourced names): Name a Hearthstone expansion or adventure
+- [x] `hs-classic-legendary` (LIST HS_CLASSIC_LEGENDARIES + hand tiers): Name a legendary from Hearthstone's Classic set
+- [x] `hs-legendary` (LIST HS_LEGENDARIES, 884 answers): Name a Hearthstone legendary minion
 
 ### League of Legends
-- [ ] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
+- [x] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
 - [x] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
 - [x] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
 - [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
-- [ ] `lol-summoner-spell` (HAND, 22 answers): Name a League summoner spell
-- [ ] `lol-keystone` (HAND, 21 answers): Name a keystone rune in League
-- [ ] `lol-epic-monster` (HAND, 12 answers): Name an epic monster on Summoner's Rift
+- [x] `lol-summoner-spell` (LIST LEAGUE_SUMMONER_SPELLS + hand tiers): Name a League summoner spell
+- [x] `lol-keystone` (LIST LEAGUE_KEYSTONES + hand tiers): Name a keystone rune in League
+- [x] `lol-epic-monster` (LIST LEAGUE_EPIC_MONSTERS + hand tiers): Name an epic monster on Summoner's Rift
 - [x] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin
 - [x] `lol-marksman` (LIST LEAGUE_MARKSMEN, 33 answers): Name a League marksman (ADC)
 - [x] `lol-tank` (LIST LEAGUE_TANKS, 46 answers): Name a League tank
 - [x] `lol-support` (LIST LEAGUE_SUPPORTS, 43 answers): Name a League support champion
 - [x] `lol-mage` (LIST LEAGUE_MAGES, 75 answers): Name a League mage
 - [x] `lol-fighter` (LIST LEAGUE_FIGHTERS, 60 answers): Name a League fighter (bruiser)
-- [ ] `lol-no-mana` (HAND, 28 answers): Name a League champion who doesn't use mana
+- [x] `lol-no-mana` (LIST LEAGUE_NO_MANA + hand tiers): Name a League champion who doesn't use mana
 - [ ] `lol-game-mode` (HAND, 40 answers): Name a League of Legends game mode
 - [ ] `worlds-anthem` (HAND, 13 answers): Name a League Worlds anthem
-- [ ] `lol-champ-two-part-name` (HAND, 19 answers): Name a League champion with a space or an apostrophe in their name
+- [x] `lol-champ-two-part-name` (LIST LEAGUE_TWO_PART_NAME + hand tiers): Name a League champion with a space or an apostrophe in their name
 
 ### LoL Esports
 - [ ] `worlds-winner` (HAND, 11 answers): Name a team that won League Worlds

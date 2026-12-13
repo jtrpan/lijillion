@@ -195,9 +195,10 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   scripts/sources/sports.mjs), MLB awards (MLB Stats API), Deezer songs helper (TWICE widened to every song, BABYMONSTER,
   aespa), K-pop soloists (Wikidata) and girl groups (dbkpop+Wikipedia+Wikidata), Ottawa places (Wikidata, Gatineau stays
   a trap), NBA players (nba_api static index), hockey slang (+Wiktionary), cut-offs removed (swimmers, Marvel, DC).
-  match.ts: lists over 10k names match their Bar Down tail exactly (speed test). Status: 119/380 done; codex lane 40
-  left, gemini lane 101 (Codex takes it after its own; Antigravity when its quota resets; Gemini CLI personal login is
-  dead), open lane 69 (Copilot), friend-group 51 (Claude only, private data; later, when usage allows).
+  match.ts: lists over 10k names match their Bar Down tail exactly (speed test). Status after the second merge
+  (codex 0287bb4 + copilot 4137874): 188/380 ticked; codex lane 30 left, open lane 10 left (no complete public source),
+  gemini lane 101 (Codex top-down after its own lane, Copilot bottom-up; Gemini CLI personal login is dead),
+  friend-group 51 (Claude only, private data; later, when usage allows).
   Claude's helper scripts: ~/Documents/Personal/Projects/Mattillion-tools (ship.sh = test-gated commit+push).
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:

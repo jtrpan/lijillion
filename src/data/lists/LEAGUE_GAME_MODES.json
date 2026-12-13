@@ -1,0 +1,48 @@
+{
+ "name": "LEAGUE_GAME_MODES",
+ "source": "https://wiki.leagueoflegends.com/en-us Category:League of Legends game modes (34 main-namespace pages)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched all main-namespace category members, excluding patch-history and administrative pages; existing prompt answers tier common modes. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ALeague+of+Legends+game+modes&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "ARAM",
+   "ARAM: Mayhem",
+   "All Random Summoner's Rift",
+   "Arena",
+   "Ascension",
+   "Black Market Brawlers",
+   "Co-op vs. AI",
+   "Dark Star: Singularity",
+   "Definitely Not Dominion",
+   "Dominion",
+   "Doom Bots",
+   "Draft Pick",
+   "Hexakill",
+   "Hunt of the Blood Moon",
+   "Invasion",
+   "Legend of the Poro King",
+   "Nemesis Draft",
+   "Nexus Blitz",
+   "Nexus Siege",
+   "OVERCHARGE",
+   "Odyssey: Extraction",
+   "One for All",
+   "Practice Tool",
+   "Quickplay",
+   "Showdown",
+   "Snow Battle ARURF",
+   "Snowdown Showdown",
+   "Swarm",
+   "Swiftplay",
+   "Team Builder",
+   "Teamfight Tactics",
+   "Tutorial",
+   "Ultimate Spellbook",
+   "Ultra Rapid Fire"
+  ]
+ },
+ "aliases": {}
+}

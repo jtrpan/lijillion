@@ -1,7 +1,7 @@
 // League champions (Riot Data Dragon), ranked by how often pros picked them since 2019 (Leaguepedia ScoreboardPlayers):
 // what a LoL esports fan has actually seen. build-data then cuts that order to Krillion's tier sizes. The famous head
 // (Teemo is popular but rarely picked by pros) is hand-tiered in each prompt, which always wins.
-import { get, wikitext } from "../lib.mjs";
+import { category, get, wikitext } from "../lib.mjs";
 import { cargo } from "./esports.mjs";
 
 let PICKS;
@@ -55,4 +55,73 @@ export default {
   LEAGUE_SUPPORTS: ranked("Support"),
   LEAGUE_MAGES: ranked("Mage"),
   LEAGUE_FIGHTERS: ranked("Fighter"),
+  async LEAGUE_NO_MANA() {
+    const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
+    const data = (await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`)).data;
+    const names = Object.values(data).filter((c) => c.partype && c.partype !== "Mana").map((c) => c.name).sort();
+    return { source: `Riot Data Dragon v${v} champion.json: ${names.length} champions with a non-Mana resource`,
+      method: "Filtered the complete champion catalog by Riot's partype field; hand answers in prompts.ts tier the head.",
+      tiers: { "deep-cut": names }, aliases: Object.fromEntries(Object.entries(NICKS).filter(([a, n]) => names.includes(n) && a !== n)) };
+  },
+  async LEAGUE_TWO_PART_NAME() {
+    const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
+    const data = (await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`)).data;
+    const names = Object.values(data).map((c) => c.name).filter((n) => /[ ']/.test(n)).sort();
+    return { source: `Riot Data Dragon v${v} champion.json: ${names.length} names containing a space or apostrophe`,
+      method: "Filtered the complete current champion catalog by the exact prompt rule.", tiers: { "deep-cut": names },
+      aliases: Object.fromEntries(Object.entries(NICKS).filter(([a, n]) => names.includes(n) && a !== n)) };
+  },
+  async LEAGUE_GAME_MODES() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const pages = await category("League of Legends game modes", host);
+    const excluded = /(?:\/|:).*(?:patch history|patch and buff history)|^(?:User:|League Classic$|Classic$|Custom game$|Featured game mode$|Rotating Game Mode$|Normal game$|Ranked game$|WR:)/i;
+    const names = pages.map((p) => p.name).filter((n) => !excluded.test(n)).sort();
+    return { source: `${host} Category:League of Legends game modes (${names.length} main-namespace pages)`,
+      method: "Fetched all main-namespace category members, excluding patch-history and administrative pages; existing prompt answers tier common modes.",
+      tiers: { "deep-cut": names } };
+  },
+  async LEAGUE_SUMMONER_SPELLS() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const raw = await wikitext("Summoner spell", host);
+    const dominion = await wikitext("Dominion", host);
+    const main = raw.split("== Featured Game Mode summoner spells ==")[0];
+    const removed = raw.split("== Removed summoner spells ==")[1]?.split("== Trivia ==")[0] ?? "";
+    const names = [...new Set([main, removed, dominion.match(/\{\{si\|Enhanced Recall\}\}/)?.[0] ?? ""]
+      .join("\n").matchAll(/\{\{si\|([^|}]+)/g))]
+      .map((m) => m[1].trim()).filter((n) => n && !/^(?:size|link|variant)$/i.test(n)).sort();
+    return { source: `${host}/Summoner_spell: standard, upgraded, and removed summoner-spell tables (${names.length} names)`,
+      method: "Fetched the game wiki page and extracted spell names only from its standard/upgrades and explicitly removed summoner spell sections; mode-only spells are excluded by the prompt hint.",
+      tiers: { "deep-cut": names } };
+  },
+  async LEAGUE_EPIC_MONSTERS() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const raw = await wikitext("Monster", host);
+    const current = raw.slice(raw.indexOf(";Epic"), raw.indexOf(";Large"));
+    const history = raw.split("== Patch History ==")[1]?.split("==")[0] ?? "";
+    const currentNames = [...current.matchAll(/\{\{ui\|([^|}]+)/g)].map((m) => m[1].trim());
+    const newEpicLines = history.split("\n").filter((line) => /New epic monster:/i.test(line));
+    const added = newEpicLines.flatMap((line) => [...line.matchAll(/\{\{ui\|([^|}]+)/g)].map((m) => m[1].trim()));
+    const epicTokens = new Set([...currentNames, ...added].flatMap((n) => n.toLowerCase().split(/\s+/)));
+    const removed = history.split("\n").filter((line) => /Removed:/i.test(line))
+      .flatMap((line) => [...line.matchAll(/\{\{ui\|([^|}]+)/g)].map((m) => m[1].trim()))
+      .filter((name) => name.toLowerCase().split(/\s+/).some((token) => epicTokens.has(token)));
+    // The historical page records the old generic Dragon epic camp by name in its Rift monster patch history.
+    const historicDragon = /\{\{ui\|Dragon\}\}/i.test(history) ? ["Dragon"] : [];
+    const historicNames = [...added, ...removed, ...historicDragon];
+    const names = [...new Set([...currentNames, ...historicNames])].sort();
+    return { source: `${host}/Monster: complete Epic list plus patch history (${names.length} current and historical names)`,
+      method: "Fetched the game wiki's explicit Epic monster section and historical patch entries for added or removed epic monsters on Summoner's Rift.",
+      tiers: { "deep-cut": names }, aliases: names.includes("Voidgrub") ? { Voidgrubs: "Voidgrub", "Void Grubs": "Voidgrub" } : {} };
+  },
+  async LEAGUE_KEYSTONES() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const paths = ["Domination", "Inspiration", "Precision", "Resolve", "Sorcery"];
+    const pages = await Promise.all(paths.map((page) => wikitext(page, host)));
+    const names = [...new Set(pages.flatMap((raw) => raw.split("\n")
+      .filter((line) => /keystone rune/i.test(line))
+      .flatMap((line) => [...line.matchAll(/\{\{ri\|([^|}]+)/gi)].map((m) => m[1].trim()))))].sort();
+    return { source: `${host}: all five Rune path pages' Keystone lists and Keystone Rune patch-history rows (${names.length} names)`,
+      method: "Fetched the five official game-wiki rune-path pages and extracted only current keystone rows plus lines explicitly labeled as keystone changes, including removed keystones.",
+      tiers: { "deep-cut": names } };
+  },
 };

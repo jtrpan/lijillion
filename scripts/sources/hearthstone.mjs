@@ -41,6 +41,24 @@ const tribe = (race, label) => async () => {
 };
 
 export default {
+  async HS_CLASSES() {
+    const cards = await get(URL);
+    const ids = [...new Set(cards.flatMap((c) => [...(c.classes ?? []), ...(c.playerClass ? [c.playerClass] : [])]))]
+      .filter((id) => id !== "NEUTRAL");
+    const pretty = { DEATHKNIGHT: "Death Knight", DEMONHUNTER: "Demon Hunter", DRUID: "Druid", HUNTER: "Hunter", MAGE: "Mage",
+      PALADIN: "Paladin", PRIEST: "Priest", ROGUE: "Rogue", SHAMAN: "Shaman", WARLOCK: "Warlock", WARRIOR: "Warrior" };
+    const names = ids.map((id) => pretty[id]).filter(Boolean).sort((a, b) => a.localeCompare(b));
+    return { source: `${SOURCE}: distinct player classes in the complete card dataset (${names.length}, Neutral excluded)`,
+      method: "Canonical class names are derived from card class metadata; Neutral is not a playable class.", tiers: { "deep-cut": names } };
+  },
+  async HS_CLASSIC_LEGENDARIES() {
+    const cards = (await get(URL)).filter((c) => c.set === "VANILLA" && c.rarity === "LEGENDARY" && c.type === "MINION")
+      .sort((a, b) => a.dbfId - b.dbfId);
+    const names = [...new Set(cards.map((c) => c.name))];
+    return { source: `${SOURCE}: all ${names.length} legendary minions in set VANILLA`,
+      method: "Complete original VANILLA set legendary minions, in card release order.",
+      tiers: { schooler: names }, aliases: shortNames(names) };
+  },
   async HSBG_MINION_TYPES() {
     const cards = await get(URL);
     const races = new Set();
