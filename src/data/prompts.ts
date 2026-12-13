@@ -1401,7 +1401,9 @@ export const PROMPTS: Prompt[] = [
     category: "TFT",
     prompt: "Name a Teamfight Tactics set",
     hint: "Mid-sets count too.",
-    sources: ["every set through Set 19 (Wikipedia)"],
+    alsoValid: "TFT_SETS",
+    headByHand: true,
+    sources: ["League of Legends Wiki Template:Teamfight Tactics/Sets, current sets and all named mid-set expansions"],
     answers: [
       { text: "Into the Arcane", aliases: ["Set 13"], tier: "plankton", points: 10 },
       { text: "Cyber City", aliases: ["Set 14"], tier: "plankton", points: 10 },

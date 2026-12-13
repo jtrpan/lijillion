@@ -1,0 +1,40 @@
+{
+ "name": "TFT_SETS",
+ "source": "League of Legends Wiki Template:Teamfight Tactics/Sets: all set and expansion entries (26 names)",
+ "retrieved": "2026-12-13",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3ATeamfight+Tactics%2FSets"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Prismatic Tour",
+   "Enchanted Wilds",
+   "Space Gods",
+   "Lore & Legends",
+   "K.O. Coliseum",
+   "Cyber City",
+   "Into the Arcane",
+   "Magic N’ Mayhem",
+   "Inkborn Fables",
+   "Remix Rumble",
+   "Reforged",
+   "Horizonbound",
+   "Monsters Attack!",
+   "Glitched Out!",
+   "Dragonlands",
+   "Uncharted Realms",
+   "Gizmos & Gadgets",
+   "Neon Nights",
+   "Reckoning",
+   "Dawn of Heroes",
+   "Fates",
+   "Festival of Beasts",
+   "Galaxies",
+   "Return to the Stars",
+   "Beta Set",
+   "Rise of the Elements"
+  ]
+ },
+ "aliases": {}
+}

@@ -322,6 +322,15 @@ export default {
       method: "Fetched the full hero category, extracted each non-empty realname infobox value, and removed explanatory aliases in parentheses and reference markup. Bastion, Orisa, Ramattra, Shion, and Hudson have no listed real name.",
       tiers: flat("deep-cut", [...names]), aliases };
   },
+  async TFT_SETS() {
+    const raw = await wikitext("Template:Teamfight Tactics/Sets", "https://wiki.leagueoflegends.com/en-us");
+    const linked = [...raw.matchAll(/\[\[(TFT:[^\]|]+)\|([^\]]+)\]\]/g)]
+      .filter((m) => m[1] !== "TFT:Set" && !m[1].startsWith("TFT:List of champions"))
+      .map((m) => clean(m[2]));
+    const early = [...raw.matchAll(/\{\{tip\|TFT (Beta Set|Rise of the Elements)\|([^}]+)\}\}/g)].map((m) => clean(m[2]));
+    const names = [...new Set([...linked, ...early].filter((n) => n && n !== "list"))];
+    return [`League of Legends Wiki Template:Teamfight Tactics/Sets: all set and expansion entries (${names.length} names)`, flat("deep-cut", names)];
+  },
   async TWITCH_STREAMERS() {
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");
