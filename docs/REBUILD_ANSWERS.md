@@ -242,7 +242,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Games
 - [x] `poker-hand` (HAND, 11 answers): Name a poker hand
-- [ ] `board-game` (LIST BOARD_GAMES, 789 answers): Name a board game
+- [x] `board-game` (LIST BOARD_GAMES, 789 answers): Name a board game
 - [ ] `game-console` (LIST CONSOLES, 255 answers): Name a video game console
 - [ ] `nintendo-game` (LIST NINTENDO_GAMES, 587 answers): Name a Nintendo game
 - [ ] `valve-game` (LIST VALVE_GAMES, 52 answers): Name a Valve game
