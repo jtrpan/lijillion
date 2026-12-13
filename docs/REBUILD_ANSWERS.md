@@ -93,15 +93,15 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### LoL Esports
 - [ ] `worlds-winner` (HAND, 11 answers): Name a team that won League Worlds
 - [ ] `esports-org` (HAND, 115 answers): Name an esports organization
-- [ ] `t1-player` (LIST T1_PLAYERS, 69 answers): Name a T1 League player, ever
-- [ ] `lck-team` (LIST LCK_TEAMS, 98 answers): Name an LCK team, any era
-- [ ] `t1-top` (LIST T1_TOP, 14 answers): Name a T1 top laner, ever
-- [ ] `t1-jungle` (LIST T1_JUNGLE, 17 answers): Name a T1 jungler, ever
-- [ ] `t1-support` (LIST T1_SUPPORT, 12 answers): Name a T1 support, ever
-- [ ] `tsm-player` (LIST TSM_PLAYERS, 58 answers): Name a TSM League player, ever
-- [ ] `g2-player` (LIST G2_PLAYERS, 59 answers): Name a G2 League player, ever
-- [ ] `fnatic-player` (LIST FNATIC_PLAYERS, 72 answers): Name a Fnatic League player, ever
-- [ ] `geng-player` (LIST GENG_PLAYERS, 75 answers): Name a Gen.G League player, ever
+- [x] `t1-player` (LIST T1_PLAYERS, 69 answers): Name a T1 League player, ever
+- [x] `lck-team` (LIST LCK_TEAMS, 98 answers): Name an LCK team, any era
+- [x] `t1-top` (LIST T1_TOP, 14 answers): Name a T1 top laner, ever
+- [x] `t1-jungle` (LIST T1_JUNGLE, 17 answers): Name a T1 jungler, ever
+- [x] `t1-support` (LIST T1_SUPPORT, 12 answers): Name a T1 support, ever
+- [x] `tsm-player` (LIST TSM_PLAYERS, 58 answers): Name a TSM League player, ever
+- [x] `g2-player` (LIST G2_PLAYERS, 59 answers): Name a G2 League player, ever
+- [x] `fnatic-player` (LIST FNATIC_PLAYERS, 72 answers): Name a Fnatic League player, ever
+- [x] `geng-player` (LIST GENG_PLAYERS, 75 answers): Name a Gen.G League player, ever
 - [ ] `worlds-finals-mvp` (HAND, 13 answers): Name a Worlds Finals MVP
 - [ ] `worlds-multi-champ` (HAND, 11 answers): Name a player who won Worlds 2+ times
 - [ ] `beat-t1-worlds` (HAND, 23 answers): Name a team that beat T1 in a Worlds game
@@ -110,7 +110,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `faker-worlds-champ` (HAND, 37 answers): Name a champion Faker played at Worlds
 - [ ] `worlds-pentakill` (HAND, 19 answers): Name a player who got a pentakill at Worlds
 - [ ] `msi-finalist` (HAND, 12 answers): Name a team that played in an MSI final
-- [ ] `c9-player` (LIST C9_PLAYERS, 54 answers): Name a Cloud9 League player, ever
+- [x] `c9-player` (LIST C9_PLAYERS, 54 answers): Name a Cloud9 League player, ever
 
 ### Music
 - [ ] `canadian-musician` (LIST CANADIAN_MUSICIANS, 1768 answers): Name a Canadian singer or band
