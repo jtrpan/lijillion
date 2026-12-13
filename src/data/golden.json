@@ -8010,5 +8010,71 @@
       "Patrick Roy",
       "Jake Sanderson"
     ]
+  },
+  "team-colour": {
+    "accept": [
+      "blue jays",
+      "jays",
+      "red wings",
+      "red sox",
+      "redblacks",
+      "ottawa redblacks",
+      "blackhawks",
+      "blue jackets",
+      "st louis blues",
+      "blues",
+      "white sox",
+      "golden knights",
+      "reds",
+      "warriors",
+      "golden state warriors",
+      "packers",
+      "browns",
+      "blue bombers",
+      "arizona cardinals",
+      "st louis cardinals"
+    ],
+    "reject": [
+      "Tennessee Titans",
+      "Golden Seals",
+      "Redskins",
+      "Red Bulls",
+      "Maple Leafs",
+      "Senators",
+      "Raptors",
+      "Toronto Argonauts",
+      "Edmonton Oilers",
+      "Predators"
+    ]
+  },
+  "team-no-s": {
+    "accept": [
+      "wild",
+      "minnesota wild",
+      "lightning",
+      "heat",
+      "miami heat",
+      "red sox",
+      "avalanche",
+      "avs",
+      "kraken",
+      "magic",
+      "jazz",
+      "thunder",
+      "okc",
+      "mammoth",
+      "utah mammoth",
+      "white sox"
+    ],
+    "reject": [
+      "Maple Leafs",
+      "Utah Hockey Club",
+      "Athletics",
+      "Inter Miami",
+      "Raptors",
+      "Senators",
+      "Blue Jays",
+      "Golden Knights"
+    ]
   }
 }
