@@ -16308,6 +16308,34 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "marathon-shell",
+    category: "Marathon",
+    prompt: "Name a runner shell in Marathon",
+    hint: "Bungie's Marathon (2026). The shell, not the archetype.",
+    rules: "Every runner shell on the Marathon wiki's Runners page (9).",
+    sources: ["Marathon Wiki (marathonthegame.fandom.com): Runners, Category:Runners, Bishop, Rook","Lijiang Tower, 2026: mentions of each shell; Alex on Matt's Triage (Jul 2026)"],
+    answers: [
+      { text: "Destroyer", tier: "plankton", points: 10,
+        note: "The most-said shell in our chat. Empty netter." },
+      { text: "Thief", tier: "plankton", points: 10 },
+      { text: "Triage", tier: "too-clever", points: 15,
+        note: "The healer, and your shell. Alex, July 2026: \"We like Matt bc he will play triage for us and we need a third\". Spin-o-rama." },
+      { text: "Vandal", tier: "schooler", points: 30 },
+      { text: "Recon", tier: "schooler", points: 30 },
+      { text: "Rook", tier: "schooler", points: 30,
+        note: "Drops solo into runs already in progress. Alex: \"rook is the solo character\"." },
+      { text: "Sentinel", tier: "rare", points: 60 },
+      { text: "Assassin", tier: "deep-cut", points: 85 },
+      { text: "Bishop", tier: "one-in-a-krillion", points: 100,
+        funFact: "The blade shell: a hunter-killer built for speed. Nobody in Lijiang Tower has ever typed its name (unless you count chess)." },
+      { text: "Perimeter", aliases: ["Dire Marsh", "Outpost", "Cryo Archive"], tier: "miss", points: 0,
+        note: "A zone (map), not a shell. Off the post." },
+      { text: "Durandal", tier: "miss", points: 0,
+        note: "The AI from Bungie's old Marathon games, not a shell. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.

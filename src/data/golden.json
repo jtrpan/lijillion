@@ -7394,5 +7394,25 @@
       "Year 1",
       "Arcade"
     ]
+  },
+  "marathon-shell": {
+    "accept": [
+      "destroyer",
+      "thief",
+      "triage",
+      "vandal",
+      "recon",
+      "rook",
+      "sentinel",
+      "assassin",
+      "bishop"
+    ],
+    "reject": [
+      "Perimeter",
+      "Dire Marsh",
+      "Durandal",
+      "Medic",
+      "Tank"
+    ]
   }
 }
