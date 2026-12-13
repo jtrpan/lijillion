@@ -7495,5 +7495,34 @@
       "Last Wish",
       "Crota's End"
     ]
+  },
+  "first-overall-pick": {
+    "accept": [
+      "crosby",
+      "mcdavid",
+      "ovechkin",
+      "daigle",
+      "lemieux",
+      "matthews",
+      "bedard",
+      "lindros",
+      "mckenna",
+      "chris phillips",
+      "berard",
+      "celebrini",
+      "michel plasse",
+      "lafreniere",
+      "schaefer",
+      "jack hughes"
+    ],
+    "reject": [
+      "Jason Spezza",
+      "Tim Stutzle",
+      "Brady Tkachuk",
+      "Chris Pronger",
+      "Wayne Gretzky",
+      "Paul Kariya",
+      "Quinton Byfield"
+    ]
   }
 }
