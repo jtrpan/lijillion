@@ -457,8 +457,8 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `sens-birth-country` (HAND, 20 answers): Name a country a Senator was born in
 
 ### Sports
-- [x] `team-colour` (HAND, 16 answers): Name a pro team with a colour in its name
-- [ ] `team-no-s` (HAND, 11 answers): Name a team whose name doesn't end in S
+- [x] `team-colour` (LIST PRO_TEAM_COLOURS, 16 answers): Name a pro team with a colour in its name
+- [x] `team-no-s` (LIST PRO_TEAMS_WITHOUT_S, 11 answers): Name a team whose name doesn't end in S
 
 ### Superheroes
 - [x] `marvel-character` (LIST MARVEL_CHARACTERS, 550 answers): Name a Marvel character

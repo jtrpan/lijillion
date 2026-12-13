@@ -19,6 +19,7 @@ const trophy = (id, label, { team = false } = {}) => async () => {
 };
 
 const STATS = "https://api.nhle.com/stats/rest/en";
+const COMMON_COLOURS = new Set(["red", "blue", "black", "white", "green", "brown", "gold", "cardinal"]);
 /** Every row of an NHL stats report (all pages), sorted by `stat` desc, while keep(row) holds. */
 async function stats(kind, { aggregate = true, stat, filter = "gameTypeId=2", keep }) {
   const out = [];
@@ -56,7 +57,65 @@ const mlbAward = (ids, label) => async () => {
     method: `Every ${label}, most wins first, then most recent.`, tiers: { schooler: names } };
 };
 
+async function currentProTeams({ includeCfl = true } = {}) {
+  const nhl = (await get("https://api-web.nhle.com/v1/standings/now")).standings.map((t) => t.teamName.default);
+  const mlb = (await get("https://statsapi.mlb.com/api/v1/teams?sportId=1")).teams.map((t) => t.name);
+  const espn = async (sport, league) => {
+    const data = await get(`https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams?limit=1000`);
+    return data.sports.flatMap((s) => s.leagues.flatMap((l) => l.teams.map(({ team }) => team.displayName)));
+  };
+  const nba = await espn("basketball", "nba");
+  const nfl = await espn("football", "nfl");
+  const cfl = includeCfl ? await espn("football", "cfl") : undefined;
+  const counts = [nhl.length, nba.length, mlb.length, nfl.length, ...(cfl ? [cfl.length] : [])];
+  const expected = includeCfl ? "32,30,30,32,9" : "32,30,30,32";
+  if (counts.join(",") !== expected) throw new Error(`Unexpected NHL/NBA/MLB/NFL${includeCfl ? "/CFL" : ""} team counts: ${counts.join("/")}`);
+  const leagues = { NHL: nhl, NBA: nba, MLB: mlb, NFL: nfl, ...(cfl ? { CFL: cfl } : {}) };
+  return {
+    leagues,
+    names: [...new Set(Object.values(leagues).flat())],
+    source: `NHL API standings; MLB Stats API current teams; ESPN team APIs for NBA and NFL${cfl ? " and CFL" : ""}`,
+    method: `All current team names from league APIs (NHL ${nhl.length}, NBA ${nba.length}, MLB ${mlb.length}, NFL ${nfl.length}${cfl ? `, CFL ${cfl.length}` : ""}).`,
+  };
+}
+
+function isColorWord(word, colors) {
+  const lower = word.toLowerCase();
+  const singular = lower.endsWith("s") ? lower.slice(0, -1) : lower;
+  if (colors.has(lower) || colors.has(singular) || (lower.endsWith("en") && colors.has(lower.slice(0, -2)))) return true;
+  if ([...colors].some((color) => color.length >= 5 && lower.startsWith(color))) return true;
+  return [...colors].some((color) => singular.startsWith(color) && colors.has(singular.slice(color.length)));
+}
+
 export default {
+  async PRO_TEAM_COLOURS() {
+    const { names, source, method } = await currentProTeams();
+    const page = await wikitext("List of colors (alphabetical)");
+    const fetchedColors = new Set([...page.matchAll(/\|\s*2=\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/g)]
+      .map((m) => (m[2] ?? m[1].split("#").at(-1)).replace(/<[^>]*>/g, "").trim())
+      .filter((name) => /^[A-Za-z]+$/.test(name))
+      .map((name) => name.toLowerCase()));
+    if ([...COMMON_COLOURS].some((color) => !fetchedColors.has(color))) {
+      throw new Error("The fetched color-name source no longer contains the prompt's common color words");
+    }
+    const teams = names.filter((name) => name.split(/\s+/).some((word) => isColorWord(word, COMMON_COLOURS)));
+    if (teams.length !== 16) throw new Error(`Expected 16 current pro teams with color words, found ${teams.length}: ${teams.join(" | ")}`);
+    return {
+      source: `${source}; Wikipedia: List of colors (alphabetical)`,
+      method: `${method} Filtered by the prompt's common color words, verified against the fetched color list.`,
+      tiers: { "deep-cut": teams },
+    };
+  },
+  async PRO_TEAMS_WITHOUT_S() {
+    const { names, source, method } = await currentProTeams({ includeCfl: false });
+    const teams = names.filter((name) => !/s$/i.test(name));
+    if (teams.length !== 11) throw new Error(`Expected 11 current NHL/NBA/MLB teams whose names do not end in S, found ${teams.length}: ${teams.join(" | ")}`);
+    return {
+      source,
+      method: `${method} Filtered team names that do not end in S.`,
+      tiers: { "deep-cut": teams },
+    };
+  },
   async SWIM_EVENTS() {
     const page = await wikitext("Swimming at the 2024 Summer Olympics");
     const linkedEvents = [...page.matchAll(/\[\[Swimming at the 2024 Summer Olympics\s*[–-]\s*((?:Men's|Women's|Mixed)[^\]|]+)(?:\|[^\]]*)?\]\]/g)]

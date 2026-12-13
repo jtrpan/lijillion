@@ -6,6 +6,7 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 - `swim-event`: generated `SWIM_EVENTS` from all 37 event entries in Wikipedia's Paris 2024 swimming article. Its pool schedule cites World Aquatics; the two marathon events cite the IOC. The official World Aquatics schedule page was fetched but returned no event data.
 - `swim-stroke`: left open. The fetched Wikipedia overview includes uncited and non-stroke entries; the specialist site describes an overview of 150 historical and less-known strokes but does not claim a complete catalog. I could not verify a complete, reliable answer set, so I did not expand the hand list.
+- `team-colour` / `PRO_TEAM_COLOURS` and `team-no-s` / `PRO_TEAMS_WITHOUT_S`: generated from NHL, NBA, MLB, NFL, and CFL current team APIs (CFL only for `team-colour`); color terms were checked against Wikipedia's color list. The complete sets contain 16 and 11 teams; hand answers still tier them. `npm test` passes.
 
 ## Codex lane — 2026-12-13
 

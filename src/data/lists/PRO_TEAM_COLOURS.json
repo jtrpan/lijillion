@@ -1,0 +1,35 @@
+{
+ "name": "PRO_TEAM_COLOURS",
+ "source": "NHL API standings; MLB Stats API current teams; ESPN team APIs for NBA, NFL, and CFL; Wikipedia: List of colors (alphabetical)",
+ "retrieved": "2026-12-13",
+ "method": "All current team names from league APIs (NHL 32, NBA 30, MLB 30, NFL 32, CFL 9). Filtered by the prompt's common color words, verified against the fetched color list. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api-web.nhle.com/v1/standings/now",
+  "https://statsapi.mlb.com/api/v1/teams?sportId=1",
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams?limit=1000",
+  "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=1000",
+  "https://site.api.espn.com/apis/site/v2/sports/football/cfl/teams?limit=1000",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+colors+%28alphabetical%29"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Vegas Golden Knights",
+   "St. Louis Blues",
+   "Columbus Blue Jackets",
+   "Chicago Blackhawks",
+   "Detroit Red Wings",
+   "Golden State Warriors",
+   "St. Louis Cardinals",
+   "Toronto Blue Jays",
+   "Chicago White Sox",
+   "Boston Red Sox",
+   "Cincinnati Reds",
+   "Arizona Cardinals",
+   "Cleveland Browns",
+   "Green Bay Packers",
+   "Ottawa Red Blacks",
+   "Winnipeg Blue Bombers"
+  ]
+ },
+ "aliases": {}
+}

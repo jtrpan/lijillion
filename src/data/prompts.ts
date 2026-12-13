@@ -14500,7 +14500,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a pro team with a colour in its name",
     hint: "NHL, NBA, MLB, NFL or CFL. Today's teams.",
     rules: "Every current NHL, NBA, MLB, NFL and CFL team whose name has a colour word in it (16), counting the Cardinals, which are named for the colour cardinal red.",
-    sources: ["League team lists","Wikipedia: Arizona Cardinals; History of the St. Louis Cardinals (1875–1919); Cleveland Browns; Chicago Blackhawks; California Golden Seals"],
+    alsoValid: "PRO_TEAM_COLOURS",
+    headByHand: true,
+    sources: ["NHL API standings; MLB Stats API; ESPN NBA/NFL/CFL team APIs; Wikipedia: List of colors (alphabetical)"],
     answers: [
       { text: "Toronto Blue Jays", aliases: ["Blue Jays", "Jays"], tier: "plankton", points: 10 },
       { text: "Detroit Red Wings", aliases: ["Red Wings"], tier: "plankton", points: 10 },
@@ -14545,7 +14547,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a team whose name doesn't end in S",
     hint: "NHL, NBA, MLB or NFL. Today's teams.",
     rules: "Every current NHL, NBA, MLB and NFL team whose name doesn't end in the letter S (11). Every NFL team ends in S.",
-    sources: ["League team lists","Wikipedia: Utah Mammoth; Chicago White Sox"],
+    alsoValid: "PRO_TEAMS_WITHOUT_S",
+    headByHand: true,
+    sources: ["NHL API standings; MLB Stats API; ESPN NBA/NFL team APIs"],
     answers: [
       { text: "Minnesota Wild", aliases: ["Wild"], tier: "plankton", points: 10 },
       { text: "Tampa Bay Lightning", aliases: ["Lightning", "Bolts"], tier: "plankton", points: 10 },
