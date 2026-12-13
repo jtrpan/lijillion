@@ -23,7 +23,7 @@ async function nhl(filter, kinds = ["skater", "goalie"], report = "summary") { /
       const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/${report}?isAggregate=true&isGame=false&start=${start}&limit=100&` +
         `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"},{"property":"playerId","direction":"ASC"}]')}` + // playerId: ties otherwise repeat/skip across pages
         `&cayenneExp=${encodeURIComponent(filter)}`);
-      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId) })));
+      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId), birthCountryCode: x.birthCountryCode })));
       if (d.data.length < 100) break;
     }
   return out.sort((a, b) => b.gp - a.gp);
@@ -100,11 +100,31 @@ export default {
 
   async SENATORS_PLAYERS() {
     const all = await nhl("franchiseId=30 and gameTypeId=2");
-    return [`NHL stats API: all ${all.length} Senators players, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+    const unique = new Set(all.map((player) => player.name)).size;
+    return [`NHL stats API: ${unique} unique Senators player names from ${all.length} regular-season skater/goalie records, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
   },
   async SENATORS_GOALIES() {
     const all = await nhl("franchiseId=30 and gameTypeId=2", ["goalie"]);
-    return [`NHL stats API: all ${all.length} Senators goalies, by games played (150+ = Wrister, a half season+ = Snipe)`, byGames(all, 150, 41)];
+    const unique = new Set(all.map((player) => player.name)).size;
+    return [`NHL stats API: ${unique} unique Senators goalie names from ${all.length} regular-season goalie records, by games played (150+ = Wrister, a half season+ = Snipe)`, byGames(all, 150, 41)];
+  },
+  async SENATORS_BIRTH_COUNTRIES() {
+    const players = await nhl("franchiseId=30 and gameTypeId=2", ["skater", "goalie"], "bios");
+    const countries = await sparql(`SELECT ?code ?label WHERE {
+      ?country wdt:P298 ?code; rdfs:label ?label.
+      FILTER(LANG(?label) = "en")
+    }`);
+    const names = new Map(countries.map(({ code, label }) => [code, label]));
+    const codes = [...new Set(players.map((player) => player.birthCountryCode).filter(Boolean))];
+    const found = codes.map((code) => {
+      const name = names.get(code);
+      if (!name) throw new Error(`Wikidata has no English label for NHL birth-country code ${code}`);
+      return name;
+    });
+    return {
+      source: `NHL Stats API player bios (${players.length} Senators skaters and goalies, regular season, franchiseId=30) + Wikidata English labels by ISO alpha-3 code (P298)`,
+      tiers: flat("deep-cut", found),
+    };
   },
   async LEAFS_PLAYERS() {
     const all = await nhl("franchiseId=5 and gameTypeId=2");

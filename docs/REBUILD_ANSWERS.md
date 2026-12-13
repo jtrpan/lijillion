@@ -447,14 +447,14 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Senators
 - [x] `sens-player` (LIST SENATORS_PLAYERS, 484 answers): Name an Ottawa Senators player (1992 to now)
-- [ ] `sens-captain` (HAND, 11 answers): Name a Senators captain
-- [ ] `sens-coach-gm` (HAND, 22 answers): Name a Senators head coach or GM
+- [x] `sens-captain` (LIST SENATORS_CAPTAINS, 11 names): Name a Senators captain
+- [x] `sens-coach-gm` (LIST SENATORS_COACHES_AND_GMS, 22 names): Name a Senators head coach or GM
 - [ ] `sens-nickname` (HAND, 12 answers): Name a Sens nickname from our chat
-- [ ] `sens-playoff-foe` (HAND, 13 answers): Name a team the Sens played in the playoffs
-- [ ] `sens-goalie` (LIST SENATORS_GOALIES, 53 answers): Name a Senators goalie, ever
+- [x] `sens-playoff-foe` (LIST SENATORS_PLAYOFF_OPPONENTS, 13 names): Name a team the Sens played in the playoffs
+- [x] `sens-goalie` (LIST SENATORS_GOALIES, 53 answers): Name a Senators goalie, ever
 - [x] `sens-first-rounder` (HAND, 39 answers): Name a Senators first-round draft pick
 - [x] `sens-30-goals` (HAND, 13 answers): Name a Senator who scored 30 goals in a season
-- [ ] `sens-birth-country` (HAND, 20 answers): Name a country a Senator was born in
+- [x] `sens-birth-country` (LIST SENATORS_BIRTH_COUNTRIES, 20 countries): Name a country a Senator was born in
 
 ### Sports
 - [x] `team-colour` (LIST PRO_TEAM_COLOURS, 16 answers): Name a pro team with a colour in its name
