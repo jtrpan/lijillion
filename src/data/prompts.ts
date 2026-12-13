@@ -5388,7 +5388,9 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that LOST a Worlds final",
     hint: "Runners-up, 2011 to 2026.",
-    sources: ["Wikipedia Worlds list of finals (runner-up column) + Leaguepedia TournamentResults Place=2, 2011-2026"],
+    alsoValid: "LEAGUE_WORLDS_FINAL_LOSERS",
+    headByHand: true,
+    sources: ["Leaguepedia Cargo TournamentResults Place_Number=2 on main World Championship event pages"],
     answers: [
       { text: "T1", aliases: ["SKT", "SK Telecom T1", "SKT T1"], tier: "plankton", points: 10,
         note: "T1. 2017 and 2022. Empty netter." },

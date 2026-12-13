@@ -137,6 +137,19 @@ export default {
       method: "Fetched all first-place TournamentResults attached to World Championship pages, then excluded qualifiers, regional finals, play-ins, and main-event subpages by their source page titles.",
       tiers: { "deep-cut": names.sort() }, aliases };
   },
+  async LEAGUE_WORLDS_FINAL_LOSERS() {
+    const rows = await cargo({ tables: "TournamentResults", fields: "Team,Place_Number,OverviewPage",
+      where: 'Place_Number=2 AND OverviewPage LIKE "%World Championship%"', order_by: "OverviewPage ASC" });
+    const finals = rows.filter((r) => /^(?:Season \d+ World Championship|\d{4} Season World Championship)$/.test(r.OverviewPage));
+    const raw = [...new Set(finals.map((r) => r.Team))];
+    const teams = await cargo({ tables: "Teams", fields: "Name,RenamedTo", where: inList("Name", raw) });
+    const renamed = new Map(teams.filter((t) => t.RenamedTo).map((t) => [t.Name, t.RenamedTo]));
+    const names = raw.filter((n) => !(renamed.has(n) && raw.includes(renamed.get(n))));
+    const aliases = Object.fromEntries(raw.filter((n) => renamed.has(n) && raw.includes(renamed.get(n))).map((n) => [n, renamed.get(n)]));
+    return { source: `Leaguepedia Cargo TournamentResults: runner-up teams from all ${finals.length} World Championship finals`,
+      method: "Fetched all Place_Number=2 results on the 2011–2026 main World Championship overview pages; team renames are resolved when the successor is also a finalist.",
+      tiers: { "deep-cut": names.sort() }, aliases };
+  },
   async LEAGUE_TEAMS_BEATING_T1_WORLDS() {
     const rows = await cargo({ tables: "ScoreboardGames", fields: "LossTeam,OverviewPage",
       where: 'OverviewPage LIKE "%World Championship%" AND LossTeam IN (\'T1\',\'SK Telecom T1\')' });

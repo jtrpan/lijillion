@@ -1,0 +1,32 @@
+{
+ "name": "LEAGUE_WORLDS_FINAL_LOSERS",
+ "source": "Leaguepedia Cargo TournamentResults: runner-up teams from all 16 World Championship finals",
+ "retrieved": "2026-12-13",
+ "method": "Fetched all Place_Number=2 results on the 2011–2026 main World Championship overview pages; team renames are resolved when the successor is also a finalist. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentResults&fields=Team%2CPlace_Number%2COverviewPage&where=Place_Number%3D2+AND+OverviewPage+LIKE+%22%25World+Championship%25%22&order_by=OverviewPage+ASC",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Teams&fields=Name%2CRenamedTo&where=Name+IN+%28%27Star+Horn+Royal+Club%27%2C%27KOO+Tigers%27%2C%27Samsung+Galaxy%27%2C%27SK+Telecom+T1%27%2C%27Fnatic%27%2C%27G2+Esports%27%2C%27Suning%27%2C%27DWG+KIA%27%2C%27T1%27%2C%27Weibo+Gaming%27%2C%27Bilibili+Gaming%27%2C%27KT+Rolster%27%2C%27Gen.G%27%2C%27against+All+authority%27%2C%27Azubu+Frost%27%2C%27Royal+Club%27%29"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Azubu Frost",
+   "Bilibili Gaming",
+   "DWG KIA",
+   "Fnatic",
+   "G2 Esports",
+   "Gen.G",
+   "KOO Tigers",
+   "KT Rolster",
+   "Royal Club",
+   "Samsung Galaxy",
+   "Star Horn Royal Club",
+   "Suning",
+   "T1",
+   "Weibo Gaming",
+   "against All authority"
+  ]
+ },
+ "aliases": {
+  "SK Telecom T1": "T1"
+ }
+}
