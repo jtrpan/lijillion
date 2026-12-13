@@ -276,7 +276,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `plateup-dish` (HAND, 14 answers): Name a main dish in PlateUp!
 
 ### Pokémon
-- [ ] `pokemon-type` (HAND, 21 answers): Name a Pokémon type
+- [x] `pokemon-type` (HAND, 21 answers): Name a Pokémon type
 - [ ] `pokemon-starter` (HAND, 31 answers): Name a starter Pokémon
 - [ ] `pokemon-legendary` (LIST POKEMON_LEGENDARY, 94 answers): Name a Legendary Pokémon
 - [ ] `ash-kanto-pokemon` (HAND, 14 answers): Name a Pokémon Ash owned in Kanto
