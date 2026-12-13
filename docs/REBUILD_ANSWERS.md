@@ -269,7 +269,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `mk-cup` (HAND, 27 answers): Name a Mario Kart cup
 
 ### Myths
-- [ ] `greek-god` (LIST GREEK_GODS, 331 answers): Name a Greek god or goddess
+- [x] `greek-god` (LIST GREEK_GODS, 331 answers): Name a Greek god or goddess
 - [ ] `norse-god` (LIST NORSE_GODS, 61 answers): Name a Norse god or goddess
 
 ### PlateUp!
