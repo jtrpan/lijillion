@@ -7775,5 +7775,38 @@
       "Minnesota Wild",
       "Seattle Kraken"
     ]
+  },
+  "conn-smythe": {
+    "accept": [
+      "crosby",
+      "mcdavid",
+      "gretzky",
+      "jordan staal",
+      "patrick roy",
+      "mario lemieux",
+      "claude lemieux",
+      "ovechkin",
+      "kane",
+      "bobby orr",
+      "dryden",
+      "keon",
+      "reggie leach",
+      "giguere",
+      "justin williams",
+      "sam bennett",
+      "marchessault",
+      "makar",
+      "vasilevskiy",
+      "butch goring"
+    ],
+    "reject": [
+      "Daniel Alfredsson",
+      "Jaromir Jagr",
+      "Nathan MacKinnon",
+      "Matthew Tkachuk",
+      "Leon Draisaitl",
+      "Brad Marchand",
+      "Eric Staal"
+    ]
   }
 }
