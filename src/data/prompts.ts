@@ -5359,7 +5359,9 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a city that hosted a Worlds final",
     hint: "2011 to 2026.",
-    sources: ["Wikipedia \"League of Legends World Championship\" list of finals (location column) + 2026 section (Barclays Center, NYC)"],
+    alsoValid: "LEAGUE_WORLDS_FINAL_CITIES",
+    headByHand: true,
+    sources: ["Leaguepedia World Championship Overview: Finals Venue cells, 2011-2026"],
     answers: [
       { text: "Seoul", tier: "plankton", points: 10 },
       { text: "Los Angeles", aliases: ["LA", "L.A."], tier: "plankton", points: 10,

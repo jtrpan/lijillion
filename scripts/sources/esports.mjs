@@ -106,6 +106,22 @@ export default {
       method: "Fetched the complete Leaguepedia World Championship overview table and extracted only player templates in the Finals MVP column; unassigned and future blank rows are omitted.",
       tiers: { "deep-cut": [...new Set(names)] } };
   },
+  async LEAGUE_WORLDS_FINAL_CITIES() {
+    const raw = await wikitext("World Championship", "https://lol.fandom.com");
+    const overview = raw.match(/== Overview ==([\s\S]*?)(?=\n== )/)?.[1] ?? "";
+    const rows = overview.split(/\n\|-\n/).slice(2);
+    const cities = rows.flatMap((row) => {
+      const cells = [...row.matchAll(/^\|\s*(.*)$/gm)].map((m) => m[1]);
+      const year = row.match(/(?:19|20)\d{2}/)?.[0];
+      const venue = cells[1]?.replace(/<br\s*\/?\s*>/gi, " ").replace(/\{\{flag\|[^}]+\}\}/g, "");
+      const city = venue?.match(/,\s*([^,|]+)\s*$/)?.[1]?.trim();
+      return year && Number(year) <= 2026 && city ? [city] : [];
+    });
+    const aliases = { Brooklyn: "New York" };
+    return { source: `Leaguepedia World Championship Overview: final venues from 2011 through 2026 (${new Set(cities).size} cities)`,
+      method: "Fetched the complete overview table, selected the Finals Venue cell for every event through 2026, and extracted the city following the venue name; Brooklyn is an alias for New York.",
+      tiers: { "deep-cut": [...new Set(cities.filter((c) => c !== "Brooklyn"))] }, aliases };
+  },
   async LEAGUE_WORLDS_WINNERS() {
     const rows = await cargo({ tables: "TournamentResults", fields: "Team,Place_Number,OverviewPage",
       where: 'Place_Number=1 AND OverviewPage LIKE "%World Championship%"', order_by: "OverviewPage ASC" });

@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **LoL Esports — `worlds-final-city` / `LEAGUE_WORLDS_FINAL_CITIES`:** Rebuilt from the Leaguepedia World Championship overview's final-venue cells, selecting the city for every final from 2011 through 2026 (13 cities; Brooklyn is an alias for New York). All generated names and alias passed live prompt judging; `npm test` passes (17/17).
+
 - **LoL Esports — `beat-t1-worlds` / `LEAGUE_TEAMS_BEATING_T1_WORLDS`:** Rebuilt from Leaguepedia Cargo `ScoreboardGames`, filtering Worlds event games where the losing team is T1 or SK Telecom T1, and counting the winners. The source returned 25 teams; all source names passed live judging. Existing hand tiers rank the famous answers. `npm test` passes (17/17).
 
 - **Hearthstone — `hearthstone-set` / `HEARTHSTONE_SETS`:** Rebuilt from hearthstone.wiki.gg's complete `Category:Expansions` plus historical adventure headings in Wikipedia's expansion list. The fetch returned 42 names and 23 aliases; all source names and aliases passed live prompt judging. Existing hand tiers continue to rank the head. `npm test` passes (17/17).

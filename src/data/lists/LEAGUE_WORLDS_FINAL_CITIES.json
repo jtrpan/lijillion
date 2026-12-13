@@ -1,0 +1,28 @@
+{
+ "name": "LEAGUE_WORLDS_FINAL_CITIES",
+ "source": "Leaguepedia World Championship Overview: final venues from 2011 through 2026 (13 cities)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched the complete overview table, selected the Finals Venue cell for every event through 2026, and extracted the city following the venue name; Brooklyn is an alias for New York. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://lol.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=World+Championship"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Jönköping",
+   "Los Angeles",
+   "Seoul",
+   "Berlin",
+   "Beijing",
+   "Incheon",
+   "Paris",
+   "Shanghai",
+   "Reykjavík",
+   "San Francisco",
+   "London",
+   "Chengdu"
+  ]
+ },
+ "aliases": {
+  "Brooklyn": "New York"
+ }
+}
