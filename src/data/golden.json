@@ -8504,5 +8504,55 @@
       "Paul Molitor",
       "Dave Winfield"
     ]
+  },
+  "nhl-50-goals": {
+    "accept": [
+      "ovechkin",
+      "ovi",
+      "gretzky",
+      "matthews",
+      "keith tkachuk",
+      "lemieux",
+      "mcdavid",
+      "draisaitl",
+      "crosby",
+      "stamkos",
+      "brett hull",
+      "bobby hull",
+      "bossy",
+      "selanne",
+      "pastrnak",
+      "heatley",
+      "jagr",
+      "yzerman",
+      "sakic",
+      "iginla",
+      "kovalchuk",
+      "bure",
+      "mogilny",
+      "mackinnon",
+      "rantanen",
+      "caufield",
+      "reinhart",
+      "brayden point",
+      "kreider",
+      "hyman",
+      "malkin",
+      "corey perry",
+      "rocket richard",
+      "bondra",
+      "hakan loob",
+      "cheechoo",
+      "jonathan cheechoo"
+    ],
+    "reject": [
+      "Brady Tkachuk",
+      "Tim Stützle",
+      "Daniel Alfredsson",
+      "Patrick Kane",
+      "Mats Sundin",
+      "Jason Spezza",
+      "Tkachuk"
+    ]
   }
 }
