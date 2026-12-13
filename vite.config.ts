@@ -37,4 +37,7 @@ function veilAnswers(): Plugin {
 // base "./" = relative asset paths, so the same build works on Vercel, Netlify or a GitHub Pages sub-path.
 // promptEditor: dev-only (`npm run edit`), serves the /__editor API behind editor.html.
 // asset-manifest.json lists every chunk, so the service worker can precache all answer lists for offline play.
-export default defineConfig({ base: "./", build: { manifest: "asset-manifest.json" }, plugins: [veilAnswers(), react(), tailwindcss(), promptEditor()] });
+// Answer lists keep the same file name across deploys (no content hash): a tab or installed app opened before a deploy
+// still finds them. With hashed names it got a 404, and the game quietly judged with the hand answers only.
+export default defineConfig({ base: "./", build: { manifest: "asset-manifest.json", rollupOptions: { output: {
+  chunkFileNames: (c) => (c.facadeModuleId?.startsWith("\0veil:") ? "assets/lists/[name].js" : "assets/[name]-[hash].js") } } }, plugins: [veilAnswers(), react(), tailwindcss(), promptEditor()] });

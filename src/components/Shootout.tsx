@@ -29,6 +29,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
   const [turn, setTurn] = useState(0);
   const [said, setSaid] = useState<Said[]>([]);
   const [popped, setPopped] = useState("");
+  const [loadFailed, setLoadFailed] = useState(false);
   const prompt = deck[round % deck.length];
 
   const newRound = (r: number) => {
@@ -43,7 +44,12 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     setScores(players.map(() => 0));
     const d = shuffle(PLAYABLE);
     setDeck(d);
-    await loadLists(d.slice(0, 40)); // ponytail: the first 40 prompts' lists; nobody plays 40 shootout rounds
+    setLoadFailed(false);
+    try {
+      await loadLists(d.slice(0, 40)); // ponytail: the first 40 prompts' lists; nobody plays 40 shootout rounds
+    } catch {
+      return setLoadFailed(true); // never play without the answer lists: real answers would be called wrong
+    }
     newRound(0);
   };
   const pop = (why: string) => {
@@ -127,6 +133,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
           <button className={`${BTN_PRIMARY} sm:col-span-2`} disabled={names.filter((n) => n.trim()).length < 2} onClick={start}>
             Start the shootout
           </button>
+          {loadFailed && <p className="text-center text-sm text-ink/80 sm:col-span-2">Couldn't load the answers. Check your connection and try again.</p>}
         </div>
         <button className={BTN_GHOST} onClick={onExit}>
           ← Back

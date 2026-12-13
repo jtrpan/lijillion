@@ -1,5 +1,5 @@
 // Network-first service worker: always fresh when online, cached copy when offline.
-const CACHE = "mattillion-v2";
+const CACHE = "mattillion-v3";
 
 self.addEventListener("install", (e) =>
   e.waitUntil(
@@ -31,6 +31,7 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(async () => (await caches.match(e.request)) ?? (await caches.match("./"))),
+      // Offline: the cached copy. Only a page load falls back to the app shell; a script must never get HTML instead.
+      .catch(async () => (await caches.match(e.request)) ?? (e.request.mode === "navigate" ? await caches.match("./") : Response.error())),
   );
 });

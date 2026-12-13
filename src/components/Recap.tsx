@@ -30,7 +30,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
   const [copied, setCopied] = useState(false);
   const [, setListsReady] = useState(false);
   // Reopening a finished game skips GameScreen, so the big answer lists may not be loaded yet.
-  useEffect(() => void loadLists(run.prompts).then(() => setListsReady(true)), [run.prompts]);
+  useEffect(() => void loadLists(run.prompts).then(() => setListsReady(true), () => undefined), [run.prompts]);
   const daily = run.mode === "daily";
 
   return (

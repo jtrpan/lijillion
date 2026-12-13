@@ -114,13 +114,16 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   const [outcomes, setOutcomes] = useState(run.outcomes);
   const [revealing, setRevealing] = useState(false);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     // Lists load, and answer indexes build, behind the loading line: big lists (films) take a moment on a phone.
+    setFailed(false);
     void loadLists(run.prompts).then(() => {
       run.prompts.forEach((p) => index(p));
       setReady(true);
-    });
-  }, [run.prompts]);
+    }, () => setFailed(true));
+  }, [run.prompts, attempt]);
   const i = revealing ? outcomes.length - 1 : outcomes.length;
   const prompt = run.prompts[i];
   const points = total(outcomes);
@@ -154,7 +157,14 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
         ) : ready ? (
           <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} keepShooting />
         ) : (
-          <p className="py-16 text-center text-ink/60">Lacing up the skates…</p>
+          failed ? (
+            <div className="space-y-3 py-16 text-center">
+              <p className="text-ink/80">Couldn't load today's answers. Check your connection.</p>
+              <button className={BTN_PRIMARY} onClick={() => setAttempt((a) => a + 1)}>Try again</button>
+            </div>
+          ) : (
+            <p className="py-16 text-center text-ink/60">Lacing up the skates…</p>
+          )
         )}
       </div>
     </div>
