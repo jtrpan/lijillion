@@ -354,7 +354,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `f1-team-principal` (HAND, 28 answers): Name an F1 team principal since 2019
 
 ### K-pop
-- [ ] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
+- [x] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
 - [x] `katseye-meovv-member` (HAND, 11 answers): Name a KATSEYE or MEOVV member
 - [x] `kpop-girl-group` (LIST KPOP_GIRL_GROUPS, 248 answers): Name a K-pop girl group
 - [ ] `yg-artist` (HAND, 66 answers): Name a YG Entertainment artist
