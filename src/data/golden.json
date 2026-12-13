@@ -8463,5 +8463,46 @@
       "Toronto Maple Leafs",
       "Boston Bruins"
     ]
+  },
+  "jays-30-homers": {
+    "accept": [
+      "vladdy",
+      "vladimir guerrero jr",
+      "bautista",
+      "joey bats",
+      "joe carter",
+      "delgado",
+      "encarnacion",
+      "donaldson",
+      "springer",
+      "semien",
+      "mcgriff",
+      "vernon wells",
+      "george bell",
+      "shawn green",
+      "canseco",
+      "teoscar",
+      "barfield",
+      "glaus",
+      "gruber",
+      "sprague",
+      "tony batista",
+      "fullmer",
+      "jose cruz jr",
+      "aaron hill",
+      "lind",
+      "smoak",
+      "grichuk",
+      "okamoto",
+      "mayberry"
+    ],
+    "reject": [
+      "Bo Bichette",
+      "Matt Chapman",
+      "Roberto Alomar",
+      "Alejandro Kirk",
+      "Paul Molitor",
+      "Dave Winfield"
+    ]
   }
 }
