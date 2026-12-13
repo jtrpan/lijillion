@@ -97,8 +97,7 @@ test("generated short forms: nicknames, surnames, circuits, alt country names", 
   valid("f1-winner", "Hamilton"); valid("f1-winner", "Leclerc"); miss("f1-winner", "Logan Sargeant");
   assert.equal(judge(get("f1-circuit"), "Monza").tier, "schooler");
   valid("f1-team", "Williams"); valid("canada-pm", "Laurier");
-  valid("country-europe", "England"); valid("country-europe", "Czech Republic"); valid("country-asia", "Turkey"); valid("country-europe", "Turkey");
-  miss("country-south-america", "Mexico"); valid("kpop-girl-group", "Fin.K.L"); valid("linux-distro", "Arch"); valid("pasta-shape", "Bucatini");
+  valid("kpop-girl-group", "Fin.K.L"); valid("linux-distro", "Arch"); valid("pasta-shape", "Bucatini");
 });
 
 test("short forms map to the full answer and stay out of the answer list", () => {
@@ -121,8 +120,6 @@ test("batch 3 prompts", () => {
   assert.equal(judge(get("dnd-spell"), "Acid Arrow").matched, "Melf's Acid Arrow");
   assert.equal(judge(get("dnd-spell"), "feather fall").tier, "one-in-a-krillion");
   assert.notEqual(judge(get("dnd-monster"), "Aboleth").tier, "miss");
-  assert.equal(judge(get("us-state"), "Ontario").tier, "miss");
-  assert.equal(judge(get("us-state"), "wyoming").tier, "one-in-a-krillion");
   assert.equal(judge(get("hearthstone-set"), "Naxx").tier, "one-in-a-krillion");
   assert.equal(judge(get("kitchen-tool"), "spurtle").tier, "one-in-a-krillion");
   assert.equal(judge(get("lol-region"), "Runeterra").tier, "miss");

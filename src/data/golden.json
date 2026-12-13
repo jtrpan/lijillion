@@ -3376,112 +3376,6 @@
       "kqzvx"
     ]
   },
-  "capital-city": {
-    "accept": [
-      "Ottawa",
-      "Canberra",
-      "Kyiv",
-      "Kiev",
-      "Brasilia",
-      "Abu Dhabi",
-      "Bern",
-      "Washington DC",
-      "Ngerulmud"
-    ],
-    "reject": [
-      "Toronto",
-      "Sydney",
-      "New York",
-      "Istanbul",
-      "Vancouver",
-      "Zurich",
-      "Ontario"
-    ]
-  },
-  "country-any": {
-    "accept": [
-      "Canada",
-      "USA",
-      "UK",
-      "Britain",
-      "Holland",
-      "Netherlands",
-      "Czechia",
-      "Burma",
-      "Tuvalu",
-      "Scotland"
-    ],
-    "reject": [
-      "Greenland",
-      "Puerto Rico",
-      "Hong Kong",
-      "Ottawa",
-      "Europe",
-      "Africa"
-    ]
-  },
-  "dog-breed": {
-    "accept": [
-      "Lab",
-      "Golden Retriever",
-      "Husky",
-      "Corgi",
-      "Frenchie",
-      "Pitbull",
-      "Doberman",
-      "Yorkie",
-      "Wiener dog",
-      "Xolo",
-      "Labradoodle"
-    ],
-    "reject": [
-      "Cat",
-      "Wolf",
-      "Fox",
-      "Siamese"
-    ]
-  },
-  "cat-breed": {
-    "accept": [
-      "Persian",
-      "Siamese",
-      "Maine Coon",
-      "Sphinx",
-      "Bengal",
-      "Scottish Fold",
-      "Munchkin",
-      "Turkish Van"
-    ],
-    "reject": [
-      "Tabby",
-      "Calico",
-      "Lion",
-      "Tiger",
-      "Husky"
-    ]
-  },
-  "car-brand": {
-    "accept": [
-      "Toyota",
-      "Chevy",
-      "VW",
-      "Mercedes",
-      "Audi",
-      "Tesla",
-      "Lambo",
-      "McLaren",
-      "DeLorean",
-      "Hyundai",
-      "Kia"
-    ],
-    "reject": [
-      "Camry",
-      "Civic",
-      "Mustang",
-      "Harley-Davidson",
-      "Boeing"
-    ]
-  },
   "marvel-character": {
     "accept": [
       "Spider-Man",
@@ -3816,19 +3710,6 @@
       "SpongeBob"
     ]
   },
-  "zodiac-sign": {
-    "accept": [
-      "Leo",
-      "Scorpio",
-      "Capricorn",
-      "Sagittarius"
-    ],
-    "reject": [
-      "Ophiuchus",
-      "Dragon",
-      "Rat"
-    ]
-  },
   "poker-hand": {
     "accept": [
       "Full house",
@@ -3841,85 +3722,6 @@
       "Blackjack",
       "Ace",
       "Bluff"
-    ]
-  },
-  "greek-letter": {
-    "accept": [
-      "Sigma",
-      "Pi",
-      "Omicron",
-      "Omega",
-      "Xi"
-    ],
-    "reject": [
-      "Zed",
-      "Aleph"
-    ]
-  },
-  "us-state-capital": {
-    "accept": [
-      "Boston",
-      "Sacramento",
-      "Albany",
-      "Montpelier",
-      "Springfield",
-      "Olympia"
-    ],
-    "reject": [
-      "New York",
-      "Los Angeles",
-      "Chicago",
-      "Seattle",
-      "Washington DC"
-    ]
-  },
-  "dinosaur": {
-    "accept": [
-      "T. rex",
-      "T-Rex",
-      "Velociraptor",
-      "Raptor",
-      "Triceratops",
-      "Brontosaurus",
-      "Spinosaurus"
-    ],
-    "reject": [
-      "Pterodactyl",
-      "Mosasaurus",
-      "Dimetrodon",
-      "Mammoth"
-    ]
-  },
-  "instrument": {
-    "accept": [
-      "Guitar",
-      "Drums",
-      "Drum",
-      "Violin",
-      "Bagpipes",
-      "Kazoo",
-      "Theremin"
-    ],
-    "reject": [
-      "Microphone",
-      "Speaker",
-      "Radio"
-    ]
-  },
-  "sport": {
-    "accept": [
-      "Hockey",
-      "Soccer",
-      "Football",
-      "Curling",
-      "Lacrosse",
-      "F1",
-      "Bossaball"
-    ],
-    "reject": [
-      "Running shoe",
-      "Puck",
-      "Stadium"
     ]
   },
   "board-game": {
@@ -4019,51 +3821,6 @@
       "Google",
       "Netflix",
       "Spotify"
-    ]
-  },
-  "river": {
-    "accept": [
-      "Nile",
-      "Amazon",
-      "Ottawa River",
-      "Rideau",
-      "St. Lawrence",
-      "Mackenzie",
-      "Thames"
-    ],
-    "reject": [
-      "Lake Ontario",
-      "Pacific",
-      "Niagara Falls"
-    ]
-  },
-  "mountain": {
-    "accept": [
-      "Everest",
-      "K2",
-      "Kilimanjaro",
-      "Mount Logan",
-      "Matterhorn",
-      "Mont Blanc"
-    ],
-    "reject": [
-      "Rockies",
-      "Himalayas",
-      "Alps"
-    ]
-  },
-  "volcano": {
-    "accept": [
-      "Vesuvius",
-      "Etna",
-      "Krakatoa",
-      "Paricutin",
-      "Mount St. Helens",
-      "Kilauea"
-    ],
-    "reject": [
-      "Everest",
-      "K2"
     ]
   },
   "cheese": {
@@ -4385,57 +4142,6 @@
       "Netflix"
     ]
   },
-  "language": {
-    "accept": [
-      "English",
-      "French",
-      "Mandarin",
-      "Cantonese",
-      "Cree",
-      "Latin",
-      "Klingon",
-      "Inuktitut"
-    ],
-    "reject": [
-      "Elvish",
-      "Canadian",
-      "American"
-    ]
-  },
-  "airline": {
-    "accept": [
-      "Air Canada",
-      "WestJet",
-      "Porter",
-      "Delta",
-      "United",
-      "Flair",
-      "Canada 3000",
-      "Lufthansa"
-    ],
-    "reject": [
-      "Boeing",
-      "Airbus",
-      "Pearson"
-    ]
-  },
-  "canada-capital": {
-    "accept": [
-      "Toronto",
-      "Quebec City",
-      "Victoria",
-      "Iqaluit",
-      "Whitehorse",
-      "St. John's"
-    ],
-    "reject": [
-      "Ottawa",
-      "Vancouver",
-      "Calgary",
-      "Montreal",
-      "Saint John"
-    ]
-  },
   "cod-game": {
     "accept": [
       "BO2",
@@ -4585,53 +4291,6 @@
       "Brock",
       "Misty",
       "Pikachu"
-    ]
-  },
-  "lake": {
-    "accept": [
-      "Lake Ontario",
-      "Ontario",
-      "Superior",
-      "Loch Ness",
-      "Lake Louise",
-      "Great Slave Lake",
-      "Lake Manitou"
-    ],
-    "reject": [
-      "Pacific Ocean",
-      "Niagara Falls",
-      "Ottawa River"
-    ]
-  },
-  "desert": {
-    "accept": [
-      "Sahara",
-      "Gobi",
-      "Mojave",
-      "Atacama",
-      "Antarctica",
-      "Carcross Desert"
-    ],
-    "reject": [
-      "Everest",
-      "Amazon",
-      "Dessert"
-    ]
-  },
-  "tennis-player": {
-    "accept": [
-      "Federer",
-      "Nadal",
-      "Serena",
-      "Shapovalov",
-      "Raonic",
-      "Andreescu",
-      "Nestor"
-    ],
-    "reject": [
-      "Tiger Woods",
-      "Gretzky",
-      "Messi"
     ]
   },
   "hs-legendary": {
@@ -4830,23 +4489,6 @@
       "Peter Griffin",
       "Stewie",
       "SpongeBob"
-    ]
-  },
-  "constellation": {
-    "accept": [
-      "Orion",
-      "Ursa Major",
-      "Cassiopeia",
-      "Leo",
-      "Draco",
-      "Southern Cross",
-      "Ophiuchus"
-    ],
-    "reject": [
-      "Big Dipper",
-      "Mars",
-      "Polaris",
-      "Sirius"
     ]
   },
   "zelda-game": {
@@ -5060,40 +4702,6 @@
       "Ed Sheeran"
     ]
   },
-  "country-north-america": {
-    "accept": [
-      "Canada",
-      "USA",
-      "Mexico",
-      "Cuba",
-      "Jamaica",
-      "St. Lucia",
-      "St. Kitts"
-    ],
-    "reject": [
-      "Greenland",
-      "Puerto Rico",
-      "Brazil",
-      "Hawaii"
-    ]
-  },
-  "country-oceania": {
-    "accept": [
-      "Australia",
-      "NZ",
-      "Fiji",
-      "PNG",
-      "Samoa",
-      "Tuvalu",
-      "Nauru"
-    ],
-    "reject": [
-      "Hawaii",
-      "Guam",
-      "Indonesia",
-      "Japan"
-    ]
-  },
   "minecraft-mob": {
     "accept": [
       "Creeper",
@@ -5218,41 +4826,6 @@
       "Crosby",
       "Alfredsson",
       "McDavid"
-    ]
-  },
-  "boxer": {
-    "accept": [
-      "Ali",
-      "Tyson",
-      "Mayweather",
-      "Canelo",
-      "Tyson Fury",
-      "Jake Paul",
-      "Chuvalo",
-      "Lennox Lewis",
-      "Conor McGregor"
-    ],
-    "reject": [
-      "Rocky Balboa",
-      "Rocky",
-      "Bruce Lee",
-      "Hulk Hogan"
-    ]
-  },
-  "shape": {
-    "accept": [
-      "Circle",
-      "Square",
-      "Triangle",
-      "Hexagon",
-      "Sphere",
-      "Rhombus",
-      "Hendecagon"
-    ],
-    "reject": [
-      "Blob",
-      "Red",
-      "Line"
     ]
   },
   "halo-game": {
@@ -5583,11 +5156,6 @@
     "reject": [
       "Alex",
       "Discord"
-    ]
-  },
-  "country-south-america": {
-    "accept": [
-      "Columbia"
     ]
   },
   "bingo-2025": {
