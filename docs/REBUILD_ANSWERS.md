@@ -104,7 +104,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `g2-player` (LIST G2_PLAYERS, 59 answers): Name a G2 League player, ever
 - [x] `fnatic-player` (LIST FNATIC_PLAYERS, 72 answers): Name a Fnatic League player, ever
 - [x] `geng-player` (LIST GENG_PLAYERS, 75 answers): Name a Gen.G League player, ever
-- [ ] `worlds-finals-mvp` (HAND, 13 answers): Name a Worlds Finals MVP
+- [x] `worlds-finals-mvp` (LIST LEAGUE_WORLDS_FINALS_MVP + hand tiers): Name a Worlds Finals MVP
 - [ ] `worlds-multi-champ` (HAND, 11 answers): Name a player who won Worlds 2+ times
 - [ ] `beat-t1-worlds` (HAND, 23 answers): Name a team that beat T1 in a Worlds game
 - [ ] `worlds-final-city` (HAND, 13 answers): Name a city that hosted a Worlds final

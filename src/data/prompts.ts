@@ -5262,8 +5262,10 @@ export const PROMPTS: Prompt[] = [
     id: "worlds-finals-mvp",
     category: "LoL Esports",
     prompt: "Name a Worlds Finals MVP",
+    alsoValid: "LEAGUE_WORLDS_FINALS_MVP",
+    headByHand: true,
     hint: "Any year. Same player twice counts once.",
-    sources: ["Wikipedia \"League of Legends World Championship\" history (2011, 2014-2025) + Inven Global/Insider Gaming for 2026 (knight), Dec 2026"],
+    sources: ["Leaguepedia World Championship Overview: complete Finals MVP column through Worlds 2026"],
     answers: [
       { text: "Faker", aliases: ["Lee Sang-hyeok", "Sanghyeok"], tier: "plankton", points: 10,
         note: "Faker. 2016 and 2024. First player with two Finals MVPs. Empty netter." },

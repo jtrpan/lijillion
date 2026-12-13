@@ -1,6 +1,6 @@
 // LoL esports team rosters (Leaguepedia Cargo), with old handles, leet-free spellings and real names as aliases.
 // Every list: a familiarity score per entry, then byQuantile(). Hand answers in prompts.ts still win.
-import { byQuantile, get, isCommonWord, key, noParen, wikidata } from "../lib.mjs";
+import { byQuantile, get, isCommonWord, key, noParen, wikitext, wikidata } from "../lib.mjs";
 
 // ── Leaguepedia (lol.fandom.com) Cargo ─────────────────────────────────────────
 const LP = "https://lol.fandom.com/api.php?";
@@ -97,6 +97,15 @@ async function lckTeams() {
 }
 
 export default {
+  async LEAGUE_WORLDS_FINALS_MVP() {
+    const raw = await wikitext("World Championship", "https://lol.fandom.com");
+    const overview = raw.match(/== Overview ==([\s\S]*?)(?=\n== )/)?.[1] ?? "";
+    const names = [...overview.matchAll(/\{\{player\|[^|}]*\|([^|}]+)\}\}/g)]
+      .map((m) => m[1].replace(/\s+\([^)]*\)$/, "").trim()).filter((n) => n && !/^not officially/i.test(n));
+    return { source: `Leaguepedia World Championship Overview: all Finals MVP cells through the latest played Worlds (${names.length} awards)`,
+      method: "Fetched the complete Leaguepedia World Championship overview table and extracted only player templates in the Finals MVP column; unassigned and future blank rows are omitted.",
+      tiers: { "deep-cut": [...new Set(names)] } };
+  },
   async LEAGUE_WORLDS_WINNERS() {
     const rows = await cargo({ tables: "TournamentResults", fields: "Team,Place_Number,OverviewPage",
       where: 'Place_Number=1 AND OverviewPage LIKE "%World Championship%"', order_by: "OverviewPage ASC" });
