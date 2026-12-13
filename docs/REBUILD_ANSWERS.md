@@ -130,7 +130,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `riot-game` (HAND, 12 answers): Name a game made or published by Riot Games
 
 ### StarCraft II
-- [ ] `sc2-unit` (HAND, 66 answers): Name a StarCraft II multiplayer unit
+- [x] `sc2-unit` (LIST SC2_UNITS + hand tiers, 66 answers): Name a StarCraft II multiplayer unit
 
 ### Streamers
 - [ ] `twitch-streamer` (LIST TWITCH_STREAMERS, 2729 answers): Name a Twitch streamer

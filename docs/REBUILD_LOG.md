@@ -19,6 +19,7 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 - **TV — `tv-show`, `tv-cartoon`, `tv-reality`, `tv-comedy`, `tv-anime`, `tv-netflix`, `tv-hbo`:** Rebuilt all seven generated lists from IMDb title datasets and the existing Wikidata/IMDb filters for subcategories. Checked 140 names through their prompts; `npm test` passes (17/17).
 - **TV characters — `simpsons-character`, `got-character`, `breaking-bad-character`, `stranger-things-character`, `avatar-character`, `south-park-character`, `family-guy-character`:** Rebuilt the two Wikidata character lists and five fan-wiki category lists. 140 entries passed live prompt judging. The Simpsons refresh exposed the canonical spelling “Jasper Beardsley”; corrected its list alias, then `npm test` passed (17/17).
 - **Still open in TV characters:** `office-character`, `friends-character`, and `spongebob-character` are still hand-only. Their full cast datasets have not yet been connected to a complete source, so no additional names were guessed.
+- **StarCraft II — `sc2-unit` / `SC2_UNITS`:** Added a fetched MediaWiki source for the [StarCraft Wiki's complete multiplayer unit list](https://starcraft.fandom.com/wiki/List_of_StarCraft_II_units). It extracts unit rows from every race and expansion section; buildings are excluded. The list supplies all 46 names there while existing hand answers continue to tier the famous head and retain supporting units/aliases. Judged 20 sourced entries; `npm test` passes (17/17).
 
 ## Gemini lane (Antigravity)
 

@@ -1507,7 +1507,9 @@ export const PROMPTS: Prompt[] = [
     category: "StarCraft II",
     prompt: "Name a StarCraft II multiplayer unit",
     hint: "Any race. Buildings don't count.",
-    sources: ["current units (Liquipedia) + removed ones"],
+    sources: ["StarCraft Wiki: complete multiplayer unit list to date (unit rows by race and expansion); hand aliases and valid supporting units retained"],
+    alsoValid: "SC2_UNITS",
+    headByHand: true,
     answers: [
       { text: "Marine", tier: "plankton", points: 10 },
       { text: "Zergling", aliases: ["Ling", "Lings"], tier: "plankton", points: 10 },

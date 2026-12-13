@@ -1,6 +1,6 @@
 // Characters and mobs from each show's or game's own fan wiki (category members, one level of subcategories): the
 // complete cast, which a hand list can't be. All Bar Down; the famous head is hand-tiered in prompts.ts, which wins.
-import { api, flat, isCommonWord, noParen } from "../lib.mjs";
+import { api, flat, isCommonWord, noParen, wikitext } from "../lib.mjs";
 
 async function members(host, cats, depth, seen = new Set()) {
   const pages = new Set();
@@ -37,6 +37,27 @@ export const castOf = (...wikis) => async () => {
 };
 
 export default {
+  async SC2_UNITS() {
+    const host = "https://starcraft.fandom.com";
+    const page = await wikitext("List of StarCraft II units", host);
+    const names = new Set();
+    for (const [, section] of page.matchAll(/====Units====([\s\S]*?)(?=\n====|$)/g)) {
+      for (const row of section.split(/\n\|-\s*\n/)) {
+        const cells = row.split(/\n\|/);
+        if (cells.length < 3) continue;
+        const cell = cells[1];
+        const link = cell.match(/\[\[(?:[^\]|#]+\|)?([^\]#]+)(?:#[^\]]*)?\]\]/);
+        if (link) {
+          const label = link[1].replace(/\s*\([^)]*\)$/, "").trim();
+          if (label && !/^(?:Unit|Icon|Details)$/i.test(label)) names.add(label);
+        }
+      }
+    }
+    const list = [...names].sort((a, b) => a.localeCompare(b));
+    return { source: `${host}/wiki/List_of_StarCraft_II_units: complete multiplayer unit list, unit rows only`,
+      method: "Canonical unit names from the Unit rows under each race and expansion section; buildings excluded. Famous head is tiered in prompts.ts.",
+      tiers: { "deep-cut": list } };
+  },
   SOUTH_PARK_CHARACTERS: wiki("https://southpark.fandom.com", ["Characters"], { depth: 1 }),
   STRANGER_THINGS_CHARACTERS: wiki("https://strangerthings.fandom.com", ["Characters"], { depth: 1 }),
   AVATAR_CHARACTERS: wiki("https://avatar.fandom.com", ["Avatar: The Last Airbender characters"]),
