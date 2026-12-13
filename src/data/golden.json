@@ -7368,5 +7368,31 @@
       "Brady Tkachuk",
       "Auston Matthews"
     ]
+  },
+  "siege-season": {
+    "accept": [
+      "black ice",
+      "operation black ice",
+      "shadow legacy",
+      "chimera",
+      "burnt horizon",
+      "operation burnt horizon",
+      "blood orchid",
+      "white noise",
+      "para bellum",
+      "grim sky",
+      "wind bastion",
+      "health",
+      "operation health",
+      "siege x",
+      "vital signal",
+      "neon dawn"
+    ],
+    "reject": [
+      "Outbreak",
+      "Doktor's Curse",
+      "Year 1",
+      "Arcade"
+    ]
   }
 }
