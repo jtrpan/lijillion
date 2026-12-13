@@ -7933,5 +7933,40 @@
       "Allen Iverson",
       "Scottie Pippen"
     ]
+  },
+  "hart-winner": {
+    "accept": [
+      "gretzky",
+      "mcdavid",
+      "crosby",
+      "hasek",
+      "ovechkin",
+      "mario lemieux",
+      "matthews",
+      "mackinnon",
+      "draisaitl",
+      "kucherov",
+      "gordie howe",
+      "bobby orr",
+      "carey price",
+      "hellebuyck",
+      "joe thornton",
+      "rocket richard",
+      "eddie shore",
+      "frank nighbor",
+      "nighbor",
+      "taylor hall",
+      "brett hull",
+      "bobby hull"
+    ],
+    "reject": [
+      "Daniel Alfredsson",
+      "Erik Karlsson",
+      "Steve Yzerman",
+      "Jason Spezza",
+      "Brady Tkachuk",
+      "Patrick Roy",
+      "Martin Brodeur"
+    ]
   }
 }
