@@ -7112,5 +7112,27 @@
       "Checkmate",
       "Castling"
     ]
+  },
+  "sens-first-rounder": {
+    "accept": [
+      "tkachuk",
+      "stutzle",
+      "karlsson",
+      "daigle",
+      "spezza",
+      "sanderson",
+      "chabot",
+      "hossa",
+      "yashin",
+      "berard",
+      "jbd",
+      "lazar"
+    ],
+    "reject": [
+      "Redden",
+      "Alfredsson",
+      "Chris Neil",
+      "Drake Batherson"
+    ]
   }
 }
