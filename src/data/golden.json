@@ -8357,5 +8357,42 @@
       "Italy",
       "Poland"
     ]
+  },
+  "f1-driver-country": {
+    "accept": [
+      "uk",
+      "britain",
+      "england",
+      "netherlands",
+      "dutch",
+      "monaco",
+      "thailand",
+      "canada",
+      "spain",
+      "mexico",
+      "australia",
+      "germany",
+      "france",
+      "finland",
+      "japan",
+      "italy",
+      "china",
+      "usa",
+      "denmark",
+      "russia",
+      "brazil",
+      "new zealand",
+      "argentina",
+      "poland"
+    ],
+    "reject": [
+      "Austria",
+      "Estonia",
+      "Belgium",
+      "Switzerland",
+      "Sweden",
+      "India",
+      "Colombia"
+    ]
   }
 }
