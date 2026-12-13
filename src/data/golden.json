@@ -7253,5 +7253,34 @@
       "Daniel Alfredsson",
       "Connor McDavid"
     ]
+  },
+  "lol-game-mode": {
+    "accept": [
+      "aram",
+      "urf",
+      "summoners rift",
+      "tft",
+      "ranked",
+      "arena",
+      "one for all",
+      "normals",
+      "bots",
+      "swarm",
+      "nexus blitz",
+      "dominion",
+      "twisted treeline",
+      "hexakill",
+      "poro king",
+      "definitely not dominion",
+      "doom bots",
+      "arurf"
+    ],
+    "reject": [
+      "Mundo dodgeball",
+      "Battle royale",
+      "Deathmatch",
+      "Capture the flag",
+      "Wild Rift"
+    ]
   }
 }
