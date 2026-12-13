@@ -59,7 +59,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Code
 - [ ] `programming-language` (LIST PROGRAMMING_LANGUAGES, 664 answers): Name a programming language
-- [ ] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
+- [x] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
 
 ### Cybersecurity
 - [ ] `famous-hack` (HAND, 84 answers): Name a famous hack or cyberattack
