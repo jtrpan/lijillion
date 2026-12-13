@@ -7312,5 +7312,33 @@
       "Brady Tkachuk",
       "Macklin Celebrini"
     ]
+  },
+  "norris-winner": {
+    "accept": [
+      "bobby orr",
+      "orr",
+      "karlsson",
+      "erik karlsson",
+      "makar",
+      "potvin",
+      "lidstrom",
+      "pk subban",
+      "doughty",
+      "quinn hughes",
+      "hedman",
+      "chara",
+      "harry howell",
+      "doug wilson",
+      "zach werenski",
+      "roman josi"
+    ],
+    "reject": [
+      "Josh Norris",
+      "Norris",
+      "Thomas Chabot",
+      "Jake Sanderson",
+      "Moritz Seider",
+      "Rasmus Dahlin"
+    ]
   }
 }
