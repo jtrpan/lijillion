@@ -401,7 +401,10 @@ export default {
     const t = await wikitext("Glossary of ice hockey terms");
     const names = [...t.matchAll(/\{\{term\|(?:1=)?(.+?)\}\}/g)]
       .map((m) => noParen(m[1].split("|content=")[0].replace(/\[\[(?:[^\]|]*\|)?([^\]]+)\]\]/g, "$1").replace(/[\[\]]/g, "")).trim());
-    return ["Wikipedia: Glossary of ice hockey terms", flat("schooler", names)];
+    // + Wiktionary's ice hockey category (barn, biscuit, black ace...), minus penalty names: the prompt says "Not penalties".
+    const pen = /^(boarding|butt[- ]?end|charging|check(ing)? from behind|clipping|cross[- ]?check|elbowing|high[- ]?stick|hooking|interference|kneeing|roughing|slashing|spearing|tripping|holding|delay of game|too many men|diving|embellishment|instigator|misconduct|minor penalty|major penalty|match penalty)/i;
+    const wikt = (await category("en:Ice hockey", "https://en.wiktionary.org/w")).map((x) => x.title).filter((n) => !pen.test(n));
+    return ["Wikipedia: Glossary of ice hockey terms + Wiktionary Category:en:Ice hockey (penalty names left out)", flat("schooler", [...new Set([...names, ...wikt])])];
   },
 
 

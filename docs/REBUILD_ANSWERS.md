@@ -403,7 +403,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### NBA
 - [ ] `nba-team` (LIST NBA_TEAMS, 31 answers): Name an NBA team
-- [ ] `nba-player` (LIST NBA_PLAYERS, 4223 answers): Name an NBA player, ever
+- [x] `nba-player` (LIST NBA_PLAYERS, 4223 answers): Name an NBA player, ever
 - [ ] `raptors-player` (LIST RAPTORS_PLAYERS, 308 answers): Name a Toronto Raptors player, ever
 - [x] `nba-mvp` (HAND, 37 answers): Name an NBA MVP
 - [x] `nba-finals-mvp` (HAND, 37 answers): Name an NBA Finals MVP
@@ -418,10 +418,10 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
 - [x] `nhl-award` (HAND, 29 answers): Name an NHL trophy or award
 - [ ] `hockey-penalty` (HAND, 50 answers): Name a hockey penalty
-- [ ] `hockey-slang` (LIST HOCKEY_TERMS, 239 answers): Name a piece of hockey slang
+- [x] `hockey-slang` (LIST HOCKEY_TERMS, 239 answers): Name a piece of hockey slang
 - [ ] `nhl-mascot` (HAND, 50 answers): Name an NHL mascot
 - [ ] `hockey-gear` (HAND, 30 answers): Name a piece of hockey gear
-- [ ] `nhl-gone-team` (HAND, 20 answers): Name an NHL team that's gone
+- [x] `nhl-gone-team` (HAND, 20 answers): Name an NHL team that's gone
 - [ ] `leafs-player` (LIST LEAFS_PLAYERS, 1110 answers): Name a Toronto Maple Leafs player, ever
 - [ ] `nhl-goalie` (LIST NHL_GOALIES, 902 answers): Name an NHL goalie, ever
 - [ ] `nhl-player-ever` (LIST NHL_PLAYERS, 8772 answers): Name an NHL player, ever
@@ -469,7 +469,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `conn-smythe` (HAND, 54 answers): Name a Conn Smythe Trophy winner
 - [x] `hart-winner` (HAND, 63 answers): Name a Hart Trophy winner
 - [ ] `ea-nhl-cover` (HAND, 89 answers): Name a player on an EA NHL game cover
-- [ ] `nhl-moved-team` (HAND, 12 answers): Name an NHL team that moved to a new city
+- [x] `nhl-moved-team` (HAND, 12 answers): Name an NHL team that moved to a new city
 - [x] `nhl-50-goals` (HAND, 102 answers): Name an NHL player who scored 50 goals in a season
 - [ ] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
 
@@ -503,7 +503,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `sens-nickname` (HAND, 12 answers): Name a Sens nickname from our chat
 - [ ] `sens-playoff-foe` (HAND, 13 answers): Name a team the Sens played in the playoffs
 - [ ] `sens-goalie` (LIST SENATORS_GOALIES, 53 answers): Name a Senators goalie, ever
-- [ ] `sens-first-rounder` (HAND, 39 answers): Name a Senators first-round draft pick
+- [x] `sens-first-rounder` (HAND, 39 answers): Name a Senators first-round draft pick
 - [x] `sens-30-goals` (HAND, 13 answers): Name a Senator who scored 30 goals in a season
 - [ ] `sens-birth-country` (HAND, 20 answers): Name a country a Senator was born in
 
@@ -517,7 +517,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Swimming
 - [ ] `swim-event` (HAND, 19 answers): Name an Olympic swimming event
-- [ ] `famous-swimmer` (LIST SWIMMERS, 7774 answers): Name a competitive swimmer
+- [x] `famous-swimmer` (LIST SWIMMERS, 7774 answers): Name a competitive swimmer
 - [ ] `swim-stroke` (HAND, 31 answers): Name a swimming stroke
 
 ### aespa

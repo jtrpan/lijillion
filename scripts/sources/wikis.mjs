@@ -21,11 +21,12 @@ async function members(host, cats, depth, seen = new Set()) {
 }
 
 const label = (host, cats, depth) => `${host.replace(/^https:\/\/|\/w$/g, "")}: ${cats.map((c) => `Category:${c}`).join(", ")}${depth ? " (and subcategories)" : ""}`;
-async function cast(host, cats, { depth = 0, drop } = {}) {
+async function cast(host, cats, { depth = 0, drop, words = false } = {}) {
   return [...await members(host, cats, depth)]
     .filter((t) => !/^(Portal|List of|Template)|\//.test(t)) // portals, lists, subpages
     .map(noParen)
-    .filter((n) => !isCommonWord(n) && !drop?.test(n)) // "Animal", "Character": category pages that aren't characters
+    // "Animal", "Character": category pages that aren't characters. `words`: the cast really has one-word names (Stark, Panda).
+    .filter((n) => (words || !isCommonWord(n)) && !drop?.test(n))
     .filter((n) => !/'s? (father|mother|parents|son|daughter|wife|husband|brother|sister|grand\w+|uncle|aunt|cousin|family|friend|bodyguard|servant|guard|owl|wand)$/i.test(n)); // unnamed
 }
 const wiki = (host, cats, opts = {}) => async () => [label(host, cats, opts.depth), flat("deep-cut", await cast(host, cats, opts))];
