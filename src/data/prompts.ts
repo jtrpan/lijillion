@@ -17886,6 +17886,42 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "hockey-insider",
+    category: "Friend Group",
+    prompt: "Name a hockey reporter the boys quote in the chat",
+    hint: "Their tweets get posted all the time. Nicknames work.",
+    rules: "Every hockey reporter whose tweets were posted in the Lijiang Tower chat, counted by X/Twitter handle (export of Dec 2026). Tiers by how often.",
+    sources: ["Lijiang Tower export: x.com/twitter.com status links by account (FriedgeHNIC 168, SunGarrioch 155, frank_seravalli 68, PierreVLeBrun 47, reporterchris 42, DarrenDreger 38, KevinWeekes 29, TheFourthPeriod 22, Ian_Mendes 21, ...)","Web: David Pagnotta (The Fourth Period), Chris Johnston (@reporterchris)"],
+    answers: [
+      { text: "Elliotte Friedman", aliases: ["Friedman", "Friege", "Elliotte"], tier: "plankton", points: 10,
+        note: "Alex, 2023: \"Love friege\"" },
+      { text: "Bruce Garrioch", aliases: ["Garrioch", "Bruce", "Brucey", "Garricrotch"], tier: "plankton", points: 10,
+        note: "Braedan, 2024: \"Brucey is just a norris hater\"" },
+      { text: "Frank Seravalli", aliases: ["Seravalli", "Seraspaghetti"], tier: "plankton", points: 10,
+        note: "Alex, 2023: \"per Seraspaghetti\"" },
+      { text: "Pierre LeBrun", aliases: ["LeBrun"], tier: "schooler", points: 30,
+        note: "Alex, 2023: \"Lebrun also said Dorions phone lit up soon after that Zaitsev trade\"" },
+      { text: "Chris Johnston", aliases: ["Johnston"], tier: "schooler", points: 30 },
+      { text: "Darren Dreger", aliases: ["Dreger"], tier: "schooler", points: 30 },
+      { text: "Kevin Weekes", aliases: ["Weekes"], tier: "schooler", points: 30 },
+      { text: "David Pagnotta", aliases: ["Pagnotta"], tier: "schooler", points: 30,
+        note: "Braedan, 2026: \"Pagnotta once again proving he doesnt know dick about shit\"" },
+      { text: "Ian Mendes", aliases: ["Mendes"], tier: "rare", points: 60 },
+      { text: "Steve Dangle", aliases: ["Dangle"], tier: "rare", points: 60,
+        note: "Alex, 2023: \"And Dangle said Leaf's for deadline winners\"" },
+      { text: "Greg Wyshynski", aliases: ["Wyshynski", "Wysh"], tier: "rare", points: 60 },
+      { text: "Julian McKenzie", tier: "rare", points: 60 },
+      { text: "John Buccigross", aliases: ["Buccigross", "Bucci"], tier: "rare", points: 60 },
+      { text: "Bob McKenzie", aliases: ["Bobby Mac"], tier: "one-in-a-krillion", points: 100,
+        funFact: "Only 3 of his tweets ever made it into the server: the fewest of anyone here." },
+      { text: "JFresh", aliases: ["JFreshHockey"], tier: "miss", points: 0,
+        note: "The boys post his stat cards a lot, but he's an analyst, not a reporter. Off the post." },
+      { text: "Don Cherry", aliases: ["Grapes"], tier: "miss", points: 0,
+        note: "Never quoted in here. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.

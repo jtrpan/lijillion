@@ -8152,5 +8152,38 @@
       "European Grand Prix",
       "Daytona 500"
     ]
+  },
+  "hockey-insider": {
+    "accept": [
+      "friedman",
+      "friege",
+      "elliotte friedman",
+      "garrioch",
+      "brucey",
+      "bruce",
+      "garricrotch",
+      "seravalli",
+      "seraspaghetti",
+      "lebrun",
+      "pierre lebrun",
+      "chris johnston",
+      "dreger",
+      "weekes",
+      "pagnotta",
+      "mendes",
+      "steve dangle",
+      "wysh",
+      "julian mckenzie",
+      "buccigross",
+      "bob mckenzie",
+      "bobby mac"
+    ],
+    "reject": [
+      "JFresh",
+      "Don Cherry",
+      "Ron MacLean",
+      "Pierre McGuire",
+      "Nick Kypreos"
+    ]
   }
 }
