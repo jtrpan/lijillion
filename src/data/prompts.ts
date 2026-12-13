@@ -13265,7 +13265,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name an Overwatch ultimate",
     hint: "Any hero's ultimate, old ones from Overwatch 1 too.",
     rules: "Every ultimate on the Overwatch wiki's ultimate list, plus Doctrine's and Hudson's (their hero pages), plus ultimates since reworked away (Resurrect, Supercharger, Configuration: Tank, Teleporter, Shield Generator).",
-    sources: ["Overwatch Wiki (overwatch.fandom.com): Ultimate ability (list of ultimate abilities); Doctrine; Hudson; Mercy; Orisa; Symmetra; Bastion","OverFast API: hero abilities","Lijiang Tower: Matt on Winston (2024), Matt on Wrecking Ball (2025), Alex's 50 hours of Genji (2026)"],
+    alsoValid: "OVERWATCH_ULTIMATES",
+    headByHand: true,
+    sources: ["Overwatch Wiki Category:Heroes and each hero page's Ultimate Ability records (including historical ability records)", "Lijiang Tower: Matt on Winston (2024), Matt on Wrecking Ball (2025), Alex's 50 hours of Genji (2026)"],
     answers: [
       { text: "Nano Boost", aliases: ["Nano"], tier: "plankton", points: 10 },
       { text: "Dragonblade", aliases: ["Dragon Blade", "Blade"], tier: "plankton", points: 10,

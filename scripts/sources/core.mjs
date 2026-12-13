@@ -244,6 +244,22 @@ export default {
     const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");
     return ["Overwatch Wiki (overwatch.fandom.com): Category:Heroes", flat("deep-cut", heroes)];
   },
+  async OVERWATCH_ULTIMATES() {
+    const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");
+    const abilities = [];
+    for (let i = 0; i < heroes.length; i += 5) {
+      const batches = await Promise.all(heroes.slice(i, i + 5).map(async (hero) => {
+        const page = await wikitext(hero, "https://overwatch.fandom.com");
+        return [...page.matchAll(/\{\{Ability[ _]details\b([\s\S]*?)^\}\}/gim)]
+          .map((m) => m[1])
+          .filter((body) => /\|\s*ability_type\s*=\s*Ultimate/i.test(body))
+          .map((body) => body.match(/\|\s*ability_name\s*=\s*([^\n|]+)/i)?.[1]?.trim().replace(/\s*\(old\)$/i, ""))
+          .filter(Boolean);
+      }));
+      abilities.push(...batches.flat());
+    }
+    return [`Overwatch Wiki Category:Heroes and every hero page's Ultimate Ability records (${new Set(abilities).size} distinct current and historical names)`, flat("deep-cut", [...new Set(abilities)])];
+  },
   async TWITCH_STREAMERS() {
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");

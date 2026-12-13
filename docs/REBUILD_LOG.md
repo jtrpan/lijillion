@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **Overwatch — `ow-ultimate` / `OVERWATCH_ULTIMATES`:** Added a fetched MediaWiki source that reads the Overwatch Wiki's complete Heroes category and each hero page's `Ultimate Ability` templates, including historical ultimates retained on hero pages. It returned 63 distinct names; every generated name passed live judging, and all positive hand answers are represented. `npm test` passes (17/17).
+
 - **Overwatch — `ow-game-mode`:** OverFast `/gamemodes` lists 14 current canonical mode categories, but the prompt is broad enough to include retired seasonal Arcade modes (for example event modes) that are not in that catalog. The wiki has no complete mode index, so the accepted universe cannot be established from a complete source; the prompt remains open and unchanged.
 
 - **Overwatch — `ow-control-map`:** OverFast's `/maps` API exposes ten current standard Control maps, but the prompt also accepts the retired community Arcade map Talantis. The available map API does not cover historical/community maps by mode, and the wiki has no complete mode-indexed category, so a complete accepted set could not be established. The prompt remains open; no map answers were added or removed.
