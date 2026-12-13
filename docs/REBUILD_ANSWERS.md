@@ -362,7 +362,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `kpop-idol` (LIST KPOP_IDOLS, 816 answers): Name a K-pop girl group member
 
 ### MLB
-- [ ] `mlb-team` (LIST MLB_TEAMS, 30 answers): Name an MLB team
+- [x] `mlb-team` (LIST MLB_TEAMS, 30 answers): Name an MLB team
 - [x] `world-series-mvp` (HAND, 70 answers): Name a World Series MVP
 - [x] `cy-young` (HAND, 90 answers): Name a Cy Young winner
 
