@@ -4504,7 +4504,9 @@ export const PROMPTS: Prompt[] = [
     category: "Asian Food",
     prompt: "Name a dim sum dish",
     hint: "Carts, steamers, egg tarts.",
-    // Open: Wikipedia's List of dim sum dishes (Dec 2026).
+    sources: ["Wikipedia: List of dim sum dishes"],
+    alsoValid: "DIM_SUM",
+    headByHand: true,
     answers: [
       { text: "Har gow", aliases: ["Ha gow", "Shrimp dumpling", "Shrimp dumplings", "Har gao"], tier: "plankton", points: 10 },
       { text: "Siu mai", aliases: ["Shumai", "Siomai", "Shao mai"], tier: "plankton", points: 10 },
@@ -4552,7 +4554,10 @@ export const PROMPTS: Prompt[] = [
     category: "Asian Food",
     prompt: "Name a Vietnamese dish or drink",
     hint: "Phở counts. So does bánh mì.",
-    // Open: Wikipedia's List of Vietnamese dishes (Dec 2026). Accents don't matter when typing.
+    sources: ["Wikipedia: List of Vietnamese dishes"],
+    alsoValid: "VIETNAMESE_DISHES",
+    headByHand: true,
+    listAliases: { "Chả lụa": "Giò lụa" },
     answers: [
       { text: "Bò lúc lắc", aliases: ["Shaking beef", "Bo luc lac"], tier: "rare", points: 60 },
       { text: "Cà phê trứng", aliases: ["Egg coffee", "Ca phe trung"], tier: "deep-cut", points: 85 },
@@ -4595,7 +4600,9 @@ export const PROMPTS: Prompt[] = [
     category: "Asian Food",
     prompt: "Name a Thai dish or drink",
     hint: "Pad Thai counts.",
-    // Open: Wikipedia's List of Thai dishes (Dec 2026).
+    sources: ["Wikipedia: List of Thai dishes"],
+    alsoValid: "THAI_DISHES",
+    headByHand: true,
     answers: [
       { text: "Spring rolls", aliases: ["Por pia", "Spring roll"], tier: "rare", points: 60 },
       { text: "Pineapple fried rice", aliases: ["Khao pad sapparot"], tier: "rare", points: 60 },

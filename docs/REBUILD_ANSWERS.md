@@ -178,9 +178,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `apex-gun` (LIST APEX_GUNS, 32): Name an Apex Legends gun
 
 ### Asian Food
-- [ ] `dim-sum` (HAND, 36 answers): Name a dim sum dish
-- [ ] `vietnamese-food` (HAND, 30 answers): Name a Vietnamese dish or drink
-- [ ] `thai-food` (HAND, 41 answers): Name a Thai dish or drink
+- [x] `dim-sum` (LIST DIM_SUM, 62): Name a dim sum dish
+- [x] `vietnamese-food` (LIST VIETNAMESE_DISHES, 184): Name a Vietnamese dish or drink
+- [x] `thai-food` (LIST THAI_DISHES, 332): Name a Thai dish or drink
 
 ### Black Ops
 - [x] `bo1-gun` (LIST BO1_GUNS, 66 answers): Name a gun from Black Ops 1
