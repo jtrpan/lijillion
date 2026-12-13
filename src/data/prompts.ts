@@ -16498,6 +16498,39 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "destiny-dungeon",
+    category: "Destiny 2",
+    prompt: "Name a Destiny 2 dungeon",
+    hint: "Dungeons, not raids or exotic missions.",
+    rules: "Every dungeon in Destinypedia's Category:Dungeons (11, The Shattered Throne to Equilibrium).",
+    sources: ["Destinypedia: Category:Dungeons; The Shattered Throne; Equilibrium; Zero Hour; The Whisper; Presage","Lijiang Tower, Nov 2024 (James on Vesper's Host)"],
+    answers: [
+      { text: "The Shattered Throne", aliases: ["Shattered Throne"], tier: "plankton", points: 10,
+        note: "The first one, 2018. Before Shadowkeep it was only open one week in three, on the Dreaming City's curse week." },
+      { text: "Prophecy", tier: "plankton", points: 10 },
+      { text: "Pit of Heresy", aliases: ["Pit"], tier: "plankton", points: 10 },
+      { text: "Vesper's Host", aliases: ["Vespers Host", "Vesper"], tier: "too-clever", points: 15,
+        note: "James, 2024: \"vesper's host was AMAZING\". Spin-o-rama." },
+      { text: "Duality", tier: "schooler", points: 30 },
+      { text: "Grasp of Avarice", aliases: ["Grasp", "GoA"], tier: "schooler", points: 30 },
+      { text: "Ghosts of the Deep", aliases: ["GotD"], tier: "schooler", points: 30 },
+      { text: "Spire of the Watcher", aliases: ["Spire"], tier: "rare", points: 60 },
+      { text: "Warlord's Ruin", aliases: ["Warlords Ruin"], tier: "rare", points: 60 },
+      { text: "Sundered Doctrine", tier: "deep-cut", points: 85 },
+      { text: "Equilibrium", tier: "one-in-a-krillion", points: 100,
+        funFact: "The newest, out December 13, 2025: stop two Dredgen acolytes from robbing a Praxic temple on Venus." },
+      { text: "Zero Hour", tier: "miss", points: 0,
+        note: "An exotic mission, not a dungeon. Off the post." },
+      { text: "The Whisper", aliases: ["Whisper"], tier: "miss", points: 0,
+        note: "An exotic mission, not a dungeon. Off the post." },
+      { text: "Presage", tier: "miss", points: 0,
+        note: "An exotic mission, not a dungeon. Off the post." },
+      { text: "Vault of Glass", aliases: ["VoG"], tier: "miss", points: 0,
+        note: "A raid. Your favourite one, but a raid. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.

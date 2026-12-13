@@ -7472,5 +7472,28 @@
       "Ben Bishop",
       "Robin Lehner"
     ]
+  },
+  "destiny-dungeon": {
+    "accept": [
+      "shattered throne",
+      "prophecy",
+      "pit of heresy",
+      "vespers host",
+      "duality",
+      "grasp of avarice",
+      "ghosts of the deep",
+      "spire of the watcher",
+      "warlords ruin",
+      "sundered doctrine",
+      "equilibrium"
+    ],
+    "reject": [
+      "Zero Hour",
+      "Whisper",
+      "Presage",
+      "Vault of Glass",
+      "Last Wish",
+      "Crota's End"
+    ]
   }
 }
