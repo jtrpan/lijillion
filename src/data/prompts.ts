@@ -5510,6 +5510,8 @@ export const PROMPTS: Prompt[] = [
     id: "lol-summoner-spell",
     category: "League of Legends",
     prompt: "Name a League summoner spell",
+    alsoValid: "LEAGUE_SUMMONER_SPELLS",
+    headByHand: true,
     hint: "Any era. Not Arena or event-only spells.",
     sources: ["Data Dragon 16.24.1 summoner.json + League wiki \"Summoner spell\" (current + removed default spells)"],
     answers: [

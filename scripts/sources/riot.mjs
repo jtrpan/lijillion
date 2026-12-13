@@ -80,4 +80,17 @@ export default {
       method: "Fetched all main-namespace category members, excluding patch-history and administrative pages; existing prompt answers tier common modes.",
       tiers: { "deep-cut": names } };
   },
+  async LEAGUE_SUMMONER_SPELLS() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const raw = await wikitext("Summoner spell", host);
+    const dominion = await wikitext("Dominion", host);
+    const main = raw.split("== Featured Game Mode summoner spells ==")[0];
+    const removed = raw.split("== Removed summoner spells ==")[1]?.split("== Trivia ==")[0] ?? "";
+    const names = [...new Set([main, removed, dominion.match(/\{\{si\|Enhanced Recall\}\}/)?.[0] ?? ""]
+      .join("\n").matchAll(/\{\{si\|([^|}]+)/g))]
+      .map((m) => m[1].trim()).filter((n) => n && !/^(?:size|link|variant)$/i.test(n)).sort();
+    return { source: `${host}/Summoner_spell: standard, upgraded, and removed summoner-spell tables (${names.length} names)`,
+      method: "Fetched the game wiki page and extracted spell names only from its standard/upgrades and explicitly removed summoner spell sections; mode-only spells are excluded by the prompt hint.",
+      tiers: { "deep-cut": names } };
+  },
 };

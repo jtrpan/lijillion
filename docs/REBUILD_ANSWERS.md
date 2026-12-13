@@ -78,7 +78,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
 - [x] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
 - [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
-- [ ] `lol-summoner-spell` (HAND, 22 answers): Name a League summoner spell
+- [x] `lol-summoner-spell` (LIST LEAGUE_SUMMONER_SPELLS + hand tiers): Name a League summoner spell
 - [ ] `lol-keystone` (HAND, 21 answers): Name a keystone rune in League
 - [ ] `lol-epic-monster` (HAND, 12 answers): Name an epic monster on Summoner's Rift
 - [x] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin

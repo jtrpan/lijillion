@@ -1885,7 +1885,8 @@
       "Teleprot",
       "chilling smite",
       "unleashed teleport",
-      "Primal Smite"
+      "Primal Smite",
+      "Hexflash"
     ],
     "reject": [
       "Poro Toss",
@@ -1902,8 +1903,7 @@
       "xkqzv",
       "Hextech Mark",
       "Flashtraption",
-      "Recall",
-      "Hexflash"
+      "Recall"
     ]
   },
   "lol-yordle": {
