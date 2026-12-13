@@ -1,0 +1,37 @@
+{
+ "name": "SENATORS_CAPTAINS",
+ "source": "Wikipedia Ottawa Senators article, Team captains section (modern franchise, 1992 to present; includes co-captains)",
+ "retrieved": "2026-12-13",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Ottawa+Senators"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Laurie Boschman",
+   "Mark Lamb",
+   "Brad Shaw",
+   "Gord Dineen",
+   "Randy Cunneyworth",
+   "Alexei Yashin",
+   "Daniel Alfredsson",
+   "Jason Spezza",
+   "Erik Karlsson",
+   "Brady Tkachuk",
+   "Thomas Chabot"
+  ]
+ },
+ "aliases": {
+  "Boschman": "Laurie Boschman",
+  "Lamb": "Mark Lamb",
+  "Shaw": "Brad Shaw",
+  "Dineen": "Gord Dineen",
+  "Cunneyworth": "Randy Cunneyworth",
+  "Yashin": "Alexei Yashin",
+  "Alfredsson": "Daniel Alfredsson",
+  "Spezza": "Jason Spezza",
+  "Karlsson": "Erik Karlsson",
+  "Tkachuk": "Brady Tkachuk",
+  "Chabot": "Thomas Chabot"
+ }
+}

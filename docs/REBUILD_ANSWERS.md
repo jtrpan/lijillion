@@ -330,31 +330,31 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ## Lane: open (74 still to do)
 
 ### BABYMONSTER
-- [ ] `babymonster-member` (HAND, 6 answers): Name a BABYMONSTER member who isn't Asa
+- [x] `babymonster-member` (HAND, 6 answers): Name a BABYMONSTER member who isn't Asa
 - [x] `babymonster-song` (HAND, 26 answers): Name a BABYMONSTER song
 
 ### Blue Jays
-- [ ] `jays-player` (LIST BLUE_JAYS_PLAYERS, 1003 answers): Name a Toronto Blue Jays player (any era)
-- [ ] `jays-playoff-foe` (HAND, 13 answers): Name a team the Jays played in the playoffs
-- [ ] `jays-30-homers` (HAND, 27 answers): Name a Blue Jay who hit 30 home runs in a season
+- [x] `jays-player` (LIST BLUE_JAYS_PLAYERS, 1004 answers): Name a Toronto Blue Jays player (any era)
+- [x] `jays-playoff-foe` (HAND, 13 answers): Name a team the Jays played in the playoffs
+- [x] `jays-30-homers` (HAND, 27 answers): Name a Blue Jay who hit 30 home runs in a season
 
 ### Canada
-- [ ] `canada-pm` (LIST CANADA_PMS, 24 answers): Name a Canadian prime minister
+- [x] `canada-pm` (LIST CANADA_PMS, 24 answers): Name a Canadian prime minister
 
 ### F1
-- [ ] `f1-winner` (LIST F1_GP_WINNERS, 14 answers): Name an F1 driver who won a race since 2019
-- [ ] `f1-team` (LIST F1_CONSTRUCTORS, 17 answers): Name an F1 team since 2019
-- [ ] `f1-circuit` (LIST F1_CIRCUITS, 33 answers): Name a track F1 has raced on since 2019
-- [ ] `f1-flag` (HAND, 13 answers): Name a flag in F1
-- [ ] `f1-tyre` (HAND, 12 answers): Name an F1 tyre
-- [ ] `f1-driver` (LIST F1_DRIVERS, 42 answers): Name an F1 driver since 2019
+- [x] `f1-winner` (LIST F1_GP_WINNERS, 14 answers): Name an F1 driver who won a race since 2019
+- [x] `f1-team` (LIST F1_CONSTRUCTORS, 17 answers): Name an F1 team since 2019
+- [x] `f1-circuit` (LIST F1_CIRCUITS, 33 answers): Name a track F1 has raced on since 2019
+- [x] `f1-flag` (HAND, 13 answers): Name a flag in F1
+- [x] `f1-tyre` (HAND, 19 answers): Name an F1 tyre
+- [x] `f1-driver` (LIST F1_DRIVERS, 42 answers): Name an F1 driver since 2019
 - [x] `f1-pole` (HAND, 15 answers): Name an F1 driver who took pole since 2019
 - [x] `f1-grand-prix` (HAND, 37 answers): Name an F1 Grand Prix since 2019
 - [x] `f1-driver-country` (HAND, 21 answers): Name a country an F1 driver is from
 - [ ] `f1-team-principal` (HAND, 28 answers): Name an F1 team principal since 2019
 
 ### K-pop
-- [ ] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
+- [x] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
 - [x] `katseye-meovv-member` (HAND, 11 answers): Name a KATSEYE or MEOVV member
 - [x] `kpop-girl-group` (LIST KPOP_GIRL_GROUPS, 248 answers): Name a K-pop girl group
 - [ ] `yg-artist` (HAND, 66 answers): Name a YG Entertainment artist
@@ -362,66 +362,66 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `kpop-idol` (LIST KPOP_IDOLS, 816 answers): Name a K-pop girl group member
 
 ### MLB
-- [ ] `mlb-team` (LIST MLB_TEAMS, 30 answers): Name an MLB team
+- [x] `mlb-team` (LIST MLB_TEAMS, 30 answers): Name an MLB team
 - [x] `world-series-mvp` (HAND, 70 answers): Name a World Series MVP
 - [x] `cy-young` (HAND, 90 answers): Name a Cy Young winner
 
 ### NBA
-- [ ] `nba-team` (LIST NBA_TEAMS, 31 answers): Name an NBA team
+- [x] `nba-team` (LIST NBA_TEAMS, 31 answers): Name an NBA team
 - [x] `nba-player` (LIST NBA_PLAYERS, 4223 answers): Name an NBA player, ever
-- [ ] `raptors-player` (LIST RAPTORS_PLAYERS, 308 answers): Name a Toronto Raptors player, ever
+- [x] `raptors-player` (LIST RAPTORS_PLAYERS, 308 answers): Name a Toronto Raptors player, ever
 - [x] `nba-mvp` (HAND, 37 answers): Name an NBA MVP
 - [x] `nba-finals-mvp` (HAND, 37 answers): Name an NBA Finals MVP
 - [x] `canadian-nba` (HAND, 72 answers): Name a Canadian who played in the NBA
 
 ### NFL
-- [ ] `nfl-team` (LIST NFL_TEAMS, 32 answers): Name an NFL team
-- [ ] `nfl-qb` (LIST NFL_QUARTERBACKS, 1424 answers): Name an NFL quarterback, ever
+- [x] `nfl-team` (LIST NFL_TEAMS, 32 answers): Name an NFL team
+- [x] `nfl-qb` (LIST NFL_QUARTERBACKS, 1424 answers): Name an NFL quarterback, ever
 - [x] `super-bowl-mvp` (HAND, 50 answers): Name a Super Bowl MVP
 
 ### NHL
-- [ ] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
+- [x] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
 - [x] `nhl-award` (HAND, 29 answers): Name an NHL trophy or award
-- [ ] `hockey-penalty` (HAND, 50 answers): Name a hockey penalty
+- [x] `hockey-penalty` (LIST HOCKEY_PENALTIES, 113 answers): Name a hockey penalty
 - [x] `hockey-slang` (LIST HOCKEY_TERMS, 239 answers): Name a piece of hockey slang
 - [ ] `nhl-mascot` (HAND, 50 answers): Name an NHL mascot
 - [ ] `hockey-gear` (HAND, 30 answers): Name a piece of hockey gear
 - [x] `nhl-gone-team` (HAND, 20 answers): Name an NHL team that's gone
-- [ ] `leafs-player` (LIST LEAFS_PLAYERS, 1110 answers): Name a Toronto Maple Leafs player, ever
-- [ ] `nhl-goalie` (LIST NHL_GOALIES, 902 answers): Name an NHL goalie, ever
-- [ ] `nhl-player-ever` (LIST NHL_PLAYERS, 8772 answers): Name an NHL player, ever
-- [ ] `canadiens-player` (LIST CANADIENS_PLAYERS, 952 answers): Name a Montreal Canadiens player, ever
-- [ ] `oilers-player` (LIST OILERS_PLAYERS, 650 answers): Name an Edmonton Oilers player, ever
-- [ ] `canucks-player` (LIST CANUCKS_PLAYERS, 721 answers): Name a Vancouver Canucks player, ever
-- [ ] `flames-player` (LIST FLAMES_PLAYERS, 691 answers): Name a Calgary Flames player, ever
-- [ ] `bruins-player` (LIST BRUINS_PLAYERS, 1097 answers): Name a Boston Bruins player, ever
-- [ ] `penguins-player` (LIST PENGUINS_PLAYERS, 825 answers): Name a Pittsburgh Penguins player, ever
-- [ ] `rangers-player` (LIST RANGERS_PLAYERS, 1162 answers): Name a New York Rangers player, ever
-- [ ] `blackhawks-player` (LIST BLACKHAWKS_PLAYERS, 1051 answers): Name a Chicago Blackhawks player, ever
-- [ ] `red-wings-player` (LIST RED_WINGS_PLAYERS, 1028 answers): Name a Detroit Red Wings player, ever
-- [ ] `jets-player` (LIST JETS_PLAYERS, 600 answers): Name a Winnipeg Jets player, ever
-- [ ] `capitals-player` (LIST CAPITALS_PLAYERS, 628 answers): Name a Washington Capitals player, ever
-- [ ] `flyers-player` (LIST FLYERS_PLAYERS, 719 answers): Name a Philadelphia Flyers player, ever
-- [ ] `avalanche-player` (LIST AVALANCHE_PLAYERS, 656 answers): Name a Colorado Avalanche or Quebec Nordiques player
-- [ ] `lightning-player` (LIST LIGHTNING_PLAYERS, 486 answers): Name a Tampa Bay Lightning player, ever
-- [ ] `golden-knights-player` (LIST GOLDEN_KNIGHTS_PLAYERS, 123 answers): Name a Vegas Golden Knights player, ever
-- [ ] `sabres-player` (LIST SABRES_PLAYERS, 595 answers): Name a Buffalo Sabres player, ever
-- [ ] `kings-player` (LIST KINGS_PLAYERS, 729 answers): Name a Los Angeles Kings player, ever
-- [ ] `islanders-player` (LIST ISLANDERS_PLAYERS, 622 answers): Name a New York Islanders player, ever
-- [ ] `devils-player` (LIST DEVILS_PLAYERS, 661 answers): Name a New Jersey Devils player, ever
-- [ ] `hurricanes-player` (LIST HURRICANES_PLAYERS, 608 answers): Name a Carolina Hurricanes or Hartford Whalers player
-- [ ] `stars-player` (LIST STARS_PLAYERS, 732 answers): Name a Dallas Stars or Minnesota North Stars player
-- [ ] `blues-player` (LIST BLUES_PLAYERS, 744 answers): Name a St. Louis Blues player, ever
-- [ ] `panthers-player` (LIST PANTHERS_PLAYERS, 492 answers): Name a Florida Panthers player, ever
-- [ ] `sharks-player` (LIST SHARKS_PLAYERS, 475 answers): Name a San Jose Sharks player, ever
-- [ ] `ducks-player` (LIST DUCKS_PLAYERS, 485 answers): Name an Anaheim Ducks player, ever
-- [ ] `predators-player` (LIST PREDATORS_PLAYERS, 385 answers): Name a Nashville Predators player, ever
-- [ ] `wild-player` (LIST WILD_PLAYERS, 347 answers): Name a Minnesota Wild player, ever
-- [ ] `kraken-player` (LIST KRAKEN_PLAYERS, 83 answers): Name a Seattle Kraken player, ever
+- [x] `leafs-player` (LIST LEAFS_PLAYERS, 1110 answers): Name a Toronto Maple Leafs player, ever
+- [x] `nhl-goalie` (LIST NHL_GOALIES, 902 answers): Name an NHL goalie, ever
+- [x] `nhl-player-ever` (LIST NHL_PLAYERS, 8773 answers): Name an NHL player, ever
+- [x] `canadiens-player` (LIST CANADIENS_PLAYERS, 952 answers): Name a Montreal Canadiens player, ever
+- [x] `oilers-player` (LIST OILERS_PLAYERS, 650 answers): Name an Edmonton Oilers player, ever
+- [x] `canucks-player` (LIST CANUCKS_PLAYERS, 721 answers): Name a Vancouver Canucks player, ever
+- [x] `flames-player` (LIST FLAMES_PLAYERS, 691 answers): Name a Calgary Flames player, ever
+- [x] `bruins-player` (LIST BRUINS_PLAYERS, 1097 answers): Name a Boston Bruins player, ever
+- [x] `penguins-player` (LIST PENGUINS_PLAYERS, 825 answers): Name a Pittsburgh Penguins player, ever
+- [x] `rangers-player` (LIST RANGERS_PLAYERS, 1162 answers): Name a New York Rangers player, ever
+- [x] `blackhawks-player` (LIST BLACKHAWKS_PLAYERS, 1051 answers): Name a Chicago Blackhawks player, ever
+- [x] `red-wings-player` (LIST RED_WINGS_PLAYERS, 1028 answers): Name a Detroit Red Wings player, ever
+- [x] `jets-player` (LIST JETS_PLAYERS, 600 answers): Name a Winnipeg Jets player, ever
+- [x] `capitals-player` (LIST CAPITALS_PLAYERS, 628 answers): Name a Washington Capitals player, ever
+- [x] `flyers-player` (LIST FLYERS_PLAYERS, 719 answers): Name a Philadelphia Flyers player, ever
+- [x] `avalanche-player` (LIST AVALANCHE_PLAYERS, 657 answers): Name a Colorado Avalanche or Quebec Nordiques player
+- [x] `lightning-player` (LIST LIGHTNING_PLAYERS, 486 answers): Name a Tampa Bay Lightning player, ever
+- [x] `golden-knights-player` (LIST GOLDEN_KNIGHTS_PLAYERS, 123 answers): Name a Vegas Golden Knights player, ever
+- [x] `sabres-player` (LIST SABRES_PLAYERS, 596 answers): Name a Buffalo Sabres player, ever
+- [x] `kings-player` (LIST KINGS_PLAYERS, 729 answers): Name a Los Angeles Kings player, ever
+- [x] `islanders-player` (LIST ISLANDERS_PLAYERS, 622 answers): Name a New York Islanders player, ever
+- [x] `devils-player` (LIST DEVILS_PLAYERS, 661 answers): Name a New Jersey Devils player, ever
+- [x] `hurricanes-player` (LIST HURRICANES_PLAYERS, 608 answers): Name a Carolina Hurricanes or Hartford Whalers player
+- [x] `stars-player` (LIST STARS_PLAYERS, 732 answers): Name a Dallas Stars or Minnesota North Stars player
+- [x] `blues-player` (LIST BLUES_PLAYERS, 744 answers): Name a St. Louis Blues player, ever
+- [x] `panthers-player` (LIST PANTHERS_PLAYERS, 492 answers): Name a Florida Panthers player, ever
+- [x] `sharks-player` (LIST SHARKS_PLAYERS, 475 answers): Name a San Jose Sharks player, ever
+- [x] `ducks-player` (LIST DUCKS_PLAYERS, 485 answers): Name an Anaheim Ducks player, ever
+- [x] `predators-player` (LIST PREDATORS_PLAYERS, 385 answers): Name a Nashville Predators player, ever
+- [x] `wild-player` (LIST WILD_PLAYERS, 347 answers): Name a Minnesota Wild player, ever
+- [x] `kraken-player` (LIST KRAKEN_PLAYERS, 83 answers): Name a Seattle Kraken player, ever
 - [ ] `ice-throw` (HAND, 14 answers): Name something hockey fans throw on the ice
 - [x] `stanley-cup-winner` (HAND, 36 answers): Name a team that has won the Stanley Cup
 - [x] `nhl-gm` (HAND, 32 answers): Name a current NHL general manager
-- [ ] `ottawa-born-nhl` (LIST OTTAWA_BORN_NHL, 194 answers): Name an NHL player born in Ottawa
+- [x] `ottawa-born-nhl` (LIST OTTAWA_BORN_NHL, 194 answers): Name an NHL player born in Ottawa
 - [x] `calder-winner` (HAND, 93 answers): Name a Calder Trophy winner
 - [x] `norris-winner` (HAND, 34 answers): Name a Norris Trophy winner
 - [x] `nhl-500-goals` (HAND, 50 answers): Name an NHL player with 500 career goals
@@ -429,43 +429,43 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `first-overall-pick` (HAND, 64 answers): Name a #1 overall NHL draft pick
 - [x] `goalie-goal` (HAND, 19 answers): Name an NHL goalie who scored a goal
 - [x] `nhl-1000-points` (HAND, 104 answers): Name an NHL player with 1,000 career points
-- [ ] `nhl-arena` (HAND, 85 answers): Name an NHL arena
+- [x] `nhl-arena` (LIST NHL_ARENAS, 85 answers): Name an NHL arena
 - [x] `presidents-trophy` (HAND, 19 answers): Name a team that won the Presidents' Trophy
 - [x] `conn-smythe` (HAND, 54 answers): Name a Conn Smythe Trophy winner
 - [x] `hart-winner` (HAND, 63 answers): Name a Hart Trophy winner
 - [ ] `ea-nhl-cover` (HAND, 89 answers): Name a player on an EA NHL game cover
 - [x] `nhl-moved-team` (HAND, 12 answers): Name an NHL team that moved to a new city
 - [x] `nhl-50-goals` (HAND, 102 answers): Name an NHL player who scored 50 goals in a season
-- [ ] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
+- [x] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
 
 ### Ottawa
-- [ ] `ottawa-neighbourhood` (LIST OTTAWA_NEIGHBOURHOODS, 300 answers): Name an Ottawa neighbourhood
+- [x] `ottawa-neighbourhood` (LIST OTTAWA_NEIGHBOURHOODS, 336 answers): Name an Ottawa neighbourhood
 - [x] `ottawa-landmark` (HAND, 58 answers): Name an Ottawa landmark or attraction
-- [ ] `o-train-station` (HAND, 41 answers): Name an O-Train station
+- [x] `o-train-station` (LIST OTTAWA_O_TRAIN_STATIONS, 41 answers): Name an O-Train station
 - [ ] `beavertails-flavour` (HAND, 14 answers): Name a BeaverTails flavour
 - [ ] `ottawa-sports-team` (HAND, 36 answers): Name an Ottawa sports team, ever
 
 ### Senators
-- [ ] `sens-player` (LIST SENATORS_PLAYERS, 484 answers): Name an Ottawa Senators player (1992 to now)
-- [ ] `sens-captain` (HAND, 11 answers): Name a Senators captain
-- [ ] `sens-coach-gm` (HAND, 22 answers): Name a Senators head coach or GM
+- [x] `sens-player` (LIST SENATORS_PLAYERS, 484 answers): Name an Ottawa Senators player (1992 to now)
+- [x] `sens-captain` (LIST SENATORS_CAPTAINS, 11 names): Name a Senators captain
+- [x] `sens-coach-gm` (LIST SENATORS_COACHES_AND_GMS, 22 names): Name a Senators head coach or GM
 - [ ] `sens-nickname` (HAND, 12 answers): Name a Sens nickname from our chat
-- [ ] `sens-playoff-foe` (HAND, 13 answers): Name a team the Sens played in the playoffs
-- [ ] `sens-goalie` (LIST SENATORS_GOALIES, 53 answers): Name a Senators goalie, ever
+- [x] `sens-playoff-foe` (LIST SENATORS_PLAYOFF_OPPONENTS, 13 names): Name a team the Sens played in the playoffs
+- [x] `sens-goalie` (LIST SENATORS_GOALIES, 53 answers): Name a Senators goalie, ever
 - [x] `sens-first-rounder` (HAND, 39 answers): Name a Senators first-round draft pick
 - [x] `sens-30-goals` (HAND, 13 answers): Name a Senator who scored 30 goals in a season
-- [ ] `sens-birth-country` (HAND, 20 answers): Name a country a Senator was born in
+- [x] `sens-birth-country` (LIST SENATORS_BIRTH_COUNTRIES, 20 countries): Name a country a Senator was born in
 
 ### Sports
-- [ ] `team-colour` (HAND, 16 answers): Name a pro team with a colour in its name
-- [ ] `team-no-s` (HAND, 11 answers): Name a team whose name doesn't end in S
+- [x] `team-colour` (LIST PRO_TEAM_COLOURS, 16 answers): Name a pro team with a colour in its name
+- [x] `team-no-s` (LIST PRO_TEAMS_WITHOUT_S, 11 answers): Name a team whose name doesn't end in S
 
 ### Superheroes
 - [x] `marvel-character` (LIST MARVEL_CHARACTERS, 550 answers): Name a Marvel character
 - [x] `dc-character` (LIST DC_CHARACTERS, 368 answers): Name a DC character
 
 ### Swimming
-- [ ] `swim-event` (HAND, 19 answers): Name an Olympic swimming event
+- [x] `swim-event` (LIST SWIM_EVENTS, 37 answers): Name an Olympic swimming event
 - [x] `famous-swimmer` (LIST SWIMMERS, 7774 answers): Name a competitive swimmer
 - [ ] `swim-stroke` (HAND, 31 answers): Name a swimming stroke
 

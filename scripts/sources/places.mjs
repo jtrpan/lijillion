@@ -1,14 +1,8 @@
 // Track "places": geography, Canada and Ottawa lists. Helpers come from ../lib.mjs; anything extra lives here.
-import { api, between, byQuantile, clean, get, key, link, noParen, pageviews, sparql, wikidata, wikitext, zipf, isCommonWord } from "../lib.mjs";
-
-/** Wikipedia page views (60 days) as a familiarity score for { title } entries. */
-async function withViews(entries) {
-  const pv = await pageviews(entries.map((e) => e.title ?? e.name));
-  return entries.map((e) => ({ ...e, score: Math.max(0, pv.get(e.title ?? e.name)?.views ?? 0) }));
-}
+import { between, clean, flat, link, wikitext } from "../lib.mjs";
 
 export default {
-  async OTTAWA_HOODS() {
+  async OTTAWA_NEIGHBOURHOODS() {
     // Neighbourhoods + outlying communities INSIDE the City of Ottawa. Only the neighbourhood sections, the historical
     // names and the "main communities" (minus the cities of Ottawa and Gatineau themselves); no streets, no airport.
     const t = await wikitext("List of neighbourhoods in Ottawa");
@@ -27,8 +21,27 @@ export default {
       if (k && !/^(Ottawa|Gatineau)$/.test(k.name)) add(k.title, k.name);
     }
     for (const n of ["Chinatown", "Little Italy", "Somerset Village", "Westboro Village"]) add(n === "Little Italy" ? "Little Italy, Ottawa" : n === "Chinatown" ? "Chinatown, Ottawa" : undefined, n);
-    const scored = await withViews(out.filter((e) => e.name.length > 2));
-    return { source: "Wikipedia: List of neighbourhoods in Ottawa (neighbourhood sections, historical names, former municipalities and villages; not the cities of Ottawa/Gatineau, streets or the airport)",
-      ...byQuantile(scored, { cuts: { plankton: 0 } }) };
+    const entries = out.filter((e) => e.name.length > 2);
+    const names = [...new Set(entries.map((e) => e.name))];
+    const aliases = Object.fromEntries(entries.flatMap((e) => e.title && e.title !== e.name ? [[e.title, e.name]] : []));
+    return {
+      source: "Wikipedia: List of neighbourhoods in Ottawa (neighbourhood sections, historical names, former municipalities and villages; not the cities of Ottawa/Gatineau, streets or the airport)",
+      tiers: flat("deep-cut", names),
+      aliases,
+    };
+  },
+
+  async OTTAWA_O_TRAIN_STATIONS() {
+    const page = await wikitext("List of O-Train stations");
+    const parse = (text) => [...text.matchAll(/\{\{\s*octs\s*\|\s*([^}|]+)(?:\|[^}]*)?\}\}/gi)]
+      .map(([, name]) => clean(name));
+    const open = parse(between(page, "==Stations==", "==Under construction=="));
+    const construction = parse(between(page, "==Under construction==", "==Proposed stations=="));
+    if (!open.length || !construction.length) throw new Error("Wikipedia O-Train station tables are missing");
+    const names = [...new Set([...open, ...construction])];
+    return {
+      source: "Wikipedia: List of O-Train stations, operated and under-construction tables (all station names from the station template)",
+      tiers: flat("deep-cut", names),
+    };
   },
 };
