@@ -317,9 +317,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Rainbow Six Siege
 - [x] `siege-map` (HAND, 31 answers): Name a Rainbow Six Siege map
-- [ ] `siege-operator` (LIST SIEGE_OPERATORS, 79 answers): Name a Rainbow Six Siege operator
-- [ ] `siege-season` (HAND, 44 answers): Name a Rainbow Six Siege season
-- [ ] `siege-op-country` (HAND, 43 answers): Name a country a Siege operator is from
+- [x] `siege-operator` (LIST SIEGE_OPERATORS, 79 answers): Name a Rainbow Six Siege operator
+- [x] `siege-season` (HAND, 44 answers): Name a Rainbow Six Siege season
+- [x] `siege-op-country` (HAND, 43 answers): Name a country a Siege operator is from
 
 ### Smash Bros
 - [x] `smash-fighter` (HAND, 90 answers): Name a Smash Ultimate fighter
