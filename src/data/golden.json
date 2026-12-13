@@ -7089,5 +7089,28 @@
       "Lou Lamoriello",
       "Brian Burke"
     ]
+  },
+  "chess-opening": {
+    "accept": [
+      "queens gambit",
+      "sicilian",
+      "london",
+      "bongcloud",
+      "ruy lopez",
+      "italian",
+      "french",
+      "caro-kann",
+      "fried liver",
+      "najdorf",
+      "alekhine",
+      "Traxler Counterattack",
+      "Hippopotamus Defense"
+    ],
+    "reject": [
+      "Scholar's Mate",
+      "Botez Gambit",
+      "Checkmate",
+      "Castling"
+    ]
   }
 }

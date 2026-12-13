@@ -71,6 +71,21 @@ export default {
     const songs = [...best.values()].sort((x, y) => y.rank - x.rank).map((x) => x.name);
     return [`Deezer API: every song on Tate McRae's ${albums.length} albums, EPs and singles, most played first (Deezer rank)`, { schooler: songs }];
   },
+  async CHESS_OPENINGS() {
+    // Lichess's own openings database: "Italian Game: Two Knights Defense, Fried Liver Attack" → every named part counts.
+    const names = new Set();
+    for (const f of "abcde") {
+      const rows = (await get(`https://raw.githubusercontent.com/lichess-org/chess-openings/master/${f}.tsv`, { text: true })).trim().split("\n").slice(1);
+      for (const r of rows)
+        for (const part of r.split("\t")[1].split(/[:,]/).map((x) => x.trim()))
+          if (part && !/^(Main Line|Accepted|Declined|with |Line \d|\w+ Line$)/.test(part)) names.add(part);
+    }
+    // People say "Sicilian", "Najdorf", "Fried Liver": the name without its last word, when that's unique and not a common word
+    // (common ones like French, Dragon, London are hand aliases on chess-opening).
+    const short = (n) => [n.replace(/ (Defense|Opening|Game|Gambit|Attack|Variation|System|Countergambit|Counterattack)$/, "")].filter((x) => x !== n && !isCommonWord(x));
+    const all = withAliases([...names].map((name) => ({ name })), short);
+    return ["Lichess chess-openings database (github.com/lichess-org/chess-openings), every family and named variation", { ...flat("deep-cut", [...names]), aliases: aliasMap(all) }];
+  },
   async AESPA_SONGS() {
     const t = await wikitext("List of songs recorded by Aespa");
     const songs = t.split("\n").filter((l) => l.startsWith("!") && l.includes('scope="row"'))
