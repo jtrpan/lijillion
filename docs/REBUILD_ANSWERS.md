@@ -170,7 +170,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `valorant-map` (LIST VALORANT_MAPS + hand tiers): Name a Valorant map
 - [x] `valorant-gun` (LIST VALORANT_GUNS + hand tiers): Name a Valorant gun
 - [x] `valorant-ult` (LIST VALORANT_ULTIMATES + hand tiers): Name a Valorant agent's ultimate
-- [ ] `valorant-agent-country` (HAND, 22 answers): Name a country a Valorant agent is from
+- [x] `valorant-agent-country` (HAND, 22 answers): Name a country a Valorant agent is from
 
 ## Lane: gemini (117 prompts)
 
