@@ -96,6 +96,43 @@ function merge(entries, { drop = [], rename = {} } = {}) {
 /** Rows of every wikitable: the first linked cell, as { title, name }. */
 const tableNames = (t) => firstCells(t).filter((x) => !/^(File|Image|Category):/i.test(x.title));
 
+/** Parse every {| ... |} wikitable into rows of raw cell strings (handles `||` and multiline cells). */
+function wikiTables(w) {
+  const out = [];
+  for (const tbl of w.match(/\{\|[\s\S]*?\n\|\}/g) ?? []) {
+    for (const row of tbl.split(/\n\|-/).slice(1)) {
+      const cells = [];
+      let cur = null;
+      for (const line of row.split("\n")) {
+        if (/^\|(?:[^-+}]|$)/.test(line)) {
+          if (cur !== null) cells.push(cur);
+          const parts = line.slice(1).split("||");
+          for (let i = 0; i < parts.length - 1; i++) cells.push(parts[i]);
+          cur = parts.at(-1);
+        } else if (/^!/.test(line)) cur = null;
+        else if (cur !== null) cur += " " + line;
+      }
+      if (cur !== null) cells.push(cur);
+      if (cells.length) out.push(cells);
+    }
+  }
+  return out;
+}
+const stripWiki = (s) => s
+  .replace(/<ref[\s\S]*?<\/ref>|<ref[^>]*\/>|<!--[\s\S]*?-->|<[^>]+>/g, " ")
+  .replace(/\{\{[^}]*\}\}/g, " ")
+  .replace(/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/g, "$1")
+  .replace(/'{2,}|[†‡*]/g, "")
+  .replace(/\|+$/g, "")
+  .replace(/\s+/g, " ").trim();
+const wholeLink = (raw) => raw.trim().match(/^\[\[([^\]|#]+)(?:#[^\]|]+)?\|([^\]]+)\]\]$/);
+const addAliases = (aliases, seen, target, cands) => {
+  for (const a of cands) {
+    const k = key(a);
+    if (k && k.length >= 2 && !seen.has(k) && !isCommonWord(k) && seen.add(k)) aliases[a] = target;
+  }
+};
+
 export default {
   async FRUITS() {
     // WordNet "edible fruit" (cultivars fold into their fruit) + Wikipedia's List of culinary fruits (species table).
@@ -105,6 +142,67 @@ export default {
     const { fit } = await familiarity(entries, { generic: ["Fruit", "Berry", "Citrus"] });
     const r = byQuantile(entries, { cuts: { plankton: 0, schooler: 0.05, rare: 0.2 } });
     return { source: "WordNet 3.0 (edible_fruit.n.01, varieties folded into their fruit) + Wikipedia: List of culinary fruits", ...r, method: r.method + " " + fit };
+  },
+  async DIM_SUM() {
+    const rows = wikiTables(await wikitext("List of dim sum dishes"));
+    const items = [], seen = new Set(), cands = [];
+    for (const c of rows) {
+      const raw = c[0].replace(/\[\[(?:File|Image):[^\]]*\]\]/gi, "").trim();
+      const name = stripWiki(raw).replace(/\s*\([^)]*\)$/, "").trim();
+      if (!name || name.length > 50 || /^(File|Image|Category):/i.test(name) || seen.has(key(name))) continue;
+      seen.add(key(name));
+      items.push(name);
+      const m = wholeLink(raw);
+      if (m && !/ as food|\(anatomy\)/i.test(m[1])) cands.push([name, [stripWiki(m[1]).replace(/\s*\([^)]*\)$/, "").trim()]]);
+    }
+    const aliases = {};
+    for (const [name, al] of cands) addAliases(aliases, seen, name, al);
+    return { source: "Wikipedia: List of dim sum dishes", method: `Every dish in Wikipedia's List of dim sum dishes (${items.length}). Unranked: the prompt hand-tiers the head.`, tiers: { "deep-cut": items }, aliases };
+  },
+  async VIETNAMESE_DISHES() {
+    const rows = wikiTables(await wikitext("List of Vietnamese dishes"));
+    const items = [], seen = new Set(), cands = [];
+    for (const c of rows) {
+      const raw = c[0].replace(/<ref[\s\S]*?<\/ref>|<ref[^>]*\/>|<!--[\s\S]*?-->/g, "");
+      const parts = raw.split(/''+/);
+      const name = stripWiki(parts[0]).replace(/\s*\([^)]*\)$/, "").trim();
+      if (!name || name.length > 55 || /^(File|Image|Category):/i.test(name) || /dishes$/i.test(name) || seen.has(key(name))) continue;
+      seen.add(key(name));
+      items.push(name);
+      const al = [];
+      for (const p of parts.slice(1)) for (const sub of p.split(/,|\bor\b/)) {
+        const a = stripWiki(sub).replace(/\s*\([^)]*\)/g, "").trim();
+        if (a && a.length <= 40) al.push(a);
+      }
+      const m = wholeLink(parts[0]);
+      if (m && !/ as food|juice$/i.test(m[1])) al.push(stripWiki(m[1]));
+      if (/\bor\b/.test(name)) for (const s of name.split(/\s+or\s+/)) al.push(s.trim());
+      cands.push([name, al]);
+    }
+    const aliases = {};
+    for (const [name, al] of cands) addAliases(aliases, seen, name, al);
+    return { source: "Wikipedia: List of Vietnamese dishes", method: `Every dish and drink in Wikipedia's List of Vietnamese dishes (${items.length}). Unranked: the prompt hand-tiers the head.`, tiers: { "deep-cut": items }, aliases };
+  },
+  async THAI_DISHES() {
+    const rows = wikiTables(await wikitext("List of Thai dishes"));
+    const items = [], seen = new Set(), cands = [];
+    for (const c of rows) {
+      const raw0 = c[0].replace(/<ref[\s\S]*?<\/ref>|<ref[^>]*\/>|<!--[\s\S]*?-->/g, "").trim();
+      const name = stripWiki(raw0).replace(/\s*\([^)]*\)$/, "").trim();
+      if (!name || name.length > 55 || /^(File|Image|Category):/i.test(name) || seen.has(key(name))) continue;
+      seen.add(key(name));
+      items.push(name);
+      const al = [];
+      const m = wholeLink(raw0);
+      if (m && !/Hainanese|Omelette|Porridge|Congee|Glutinous/i.test(m[1])) al.push(noParen(stripWiki(m[1])));
+      const engRaw = (c[2] ?? "").replace(/\[\[(?::?(?:File|Image):[^\]]*)\]\]/gi, "");
+      const eng = noParen(stripWiki(engRaw)).replace(/"/g, "").trim();
+      if (eng && eng.length >= 3 && eng.length <= 30 && !/^(File|Image|Category):/i.test(eng) && !/^(Concentrated|Foreigner|Mixed|Plain|Stuffed|Fried|Steamed|Grilled|Deep|Red roast|Egg noodles|Noodles|Thai noodle|Exploded)/i.test(eng)) al.push(eng);
+      cands.push([name, al]);
+    }
+    const aliases = {};
+    for (const [name, al] of cands) addAliases(aliases, seen, name, al);
+    return { source: "Wikipedia: List of Thai dishes", method: `Every dish and drink in Wikipedia's List of Thai dishes (${items.length}). Unranked: the prompt hand-tiers the head.`, tiers: { "deep-cut": items }, aliases };
   },
 };
 

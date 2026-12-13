@@ -180,6 +180,8 @@
       "P2020",
       "Nemesis",
       "Hemlok Breach",
+      "EPG-1",
+      "Devo",
       "Peacekeper",
       "Alternater"
     ],
@@ -231,6 +233,8 @@
       "The Core",
       "Estates",
       "Winter Express",
+      "Pythas Block 0",
+      "Market",
       "Storm Piont",
       "Brokn Moon"
     ],
@@ -249,6 +253,35 @@
       "James",
       "table",
       "pqzxw"
+    ]
+  },
+  "apex-legend": {
+    "accept": [
+      "Wraith",
+      "Pathfinder",
+      "Pathy",
+      "Bloodhound",
+      "BH",
+      "Octane",
+      "Gibraltar",
+      "Gibby",
+      "Mad Maggie",
+      "Maggie",
+      "Sparrow",
+      "Axle",
+      "Fade",
+      "Rhapsody",
+      "Forge"
+    ],
+    "reject": [
+      "Tracer",
+      "Jett",
+      "Blisk",
+      "R-99",
+      "Kings Canyon",
+      "James",
+      "table",
+      "zvqxj"
     ]
   },
   "babymonster-song": {

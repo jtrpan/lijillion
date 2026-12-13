@@ -7,6 +7,10 @@ Matt. Read `CLAUDE.md` for the project (commands, file layout, matching rules, g
 exactly, and only the prompts in your lane** (the person who started you names it: codex, gemini or open).
 
 Hard rules:
+- **Claims live on everyone's branches.** Before starting each topic: `git fetch origin && git merge origin/main`, then
+  list topics others have claimed or done: `for b in codex gemini cursor copilot; do git show origin/$b/answers:docs/REBUILD_ANSWERS.md; done | grep '^- \[x\]'`.
+  Skip those. Claim a topic by ticking its first item, commit and `git push origin HEAD` right away.
+  When your lane is done, continue with the next lane that still has `[ ]` items (never Friend Group / Our Campaign).
 - Never build an answer list from your own memory. Fetch the complete source. If no complete source exists, log it in
   `docs/REBUILD_LOG.md` instead of guessing.
 - Work only in this checkout and on its branch. Commit often; `git push origin HEAD` pushes your branch. Never push to

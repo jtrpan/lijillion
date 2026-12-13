@@ -38,30 +38,30 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ## Lane: codex (99 prompts)
 
 ### AI
-- [ ] `ai-term` (LIST AI_TERMS, 506 answers): Name an AI or machine learning term
+- [x] `ai-term` (LIST AI_TERMS, 506 answers): Name an AI or machine learning term
 
 ### Battlegrounds
-- [ ] `hsbg-minion-type` (HAND, 11 answers): Name a minion type in Hearthstone Battlegrounds
-- [ ] `hsbg-hero` (LIST HSBG_HEROES, 125 answers): Name a Battlegrounds hero
-- [ ] `hsbg-beast` (LIST HSBG_BEASTS, 164 answers): Name a Beast in Battlegrounds
-- [ ] `hsbg-demon` (LIST HSBG_DEMONS, 118 answers): Name a Demon in Battlegrounds
-- [ ] `hsbg-mech` (LIST HSBG_MECHS, 152 answers): Name a Mech in Battlegrounds
-- [ ] `hsbg-murloc` (LIST HSBG_MURLOCS, 108 answers): Name a Murloc in Battlegrounds
-- [ ] `hsbg-pirate` (LIST HSBG_PIRATES, 114 answers): Name a Pirate in Battlegrounds
-- [ ] `hsbg-undead` (LIST HSBG_UNDEAD, 151 answers): Name an Undead minion in Battlegrounds
-- [ ] `hsbg-elemental` (LIST HSBG_ELEMENTALS, 110 answers): Name an Elemental minion in Battlegrounds
-- [ ] `hsbg-dragon` (LIST HSBG_DRAGONS, 111 answers): Name a Dragon minion in Battlegrounds
-- [ ] `hsbg-quilboar` (LIST HSBG_QUILBOAR, 94 answers): Name a Quilboar minion in Battlegrounds
+- [x] `hsbg-minion-type` (LIST HSBG_MINION_TYPES + hand tiers): Name a minion type in Hearthstone Battlegrounds
+- [x] `hsbg-hero` (LIST HSBG_HEROES, 125 answers): Name a Battlegrounds hero
+- [x] `hsbg-beast` (LIST HSBG_BEASTS, 164 answers): Name a Beast in Battlegrounds
+- [x] `hsbg-demon` (LIST HSBG_DEMONS, 118 answers): Name a Demon in Battlegrounds
+- [x] `hsbg-mech` (LIST HSBG_MECHS, 152 answers): Name a Mech in Battlegrounds
+- [x] `hsbg-murloc` (LIST HSBG_MURLOCS, 108 answers): Name a Murloc in Battlegrounds
+- [x] `hsbg-pirate` (LIST HSBG_PIRATES, 114 answers): Name a Pirate in Battlegrounds
+- [x] `hsbg-undead` (LIST HSBG_UNDEAD, 151 answers): Name an Undead minion in Battlegrounds
+- [x] `hsbg-elemental` (LIST HSBG_ELEMENTALS, 110 answers): Name an Elemental minion in Battlegrounds
+- [x] `hsbg-dragon` (LIST HSBG_DRAGONS, 111 answers): Name a Dragon minion in Battlegrounds
+- [x] `hsbg-quilboar` (LIST HSBG_QUILBOAR, 94 answers): Name a Quilboar minion in Battlegrounds
 
 ### Blizzard
 - [ ] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
 
 ### Caedrel
-- [ ] `caedrel-team` (HAND, 15 answers): Name a team Caedrel played for
+- [x] `caedrel-team` (LIST CAEDREL_TEAMS, plus hand-ranked answers): Name a team Caedrel played for
 
 ### Code
 - [ ] `programming-language` (LIST PROGRAMMING_LANGUAGES, 664 answers): Name a programming language
-- [ ] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
+- [x] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
 
 ### Cybersecurity
 - [ ] `famous-hack` (HAND, 84 answers): Name a famous hack or cyberattack
@@ -75,18 +75,18 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### League of Legends
 - [ ] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
-- [ ] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
-- [ ] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
+- [x] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
+- [x] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
 - [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
 - [ ] `lol-summoner-spell` (HAND, 22 answers): Name a League summoner spell
 - [ ] `lol-keystone` (HAND, 21 answers): Name a keystone rune in League
 - [ ] `lol-epic-monster` (HAND, 12 answers): Name an epic monster on Summoner's Rift
-- [ ] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin
-- [ ] `lol-marksman` (LIST LEAGUE_MARKSMEN, 33 answers): Name a League marksman (ADC)
-- [ ] `lol-tank` (LIST LEAGUE_TANKS, 46 answers): Name a League tank
-- [ ] `lol-support` (LIST LEAGUE_SUPPORTS, 43 answers): Name a League support champion
-- [ ] `lol-mage` (LIST LEAGUE_MAGES, 75 answers): Name a League mage
-- [ ] `lol-fighter` (LIST LEAGUE_FIGHTERS, 60 answers): Name a League fighter (bruiser)
+- [x] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin
+- [x] `lol-marksman` (LIST LEAGUE_MARKSMEN, 33 answers): Name a League marksman (ADC)
+- [x] `lol-tank` (LIST LEAGUE_TANKS, 46 answers): Name a League tank
+- [x] `lol-support` (LIST LEAGUE_SUPPORTS, 43 answers): Name a League support champion
+- [x] `lol-mage` (LIST LEAGUE_MAGES, 75 answers): Name a League mage
+- [x] `lol-fighter` (LIST LEAGUE_FIGHTERS, 60 answers): Name a League fighter (bruiser)
 - [ ] `lol-no-mana` (HAND, 28 answers): Name a League champion who doesn't use mana
 - [ ] `lol-game-mode` (HAND, 40 answers): Name a League of Legends game mode
 - [ ] `worlds-anthem` (HAND, 13 answers): Name a League Worlds anthem
@@ -95,15 +95,15 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### LoL Esports
 - [ ] `worlds-winner` (HAND, 11 answers): Name a team that won League Worlds
 - [ ] `esports-org` (HAND, 115 answers): Name an esports organization
-- [ ] `t1-player` (LIST T1_PLAYERS, 69 answers): Name a T1 League player, ever
-- [ ] `lck-team` (LIST LCK_TEAMS, 98 answers): Name an LCK team, any era
-- [ ] `t1-top` (LIST T1_TOP, 14 answers): Name a T1 top laner, ever
-- [ ] `t1-jungle` (LIST T1_JUNGLE, 17 answers): Name a T1 jungler, ever
-- [ ] `t1-support` (LIST T1_SUPPORT, 12 answers): Name a T1 support, ever
-- [ ] `tsm-player` (LIST TSM_PLAYERS, 58 answers): Name a TSM League player, ever
-- [ ] `g2-player` (LIST G2_PLAYERS, 59 answers): Name a G2 League player, ever
-- [ ] `fnatic-player` (LIST FNATIC_PLAYERS, 72 answers): Name a Fnatic League player, ever
-- [ ] `geng-player` (LIST GENG_PLAYERS, 75 answers): Name a Gen.G League player, ever
+- [x] `t1-player` (LIST T1_PLAYERS, 69 answers): Name a T1 League player, ever
+- [x] `lck-team` (LIST LCK_TEAMS, 98 answers): Name an LCK team, any era
+- [x] `t1-top` (LIST T1_TOP, 14 answers): Name a T1 top laner, ever
+- [x] `t1-jungle` (LIST T1_JUNGLE, 17 answers): Name a T1 jungler, ever
+- [x] `t1-support` (LIST T1_SUPPORT, 12 answers): Name a T1 support, ever
+- [x] `tsm-player` (LIST TSM_PLAYERS, 58 answers): Name a TSM League player, ever
+- [x] `g2-player` (LIST G2_PLAYERS, 59 answers): Name a G2 League player, ever
+- [x] `fnatic-player` (LIST FNATIC_PLAYERS, 72 answers): Name a Fnatic League player, ever
+- [x] `geng-player` (LIST GENG_PLAYERS, 75 answers): Name a Gen.G League player, ever
 - [ ] `worlds-finals-mvp` (HAND, 13 answers): Name a Worlds Finals MVP
 - [ ] `worlds-multi-champ` (HAND, 11 answers): Name a player who won Worlds 2+ times
 - [ ] `beat-t1-worlds` (HAND, 23 answers): Name a team that beat T1 in a Worlds game
@@ -112,27 +112,27 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `faker-worlds-champ` (HAND, 37 answers): Name a champion Faker played at Worlds
 - [ ] `worlds-pentakill` (HAND, 19 answers): Name a player who got a pentakill at Worlds
 - [ ] `msi-finalist` (HAND, 12 answers): Name a team that played in an MSI final
-- [ ] `c9-player` (LIST C9_PLAYERS, 54 answers): Name a Cloud9 League player, ever
+- [x] `c9-player` (LIST C9_PLAYERS, 54 answers): Name a Cloud9 League player, ever
 
 ### Music
 - [ ] `canadian-musician` (LIST CANADIAN_MUSICIANS, 1768 answers): Name a Canadian singer or band
-- [ ] `tate-mcrae-song` (LIST TATE_MCRAE_SONGS, 76 answers): Name a Tate McRae song
+- [x] `tate-mcrae-song` (LIST TATE_MCRAE_SONGS, 76 answers): Name a Tate McRae song
 
 ### Overwatch
-- [ ] `overwatch-hero` (LIST OVERWATCH_HEROES, 55 answers): Name an Overwatch hero
+- [x] `overwatch-hero` (LIST OVERWATCH_HEROES, 55 answers): Name an Overwatch hero
 - [ ] `ow-control-map` (HAND, 11 answers): Name an Overwatch Control map
 - [ ] `ow-game-mode` (HAND, 12 answers): Name an Overwatch game mode
-- [ ] `ow-map` (LIST OVERWATCH_MAPS, 66 answers): Name an Overwatch map
+- [x] `ow-map` (LIST OVERWATCH_MAPS, 66 answers): Name an Overwatch map
 - [ ] `ow-ultimate` (HAND, 62 answers): Name an Overwatch ultimate
 - [ ] `owl-team` (HAND, 22 answers): Name an Overwatch League team
 - [ ] `ow-hero-country` (HAND, 27 answers): Name a country an Overwatch hero is from
 - [ ] `ow-real-name` (HAND, 50 answers): Name an Overwatch hero's real name
 
 ### Riot
-- [ ] `riot-game` (HAND, 12 answers): Name a game made or published by Riot Games
+- [x] `riot-game` (LIST RIOT_GAMES + hand tiers, 12 hand answers): Name a game made or published by Riot Games
 
 ### StarCraft II
-- [ ] `sc2-unit` (HAND, 66 answers): Name a StarCraft II multiplayer unit
+- [x] `sc2-unit` (LIST SC2_UNITS + hand tiers, 66 answers): Name a StarCraft II multiplayer unit
 
 ### Streamers
 - [ ] `twitch-streamer` (LIST TWITCH_STREAMERS, 2729 answers): Name a Twitch streamer
@@ -143,46 +143,46 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `tft-bf-sword-item` (HAND, 11 answers): Name a TFT item made with a B.F. Sword
 
 ### TV
-- [ ] `tv-show` (LIST TV_SHOWS, 2996 answers): Name a TV show
-- [ ] `tv-cartoon` (LIST TV_CARTOONS, 827 answers): Name a cartoon or anime series
-- [ ] `tv-reality` (LIST TV_REALITY, 441 answers): Name a reality TV show
-- [ ] `tv-comedy` (LIST TV_COMEDY, 2196 answers): Name a comedy TV show
-- [ ] `tv-anime` (LIST TV_ANIME, 601 answers): Name an anime
-- [ ] `tv-netflix` (LIST TV_NETFLIX, 734 answers): Name a Netflix original series
-- [ ] `tv-hbo` (LIST TV_HBO, 166 answers): Name an HBO show
+- [x] `tv-show` (LIST TV_SHOWS, 2996 answers): Name a TV show
+- [x] `tv-cartoon` (LIST TV_CARTOONS, 827 answers): Name a cartoon or anime series
+- [x] `tv-reality` (LIST TV_REALITY, 441 answers): Name a reality TV show
+- [x] `tv-comedy` (LIST TV_COMEDY, 2196 answers): Name a comedy TV show
+- [x] `tv-anime` (LIST TV_ANIME, 601 answers): Name an anime
+- [x] `tv-netflix` (LIST TV_NETFLIX, 734 answers): Name a Netflix original series
+- [x] `tv-hbo` (LIST TV_HBO, 166 answers): Name an HBO show
 - [ ] `office-character` (HAND, 47 answers): Name a character from The Office (US)
 - [ ] `friends-character` (HAND, 52 answers): Name a character from Friends
 - [ ] `spongebob-character` (HAND, 33 answers): Name a SpongeBob SquarePants character
-- [ ] `simpsons-character` (LIST SIMPSONS_CHARACTERS, 214 answers): Name a Simpsons character
-- [ ] `got-character` (LIST GOT_CHARACTERS, 894 answers): Name a Game of Thrones character
-- [ ] `breaking-bad-character` (LIST BREAKING_BAD_CHARACTERS, 197 answers): Name a Breaking Bad character
-- [ ] `stranger-things-character` (LIST STRANGER_THINGS_CHARACTERS, 217 answers): Name a Stranger Things character
-- [ ] `avatar-character` (LIST AVATAR_CHARACTERS, 230 answers): Name an Avatar: The Last Airbender character
-- [ ] `south-park-character` (LIST SOUTH_PARK_CHARACTERS, 2139 answers): Name a South Park character
-- [ ] `family-guy-character` (LIST FAMILY_GUY_CHARACTERS, 896 answers): Name a Family Guy character
+- [x] `simpsons-character` (LIST SIMPSONS_CHARACTERS, 214 answers): Name a Simpsons character
+- [x] `got-character` (LIST GOT_CHARACTERS, 894 answers): Name a Game of Thrones character
+- [x] `breaking-bad-character` (LIST BREAKING_BAD_CHARACTERS, 197 answers): Name a Breaking Bad character
+- [x] `stranger-things-character` (LIST STRANGER_THINGS_CHARACTERS, 217 answers): Name a Stranger Things character
+- [x] `avatar-character` (LIST AVATAR_CHARACTERS, 230 answers): Name an Avatar: The Last Airbender character
+- [x] `south-park-character` (LIST SOUTH_PARK_CHARACTERS, 2139 answers): Name a South Park character
+- [x] `family-guy-character` (LIST FAMILY_GUY_CHARACTERS, 896 answers): Name a Family Guy character
 
 ### Tech
-- [ ] `web-browser` (LIST WEB_BROWSERS, 143 answers): Name a web browser
-- [ ] `social-app` (LIST SOCIAL_APPS, 144 answers): Name a social media app
+- [x] `web-browser` (LIST WEB_BROWSERS, all Wikidata class matches): Name a web browser
+- [x] `social-app` (LIST SOCIAL_APPS, all Wikidata class matches): Name a social media app
 
 ### Valorant
-- [ ] `valorant-agent` (HAND, 33 answers): Name a Valorant agent
-- [ ] `valorant-map` (HAND, 18 answers): Name a Valorant map
-- [ ] `valorant-gun` (HAND, 20 answers): Name a Valorant gun
-- [ ] `valorant-ult` (HAND, 30 answers): Name a Valorant agent's ultimate
+- [x] `valorant-agent` (LIST VALORANT_AGENTS + hand tiers): Name a Valorant agent
+- [x] `valorant-map` (LIST VALORANT_MAPS + hand tiers): Name a Valorant map
+- [x] `valorant-gun` (LIST VALORANT_GUNS + hand tiers): Name a Valorant gun
+- [x] `valorant-ult` (LIST VALORANT_ULTIMATES + hand tiers): Name a Valorant agent's ultimate
 - [ ] `valorant-agent-country` (HAND, 22 answers): Name a country a Valorant agent is from
 
 ## Lane: gemini (117 prompts)
 
 ### Apex Legends
-- [ ] `apex-legend` (HAND, 28 answers): Name an Apex Legends legend
-- [ ] `apex-map` (HAND, 34 answers): Name an Apex Legends map
-- [ ] `apex-gun` (HAND, 31 answers): Name an Apex Legends gun
+- [x] `apex-legend` (LIST APEX_LEGENDS, 30 answers): Name an Apex Legends legend
+- [x] `apex-map` (LIST APEX_MAPS, 35 answers): Name an Apex Legends map
+- [x] `apex-gun` (LIST APEX_GUNS, 32 answers): Name an Apex Legends gun
 
 ### Asian Food
-- [ ] `dim-sum` (HAND, 36 answers): Name a dim sum dish
-- [ ] `vietnamese-food` (HAND, 30 answers): Name a Vietnamese dish or drink
-- [ ] `thai-food` (HAND, 41 answers): Name a Thai dish or drink
+- [x] `dim-sum` (LIST DIM_SUM, 62): Name a dim sum dish
+- [x] `vietnamese-food` (LIST VIETNAMESE_DISHES, 184): Name a Vietnamese dish or drink
+- [x] `thai-food` (LIST THAI_DISHES, 332): Name a Thai dish or drink
 
 ### Black Ops
 - [x] `bo1-gun` (LIST BO1_GUNS, 66 answers): Name a gun from Black Ops 1

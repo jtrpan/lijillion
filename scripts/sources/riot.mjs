@@ -1,7 +1,7 @@
 // League champions (Riot Data Dragon), ranked by how often pros picked them since 2019 (Leaguepedia ScoreboardPlayers):
 // what a LoL esports fan has actually seen. build-data then cuts that order to Krillion's tier sizes. The famous head
 // (Teemo is popular but rarely picked by pros) is hand-tiered in each prompt, which always wins.
-import { get } from "../lib.mjs";
+import { get, wikitext } from "../lib.mjs";
 import { cargo } from "./esports.mjs";
 
 let PICKS;
@@ -28,6 +28,26 @@ const ranked = (tag) => async () => {
 };
 
 export default {
+  async RIOT_GAMES() {
+    // The article's Games tables cover released titles, Riot Forge, minigames, tabletop and card games.
+    const raw = await wikitext("Riot Games");
+    const section = raw.match(/== Games ==([\s\S]*?)(?=\n== Notes ==|\n== References ==|$)/)?.[1] ?? "";
+    const names = new Set();
+    for (const [table] of section.matchAll(/\{\|[\s\S]*?\n\|\}/g)) {
+      for (const row of table.split(/\n\|-\s*\n/)) {
+        const titleCell = row.split(/\n(?=[|!])/).find((cell) => cell.startsWith("|") && !cell.startsWith("|}"));
+        if (!titleCell) continue;
+        const content = titleCell.slice(1).replace(/^\s*''|''\s*$/g, "").trim();
+        const link = content.match(/\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/);
+        const name = (link?.[2] ?? link?.[1] ?? content.replace(/'''?/g, "")).trim();
+        if (name && !/^(?:Title|Year|Developer|Game)$/i.test(name) && !/^Untitled/i.test(name)) names.add(name);
+      }
+    }
+    const list = [...names].sort((a, b) => a.localeCompare(b));
+    return { source: "Wikipedia: Riot Games article, all tables in the Games section (including Riot Forge and minigames)",
+      method: "Fetched game title cells from all Games-section tables; hand answers in prompts.ts tier the head and supply aliases.",
+      tiers: { "deep-cut": list } };
+  },
   LEAGUE_CHAMPIONS: ranked(),
   LEAGUE_ASSASSINS: ranked("Assassin"),
   LEAGUE_MARKSMEN: ranked("Marksman"),
