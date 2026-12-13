@@ -11,7 +11,7 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false # a quick second push waits instead of killing the running deploy (killed runs show as failures)
 jobs:
   deploy:
     runs-on: ubuntu-latest
