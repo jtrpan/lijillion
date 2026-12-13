@@ -1,7 +1,7 @@
 {
  "name": "DND_SPELLS",
  "source": "D&D 5e SRD via open5e.com + forgottenrealms.fandom.com: Category:Spells, Category:Cantrips",
- "retrieved": "2026-12-12",
+ "retrieved": "2026-12-13",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500",

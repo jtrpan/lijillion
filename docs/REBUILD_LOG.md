@@ -130,3 +130,7 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 - **Asian Food** (`dim-sum`, `vietnamese-food`, `thai-food`): rebuilt in `scripts/sources/food.mjs` from Wikipedia's `List of dim sum dishes` (62), `List of Vietnamese dishes` (184), and `List of Thai dishes` (332), parsing wikitables cleanly for both local and English names/aliases, with `headByHand: true`.
 
 - **Cooking — `egg-cook`:** Wikipedia's “List of egg dishes” and the USDA/food-safety cooking guidance describe examples and safety temperatures, but neither gives a complete, closed catalog of every method and preparation that cooks an egg. The prompt also counts both methods (fried, poached, steamed) and egg dishes (soufflé, shakshuka, Scotch egg), so dish indexes cannot establish its full answer universe. No complete source was available; left the existing hand answers unchanged and the prompt open.
+
+## Gemini lane — 2026-12-13
+
+- **D&D — `dnd-spell` / `DND_SPELLS`:** Rebuilt from the full Open5e SRD spell endpoint plus the Forgotten Realms Wiki's complete Spells and Cantrips categories, covering 5e SRD and named spells from across editions/books. The fetched union returned 4,013 names; existing hand answers continue to tier the famous head. `npm test` passes (17/17).
