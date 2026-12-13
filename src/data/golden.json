@@ -6752,5 +6752,108 @@
       "Lottery",
       "Marriage"
     ]
+  },
+  "discord-channel": {
+    "accept": [
+      "general",
+      "memes galore",
+      "dungeons and weebs",
+      "stonks",
+      "B site",
+      "nappy time room",
+      "dire marsh",
+      "Paolo hate room",
+      "motorsports ball",
+      "rolls"
+    ],
+    "reject": [
+      "off-topic",
+      "announcements",
+      "lounge"
+    ]
+  },
+  "discord-bot": {
+    "accept": [
+      "Rythm",
+      "Rhythm",
+      "avrae",
+      "poketwo",
+      "Tatsu",
+      "Jockie",
+      "Trissin Bot",
+      "DueUtil",
+      "easy poll"
+    ],
+    "reject": [
+      "Groovy",
+      "MEE6",
+      "Dank Memer"
+    ]
+  },
+  "campaign-place": {
+    "accept": [
+      "Jinhai",
+      "lost city",
+      "monastery",
+      "village of bells",
+      "thousand steps",
+      "tomb of general shen",
+      "moonlight chamber",
+      "undercity",
+      "three banners"
+    ],
+    "reject": [
+      "Waterdeep",
+      "Baldur's Gate",
+      "Neverwinter"
+    ]
+  },
+  "campaign-creature": {
+    "accept": [
+      "fentanyl octopus",
+      "boar",
+      "wise boar",
+      "praetorian",
+      "sirens",
+      "hatman",
+      "abomination",
+      "pigmen"
+    ],
+    "reject": [
+      "Beholder",
+      "Mind Flayer",
+      "Tarrasque"
+    ]
+  },
+  "campaign-item": {
+    "accept": [
+      "infinity blade",
+      "fenta fuel",
+      "zhonyas",
+      "20th hour",
+      "pocket watch",
+      "lockbox",
+      "purification compound"
+    ],
+    "reject": [
+      "Bag of Holding",
+      "Vorpal Sword"
+    ]
+  },
+  "campaign-faction": {
+    "accept": [
+      "nexum",
+      "aegis",
+      "eon concord",
+      "empire",
+      "searazion",
+      "brann",
+      "house aldren"
+    ],
+    "reject": [
+      "Harpers",
+      "Zhentarim",
+      "Red Wizards"
+    ]
   }
 }
