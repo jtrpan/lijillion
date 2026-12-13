@@ -146,6 +146,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   errors, fixed (Battlegrounds short names, penalty traps on hockey-slang). Editor shows each prompt's generated list
   heads (click to override). 9 new group prompts (Paolo/Josh nicknames, energy drinks, where bad players get sent,
   fight tier list, Halifax moments, every D&D character, Discord names, 2025 bingo card): 433 prompts (430 playable).
+- **2026-12-13**: James keeps the repo public (decided; don't re-ask). 6 group prompts from the Discord export and
+  the D&D vault: discord-channel, discord-bot, campaign-place/-creature/-item/-faction (vault Locations/Creatures/Items/
+  Factions; Correspondence/ is James's private roleplay: never use it). Daily dives now deal the friend-group and
+  campaign prompts first (`GROUP` in daily.ts), spread so Matt never goes two days without one (tested). Christmas Day
+  ends on merry-christmas. Michigans are unique across the bank (6 duplicates swapped: Alomomola, Furfrou, Ball Fetch,
+  Flin Flon, Briar, Mata). 439 prompts (436 playable, 50 group/campaign). Checked and skipped for thin data: group trips,
+  2023 fantasy football, Pokétwo catches, Sens players Matt mentions (his Sens talk is in DMON), incidents, server names.
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
