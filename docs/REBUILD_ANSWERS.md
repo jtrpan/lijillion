@@ -141,13 +141,13 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `tft-bf-sword-item` (HAND, 11 answers): Name a TFT item made with a B.F. Sword
 
 ### TV
-- [ ] `tv-show` (LIST TV_SHOWS, 2996 answers): Name a TV show
-- [ ] `tv-cartoon` (LIST TV_CARTOONS, 827 answers): Name a cartoon or anime series
-- [ ] `tv-reality` (LIST TV_REALITY, 441 answers): Name a reality TV show
-- [ ] `tv-comedy` (LIST TV_COMEDY, 2196 answers): Name a comedy TV show
-- [ ] `tv-anime` (LIST TV_ANIME, 601 answers): Name an anime
-- [ ] `tv-netflix` (LIST TV_NETFLIX, 734 answers): Name a Netflix original series
-- [ ] `tv-hbo` (LIST TV_HBO, 166 answers): Name an HBO show
+- [x] `tv-show` (LIST TV_SHOWS, 2996 answers): Name a TV show
+- [x] `tv-cartoon` (LIST TV_CARTOONS, 827 answers): Name a cartoon or anime series
+- [x] `tv-reality` (LIST TV_REALITY, 441 answers): Name a reality TV show
+- [x] `tv-comedy` (LIST TV_COMEDY, 2196 answers): Name a comedy TV show
+- [x] `tv-anime` (LIST TV_ANIME, 601 answers): Name an anime
+- [x] `tv-netflix` (LIST TV_NETFLIX, 734 answers): Name a Netflix original series
+- [x] `tv-hbo` (LIST TV_HBO, 166 answers): Name an HBO show
 - [ ] `office-character` (HAND, 47 answers): Name a character from The Office (US)
 - [ ] `friends-character` (HAND, 52 answers): Name a character from Friends
 - [ ] `spongebob-character` (HAND, 33 answers): Name a SpongeBob SquarePants character
