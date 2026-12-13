@@ -334,9 +334,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `babymonster-song` (HAND, 26 answers): Name a BABYMONSTER song
 
 ### Blue Jays
-- [x] `jays-player` (LIST BLUE_JAYS_PLAYERS, 1003 answers): Name a Toronto Blue Jays player (any era)
-- [ ] `jays-playoff-foe` (HAND, 13 answers): Name a team the Jays played in the playoffs
-- [ ] `jays-30-homers` (HAND, 27 answers): Name a Blue Jay who hit 30 home runs in a season
+- [x] `jays-player` (LIST BLUE_JAYS_PLAYERS, 1004 answers): Name a Toronto Blue Jays player (any era)
+- [x] `jays-playoff-foe` (HAND, 13 answers): Name a team the Jays played in the playoffs
+- [x] `jays-30-homers` (HAND, 27 answers): Name a Blue Jay who hit 30 home runs in a season
 
 ### Canada
 - [x] `canada-pm` (LIST CANADA_PMS, 24 answers): Name a Canadian prime minister

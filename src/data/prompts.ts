@@ -1163,7 +1163,7 @@ export const PROMPTS: Prompt[] = [
     id: "jays-player",
     category: "Blue Jays",
     prompt: "Name a Toronto Blue Jays player (any era)",
-    sources: ["every Blue Jay ever, from Wikipedia's all-time roster"],
+    sources: ["MLB Stats API: every Toronto player with hitting or pitching stats for teamId 141, 1977-2026, ranked by games played for Toronto"],
     alsoValid: "BLUE_JAYS_PLAYERS",
     answers: [
       { text: "Danny Jansen", aliases: ["Jansen"], tier: "rare", points: 60,
@@ -7780,7 +7780,7 @@ export const PROMPTS: Prompt[] = [
     category: "Blue Jays",
     prompt: "Name a team the Jays played in the playoffs",
     hint: "Any series, 1985 to now.",
-    sources: ["Wikipedia \"List of Toronto Blue Jays seasons\" postseason column (1985–2026); series articles for notes"],
+    sources: ["Wikipedia: List of Toronto Blue Jays seasons, postseason opponents 1985-2026; series articles for notes, retrieved 2026-12-13"],
     answers: [
       { text: "Philadelphia Phillies", aliases: ["Phillies", "Philadelphia", "Philly"], tier: "plankton", points: 10,
         note: "1993 World Series: Joe Carter's walk-off homer in Game 6. Empty netter." },
@@ -15185,7 +15185,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Blue Jay who hit 30 home runs in a season",
     hint: "Any year, 1977 to 2026.",
     rules: "Every Toronto Blue Jays hitter with a 30-homer season for Toronto, 1977-2026, in the MLB Stats API (27 players).",
-    sources: ["MLB Stats API: season hitting stats, teamId 141, sorted by home runs"],
+    sources: ["MLB Stats API: season hitting stats, teamId 141, 1977-2026, sorted by home runs, retrieved 2026-12-13"],
     answers: [
       { text: "Vladimir Guerrero Jr.", aliases: ["Vladdy", "Vlad Jr", "Vladimir Guerrero", "Guerrero"], tier: "plankton", points: 10,
         note: "48 in 2021." },
