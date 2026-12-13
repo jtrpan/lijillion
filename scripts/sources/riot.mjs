@@ -124,4 +124,13 @@ export default {
       method: "Fetched the five official game-wiki rune-path pages and extracted only current keystone rows plus lines explicitly labeled as keystone changes, including removed keystones.",
       tiers: { "deep-cut": names } };
   },
+  async LEAGUE_WORLDS_ANTHEMS() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const raw = await wikitext("Music", host);
+    const names = [...raw.matchAll(/\{\{ccib\|[^|]*\|[^|]*\|([^|}]+): Worlds \d{4}\}\}/g)]
+      .map((m) => m[1].trim()).filter(Boolean);
+    return { source: `${host}/Music: all annual Worlds anthem entries (${names.length} songs, 2014–2026)`,
+      method: "Fetched the game wiki Music page and extracted every song explicitly labeled as a Worlds year.",
+      tiers: { "deep-cut": [...new Set(names)] } };
+  },
 };

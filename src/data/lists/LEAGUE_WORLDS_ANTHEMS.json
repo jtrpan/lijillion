@@ -1,0 +1,27 @@
+{
+ "name": "LEAGUE_WORLDS_ANTHEMS",
+ "source": "https://wiki.leagueoflegends.com/en-us/Music: all annual Worlds anthem entries (13 songs, 2014–2026)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched the game wiki Music page and extracted every song explicitly labeled as a Worlds year. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Music"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "WARRIORS",
+   "Worlds Collide",
+   "IGNITE",
+   "Legends Never Die",
+   "RISE",
+   "Phoenix",
+   "Take Over",
+   "Burn It All Down",
+   "STAR WALKIN'",
+   "GODS",
+   "Heavy Is The Crown",
+   "Sacrifice",
+   "Know My Name"
+  ]
+ },
+ "aliases": {}
+}

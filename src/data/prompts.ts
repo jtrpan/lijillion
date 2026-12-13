@@ -13477,9 +13477,11 @@ export const PROMPTS: Prompt[] = [
     id: "worlds-anthem",
     category: "League of Legends",
     prompt: "Name a League Worlds anthem",
+    alsoValid: "LEAGUE_WORLDS_ANTHEMS",
+    headByHand: true,
     hint: "The official song of a Worlds, 2014 to 2026.",
     rules: "Every Worlds theme song, 2014 (Warriors) to 2026 (Know My Name), from each year's Worlds page.",
-    sources: ["Wikipedia: League of Legends World Championship (2014) and the 2016-2026 tournament pages","League of Legends Wiki: Esports/World Championship (2015 Worlds Collide, 2017 Legends Never Die)","Lijiang Tower, Oct 2019 (Alex's ranking)"],
+    sources: ["League of Legends Wiki: Music page, all annual Worlds anthem entries (2014–2026)","Lijiang Tower, Oct 2019 (Alex's ranking)"],
     answers: [
       { text: "Legends Never Die", tier: "plankton", points: 10,
         note: "2017. #1 in Alex's 2019 ranking of every Worlds song." },
