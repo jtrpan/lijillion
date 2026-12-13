@@ -330,7 +330,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ## Lane: open (74 still to do)
 
 ### BABYMONSTER
-- [ ] `babymonster-member` (HAND, 6 answers): Name a BABYMONSTER member who isn't Asa
+- [x] `babymonster-member` (HAND, 6 answers): Name a BABYMONSTER member who isn't Asa
 - [x] `babymonster-song` (HAND, 26 answers): Name a BABYMONSTER song
 
 ### Blue Jays
