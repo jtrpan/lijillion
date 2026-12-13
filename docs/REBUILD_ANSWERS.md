@@ -114,7 +114,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Music
 - [ ] `canadian-musician` (LIST CANADIAN_MUSICIANS, 1768 answers): Name a Canadian singer or band
-- [ ] `tate-mcrae-song` (LIST TATE_MCRAE_SONGS, 76 answers): Name a Tate McRae song
+- [x] `tate-mcrae-song` (LIST TATE_MCRAE_SONGS, 76 answers): Name a Tate McRae song
 
 ### Overwatch
 - [ ] `overwatch-hero` (LIST OVERWATCH_HEROES, 55 answers): Name an Overwatch hero
