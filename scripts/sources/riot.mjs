@@ -93,4 +93,24 @@ export default {
       method: "Fetched the game wiki page and extracted spell names only from its standard/upgrades and explicitly removed summoner spell sections; mode-only spells are excluded by the prompt hint.",
       tiers: { "deep-cut": names } };
   },
+  async LEAGUE_EPIC_MONSTERS() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const raw = await wikitext("Monster", host);
+    const current = raw.slice(raw.indexOf(";Epic"), raw.indexOf(";Large"));
+    const history = raw.split("== Patch History ==")[1]?.split("==")[0] ?? "";
+    const currentNames = [...current.matchAll(/\{\{ui\|([^|}]+)/g)].map((m) => m[1].trim());
+    const newEpicLines = history.split("\n").filter((line) => /New epic monster:/i.test(line));
+    const added = newEpicLines.flatMap((line) => [...line.matchAll(/\{\{ui\|([^|}]+)/g)].map((m) => m[1].trim()));
+    const epicTokens = new Set([...currentNames, ...added].flatMap((n) => n.toLowerCase().split(/\s+/)));
+    const removed = history.split("\n").filter((line) => /Removed:/i.test(line))
+      .flatMap((line) => [...line.matchAll(/\{\{ui\|([^|}]+)/g)].map((m) => m[1].trim()))
+      .filter((name) => name.toLowerCase().split(/\s+/).some((token) => epicTokens.has(token)));
+    // The historical page records the old generic Dragon epic camp by name in its Rift monster patch history.
+    const historicDragon = /\{\{ui\|Dragon\}\}/i.test(history) ? ["Dragon"] : [];
+    const historicNames = [...added, ...removed, ...historicDragon];
+    const names = [...new Set([...currentNames, ...historicNames])].sort();
+    return { source: `${host}/Monster: complete Epic list plus patch history (${names.length} current and historical names)`,
+      method: "Fetched the game wiki's explicit Epic monster section and historical patch entries for added or removed epic monsters on Summoner's Rift.",
+      tiers: { "deep-cut": names }, aliases: names.includes("Voidgrub") ? { Voidgrubs: "Voidgrub", "Void Grubs": "Voidgrub" } : {} };
+  },
 };

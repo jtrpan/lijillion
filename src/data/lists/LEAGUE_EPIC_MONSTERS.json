@@ -1,0 +1,31 @@
+{
+ "name": "LEAGUE_EPIC_MONSTERS",
+ "source": "https://wiki.leagueoflegends.com/en-us/Monster: complete Epic list plus patch history (14 current and historical names)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched the game wiki's explicit Epic monster section and historical patch entries for added or removed epic monsters on Summoner's Rift. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Monster"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Atakhan",
+   "Baron Nashor",
+   "Chemtech Drake",
+   "Cloud Drake",
+   "Dragon",
+   "Elder Dragon",
+   "Hextech Drake",
+   "Infernal Drake",
+   "Mountain Drake",
+   "Ocean Drake",
+   "Rift Herald",
+   "Ruinous Atakhan",
+   "Voidgrub",
+   "Voracious Atakhan"
+  ]
+ },
+ "aliases": {
+  "Voidgrubs": "Voidgrub",
+  "Void Grubs": "Voidgrub"
+ }
+}

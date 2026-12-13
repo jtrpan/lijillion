@@ -5578,6 +5578,8 @@ export const PROMPTS: Prompt[] = [
     id: "lol-epic-monster",
     category: "League of Legends",
     prompt: "Name an epic monster on Summoner's Rift",
+    alsoValid: "LEAGUE_EPIC_MONSTERS",
+    headByHand: true,
     hint: "Any era. Each drake type counts.",
     sources: ["League wiki \"Monster\" (epic list) + \"Atakhan\" (added V25.S1.1, removed V26.01)"],
     answers: [

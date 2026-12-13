@@ -80,7 +80,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
 - [x] `lol-summoner-spell` (LIST LEAGUE_SUMMONER_SPELLS + hand tiers): Name a League summoner spell
 - [ ] `lol-keystone` (HAND, 21 answers): Name a keystone rune in League
-- [ ] `lol-epic-monster` (HAND, 12 answers): Name an epic monster on Summoner's Rift
+- [x] `lol-epic-monster` (LIST LEAGUE_EPIC_MONSTERS + hand tiers): Name an epic monster on Summoner's Rift
 - [x] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin
 - [x] `lol-marksman` (LIST LEAGUE_MARKSMEN, 33 answers): Name a League marksman (ADC)
 - [x] `lol-tank` (LIST LEAGUE_TANKS, 46 answers): Name a League tank
