@@ -7742,5 +7742,38 @@
       "Pierre Gasly",
       "Isack Hadjar"
     ]
+  },
+  "presidents-trophy": {
+    "accept": [
+      "red wings",
+      "bruins",
+      "avalanche",
+      "senators",
+      "sens",
+      "rangers",
+      "capitals",
+      "lightning",
+      "oilers",
+      "blackhawks",
+      "flames",
+      "canucks",
+      "penguins",
+      "stars",
+      "panthers",
+      "jets",
+      "predators",
+      "blues",
+      "sharks",
+      "sabres"
+    ],
+    "reject": [
+      "Toronto Maple Leafs",
+      "Montreal Canadiens",
+      "Vegas Golden Knights",
+      "New Jersey Devils",
+      "Carolina Hurricanes",
+      "Minnesota Wild",
+      "Seattle Kraken"
+    ]
   }
 }
