@@ -173,9 +173,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ## Lane: gemini (117 prompts)
 
 ### Apex Legends
-- [ ] `apex-legend` (HAND, 28 answers): Name an Apex Legends legend
-- [ ] `apex-map` (HAND, 34 answers): Name an Apex Legends map
-- [ ] `apex-gun` (HAND, 31 answers): Name an Apex Legends gun
+- [x] `apex-legend` (LIST APEX_LEGENDS, 30 answers): Name an Apex Legends legend
+- [x] `apex-map` (LIST APEX_MAPS, 35 answers): Name an Apex Legends map
+- [x] `apex-gun` (LIST APEX_GUNS, 32 answers): Name an Apex Legends gun
 
 ### Asian Food
 - [ ] `dim-sum` (HAND, 36 answers): Name a dim sum dish

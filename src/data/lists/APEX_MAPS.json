@@ -1,0 +1,56 @@
+{
+ "name": "APEX_MAPS",
+ "source": "Apex Legends Wiki (apexlegends.wiki.gg): Category:Maps + Template:Nav mobileMaps",
+ "retrieved": "2026-12-13",
+ "method": "Every standalone Apex Legends map across Battle Royale, Arenas, Mixtape, and Mobile (35). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://apexlegends.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AMaps&cmlimit=500&cmnamespace=0",
+  "https://apexlegends.wiki.gg/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3ANav+mobileMaps"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Artillery Battery",
+   "Autumn Estates",
+   "Barometer",
+   "Broken Moon",
+   "Caustic Treatment",
+   "Drop-Off",
+   "E-District",
+   "Encore",
+   "Firing Range",
+   "Fragment East",
+   "Golden Gardens",
+   "Habitat 4",
+   "Hammond Labs",
+   "High Desert",
+   "Kings Canyon",
+   "Lava Siphon",
+   "Marketplace",
+   "Monument",
+   "Olympus",
+   "Overflow",
+   "Party Crasher",
+   "Perpetual Core",
+   "Phase Runner",
+   "Production Yard",
+   "Pythas Block 0",
+   "Skull Town",
+   "Storm Point",
+   "The Dome",
+   "The Wall",
+   "Thermal Station",
+   "Thunderdome",
+   "Velvet Oasis",
+   "Wattson's Pylon",
+   "World's Edge",
+   "ZEUS Station"
+  ]
+ },
+ "aliases": {
+  "Estates": "Autumn Estates",
+  "Fragment": "Fragment East",
+  "The Core": "Perpetual Core",
+  "Market": "Marketplace",
+  "Artillery": "Artillery Battery"
+ }
+}
