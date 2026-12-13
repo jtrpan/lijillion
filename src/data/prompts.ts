@@ -9394,8 +9394,9 @@ export const PROMPTS: Prompt[] = [
     category: "Food",
     prompt: "Name a cocktail",
     hint: "Any mixed drink.",
-    sources: ["Wikidata (query.wikidata.org): cocktails, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): all labeled cocktail instances/subclasses at any depth, retrieved 2026-12-13"],
     alsoValid: "COCKTAILS",
+    headByHand: true,
     answers: [
       { text: "Margarita", tier: "plankton", points: 10 },
       { text: "Mojito", tier: "plankton", points: 10 },
