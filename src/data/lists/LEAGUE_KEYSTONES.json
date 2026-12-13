@@ -1,0 +1,39 @@
+{
+ "name": "LEAGUE_KEYSTONES",
+ "source": "https://wiki.leagueoflegends.com/en-us: all five Rune path pages' Keystone lists and Keystone Rune patch-history rows (21 names)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched the five official game-wiki rune-path pages and extracted only current keystone rows plus lines explicitly labeled as keystone changes, including removed keystones. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Domination",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Inspiration",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Precision",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Resolve",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Sorcery"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Aftershock",
+   "Arcane Comet",
+   "Conqueror",
+   "Dark Harvest",
+   "Deathfire Touch",
+   "Electrocute",
+   "First Strike",
+   "Fleet Footwork",
+   "Glacial Augment",
+   "Grasp of the Undying",
+   "Guardian",
+   "Hail of Blades",
+   "Kleptomancy",
+   "Lethal Tempo",
+   "Phase Rush",
+   "Predator",
+   "Press the Attack",
+   "Prototype: Omnistone",
+   "Stormraider's Surge",
+   "Summon Aery",
+   "Unsealed Spellbook"
+  ]
+ },
+ "aliases": {}
+}

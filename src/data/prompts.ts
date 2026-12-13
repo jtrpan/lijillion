@@ -5546,6 +5546,8 @@ export const PROMPTS: Prompt[] = [
     id: "lol-keystone",
     category: "League of Legends",
     prompt: "Name a keystone rune in League",
+    alsoValid: "LEAGUE_KEYSTONES",
+    headByHand: true,
     hint: "Since runes came back in 2017. Removed ones count.",
     sources: ["Data Dragon 16.24.1 runesReforged.json (17 current keystones) + League wiki Rune page patch history (removed keystones)"],
     answers: [

@@ -113,4 +113,15 @@ export default {
       method: "Fetched the game wiki's explicit Epic monster section and historical patch entries for added or removed epic monsters on Summoner's Rift.",
       tiers: { "deep-cut": names }, aliases: names.includes("Voidgrub") ? { Voidgrubs: "Voidgrub", "Void Grubs": "Voidgrub" } : {} };
   },
+  async LEAGUE_KEYSTONES() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const paths = ["Domination", "Inspiration", "Precision", "Resolve", "Sorcery"];
+    const pages = await Promise.all(paths.map((page) => wikitext(page, host)));
+    const names = [...new Set(pages.flatMap((raw) => raw.split("\n")
+      .filter((line) => /keystone rune/i.test(line))
+      .flatMap((line) => [...line.matchAll(/\{\{ri\|([^|}]+)/gi)].map((m) => m[1].trim()))))].sort();
+    return { source: `${host}: all five Rune path pages' Keystone lists and Keystone Rune patch-history rows (${names.length} names)`,
+      method: "Fetched the five official game-wiki rune-path pages and extracted only current keystone rows plus lines explicitly labeled as keystone changes, including removed keystones.",
+      tiers: { "deep-cut": names } };
+  },
 };
