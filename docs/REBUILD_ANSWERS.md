@@ -150,7 +150,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `tv-anime` (LIST TV_ANIME, 601 answers): Name an anime
 - [x] `tv-netflix` (LIST TV_NETFLIX, 734 answers): Name a Netflix original series
 - [x] `tv-hbo` (LIST TV_HBO, 166 answers): Name an HBO show
-- [x] `office-character` (HAND, 47 answers): Name a character from The Office (US)
+- [ ] `office-character` (HAND, 47 answers): Name a character from The Office (US)
 - [ ] `friends-character` (HAND, 52 answers): Name a character from Friends
 - [ ] `spongebob-character` (HAND, 33 answers): Name a SpongeBob SquarePants character
 - [x] `simpsons-character` (LIST SIMPSONS_CHARACTERS, 214 answers): Name a Simpsons character
