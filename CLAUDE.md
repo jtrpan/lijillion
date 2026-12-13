@@ -166,6 +166,12 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   birthCity), hockey-movie, lol-game-mode (Riot queues.json), siege-season, marathon-shell, ow-ultimate, destiny-dungeon.
   Matt's own quotes added as notes (Stützle OT, Norris PP, Jansen, Brandon Miller, Siakam, NewJeans, TFT). tft-set,
   sens-nickname and the Sens playoff prompt already existed: read the full prompt list (grep "^    prompt: ") first.
+- **2026-12-13 (late night)**: 10 more (478) + ~50 quote notes. first-overall-pick (records API draft), worlds-anthem,
+  owl-team, goalie-goal, nhl-1000-points (stats API, dated "as of December 2026": Panarin/Karlsson are close), nhl-arena
+  (Wikipedia arena list + Wikidata names: old sponsor names are aliases), f1-pole, f1-sprint-winner (Jolpica),
+  presidents-trophy, conn-smythe. Notes: a scan of Matt's and the boys' chat lines against existing answers
+  (scratchpad mattscan.ts) gave "You, 2023: ..." / "Alex, 2023: ..." notes on ~50 answers (skip skin/cosmetic lines).
+  its-over already existed: grep ids AND prompt texts for the topic word before drafting.
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
