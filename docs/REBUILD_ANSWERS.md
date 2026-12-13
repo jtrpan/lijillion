@@ -241,7 +241,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `pizza-topping` (HAND, 50 answers): Name a pizza topping
 
 ### Games
-- [ ] `poker-hand` (HAND, 11 answers): Name a poker hand
+- [x] `poker-hand` (HAND, 11 answers): Name a poker hand
 - [ ] `board-game` (LIST BOARD_GAMES, 789 answers): Name a board game
 - [ ] `game-console` (LIST CONSOLES, 255 answers): Name a video game console
 - [ ] `nintendo-game` (LIST NINTENDO_GAMES, 587 answers): Name a Nintendo game
