@@ -6452,7 +6452,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Piercing", tier: "rare", points: 60 },
       { text: "Bludgeoning", tier: "rare", points: 60 },
       { text: "Thunder", tier: "deep-cut", points: 85 },
-      { text: "Force", tier: "one-in-a-krillion", points: 100,
+      { text: "Force", tier: "one-in-a-krillion", points: 100, note: "Berke, 2026: \"wtf is force damage\"",
         funFact: "Force is pure magical energy. Magic Missile and Spiritual Weapon both deal force damage." },
     ],
   },
