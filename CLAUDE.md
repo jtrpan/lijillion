@@ -179,6 +179,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   the 2026 Final), f1-grand-prix (Jolpica race names: in 2026 the Bahrain GP ran at Sepang because of the Iran war and
   Spain moved to Madrid), hockey-insider (group: tweet links in the export counted by X handle, a good group source),
   sens-30-goals (stats API, franchiseId 30). Skipped: 2023 fantasy football standings (only in an image).
+- **2026-12-13 (dawn)**: 10 more (500). ow-hero-country / siege-op-country / valorant-agent-country (wiki infobox
+  nationality/birthplace/origin; Valorant's live in Template:Agent Infobox Shortcut), f1-driver-country (Jolpica
+  standings, not /drivers: that one lists practice-only drivers), sens-birth-country (stats API bios), nhl-moved-team,
+  jays-30-homers (MLB Stats API teamId 141), nhl-50-goals, ow-real-name (hero names alone are misses), game-rank
+  (28 tiers across six games; Deadlock's are Initiate..Eternus, not the old Alchemist/Arcanist). match.ts: NOT_PLURAL
+  stops the name "Frances" folding into France (it was 7 of the James test's 200 list hits; the cap counts every
+  non-exact match, hand answers included).
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
