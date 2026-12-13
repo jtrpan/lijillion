@@ -12616,7 +12616,7 @@ export const PROMPTS: Prompt[] = [
     category: "Games",
     prompt: "Name a chess opening",
     hint: "Openings, gambits, defenses and named lines all count.",
-    sources: ["Lichess chess-openings database (every family and named variation); Wikipedia for the Bongcloud and the Botez Gambit","Lijiang Tower: the lichess games of May 2020"],
+    sources: ["Lichess chess-openings database (every family and named variation); Wikipedia for the Bongcloud and Fool's Mate","Lijiang Tower: the lichess games of May 2020"],
     alsoValid: "CHESS_OPENINGS",
     answers: [
       { text: "Queen's Gambit", aliases: ["Queens Gambit"], tier: "plankton", points: 10,
@@ -12656,8 +12656,6 @@ export const PROMPTS: Prompt[] = [
       { text: "Alekhine Defense", aliases: ["Alekhine", "Alekhine's Defence", "Alekhine's Defense"], tier: "one-in-a-krillion", points: 100,
         funFact: "1. e4 Nf6: Black attacks White's pawn with a knight on move one, daring the pawns forward. It's the opening of the one lichess game you posted in our chat, May 10, 2020." },
       { text: "Scholar's Mate", aliases: ["Scholars Mate", "Scholar's"], tier: "miss", points: 0,
-        note: "That's a checkmate, not an opening. Off the post." },
-      { text: "Fool's Mate", aliases: ["Fools Mate"], tier: "miss", points: 0,
         note: "That's a checkmate, not an opening. Off the post." },
       { text: "Botez Gambit", aliases: ["Botez"], tier: "miss", points: 0,
         note: "Alex, 2020: \"BOTEZ GAMBIT DECLINED\". It's the joke name for blundering your queen. Not a real opening. Off the post." },
