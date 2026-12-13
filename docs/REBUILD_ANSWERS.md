@@ -197,7 +197,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `wonder-weapon` (LIST WONDER_WEAPONS, 95 answers): Name a Zombies Wonder Weapon
 
 ### Christmas
-- [ ] `santa-reindeer` (HAND, 19 answers): Name one of Santa's reindeer
+- [x] `santa-reindeer` (HAND, 19 answers): Name one of Santa's reindeer
 
 ### Cooking
 - [ ] `egg-cook` (HAND, 44 answers): Name a way to cook an egg
