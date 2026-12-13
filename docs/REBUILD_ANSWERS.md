@@ -367,7 +367,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `cy-young` (HAND, 90 answers): Name a Cy Young winner
 
 ### NBA
-- [ ] `nba-team` (LIST NBA_TEAMS, 31 answers): Name an NBA team
+- [x] `nba-team` (LIST NBA_TEAMS, 31 answers): Name an NBA team
 - [x] `nba-player` (LIST NBA_PLAYERS, 4223 answers): Name an NBA player, ever
 - [ ] `raptors-player` (LIST RAPTORS_PLAYERS, 308 answers): Name a Toronto Raptors player, ever
 - [x] `nba-mvp` (HAND, 37 answers): Name an NBA MVP
