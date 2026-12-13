@@ -12322,7 +12322,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Destiny raid boss",
     hint: "Any raid or raid lair, Destiny 1 or 2. Short names are fine.",
     rules: "Every boss in each raid's Bosses section on Destinypedia (Dec 2026).",
-    sources: ["Destinypedia: the Bosses section of all 14 raids + 2 raid lairs; clear times from Trivia Night 2024"],
+    sources: ["Destinypedia Templates:Bosses/D1 and Bosses/D2, Raid and Raid Lair groups (retrieved 2026-12-13); clear times from Trivia Night 2024"],
+    alsoValid: "DESTINY_RAID_BOSSES",
+    headByHand: true,
     answers: [
       { text: "Oryx, the Taken King", aliases: ["Oryx", "The Taken King"], tier: "plankton", points: 10 },
       { text: "Atheon, Time's Conflux", aliases: ["Atheon"], tier: "plankton", points: 10,

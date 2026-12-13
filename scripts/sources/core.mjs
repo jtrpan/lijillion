@@ -540,6 +540,24 @@ export default {
     const names = entries.map((x) => x.name).filter((n) => n !== "Subclass");
     return { source: "Destinypedia Category:Subclasses (all named Destiny 1 and Destiny 2 subclasses, including the three Prismatic class variants)", tiers: flat("deep-cut", names) };
   },
+  async DESTINY_RAID_BOSSES() {
+    const names = [];
+    for (const [page, groups] of [["Template:Bosses/D1", [4]], ["Template:Bosses/D2", [4, 5]]]) {
+      const t = await wikitext(page, "https://www.destinypedia.com");
+      for (const group of groups) {
+        const line = new RegExp(`^\\|group${group}\\s*=`, "m").exec(t);
+        if (!line) continue;
+        const end = t.indexOf("\n|group", line.index + line[0].length);
+        const block = t.slice(line.index, end < 0 ? t.length : end);
+        const list = block.match(new RegExp(`^\\|list${group}\\s*=([\\s\\S]*?)(?=\\n\\|group|$)`, "m"))?.[1] ?? "";
+        for (const raw of list.matchAll(/\[\[([^\]]+)\]\]/g)) {
+          const parsed = link(`[[${raw[1]}]]`);
+          if (parsed?.name) names.push(parsed.name);
+        }
+      }
+    }
+    return { source: "Destinypedia Templates:Bosses/D1 and Bosses/D2, Raid and Raid Lair groups (all listed raid encounters)", tiers: flat("deep-cut", [...new Set(names)]) };
+  },
   async DESTINY_EXOTICS() {
     const w = await category("Exotic weapons", "https://www.destinypedia.com");
     return ["Destinypedia Category:Exotic weapons", flat("rare", w.map((x) => x.name).filter((n) => !/\(\(|Adept|Timelost|Harrowed/.test(n)))];
