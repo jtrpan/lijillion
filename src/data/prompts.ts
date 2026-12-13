@@ -1520,7 +1520,9 @@ export const PROMPTS: Prompt[] = [
     category: "Destiny 2",
     prompt: "Name a Destiny raid",
     hint: "Destiny 1 or 2. Raid lairs count.",
-    sources: ["every raid + raid lair (Destinypedia)"],
+    sources: ["Destinypedia Categories:Raids + Raid Lairs, retrieved 2026-12-13"],
+    alsoValid: "DESTINY_RAIDS",
+    headByHand: true,
     answers: [
       { text: "Last Wish", tier: "plankton", points: 10 },
       { text: "Vault of Glass", aliases: ["VoG"], tier: "plankton", points: 10,

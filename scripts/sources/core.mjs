@@ -529,6 +529,12 @@ export default {
     const fr = await castOf(["https://forgottenrealms.fandom.com", ["Creatures"], { depth: 1 }])();
     return [`D&D 5e SRD via open5e.com + ${fr.source}`, flat("deep-cut", [...d.results.map((m) => m.name), ...fr.entries.map((e) => e.name)])];
   },
+  async DESTINY_RAIDS() {
+    const raids = await category("Raids", "https://www.destinypedia.com");
+    const lairs = await category("Raid Lairs", "https://www.destinypedia.com");
+    const names = [...new Set([...raids, ...lairs].map((x) => x.name.replace(/^Leviathan, /, "")))];
+    return { source: "Destinypedia Categories:Raids + Raid Lairs (Destiny 1 and Destiny 2; raid-lair titles shortened to the playable encounter name)", tiers: flat("deep-cut", names) };
+  },
   async DESTINY_EXOTICS() {
     const w = await category("Exotic weapons", "https://www.destinypedia.com");
     return ["Destinypedia Category:Exotic weapons", flat("rare", w.map((x) => x.name).filter((n) => !/\(\(|Adept|Timelost|Harrowed/.test(n)))];

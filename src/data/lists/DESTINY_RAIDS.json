@@ -1,0 +1,31 @@
+{
+ "name": "DESTINY_RAIDS",
+ "source": "Destinypedia Categories:Raids + Raid Lairs (Destiny 1 and Destiny 2; raid-lair titles shortened to the playable encounter name)",
+ "retrieved": "2026-12-13",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ARaids&cmlimit=500&cmnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ARaid+Lairs&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Crota's End",
+   "Crown of Sorrow",
+   "Deep Stone Crypt",
+   "Garden of Salvation",
+   "King's Fall",
+   "Last Wish",
+   "Leviathan",
+   "Root of Nightmares",
+   "Salvation's Edge",
+   "Scourge of the Past",
+   "The Desert Perpetual",
+   "Vault of Glass",
+   "Vow of the Disciple",
+   "Wrath of the Machine",
+   "Eater of Worlds",
+   "Spire of Stars"
+  ]
+ },
+ "aliases": {}
+}
