@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **TV — `friends-character`:** Friends Wiki `Category:Characters` covers 442 character pages, but several accepted hand answers are character identities/aliases (including Regina Phalange, Ken Adams, The Duck, and The Chick) that are absent from the category. The wiki has no complete index distinguishing character aliases and personas from ordinary nicknames, so the category cannot prove the prompt's full scope. Left the prompt unchanged and open.
+
 - **TV — `office-character`:** The Office Wiki `Category:Characters` is a complete index of its character pages, but the prompt also treats Michael's distinct personas (Prison Mike, Date Mike, Michael Klump) as answers, while those appear only as aliases in character pages and are absent from the category. The wiki does not provide a complete index separating in-universe character personas from ordinary aliases/impersonations, so this source cannot establish the prompt's full scope. Left the prompt unchanged and open.
 
 - **TFT — `tft-bf-sword-item`:** CommunityDragon provides the current item recipes (the prompt's source covers Sets 16 and 17), but the prompt also allows historical full items from any set, including retired recipes such as Guardian Angel, Zeke's Herald, and Sword of the Divine. No complete source covering every historical set's item recipes was available through the configured sources; the prompt remains open and unchanged.
