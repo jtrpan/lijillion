@@ -203,7 +203,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `egg-cook` (HAND, 44 answers): Name a way to cook an egg
 - [x] `spice-herb` (LIST SPICES_AND_HERBS, 240 answers): Name a spice or herb
 - [x] `pasta-shape` (LIST PASTA_SHAPES, 182 answers): Name a type of pasta
-- [ ] `japanese-food` (LIST JAPANESE_DISHES, 238 answers): Name a Japanese food or drink
+- [x] `japanese-food` (LIST JAPANESE_DISHES, 238 answers): Name a Japanese food or drink
 - [ ] `korean-food` (LIST KOREAN_DISHES, 153 answers): Name a Korean food or drink
 - [ ] `kitchen-tool` (LIST KITCHEN_UTENSILS, 192 answers): Name a kitchen tool or utensil
 
