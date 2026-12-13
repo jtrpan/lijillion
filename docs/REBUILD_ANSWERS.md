@@ -209,7 +209,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### D&D
 - [x] `dnd-spell` (LIST DND_SPELLS, 3790 answers): Name a D&D spell
-- [ ] `dnd-monster` (LIST DND_MONSTERS, 3287 answers): Name a D&D monster
+- [x] `dnd-monster` (LIST DND_MONSTERS, 3287 answers): Name a D&D monster
 - [ ] `dnd-class` (HAND, 14 answers): Name a D&D class
 - [ ] `dnd-sea-monster` (HAND, 23 answers): Name a D&D monster that lives in water
 - [ ] `dnd-condition` (HAND, 15 answers): Name a D&D condition
