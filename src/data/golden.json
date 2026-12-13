@@ -8554,5 +8554,48 @@
       "Jason Spezza",
       "Tkachuk"
     ]
+  },
+  "ow-real-name": {
+    "accept": [
+      "hanzo shimada",
+      "genji shimada",
+      "jack morrison",
+      "winston",
+      "echo",
+      "lena oxton",
+      "oxton",
+      "gabriel reyes",
+      "angela ziegler",
+      "hana song",
+      "cole cassidy",
+      "amelie lacroix",
+      "ana amari",
+      "fareeha amari",
+      "reinhardt wilhelm",
+      "jamison fawkes",
+      "mako rutledge",
+      "olivia colomar",
+      "akande ogundimu",
+      "zaryanova",
+      "satya vaswani",
+      "torbjorn lindholm",
+      "hammond",
+      "odessa stone",
+      "siebren de kuiper",
+      "vivian chase",
+      "fika lindholm",
+      "fika"
+    ],
+    "reject": [
+      "Hanzo",
+      "Genji",
+      "Ana",
+      "Reinhardt",
+      "Tracer",
+      "Soldier 76",
+      "Mercy",
+      "Bastion",
+      "Jetpack Cat"
+    ]
   }
 }
