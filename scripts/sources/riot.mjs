@@ -1,7 +1,7 @@
 // League champions (Riot Data Dragon), ranked by how often pros picked them since 2019 (Leaguepedia ScoreboardPlayers):
 // what a LoL esports fan has actually seen. build-data then cuts that order to Krillion's tier sizes. The famous head
 // (Teemo is popular but rarely picked by pros) is hand-tiered in each prompt, which always wins.
-import { get, wikitext } from "../lib.mjs";
+import { category, get, wikitext } from "../lib.mjs";
 import { cargo } from "./esports.mjs";
 
 let PICKS;
@@ -70,5 +70,14 @@ export default {
     return { source: `Riot Data Dragon v${v} champion.json: ${names.length} names containing a space or apostrophe`,
       method: "Filtered the complete current champion catalog by the exact prompt rule.", tiers: { "deep-cut": names },
       aliases: Object.fromEntries(Object.entries(NICKS).filter(([a, n]) => names.includes(n) && a !== n)) };
+  },
+  async LEAGUE_GAME_MODES() {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const pages = await category("League of Legends game modes", host);
+    const excluded = /(?:\/|:).*(?:patch history|patch and buff history)|^(?:User:|League Classic$|Classic$|Custom game$|Featured game mode$|Rotating Game Mode$|Normal game$|Ranked game$|WR:)/i;
+    const names = pages.map((p) => p.name).filter((n) => !excluded.test(n)).sort();
+    return { source: `${host} Category:League of Legends game modes (${names.length} main-namespace pages)`,
+      method: "Fetched all main-namespace category members, excluding patch-history and administrative pages; existing prompt answers tier common modes.",
+      tiers: { "deep-cut": names } };
   },
 };

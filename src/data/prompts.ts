@@ -12800,6 +12800,8 @@ export const PROMPTS: Prompt[] = [
     id: "lol-game-mode",
     category: "League of Legends",
     prompt: "Name a League of Legends game mode",
+    alsoValid: "LEAGUE_GAME_MODES",
+    headByHand: true,
     hint: "Any mode or queue Riot has ever run, old event modes too.",
     rules: "Every mode and queue in Riot's official gameModes.json and queues.json, plus the League wiki's game mode pages (Practice Tool, Team Builder).",
     sources: ["Riot Developer Portal: gameModes.json + queues.json","League of Legends Wiki: Category:League of Legends game modes; Dominion; Definitely Not Dominion","Lijiang Tower: URF (2019), TFT (2022), ARAM (2024), dodgeball (2016)"],
