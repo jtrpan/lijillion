@@ -166,6 +166,12 @@ export default {
     }
     return ["Wikipedia: List of culinary herbs and spices", await tiered(out)];
   },
+  async OVERWATCH_MAPS() {
+    const api = (await get("https://overfast-api.tekrop.fr/maps")).map((m) => m.name.replace("’", "'"));
+    const wiki = (await category("Maps", "https://overwatch.fandom.com")).map((m) => m.title) // + story missions and old arena maps
+      .filter((t) => !/^(Maps|List of maps)/.test(t) && t !== "Watchpoint: Grimsvötn" && !t.startsWith("Wuxing University")); // same maps OverFast names differently
+    return ["OverFast API /maps + Overwatch Wiki Category:Maps (story missions, old arena maps)", flat("deep-cut", [...api, ...wiki])];
+  },
   async OVERWATCH_HEROES() {
     // The game's own wiki. Ranking comes from the hand tiers (overwatch-hero is headByHand).
     const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");

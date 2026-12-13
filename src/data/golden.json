@@ -7025,5 +7025,47 @@
       "Columbus Blue Jackets",
       "Utah Mammoth"
     ]
+  },
+  "williams-driver": {
+    "accept": [
+      "albon",
+      "sainz",
+      "russell",
+      "latifi",
+      "sargeant",
+      "colapinto",
+      "kubica",
+      "de vries",
+      "aitken"
+    ],
+    "reject": [
+      "Stroll",
+      "Bottas",
+      "Massa",
+      "Lewis Hamilton"
+    ]
+  },
+  "ow-map": {
+    "accept": [
+      "kings row",
+      "hanamura",
+      "gibraltar",
+      "lijiang",
+      "route 66",
+      "eichenwalde",
+      "anubis",
+      "volskaya",
+      "new queen street",
+      "horizon",
+      "toronto",
+      "Gothenburg",
+      "Busan Stadium"
+    ],
+    "reject": [
+      "Erangel",
+      "World's Edge",
+      "Bind",
+      "Summoner's Rift"
+    ]
   }
 }
