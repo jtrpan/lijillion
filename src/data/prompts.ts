@@ -9219,7 +9219,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Greek god or goddess",
     hint: "Any god from Greek myths.",
     rules: "Greek deities on Wikidata (gods, Titans, minor gods; heroes made gods, like Heracles, count).",
-    sources: ["Wikidata (query.wikidata.org): Greek deities, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): Greek deity class members, no sitelink cutoff, retrieved 2026-12-13"],
     alsoValid: "GREEK_GODS",
     answers: [
       { text: "Zeus", tier: "plankton", points: 10 },
@@ -9247,7 +9247,7 @@ export const PROMPTS: Prompt[] = [
     category: "Myths",
     prompt: "Name a Norse god or goddess",
     hint: "Any god from Norse myths.",
-    sources: ["Wikidata (query.wikidata.org): Norse deities, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): Norse deity class members, no sitelink cutoff, retrieved 2026-12-13"],
     alsoValid: "NORSE_GODS",
     answers: [
       { text: "Sif", tier: "deep-cut", points: 85 },
