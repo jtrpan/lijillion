@@ -60,7 +60,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `caedrel-team` (LIST CAEDREL_TEAMS, plus hand-ranked answers): Name a team Caedrel played for
 
 ### Code
-- [ ] `programming-language` (LIST PROGRAMMING_LANGUAGES, 664 answers): Name a programming language
+- [x] `programming-language` (LIST PROGRAMMING_LANGUAGES, 664 answers): Name a programming language
 - [x] `linux-distro` (LIST LINUX_DISTROS, 1247 answers): Name a Linux distribution
 
 ### Cybersecurity
