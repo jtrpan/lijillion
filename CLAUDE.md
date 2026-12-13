@@ -153,6 +153,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   ends on merry-christmas. Michigans are unique across the bank (6 duplicates swapped: Alomomola, Furfrou, Ball Fetch,
   Flin Flon, Briar, Mata). 439 prompts (436 playable, 50 group/campaign). Checked and skipped for thin data: group trips,
   2023 fantasy football, Pokétwo catches, Sens players Matt mentions (his Sens talk is in DMON), incidents, server names.
+- **2026-12-13 (later)**: 15 more prompts (454, 451 playable): berke-roast (group);
+  sens-goalie, sens-first-rounder, nhl-gm (Matt's Zito take), stanley-cup-winner, ice-throw (Hamburglar burgers),
+  siege-operator (Sens is an operator), destiny-raid-boss, ow-map, williams-driver, tate-mcrae-song, joker-actor,
+  chess-opening (Lichess DB; Matt's one posted game = Alekhine). New sources: SENATORS_GOALIES, SIEGE_OPERATORS,
+  TATE_MCRAE_SONGS (Deezer: rank = plays; MusicBrainz 503s without a contact UA), OVERWATCH_MAPS, CHESS_OPENINGS.
+  Skipped: a generic superpower prompt (the Superpower Wiki names are formal, "Fire Manipulation", so "fire" or
+  "laser eyes" would miss); NHL mascots already existed: grep the ids in prompts.ts for a topic before drafting.
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
