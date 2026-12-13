@@ -186,6 +186,19 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   (28 tiers across six games; Deadlock's are Initiate..Eternus, not the old Alchemist/Arcanist). match.ts: NOT_PLURAL
   stops the name "Frances" folding into France (it was 7 of the James test's 200 list hits; the cap counts every
   non-exact match, hand answers included).
+- **2026-12-13 (evening)**: James: every prompt's answers must come from FETCHED data, complete, with all forms and
+  aliases ("if you can think of one real answer it rejects, the prompt is broken"). Bank cut to 380 (no geography,
+  nature, movies, cars, tennis, golf, airlines; K-pop is girls only). The rebuild is split into lanes in
+  docs/REBUILD_ANSWERS.md, worked by other AI tools per AGENTS.md (GEMINI.md links to it) in their own git worktrees:
+  ../Mattillion-codex (codex/answers), -gemini, -cursor, -copilot. They never push main; Claude reviews and merges
+  (first merge done: codex 17 commits + gemini 2). Claude did: NHL trophies/stats/draft (records + stats APIs, new
+  scripts/sources/sports.mjs), MLB awards (MLB Stats API), Deezer songs helper (TWICE widened to every song, BABYMONSTER,
+  aespa), K-pop soloists (Wikidata) and girl groups (dbkpop+Wikipedia+Wikidata), Ottawa places (Wikidata, Gatineau stays
+  a trap), NBA players (nba_api static index), hockey slang (+Wiktionary), cut-offs removed (swimmers, Marvel, DC).
+  match.ts: lists over 10k names match their Bar Down tail exactly (speed test). Status: 119/380 done; codex lane 40
+  left, gemini lane 101 (Codex takes it after its own; Antigravity when its quota resets; Gemini CLI personal login is
+  dead), open lane 69 (Copilot), friend-group 51 (Claude only, private data; later, when usage allows).
+  Claude's helper scripts: ~/Documents/Personal/Projects/Mattillion-tools (ship.sh = test-gated commit+push).
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
