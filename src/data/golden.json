@@ -7549,5 +7549,33 @@
       "Paranoia",
       "Imagine Dragons"
     ]
+  },
+  "owl-team": {
+    "accept": [
+      "london spitfire",
+      "spitfire",
+      "dallas fuel",
+      "fuel",
+      "sf shock",
+      "toronto defiant",
+      "nyxl",
+      "shanghai dragons",
+      "vancouver titans",
+      "houston outlaws",
+      "boston uprising",
+      "florida mayhem",
+      "vegas eternal",
+      "seoul infernal",
+      "chengdu hunters",
+      "atlanta reign",
+      "washington justice"
+    ],
+    "reject": [
+      "Toronto Ultra",
+      "Fnatic",
+      "Team Liquid",
+      "Toronto Raptors",
+      "Vancouver Canucks"
+    ]
   }
 }
