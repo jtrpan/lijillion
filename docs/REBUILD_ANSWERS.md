@@ -250,7 +250,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `cod-game` (HAND, 28 answers): Name a Call of Duty game
 - [ ] `zelda-game` (HAND, 28 answers): Name a Legend of Zelda game
 - [ ] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
-- [ ] `minecraft-mob` (LIST MINECRAFT_MOBS, 137 answers): Name a Minecraft mob
+- [x] `minecraft-mob` (LIST MINECRAFT_MOBS, 137 answers): Name a Minecraft mob
 - [x] `halo-game` (LIST HALO_GAMES, 21 answers): Name a released Halo video game
 - [x] `assassins-creed-game` (LIST ASSASSINS_CREED_GAMES, 34 answers): Name an Assassin's Creed video game
 - [x] `elder-scrolls-game` (LIST ELDER_SCROLLS_GAMES, 22 answers): Name an Elder Scrolls video game
