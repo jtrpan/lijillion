@@ -1,12 +1,16 @@
 // Hearthstone Battlegrounds from HearthstoneJSON (api.hearthstonejson.com: every card, from the game files). One request.
-// Minions: everything that has been in the Battlegrounds pool (it has a tavern tier). Familiarity: in today's pool at
-// tier 1-3 → Wrister (you see them every game), today's pool at tier 4-7 → Snipe, removed minions → Bar Down
-// (minus one-word common-word names like the "Snake" token, so a random word can't score).
+// Minions: everything that has been in the Battlegrounds pool (it has a tavern tier), ranked by how much players have
+// seen it: months in the pool (bg-pool-months.json, from every month's game build: node scripts/bg-pool-history.mjs)
+// × how often it's played today relative to its tribe (Firestone's public play counts; a retired minion counts as
+// average). Tokens and Timewarped cards that were never in the pool go last. Krillion's tier sizes cut the order.
 // Heroes: in order of release (card id), so the 2019 originals are the most familiar.
+import { readFileSync } from "node:fs";
 import { get, isCommonWord, key } from "../lib.mjs";
 
 const URL = "https://api.hearthstonejson.com/v1/latest/enUS/cards.json";
 const SOURCE = "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json)";
+const PLAYS = "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/all-time/overview-from-hourly.gz.json"; // Firestone, all ranks
+const MONTHS = JSON.parse(readFileSync(`${import.meta.dirname}/bg-pool-months.json`, "utf8"));
 
 /**
  * "Sylvanas Windrunner" → Sylvanas, "Kel'Thuzad, the Inevitable" → Kel'Thuzad. Any card with that name is a right answer,
@@ -20,20 +24,20 @@ function shortNames(names, firstWord = true) {
 }
 
 const tribe = (race, label) => async () => {
-  const cards = (await get(URL)).filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId && (c.races ?? []).includes(race));
-  const best = new Map(); // one entry per name: today's pool beats old versions
-  for (const c of cards) {
-    if (/\[/.test(c.name)) continue; // "[BGTEMPLATE] VFX Dummy"
-    if (!c.isBattlegroundsPoolMinion && isCommonWord(c.name)) continue; // old tokens: "Snake", "Crab", "Beetle"
-    const tier = c.isBattlegroundsPoolMinion ? (c.techLevel <= 3 ? "schooler" : "rare") : "deep-cut";
-    const rank = ["schooler", "rare", "deep-cut"].indexOf(tier) * 10 + (c.techLevel ?? 9); // low tavern tiers are seen most
-    if (!best.has(c.name) || rank < best.get(c.name)[1]) best.set(c.name, [tier, rank]);
-  }
-  const tiers = { schooler: [], rare: [], "deep-cut": [] };
-  for (const [name, [t]] of [...best].sort((a, b) => a[1][1] - b[1][1])) tiers[t].push(name);
-  return { source: `${SOURCE}: ${best.size} ${label} that have been Battlegrounds minions`,
-    method: "Today's pool, tavern tier 1-3 → Wrister, 4-7 → Snipe; removed from the pool → Bar Down.", tiers,
-    aliases: shortNames([...best.keys()], false) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
+  const all = await get(URL), byId = new Map(all.map((c) => [c.id, c]));
+  const cards = all.filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId && (c.races ?? []).includes(race));
+  const plays = new Map();
+  for (const s of (await get(PLAYS)).cardStats) { const c = byId.get(s.cardId); if (c) plays.set(c.name, (plays.get(c.name) ?? 0) + s.totalPlayed); }
+  const inPool = new Set(cards.filter((c) => c.isBattlegroundsPoolMinion).map((c) => c.name));
+  const names = [...new Set(cards.map((c) => c.name))].filter((n) => !/\[/.test(n) && (inPool.has(n) || !isCommonWord(n))); // "[BGTEMPLATE]", old "Snake" tokens
+  const played = [...inPool].map((n) => plays.get(n) ?? 0).sort((a, b) => a - b), median = played[played.length >> 1] || 1;
+  // A minion added last month is still seen every game: count it as at least as old as the tribe's typical retired minion.
+  const gone = names.filter((n) => !inPool.has(n) && MONTHS.months[n]).map((n) => MONTHS.months[n]).sort((a, b) => a - b), typical = gone[gone.length >> 1] || 12;
+  const score = (n) => inPool.has(n) ? Math.max(MONTHS.months[n] ?? 0, typical) * (plays.get(n) ?? 0) / median : MONTHS.months[n] ?? 0;
+  const order = names.sort((a, b) => score(b) - score(a) || a.localeCompare(b));
+  return { source: `${SOURCE}: ${names.length} ${label} that have been Battlegrounds minions; ${MONTHS.source}; Firestone play counts (all ranks)`,
+    method: "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last.",
+    tiers: { schooler: order }, aliases: shortNames(order, false) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
 };
 
 export default {
