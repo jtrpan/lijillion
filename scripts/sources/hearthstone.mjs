@@ -41,6 +41,22 @@ const tribe = (race, label) => async () => {
 };
 
 export default {
+  async HSBG_MINION_TYPES() {
+    const cards = await get(URL);
+    const races = new Set();
+    for (const c of cards) if (c.type === "MINION" && c.techLevel && (c.isBattlegroundsPoolMinion || MONTHS.months[c.name]))
+      for (const race of c.races ?? []) races.add(race);
+    const label = { ABERRATION: "Aberration", ALL: "All", BEAST: "Beast", DEMON: "Demon", DRAGON: "Dragon",
+      ELEMENTAL: "Elemental", MECHANICAL: "Mech", MURLOC: "Murloc", NAGA: "Naga", PIRATE: "Pirate",
+      QUILBOAR: "Quilboar", UNDEAD: "Undead" };
+    const names = [...races].map((r) => label[r]).filter(Boolean).sort((a, b) => a.localeCompare(b));
+    const plural = { Aberration: "Aberrations", Beast: "Beasts", Demon: "Demons", Dragon: "Dragons", Elemental: "Elementals",
+      Mech: "Mechs", Murloc: "Murlocs", Naga: "Nagas", Pirate: "Pirates", Quilboar: "Quilboars" };
+    const aliases = Object.fromEntries(Object.entries(plural).filter(([name]) => names.includes(name)).map(([name, form]) => [form, name]));
+    return { source: `${SOURCE}: Battlegrounds minion race fields across every current and historical pool card (${MONTHS.source})`,
+      method: "Distinct HearthstoneJSON minion race names from current Battlegrounds pool minions and every historical Battlegrounds pool card.",
+      tiers: { "deep-cut": names }, aliases };
+  },
   async HSBG_HEROES() {
     const heroes = (await get(URL)).filter((c) => c.battlegroundsHero && c.type === "HERO").sort((a, b) => a.dbfId - b.dbfId);
     const names = [...new Set(heroes.map((c) => c.name))];

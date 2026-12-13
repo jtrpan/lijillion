@@ -1406,6 +1406,9 @@ export const PROMPTS: Prompt[] = [
     category: "Battlegrounds",
     prompt: "Name a minion type in Hearthstone Battlegrounds",
     hint: "Also called tribes.",
+    sources: ["HearthstoneJSON minion race fields across current and historical Battlegrounds pool cards"],
+    alsoValid: "HSBG_MINION_TYPES",
+    headByHand: true,
     answers: [
       { text: "Murloc", aliases: ["Murlocs"], tier: "plankton", points: 10,
         note: "Murloc. Mrrglglgl. Empty Netter." },
@@ -1419,6 +1422,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Naga", tier: "rare", points: 60 },
       { text: "Quilboar", tier: "one-in-a-krillion", points: 100,
         funFact: "Quilboar run on Blood Gems: a tiny spell that gives a minion +1/+1. A whole tribe built on a gem economy." },
+      { text: "All", tier: "rare", points: 60 },
       { text: "Aberration", aliases: ["Aberrations"], tier: "rare", points: 60,
         note: "New in September 2026 (patch 36.6.1)." },
     ],

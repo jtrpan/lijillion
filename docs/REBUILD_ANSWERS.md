@@ -39,7 +39,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `ai-term` (LIST AI_TERMS, 506 answers): Name an AI or machine learning term
 
 ### Battlegrounds
-- [ ] `hsbg-minion-type` (HAND, 11 answers): Name a minion type in Hearthstone Battlegrounds
+- [x] `hsbg-minion-type` (LIST HSBG_MINION_TYPES + hand tiers): Name a minion type in Hearthstone Battlegrounds
 - [x] `hsbg-hero` (LIST HSBG_HEROES, 125 answers): Name a Battlegrounds hero
 - [x] `hsbg-beast` (LIST HSBG_BEASTS, 164 answers): Name a Beast in Battlegrounds
 - [x] `hsbg-demon` (LIST HSBG_DEMONS, 118 answers): Name a Demon in Battlegrounds
