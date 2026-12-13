@@ -32,3 +32,7 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 - `apex-legend` (`APEX_LEGENDS`, 30 answers): Rebuilt from `apexlegends.wiki.gg` (`Template:Nav-Legends` + `Template:Nav-MobileLegends`); added Axle (Season 29), Fade, and Rhapsody (Mobile), keeping Forge as hand `one-in-a-krillion`.
 - `apex-map` (`APEX_MAPS`, 35 answers): Rebuilt from `apexlegends.wiki.gg` (`Category:Maps` + `Template:Nav mobileMaps`); added Pythas Block 0 and Marketplace (`Market`), keeping Winter Express as hand `one-in-a-krillion`.
 - `apex-gun` (`APEX_GUNS`, 32 answers): Rebuilt from `apexlegends.wiki.gg` (`Weapon` + `Template:Nav-Weapons`); includes all 31 class weapons plus EPG-1 Launcher (`EPG`, `EPG-1`) and `Devo` alias.
+
+## Gemini (gemini/answers)
+- **Apex Legends** (`apex-legend`, `apex-map`, `apex-gun`): rebuilt in `scripts/sources/apex.mjs` from `apexlegends.wiki.gg` (`Category:Legends`, `Category:Maps`, `Category:Weapons`). Added Axle, Fade, Rhapsody, Pythas Block 0, EPG-1 Launcher (`EPG-1`, `EPG`).
+- **Asian Food** (`dim-sum`, `vietnamese-food`, `thai-food`): rebuilt in `scripts/sources/food.mjs` from Wikipedia's `List of dim sum dishes` (62), `List of Vietnamese dishes` (184), and `List of Thai dishes` (332), parsing wikitables cleanly for both local and English names/aliases, with `headByHand: true`.
