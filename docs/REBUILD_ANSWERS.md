@@ -230,7 +230,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `destiny-dungeon` (HAND, 11 answers): Name a Destiny 2 dungeon
 
 ### Food
-- [ ] `wendys-menu` (HAND, 38 answers): Name something Wendy's sells (or sold)
+- [x] `wendys-menu` (HAND, 38 answers): Name something Wendy's sells (or sold)
 - [ ] `burger-chain` (HAND, 37 answers): Name a burger chain
 - [ ] `bbq-meat` (HAND, 26 answers): Name a BBQ meat or cut
 - [ ] `frosty-flavour` (HAND, 17 answers): Name a Frosty flavour
