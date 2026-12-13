@@ -1,0 +1,38 @@
+{
+ "name": "VALORANT_MAPS",
+ "source": "https://valorant-api.com/v1/maps: all named maps except Range, Basic Training, and Skirmish",
+ "retrieved": "2026-12-13",
+ "method": "Complete names from the game data endpoint; existing hand answers tier the famous head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://valorant-api.com/v1/maps"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Abyss",
+   "Ascent",
+   "Bind",
+   "Breeze",
+   "Corrode",
+   "District",
+   "Drift",
+   "Fracture",
+   "Gauntlet",
+   "Glitch",
+   "Haven",
+   "Icebox",
+   "Kasbah",
+   "Lotus",
+   "Pearl",
+   "Piazza",
+   "Skirmish A",
+   "Skirmish B",
+   "Skirmish C",
+   "Skirmish D",
+   "Skirmish E",
+   "Split",
+   "Summit",
+   "Sunset"
+  ]
+ },
+ "aliases": {}
+}

@@ -164,10 +164,10 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `social-app` (LIST SOCIAL_APPS, all Wikidata class matches): Name a social media app
 
 ### Valorant
-- [ ] `valorant-agent` (HAND, 33 answers): Name a Valorant agent
-- [ ] `valorant-map` (HAND, 18 answers): Name a Valorant map
-- [ ] `valorant-gun` (HAND, 20 answers): Name a Valorant gun
-- [ ] `valorant-ult` (HAND, 30 answers): Name a Valorant agent's ultimate
+- [x] `valorant-agent` (LIST VALORANT_AGENTS + hand tiers): Name a Valorant agent
+- [x] `valorant-map` (LIST VALORANT_MAPS + hand tiers): Name a Valorant map
+- [x] `valorant-gun` (LIST VALORANT_GUNS + hand tiers): Name a Valorant gun
+- [x] `valorant-ult` (LIST VALORANT_ULTIMATES + hand tiers): Name a Valorant agent's ultimate
 - [ ] `valorant-agent-country` (HAND, 22 answers): Name a country a Valorant agent is from
 
 ## Lane: gemini (117 prompts)
