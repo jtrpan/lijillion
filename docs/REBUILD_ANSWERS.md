@@ -323,9 +323,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Smash Bros
 - [x] `smash-fighter` (HAND, 90 answers): Name a Smash Ultimate fighter
-- [ ] `smash-item` (HAND, 87 answers): Name a Smash Ultimate item
-- [ ] `smash-assist-trophy` (HAND, 59 answers): Name a Smash Ultimate Assist Trophy
-- [ ] `smash-pokeball` (HAND, 55 answers): Name a Pokémon that pops out of a Poké Ball in Smash Ultimate
+- [x] `smash-item` (HAND, 87 answers): Name a Smash Ultimate item
+- [x] `smash-assist-trophy` (HAND, 59 answers): Name a Smash Ultimate Assist Trophy
+- [x] `smash-pokeball` (HAND, 55 answers): Name a Pokémon that pops out of a Poké Ball in Smash Ultimate
 
 ## Lane: open (74 still to do)
 
