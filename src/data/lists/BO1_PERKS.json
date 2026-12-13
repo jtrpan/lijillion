@@ -1,0 +1,31 @@
+{
+ "name": "BO1_PERKS",
+ "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops Tier 1 Perks, Category:Call of Duty: Black Ops Tier 2 Perks, Category:Call of Duty: Black Ops Tier 3 Perks",
+ "retrieved": "2026-12-13",
+ "method": "Every Black Ops 1 multiplayer perk: every page in those categories (15). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+Tier+1+Perks&cmlimit=500&cmnamespace=0",
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+Tier+2+Perks&cmlimit=500&cmnamespace=0",
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+Tier+3+Perks&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Flak Jacket",
+   "Ghost",
+   "Hacker",
+   "Hardened",
+   "Hardline",
+   "Lightweight",
+   "Marathon",
+   "Ninja",
+   "Scavenger",
+   "Scout",
+   "Second Chance",
+   "Sleight of Hand",
+   "Steady Aim",
+   "Tactical Mask",
+   "Warlord"
+  ]
+ },
+ "aliases": {}
+}

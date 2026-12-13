@@ -1,0 +1,40 @@
+{
+ "name": "BO1_MAPS",
+ "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops Multiplayer Maps",
+ "retrieved": "2026-12-13",
+ "method": "Every Black Ops 1 multiplayer map: every page in those categories (26). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+Multiplayer+Maps&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Array",
+   "Berlin Wall",
+   "Convoy",
+   "Cracked",
+   "Crisis",
+   "Discovery",
+   "Drive-In",
+   "Firing Range",
+   "Grid",
+   "Hangar 18",
+   "Hanoi",
+   "Havana",
+   "Hazard",
+   "Hotel",
+   "Jungle",
+   "Kowloon",
+   "Launch",
+   "Nuketown",
+   "Radiation",
+   "Silo",
+   "Stadium",
+   "Stockpile",
+   "Summit",
+   "Villa",
+   "WMD",
+   "Zoo"
+  ]
+ },
+ "aliases": {}
+}

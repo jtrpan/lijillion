@@ -1,0 +1,29 @@
+{
+ "name": "BO1_KILLSTREAKS",
+ "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops Killstreaks",
+ "retrieved": "2026-12-13",
+ "method": "Every Black Ops 1 killstreak: every page in those categories (15). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+Killstreaks&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Attack Dogs",
+   "Attack Helicopter",
+   "Care Package",
+   "Chopper Gunner",
+   "Counter-Spy Plane",
+   "Gunship",
+   "Mortar Team",
+   "Napalm Strike",
+   "RC-XD",
+   "Rolling Thunder",
+   "SAM Turret",
+   "SR-71 Blackbird",
+   "Sentry Gun",
+   "Spy Plane",
+   "Valkyrie Rockets"
+  ]
+ },
+ "aliases": {}
+}

@@ -1,0 +1,36 @@
+{
+ "name": "BO2_SCORESTREAKS",
+ "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops II Scorestreaks",
+ "retrieved": "2026-12-13",
+ "method": "Every Black Ops 2 scorestreak: every page in those categories (22). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Scorestreaks&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "A.G.R.",
+   "Attack Dogs",
+   "Care Package",
+   "Counter-UAV",
+   "Death Machine",
+   "EMP",
+   "Escort Drone",
+   "Guardian",
+   "Hellstorm Missile",
+   "Hunter Killer Drone",
+   "Lightning Strike",
+   "Lodestar",
+   "MQ-27 Dragonfire",
+   "Orbital VSAT",
+   "RC-XD",
+   "Sentry Gun",
+   "Stealth Chopper",
+   "Swarm",
+   "UAV Recon",
+   "VTOL Warship",
+   "War Machine",
+   "Warthog"
+  ]
+ },
+ "aliases": {}
+}

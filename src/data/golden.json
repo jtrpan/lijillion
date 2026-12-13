@@ -322,16 +322,16 @@
       "Diner",
       "Green Run",
       "Ascention",
-      "Kino der Totten"
+      "Kino der Totten",
+      "Blood of the Dead",
+      "Classified",
+      "Der Eisendrache",
+      "Die Maschine",
+      "Shadows of Evil",
+      "Tag der Toten",
+      "The Giant"
     ],
     "reject": [
-      "Shadows of Evil",
-      "The Giant",
-      "Der Eisendrache",
-      "Classified",
-      "Blood of the Dead",
-      "Tag der Toten",
-      "Die Maschine",
       "Zombies in Spaceland",
       "The Final Reich",
       "Zombies",
@@ -386,13 +386,13 @@
       "Dragonov",
       "Stakout",
       "MP40",
-      "Kar98k"
+      "Kar98k",
+      "Death Machine",
+      "Grim Reaper"
     ],
     "reject": [
       "Ray Gun",
       "Thundergun",
-      "Death Machine",
-      "Grim Reaper",
       "MSMC",
       "DSR 50",
       "ACR",
@@ -580,7 +580,8 @@
       "QBB LSW",
       "Executioner",
       "Excutioner",
-      "Peacekeepr"
+      "Peacekeepr",
+      "Death Machine"
     ],
     "reject": [
       "Kuda",
@@ -592,7 +593,6 @@
       "Commando",
       "Thundergun",
       "Ray Gun Mark II",
-      "Death Machine",
       "Type 26",
       "M28",
       "DSR 51",
@@ -3270,19 +3270,19 @@
       "Baby Gun",
       "31-79 JGb215",
       "Wunderwafe",
-      "Sliquifer"
+      "Sliquifer",
+      "Apothicon Servant",
+      "Galvaknuckles",
+      "Kraken",
+      "KT-4",
+      "Li'l Arnie",
+      "Ragnarok DG-4",
+      "Wrath of the Ancients"
     ],
     "reject": [
-      "Apothicon Servant",
-      "Wrath of the Ancients",
-      "KT-4",
-      "Ragnarok DG-4",
-      "Li'l Arnie",
-      "Kraken",
       "D.I.E. Machine",
       "Mustang & Sally",
       "Bowie Knife",
-      "Galvaknuckles",
       "Death Machine",
       "Juggernog",
       "Staff",
@@ -3357,14 +3357,14 @@
       "Vulture Aid",
       "Jugernog",
       "Deadshot Daquiri",
-      "Electric Chery"
+      "Electric Chery",
+      "Bandolier Bandit",
+      "Dying Wish",
+      "Elemental Pop",
+      "Victorious Tortoise",
+      "Widow's Wine"
     ],
     "reject": [
-      "Widow's Wine",
-      "Elemental Pop",
-      "Bandolier Bandit",
-      "Victorious Tortoise",
-      "Dying Wish",
       "Pack-a-Punch",
       "Max Ammo",
       "Insta-Kill",
