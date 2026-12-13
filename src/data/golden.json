@@ -7826,5 +7826,41 @@
       "Leela",
       "Tau Ceti"
     ]
+  },
+  "world-series-mvp": {
+    "accept": [
+      "derek jeter",
+      "jeter",
+      "big papi",
+      "reggie jackson",
+      "mr october",
+      "paul molitor",
+      "molitor",
+      "pat borders",
+      "borders",
+      "george springer",
+      "yamamoto",
+      "bumgarner",
+      "madbum",
+      "mariano rivera",
+      "randy johnson",
+      "koufax",
+      "freddie freeman",
+      "seager",
+      "pete rose",
+      "don larsen",
+      "bobby richardson",
+      "strasburg",
+      "william contreras"
+    ],
+    "reject": [
+      "Joe Carter",
+      "Vladimir Guerrero Jr.",
+      "Shohei Ohtani",
+      "Babe Ruth",
+      "Bo Bichette",
+      "Roberto Alomar",
+      "Jose Bautista"
+    ]
   }
 }
