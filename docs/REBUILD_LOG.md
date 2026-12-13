@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **TFT — `tft-bf-sword-item`:** CommunityDragon provides the current item recipes (the prompt's source covers Sets 16 and 17), but the prompt also allows historical full items from any set, including retired recipes such as Guardian Angel, Zeke's Herald, and Sword of the Divine. No complete source covering every historical set's item recipes was available through the configured sources; the prompt remains open and unchanged.
+
 - **TFT — `tft-set` / `TFT_SETS`:** Rebuilt from the League of Legends Wiki's set navigation template, which includes every numbered set and named mid-set expansion through Set 19. It returned 26 names, and every sourced name passed live prompt judging. `npm test` passes (17/17).
 
 - **Streamers — `offlinetv-member`:** The OfflineTV Wiki's current and former member categories are incomplete (they omit documented members and staff), and Wikipedia's member list does not catalog all historical staff. Because the prompt explicitly counts staff and says “ever,” no complete roster source is available; the hand answers remain unchanged and open.
