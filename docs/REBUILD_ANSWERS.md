@@ -73,18 +73,18 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### League of Legends
 - [ ] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
-- [ ] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
-- [ ] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
+- [x] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
+- [x] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
 - [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
 - [ ] `lol-summoner-spell` (HAND, 22 answers): Name a League summoner spell
 - [ ] `lol-keystone` (HAND, 21 answers): Name a keystone rune in League
 - [ ] `lol-epic-monster` (HAND, 12 answers): Name an epic monster on Summoner's Rift
-- [ ] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin
-- [ ] `lol-marksman` (LIST LEAGUE_MARKSMEN, 33 answers): Name a League marksman (ADC)
-- [ ] `lol-tank` (LIST LEAGUE_TANKS, 46 answers): Name a League tank
-- [ ] `lol-support` (LIST LEAGUE_SUPPORTS, 43 answers): Name a League support champion
-- [ ] `lol-mage` (LIST LEAGUE_MAGES, 75 answers): Name a League mage
-- [ ] `lol-fighter` (LIST LEAGUE_FIGHTERS, 60 answers): Name a League fighter (bruiser)
+- [x] `lol-assassin` (LIST LEAGUE_ASSASSINS, 46 answers): Name a League assassin
+- [x] `lol-marksman` (LIST LEAGUE_MARKSMEN, 33 answers): Name a League marksman (ADC)
+- [x] `lol-tank` (LIST LEAGUE_TANKS, 46 answers): Name a League tank
+- [x] `lol-support` (LIST LEAGUE_SUPPORTS, 43 answers): Name a League support champion
+- [x] `lol-mage` (LIST LEAGUE_MAGES, 75 answers): Name a League mage
+- [x] `lol-fighter` (LIST LEAGUE_FIGHTERS, 60 answers): Name a League fighter (bruiser)
 - [ ] `lol-no-mana` (HAND, 28 answers): Name a League champion who doesn't use mana
 - [ ] `lol-game-mode` (HAND, 40 answers): Name a League of Legends game mode
 - [ ] `worlds-anthem` (HAND, 13 answers): Name a League Worlds anthem

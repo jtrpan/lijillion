@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_CHAMPIONS",
  "source": "Riot Data Dragon v16.24.1: 173 champions",
- "retrieved": "2026-12-12",
+ "retrieved": "2026-12-13",
  "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -126,8 +126,8 @@
    "Karthus",
    "Pyke",
    "Urgot",
-   "Qiyana",
    "Dr. Mundo",
+   "Qiyana",
    "Smolder",
    "Kha'Zix",
    "Yorick",
