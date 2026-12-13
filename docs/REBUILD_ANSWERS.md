@@ -69,7 +69,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Hearthstone
 - [x] `hearthstone-class` (LIST HS_CLASSES + hand tiers): Name a Hearthstone class
-- [x] `hearthstone-set` (LIST HEARTHSTONE_SETS, 42 sourced names): Name a Hearthstone expansion or adventure
+- [x] `hearthstone-set` (LIST HEARTHSTONE_SETS + hand tiers, 42 sourced names): Name a Hearthstone expansion or adventure
 - [x] `hs-classic-legendary` (LIST HS_CLASSIC_LEGENDARIES + hand tiers): Name a legendary from Hearthstone's Classic set
 - [x] `hs-legendary` (LIST HS_LEGENDARIES, 884 answers): Name a Hearthstone legendary minion
 

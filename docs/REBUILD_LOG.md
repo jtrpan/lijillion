@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **Hearthstone — `hearthstone-set` / `HEARTHSTONE_SETS`:** Rebuilt from hearthstone.wiki.gg's complete `Category:Expansions` plus historical adventure headings in Wikipedia's expansion list. The fetch returned 42 names and 23 aliases; all source names and aliases passed live prompt judging. Existing hand tiers continue to rank the head. `npm test` passes (17/17).
+
 - **Cybersecurity — `famous-hack`:** The prompt's “famous” qualifier has no closed, complete dataset, and cyber-incident catalogs do not provide a complete universe of famous attacks. No list was inferred from memory; the hand answers remain unchanged and open.
 
 - **LoL Esports — `worlds-multi-champ`:** Leaguepedia Cargo `TournamentResults` identifies 16 World Championship winners, but its `TournamentPlayers` data only returned winning rosters for 2011–2016; later Worlds champion rosters are absent. That is not a complete source for multi-time winners, so the prompt and hand answers remain unchanged and open.
