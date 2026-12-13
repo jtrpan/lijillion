@@ -55,7 +55,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
 
 ### Caedrel
-- [ ] `caedrel-team` (HAND, 15 answers): Name a team Caedrel played for
+- [x] `caedrel-team` (LIST CAEDREL_TEAMS, plus hand-ranked answers): Name a team Caedrel played for
 
 ### Code
 - [ ] `programming-language` (LIST PROGRAMMING_LANGUAGES, 664 answers): Name a programming language

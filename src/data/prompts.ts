@@ -5444,7 +5444,9 @@ export const PROMPTS: Prompt[] = [
     category: "Caedrel",
     prompt: "Name a team Caedrel played for",
     hint: "As a player, any league.",
-    sources: ["Leaguepedia Cargo: TournamentPlayers + ScoreboardPlayers for Link=Caedrel (Marc Robert Lamont); showmatch-only teams excluded"],
+    sources: ["Leaguepedia Cargo: all TournamentPlayers + ScoreboardPlayers team rows for Link=Caedrel (Marc Robert Lamont)"],
+    alsoValid: "CAEDREL_TEAMS",
+    headByHand: true,
     answers: [
       { text: "Excel Esports", aliases: ["Excel", "XL"], tier: "plankton", points: 10,
         note: "Excel. His LEC jungle days, 75 games. Empty netter." },

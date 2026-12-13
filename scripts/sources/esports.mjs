@@ -97,6 +97,17 @@ async function lckTeams() {
 }
 
 export default {
+  async CAEDREL_TEAMS() {
+    // Leaguepedia's player game and tournament roster records, keyed to Caedrel's player link.
+    const scores = new Map();
+    for (const [table, weight] of [["ScoreboardPlayers", 1], ["TournamentPlayers", 1]]) {
+      const rows = await cargo({ tables: table, fields: "Team, COUNT(*)=N", where: 'Link="Caedrel"', group_by: "Team" });
+      for (const r of rows) scores.set(r.Team, (scores.get(r.Team) ?? 0) + Number(r.N) * weight);
+    }
+    const entries = [...scores].map(([name, score]) => ({ name, score }));
+    return { source: `Leaguepedia Cargo: ${entries.length} teams from Caedrel's ScoreboardPlayers and TournamentPlayers records`,
+      ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.2, rare: 0.55 } }) };
+  },
   LCK_TEAMS: lckTeams,
   T1_TOP: rosterList(TEAMS.T1, "Top", { schooler: 0.3, rare: 0.6 }),
   T1_JUNGLE: rosterList(TEAMS.T1, "Jungle", { schooler: 0.3, rare: 0.6 }),
