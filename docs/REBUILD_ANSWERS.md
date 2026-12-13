@@ -467,7 +467,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### Swimming
 - [x] `swim-event` (LIST SWIM_EVENTS, 37 answers): Name an Olympic swimming event
 - [x] `famous-swimmer` (LIST SWIMMERS, 7774 answers): Name a competitive swimmer
-- [ ] `swim-stroke` (HAND, 31 answers): Name a swimming stroke
+- [x] `swim-stroke` (HAND, 31 answers): Name a swimming stroke
 
 ### aespa
 - [x] `aespa-song` (LIST AESPA_SONGS, 91 answers): Name an aespa song
