@@ -139,7 +139,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `offlinetv-member` (HAND, 20 answers): Name an OfflineTV member, ever
 
 ### TFT
-- [ ] `tft-set` (HAND, 26 answers): Name a Teamfight Tactics set
+- [x] `tft-set` (HAND, 26 answers): Name a Teamfight Tactics set
 - [ ] `tft-bf-sword-item` (HAND, 11 answers): Name a TFT item made with a B.F. Sword
 
 ### TV
