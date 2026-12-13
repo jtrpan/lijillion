@@ -8597,5 +8597,48 @@
       "Bastion",
       "Jetpack Cat"
     ]
+  },
+  "game-rank": {
+    "accept": [
+      "gold",
+      "diamond",
+      "silver",
+      "top 500",
+      "bronze",
+      "plat",
+      "platinum",
+      "iron",
+      "challenger",
+      "grandmaster",
+      "master",
+      "emerald",
+      "radiant",
+      "immortal",
+      "champion",
+      "ascendant",
+      "apex predator",
+      "predator",
+      "rookie",
+      "initiate",
+      "seeker",
+      "acolyte",
+      "sentinel",
+      "mystic",
+      "ritualist",
+      "emissary",
+      "oracle",
+      "phantom",
+      "eternus",
+      "copper"
+    ],
+    "reject": [
+      "Unranked",
+      "Wood",
+      "Elite",
+      "Legend",
+      "Supersonic Legend",
+      "Ruby",
+      "Global Elite"
+    ]
   }
 }
