@@ -252,7 +252,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
 - [ ] `minecraft-mob` (LIST MINECRAFT_MOBS, 137 answers): Name a Minecraft mob
 - [ ] `halo-game` (HAND, 17 answers): Name a Halo game
-- [ ] `assassins-creed-game` (HAND, 25 answers): Name an Assassin's Creed game
+- [x] `assassins-creed-game` (HAND, 25 answers): Name an Assassin's Creed game
 - [x] `elder-scrolls-game` (LIST ELDER_SCROLLS_GAMES, 22 answers): Name an Elder Scrolls video game
 - [x] `chess-opening` (LIST CHESS_OPENINGS, 2137 answers): Name a chess opening
 - [ ] `game-rank` (HAND, 28 answers): Name a ranked tier in a game the boys play
