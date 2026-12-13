@@ -7721,5 +7721,26 @@
       "Nico Hulkenberg",
       "Oliver Bearman"
     ]
+  },
+  "f1-sprint-winner": {
+    "accept": [
+      "verstappen",
+      "norris",
+      "hamilton",
+      "russell",
+      "piastri",
+      "bottas",
+      "antonelli",
+      "perez",
+      "checo"
+    ],
+    "reject": [
+      "Charles Leclerc",
+      "Carlos Sainz",
+      "Fernando Alonso",
+      "Lance Stroll",
+      "Pierre Gasly",
+      "Isack Hadjar"
+    ]
   }
 }

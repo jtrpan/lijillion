@@ -17036,6 +17036,37 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "f1-sprint-winner",
+    category: "F1",
+    prompt: "Name an F1 sprint winner",
+    hint: "The Saturday sprint races, 2021 to 2026.",
+    rules: "Every driver who won an F1 sprint, 2021 through 2026 (Jolpica sprint results): 8 drivers.",
+    sources: ["Jolpica F1 API: sprint results, 2021-2026","Wikipedia: 2025 Chinese Grand Prix; 2023 Azerbaijan Grand Prix"],
+    answers: [
+      { text: "Max Verstappen", aliases: ["Verstappen", "Max"], tier: "plankton", points: 10,
+        note: "14 of them, including the first ever (Silverstone 2021)." },
+      { text: "Lando Norris", aliases: ["Norris", "Lando"], tier: "plankton", points: 10 },
+      { text: "Lewis Hamilton", aliases: ["Hamilton"], tier: "too-clever", points: 15,
+        note: "China 2025: Ferrari's first sprint win. Next day he got disqualified from the Grand Prix for skid wear. Spin-o-rama." },
+      { text: "George Russell", aliases: ["Russell"], tier: "schooler", points: 30 },
+      { text: "Oscar Piastri", aliases: ["Piastri"], tier: "schooler", points: 30,
+        note: "Three, all in Qatar: 2023, 2024 and 2025." },
+      { text: "Valtteri Bottas", aliases: ["Bottas"], tier: "rare", points: 60,
+        note: "Monza and Brazil, 2021." },
+      { text: "Andrea Kimi Antonelli", aliases: ["Antonelli", "Kimi Antonelli"], tier: "deep-cut", points: 85,
+        note: "Silverstone 2026." },
+      { text: "Sergio Pérez", aliases: ["Perez", "Pérez", "Checo", "Sergio Perez"], tier: "one-in-a-krillion", points: 100,
+        funFact: "His only one: Baku 2023, the first weekend with the new \"sprint shootout\" qualifying." },
+      { text: "Charles Leclerc", aliases: ["Leclerc"], tier: "miss", points: 0,
+        note: "Never won a sprint. Off the post." },
+      { text: "Carlos Sainz", aliases: ["Sainz"], tier: "miss", points: 0,
+        note: "Never won a sprint. Off the post." },
+      { text: "Fernando Alonso", aliases: ["Alonso"], tier: "miss", points: 0,
+        note: "Never won a sprint. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.
