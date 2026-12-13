@@ -1142,7 +1142,10 @@ export const PROMPTS: Prompt[] = [
     listAliases: {"Storm":"Erik Brannstrom","Brannstorm":"Erik Brannstrom","Kasty":"Mark Kastelic","Soggy":"Mads Sogaard","DCat":"Alex DeBrincat","Hamburglar":"Andrew Hammond", "Norris": "Josh Norris", "Alfie": "Daniel Alfredsson", "EK65": "Erik Karlsson", "EK": "Erik Karlsson" },
     answers: [
       { text: "Brady Tkachuk", aliases: ["Tkachuk", "Brady"], tier: "plankton", points: 10 },
-      { text: "Tim Stützle", aliases: ["Stutzle", "Stuetzle", "Stutz"], tier: "plankton", points: 10 },
+      { text: "Tim Stützle", aliases: ["Stutzle", "Stuetzle", "Stutz"], tier: "plankton", points: 10,
+        note: "Nov 2023, his OT winner. You: \"i yelled aloud enough that my sister came down stairs to make sure everything was ok\". Empty netter." },
+      { text: "Josh Norris", aliases: ["Norris"], tier: "rare", points: 60,
+        note: "Alex, 2023: \"Matt explaining how Norris still isn't our best goal scorer ... and why he still shouldn't be on the powerplay\"." },
       { text: "Daniel Alfredsson", aliases: ["Alfredsson", "Alfie"], tier: "too-clever", points: 15,
         note: "Alfie. The legend. Also everyone's 'deep' answer. Spin-o-rama." },
       { text: "Thomas Chabot", aliases: ["Chabot", "Chabby"], tier: "schooler", points: 30 },
@@ -1184,6 +1187,8 @@ export const PROMPTS: Prompt[] = [
     sources: ["every Blue Jay ever, from Wikipedia's all-time roster"],
     alsoValid: "BLUE_JAYS_PLAYERS",
     answers: [
+      { text: "Danny Jansen", aliases: ["Jansen"], tier: "rare", points: 60,
+        note: "Alex, 2023, when you wanted him traded: \"Only a fake jays fan (Matt) would say such a thing\"." },
       { text: "Vladimir Guerrero Jr.", aliases: ["Vlad", "Vladdy", "Vlad Jr", "Guerrero", "Vladimir Guerrero"], tier: "plankton", points: 10 },
       { text: "Bo Bichette", aliases: ["Bichette", "Bo"], tier: "plankton", points: 10 },
       { text: "José Bautista", aliases: ["Bautista", "Joey Bats"], tier: "too-clever", points: 15,
@@ -9656,6 +9661,7 @@ export const PROMPTS: Prompt[] = [
     alsoValid: "NBA_PLAYERS",
     listAliases: {"Giannis":"Giannis Antetokounmpo","Greek Freak":"Giannis Antetokounmpo", "Luka": "Luka Dončić", "The Beard": "James Harden", "Harden": "James Harden", "The Logo": "Jerry West", "The Doctor": "Julius Erving", "the Joker": "Nikola Joki\u0107", "The Truth": "Paul Pierce", "The Admiral": "David Robinson", "Lin": "Jeremy Lin", "The Glove": "Gary Payton", "Noah": "Joakim Noah", "Marion": "Shawn Marion", "Mourning": "Alonzo Mourning", "Towns": "Karl-Anthony Towns", "Worthy": "James Worthy", "Parish": "Robert Parish", "The Unicorn": "Kristaps Porzi\u0146\u0123is", "Cousins": "DeMarcus Cousins", "Roy": "Brandon Roy", "Brand": "Elton Brand", "Prince": "Tayshaun Prince" },
     answers: [
+      { text: "Brandon Miller", tier: "deep-cut", points: 85, note: "You, 2023 draft night: \"brandon miller is the goat\". Bar down." },
       { text: "Tacko Fall", tier: "deep-cut", points: 85 },
       { text: "Michael Jordan", aliases: ["MJ", "Jordan"], tier: "plankton", points: 10 },
       { text: "LeBron James", aliases: ["LeBron", "Lebron"], tier: "plankton", points: 10 },
