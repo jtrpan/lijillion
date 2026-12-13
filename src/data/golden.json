@@ -8105,5 +8105,52 @@
       "Oilers",
       "Bruins"
     ]
+  },
+  "f1-grand-prix": {
+    "accept": [
+      "monaco",
+      "monaco grand prix",
+      "british gp",
+      "canadian grand prix",
+      "canada",
+      "70th anniversary",
+      "italian gp",
+      "spa",
+      "japan",
+      "abu dhabi",
+      "vegas",
+      "miami gp",
+      "singapore",
+      "australia",
+      "united states grand prix",
+      "cota",
+      "dutch",
+      "bahrain",
+      "baku",
+      "mexico city",
+      "mexican gp",
+      "sao paulo",
+      "brazil",
+      "qatar",
+      "saudi",
+      "imola",
+      "styrian",
+      "portugal",
+      "turkey",
+      "tuscan",
+      "sakhir",
+      "barcelona",
+      "eifel",
+      "eifel grand prix"
+    ],
+    "reject": [
+      "Malaysian Grand Prix",
+      "Madrid",
+      "Silverstone",
+      "Korean Grand Prix",
+      "Indian Grand Prix",
+      "European Grand Prix",
+      "Daytona 500"
+    ]
   }
 }
