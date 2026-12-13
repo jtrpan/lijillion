@@ -106,7 +106,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `geng-player` (LIST GENG_PLAYERS, 75 answers): Name a Gen.G League player, ever
 - [x] `worlds-finals-mvp` (LIST LEAGUE_WORLDS_FINALS_MVP + hand tiers): Name a Worlds Finals MVP
 - [ ] `worlds-multi-champ` (HAND, 11 answers): Name a player who won Worlds 2+ times
-- [x] `beat-t1-worlds` (HAND, 23 answers): Name a team that beat T1 in a Worlds game
+- [x] `beat-t1-worlds` (LIST LEAGUE_TEAMS_BEATING_T1_WORLDS + hand tiers): Name a team that beat T1 in a Worlds game
 - [ ] `worlds-final-city` (HAND, 13 answers): Name a city that hosted a Worlds final
 - [ ] `worlds-final-loser` (HAND, 14 answers): Name a team that LOST a Worlds final
 - [ ] `faker-worlds-champ` (HAND, 37 answers): Name a champion Faker played at Worlds

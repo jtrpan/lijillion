@@ -5318,7 +5318,9 @@ export const PROMPTS: Prompt[] = [
     category: "LoL Esports",
     prompt: "Name a team that beat T1 in a Worlds game",
     hint: "Any single game counts, 2013 to 2026. SKT counts as T1.",
-    sources: ["Leaguepedia Cargo: ScoreboardGames at every Worlds (incl. Play-In) where T1/SKT lost, 2013-2026"],
+    alsoValid: "LEAGUE_TEAMS_BEATING_T1_WORLDS",
+    headByHand: true,
+    sources: ["Leaguepedia Cargo ScoreboardGames: every Worlds event game where T1/SKT was the losing team"],
     answers: [
       { text: "DRX", aliases: ["Kingzone DragonX"], tier: "plankton", points: 10,
         note: "DRX. 2022 final. Deft. Still hurts. Empty netter." },

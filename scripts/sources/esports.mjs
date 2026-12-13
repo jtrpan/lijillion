@@ -121,6 +121,18 @@ export default {
       method: "Fetched all first-place TournamentResults attached to World Championship pages, then excluded qualifiers, regional finals, play-ins, and main-event subpages by their source page titles.",
       tiers: { "deep-cut": names.sort() }, aliases };
   },
+  async LEAGUE_TEAMS_BEATING_T1_WORLDS() {
+    const rows = await cargo({ tables: "ScoreboardGames", fields: "LossTeam,OverviewPage",
+      where: 'OverviewPage LIKE "%World Championship%" AND LossTeam IN (\'T1\',\'SK Telecom T1\')' });
+    const raw = [...new Set(rows.map((r) => r.LossTeam))];
+    const quoted = raw.map(q).join(",");
+    const games = await cargo({ tables: "ScoreboardGames", fields: "WinTeam,COUNT(*)=N",
+      where: `OverviewPage LIKE "%World Championship%" AND LossTeam IN (${quoted})`, group_by: "WinTeam" });
+    const entries = games.map((r) => ({ name: r.WinTeam, score: Number(r.N) }));
+    return { source: `Leaguepedia Cargo ScoreboardGames: all World Championship games where T1/SK Telecom T1 was the losing team (${entries.length} opponents)`,
+      method: "Queried every scoreboard game whose OverviewPage is a World Championship event and whose LossTeam is T1 or its former name SK Telecom T1; opponents are the corresponding WinTeam values, ranked by games won.",
+      ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
+  },
   async CAEDREL_TEAMS() {
     // Leaguepedia's player game and tournament roster records, keyed to Caedrel's player link.
     const scores = new Map();
