@@ -7156,5 +7156,25 @@
       "Josh Allen",
       "Lamar Jackson"
     ]
+  },
+  "olympic-hockey-gold": {
+    "accept": [
+      "canada",
+      "usa",
+      "ussr",
+      "sweden",
+      "finland",
+      "czech republic",
+      "unified team",
+      "russia",
+      "great britain",
+      "england"
+    ],
+    "reject": [
+      "Germany",
+      "Slovakia",
+      "Switzerland",
+      "Latvia"
+    ]
   }
 }

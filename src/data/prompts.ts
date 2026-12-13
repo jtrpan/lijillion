@@ -15701,6 +15701,36 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "olympic-hockey-gold",
+    category: "NHL",
+    prompt: "Name a country that won Olympic men's hockey gold",
+    hint: "Any Olympics, 1920 to 2026.",
+    rules: "Every men's gold medallist on Wikipedia's Ice hockey at the Olympic Games results table, 1920-2026.",
+    sources: ["Wikipedia: Ice hockey at the Olympic Games (men's results, through 2026); Ice hockey at the 1936 Winter Olympics; Dominik Hašek","Lijiang Tower, Sept 2021 (Matt's 100-0 take)"],
+    answers: [
+      { text: "Canada", aliases: ["CAN", "Team Canada"], tier: "plankton", points: 10,
+        note: "Nine golds. You, 2021, on Canada vs China: \"nah we going to 100-0 cause tiebreaker is goal diff\". Empty netter." },
+      { text: "United States", aliases: ["USA", "US", "America", "Team USA"], tier: "plankton", points: 10,
+        note: "1960, 1980 (the Miracle on Ice), and 2026: 2-1 in overtime. Over Canada." },
+      { text: "Soviet Union", aliases: ["USSR", "Soviets", "CCCP", "Soviet"], tier: "schooler", points: 30 },
+      { text: "Sweden", aliases: ["SWE"], tier: "schooler", points: 30 },
+      { text: "Finland", aliases: ["FIN"], tier: "schooler", points: 30,
+        note: "Their first gold: Beijing 2022." },
+      { text: "Czech Republic", aliases: ["Czechia", "Czech", "CZE"], tier: "rare", points: 60,
+        note: "Nagano 1998, led by Dominik Hasek. Eight years later, as a Senator, he got hurt nine minutes into the 2006 Olympics." },
+      { text: "Unified Team", aliases: ["CIS"], tier: "rare", points: 60,
+        note: "1992: the old Soviet team, months after the USSR broke up." },
+      { text: "Olympic Athletes from Russia", aliases: ["OAR", "Russia", "Russian Olympic Athletes"], tier: "deep-cut", points: 85 },
+      { text: "Great Britain", aliases: ["Britain", "GB", "England", "UK", "United Kingdom", "Team GB"], tier: "one-in-a-krillion", points: 100,
+        funFact: "1936, the first team ever to stop Canada after four straight golds. The catch: nine of their thirteen players grew up in Canada." },
+      { text: "Germany", aliases: ["GER"], tier: "miss", points: 0,
+        note: "Silver in 2018. Never gold. Off the post." },
+      { text: "Czechoslovakia", tier: "miss", points: 0,
+        note: "Silvers and bronzes, never gold. The Czech Republic won it later. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.
