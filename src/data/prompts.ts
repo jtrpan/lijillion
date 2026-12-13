@@ -9415,7 +9415,7 @@ export const PROMPTS: Prompt[] = [
     category: "Food",
     prompt: "Name a type of bread",
     hint: "Any bread, flatbread or roll.",
-    sources: ["Wikidata (query.wikidata.org): breads (what counts; the top tiers are picked by hand), retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): all labeled bread instances/subclasses at any depth, retrieved 2026-12-13"],
     alsoValid: "BREADS",
     headByHand: true,
     nouns: true,
