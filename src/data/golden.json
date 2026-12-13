@@ -1527,20 +1527,18 @@
       "Kazuha",
       "Rei",
       "Ruka",
-      "Ni-ki",
-      "Niki",
-      "Yuta",
       "Hirai Momo",
       "Minatozaki Sana",
       "Myoui Mina",
       "Miyawaki Sakura",
       "Nakamura Kazuha",
-      "Nakamoto Yuta",
-      "Shotaro",
       "Mashiho",
-      "Ryo",
       "Juri",
-      "Minatzaki Sana"
+      "Minatzaki Sana",
+      "Mashiro",
+      "Hikaru",
+      "Kotone",
+      "Hana"
     ],
     "reject": [
       "Jennie",
@@ -1556,7 +1554,9 @@
       "Utada Hikaru",
       "James",
       "table",
-      "qzvxk"
+      "qzvxk",
+      "Yuta",
+      "Shotaro"
     ]
   },
   "jays-player": {
@@ -7515,7 +7515,6 @@
     "accept": [
       "jennie",
       "Lisa",
-      "jungkook",
       "rose",
       "Chaewon",
       "kim chaewon",
@@ -7528,19 +7527,15 @@
       "Pharita",
       "Ahyeon",
       "Iroha",
-      "Matthew",
-      "Seok Matthew",
+      "Chloe Young",
       "Taeyeon",
       "IU",
-      "Felix",
-      "Bang Chan",
-      "Jay Park",
       "Kazuha",
       "Yunjin",
       "Sullyoon",
       "Haerin",
       "Minji",
-      "James"
+      "Somi"
     ],
     "reject": [
       "Taylor Swift",
@@ -7549,36 +7544,8 @@
       "Blackpink",
       "BTS",
       "Kpop",
-      "xqzvb"
-    ]
-  },
-  "kpop-boy-group": {
-    "accept": [
-      "BTS",
-      "Stray Kids",
-      "SKZ",
-      "Seventeen",
-      "TXT",
-      "Enhypen",
-      "ZB1",
-      "Big Bang",
-      "Riize",
-      "Cortis",
-      "BoyNextDoor",
-      "H.O.T.",
-      "NCT 127",
-      "Exo",
-      "Ateez",
-      "TWS",
-      "Day6"
-    ],
-    "reject": [
-      "Blackpink",
-      "Twice",
-      "One Direction",
-      "Jungkook",
-      "NewJeans",
-      "xqzvb"
+      "xqzvb",
+      "Jungkook"
     ]
   }
 }
