@@ -28,8 +28,10 @@ nicknames, notes and fun facts. **If you can think of one real answer the prompt
 ## Lanes
 - **codex**: Riot and Blizzard games, esports, streamers, TV, music, tech.
 - **gemini**: Pokémon, Nintendo, shooters, other games, D&D, food, myths, history, Christmas.
-- **claude**: sports (NHL, Senators, F1, NBA, NFL, MLB, Jays, swimming), K-pop, Ottawa/Canada, and all Friend Group /
-  Our Campaign prompts (those need the private Discord export: Claude only).
+- **open**: sports (NHL, Senators, F1, NBA, NFL, MLB, Jays), K-pop, Ottawa, Marvel/DC... Any tool (Cursor, Copilot, a second
+  Codex) can take it: claim a whole ### topic by committing a tick on its first item, so two tools don't do the same one.
+  `[x]` items are done (Claude checked them against an API or rebuilt them); do the `[ ]` ones.
+- **claude**: Friend Group / Our Campaign prompts only (they need the private Discord export: Claude only).
 
 Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a generated list, verify it's complete.
 
@@ -325,7 +327,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `smash-assist-trophy` (HAND, 59 answers): Name a Smash Ultimate Assist Trophy
 - [ ] `smash-pokeball` (HAND, 55 answers): Name a Pokémon that pops out of a Poké Ball in Smash Ultimate
 
-## Lane: claude (164 prompts)
+## Lane: open (74 still to do)
 
 ### BABYMONSTER
 - [ ] `babymonster-member` (HAND, 6 answers): Name a BABYMONSTER member who isn't Asa
@@ -350,43 +352,6 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `f1-grand-prix` (HAND, 37 answers): Name an F1 Grand Prix since 2019
 - [x] `f1-driver-country` (HAND, 21 answers): Name a country an F1 driver is from
 - [ ] `f1-team-principal` (HAND, 28 answers): Name an F1 team principal since 2019
-
-### Friend Group
-- [ ] `group-games` (HAND, 12 answers): Name a game the group has played together
-- [ ] `game-night-round` (HAND, 9 answers): Name a round from our game show nights
-- [ ] `wheel-of-fun` (HAND, 7 answers): Name a Wheel of Fun punishment
-- [ ] `raid-late-excuse` (HAND, 19 answers): Name an excuse for being late to raid night
-- [ ] `matt-catchphrase` (HAND, 13 answers): Name something you always type on Discord
-- [ ] `alex-catchphrase` (HAND, 20 answers): Name something Alex always says
-- [ ] `discord-emote` (HAND, 40 answers): Name an emote from our Discord
-- [ ] `fantasy-baseball-team` (HAND, 8 answers): Name a team from our 2023 fantasy baseball league
-- [ ] `matt-main` (HAND, 18 answers): Name a character the boys caught you maining
-- [ ] `matt-roast` (HAND, 14 answers): Name something the boys roast you for
-- [ ] `group-restaurant` (HAND, 31 answers): Name a restaurant from our Discord
-- [ ] `group-copypasta` (HAND, 8 answers): Name a copypasta from our Discord
-- [ ] `f1-nickname` (HAND, 8 answers): Name a nickname the boys gave an F1 driver
-- [ ] `alex-banned` (HAND, 12 answers): Name something Alex has banned
-- [ ] `its-over` (HAND, 11 answers): It's ___over! Name one of the boys' doom words
-- [ ] `hockey-roast-name` (HAND, 12 answers): Name a hockey guy the boys gave a roast name
-- [ ] `dead-game` (HAND, 10 answers): Name a game the boys called a "dead game"
-- [ ] `big-smoke-order` (HAND, 7 answers): Name something in Big Smoke's order
-- [ ] `drinking-game` (HAND, 16 answers): Name a rule from the boys' drinking games
-- [ ] `apex-club` (HAND, 11 answers): Name an Apex club name the boys pitched
-- [ ] `alex-cat-name` (HAND, 12 answers): Alex got a cat. Name a name the boys pitched for her
-- [ ] `merry-christmas` (HAND, 10 answers): How do the boys say Merry Christmas?
-- [ ] `alex-title` (HAND, 7 answers): Name a title Alex gave himself
-- [ ] `paolo-nickname` (HAND, 7 answers): Name a nickname for Paolo
-- [ ] `josh-nickname` (HAND, 8 answers): Name something the boys call Josh
-- [ ] `group-energy-drink` (HAND, 10 answers): Name an energy drink from our Discord
-- [ ] `send-him-away` (HAND, 10 answers): Where do the boys send a bad player?
-- [ ] `fight-tier-list` (HAND, 11 answers): Alex ranked the boys by who'd win a fight. Name someone on his list
-- [ ] `halifax-moment` (HAND, 31 answers): Name a moment from the Halifax trip
-- [ ] `discord-name` (HAND, 29 answers): Name a Discord name from Lijiang Tower
-- [ ] `bingo-2025` (HAND, 25 answers): Name a square on the boys' 2025 bingo card
-- [ ] `discord-channel` (HAND, 24 answers): Name a channel in our Discord
-- [ ] `discord-bot` (HAND, 21 answers): Name a bot from our Discord
-- [ ] `berke-roast` (HAND, 11 answers): Name something the boys roast Berke for
-- [ ] `hockey-insider` (HAND, 14 answers): Name a hockey reporter the boys quote in the chat
 
 ### K-pop
 - [ ] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
@@ -480,22 +445,6 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `beavertails-flavour` (HAND, 14 answers): Name a BeaverTails flavour
 - [ ] `ottawa-sports-team` (HAND, 36 answers): Name an Ottawa sports team, ever
 
-### Our Campaign
-- [ ] `dnd-time-spell` (HAND, 12 answers): Name a D&D spell that messes with time
-- [ ] `infinity-blade` (HAND, 17 answers): Name something from the Infinity Blade games
-- [ ] `campaign-party` (HAND, 6 answers): Name a member of our D&D party
-- [ ] `garrick-spell` (HAND, 6 answers): Name a spell Garrick has cast
-- [ ] `campaign-npc` (HAND, 31 answers): Name an NPC from our D&D campaign
-- [ ] `campaign-running-joke` (HAND, 9 answers): Name a running joke from our D&D campaign
-- [ ] `matt-dm-item` (HAND, 23 answers): Name a magic item from Matt's D&D campaign
-- [ ] `matt-meme-shop` (HAND, 17 answers): Name an item from your Halloween D&D shop
-- [ ] `alex-tavern-menu` (HAND, 40 answers): Name something on the menu at Alex's D&D tavern
-- [ ] `campaign-character-any` (HAND, 20 answers): Name a D&D character from any of our campaigns
-- [ ] `campaign-place` (HAND, 19 answers): Name a place from our D&D campaign
-- [ ] `campaign-creature` (HAND, 17 answers): Name a monster from our D&D campaign
-- [ ] `campaign-item` (HAND, 14 answers): Name an item from our D&D campaign
-- [ ] `campaign-faction` (HAND, 9 answers): Name a faction from our D&D campaign
-
 ### Senators
 - [ ] `sens-player` (LIST SENATORS_PLAYERS, 484 answers): Name an Ottawa Senators player (1992 to now)
 - [ ] `sens-captain` (HAND, 11 answers): Name a Senators captain
@@ -522,3 +471,58 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### aespa
 - [x] `aespa-song` (LIST AESPA_SONGS, 91 answers): Name an aespa song
+
+## Lane: claude (private: Friend Group / Our Campaign)
+
+### Friend Group
+- [ ] `group-games` (HAND, 12 answers): Name a game the group has played together
+- [ ] `game-night-round` (HAND, 9 answers): Name a round from our game show nights
+- [ ] `wheel-of-fun` (HAND, 7 answers): Name a Wheel of Fun punishment
+- [ ] `raid-late-excuse` (HAND, 19 answers): Name an excuse for being late to raid night
+- [ ] `matt-catchphrase` (HAND, 13 answers): Name something you always type on Discord
+- [ ] `alex-catchphrase` (HAND, 20 answers): Name something Alex always says
+- [ ] `discord-emote` (HAND, 40 answers): Name an emote from our Discord
+- [ ] `fantasy-baseball-team` (HAND, 8 answers): Name a team from our 2023 fantasy baseball league
+- [ ] `matt-main` (HAND, 18 answers): Name a character the boys caught you maining
+- [ ] `matt-roast` (HAND, 14 answers): Name something the boys roast you for
+- [ ] `group-restaurant` (HAND, 31 answers): Name a restaurant from our Discord
+- [ ] `group-copypasta` (HAND, 8 answers): Name a copypasta from our Discord
+- [ ] `f1-nickname` (HAND, 8 answers): Name a nickname the boys gave an F1 driver
+- [ ] `alex-banned` (HAND, 12 answers): Name something Alex has banned
+- [ ] `its-over` (HAND, 11 answers): It's ___over! Name one of the boys' doom words
+- [ ] `hockey-roast-name` (HAND, 12 answers): Name a hockey guy the boys gave a roast name
+- [ ] `dead-game` (HAND, 10 answers): Name a game the boys called a "dead game"
+- [ ] `big-smoke-order` (HAND, 7 answers): Name something in Big Smoke's order
+- [ ] `drinking-game` (HAND, 16 answers): Name a rule from the boys' drinking games
+- [ ] `apex-club` (HAND, 11 answers): Name an Apex club name the boys pitched
+- [ ] `alex-cat-name` (HAND, 12 answers): Alex got a cat. Name a name the boys pitched for her
+- [ ] `merry-christmas` (HAND, 10 answers): How do the boys say Merry Christmas?
+- [ ] `alex-title` (HAND, 7 answers): Name a title Alex gave himself
+- [ ] `paolo-nickname` (HAND, 7 answers): Name a nickname for Paolo
+- [ ] `josh-nickname` (HAND, 8 answers): Name something the boys call Josh
+- [ ] `group-energy-drink` (HAND, 10 answers): Name an energy drink from our Discord
+- [ ] `send-him-away` (HAND, 10 answers): Where do the boys send a bad player?
+- [ ] `fight-tier-list` (HAND, 11 answers): Alex ranked the boys by who'd win a fight. Name someone on his list
+- [ ] `halifax-moment` (HAND, 31 answers): Name a moment from the Halifax trip
+- [ ] `discord-name` (HAND, 29 answers): Name a Discord name from Lijiang Tower
+- [ ] `bingo-2025` (HAND, 25 answers): Name a square on the boys' 2025 bingo card
+- [ ] `discord-channel` (HAND, 24 answers): Name a channel in our Discord
+- [ ] `discord-bot` (HAND, 21 answers): Name a bot from our Discord
+- [ ] `berke-roast` (HAND, 11 answers): Name something the boys roast Berke for
+- [ ] `hockey-insider` (HAND, 14 answers): Name a hockey reporter the boys quote in the chat
+
+### Our Campaign
+- [ ] `dnd-time-spell` (HAND, 12 answers): Name a D&D spell that messes with time
+- [ ] `infinity-blade` (HAND, 17 answers): Name something from the Infinity Blade games
+- [ ] `campaign-party` (HAND, 6 answers): Name a member of our D&D party
+- [ ] `garrick-spell` (HAND, 6 answers): Name a spell Garrick has cast
+- [ ] `campaign-npc` (HAND, 31 answers): Name an NPC from our D&D campaign
+- [ ] `campaign-running-joke` (HAND, 9 answers): Name a running joke from our D&D campaign
+- [ ] `matt-dm-item` (HAND, 23 answers): Name a magic item from Matt's D&D campaign
+- [ ] `matt-meme-shop` (HAND, 17 answers): Name an item from your Halloween D&D shop
+- [ ] `alex-tavern-menu` (HAND, 40 answers): Name something on the menu at Alex's D&D tavern
+- [ ] `campaign-character-any` (HAND, 20 answers): Name a D&D character from any of our campaigns
+- [ ] `campaign-place` (HAND, 19 answers): Name a place from our D&D campaign
+- [ ] `campaign-creature` (HAND, 17 answers): Name a monster from our D&D campaign
+- [ ] `campaign-item` (HAND, 14 answers): Name an item from our D&D campaign
+- [ ] `campaign-faction` (HAND, 9 answers): Name a faction from our D&D campaign

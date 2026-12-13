@@ -4,7 +4,7 @@ Mattillion is a Krillion-style daily trivia game ("name the rarest valid answer"
 Matt. Read `CLAUDE.md` for the project (commands, file layout, matching rules, gotchas). Your job right now:
 
 **Rebuild and verify every prompt's accepted answers from real, fetched data. Follow `docs/REBUILD_ANSWERS.md`
-exactly, and only the prompts in your lane** (the person who started you names it: codex, gemini or claude).
+exactly, and only the prompts in your lane** (the person who started you names it: codex, gemini or open).
 
 Hard rules:
 - Never build an answer list from your own memory. Fetch the complete source. If no complete source exists, log it in
