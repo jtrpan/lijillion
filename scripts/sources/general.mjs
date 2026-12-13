@@ -5,6 +5,13 @@ import { castOf } from "./wikis.mjs";
 const SRC = "Wikidata (query.wikidata.org)";
 /** One Wikidata list: `where` binds ?item; `min` sitelinks drops the obscure long tail; `cuts` as in byQuantile. */
 /** Every game on Steam: github.com/jsnli/steamappidlist (daily dump of Steam's IStoreService/GetAppList, games only). */
+// Every NBA player: the NBA stats API's player index, as shipped in the nba_api project (swar/nba_api static data).
+async function nbaPlayers() {
+  const py = await get("https://raw.githubusercontent.com/swar/nba_api/master/src/nba_api/stats/library/data.py", { text: true });
+  const block = py.slice(py.indexOf("players = ["), py.indexOf("wnba_players = ["));
+  const names = [...block.matchAll(/^\s*\[\d+, "(?:[^"\\]|\\.)*", "(?:[^"\\]|\\.)*", "((?:[^"\\]|\\.)+)", (?:True|False)\]/gm)].map((m) => m[1]);
+  return { entries: [...new Set(names)].map((name) => ({ name, aliases: [], score: 0, desc: "" })) };
+}
 async function steamGames() {
   const apps = await get("https://raw.githubusercontent.com/jsnli/steamappidlist/master/data/games_appid.json");
   const junk = /\b(playtest|dedicated server|test server|soundtrack|benchmark|sdk)\b|\bdemo\s*\)?$/i;
@@ -124,7 +131,7 @@ export default {
   MARVEL_CHARACTERS: wd("Marvel characters (fictional characters from narrative universe Earth-616, Q2246088)",
     "?item wdt:P1080 wd:Q2246088; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 1 }),
   DC_CHARACTERS: wd("DC characters (fictional characters from the DC Universe, Q1152150)", "?item wdt:P1080 wd:Q1152150; wdt:P31 ?k. ?k wdt:P279* wd:Q95074.", { min: 1 }),
-  NBA_PLAYERS: wd("people who played for an NBA team", "?team wdt:P118 wd:Q155223; wdt:P31 wd:Q13393265. ?item wdt:P54 ?team; wdt:P31 wd:Q5.", { min: 1, cuts: { plankton: 0, schooler: 0.05, rare: 0.25 }, people: true, role: /basketball/i }),
+  NBA_PLAYERS: wd("people who played for an NBA team + every player in the NBA stats API's player index (via nba_api)", "?team wdt:P118 wd:Q155223; wdt:P31 wd:Q13393265. ?item wdt:P54 ?team; wdt:P31 wd:Q5.", { min: 1, cuts: { plankton: 0, schooler: 0.05, rare: 0.25 }, people: true, role: /basketball/i, more: nbaPlayers }),
   async RAPTORS_PLAYERS() {
     // Wikipedia's all-time roster table has games played for Toronto (Wikidata's team links miss ~80 Raptors; stats.nba.com blocks scripts).
     const t = await wikitext("List of Toronto Raptors players");
