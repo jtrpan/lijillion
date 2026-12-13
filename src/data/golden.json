@@ -7691,5 +7691,35 @@
       "Wrigley Field",
       "BMO Field"
     ]
+  },
+  "f1-pole": {
+    "accept": [
+      "verstappen",
+      "hamilton",
+      "leclerc",
+      "stroll",
+      "norris",
+      "russell",
+      "bottas",
+      "piastri",
+      "sainz",
+      "antonelli",
+      "perez",
+      "checo",
+      "vettel",
+      "hadjar",
+      "gasly",
+      "magnussen",
+      "k-mag"
+    ],
+    "reject": [
+      "Daniel Ricciardo",
+      "Fernando Alonso",
+      "Yuki Tsunoda",
+      "Alex Albon",
+      "Esteban Ocon",
+      "Nico Hulkenberg",
+      "Oliver Bearman"
+    ]
   }
 }
