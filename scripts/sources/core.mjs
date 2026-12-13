@@ -346,9 +346,6 @@ export default {
     const entries = names.map((name) => ({ name, aliases: [short(name), ...(/linux/i.test(name) ? [] : [`${name} Linux`, `Linux ${name}`])].filter((a) => a !== name) }));
     return [`DistroWatch: all ${names.length} Linux distributions (search.php, every status), by its page-hit ranking`, ranked(entries, { schooler: 40, rare: 150 })];
   },
-  async KPOP_GIRL_GROUPS() {
-    return ["Wikipedia: Category:South Korean girl groups", await tiered((await category("South Korean girl groups")).filter((g) => !g.title.startsWith("List of")))];
-  },
   async PASTA_SHAPES() {
     const rows = (await wikitext("List of pasta")).split("\n").filter((l) => /^!\s*scope="row"/.test(l)).map(link).filter(Boolean);
     return ["Wikipedia: List of pasta", await tiered(rows)];

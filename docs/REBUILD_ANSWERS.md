@@ -391,10 +391,10 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### K-pop
 - [ ] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
 - [x] `katseye-meovv-member` (HAND, 11 answers): Name a KATSEYE or MEOVV member
-- [ ] `kpop-girl-group` (LIST KPOP_GIRL_GROUPS, 248 answers): Name a K-pop girl group
+- [x] `kpop-girl-group` (LIST KPOP_GIRL_GROUPS, 248 answers): Name a K-pop girl group
 - [ ] `yg-artist` (HAND, 66 answers): Name a YG Entertainment artist
 - [x] `twice-single` (HAND, 53 answers): Name a TWICE single
-- [ ] `kpop-idol` (LIST KPOP_IDOLS, 816 answers): Name a K-pop girl group member
+- [x] `kpop-idol` (LIST KPOP_IDOLS, 816 answers): Name a K-pop girl group member
 
 ### MLB
 - [ ] `mlb-team` (LIST MLB_TEAMS, 30 answers): Name an MLB team
