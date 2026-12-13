@@ -13603,7 +13603,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name an Overwatch League team",
     hint: "Any OWL team, 2018 to 2023.",
     rules: "All 20 Overwatch League franchises, plus the two 2023 new names (Vegas Eternal, Seoul Infernal).",
-    sources: ["Wikipedia: Overwatch League; 2021 Overwatch League season; Florida Mayhem; San Francisco Shock; Vancouver Titans","Lijiang Tower, Jan 2018 (Alex: \"OWL league season 1 starting now\")"],
+    alsoValid: "OVERWATCH_LEAGUE_TEAMS",
+    headByHand: true,
+    sources: ["Overwatch Wiki Category:Overwatch League Teams and former franchise names on the team pages","Lijiang Tower, Jan 2018 (Alex: \"OWL league season 1 starting now\")"],
     answers: [
       { text: "London Spitfire", aliases: ["Spitfire"], tier: "plankton", points: 10,
         note: "The first champions, 2018." },

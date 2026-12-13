@@ -260,6 +260,15 @@ export default {
     }
     return [`Overwatch Wiki Category:Heroes and every hero page's Ultimate Ability records (${new Set(abilities).size} distinct current and historical names)`, flat("deep-cut", [...new Set(abilities)])];
   },
+  async OVERWATCH_LEAGUE_TEAMS() {
+    const teams = (await category("Overwatch League Teams", "https://overwatch.fandom.com")).map((t) => t.title);
+    const pages = await Promise.all(teams.map(async (team) => [team, await wikitext(team, "https://overwatch.fandom.com")]));
+    const former = pages.flatMap(([team, text]) => {
+      const name = text.match(/\(formerly\s+([^)]*)\)/i)?.[1]?.trim();
+      return name ? [name] : [];
+    });
+    return [`Overwatch Wiki Category:Overwatch League Teams plus former franchise names from team pages (${new Set([...teams, ...former]).size} names)`, flat("deep-cut", [...new Set([...teams, ...former])])];
+  },
   async TWITCH_STREAMERS() {
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");
