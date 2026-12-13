@@ -343,11 +343,11 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### F1
 - [x] `f1-winner` (LIST F1_GP_WINNERS, 14 answers): Name an F1 driver who won a race since 2019
-- [ ] `f1-team` (LIST F1_CONSTRUCTORS, 17 answers): Name an F1 team since 2019
-- [ ] `f1-circuit` (LIST F1_CIRCUITS, 33 answers): Name a track F1 has raced on since 2019
-- [ ] `f1-flag` (HAND, 13 answers): Name a flag in F1
-- [ ] `f1-tyre` (HAND, 12 answers): Name an F1 tyre
-- [ ] `f1-driver` (LIST F1_DRIVERS, 42 answers): Name an F1 driver since 2019
+- [x] `f1-team` (LIST F1_CONSTRUCTORS, 17 answers): Name an F1 team since 2019
+- [x] `f1-circuit` (LIST F1_CIRCUITS, 33 answers): Name a track F1 has raced on since 2019
+- [x] `f1-flag` (HAND, 13 answers): Name a flag in F1
+- [x] `f1-tyre` (HAND, 19 answers): Name an F1 tyre
+- [x] `f1-driver` (LIST F1_DRIVERS, 42 answers): Name an F1 driver since 2019
 - [x] `f1-pole` (HAND, 15 answers): Name an F1 driver who took pole since 2019
 - [x] `f1-grand-prix` (HAND, 37 answers): Name an F1 Grand Prix since 2019
 - [x] `f1-driver-country` (HAND, 21 answers): Name a country an F1 driver is from

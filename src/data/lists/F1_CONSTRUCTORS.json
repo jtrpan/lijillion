@@ -1,7 +1,7 @@
 {
  "name": "F1_CONSTRUCTORS",
  "source": "Jolpica F1 API: every F1 team since 2019",
- "retrieved": "2026-12-12",
+ "retrieved": "2026-12-13",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.jolpi.ca/ergast/f1/2019/constructors/?limit=100",
@@ -14,23 +14,24 @@
   "https://api.jolpi.ca/ergast/f1/2026/constructors/?limit=100"
  ],
  "tiers": {
-  "schooler": [],
-  "rare": [
+  "schooler": [
    "Ferrari",
    "Haas F1 Team",
    "McLaren",
    "Mercedes",
-   "Red Bull",
+   "Red Bull"
+  ],
+  "rare": [
    "Williams",
    "Alpine F1 Team",
-   "Aston Martin"
-  ],
-  "deep-cut": [
+   "Aston Martin",
    "RB F1 Team",
    "Audi",
    "Cadillac F1 Team",
    "Alfa Romeo",
-   "AlphaTauri",
+   "AlphaTauri"
+  ],
+  "deep-cut": [
    "Racing Point",
    "Renault",
    "Sauber",
