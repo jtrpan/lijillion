@@ -255,7 +255,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `assassins-creed-game` (HAND, 25 answers): Name an Assassin's Creed game
 - [ ] `elder-scrolls-game` (HAND, 13 answers): Name an Elder Scrolls game
 - [ ] `chess-opening` (LIST CHESS_OPENINGS, 2133 answers): Name a chess opening
-- [x] `game-rank` (HAND, 28 answers): Name a ranked tier in a game the boys play
+- [ ] `game-rank` (HAND, 28 answers): Name a ranked tier in a game the boys play
 
 ### Halo Reach
 - [x] `reach-weapon` (LIST REACH_WEAPONS, 46 answers): Name a Halo Reach weapon
