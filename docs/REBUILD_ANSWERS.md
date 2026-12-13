@@ -446,7 +446,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `ottawa-sports-team` (HAND, 36 answers): Name an Ottawa sports team, ever
 
 ### Senators
-- [ ] `sens-player` (LIST SENATORS_PLAYERS, 484 answers): Name an Ottawa Senators player (1992 to now)
+- [x] `sens-player` (LIST SENATORS_PLAYERS, 484 answers): Name an Ottawa Senators player (1992 to now)
 - [ ] `sens-captain` (HAND, 11 answers): Name a Senators captain
 - [ ] `sens-coach-gm` (HAND, 22 answers): Name a Senators head coach or GM
 - [ ] `sens-nickname` (HAND, 12 answers): Name a Sens nickname from our chat
