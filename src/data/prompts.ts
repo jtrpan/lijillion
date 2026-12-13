@@ -8146,7 +8146,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name one of Santa's reindeer",
     hint: "The famous eight, Rudolph, or any reindeer from a classic Santa story.",
     rules: "The eight from \"A Visit from St. Nicholas\" (1823, incl. the old spellings Dunder/Donder and Blixem), Rudolph (1939), and the ten reindeer in L. Frank Baum's 1902 \"The Life and Adventures of Santa Claus\". Reindeer that aren't Santa's (Sven from Frozen) are Misses.",
-    sources: ["Wikipedia \"Santa Claus's reindeer\" (retrieved 2026-12-10)","Wikipedia \"Sven (Frozen)\""],
+    sources: ["Wikipedia \"Santa Claus's reindeer\" (1821, 1823, 1844 poem history; retrieved 2026-12-13)","Project Gutenberg eBook 520, L. Frank Baum, The Life and Adventures of Santa Claus (chapter 8, retrieved 2026-12-13)","Wikipedia \"Sven (Frozen)\""],
     answers: [
       { text: "Rudolph", aliases: ["Rudolf", "Rudolph the Red-Nosed Reindeer"], tier: "plankton", points: 10 },
       { text: "Dasher", tier: "plankton", points: 10 },
