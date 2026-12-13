@@ -6083,7 +6083,7 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D damage type",
     hint: "5e rules. Like Fire.",
-    sources: ["D&D 5e SRD API (dnd5eapi.co /api/2014/damage-types), 13 types"],
+    sources: ["D&D Beyond 2014 Basic Rules, Appendix A: Damage Types", "D&D Beyond 2024 Basic Rules, Rules Glossary damage types (retrieved 2026-12-13)"],
     answers: [
       { text: "Fire", tier: "plankton", points: 10 },
       { text: "Cold", aliases: ["Ice", "Frost"], tier: "plankton", points: 10 },
