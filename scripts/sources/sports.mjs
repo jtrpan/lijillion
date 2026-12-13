@@ -47,7 +47,18 @@ const draft = (filter, label) => async () => {
   return { source: `NHL records API (records.nhl.com/site/api/draft): every ${label}, ${d.length} picks`, method: `Every ${label}, most recent first.`, tiers: { schooler: names } };
 };
 
+/** Every recipient of MLB Stats API awards (several ids for one award, e.g. ALCY + NLCY). */
+const mlbAward = (ids, label) => async () => {
+  const rows = [];
+  for (const id of ids) rows.push(...(await get(`https://statsapi.mlb.com/api/v1/awards/${id}/recipients?sportId=1`)).awards);
+  const names = rank(rows.map((r) => ({ name: r.player?.nameFirstLast, year: +r.season })).filter((r) => r.name));
+  return { source: `MLB Stats API (statsapi.mlb.com/api/v1/awards/{${ids.join(",")}}/recipients): every ${label}, ${rows.length} awards`,
+    method: `Every ${label}, most wins first, then most recent.`, tiers: { schooler: names } };
+};
+
 export default {
+  MLB_WS_MVP: mlbAward(["WSMVP"], "World Series MVP"),
+  MLB_CY_YOUNG: mlbAward(["MLBCY", "ALCY", "NLCY"], "Cy Young winner"),
   NHL_500_GOALS: career("goals", 500, "500+ career goals"),
   NHL_1000_POINTS: career("points", 1000, "1,000+ career points"),
   NHL_50_GOALS: seasons("goals", 50, "50-goal"),

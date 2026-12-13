@@ -13969,7 +13969,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a World Series MVP",
     hint: "Any year, 1955 to 2026.",
     rules: "Every World Series MVP in the MLB Stats API's award list, 1955 to 2026 (70 players).",
-    sources: ["MLB Stats API: awards/WSMVP/recipients","Wikipedia: World Series Most Valuable Player Award; Pat Borders; George Springer"],
+    sources: ["MLB Stats API awards (statsapi.mlb.com), Dec 2026", "MLB Stats API: awards/WSMVP/recipients","Wikipedia: World Series Most Valuable Player Award; Pat Borders; George Springer"],
+    alsoValid: "MLB_WS_MVP",
+    headByHand: true,
     answers: [
       { text: "David Ortiz", aliases: ["Ortiz", "Big Papi"], tier: "plankton", points: 10 },
       { text: "Derek Jeter", aliases: ["Jeter"], tier: "plankton", points: 10 },
@@ -14066,7 +14068,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Cy Young winner",
     hint: "Either league, 1956 to 2026.",
     rules: "Every Cy Young Award winner in the MLB Stats API (MLB-wide 1956-66, then AL and NL), through 2026: 90 pitchers.",
-    sources: ["MLB Stats API: awards MLBCY, ALCY, NLCY recipients","Wikipedia: Cy Young Award; Cy Young; Éric Gagné; Ferguson Jenkins; Pat Hentgen; R. A. Dickey"],
+    sources: ["MLB Stats API awards (statsapi.mlb.com), Dec 2026", "MLB Stats API: awards MLBCY, ALCY, NLCY recipients","Wikipedia: Cy Young Award; Cy Young; Éric Gagné; Ferguson Jenkins; Pat Hentgen; R. A. Dickey"],
+    alsoValid: "MLB_CY_YOUNG",
+    headByHand: true,
     answers: [
       { text: "Justin Verlander", aliases: ["Verlander"], tier: "plankton", points: 10 },
       { text: "Roger Clemens", aliases: ["Clemens"], tier: "plankton", points: 10,

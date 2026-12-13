@@ -390,7 +390,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### K-pop
 - [ ] `japanese-idol` (LIST KPOP_JAPANESE, 62 answers): Name a Japanese K-pop girl idol
-- [ ] `katseye-meovv-member` (HAND, 11 answers): Name a KATSEYE or MEOVV member
+- [x] `katseye-meovv-member` (HAND, 11 answers): Name a KATSEYE or MEOVV member
 - [ ] `kpop-girl-group` (LIST KPOP_GIRL_GROUPS, 248 answers): Name a K-pop girl group
 - [ ] `yg-artist` (HAND, 66 answers): Name a YG Entertainment artist
 - [ ] `twice-single` (HAND, 53 answers): Name a TWICE single
@@ -398,21 +398,21 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### MLB
 - [ ] `mlb-team` (LIST MLB_TEAMS, 30 answers): Name an MLB team
-- [ ] `world-series-mvp` (HAND, 70 answers): Name a World Series MVP
-- [ ] `cy-young` (HAND, 90 answers): Name a Cy Young winner
+- [x] `world-series-mvp` (HAND, 70 answers): Name a World Series MVP
+- [x] `cy-young` (HAND, 90 answers): Name a Cy Young winner
 
 ### NBA
 - [ ] `nba-team` (LIST NBA_TEAMS, 31 answers): Name an NBA team
 - [ ] `nba-player` (LIST NBA_PLAYERS, 4223 answers): Name an NBA player, ever
 - [ ] `raptors-player` (LIST RAPTORS_PLAYERS, 308 answers): Name a Toronto Raptors player, ever
-- [ ] `nba-mvp` (HAND, 37 answers): Name an NBA MVP
-- [ ] `nba-finals-mvp` (HAND, 37 answers): Name an NBA Finals MVP
+- [x] `nba-mvp` (HAND, 37 answers): Name an NBA MVP
+- [x] `nba-finals-mvp` (HAND, 37 answers): Name an NBA Finals MVP
 - [ ] `canadian-nba` (HAND, 72 answers): Name a Canadian who played in the NBA
 
 ### NFL
 - [ ] `nfl-team` (LIST NFL_TEAMS, 32 answers): Name an NFL team
 - [ ] `nfl-qb` (LIST NFL_QUARTERBACKS, 1424 answers): Name an NFL quarterback, ever
-- [ ] `super-bowl-mvp` (HAND, 50 answers): Name a Super Bowl MVP
+- [x] `super-bowl-mvp` (HAND, 50 answers): Name a Super Bowl MVP
 
 ### NHL
 - [ ] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
@@ -454,28 +454,28 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `wild-player` (LIST WILD_PLAYERS, 347 answers): Name a Minnesota Wild player, ever
 - [ ] `kraken-player` (LIST KRAKEN_PLAYERS, 83 answers): Name a Seattle Kraken player, ever
 - [ ] `ice-throw` (HAND, 14 answers): Name something hockey fans throw on the ice
-- [ ] `stanley-cup-winner` (HAND, 36 answers): Name a team that has won the Stanley Cup
-- [ ] `nhl-gm` (HAND, 32 answers): Name a current NHL general manager
+- [x] `stanley-cup-winner` (HAND, 36 answers): Name a team that has won the Stanley Cup
+- [x] `nhl-gm` (HAND, 32 answers): Name a current NHL general manager
 - [ ] `ottawa-born-nhl` (LIST OTTAWA_BORN_NHL, 194 answers): Name an NHL player born in Ottawa
-- [ ] `calder-winner` (HAND, 93 answers): Name a Calder Trophy winner
-- [ ] `norris-winner` (HAND, 34 answers): Name a Norris Trophy winner
-- [ ] `nhl-500-goals` (HAND, 50 answers): Name an NHL player with 500 career goals
-- [ ] `vezina-winner` (HAND, 60 answers): Name a Vezina Trophy winner
-- [ ] `first-overall-pick` (HAND, 64 answers): Name a #1 overall NHL draft pick
-- [ ] `goalie-goal` (HAND, 19 answers): Name an NHL goalie who scored a goal
-- [ ] `nhl-1000-points` (HAND, 104 answers): Name an NHL player with 1,000 career points
+- [x] `calder-winner` (HAND, 93 answers): Name a Calder Trophy winner
+- [x] `norris-winner` (HAND, 34 answers): Name a Norris Trophy winner
+- [x] `nhl-500-goals` (HAND, 50 answers): Name an NHL player with 500 career goals
+- [x] `vezina-winner` (HAND, 60 answers): Name a Vezina Trophy winner
+- [x] `first-overall-pick` (HAND, 64 answers): Name a #1 overall NHL draft pick
+- [x] `goalie-goal` (HAND, 19 answers): Name an NHL goalie who scored a goal
+- [x] `nhl-1000-points` (HAND, 104 answers): Name an NHL player with 1,000 career points
 - [ ] `nhl-arena` (HAND, 85 answers): Name an NHL arena
-- [ ] `presidents-trophy` (HAND, 19 answers): Name a team that won the Presidents' Trophy
-- [ ] `conn-smythe` (HAND, 54 answers): Name a Conn Smythe Trophy winner
-- [ ] `hart-winner` (HAND, 63 answers): Name a Hart Trophy winner
+- [x] `presidents-trophy` (HAND, 19 answers): Name a team that won the Presidents' Trophy
+- [x] `conn-smythe` (HAND, 54 answers): Name a Conn Smythe Trophy winner
+- [x] `hart-winner` (HAND, 63 answers): Name a Hart Trophy winner
 - [ ] `ea-nhl-cover` (HAND, 89 answers): Name a player on an EA NHL game cover
 - [ ] `nhl-moved-team` (HAND, 12 answers): Name an NHL team that moved to a new city
-- [ ] `nhl-50-goals` (HAND, 102 answers): Name an NHL player who scored 50 goals in a season
+- [x] `nhl-50-goals` (HAND, 102 answers): Name an NHL player who scored 50 goals in a season
 - [ ] `nhl-same-initials` (LIST NHL_SAME_INITIALS, 540 answers): Name an NHL player whose first and last names start with the same letter
 
 ### Ottawa
 - [ ] `ottawa-neighbourhood` (LIST OTTAWA_NEIGHBOURHOODS, 300 answers): Name an Ottawa neighbourhood
-- [ ] `ottawa-landmark` (HAND, 58 answers): Name an Ottawa landmark or attraction
+- [x] `ottawa-landmark` (HAND, 58 answers): Name an Ottawa landmark or attraction
 - [ ] `o-train-station` (HAND, 41 answers): Name an O-Train station
 - [ ] `beavertails-flavour` (HAND, 14 answers): Name a BeaverTails flavour
 - [ ] `ottawa-sports-team` (HAND, 36 answers): Name an Ottawa sports team, ever
@@ -504,7 +504,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `sens-playoff-foe` (HAND, 13 answers): Name a team the Sens played in the playoffs
 - [ ] `sens-goalie` (LIST SENATORS_GOALIES, 53 answers): Name a Senators goalie, ever
 - [ ] `sens-first-rounder` (HAND, 39 answers): Name a Senators first-round draft pick
-- [ ] `sens-30-goals` (HAND, 13 answers): Name a Senator who scored 30 goals in a season
+- [x] `sens-30-goals` (HAND, 13 answers): Name a Senator who scored 30 goals in a season
 - [ ] `sens-birth-country` (HAND, 20 answers): Name a country a Senator was born in
 
 ### Sports
