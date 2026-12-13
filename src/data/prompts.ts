@@ -17192,6 +17192,31 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "marathon-faction",
+    category: "Marathon",
+    prompt: "Name a faction in Marathon",
+    hint: "The six that hand out contracts.",
+    rules: "The six factions on the Marathon wiki (Category:Factions).",
+    sources: ["Marathon Wiki (marathonthegame.fandom.com): Factions; Arachne; CyberAcme; MIDA; NuCaloric; Sekiguchi; Traxus; PvE"],
+    answers: [
+      { text: "Traxus", tier: "plankton", points: 10,
+        note: "The biggest corporation in human history. Helped build the Marathon." },
+      { text: "Arachne", tier: "plankton", points: 10,
+        note: "A religion: sleep, cryosleep and death are all journeys to salvation." },
+      { text: "CyberAcme", aliases: ["Cyber Acme"], tier: "schooler", points: 30,
+        note: "Ran the Marathon's AI." },
+      { text: "MIDA", tier: "rare", points: 60,
+        note: "Revolutionaries, against the UESC." },
+      { text: "Sekiguchi", aliases: ["Sekiguchi Genetics"], tier: "deep-cut", points: 85,
+        note: "They make the runner shells." },
+      { text: "NuCaloric", aliases: ["Nu Caloric"], tier: "one-in-a-krillion", points: 100,
+        funFact: "NuCaloric got big feeding people through a famine in the 2360s. Now it sells basic goods to all of Sol." },
+      { text: "UESC", aliases: ["Unified Earth Space Council"], tier: "miss", points: 0,
+        note: "The enemy, not a faction. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.

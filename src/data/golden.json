@@ -7808,5 +7808,23 @@
       "Brad Marchand",
       "Eric Staal"
     ]
+  },
+  "marathon-faction": {
+    "accept": [
+      "traxus",
+      "arachne",
+      "cyberacme",
+      "cyber acme",
+      "mida",
+      "sekiguchi",
+      "nucaloric"
+    ],
+    "reject": [
+      "UESC",
+      "Bungie",
+      "Durandal",
+      "Leela",
+      "Tau Ceti"
+    ]
   }
 }
