@@ -19,9 +19,10 @@ async function steamGames() {
   return { entries: names.map((name) => ({ name, aliases: [], score: 0, desc: "" })) };
 }
 
-const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more } = {}) => async () => {
+const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more, drop } = {}) => async () => {
   const { entries, query } = await wikidata(where, { min, aliasLangs });
   // `more`: entries from a second source for what Wikidata lacks; score 0 puts them in Bar Down, and Wikidata's copy wins.
+  if (drop) for (let i = entries.length - 1; i >= 0; i--) if (drop(entries[i])) entries.splice(i, 1);
   const extra = more ? await more() : null;
   if (extra) for (const e of extra.entries) entries.push(e); // not push(...): 200k Steam games overflow the stack
   // People: the English Wikipedia title is the name (labels get vandalised), the label stays as an alias.
@@ -76,7 +77,7 @@ export default {
   BOARD_GAMES: wd("board games (instances of board game Q131436, tabletop game Q3244175, abstract strategy game Q573573, chess variant Q299191 or game on cell board Q18703581)",
     "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   CONSOLES: wd("video game consoles (instance or subclass of home Q17589470 / handheld Q941818 console, or console model Q56682555/Q115187350, or plain video game console Q8076: Ouya, Atari Jaguar)",
-    "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 wd:Q8076 }", { min: 5, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+    "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 wd:Q8076 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, drop: (e) => e.name === "Atari" }),
   GREEK_GODS: wd("Greek deities (Q22989102 and subclasses)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   NORSE_GODS: wd("Norse deities (Q16513881 / Æsir Q170358)", "{ ?item wdt:P31/wdt:P279* wd:Q16513881 } UNION { ?item wdt:P31 wd:Q170358 }", { min: 5, cuts: { plankton: 0, schooler: 0.2, rare: 0.5 } }),
   WEB_BROWSERS: wd("web browsers (Q6368 and subclasses), all Wikidata sitelink counts", "?item wdt:P31/wdt:P279* wd:Q6368.", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / browser$/i }),

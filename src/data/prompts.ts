@@ -9220,7 +9220,7 @@ export const PROMPTS: Prompt[] = [
     category: "Games",
     prompt: "Name a video game console",
     hint: "Any home or handheld console, old or new.",
-    sources: ["Wikidata (query.wikidata.org): video game consoles, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): video game consoles, ranked by sitelinks, retrieved 2026-12-13"],
     alsoValid: "CONSOLES",
     listAliases: { "Jaguar": "Atari Jaguar", "Magnavox Odyssey": "Odyssey", "Vita": "PlayStation Vita", "Genesis": "Sega Genesis/Mega Drive", "Saturn": "Sega Saturn" },
     answers: [
@@ -9242,7 +9242,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Greek god or goddess",
     hint: "Any god from Greek myths.",
     rules: "Greek deities on Wikidata (gods, Titans, minor gods; heroes made gods, like Heracles, count).",
-    sources: ["Wikidata (query.wikidata.org): Greek deities, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): Greek deities, ranked by sitelinks, retrieved 2026-12-13"],
     alsoValid: "GREEK_GODS",
     answers: [
       { text: "Zeus", tier: "plankton", points: 10 },
@@ -9270,7 +9270,7 @@ export const PROMPTS: Prompt[] = [
     category: "Myths",
     prompt: "Name a Norse god or goddess",
     hint: "Any god from Norse myths.",
-    sources: ["Wikidata (query.wikidata.org): Norse deities, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): Norse deities, ranked by sitelinks, retrieved 2026-12-13"],
     alsoValid: "NORSE_GODS",
     answers: [
       { text: "Sif", tier: "deep-cut", points: 85 },
@@ -9293,7 +9293,7 @@ export const PROMPTS: Prompt[] = [
     category: "Tech",
     prompt: "Name a web browser",
     hint: "Anything you browse the internet with.",
-    sources: ["Wikidata (query.wikidata.org): web browsers (what counts; the top tiers are picked by hand), retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): web browsers (what counts; the top tiers are picked by hand), retrieved 2026-12-13"],
     alsoValid: "WEB_BROWSERS",
     listAliases: { "Dolphin": "Dolphin Browser", "Silk": "Amazon Silk", "Whale": "Naver Whale", "Iron": "SRWare Iron", "Atlas": "ChatGPT Atlas" },
     headByHand: true,
@@ -9337,7 +9337,7 @@ export const PROMPTS: Prompt[] = [
     category: "Tech",
     prompt: "Name a social media app",
     hint: "Any social network or app for posting and chatting.",
-    sources: ["Wikidata (query.wikidata.org): social networking services and social media, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): social networking services and social media, ranked by sitelinks, retrieved 2026-12-13"],
     alsoValid: "SOCIAL_APPS",
     answers: [
       { text: "Telegram", tier: "deep-cut", points: 85 },
@@ -9484,7 +9484,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Gen 2 Pokémon",
     hint: "Johto: #152 Chikorita to #251 Celebi.",
     rules: "Species first added in Gold and Silver (#152-251).",
-    sources: ["PokéAPI database (species), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
+    sources: ["PokéAPI database (species), Wikidata sitelinks for familiarity, retrieved 2026-12-13"],
     alsoValid: "POKEMON_GEN2",
     answers: [
       { text: "Togepi", tier: "plankton", points: 10 },
@@ -9504,7 +9504,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Gen 3 Pokémon",
     hint: "Hoenn: #252 Treecko to #386 Deoxys.",
     rules: "Species first added in Ruby and Sapphire (#252-386).",
-    sources: ["PokéAPI database (species), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
+    sources: ["PokéAPI database (species), Wikidata sitelinks for familiarity, retrieved 2026-12-13"],
     alsoValid: "POKEMON_GEN3",
     answers: [
       { text: "Mudkip", tier: "plankton", points: 10 },
@@ -9523,7 +9523,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Gen 4 Pokémon",
     hint: "Sinnoh: #387 Turtwig to #493 Arceus.",
     rules: "Species first added in Diamond and Pearl (#387-493).",
-    sources: ["PokéAPI database (species), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
+    sources: ["PokéAPI database (species), Wikidata sitelinks for familiarity, retrieved 2026-12-13"],
     alsoValid: "POKEMON_GEN4",
     answers: [
       { text: "Piplup", tier: "plankton", points: 10 },
@@ -9543,7 +9543,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Pokémon move",
     hint: "Any attack or move from the main games.",
     rules: "Moves from the main games (Z-Moves and Max Moves don't count).",
-    sources: ["PokéAPI database (moves), retrieved 2026-12-12"],
+    sources: ["PokéAPI database (moves), retrieved 2026-12-13"],
     alsoValid: "POKEMON_MOVES",
     headByHand: true,
     answers: [
@@ -9637,7 +9637,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a Pokémon ability",
     hint: "Any ability, like Levitate or Blaze.",
-    sources: ["PokéAPI database (abilities), retrieved 2026-12-12"],
+    sources: ["PokéAPI database (abilities), retrieved 2026-12-13"],
     alsoValid: "POKEMON_ABILITIES",
     headByHand: true,
     answers: [
@@ -9707,7 +9707,7 @@ export const PROMPTS: Prompt[] = [
     category: "Pokémon",
     prompt: "Name a type of Poké Ball",
     hint: "Any ball you catch Pokémon with.",
-    sources: ["PokéAPI database (items: standard, special and Apricorn balls), retrieved 2026-12-12"],
+    sources: ["PokéAPI database (items: standard, special and Apricorn balls), retrieved 2026-12-13"],
     alsoValid: "POKE_BALLS",
     answers: [
       { text: "Poké Ball", aliases: ["Pokeball", "Poke Ball", "Pokéball"], tier: "plankton", points: 10 },
@@ -9762,7 +9762,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name an NHL player, ever",
     hint: "Anyone who played an NHL regular-season game.",
-    sources: ["NHL stats API (api.nhle.com), every skater and goalie, retrieved 2026-12-12"],
+    sources: ["NHL stats API (api.nhle.com), every skater and goalie, retrieved 2026-12-13"],
     alsoValid: "NHL_PLAYERS",
     listAliases: { "Pasta": "David Pastrnak", "Vasy": "Andrei Vasilevskiy", "Hossa": "Marian Hossa", "EK65": "Erik Karlsson", "Sid": "Sidney Crosby", "Gretz": "Wayne Gretzky", "Mario": "Mario Lemieux", "Mr. Hockey": "Gordie Howe", "Super Mario": "Mario Lemieux", "The Rocket": "Maurice Richard", "Rocket Richard": "Maurice Richard", "Golden Brett": "Brett Hull", "The Golden Jet": "Bobby Hull", "Mess": "Mark Messier", "The Moose": "Mark Messier", "Bread Man": "Artemi Panarin", "Breadman": "Artemi Panarin", "Flower": "Marc-Andre Fleury", "MAF": "Marc-Andre Fleury", "King Henrik": "Henrik Lundqvist", "The Dominator": "Dominik Hasek", "The Finnish Flash": "Teemu Selanne", "Sid the Kid": "Sidney Crosby", "Ovi": "Alex Ovechkin", "The Great 8": "Alex Ovechkin", "Geno": "Evgeni Malkin", "Kuch": "Nikita Kucherov", "Mackinnon": "Nathan MacKinnon", "Mac": "Nathan MacKinnon", "Matthews": "Auston Matthews", "Point": "Brayden Point", "Nurse": "Darnell Nurse", "Weight": "Doug Weight", "Wheeler": "Blake Wheeler", "Rust": "Bryan Rust" },
     answers: [
@@ -9781,7 +9781,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name a Montreal Canadiens player, ever",
     hint: "Anyone who played for the Habs.",
-    sources: ["NHL stats API (api.nhle.com): every Canadiens player, by games for the team, retrieved 2026-12-12"],
+    sources: ["NHL stats API (api.nhle.com): every Canadiens player, by games for the team, retrieved 2026-12-13"],
     alsoValid: "CANADIENS_PLAYERS",
     listAliases: { "Weber": "Shea Weber", "The Rocket": "Maurice Richard", "Rocket": "Maurice Richard", "Le Gros Bill": "Jean Beliveau", "Flower": "Guy Lafleur", "Patty": "Max Pacioretty" },
     answers: [
@@ -9800,7 +9800,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name an Edmonton Oilers player, ever",
     hint: "Anyone who played for the Oilers in the NHL.",
-    sources: ["NHL stats API (api.nhle.com): every Oilers player, by games for the team, retrieved 2026-12-12"],
+    sources: ["NHL stats API (api.nhle.com): every Oilers player, by games for the team, retrieved 2026-12-13"],
     alsoValid: "OILERS_PLAYERS",
     listAliases: { "RNH": "Ryan Nugent-Hopkins", "Nuge": "Ryan Nugent-Hopkins", "Leon": "Leon Draisaitl", "Gretz": "Wayne Gretzky", "The Great One": "Wayne Gretzky" },
     answers: [
@@ -9819,7 +9819,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name a Vancouver Canucks player, ever",
     hint: "Anyone who played for the Canucks.",
-    sources: ["NHL stats API (api.nhle.com): every Canucks player, by games for the team, retrieved 2026-12-12"],
+    sources: ["NHL stats API (api.nhle.com): every Canucks player, by games for the team, retrieved 2026-12-13"],
     alsoValid: "CANUCKS_PLAYERS",
     listAliases: {"Sedin":"Henrik Sedin", "Petey": "Elias Pettersson", "Hughes": "Quinn Hughes", "Bertuzzi": "Todd Bertuzzi", "The Russian Rocket": "Pavel Bure", "Bure": "Pavel Bure", "Lu": "Roberto Luongo" },
     answers: [
@@ -9838,7 +9838,7 @@ export const PROMPTS: Prompt[] = [
     category: "NHL",
     prompt: "Name a Calgary Flames player, ever",
     hint: "Anyone who played for the Flames (Atlanta years count).",
-    sources: ["NHL stats API (api.nhle.com): every Flames player, by games for the team, retrieved 2026-12-12"],
+    sources: ["NHL stats API (api.nhle.com): every Flames player, by games for the team, retrieved 2026-12-13"],
     alsoValid: "FLAMES_PLAYERS",
     listAliases: { "Iggy": "Jarome Iginla", "Kipper": "Miikka Kiprusoff", "Johnny Hockey": "Johnny Gaudreau", "Gio": "Mark Giordano", "Chucky": "Matthew Tkachuk" },
     answers: [
@@ -9863,7 +9863,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Netflix original series",
     hint: "Any show Netflix made or premiered.",
     rules: "Series whose original network on Wikidata is Netflix (3,000+ IMDb votes).",
-    sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata original broadcaster, retrieved 2026-12-12"],
+    sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata original broadcaster, retrieved 2026-12-13"],
     alsoValid: "TV_NETFLIX",
     listAliases: {"Drive to Survive":"Formula 1: Drive to Survive", "La Casa de Papel": "Money Heist" },
     answers: [
@@ -9889,7 +9889,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name an HBO show",
     hint: "Any series that first aired on HBO.",
     rules: "Series whose original network on Wikidata is HBO (3,000+ IMDb votes).",
-    sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata original broadcaster, retrieved 2026-12-12"],
+    sources: ["IMDb non-commercial datasets (votes = familiarity) + Wikidata original broadcaster, retrieved 2026-12-13"],
     alsoValid: "TV_HBO",
     answers: [
       { text: "Hacks", aliases: ["Peacemaker", "The Pitt", "Station Eleven", "Our Flag Means Death", "Tokyo Vice", "The Flight Attendant"], tier: "miss", points: 0, note: "A Max original: it never aired on HBO first. Off the post." },
