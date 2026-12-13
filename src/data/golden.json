@@ -8640,5 +8640,46 @@
       "Ruby",
       "Global Elite"
     ]
+  },
+  "canadian-nba": {
+    "accept": [
+      "sga",
+      "shai gilgeous-alexander",
+      "steve nash",
+      "nash",
+      "jamal murray",
+      "wiggins",
+      "rj barrett",
+      "dillon brooks",
+      "lu dort",
+      "tristan thompson",
+      "olynyk",
+      "edey",
+      "mathurin",
+      "shaedon sharpe",
+      "cory joseph",
+      "dwight powell",
+      "andrew nembhard",
+      "naw",
+      "trey lyles",
+      "chris boucher",
+      "anthony bennett",
+      "rick fox",
+      "stauskas",
+      "dalembert",
+      "magloire",
+      "bill wennington",
+      "hank biasatti",
+      "biasatti",
+      "gino sovran"
+    ],
+    "reject": [
+      "Kyle Lowry",
+      "Vince Carter",
+      "Pascal Siakam",
+      "Jay Triano",
+      "Fred VanVleet",
+      "Scottie Barnes"
+    ]
   }
 }
