@@ -15895,6 +15895,37 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "ottawa-born-nhl",
+    category: "NHL",
+    prompt: "Name an NHL player born in Ottawa",
+    hint: "Born anywhere in today's Ottawa: Nepean, Kanata, Orléans and the rest count.",
+    rules: "Every NHL player (regular season) whose NHL bio gives a birthplace in today's City of Ottawa.",
+    sources: ["NHL stats API (skater + goalie bios, by birth city)","Wikipedia: Clint Benedict, King Clancy, Steve Yzerman, Claude Giroux, Jean-Gabriel Pageau","Lijiang Tower, Feb 2023 (#WEEGARWATCH2023)"],
+    alsoValid: "OTTAWA_BORN_NHL",
+    answers: [
+      { text: "Jean-Gabriel Pageau", aliases: ["Pageau", "JG Pageau"], tier: "plankton", points: 10,
+        note: "Born in Ottawa, raised across the river in Hull, drafted by his hometown Sens. Empty netter." },
+      { text: "Rod Brind'Amour", aliases: ["Brind'Amour", "Brind Amour", "Rod the Bod"], tier: "plankton", points: 10 },
+      { text: "Denis Potvin", aliases: ["Potvin"], tier: "plankton", points: 10 },
+      { text: "MacKenzie Weegar", aliases: ["Weegar", "Mackenzie Weegar"], tier: "too-clever", points: 15,
+        note: "Ottawa-born. Alex, Feb 2023, when the trade rumour died: \"we went from weegar watch to matt suicide watch\". Spin-o-rama." },
+      { text: "Cody Ceci", aliases: ["Ceci"], tier: "schooler", points: 30 },
+      { text: "Marc Methot", aliases: ["Methot"], tier: "schooler", points: 30 },
+      { text: "Mark Borowiecki", aliases: ["Borowiecki", "Boro"], tier: "schooler", points: 30 },
+      { text: "King Clancy", aliases: ["Clancy"], tier: "deep-cut", points: 85,
+        note: "1923 Stanley Cup game, for the Senators: when the goalie took a penalty, Clancy went in net. The only NHLer to play all six positions in one game." },
+      { text: "Clint Benedict", aliases: ["Benedict", "Praying Benny"], tier: "one-in-a-krillion", points: 100,
+        funFact: "Original Senators goalie and the first NHL goalie to wear a mask. He also kept dropping to the ice, which was illegal, so the NHL changed the rule for him." },
+      { text: "Steve Yzerman", aliases: ["Yzerman", "Stevie Y"], tier: "miss", points: 0,
+        note: "Grew up in Nepean, but born in Cranbrook, BC. Off the post." },
+      { text: "Claude Giroux", aliases: ["Giroux"], tier: "miss", points: 0,
+        note: "Born in Hearst, Ontario. Moved to Ottawa at 14. Off the post." },
+      { text: "Brady Tkachuk", tier: "miss", points: 0,
+        note: "Born in Scottsdale, Arizona. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.

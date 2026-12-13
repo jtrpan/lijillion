@@ -7225,5 +7225,33 @@
       "Rocky",
       "Ice Princess"
     ]
+  },
+  "ottawa-born-nhl": {
+    "accept": [
+      "pageau",
+      "rod brind'amour",
+      "brind amour",
+      "denis potvin",
+      "weegar",
+      "cody ceci",
+      "methot",
+      "boro",
+      "king clancy",
+      "clint benedict",
+      "dan boyle",
+      "mike gartner",
+      "derek roy",
+      "marc savard",
+      "calvin de haan",
+      "bruce cassidy"
+    ],
+    "reject": [
+      "Steve Yzerman",
+      "Claude Giroux",
+      "Brady Tkachuk",
+      "Tim Stutzle",
+      "Daniel Alfredsson",
+      "Connor McDavid"
+    ]
   }
 }

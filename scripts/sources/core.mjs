@@ -16,11 +16,11 @@ const franchise = (id, label) => async () => {
   return [`NHL stats API: all ${all.length} ${label} players, by games played for the team (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
 };
 // NHL's own stats API: every skater and/or goalie matching a cayenne filter, by regular-season games played.
-async function nhl(filter, kinds = ["skater", "goalie"]) {
+async function nhl(filter, kinds = ["skater", "goalie"], report = "summary") { // report "bios" can filter by birthCity
   const out = [];
   for (const kind of kinds)
     for (let start = 0; ; start += 100) { // the API returns at most 100 rows a page
-      const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/summary?isAggregate=true&isGame=false&start=${start}&limit=100&` +
+      const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/${report}?isAggregate=true&isGame=false&start=${start}&limit=100&` +
         `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"},{"property":"playerId","direction":"ASC"}]')}` + // playerId: ties otherwise repeat/skip across pages
         `&cayenneExp=${encodeURIComponent(filter)}`);
       out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId) })));
@@ -49,6 +49,11 @@ export default {
   async DEADLOCK_HEROES() {
     const heroes = await category("Heroes", "https://deadlock.wiki");
     return ["deadlock.wiki Category:Heroes", flat("deep-cut", heroes.map((h) => h.title).filter((t) => !t.startsWith("Heroes")))];
+  },
+  async OTTAWA_BORN_NHL() {
+    const towns = ["Ottawa", "Nepean", "Kanata", "Orleans", "Orléans", "Gloucester", "Vanier", "Cumberland", "Manotick", "Stittsville", "Carp", "Osgoode", "Barrhaven", "Navan", "Greely", "Metcalfe"];
+    const all = await nhl(`(${towns.map((t) => `birthCity="${t}"`).join(" or ")}) and birthStateProvinceCode="ON" and gameTypeId=2`, ["skater", "goalie"], "bios");
+    return [`NHL stats API (bios): all ${all.length} NHL players born in today's City of Ottawa (Ottawa + the towns amalgamated in 2001), by fame`, await byFame(all)];
   },
   async SIEGE_OPERATORS() {
     const host = "https://rainbowsix.fandom.com";
