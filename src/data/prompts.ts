@@ -1253,8 +1253,10 @@ export const PROMPTS: Prompt[] = [
     id: "worlds-winner",
     category: "LoL Esports",
     prompt: "Name a team that won League Worlds",
+    alsoValid: "LEAGUE_WORLDS_WINNERS",
+    headByHand: true,
     hint: "Any year, 2011 to 2026.",
-    sources: ["every champion through Worlds 2026 (Wikipedia)"],
+    sources: ["Leaguepedia Cargo TournamentResults: winners for every World Championship main event (2011–2026)"],
     answers: [
       { text: "T1", aliases: ["SKT", "SK Telecom T1", "SKT T1"], tier: "plankton", points: 10,
         note: "T1. Six titles. Faker. Of course. Empty Netter." },

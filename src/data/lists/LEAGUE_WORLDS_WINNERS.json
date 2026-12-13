@@ -1,0 +1,28 @@
+{
+ "name": "LEAGUE_WORLDS_WINNERS",
+ "source": "Leaguepedia Cargo TournamentResults: champions from all 16 World Championship main events; Teams.RenamedTo resolves 1 name change(s)",
+ "retrieved": "2026-12-13",
+ "method": "Fetched all first-place TournamentResults attached to World Championship pages, then excluded qualifiers, regional finals, play-ins, and main-event subpages by their source page titles. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=TournamentResults&fields=Team%2CPlace_Number%2COverviewPage&where=Place_Number%3D1+AND+OverviewPage+LIKE+%22%25World+Championship%25%22&order_by=OverviewPage+ASC",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=Teams&fields=Name%2CRenamedTo&where=Name+IN+%28%27Samsung+White%27%2C%27SK+Telecom+T1%27%2C%27Samsung+Galaxy%27%2C%27Invictus+Gaming%27%2C%27FunPlus+Phoenix%27%2C%27DAMWON+Gaming%27%2C%27EDward+Gaming%27%2C%27DRX%27%2C%27T1%27%2C%27Bilibili+Gaming%27%2C%27Fnatic%27%2C%27Taipei+Assassins%27%29"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Bilibili Gaming",
+   "DAMWON Gaming",
+   "DRX",
+   "EDward Gaming",
+   "Fnatic",
+   "FunPlus Phoenix",
+   "Invictus Gaming",
+   "Samsung Galaxy",
+   "Samsung White",
+   "T1",
+   "Taipei Assassins"
+  ]
+ },
+ "aliases": {
+  "SK Telecom T1": "T1"
+ }
+}

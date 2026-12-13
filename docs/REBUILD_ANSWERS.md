@@ -93,7 +93,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `lol-champ-two-part-name` (LIST LEAGUE_TWO_PART_NAME + hand tiers): Name a League champion with a space or an apostrophe in their name
 
 ### LoL Esports
-- [x] `worlds-winner` (HAND, 11 answers): Name a team that won League Worlds
+- [x] `worlds-winner` (LIST LEAGUE_WORLDS_WINNERS + hand tiers): Name a team that won League Worlds
 - [ ] `esports-org` (HAND, 115 answers): Name an esports organization
 - [x] `t1-player` (LIST T1_PLAYERS, 69 answers): Name a T1 League player, ever
 - [x] `lck-team` (LIST LCK_TEAMS, 98 answers): Name an LCK team, any era

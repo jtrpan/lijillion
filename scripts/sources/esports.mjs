@@ -97,6 +97,21 @@ async function lckTeams() {
 }
 
 export default {
+  async LEAGUE_WORLDS_WINNERS() {
+    const rows = await cargo({ tables: "TournamentResults", fields: "Team,Place_Number,OverviewPage",
+      where: 'Place_Number=1 AND OverviewPage LIKE "%World Championship%"', order_by: "OverviewPage ASC" });
+    const events = rows.filter((r) => /^(?:Season \d+ World Championship|\d{4} Season World Championship)$/.test(r.OverviewPage));
+    const rawNames = [...new Set(events.map((r) => r.Team))];
+    const quoted = rawNames.map((name) => `'${name.replace(/'/g, "\\'")}'`).join(",");
+    const teamRows = await cargo({ tables: "Teams", fields: "Name,RenamedTo", where: `Name IN (${quoted})` });
+    const renamed = new Map(teamRows.filter((t) => t.RenamedTo).map((t) => [t.Name, t.RenamedTo]));
+    const sourceNames = new Set(rawNames);
+    const names = rawNames.filter((n) => !(renamed.has(n) && sourceNames.has(renamed.get(n))));
+    const aliases = Object.fromEntries(rawNames.filter((n) => renamed.has(n) && sourceNames.has(renamed.get(n))).map((n) => [n, renamed.get(n)]));
+    return { source: `Leaguepedia Cargo TournamentResults: champions from all ${events.length} World Championship main events; Teams.RenamedTo resolves ${Object.keys(aliases).length} name change(s)`,
+      method: "Fetched all first-place TournamentResults attached to World Championship pages, then excluded qualifiers, regional finals, play-ins, and main-event subpages by their source page titles.",
+      tiers: { "deep-cut": names.sort() }, aliases };
+  },
   async CAEDREL_TEAMS() {
     // Leaguepedia's player game and tournament roster records, keyed to Caedrel's player link.
     const scores = new Map();
