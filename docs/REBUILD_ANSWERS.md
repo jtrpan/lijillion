@@ -213,7 +213,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `dnd-class` (HAND, 14 answers): Name a D&D class
 - [x] `dnd-sea-monster` (HAND, 23 answers): Name a D&D monster that lives in water
 - [x] `dnd-condition` (HAND, 15 answers): Name a D&D condition
-- [ ] `dnd-damage-type` (HAND, 13 answers): Name a D&D damage type
+- [x] `dnd-damage-type` (HAND, 13 answers): Name a D&D damage type
 
 ### Deadlock
 - [ ] `deadlock-hero` (LIST DEADLOCK_HEROES, 44 answers): Name a Deadlock hero
