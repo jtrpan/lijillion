@@ -172,6 +172,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   presidents-trophy, conn-smythe. Notes: a scan of Matt's and the boys' chat lines against existing answers
   (scratchpad mattscan.ts) gave "You, 2023: ..." / "Alex, 2023: ..." notes on ~50 answers (skip skin/cosmetic lines).
   its-over already existed: grep ids AND prompt texts for the topic word before drafting.
+- **2026-12-13 (small hours)**: 12 more (490). marathon-faction, world-series-mvp / cy-young (MLB Stats API awards
+  WSMVP, ALCY/NLCY/MLBCY), nba-finals-mvp, hart-winner (records API trophyId 8), ea-nhl-cover (Wikipedia series table,
+  regional covers in, "citation needed" store covers out), team-colour + team-no-s (puzzles checked against all 124
+  NHL/NBA/MLB/NFL team lists: "Predators" hides "red", the Cardinals are named for the colour), never-won-cup (as of
+  the 2026 Final), f1-grand-prix (Jolpica race names: in 2026 the Bahrain GP ran at Sepang because of the Iran war and
+  Spain moved to Madrid), hockey-insider (group: tweet links in the export counted by X handle, a good group source),
+  sens-30-goals (stats API, franchiseId 30). Skipped: 2023 fantasy football standings (only in an image).
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
