@@ -376,7 +376,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### NFL
 - [x] `nfl-team` (LIST NFL_TEAMS, 32 answers): Name an NFL team
-- [ ] `nfl-qb` (LIST NFL_QUARTERBACKS, 1424 answers): Name an NFL quarterback, ever
+- [x] `nfl-qb` (LIST NFL_QUARTERBACKS, 1424 answers): Name an NFL quarterback, ever
 - [x] `super-bowl-mvp` (HAND, 50 answers): Name a Super Bowl MVP
 
 ### NHL

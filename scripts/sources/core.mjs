@@ -253,14 +253,30 @@ export default {
       ["Kansas City Kings", "Sacramento Kings"], ["Buffalo Braves", "Los Angeles Clippers"], ["San Diego Clippers", "Los Angeles Clippers"], ["Minneapolis Lakers", "Los Angeles Lakers"]]);
   },
   async NFL_TEAMS() {
-    return teams("the 32 NFL teams", ["Arizona Cardinals", "Atlanta Falcons", "Baltimore Ravens", "Buffalo Bills", "Carolina Panthers",
-      "Chicago Bears", "Cincinnati Bengals", "Cleveland Browns", "Dallas Cowboys", "Denver Broncos", "Detroit Lions", "Green Bay Packers", "Houston Texans", "Indianapolis Colts",
-      "Jacksonville Jaguars", "Kansas City Chiefs", "Las Vegas Raiders", "Los Angeles Chargers", "Los Angeles Rams", "Miami Dolphins", "Minnesota Vikings", "New England Patriots",
-      "New Orleans Saints", "New York Giants", "New York Jets", "Philadelphia Eagles", "Pittsburgh Steelers", "San Francisco 49ers", "Seattle Seahawks", "Tampa Bay Buccaneers",
-      "Tennessee Titans", "Washington Commanders"], [["Washington Redskins", "Washington Commanders"], ["Washington Football Team", "Washington Commanders"],
-      ["St. Louis Rams", "Los Angeles Rams"], ["Oakland Raiders", "Las Vegas Raiders"], ["Los Angeles Raiders", "Las Vegas Raiders"], ["San Diego Chargers", "Los Angeles Chargers"],
-      ["Baltimore Colts", "Indianapolis Colts"], ["Houston Oilers", "Tennessee Titans"], ["St. Louis Cardinals", "Arizona Cardinals"], ["Phoenix Cardinals", "Arizona Cardinals"],
-      ["Boston Patriots", "New England Patriots"]]);
+    const url = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams?limit=100";
+    const directory = await get(url);
+    const names = directory.sports?.[0]?.leagues?.[0]?.teams?.map((row) => row.team.displayName);
+    if (!names || names.length !== 32 || new Set(names).size !== 32)
+      throw new Error(`ESPN NFL directory should contain 32 unique current teams, found ${names?.length ?? 0}`);
+    const history = [
+      ["Washington Commanders", ["Washington Redskins", "Washington Football Team"], "Washington Commanders"],
+      ["Los Angeles Rams", ["St. Louis Rams"], "Los Angeles Rams"],
+      ["Las Vegas Raiders", ["Oakland Raiders", "Los Angeles Raiders"], "Las Vegas Raiders"],
+      ["Los Angeles Chargers", ["San Diego Chargers"], "Los Angeles Chargers"],
+      ["Indianapolis Colts", ["Baltimore Colts"], "Indianapolis Colts"],
+      ["Tennessee Titans", ["Houston Oilers"], "Tennessee Titans"],
+      ["Arizona Cardinals", ["St. Louis Cardinals", "Phoenix Cardinals"], "Arizona Cardinals"],
+      ["New England Patriots", ["Boston Patriots"], "New England Patriots"],
+    ];
+    for (const [team, formerNames, page] of history) {
+      if (!names.includes(team)) throw new Error(`ESPN NFL directory is missing ${team}`);
+      const article = await wikitext(page);
+      for (const former of formerNames)
+        if (!article.toLocaleLowerCase().includes(former.toLocaleLowerCase()))
+          throw new Error(`${page} no longer verifies former team name ${former}`);
+    }
+    const moved = history.flatMap(([team, formerNames]) => formerNames.map((former) => [former, team]));
+    return teams(`ESPN NFL teams API (32 current franchises) + fetched Wikipedia histories for prior franchise names`, names, moved);
   },
   // F1 from 2019 on only (Matt knows the Drive to Survive era). Jolpica = the Ergast F1 database. Tiers come from the data.
   async F1_DRIVERS() {

@@ -1682,6 +1682,7 @@ export const PROMPTS: Prompt[] = [
     id: "nfl-team",
     category: "NFL",
     prompt: "Name an NFL team",
+    sources: ["ESPN NFL teams API (32 current teams); Wikipedia franchise histories for former names"],
     alsoValid: "NFL_TEAMS",
     listAliases: { "Bucs": "Tampa Bay Buccaneers", "Niners": "San Francisco 49ers", "Jags": "Jacksonville Jaguars", "Pats": "New England Patriots" },
     headByHand: true,
@@ -8733,7 +8734,7 @@ export const PROMPTS: Prompt[] = [
     category: "NFL",
     prompt: "Name an NFL quarterback, ever",
     hint: "Anyone who played QB in the NFL.",
-    sources: ["Wikidata: NFL quarterbacks, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata NFL-player links and alternate labels for familiarity; nflverse players.csv: all QB positions with an NFL season"],
     alsoValid: "NFL_QUARTERBACKS",
     listAliases: {"Lamar":"Lamar Jackson", "Newton": "Cam Newton", "Bradford": "Sam Bradford", "Stafford": "Matthew Stafford", "Hurts": "Jalen Hurts", "Dalton": "Andy Dalton", "Cousins": "Kirk Cousins", "Sanchez": "Mark Sanchez", "Watson": "Deshaun Watson", "Dawson": "Len Dawson", "Moon": "Warren Moon" },
     answers: [
