@@ -7414,5 +7414,38 @@
       "Medic",
       "Tank"
     ]
+  },
+  "ow-ultimate": {
+    "accept": [
+      "nano boost",
+      "nano",
+      "dragonblade",
+      "high noon",
+      "deadeye",
+      "primal rage",
+      "earthshatter",
+      "grav",
+      "self destruct",
+      "nerf this",
+      "pulse bomb",
+      "minefield",
+      "meteor strike",
+      "resurrect",
+      "rez",
+      "shield generator",
+      "bob",
+      "orbital ray",
+      "kitsune rush",
+      "lights out",
+      "deliverance"
+    ],
+    "reject": [
+      "Immortality Field",
+      "Lamp",
+      "Defense Matrix",
+      "Recall",
+      "Blink",
+      "Jump Pack"
+    ]
   }
 }
