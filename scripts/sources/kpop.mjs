@@ -29,6 +29,7 @@ const result = (all, what) => ({
 });
 
 export default {
+  async KPOP_KATSEYE_MEOVV() { return result(await idols((c) => /^(KATSEYE|MEOVV)$/i.test(c[6])), "KATSEYE and MEOVV members"); },
   async KPOP_JAPANESE() { return result(await idols((c) => c[7] === "Japan" || c[8] === "Japan"), "Japanese female idols (country or second country Japan)"); },
   async KPOP_IDOLS() {
     const all = await idols();

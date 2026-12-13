@@ -1201,6 +1201,9 @@ export const PROMPTS: Prompt[] = [
     id: "katseye-meovv-member",
     category: "K-pop",
     prompt: "Name a KATSEYE or MEOVV member",
+    sources: ["dbkpop.com female K-pop idol database, Dec 2026"],
+    alsoValid: "KPOP_KATSEYE_MEOVV",
+    headByHand: true,
     answers: [
       { text: "Manon", aliases: ["Manon Bannerman"], tier: "plankton", points: 10 },
       { text: "Sophia", aliases: ["Sophia Laforteza"], tier: "plankton", points: 10 },
@@ -2975,6 +2978,9 @@ export const PROMPTS: Prompt[] = [
     id: "ottawa-landmark",
     category: "Ottawa",
     prompt: "Name an Ottawa landmark or attraction",
+    sources: ["Wikidata: every place located in Ottawa (P131+ Q1930), Dec 2026"],
+    alsoValid: "OTTAWA_PLACES",
+    headByHand: true,
     answers: [
       { text: "Mackenzie King Estate", aliases: ["Moorside"], tier: "miss", points: 0, note: "It's in Gatineau Park. Quebec again. Off the post." },
       { text: "Terry Fox statue", tier: "deep-cut", points: 85 },

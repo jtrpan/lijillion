@@ -86,6 +86,11 @@ export default {
     { min: 6, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / bread$/i }),
   NINTENDO_GAMES: wd("video games published by Nintendo (Q8093)", "?item wdt:P31 wd:Q7889; wdt:P123 wd:Q8093.", { min: 8, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   VALVE_GAMES: wd("video games developed or published by Valve (Q193559)", "?item wdt:P31 wd:Q7889. { ?item wdt:P178 wd:Q193559 } UNION { ?item wdt:P123 wd:Q193559 }", { min: 3, cuts: { plankton: 0, schooler: 0.3, rare: 0.65 } }),
+  // Everything Wikidata places in Ottawa (or a place inside it) that a person could visit: buildings, museums, parks,
+  // monuments, venues, bridges, streets, neighbourhoods... ranked by sitelinks.
+  OTTAWA_PLACES: wd("places in Ottawa (located in Q1930 or inside it), not people or events (Gatineau is a trap in the prompt)",
+    "?item wdt:P131+ wd:Q1930. FILTER NOT EXISTS { ?item wdt:P31 wd:Q5 } FILTER NOT EXISTS { ?item wdt:P585 [] } FILTER NOT EXISTS { ?item wdt:P580 []; wdt:P582 [] }",
+    { min: 1, cuts: { plankton: 0, schooler: 0.02, rare: 0.1 } }),
   // Every game (James): Wikidata's video games for fame and the console/mobile/old ones, plus every game on Steam (a daily
   // mirror of Steam's own IStoreService app list, games only, adult games included) at Bar Down.
   VIDEO_GAMES: wd("video games (Q7889) + every Steam game", "?item wdt:P31 wd:Q7889.", { min: 1, cuts: { plankton: 0, schooler: 0.004, rare: 0.03 }, more: steamGames }),
