@@ -8076,5 +8076,34 @@
       "Blue Jays",
       "Golden Knights"
     ]
+  },
+  "never-won-cup": {
+    "accept": [
+      "canucks",
+      "sabres",
+      "senators",
+      "sens",
+      "ottawa",
+      "mammoth",
+      "sharks",
+      "preds",
+      "jets",
+      "wild",
+      "kraken",
+      "blue jackets",
+      "columbus"
+    ],
+    "reject": [
+      "Maple Leafs",
+      "Hurricanes",
+      "Panthers",
+      "Golden Knights",
+      "Blues",
+      "Coyotes",
+      "Whalers",
+      "Nordiques",
+      "Oilers",
+      "Bruins"
+    ]
   }
 }
