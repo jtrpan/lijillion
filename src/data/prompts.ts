@@ -3117,6 +3117,7 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D class",
     hint: "Official 5e classes. Garrick's counts.",
+    sources: ["D&D Beyond Classes catalog (2014/2024 Player's Handbook and Artificer listings; retrieved 2026-12-13)", "D&D Beyond Blood Hunter class listing (Matt Mercer; retrieved 2026-12-13)"],
     answers: [
       { text: "Wizard", tier: "plankton", points: 10 },
       { text: "Fighter", tier: "plankton", points: 10 },
