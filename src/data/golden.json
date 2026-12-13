@@ -8185,5 +8185,32 @@
       "Pierre McGuire",
       "Nick Kypreos"
     ]
+  },
+  "sens-30-goals": {
+    "accept": [
+      "brady tkachuk",
+      "tkachuk",
+      "stutzle",
+      "alfie",
+      "giroux",
+      "heatley",
+      "spezza",
+      "hossa",
+      "josh norris",
+      "batherson",
+      "yashin",
+      "michalek",
+      "havlat",
+      "mceachern"
+    ],
+    "reject": [
+      "Erik Karlsson",
+      "DeBrincat",
+      "Mark Stone",
+      "Zibanejad",
+      "Bobby Ryan",
+      "Chris Neil",
+      "Jake Sanderson"
+    ]
   }
 }
