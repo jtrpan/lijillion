@@ -54,7 +54,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `hsbg-quilboar` (LIST HSBG_QUILBOAR, 94 answers): Name a Quilboar minion in Battlegrounds
 
 ### Blizzard
-- [ ] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
+- [x] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
 
 ### Caedrel
 - [x] `caedrel-team` (LIST CAEDREL_TEAMS, plus hand-ranked answers): Name a team Caedrel played for
