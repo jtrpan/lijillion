@@ -8428,5 +8428,40 @@
       "Japan",
       "Slovenia"
     ]
+  },
+  "nhl-moved-team": {
+    "accept": [
+      "nordiques",
+      "quebec nordiques",
+      "avalanche",
+      "whalers",
+      "hurricanes",
+      "thrashers",
+      "ottawa senators",
+      "st louis eagles",
+      "winnipeg jets",
+      "phoenix coyotes",
+      "north stars",
+      "dallas stars",
+      "atlanta flames",
+      "calgary flames",
+      "colorado rockies",
+      "devils",
+      "kansas city scouts",
+      "golden seals",
+      "cleveland barons",
+      "pittsburgh pirates",
+      "philadelphia quakers",
+      "quebec bulldogs",
+      "hamilton tigers"
+    ],
+    "reject": [
+      "Utah Mammoth",
+      "Montreal Maroons",
+      "Kraken",
+      "Golden Knights",
+      "Toronto Maple Leafs",
+      "Boston Bruins"
+    ]
   }
 }
