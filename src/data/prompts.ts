@@ -14837,7 +14837,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a country an Overwatch hero is from",
     hint: "Any hero, up to Doctrine (Oct 2026).",
     rules: "Every country in a hero's nationality field on the Overwatch Wiki (27). Omnics, the ape, the hamster and the cat have none; Numbani and Mars aren't countries.",
-    sources: ["Overwatch Wiki (overwatch.fandom.com): each hero's infobox nationality; Doctrine"],
+    alsoValid: "OVERWATCH_HERO_COUNTRIES",
+    headByHand: true,
+    sources: ["Overwatch Wiki Category:Heroes and every hero page's nationality infobox"],
     answers: [
       { text: "United States", aliases: ["USA", "US", "America", "United States of America"], tier: "plankton", points: 10,
         note: "Soldier: 76, Reaper, Cassidy, Ashe, Sierra (and maybe Hudson)." },

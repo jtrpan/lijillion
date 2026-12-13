@@ -125,7 +125,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `ow-map` (LIST OVERWATCH_MAPS, 66 answers): Name an Overwatch map
 - [x] `ow-ultimate` (LIST OVERWATCH_ULTIMATES + hand tiers): Name an Overwatch ultimate
 - [x] `owl-team` (LIST OVERWATCH_LEAGUE_TEAMS + hand tiers): Name an Overwatch League team
-- [x] `ow-hero-country` (HAND, 27 answers): Name a country an Overwatch hero is from
+- [x] `ow-hero-country` (LIST OVERWATCH_HERO_COUNTRIES + hand tiers): Name a country an Overwatch hero is from
 - [ ] `ow-real-name` (HAND, 50 answers): Name an Overwatch hero's real name
 
 ### Riot

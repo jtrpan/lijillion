@@ -52,6 +52,8 @@ One section per tool/session: what was rebuilt (prompt ids, sources) and anythin
 
 ## Codex lane — 2026-12-13
 
+- **Overwatch — `ow-hero-country` / `OVERWATCH_HERO_COUNTRIES`:** Rebuilt from the complete Overwatch Wiki Heroes category and each hero's nationality infobox. Extracted 27 countries, including both countries for Pharah and Venture, normalized England and Scotland to the United Kingdom, and excluded fictional Numbani and heroes with no nationality. Every generated country passed live prompt judging; `npm test` passes (17/17).
+
 - **Overwatch — `owl-team` / `OVERWATCH_LEAGUE_TEAMS`:** Added the complete Overwatch Wiki `Category:Overwatch League Teams` and extracted former names from team pages, covering all 20 franchises plus Philadelphia Fusion and Paris Eternal before their 2023 moves. All 22 sourced names passed live prompt judging; `npm test` passes (17/17).
 
 - **Overwatch — `ow-ultimate` / `OVERWATCH_ULTIMATES`:** Added a fetched MediaWiki source that reads the Overwatch Wiki's complete Heroes category and each hero page's `Ultimate Ability` templates, including historical ultimates retained on hero pages. It returned 63 distinct names; every generated name passed live judging, and all positive hand answers are represented. `npm test` passes (17/17).

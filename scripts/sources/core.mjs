@@ -269,6 +269,28 @@ export default {
     });
     return [`Overwatch Wiki Category:Overwatch League Teams plus former franchise names from team pages (${new Set([...teams, ...former]).size} names)`, flat("deep-cut", [...new Set([...teams, ...former])])];
   },
+  async OVERWATCH_HERO_COUNTRIES() {
+    const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");
+    const display = new Intl.DisplayNames(["en"], { type: "region" });
+    const counts = new Map();
+    for (let i = 0; i < heroes.length; i += 5) {
+      const pages = await Promise.all(heroes.slice(i, i + 5).map((hero) => wikitext(hero, "https://overwatch.fandom.com")));
+      for (const page of pages) {
+        const nationality = page.match(/^\|\s*nationality\s*=\s*([^\n]*)/mi)?.[1] ?? "";
+        const flags = [...nationality.matchAll(/\{\{flag\|([^}|]+)\}\}/gi)].map((m) => m[1].trim());
+        for (const flag of flags) {
+          if (/^(?:nb)$/i.test(flag)) continue; // Numbani is a fictional city, not a country.
+          const country = /^(?:en|scotland)$/i.test(flag) ? "United Kingdom" :
+            /^japan$/i.test(flag) ? "Japan" : /^[a-z]{2}$/i.test(flag) ? display.of(flag.toUpperCase()) : null;
+          if (country && country !== flag.toUpperCase()) counts.set(country, (counts.get(country) ?? 0) + 1);
+        }
+      }
+    }
+    const entries = [...counts].map(([name, score]) => ({ name, score }));
+    return { source: `Overwatch Wiki Category:Heroes, each hero page's nationality infobox (${entries.length} countries)`,
+      method: "Fetched the complete hero category and extracted country flag codes from each nationality field. Fictional Numbani and heroes without nationalities are excluded; England and Scotland are normalized to the United Kingdom.",
+      tiers: flat("deep-cut", entries.map((e) => e.name)) };
+  },
   async TWITCH_STREAMERS() {
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");
