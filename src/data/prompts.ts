@@ -16080,7 +16080,6 @@ export const PROMPTS: Prompt[] = [
       { text: "Gilbert Perreault", tier: "deep-cut", points: 85 },
       { text: "Steve Vickers", tier: "deep-cut", points: 85 },
       { text: "Eric Vail", tier: "deep-cut", points: 85 },
-      { text: tier: "deep-cut", points: 85 },
       { text: "Bobby Smith", tier: "deep-cut", points: 85 },
       { text: "Peter Stastny", tier: "deep-cut", points: 85 },
       { text: "Steve Larmer", tier: "deep-cut", points: 85 },
