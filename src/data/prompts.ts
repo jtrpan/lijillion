@@ -18965,6 +18965,37 @@ export const PROMPTS: Prompt[] = [
     ],
   },
 
+  {
+    id: "nhl-same-initials",
+    category: "NHL",
+    prompt: "Name an NHL player whose first and last names start with the same letter",
+    hint: "Any era. Spelling counts, not sound.",
+    rules: "Every NHL player ever (regular season) whose first name and last name start with the same letter: 540 players, from the NHL stats API.",
+    sources: ["NHL stats API (all skaters + goalies), filtered by initials; Wikidata sitelinks for fame","Wikipedia: Matt Murray (ice hockey, born 1994), Nikita Nikitin"],
+    alsoValid: "NHL_SAME_INITIALS",
+    answers: [
+      { text: "Mark Messier", aliases: ["Messier"], tier: "plankton", points: 10 },
+      { text: "Steven Stamkos", aliases: ["Stamkos", "Stammer"], tier: "plankton", points: 10 },
+      { text: "Mitch Marner", aliases: ["Marner"], tier: "plankton", points: 10 },
+      { text: "Mike Modano", aliases: ["Modano"], tier: "schooler", points: 30 },
+      { text: "Jaromir Jagr", aliases: ["Jagr"], tier: "schooler", points: 30 },
+      { text: "Matt Murray", aliases: ["Murray"], tier: "schooler", points: 30,
+        note: "Two Stanley Cups with Pittsburgh, then a Sens goalie. And a Matt." },
+      { text: "Cody Ceci", aliases: ["Ceci"], tier: "rare", points: 60,
+        note: "Ottawa-born ex-Sen." },
+      { text: "Marc Methot", aliases: ["Methot"], tier: "rare", points: 60,
+        note: "Ottawa-born ex-Sen." },
+      { text: "Nikita Nikitin", aliases: ["Nikitin"], tier: "one-in-a-krillion", points: 100,
+        funFact: "His last name is his first name plus \"in\". A Russian defenceman for St. Louis, Columbus and Edmonton." },
+      { text: "Chris Kreider", aliases: ["Kreider"], tier: "miss", points: 0,
+        note: "Sounds right, but it's C and K. Off the post." },
+      { text: "Kyle Connor", tier: "miss", points: 0,
+        note: "K and C. Sounds right, spells wrong. Off the post." },
+      { text: "Martin St. Louis", aliases: ["St. Louis", "St Louis"], tier: "miss", points: 0,
+        note: "M and S. Off the post." },
+    ],
+  },
+
   // ── PLACEHOLDERS: TODO: James to fill in ──────────────────────────────────
   // Hidden from every game while `placeholder: true` is set (the answers below are
   // made up). Swap in the real inside jokes, then delete that line to turn one on.

@@ -8727,5 +8727,42 @@
       "Peter Bayer",
       "Max Verstappen"
     ]
+  },
+  "nhl-same-initials": {
+    "accept": [
+      "mark messier",
+      "stamkos",
+      "marner",
+      "modano",
+      "jagr",
+      "matt murray",
+      "cody ceci",
+      "methot",
+      "nikitin",
+      "chris chelios",
+      "drew doughty",
+      "kirill kaprizov",
+      "scott stevens",
+      "tim thomas",
+      "brent burns",
+      "ryan reaves",
+      "jack johnson",
+      "tyler toffoli",
+      "filip forsberg",
+      "tage thompson",
+      "kaapo kakko",
+      "mason mctavish",
+      "bates battaglia",
+      "marty mcsorley"
+    ],
+    "reject": [
+      "Chris Kreider",
+      "Kyle Connor",
+      "Martin St. Louis",
+      "Sidney Crosby",
+      "Connor McDavid",
+      "Brady Tkachuk",
+      "Phil Kessel"
+    ]
   }
 }

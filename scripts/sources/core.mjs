@@ -261,6 +261,11 @@ export default {
     return { source: `Jolpica F1 API: every driver who raced since ${F1_YEARS()[0]}, by seasons (5+ = Wrister, 2-4 = Snipe, 1 = Bar Down)`, tiers,
       aliases: aliasMap(withAliases([...seasons.keys()].map((name) => ({ name })), surname)), shortForms: "nicknames" };
   },
+  async NHL_SAME_INITIALS() {
+    const ini = (s) => s.normalize("NFD")[0].toLowerCase(); // last name = everything after the first word ("Martin St. Louis" is M/S)
+    const same = (await nhl("gameTypeId=2")).filter((p) => { const i = p.name.indexOf(" "); return i > 0 && ini(p.name) === ini(p.name.slice(i + 1)); });
+    return [`NHL stats API: all ${same.length} NHL players ever whose first and last names start with the same letter, best known first`, await byFame(same)];
+  },
   async NHL_PLAYERS() {
     const all = await nhl("gameTypeId=2");
     return [`NHL stats API: all ${all.length} NHL players ever (skaters + goalies), best known first (Wikidata sitelinks × log games)`, await byFame(all)];
