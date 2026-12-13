@@ -6057,7 +6057,7 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D condition",
     hint: "5e rules. Like Prone.",
-    sources: ["D&D 5e SRD API (dnd5eapi.co /api/2014/conditions), 15 conditions"],
+    sources: ["D&D Beyond 2014 Basic Rules, Appendix A: Conditions", "D&D Beyond 2024 Basic Rules, Rules Glossary conditions (retrieved 2026-12-13)"],
     answers: [
       { text: "Prone", tier: "plankton", points: 10 },
       { text: "Poisoned", tier: "plankton", points: 10 },
