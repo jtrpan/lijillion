@@ -8681,5 +8681,51 @@
       "Fred VanVleet",
       "Scottie Barnes"
     ]
+  },
+  "f1-team-principal": {
+    "accept": [
+      "toto",
+      "toto wolff",
+      "horner",
+      "christian horner",
+      "steiner",
+      "gunther steiner",
+      "vasseur",
+      "fred vasseur",
+      "binotto",
+      "andrea stella",
+      "vowles",
+      "james vowles",
+      "flavio",
+      "briatore",
+      "komatsu",
+      "mekies",
+      "szafnauer",
+      "mike krack",
+      "franz tost",
+      "newey",
+      "seidl",
+      "claire williams",
+      "cowell",
+      "oakes",
+      "famin",
+      "abiteboul",
+      "budkowski",
+      "permane",
+      "wheatley",
+      "simon roberts",
+      "capito",
+      "lowdon",
+      "frank williams",
+      "alunni bravi"
+    ],
+    "reject": [
+      "Zak Brown",
+      "Helmut Marko",
+      "Lawrence Stroll",
+      "Eric Boullier",
+      "Peter Bayer",
+      "Max Verstappen"
+    ]
   }
 }
