@@ -7577,5 +7577,37 @@
       "Toronto Raptors",
       "Vancouver Canucks"
     ]
+  },
+  "goalie-goal": {
+    "accept": [
+      "brodeur",
+      "hextall",
+      "mike smith",
+      "ullmark",
+      "rinne",
+      "shesterkin",
+      "nabokov",
+      "osgood",
+      "jose theodore",
+      "billy smith",
+      "wallstedt",
+      "jarry",
+      "sorokin",
+      "nedeljkovic",
+      "gustavsson",
+      "cam ward",
+      "chris mason",
+      "noronen",
+      "damian rhodes"
+    ],
+    "reject": [
+      "Gary Smith",
+      "Michel Plasse",
+      "Craig Anderson",
+      "Patrick Roy",
+      "Carey Price",
+      "Dominik Hasek",
+      "Matt Murray"
+    ]
   }
 }
