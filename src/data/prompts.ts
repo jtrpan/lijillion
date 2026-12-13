@@ -13440,7 +13440,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Destiny 2 dungeon",
     hint: "Dungeons, not raids or exotic missions.",
     rules: "Every dungeon in Destinypedia's Category:Dungeons (11, The Shattered Throne to Equilibrium).",
-    sources: ["Destinypedia: Category:Dungeons; The Shattered Throne; Equilibrium; Zero Hour; The Whisper; Presage","Lijiang Tower, Nov 2024 (James on Vesper's Host)"],
+    sources: ["Destinypedia Category:Dungeons (retrieved 2026-12-13)", "Lijiang Tower, Nov 2024 (James on Vesper's Host)"],
+    alsoValid: "DESTINY_DUNGEONS",
+    headByHand: true,
     answers: [
       { text: "The Shattered Throne", aliases: ["Shattered Throne"], tier: "plankton", points: 10,
         note: "The first one, 2018. Before Shadowkeep it was only open one week in three, on the Dreaming City's curse week." },

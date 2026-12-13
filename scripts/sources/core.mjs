@@ -558,6 +558,10 @@ export default {
     }
     return { source: "Destinypedia Templates:Bosses/D1 and Bosses/D2, Raid and Raid Lair groups (all listed raid encounters)", tiers: flat("deep-cut", [...new Set(names)]) };
   },
+  async DESTINY_DUNGEONS() {
+    const dungeons = await category("Dungeons", "https://www.destinypedia.com");
+    return { source: "Destinypedia Category:Dungeons (complete Destiny 2 dungeon list)", tiers: flat("deep-cut", dungeons.map((x) => x.name)) };
+  },
   async DESTINY_EXOTICS() {
     const w = await category("Exotic weapons", "https://www.destinypedia.com");
     return ["Destinypedia Category:Exotic weapons", flat("rare", w.map((x) => x.name).filter((n) => !/\(\(|Adept|Timelost|Harrowed/.test(n)))];
