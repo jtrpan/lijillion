@@ -57,11 +57,12 @@ const THEME: Record<string, string> = {
   Movies: "screen", TV: "screen", Science: "science", Christmas: "holiday",
 };
 const CAP: Record<string, number> = { games: 3 }; // games are his biggest interest; every other theme max 2 per dive
+export const GROUP = new Set(["Friend Group", "Our Campaign"]);
 const themeOf = (p: Prompt) => THEME[p.category] ?? p.category;
 
 /** Fill one dive from `pool` (mutated): new category with theme under its cap first, then anything left. */
-function takeDive(pool: Prompt[]): Prompt[] {
-  const dive: Prompt[] = [];
+function takeDive(pool: Prompt[], first?: Prompt): Prompt[] {
+  const dive: Prompt[] = first ? [first] : [];
   const fits = (p: Prompt) =>
     !dive.some((d) => d.category === p.category) && dive.filter((d) => themeOf(d) === themeOf(p)).length < (CAP[themeOf(p)] ?? 2);
   for (const strict of [true, false])
@@ -83,8 +84,13 @@ export function cycleDives(c: number): Prompt[][] {
   let dives = cycles.get(c);
   if (!dives) {
     const pool = shuffle(PLAYABLE, seeded(`cycle-${c}`));
+    const n = Math.floor(pool.length / DIVE_LENGTH);
+    // Inside jokes first (James: "we LOVE group prompts"), spread evenly: never two days in a row without one.
+    const group = pool.filter((p) => GROUP.has(p.category)).slice(0, n);
+    const rest = pool.filter((p) => !group.includes(p));
+    const g = (d: number) => Math.floor((d * group.length) / n);
     dives = [];
-    while (pool.length >= DIVE_LENGTH) dives.push(takeDive(pool));
+    for (let d = 0; d < n; d++) dives.push(takeDive(rest, g(d + 1) > g(d) ? group[g(d)] : undefined));
     cycles.set(c, dives);
   }
   return dives;

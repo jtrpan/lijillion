@@ -134,7 +134,7 @@ Near the top of `prompts.ts`:
     "2026-12-26": [ /* …7 ids… */ ],
   };
   ```
-- Any date **not** listed gets a game from the current *cycle*: the whole bank is shuffled (seeded) and dealt out 7 at a time, so no prompt repeats until nearly every prompt has had a turn. Each game mixes topics (max 2 sports or K-pop prompts, max 3 games).
+- Any date **not** listed gets a game from the current *cycle*: the whole bank is shuffled (seeded) and dealt out 7 at a time, so no prompt repeats until nearly every prompt has had a turn. Each game mixes topics (max 2 sports or K-pop prompts, max 3 games), and the friend-group and campaign prompts are dealt first, spread out so he never goes two days in a row without one.
 - **`INTRO_MESSAGE`** is the note from James on the start screen.
 
 Adding a prompt automatically puts it into the random rotation. That reshuffles the random picks for future days, but
