@@ -7198,5 +7198,32 @@
       "Anthony Davis",
       "Vince Carter"
     ]
+  },
+  "hockey-movie": {
+    "accept": [
+      "mighty ducks",
+      "miracle",
+      "slapshot",
+      "goon",
+      "inside out 2",
+      "tooth fairy",
+      "youngblood",
+      "mystery alaska",
+      "love guru",
+      "sudden death",
+      "the sweater",
+      "hockey sweater",
+      "d2",
+      "goon 2",
+      "red army",
+      "les boys"
+    ],
+    "reject": [
+      "Happy Gilmore",
+      "Blades of Glory",
+      "Cool Runnings",
+      "Rocky",
+      "Ice Princess"
+    ]
   }
 }
