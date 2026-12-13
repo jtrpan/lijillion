@@ -380,7 +380,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `super-bowl-mvp` (HAND, 50 answers): Name a Super Bowl MVP
 
 ### NHL
-- [ ] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
+- [x] `nhl-team` (LIST NHL_TEAMS, 32 answers): Name an NHL team
 - [x] `nhl-award` (HAND, 29 answers): Name an NHL trophy or award
 - [ ] `hockey-penalty` (HAND, 50 answers): Name a hockey penalty
 - [x] `hockey-slang` (LIST HOCKEY_TERMS, 239 answers): Name a piece of hockey slang
