@@ -1,0 +1,58 @@
+{
+ "name": "BABYMONSTER_SONGS",
+ "source": "Deezer API: every song on BABYMONSTER's 13 albums, EPs and singles, most played first (Deezer rank)",
+ "retrieved": "2026-12-13",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.deezer.com/artist/244386532/albums?limit=100",
+  "https://api.deezer.com/album/818309471/tracks?limit=100",
+  "https://api.deezer.com/album/662608161/tracks?limit=100",
+  "https://api.deezer.com/album/970200091/tracks?limit=100",
+  "https://api.deezer.com/album/830999281/tracks?limit=100",
+  "https://api.deezer.com/album/565501742/tracks?limit=100",
+  "https://api.deezer.com/album/1121065502/tracks?limit=100",
+  "https://api.deezer.com/album/995603161/tracks?limit=100",
+  "https://api.deezer.com/album/777858691/tracks?limit=100",
+  "https://api.deezer.com/album/747522361/tracks?limit=100",
+  "https://api.deezer.com/album/628784861/tracks?limit=100",
+  "https://api.deezer.com/album/607013302/tracks?limit=100",
+  "https://api.deezer.com/album/540918592/tracks?limit=100",
+  "https://api.deezer.com/album/515447232/tracks?limit=100"
+ ],
+ "tiers": {
+  "schooler": [
+   "CHOOM",
+   "DESERVE",
+   "DRIP",
+   "WE GO UP",
+   "SHEESH"
+  ],
+  "rare": [
+   "PSYCHO",
+   "SUGAR HONEY ICE TEA",
+   "MOON",
+   "HOT SAUCE",
+   "LIKE THAT",
+   "FOREVER",
+   "I LIKE IT",
+   "DREAM"
+  ],
+  "deep-cut": [
+   "CLIK CLAK",
+   "BILLIONAIRE",
+   "Really Like You",
+   "SUPA DUPA LUV",
+   "Ghost",
+   "BATTER UP",
+   "Love In My Heart",
+   "LOCKED IN",
+   "Woke Up In Tokyo",
+   "Love, Maybe",
+   "WILD",
+   "Stuck In The Middle",
+   "MONSTERS",
+   "CLAP YOUR HANDS ~ Go Away"
+  ]
+ },
+ "aliases": {}
+}

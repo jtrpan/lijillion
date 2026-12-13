@@ -177,7 +177,9 @@ export const PROMPTS: Prompt[] = [
     category: "BABYMONSTER",
     prompt: "Name a BABYMONSTER song",
     hint: "Singles, b-sides, Japanese tracks, all count.",
-    sources: ["every song on Wikipedia's discography, through \"Deserve\" (Oct 2026)"],
+    sources: ["Deezer API: every BABYMONSTER song, Dec 2026", "every song on Wikipedia's discography, through \"Deserve\" (Oct 2026)"],
+    alsoValid: "BABYMONSTER_SONGS",
+    headByHand: true,
     answers: [
       { text: "Sheesh", tier: "plankton", points: 10 },
       { text: "Drip", tier: "plankton", points: 10 },
@@ -7845,9 +7847,11 @@ export const PROMPTS: Prompt[] = [
   {
     id: "twice-single",
     category: "K-pop",
-    prompt: "Name a TWICE single",
-    hint: "Korean, Japanese or English.",
-    sources: ["Wikipedia \"Twice singles discography\" (Korean/Japanese/English singles + promo singles), Dec 2026; \"Takedown (song)\""],
+    prompt: "Name a TWICE song",
+    hint: "Any song: singles, b-sides, Korean, Japanese or English.",
+    sources: ["Deezer API: every TWICE song, Dec 2026", "Wikipedia \"Twice singles discography\" (Korean/Japanese/English singles + promo singles), Dec 2026; \"Takedown (song)\""],
+    alsoValid: "TWICE_SONGS",
+    headByHand: true,
     answers: [
       { text: "Fancy", tier: "plankton", points: 10 },
       { text: "TT", tier: "plankton", points: 10 },

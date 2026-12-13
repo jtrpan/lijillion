@@ -329,7 +329,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### BABYMONSTER
 - [ ] `babymonster-member` (HAND, 6 answers): Name a BABYMONSTER member who isn't Asa
-- [ ] `babymonster-song` (HAND, 26 answers): Name a BABYMONSTER song
+- [x] `babymonster-song` (HAND, 26 answers): Name a BABYMONSTER song
 
 ### Blue Jays
 - [ ] `jays-player` (LIST BLUE_JAYS_PLAYERS, 1003 answers): Name a Toronto Blue Jays player (any era)
@@ -346,9 +346,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `f1-flag` (HAND, 13 answers): Name a flag in F1
 - [ ] `f1-tyre` (HAND, 12 answers): Name an F1 tyre
 - [ ] `f1-driver` (LIST F1_DRIVERS, 42 answers): Name an F1 driver since 2019
-- [ ] `f1-pole` (HAND, 15 answers): Name an F1 driver who took pole since 2019
-- [ ] `f1-grand-prix` (HAND, 37 answers): Name an F1 Grand Prix since 2019
-- [ ] `f1-driver-country` (HAND, 21 answers): Name a country an F1 driver is from
+- [x] `f1-pole` (HAND, 15 answers): Name an F1 driver who took pole since 2019
+- [x] `f1-grand-prix` (HAND, 37 answers): Name an F1 Grand Prix since 2019
+- [x] `f1-driver-country` (HAND, 21 answers): Name a country an F1 driver is from
 - [ ] `f1-team-principal` (HAND, 28 answers): Name an F1 team principal since 2019
 
 ### Friend Group
@@ -393,7 +393,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `katseye-meovv-member` (HAND, 11 answers): Name a KATSEYE or MEOVV member
 - [ ] `kpop-girl-group` (LIST KPOP_GIRL_GROUPS, 248 answers): Name a K-pop girl group
 - [ ] `yg-artist` (HAND, 66 answers): Name a YG Entertainment artist
-- [ ] `twice-single` (HAND, 53 answers): Name a TWICE single
+- [x] `twice-single` (HAND, 53 answers): Name a TWICE single
 - [ ] `kpop-idol` (LIST KPOP_IDOLS, 816 answers): Name a K-pop girl group member
 
 ### MLB
@@ -407,7 +407,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `raptors-player` (LIST RAPTORS_PLAYERS, 308 answers): Name a Toronto Raptors player, ever
 - [x] `nba-mvp` (HAND, 37 answers): Name an NBA MVP
 - [x] `nba-finals-mvp` (HAND, 37 answers): Name an NBA Finals MVP
-- [ ] `canadian-nba` (HAND, 72 answers): Name a Canadian who played in the NBA
+- [x] `canadian-nba` (HAND, 72 answers): Name a Canadian who played in the NBA
 
 ### NFL
 - [ ] `nfl-team` (LIST NFL_TEAMS, 32 answers): Name an NFL team
