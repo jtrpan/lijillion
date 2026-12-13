@@ -1,0 +1,44 @@
+{
+ "name": "APEX_LEGENDS",
+ "source": "Apex Legends Wiki (apexlegends.wiki.gg): Category:Legends",
+ "retrieved": "2026-12-13",
+ "method": "Every playable legend in Apex Legends and Apex Legends Mobile (30). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://apexlegends.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ALegends&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Alter",
+   "Ash",
+   "Axle",
+   "Ballistic",
+   "Bangalore",
+   "Bloodhound",
+   "Catalyst",
+   "Caustic",
+   "Conduit",
+   "Crypto",
+   "Fade",
+   "Fuse",
+   "Gibraltar",
+   "Horizon",
+   "Lifeline",
+   "Loba",
+   "Mad Maggie",
+   "Mirage",
+   "Newcastle",
+   "Octane",
+   "Pathfinder",
+   "Rampart",
+   "Revenant",
+   "Rhapsody",
+   "Seer",
+   "Sparrow",
+   "Valkyrie",
+   "Vantage",
+   "Wattson",
+   "Wraith"
+  ]
+ },
+ "aliases": {}
+}
