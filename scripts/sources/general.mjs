@@ -72,8 +72,8 @@ export default {
     "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 wd:Q8076 }", { min: 5, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   GREEK_GODS: wd("Greek deities (Q22989102 and subclasses)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   NORSE_GODS: wd("Norse deities (Q16513881 / Æsir Q170358)", "{ ?item wdt:P31/wdt:P279* wd:Q16513881 } UNION { ?item wdt:P31 wd:Q170358 }", { min: 5, cuts: { plankton: 0, schooler: 0.2, rare: 0.5 } }),
-  WEB_BROWSERS: wd("web browsers (Q6368 and subclasses) with 4+ sitelinks", "?item wdt:P31/wdt:P279* wd:Q6368.", { min: 4, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / browser$/i }),
-  SOCIAL_APPS: wd("social networking services (Q3220391) and social media (Q202833)", "{ ?item wdt:P31 wd:Q3220391 } UNION { ?item wdt:P31 wd:Q202833 }", { min: 8, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  WEB_BROWSERS: wd("web browsers (Q6368 and subclasses), all Wikidata sitelink counts", "?item wdt:P31/wdt:P279* wd:Q6368.", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / browser$/i }),
+  SOCIAL_APPS: wd("social networking services (Q3220391), social media (Q202833), and instant messaging clients (Q2462003), all Wikidata sitelink counts", "{ ?item wdt:P31 wd:Q3220391 } UNION { ?item wdt:P31 wd:Q202833 } UNION { ?item wdt:P31 wd:Q2462003 }", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   // The Hudson, Ohio and Fraser are filed under subclasses of river (2,047 → 4,603 with them).
   RIVERS: wd("rivers (Q4022 and subclasses) with 10+ sitelinks", "?item wdt:P31/wdt:P279* wd:Q4022.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false }),
   MOUNTAINS: wd("mountains (Q8502) with 15+ sitelinks", "?item wdt:P31 wd:Q8502.", { min: 15, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: /^Mount /}),

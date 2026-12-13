@@ -160,8 +160,8 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `family-guy-character` (LIST FAMILY_GUY_CHARACTERS, 896 answers): Name a Family Guy character
 
 ### Tech
-- [ ] `web-browser` (LIST WEB_BROWSERS, 143 answers): Name a web browser
-- [ ] `social-app` (LIST SOCIAL_APPS, 144 answers): Name a social media app
+- [x] `web-browser` (LIST WEB_BROWSERS, all Wikidata class matches): Name a web browser
+- [x] `social-app` (LIST SOCIAL_APPS, all Wikidata class matches): Name a social media app
 
 ### Valorant
 - [ ] `valorant-agent` (HAND, 33 answers): Name a Valorant agent
