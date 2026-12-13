@@ -1,27 +1,25 @@
 {
  "name": "POKEMON_STEEL",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 65 species whose normal form is steel type; familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
- "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 19.06 / 8.09 / 6.03. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
- "fetched": [
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
- ],
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 77 species with a steel-type form (regional and other forms count; megas, Gigantamax and totems don't); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
+ "retrieved": "2026-12-13",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 27.09 / 11.06 / 6.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [],
  "tiers": {
   "schooler": [
+   "Meowth",
    "Lucario",
+   "Sandshrew",
    "Jirachi",
+   "Sandslash",
    "Registeel",
    "Dialga",
-   "Mawile",
-   "Bronzong",
-   "Empoleon"
+   "Mawile"
   ],
   "rare": [
+   "Bronzong",
+   "Empoleon",
+   "Diglett",
+   "Dugtrio",
    "Magnemite",
    "Magneton",
    "Genesect",
@@ -36,22 +34,27 @@
    "Aron",
    "Shieldon",
    "Bastiodon",
-   "Magnezone",
-   "Heatran"
+   "Magnezone"
   ],
   "deep-cut": [
+   "Heatran",
    "Magearna",
    "Forretress",
+   "Wormadam",
    "Bronzor",
    "Cobalion",
    "Solgaleo",
+   "Zacian",
+   "Zamazenta",
    "Lairon",
    "Aggron",
    "Beldum",
    "Metang",
    "Probopass",
    "Pawniard",
+   "Goodra",
    "Togedemaru",
+   "Necrozma",
    "Perrserker",
    "Excadrill",
    "Escavalier",
@@ -60,11 +63,13 @@
    "Klink",
    "Klang",
    "Klinklang",
+   "Stunfisk",
    "Bisharp",
    "Durant",
    "Honedge",
    "Doublade",
    "Aegislash",
+   "Sliggoo",
    "Celesteela",
    "Kartana",
    "Stakataka",
@@ -84,5 +89,14 @@
    "Iron Crown"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Galarian Meowth": "Meowth",
+  "Alolan Sandshrew": "Sandshrew",
+  "Alolan Sandslash": "Sandslash",
+  "Alolan Diglett": "Diglett",
+  "Alolan Dugtrio": "Dugtrio",
+  "Hisuian Goodra": "Goodra",
+  "Galarian Stunfisk": "Stunfisk",
+  "Hisuian Sliggoo": "Sliggoo"
+ }
 }

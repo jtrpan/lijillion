@@ -1,30 +1,25 @@
 {
  "name": "POKEMON_PSYCHIC",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 102 species whose normal form is psychic type; familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
- "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 32.09 / 14.09 / 7.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
- "fetched": [
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
- ],
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 109 species with a psychic-type form (regional and other forms count; megas, Gigantamax and totems don't); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
+ "retrieved": "2026-12-13",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 32.09 / 15.09 / 7.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [],
  "tiers": {
   "schooler": [
    "Mewtwo",
    "Mew",
+   "Raichu",
+   "Articuno",
    "Unown",
    "Lugia",
    "Celebi",
    "Gardevoir",
    "Jynx",
-   "Espeon",
-   "Slowpoke",
-   "Mr. Mime"
+   "Espeon"
   ],
   "rare": [
+   "Slowpoke",
+   "Mr. Mime",
    "Alakazam",
    "Wobbuffet",
    "Deoxys",
@@ -37,6 +32,8 @@
    "Exeggutor",
    "Starmie",
    "Ralts",
+   "Ponyta",
+   "Rapidash",
    "Slowbro",
    "Exeggcute",
    "Mime Jr.",
@@ -44,17 +41,18 @@
    "Kirlia",
    "Chimecho",
    "Victini",
-   "Drowzee",
-   "Hypno",
-   "Wynaut",
-   "Metagross"
+   "Drowzee"
   ],
   "deep-cut": [
+   "Hypno",
+   "Wynaut",
+   "Metagross",
    "Gallade",
    "Uxie",
    "Mesprit",
    "Azelf",
    "Cresselia",
+   "Braviary",
    "Natu",
    "Xatu",
    "Girafarig",
@@ -68,6 +66,7 @@
    "Baltoy",
    "Bronzor",
    "Munna",
+   "Darmanitan",
    "Malamar",
    "Solgaleo",
    "Lunala",
@@ -84,6 +83,7 @@
    "Elgyem",
    "Meowstic",
    "Hoopa",
+   "Oricorio",
    "Cosmoem",
    "Necrozma",
    "Mr. Rime",
@@ -121,5 +121,11 @@
    "Iron Crown"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Alolan Raichu": "Raichu",
+  "Galarian Articuno": "Articuno",
+  "Galarian Ponyta": "Ponyta",
+  "Galarian Rapidash": "Rapidash",
+  "Hisuian Braviary": "Braviary"
+ }
 }

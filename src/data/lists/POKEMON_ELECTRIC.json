@@ -1,16 +1,9 @@
 {
  "name": "POKEMON_ELECTRIC",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 69 species whose normal form is electric type; familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
- "retrieved": "2026-12-12",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 84.09 / 12.08 / 7.01. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
- "fetched": [
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
- ],
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 73 species with a electric-type form (regional and other forms count; megas, Gigantamax and totems don't); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
+ "retrieved": "2026-12-13",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 84.09 / 12.08 / 7.02. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [],
  "tiers": {
   "schooler": [
    "Pikachu",
@@ -25,6 +18,7 @@
    "Raikou",
    "Electrode",
    "Zekrom",
+   "Geodude",
    "Pawmi",
    "Magnemite",
    "Magneton",
@@ -32,15 +26,17 @@
    "Minun",
    "Rotom",
    "Pawmot",
+   "Graveler",
+   "Golem",
    "Chinchou",
    "Lanturn",
    "Ampharos",
    "Elekid",
    "Dracozolt",
-   "Arctozolt",
-   "Regieleki"
+   "Arctozolt"
   ],
   "deep-cut": [
+   "Regieleki",
    "Kilowattrel",
    "Mareep",
    "Plusle",
@@ -55,6 +51,7 @@
    "Thundurus",
    "Electrike",
    "Dedenne",
+   "Oricorio",
    "Togedemaru",
    "Tapu Koko",
    "Toxtricity",
@@ -88,5 +85,9 @@
    "Raging Bolt"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Alolan Geodude": "Geodude",
+  "Alolan Graveler": "Graveler",
+  "Alolan Golem": "Golem"
+ }
 }
