@@ -16,7 +16,7 @@ async function steamGames() {
   const apps = await get("https://raw.githubusercontent.com/jsnli/steamappidlist/master/data/games_appid.json");
   const junk = /\b(playtest|dedicated server|test server|soundtrack|benchmark|sdk)\b|\bdemo\s*\)?$/i;
   const names = [...new Set(apps.map((a) => a.name.replace(/[™®©]/g, "").replace(/\s+/g, " ").trim()).filter((n) => n && key(n) && key(n) !== "undefined" && !junk.test(n)))];
-  return { entries: names.map((name) => ({ name, aliases: [], score: 0, desc: "" })) };
+  return { source: "Steam IStoreService app list (github.com/jsnli/steamappidlist): games only", entries: names.map((name) => ({ name, aliases: [], score: 0, desc: "" })) };
 }
 
 const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more, drop } = {}) => async () => {

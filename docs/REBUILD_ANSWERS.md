@@ -246,7 +246,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `game-console` (LIST CONSOLES, 836 answers): Name a video game console
 - [x] `nintendo-game` (LIST NINTENDO_GAMES, 1,026 answers): Name a Nintendo game
 - [x] `valve-game` (LIST VALVE_GAMES, 54 answers): Name a Valve game
-- [x] `video-game` (LIST VIDEO_GAMES, 224476 answers): Name a video game
+- [x] `video-game` (LIST VIDEO_GAMES, 225,640 answers): Name a video game
 - [ ] `cod-game` (HAND, 28 answers): Name a Call of Duty game
 - [ ] `zelda-game` (HAND, 28 answers): Name a Legend of Zelda game
 - [ ] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
