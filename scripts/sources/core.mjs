@@ -162,27 +162,29 @@ export default {
     const wiki = bullets(await wikitext("List of programming languages"))
       .filter((l) => !/^(Lists?|Comparison|History) of/.test(l.name));
     const wd = await wikidata("?item wdt:P31/wdt:P279* wd:Q9143.", { min: 1 });
+    // Keep meaningful punctuation distinct: J/J#, Q/Q#, F/F*, and Charm/Charm++ are separate languages.
+    const languageKey = (name) => key(name.replace(/#/g, " sharp ").replace(/\+/g, " plus ").replace(/\*/g, " star "));
     const byName = new Map();
     for (const e of [...wd.entries, ...wiki.map((e) => ({ ...e, score: 0, aliases: [] }))]) {
-      const k = key(e.name);
+      const k = languageKey(e.name);
       if (!k) continue;
       const old = byName.get(k);
       if (!old || e.score > old.score) byName.set(k, { name: e.name, score: e.score ?? 0, aliases: [...(old?.aliases ?? []), ...(e.aliases ?? [])] });
       else old.aliases.push(...(e.aliases ?? []));
     }
     const entries = [...byName.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-    const nameKeys = new Set(entries.map((e) => key(e.name)));
+    const nameKeys = new Set(entries.map((e) => languageKey(e.name)));
     // Wikidata's historical alt-labels can be unrelated collisions (JSON was attached to ABC's item).
     const rejectAliases = new Set(["json"]);
     const aliasOwners = new Map();
     for (const e of entries) for (const a of new Set(e.aliases.map((s) => s.trim()).filter(Boolean))) {
-      const k = key(a);
+      const k = languageKey(a);
       if (!k || nameKeys.has(k) || rejectAliases.has(k)) continue;
       aliasOwners.set(k, (aliasOwners.get(k) ?? 0) + 1);
     }
     const aliases = {};
     for (const e of entries) for (const a of new Set(e.aliases.map((s) => s.trim()).filter(Boolean)))
-      if (aliasOwners.get(key(a)) === 1 && !nameKeys.has(key(a)) && !rejectAliases.has(key(a))) aliases[a] = e.name;
+      if (aliasOwners.get(languageKey(a)) === 1 && !nameKeys.has(languageKey(a)) && !rejectAliases.has(languageKey(a))) aliases[a] = e.name;
     return { source: `Wikidata: all programming-language instances/subclasses (${wd.entries.length}) + Wikipedia's fetched List of programming languages (${wiki.length})`,
       method: "Wikidata sitelinks rank all available language entities; the complete fetched Wikipedia list adds language names Wikidata omits.",
       tiers: { schooler: entries.map((e) => e.name) }, aliases };
