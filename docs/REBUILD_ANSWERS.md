@@ -36,7 +36,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ## Lane: codex (99 prompts)
 
 ### AI
-- [ ] `ai-term` (LIST AI_TERMS, 506 answers): Name an AI or machine learning term
+- [x] `ai-term` (LIST AI_TERMS, 506 answers): Name an AI or machine learning term
 
 ### Battlegrounds
 - [ ] `hsbg-minion-type` (HAND, 11 answers): Name a minion type in Hearthstone Battlegrounds
