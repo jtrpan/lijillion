@@ -9913,7 +9913,7 @@ export const PROMPTS: Prompt[] = [
     category: "Games",
     prompt: "Name a Nintendo game",
     hint: "Any game Nintendo published.",
-    sources: ["Wikidata (query.wikidata.org): video games published by Nintendo, ranked by sitelinks, retrieved 2026-12-12"],
+    sources: ["Wikidata (query.wikidata.org): video games published by Nintendo, ranked by sitelinks, retrieved 2026-12-13"],
     alsoValid: "NINTENDO_GAMES",
     answers: [
       { text: "Super Mario Bros.", tier: "plankton", points: 10 },
