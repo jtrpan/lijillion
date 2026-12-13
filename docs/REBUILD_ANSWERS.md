@@ -222,7 +222,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `wall-decor` (HAND, 54 answers): Name something people hang on a wall
 
 ### Destiny 2
-- [ ] `destiny-raid` (HAND, 16 answers): Name a Destiny raid
+- [x] `destiny-raid` (HAND, 16 answers): Name a Destiny raid
 - [ ] `destiny-exotic` (LIST DESTINY_EXOTICS, 166 answers): Name a Destiny exotic weapon
 - [ ] `destiny-super` (HAND, 27 answers): Name a Destiny 2 Super
 - [ ] `destiny-subclass` (HAND, 24 answers): Name a Destiny subclass
