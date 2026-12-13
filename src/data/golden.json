@@ -7134,5 +7134,27 @@
       "Chris Neil",
       "Drake Batherson"
     ]
+  },
+  "super-bowl-mvp": {
+    "accept": [
+      "tom brady",
+      "brady",
+      "mahomes",
+      "peyton manning",
+      "eli manning",
+      "montana",
+      "jalen hurts",
+      "edelman",
+      "chuck howley",
+      "desmond howard",
+      "kenneth walker",
+      "von miller"
+    ],
+    "reject": [
+      "Travis Kelce",
+      "Rob Gronkowski",
+      "Josh Allen",
+      "Lamar Jackson"
+    ]
   }
 }
