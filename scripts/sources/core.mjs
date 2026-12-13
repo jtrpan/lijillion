@@ -535,6 +535,11 @@ export default {
     const names = [...new Set([...raids, ...lairs].map((x) => x.name.replace(/^Leviathan, /, "")))];
     return { source: "Destinypedia Categories:Raids + Raid Lairs (Destiny 1 and Destiny 2; raid-lair titles shortened to the playable encounter name)", tiers: flat("deep-cut", names) };
   },
+  async DESTINY_SUBCLASSES() {
+    const entries = await category("Subclasses", "https://www.destinypedia.com");
+    const names = entries.map((x) => x.name).filter((n) => n !== "Subclass");
+    return { source: "Destinypedia Category:Subclasses (all named Destiny 1 and Destiny 2 subclasses, including the three Prismatic class variants)", tiers: flat("deep-cut", names) };
+  },
   async DESTINY_EXOTICS() {
     const w = await category("Exotic weapons", "https://www.destinypedia.com");
     return ["Destinypedia Category:Exotic weapons", flat("rare", w.map((x) => x.name).filter((n) => !/\(\(|Adept|Timelost|Harrowed/.test(n)))];

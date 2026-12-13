@@ -5888,7 +5888,9 @@ export const PROMPTS: Prompt[] = [
     category: "Destiny 2",
     prompt: "Name a Destiny subclass",
     hint: "By name, like Gunslinger. Destiny 1 counts.",
-    sources: ["Bungie API D2 manifest (itemType 16 subclasses) + Destinypedia Broodweaver page (full Hunter/Titan/Warlock list incl. D1-only)"],
+    sources: ["Destinypedia Category:Subclasses and Subclass page (Destiny 1 and 2; retrieved 2026-12-13)"],
+    alsoValid: "DESTINY_SUBCLASSES",
+    headByHand: true,
     answers: [
       { text: "Gunslinger", tier: "plankton", points: 10 },
       { text: "Voidwalker", tier: "plankton", points: 10 },
