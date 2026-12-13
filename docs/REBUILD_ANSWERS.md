@@ -457,7 +457,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `sens-birth-country` (HAND, 20 answers): Name a country a Senator was born in
 
 ### Sports
-- [ ] `team-colour` (HAND, 16 answers): Name a pro team with a colour in its name
+- [x] `team-colour` (HAND, 16 answers): Name a pro team with a colour in its name
 - [ ] `team-no-s` (HAND, 11 answers): Name a team whose name doesn't end in S
 
 ### Superheroes
