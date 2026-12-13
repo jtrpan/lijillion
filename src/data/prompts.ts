@@ -7004,7 +7004,9 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart Wii track",
     hint: "Retro tracks count. \"GCN\", \"N64\" etc. optional.",
-    sources: ["Super Mario Wiki, Mario Kart Wii (Courses: Wii + Retro Grand Prix, 32 tracks), Dec 2026"],
+    sources: ["Super Mario Wiki, Mario Kart Wii (Wii and Retro Grand Prix course tables, retrieved 2026-12-13)"],
+    alsoValid: "MKWII_TRACKS",
+    headByHand: true,
     answers: [
       { text: "Coconut Mall", tier: "plankton", points: 10 },
       { text: "Rainbow Road", tier: "plankton", points: 10 },
@@ -7046,7 +7048,9 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart item",
     hint: "Any game in the series, even Tour.",
-    sources: ["Super Mario Wiki, List of items in the Mario Kart series (Main games table, 54 items), Dec 2026"],
+    sources: ["Super Mario Wiki, List of items in the Mario Kart series (Main games table, retrieved 2026-12-13)"],
+    alsoValid: "MK_ITEMS",
+    headByHand: true,
     answers: [
       { text: "Spiny Shell", aliases: ["Blue Shell", "Spiny"], tier: "plankton", points: 10 },
       { text: "Banana Peel", aliases: ["Banana"], tier: "plankton", points: 10 },
@@ -7111,7 +7115,9 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart 8 Deluxe driver",
     hint: "DLC drivers count.",
-    sources: ["Super Mario Wiki, Mario Kart 8 Deluxe (Characters table, base + Booster Course Pass), Dec 2026"],
+    sources: ["Super Mario Wiki, Mario Kart 8 Deluxe (Characters roster and shared-slot variants, retrieved 2026-12-13)"],
+    alsoValid: "MK8D_DRIVERS",
+    headByHand: true,
     answers: [
       { text: "Mario", tier: "plankton", points: 10 },
       { text: "Luigi", tier: "plankton", points: 10 },
@@ -7171,7 +7177,9 @@ export const PROMPTS: Prompt[] = [
     category: "Mario Kart",
     prompt: "Name a Mario Kart cup",
     hint: "Any game except Tour.",
-    sources: ["Super Mario Wiki, Cup (List of Mario Kart cups, all games except Tour), Dec 2026"],
+    sources: ["Super Mario Wiki, Cup (List of Mario Kart cups table before the Tour section, retrieved 2026-12-13)"],
+    alsoValid: "MK_CUPS",
+    headByHand: true,
     answers: [
       { text: "Mushroom Cup", aliases: ["Mushroom"], tier: "plankton", points: 10 },
       { text: "Star Cup", aliases: ["Star"], tier: "plankton", points: 10 },

@@ -1,0 +1,62 @@
+{
+ "name": "MKWII_TRACKS",
+ "source": "Super Mario Wiki: Mario Kart Wii, Wii and Retro Grand Prix course tables",
+ "retrieved": "2026-12-13",
+ "method": "All course cells in the Wii and Retro Grand Prix tables; battle stages and the tournament arena are excluded. Regional course names and retro-game prefixes are retained as aliases. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.mariowiki.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Mario+Kart+Wii"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Luigi Circuit",
+   "Moo Moo Meadows",
+   "Mushroom Gorge",
+   "Toad's Factory",
+   "Mario Circuit",
+   "Coconut Mall",
+   "DK Summit",
+   "Wario's Gold Mine",
+   "Daisy Circuit",
+   "Koopa Cape",
+   "Maple Treeway",
+   "Grumble Volcano",
+   "Dry Dry Ruins",
+   "Moonview Highway",
+   "Bowser's Castle",
+   "Rainbow Road",
+   "GCN Peach Beach",
+   "DS Yoshi Falls",
+   "SNES Ghost Valley 2",
+   "N64 Mario Raceway",
+   "N64 Sherbet Land",
+   "GBA Shy Guy Beach",
+   "DS Delfino Square",
+   "GCN Waluigi Stadium",
+   "DS Desert Hills",
+   "GBA Bowser Castle 3",
+   "N64 DK's Jungle Parkway",
+   "GCN Mario Circuit",
+   "SNES Mario Circuit 3",
+   "DS Peach Gardens",
+   "GCN DK Mountain",
+   "N64 Bowser's Castle"
+  ]
+ },
+ "aliases": {
+  "Peach Beach": "GCN Peach Beach",
+  "Yoshi Falls": "DS Yoshi Falls",
+  "Ghost Valley 2": "SNES Ghost Valley 2",
+  "Mario Raceway": "N64 Mario Raceway",
+  "Sherbet Land": "N64 Sherbet Land",
+  "Shy Guy Beach": "GBA Shy Guy Beach",
+  "Delfino Square": "DS Delfino Square",
+  "Waluigi Stadium": "GCN Waluigi Stadium",
+  "Desert Hills": "DS Desert Hills",
+  "Bowser's Castle 3": "GBA Bowser Castle 3",
+  "Bowser Castle 3": "GBA Bowser Castle 3",
+  "DK's Jungle Parkway": "N64 DK's Jungle Parkway",
+  "Mario Circuit 3": "SNES Mario Circuit 3",
+  "Peach Gardens": "DS Peach Gardens",
+  "DK Mountain": "GCN DK Mountain"
+ }
+}
