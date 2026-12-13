@@ -40,16 +40,16 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Battlegrounds
 - [ ] `hsbg-minion-type` (HAND, 11 answers): Name a minion type in Hearthstone Battlegrounds
-- [ ] `hsbg-hero` (LIST HSBG_HEROES, 125 answers): Name a Battlegrounds hero
-- [ ] `hsbg-beast` (LIST HSBG_BEASTS, 164 answers): Name a Beast in Battlegrounds
-- [ ] `hsbg-demon` (LIST HSBG_DEMONS, 118 answers): Name a Demon in Battlegrounds
-- [ ] `hsbg-mech` (LIST HSBG_MECHS, 152 answers): Name a Mech in Battlegrounds
-- [ ] `hsbg-murloc` (LIST HSBG_MURLOCS, 108 answers): Name a Murloc in Battlegrounds
-- [ ] `hsbg-pirate` (LIST HSBG_PIRATES, 114 answers): Name a Pirate in Battlegrounds
-- [ ] `hsbg-undead` (LIST HSBG_UNDEAD, 151 answers): Name an Undead minion in Battlegrounds
-- [ ] `hsbg-elemental` (LIST HSBG_ELEMENTALS, 110 answers): Name an Elemental minion in Battlegrounds
-- [ ] `hsbg-dragon` (LIST HSBG_DRAGONS, 111 answers): Name a Dragon minion in Battlegrounds
-- [ ] `hsbg-quilboar` (LIST HSBG_QUILBOAR, 94 answers): Name a Quilboar minion in Battlegrounds
+- [x] `hsbg-hero` (LIST HSBG_HEROES, 125 answers): Name a Battlegrounds hero
+- [x] `hsbg-beast` (LIST HSBG_BEASTS, 164 answers): Name a Beast in Battlegrounds
+- [x] `hsbg-demon` (LIST HSBG_DEMONS, 118 answers): Name a Demon in Battlegrounds
+- [x] `hsbg-mech` (LIST HSBG_MECHS, 152 answers): Name a Mech in Battlegrounds
+- [x] `hsbg-murloc` (LIST HSBG_MURLOCS, 108 answers): Name a Murloc in Battlegrounds
+- [x] `hsbg-pirate` (LIST HSBG_PIRATES, 114 answers): Name a Pirate in Battlegrounds
+- [x] `hsbg-undead` (LIST HSBG_UNDEAD, 151 answers): Name an Undead minion in Battlegrounds
+- [x] `hsbg-elemental` (LIST HSBG_ELEMENTALS, 110 answers): Name an Elemental minion in Battlegrounds
+- [x] `hsbg-dragon` (LIST HSBG_DRAGONS, 111 answers): Name a Dragon minion in Battlegrounds
+- [x] `hsbg-quilboar` (LIST HSBG_QUILBOAR, 94 answers): Name a Quilboar minion in Battlegrounds
 
 ### Blizzard
 - [ ] `blizzard-game` (HAND, 43 answers): Name a Blizzard game
