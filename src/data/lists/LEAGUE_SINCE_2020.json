@@ -1,0 +1,55 @@
+{
+ "name": "LEAGUE_SINCE_2020",
+ "source": "League of Legends Wiki: Category:2020 release to 2026 release",
+ "retrieved": "2026-12-17",
+ "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2020+release&cmlimit=500&cmnamespace=0",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2021+release&cmlimit=500&cmnamespace=0",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2022+release&cmlimit=500&cmnamespace=0",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2023+release&cmlimit=500&cmnamespace=0",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2024+release&cmlimit=500&cmnamespace=0",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2025+release&cmlimit=500&cmnamespace=0",
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2026+release&cmlimit=500&cmnamespace=0",
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers&fields=Champion%2C+COUNT%28*%29%3DN&where=DateTime_UTC+%3E%3D+%222019-01-01%22&group_by=Champion&order_by=COUNT%28*%29+DESC",
+  "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "schooler": [
+   "Rell",
+   "K'Sante",
+   "Viego",
+   "Zeri",
+   "Gwen"
+  ],
+  "rare": [
+   "Sett",
+   "Yone",
+   "Renata Glasc",
+   "Seraphine",
+   "Ambessa",
+   "Lillia",
+   "Aurora",
+   "Hwei"
+  ],
+  "deep-cut": [
+   "Milio",
+   "Yunara",
+   "Naafiri",
+   "Smolder",
+   "Samira",
+   "Vex",
+   "Mel",
+   "Zaahen",
+   "Bel'Veth",
+   "Locke",
+   "Akshan",
+   "Nilah",
+   "Briar"
+  ]
+ },
+ "aliases": {
+  "Renata": "Renata Glasc"
+ }
+}

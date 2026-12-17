@@ -39,6 +39,7 @@ async function species() {
   return ALL;
 }
 
+export { rows as pokeRows, species, CSV };
 const list = (what, keep, cuts = { plankton: 0, schooler: 0.1, rare: 0.35 }, alias = () => []) => async () => {
   const entries = (await species()).filter(keep).map((s) => ({ name: s.name, aliases: alias(s), score: s.score }));
   return { source: `${SOURCE}: ${entries.length} ${what}; familiarity = Wikidata sitelinks (P1685 Pokémon index items)`, ...byQuantile(entries, { cuts }) };

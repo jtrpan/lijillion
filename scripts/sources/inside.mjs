@@ -1,0 +1,131 @@
+// "Inside the game" lists: one game's things cut by a property (a race, a region, a weapon class, a campaign).
+import { byQuantile, category, flat, get, isCommonWord, key, noParen, wikitext } from "../lib.mjs";
+import { NICKNAMES, proPicks } from "./riot.mjs";
+import { pokeRows, species } from "./pokemon.mjs";
+
+const SC = "https://starcraft.fandom.com", COD = "https://callofduty.fandom.com", DESTINY = "https://www.destinypedia.com";
+const DL = "https://deadlock.wiki", MC = "https://minecraft.wiki", FR = "https://forgottenrealms.fandom.com";
+/** One of each name ("Chill Touch" and "Chill touch" are the same answer). */
+const unique = (names) => [...new Map(names.map((n) => [key(n), n]).reverse()).values()].reverse();
+/**
+ * Every page of one or more wiki categories, all Bar Down (the head is hand-tiered in prompts.ts).
+ * `more`: looser categories where a title that's a normal English word ("Bus", "Garden") is left out.
+ */
+const cats = (host, names, { more = [], drop, fix = (n) => n, aliases } = {}) => async () => {
+  const pages = async (list) => (await Promise.all(list.map((c) => category(c, host)))).flat().map((p) => p.title)
+    .filter((t) => !/\/(Walkthrough|Alternate Universe)$/.test(t) && !/^(List of|Template)/.test(t)).map(noParen);
+  const out = unique([...(await pages(names)), ...(await pages(more)).filter((n) => !isCommonWord(n))].filter((n) => !drop?.test(n)).map(fix));
+  if (!out.length) throw new Error(`Empty: ${names}`);
+  return { source: `${host.slice(8)}: ${[...names, ...more].map((c) => `Category:${c}`).join(" + ")}`, tiers: flat("deep-cut", out), ...(aliases && { aliases: aliases(out) }) };
+};
+/** Pages in both categories (exotic weapons that are hand cannons). */
+const both = (host, a, b) => async () => {
+  const inB = new Set((await category(b, host)).map((p) => p.title));
+  return { source: `${host.slice(8)}: pages in both Category:${a} and Category:${b}`,
+    tiers: flat("deep-cut", [...new Set((await category(a, host)).filter((p) => inB.has(p.title)).map((p) => p.name))]) };
+};
+
+// Pre-release Siege roles that were cut before launch. (Striker and Sentry, the Recruit remasters, are real operators.)
+const CUT = /^(Assaulter|Breacher|Pointman|Protector|Trapper)$/;
+const UNIVERSE = "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json";
+/** League champions by Riot's own Universe data, best known to pro-play fans first. Norra (Universe only) isn't playable. */
+const champs = (what, keep) => async () => {
+  const n = await proPicks();
+  const names = (await get(UNIVERSE)).champions.filter((c) => c.name !== "Norra" && keep(c)).map((c) => c.name.replace(/’/g, "'"))
+    .sort((a, b) => (n.get(b) ?? 0) - (n.get(a) ?? 0));
+  return { source: `Riot Universe champion index (universe.leagueoflegends.com): ${names.length} champions ${what}`,
+    method: "Ranked by pro picks since 2019 (Leaguepedia).", tiers: { schooler: names },
+    aliases: Object.fromEntries(Object.entries(NICKNAMES).filter(([a, c]) => a !== c && names.includes(c))), shortForms: "nicknames" };
+};
+const region = (label, ...slugs) => champs(`from ${label}`, (c) => slugs.includes(c["associated-faction-slug"]));
+const items = (label, tags) => async () => {
+  const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
+  const all = Object.values((await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/item.json`)).data);
+  const names = all.filter((i) => i.maps?.["11"] && i.gold?.purchasable && i.tags.some((t) => tags.includes(t))).map((i) => i.name);
+  return { source: `Riot Data Dragon v${v}: Summoner's Rift items tagged ${tags.join(" or ")} (${label})`, tiers: flat("deep-cut", [...new Set(names)]) };
+};
+const owRole = (role) => async () => ({ source: `OverFast API (Blizzard's hero pages): role = ${role}`,
+  tiers: flat("deep-cut", (await get("https://overfast-api.tekrop.fr/heroes")).filter((h) => h.role === role).map((h) => h.name)) });
+const spells = (label, keep, ...frCats) => async () => {
+  const v1 = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.map((s) => ({ ...s, level: s.level_int }));
+  const v2 = (await get("https://api.open5e.com/v2/spells/?document__key=srd-2024&limit=500")).results;
+  const fr = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().map((p) => p.name).filter((n) => !frCats.includes(n));
+  return { source: `D&D 5e SRD, 2014 and 2024 (open5e.com): ${label} + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}`,
+    tiers: flat("deep-cut", unique([...[...v1, ...v2].filter(keep).map((s) => s.name), ...fr])) };
+};
+/** A race's units in any StarCraft: both multiplayers and the StarCraft II campaigns. */
+const units = (race) => cats(SC, [`StarCraft II ${race} units`, `StarCraft ${race} units`, `StarCraft II ${race} campaign units`],
+  { more: [`StarCraft II ${race} NPC units`], drop: /\b(cocoon|egg)$/i, fix: (n) => n.replace("AH/G-24 ", "").replace("Quantradyne APOD-33 ", "") });
+/** The first name of everyone with a surname, unless two share it or it's a normal word. */
+const firstNames = (names) => Object.fromEntries(names.map((n) => [n.split(" ")[0], n]).filter(([f, n], _, all) =>
+  f !== n && !/^(Lady|Madam)$/.test(f) && !isCommonWord(f) && !names.includes(f) && all.filter(([g]) => g === f).length === 1));
+const POKE = "https://pokemon.fandom.com";
+
+export default {
+  SC2_PROTOSS: units("Protoss"),
+  SC2_TERRAN: units("Terran"),
+  SC2_ZERG: units("Zerg"),
+  SC_PLANETS: cats(SC, ["Planets"], { more: ["Moons"], drop: /^(Planets?|Dark planet|Distant, shadowed world)$/, aliases: (l) => ({ ...(l.includes("Planet Christmas") && { Christmas: "Planet Christmas" }) }) }),
+  SC2_WOL_MISSIONS: cats(SC, ["Wings of Liberty missions"], { drop: /missions$/ }),
+  LEAGUE_NOXUS: region("Noxus", "noxus"),
+  LEAGUE_DEMACIA: region("Demacia", "demacia"),
+  LEAGUE_IONIA: region("Ionia", "ionia"),
+  LEAGUE_FRELJORD: region("the Freljord", "freljord"),
+  LEAGUE_PILTOVER_ZAUN: region("Piltover or Zaun", "piltover", "zaun"),
+  LEAGUE_SHADOW_ISLES: region("the Shadow Isles", "shadow-isles"),
+  async LEAGUE_SINCE_2020() { // the wiki's release years: Riot Universe dates a reworked champion by the rework (Udyr) and loses Sett
+    const years = Array.from({ length: new Date().getFullYear() - 2019 }, (_, i) => `${2020 + i} release`);
+    const names = new Set((await Promise.all(years.map((y) => category(y, "https://wiki.leagueoflegends.com/en-us")))).flat().map((p) => key(p.name)));
+    const r = await champs("released in 2020 or later", (c) => names.has(key(c.name)))();
+    return { ...r, source: `League of Legends Wiki: Category:2020 release to ${years.at(-1)}` };
+  },
+  LEAGUE_LIFESTEAL: items("lifesteal or omnivamp", ["LifeSteal", "SpellVamp"]),
+  LEAGUE_CRIT: items("critical strike", ["CriticalStrike"]),
+  OVERWATCH_TANKS: owRole("tank"),
+  OVERWATCH_SUPPORTS: owRole("support"),
+  DESTINY_DESTINATIONS: cats(DESTINY, ["Destinations", "Planets", "Moons"], { more: ["Locations"], drop: /^(Destination|Location|Planet|Shooting Range)s?$/ }),
+  DESTINY_STRIKES: cats(DESTINY, ["Strikes"], { drop: /^Strikes?$/ }),
+  DESTINY_EXOTIC_HAND_CANNONS: both(DESTINY, "Exotic weapons", "Hand Cannons"),
+  DESTINY_EXOTIC_ARMOR: cats(DESTINY, ["Exotic armor"], { drop: /^Exotic/ }),
+  DEADLOCK_WEAPON_ITEMS: cats(DL, ["Weapon Items"], { drop: /Items$/ }),
+  DEADLOCK_VITALITY_ITEMS: cats(DL, ["Vitality Items"], { drop: /Items$/ }),
+  DEADLOCK_SPIRIT_ITEMS: cats(DL, ["Spirit Items"], { drop: /Items$/ }),
+  BO1_MISSIONS: cats(COD, ["Call of Duty: Black Ops Single Player Levels"]),
+  BO2_MISSIONS: cats(COD, ["Call of Duty: Black Ops II Single Player Levels"]),
+  BO2_ASSAULT_RIFLES: cats(COD, ["Call of Duty: Black Ops II Assault Rifles"]),
+  REACH_MISSIONS: async () => ({ source: "halopedia.org: Halo: Reach article, the numbered campaign level list",
+    tiers: flat("deep-cut", [...(await wikitext("Halo: Reach", "https://www.halopedia.org")).matchAll(/^#\[\[Reach:([^|\]]+)\|/gm)].map((m) => m[1])) }),
+  SIEGE_ATTACKERS: cats("https://rainbowsix.fandom.com", ["Attacker"], { drop: CUT }),
+  SIEGE_DEFENDERS: cats("https://rainbowsix.fandom.com", ["Defender"], { drop: CUT }),
+  ARCANE_CHARACTERS: cats("https://arcane.fandom.com", ["Characters"], { drop: /^(Minor Characters|Species|Crystal|Shimmer|Piltover Police Department|Characters)$/, aliases: firstNames }),
+  MINECRAFT_BIOMES: cats(MC, ["Overworld biomes", "Nether biomes", "End biomes"], { drop: /^Biomes?$/ }),
+  MINECRAFT_NETHER_MOBS: cats(MC, ["Nether mobs"]),
+  MINECRAFT_ENCHANTMENTS: cats(MC, ["Enchantments"], { drop: /^(Enchant|Potatofication)/ }),
+  MINECRAFT_FOOD: cats(MC, ["Food"], { drop: /^(Food|3D|Cheese|Pizza|Hash Browns|Hot potato|Potato Fruit|Poisonous Potato .+|.*Golden Poisonous Potato)$/ }),
+  DND_CANTRIPS: spells("level 0", (s) => s.level === 0, "Cantrips"),
+  DND_FIRE_SPELLS: spells("spells whose text deals fire damage", (s) => /\dd\d+ fire damage/i.test(s.desc), "Fire spells", "Flame spells"),
+  DND_PLANES: cats(FR, ["Planes of existence"]),
+  POKEMON_GYM_LEADERS: cats(POKE, ["Gym Leaders"], { drop: /^(Gym Leaders?|Orange Islands)$/ }),
+  async POKEMON_FIRE_MOVES() {
+    const fire = (await pokeRows("types.csv")).find((t) => t.identifier === "fire").id;
+    const names = new Map((await pokeRows("move_names.csv")).filter((r) => r.local_language_id === "9").map((r) => [r.move_id, r.name]));
+    const entries = (await pokeRows("moves.csv")).filter((m) => m.type_id === fire && Number(m.id) < 10000 && names.has(m.id))
+      .map((m) => ({ name: names.get(m.id), aliases: [], score: 10 - Number(m.generation_id) }));
+    return { source: `PokéAPI database (moves.csv): ${entries.length} Fire-type moves`, tiers: flat("deep-cut", [...new Set(entries.map((e) => e.name))]) };
+  },
+  async POKEMON_HEALING_ITEMS() {
+    // PokéAPI's healing, pp-recovery, revival and status-cures pockets + the berries that heal.
+    const names = new Map((await pokeRows("item_names.csv")).filter((r) => r.local_language_id === "9").map((r) => [r.item_id, r.name]));
+    const items = (await pokeRows("items.csv")).filter((i) => names.has(i.id)
+      && (["3", "6", "27", "28", "29", "30"].includes(i.category_id) || ["leftovers", "black-sludge", "shell-bell"].includes(i.identifier)));
+    return { source: `PokéAPI database (items.csv): ${items.length} items in the medicine, healing, PP, revival and status-cure categories`,
+      tiers: flat("deep-cut", unique([...items.map((i) => names.get(i.id)), "Rage Candy Bar"])) }; // PokéAPI files it under key items (HeartGold/SoulSilver)
+  },
+  async POKEMON_STONE_EVOLUTIONS() {
+    const stones = new Map((await pokeRows("items.csv")).filter((i) => /^(sun|moon|fire|thunder|water|leaf|shiny|dusk|dawn|ice)-stone$/.test(i.identifier)).map((i) => [i.id, i.identifier]));
+    const ids = new Set((await pokeRows("pokemon_evolution.csv")).filter((r) => stones.has(r.trigger_item_id)).map((r) => Number(r.evolved_species_id)));
+    const entries = (await species()).filter((s) => ids.has(s.id)).map((s) => ({ name: s.name, aliases: [], score: s.score }));
+    return { source: `PokéAPI database (pokemon_evolution.csv): ${entries.length} species that evolve by one of the ${stones.size} evolution stones; familiarity = Wikidata sitelinks`,
+      ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }) };
+  },
+};

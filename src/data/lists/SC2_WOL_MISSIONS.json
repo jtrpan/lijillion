@@ -1,0 +1,43 @@
+{
+ "name": "SC2_WOL_MISSIONS",
+ "source": "starcraft.fandom.com: Category:Wings of Liberty missions",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://starcraft.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AWings+of+Liberty+missions&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "A Sinister Turn",
+   "All In",
+   "Belly of the Beast",
+   "Breakout",
+   "Cutthroat",
+   "Echoes of the Future",
+   "Engine of Destruction",
+   "Ghost of a Chance",
+   "Haven's Fall",
+   "In Utter Darkness",
+   "Liberation Day",
+   "Maw of the Void",
+   "Media Blitz",
+   "Outbreak",
+   "Piercing the Shroud",
+   "Safe Haven",
+   "Shatter the Sky",
+   "Smash and Grab",
+   "Supernova",
+   "The Devil's Playground",
+   "The Dig",
+   "The Evacuation",
+   "The Gates of Hell",
+   "The Great Train Robbery",
+   "The Moebius Factor",
+   "The Outlaws",
+   "Welcome to the Jungle",
+   "Whispers of Doom",
+   "Zero Hour"
+  ]
+ },
+ "aliases": {}
+}

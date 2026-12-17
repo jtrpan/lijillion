@@ -23,9 +23,9 @@ function shortNames(names, firstWord = true) {
   return out;
 }
 
-const tribe = (race, label) => async () => {
+const tribe = (race, label, keep = (c) => (c.races ?? []).includes(race)) => async () => {
   const all = await get(URL), byId = new Map(all.map((c) => [c.id, c]));
-  const cards = all.filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId && (c.races ?? []).includes(race));
+  const cards = all.filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId && keep(c));
   const plays = new Map();
   for (const s of (await get(PLAYS)).cardStats) { const c = byId.get(s.cardId); if (c) plays.set(c.name, (plays.get(c.name) ?? 0) + s.totalPlayed); }
   const inPool = new Set(cards.filter((c) => c.isBattlegroundsPoolMinion).map((c) => c.name));
@@ -40,7 +40,11 @@ const tribe = (race, label) => async () => {
     tiers: { schooler: order }, aliases: shortNames(order, false) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
 };
 
+const withKeyword = (mechanic, label) => tribe(null, label, (c) => c.mechanics?.includes(mechanic));
+
 export default {
+  HSBG_DEATHRATTLES: withKeyword("DEATHRATTLE", "Deathrattle minions"),
+  HSBG_DIVINE_SHIELDS: withKeyword("DIVINE_SHIELD", "Divine Shield minions"),
   async HS_CLASSES() {
     const cards = await get(URL);
     const ids = [...new Set(cards.flatMap((c) => [...(c.classes ?? []), ...(c.playerClass ? [c.playerClass] : [])]))]

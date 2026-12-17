@@ -17,6 +17,7 @@ const NICKS = { Panth: "Pantheon", Mumu: "Amumu", Shyv: "Shyvana", Sej: "Sejuani
   Liss: "Lissandra", Mundo: "Dr. Mundo", Yi: "Master Yi", Xin: "Xin Zhao", Lee: "Lee Sin", Tahm: "Tahm Kench", TK: "Tahm Kench",
   Vlad: "Vladimir", Ori: "Orianna", Leo: "Leona", Raka: "Soraka", Nid: "Nidalee", Hec: "Hecarim", Eve: "Evelynn",
   "Monkey King": "Wukong", Nunu: "Nunu & Willump", Renata: "Renata Glasc", Kha: "Kha'Zix", Mao: "Maokai" };
+export const NICKNAMES = NICKS, proPicks = picks;
 const ranked = (tag) => async () => {
   const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
   const champs = Object.values((await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/champion.json`)).data).filter((c) => !tag || c.tags.includes(tag));

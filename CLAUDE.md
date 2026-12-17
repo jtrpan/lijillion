@@ -214,3 +214,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Films are done (IMDb votes). Fruit is not: page views are 429'd and word frequency failed (see Gotchas).
   Also waiting on James's answers to friend-group questions (late excuses, Alex's bans, Matt's dishes/disasters,
   Garrick, James's elf, Matt's gifts, group members, campaign NPCs, shared games/mains, Ottawa hangouts, running jokes).
+- **2026-12-17 (later)**: "Inside the game" batch, James's idea: 43 prompts with a modifier (a Protoss unit, a champion from
+  Noxus, an Overwatch tank, a WEAPON item in Deadlock, a Pokémon item that HEALS, a mission from the Wings of Liberty
+  campaign). Bank 380 → 423. Sources: `scripts/sources/inside.mjs` (+ HSBG_DEATHRATTLES / HSBG_DIVINE_SHIELDS in hearthstone.mjs).
+  James's rule: **no "main story character" prompts**; "from the X campaign / world / planet / region" is fine.

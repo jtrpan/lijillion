@@ -1,0 +1,31 @@
+{
+ "name": "LEAGUE_LIFESTEAL",
+ "source": "Riot Data Dragon v16.24.1: Summoner's Rift items tagged LifeSteal or SpellVamp (lifesteal or omnivamp)",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Vampiric Scepter",
+   "Doran's Blade",
+   "Doran's Bow",
+   "Elixir of Wrath",
+   "Endless Hunger",
+   "Gluttonous Greaves",
+   "Bloodthirster",
+   "Ravenous Hydra",
+   "Mercurial Scimitar",
+   "Hextech Gunblade",
+   "Blade of The Ruined King",
+   "Maw of Malmortius",
+   "Immortal Path",
+   "Gunmetal Greaves",
+   "Guardian's Hammer",
+   "Riftmaker"
+  ]
+ },
+ "aliases": {}
+}

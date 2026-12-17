@@ -1,0 +1,25 @@
+{
+ "name": "REACH_MISSIONS",
+ "source": "halopedia.org: Halo: Reach article, the numbered campaign level list",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.halopedia.org/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Halo%3A+Reach"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Noble Actual",
+   "Winter Contingency",
+   "ONI: Sword Base",
+   "Nightfall",
+   "Tip of the Spear",
+   "Long Night of Solace",
+   "Exodus",
+   "New Alexandria",
+   "The Package",
+   "The Pillar of Autumn",
+   "Lone Wolf"
+  ]
+ },
+ "aliases": {}
+}

@@ -1,0 +1,53 @@
+{
+ "name": "DESTINY_STRIKES",
+ "source": "www.destinypedia.com: Category:Strikes",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AStrikes&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "A Garden World",
+   "Birthplace of the Vile",
+   "Blighted Chalice",
+   "Broodhold",
+   "Cerberus Vae III",
+   "Dust Palace",
+   "Echo Chamber",
+   "Exodus Crash",
+   "Fallen S.A.B.E.R.",
+   "HyperNet Current",
+   "Lake of Shadows",
+   "Liminality",
+   "Proving Grounds",
+   "Savathûn's Song",
+   "Shield Brothers",
+   "Strange Terrain",
+   "The Arms Dealer",
+   "The Corrupted",
+   "The Devils' Lair",
+   "The Disgraced",
+   "The Festering Core",
+   "The Glassway",
+   "The Hollowed Lair",
+   "The Insight Terminus",
+   "The Inverted Spire",
+   "The Lightblade",
+   "The Nexus",
+   "The Pyramidion",
+   "The Scarlet Keep",
+   "The Shadow Thief",
+   "The Summoning Pits",
+   "The Sunless Cell",
+   "The Undying Mind",
+   "The Will of Crota",
+   "The Wretched Eye",
+   "Tree of Probabilities",
+   "Warden of Nothing",
+   "Will of the Thousands",
+   "Winter's Run"
+  ]
+ },
+ "aliases": {}
+}
