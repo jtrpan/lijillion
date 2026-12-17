@@ -69,7 +69,19 @@
    "VoltNinjA",
    "wingsofdeathx",
    "Yeon",
-   "Zekent"
+   "Zekent",
+   "Altec",
+   "Jukes",
+   "Julien",
+   "Kez",
+   "LOD",
+   "MegaZero",
+   "MeyeA",
+   "otter",
+   "Thinkcard",
+   "Westrice",
+   "Wiggily",
+   "Yusui"
   ]
  },
  "aliases": {
@@ -172,5 +184,12 @@
   "Aki no Ki": "Yeon",
   "Sean Sung": "Yeon",
   "George Liu": "Zekent"
- }
+ },
+ "exact": [
+  "Hard",
+  "Selfie",
+  "Shady",
+  "Sheep",
+  "Winter"
+ ]
 }

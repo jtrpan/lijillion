@@ -220,3 +220,14 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Noxus, an Overwatch tank, a WEAPON item in Deadlock, a Pokémon item that HEALS, a mission from the Wings of Liberty
   campaign). Bank 380 → 423. Sources: `scripts/sources/inside.mjs` (+ HSBG_DEATHRATTLES / HSBG_DIVINE_SHIELDS in hearthstone.mjs).
   James's rule: **no "main story character" prompts**; "from the X campaign / world / planet / region" is fine.
+- **2026-12-17 (night)**: James: "there is no worse feeling than having an actual rare, niche answer and then you don't
+  accept it". Every objective prompt is now checked against a SECOND independent source (friend-group and campaign
+  prompts are James's to review himself). `scripts/second.mjs` (config `SECOND`, output `scripts/sources/second.json`,
+  merged by `addSecond` in lib.mjs on every build) adds every real name the second source has and we lacked: fan-wiki
+  character categories (Simpsons +4,980, SpongeBob +781, Friends' Gary/Doug/Joanna), Marvel/DC wikis (+43,690/+17,234),
+  IMDb series under the vote floor, Wikipedia categories, MITRE ATT&CK, MusicBrainz songs, Wikipedia roster categories.
+  `scripts/sources/wide.mjs` builds the wide food/esports/hack/menu lists now attached to their prompts.
+  New tier `exact` in list files: names that only count typed exactly (Bar Down; a common word or first name Wrister),
+  so huge or name-like lists can't catch typos. The James test now caps only hits worth more than a Wrister.
+  Second pass on League looks (fixed: Lux isn't red-haired; 15 champions added). Fixed: "A. J. Burnett" lost its "A"
+  as an article. Commits 13bea90, 36568ec.

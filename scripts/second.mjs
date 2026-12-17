@@ -85,7 +85,8 @@ export const SECOND = {
   TV_ANIME: [[W, ["Anime series based on manga", "Anime series based on light novels", "Anime series based on video games", "Anime with original screenplays"]]],
   CANADIAN_MUSICIANS: [[W, ["21st-century Canadian women singers", "20th-century Canadian women singers", "21st-century Canadian male singers", "20th-century Canadian male singers", "21st-century Canadian rappers", "Canadian pop singers", "Canadian indie rock groups", "Canadian alternative rock groups", "Canadian punk rock groups", "Canadian hip-hop groups", "Canadian pop music groups", "Canadian electronic music groups"]]],
   TWITCH_STREAMERS: [[W, ["Twitch (service) streamers"]]],
-  KPOP_GIRL_GROUPS: [[W, ["South Korean girl groups"]]],
+  KPOP_GIRL_GROUPS: [[W, ["South Korean girl groups"]], [f("kpop"), ["Female groups", "Female duos"]]],
+  KPOP_IDOLS: [[f("kpop"), ["Female singers", "Female rappers", "Female soloists"]], /^(List|Template)/],
   // Every character page on the two big comics wikis: too many to typo-match, so these count when typed exactly.
   // Each wiki also has the other side's stars (crossover comics): not those.
   MARVEL_CHARACTERS: [[f("marvel"), ["Characters"]], /^(Wonder Woman|Batman|Superman|Aquaman|Green Lantern|Joker|The Joker|Robin|Harley Quinn|Catwoman|Supergirl|Lex Luthor|Clark Kent|Bruce Wayne|Cyborg|Martian Manhunter|Nightwing|Batgirl)$/, "exact"],
@@ -103,10 +104,17 @@ export const SECOND = {
   NINTENDO_GAMES: [[W, ["Nintendo games"]], /^Lists? of/],
   WONDER_WEAPONS: [["", ["RAI K-84", "CRBR-S", "Silver Spoon"]]], // Nazi Zombies wiki, Category:Wonder Weapons
   OTTAWA_NEIGHBOURHOODS: [[W, ["Neighbourhoods in Ottawa"]], /^List/],
+  // Leaguepedia Cargo RosterChanges (Dec 2026): rostered players, subs included, who never got a game on the scoreboard.
+  T1_PLAYERS: [["", ["Closer", "Aiming", "Burdol", "Mask", "TaeHoon"]]], // + SK Telecom T1 trainees
+  TSM_PLAYERS: [["", ["Altec", "Arcsecond", "BillyBoss", "Fenix", "MegaZero", "MrRalleZ", "Nightblue3", "Ninjaken", "Patoy", "Saintvicious", "Shoryu", "Shynon", "SPX", "Swifte", "Wingsofdeathx"]]],
+  C9_PLAYERS: [["", ["Altec", "Hard", "Jukes", "Julien", "Kez", "LOD", "MegaZero", "MeyeA", "otter", "Selfie", "Shady", "Sheep", "Thinkcard", "Westrice", "Wiggily", "Winter", "Yusui"]]],
+  FNATIC_PLAYERS: [["", ["avenuee", "beansu", "DoubleG", "Expect", "hyrqBot", "Kektz", "MrRalleZ", "Pandar", "Pandarlicious", "Sanchez", "Special", "WetDreaM", "Wickd", "Xyraz", "Zhergoth"]]],
+  G2_PLAYERS: [["", ["Abaria", "BarneyD", "Fittle", "Haydal", "Kirei", "SozPurefect", "Hoang", "Jesse", "Relinquished", "Sacre", "Thebaus", "Thebausffs", "Tornell", "Unlimited", "Upset", "Visdom"]]],
+  GENG_PLAYERS: [["", ["Huni", "Raven", "Asper", "Cloud", "Museong", "Sharvel", "Siwoo"]]],
   // Read off MusicBrainz (every recording by the artist) and Wikipedia's song lists, Dec 2026: features, covers and extras Deezer files elsewhere.
   TWICE_SONGS: [["", ["F.I.L.A.", "Fall in Love Again", "I'm Gonna Be a Star", "Mamushi", "We Pray", "Headphone", "Headphone 써", "I'll Show You", "Greedy", "Wait", "녹아요", "Sleep Tight, Good Night"]]],
   AESPA_SONGS: [["", ["Get Goin'", "Rum Pum Pum Pum", "My Lemonade", "Dollhouse World", "Over You", "Good Day 2025", "Regret of the Times"]]],
-  TATE_MCRAE_SONGS: [["", ["10:35", "You", "What I Want", "U Love U", "Heather", "Better Than I Was", "Good at What I Do", "Awaken", "Boys Ain't Shit", "Don't Dream It's Over", "As It Was", "Call My Bluff", "Fix Me", "Everything I Wanted", "I Will Say Goodnight", "Remembering", "I'll Be Home for Christmas", "The One That Got Away"]]],
+  TATE_MCRAE_SONGS: [["", ["10:35", "You", "What I Want", "U Love U"]]], // features on Wikipedia's discography; MusicBrainz's covers left out
   BABYMONSTER_SONGS: [["", ["Christmas Without You"]]],
   MINECRAFT_ENCHANTMENTS: [[MC, ["Enchantments"]], /^Enchantment$/],
 };

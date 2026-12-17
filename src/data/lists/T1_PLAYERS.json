@@ -82,7 +82,9 @@
    "Guwon",
    "Gori",
    "Caps",
-   "rtey"
+   "rtey",
+   "Burdol",
+   "TaeHoon"
   ]
  },
  "aliases": {
@@ -191,5 +193,10 @@
   "Kim Tae-woo": "Gori",
   "Craps": "Caps",
   "Rasmus Borregaard Winther": "Caps"
- }
+ },
+ "exact": [
+  "Closer",
+  "Aiming",
+  "Mask"
+ ]
 }

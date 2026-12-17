@@ -94,7 +94,12 @@
    "Hanbyeol",
    "Namgung",
    "Toye",
-   "Winner"
+   "Winner",
+   "Huni",
+   "Asper",
+   "Museong",
+   "Sharvel",
+   "Siwoo"
   ]
  },
  "aliases": {
@@ -215,5 +220,9 @@
   "Namgung Seong-hoon": "Namgung",
   "Park Dong-hyun": "Toye",
   "Woo Joo-sung": "Winner"
- }
+ },
+ "exact": [
+  "Raven",
+  "Cloud"
+ ]
 }

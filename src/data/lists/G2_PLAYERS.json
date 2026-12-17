@@ -78,7 +78,20 @@
    "Safir",
    "Jaeger",
    "Tione Merritt",
-   "WindMimiC"
+   "WindMimiC",
+   "Abaria",
+   "BarneyD",
+   "Fittle",
+   "Haydal",
+   "Kirei",
+   "SozPurefect",
+   "Hoang",
+   "Relinquished",
+   "Sacre",
+   "Thebaus",
+   "Thebausffs",
+   "Tornell",
+   "Visdom"
   ]
  },
  "aliases": {
@@ -179,5 +192,10 @@
   "Smitty": "Jaeger",
   "Lennart Warkus": "Jaeger",
   "Rodi Feller": "WindMimiC"
- }
+ },
+ "exact": [
+  "Jesse",
+  "Unlimited",
+  "Upset"
+ ]
 }

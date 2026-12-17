@@ -91,7 +91,19 @@
    "Shook",
    "Space",
    "TJEm",
-   "zdacko"
+   "zdacko",
+   "avenuee",
+   "beansu",
+   "DoubleG",
+   "hyrqBot",
+   "Kektz",
+   "MrRalleZ",
+   "Pandar",
+   "Pandarlicious",
+   "WetDreaM",
+   "Wickd",
+   "Xyraz",
+   "Zhergoth"
   ]
  },
  "aliases": {
@@ -204,5 +216,10 @@
   "Space0": "Space",
   "Spaceshifter": "Space",
   "Spaceo": "Space"
- }
+ },
+ "exact": [
+  "Expect",
+  "Sanchez",
+  "Special"
+ ]
 }
