@@ -77,8 +77,18 @@
    "End Highlands",
    "End Midlands",
    "The End",
-   "Small End Islands"
+   "Small End Islands",
+   "Ice Desert",
+   "Old Growth Taiga",
+   "Rain Forest",
+   "Seasonal Forest",
+   "Shrubland",
+   "Tundra"
   ]
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Hell",
+  "Mountains"
+ ]
 }

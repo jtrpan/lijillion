@@ -261,8 +261,19 @@
    "Say it again",
    "HOLD ME TIGHT",
    "LUV ME",
-   "THIS IS FOR ONCE, THIS IS FOR TWICE"
+   "THIS IS FOR ONCE, THIS IS FOR TWICE",
+   "Fall in Love Again",
+   "I'm Gonna Be a Star",
+   "Mamushi",
+   "We Pray",
+   "Headphone",
+   "I'll Show You",
+   "Sleep Tight, Good Night"
   ]
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Greedy",
+  "Wait"
+ ]
 }

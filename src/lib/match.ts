@@ -44,8 +44,8 @@ export function norm(s: string): string {
     .replace(/['’‘`´ʻ.]/g, "") // apostrophes and dots join: Kai'Sa = Kaisa, A.J. = AJ, Dr. Mundo = Dr Mundo
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
-  let w = t ? t.split(" ") : [];
-  if (w.length > 1 && /^(the|a|an)$/.test(w[0])) w = w.slice(1);
+  let w = t ? t.split(" ") : []; // the "a" of "A. J. Burnett" isn't an article
+  if (w.length > 1 && /^(the|a|an)$/.test(w[0]) && !(w[0] === "a" && w[1].length === 1)) w = w.slice(1);
   return numbers(w).join(" ");
 }
 /** Comparison key: like norm(), and spaces don't matter either. */

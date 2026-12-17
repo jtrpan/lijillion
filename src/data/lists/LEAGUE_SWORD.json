@@ -4,7 +4,6 @@
  "retrieved": "2026-12-17",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers&fields=Champion%2C+COUNT%28*%29%3DN&where=DateTime_UTC+%3E%3D+%222019-01-01%22&group_by=Champion&order_by=COUNT%28*%29+DESC",
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
  ],
  "shortForms": "nicknames",
@@ -19,20 +18,22 @@
   "rare": [
    "Akali",
    "Camille",
+   "Gwen",
    "Sivir",
    "Nocturne",
    "Yone",
    "Ambessa",
-   "Gangplank",
-   "Irelia"
+   "Gangplank"
   ],
   "deep-cut": [
+   "Irelia",
    "Fiora",
    "Diana",
    "Yasuo",
    "Shen",
    "Morgana",
    "Pyke",
+   "Qiyana",
    "Samira",
    "Ekko",
    "Kassadin",
@@ -41,7 +42,9 @@
    "Kayle",
    "Riven",
    "Garen",
+   "Locke",
    "Talon",
+   "Akshan",
    "Nilah",
    "Katarina",
    "Master Yi"

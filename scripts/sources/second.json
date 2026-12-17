@@ -79403,5 +79403,136 @@
    "Impair Autonomous Defenses",
    "AI-Enabled Exfiltration"
   ]
+ },
+ "TWICE_SONGS": {
+  "source": "read by hand (see scripts/second.mjs)",
+  "names": [
+   "Fall in Love Again",
+   "I'm Gonna Be a Star",
+   "Mamushi",
+   "We Pray",
+   "Headphone",
+   "I'll Show You",
+   "Greedy",
+   "Wait",
+   "Sleep Tight, Good Night"
+  ]
+ },
+ "AESPA_SONGS": {
+  "source": "read by hand (see scripts/second.mjs)",
+  "names": [
+   "Get Goin'",
+   "Rum Pum Pum Pum",
+   "My Lemonade",
+   "Dollhouse World",
+   "Over You",
+   "Good Day 2025"
+  ]
+ },
+ "TATE_MCRAE_SONGS": {
+  "source": "read by hand (see scripts/second.mjs)",
+  "names": [
+   "10:35",
+   "You",
+   "What I Want",
+   "U Love U"
+  ]
+ },
+ "BABYMONSTER_SONGS": {
+  "source": "read by hand (see scripts/second.mjs)",
+  "names": [
+   "Christmas Without You"
+  ]
+ },
+ "MK_ITEMS": {
+  "source": "mariokart.fandom.com Category:Items",
+  "names": [
+   "10T Hammer",
+   "Balloon",
+   "Banana",
+   "Banana Barrel",
+   "Banana Shot",
+   "Barrel",
+   "Basin",
+   "Bell",
+   "Big & Small Tire",
+   "Black Shell",
+   "Boss Galaga",
+   "Bowser Shell",
+   "Crazy 8",
+   "Double Bob-omb",
+   "Double Item Box",
+   "Double Mushroom",
+   "Driver Virus",
+   "Frying Pan",
+   "Gold Banana",
+   "Gold Shell",
+   "Golden Mushroom",
+   "Invincible Urchin",
+   "Item Box",
+   "Lightning Cloud",
+   "Lucky 7",
+   "Magnet Mushroom",
+   "Mario Coin",
+   "Mini Mushroom",
+   "Mushroom",
+   "Mushroom Hammer",
+   "Peach's Bird",
+   "Pie",
+   "Pooka",
+   "Porcupuffer",
+   "Potted Piranha Plant",
+   "Rain Cloud",
+   "Rupee",
+   "Scuttlebug",
+   "Shield",
+   "Shine Sprite",
+   "Smokescreen",
+   "Square Tire",
+   "Square Tires",
+   "Starman",
+   "Tacks",
+   "Thunder Stick",
+   "Time Bomb",
+   "Tornado",
+   "Tox Banana Shot",
+   "Trash Can",
+   "Triple Green Shell",
+   "Triple Mushroom",
+   "Triple Pie",
+   "Triple Red Shell",
+   "Yoshi Egg"
+  ]
+ },
+ "MK_CUPS": {
+  "source": "read by hand (see scripts/second.mjs)",
+  "names": [
+   "DK Cup",
+   "Wario Cup",
+   "Yoshi Cup",
+   "Nitro Cup",
+   "Reverse Cup"
+  ]
+ },
+ "MINECRAFT_BIOMES": {
+  "source": "minecraft.fandom.com Category:Biomes",
+  "names": [
+   "Hell",
+   "Ice Desert",
+   "Mountains",
+   "Old Growth Taiga",
+   "Rain Forest",
+   "Seasonal Forest",
+   "Shrubland",
+   "Tundra"
+  ]
+ },
+ "WONDER_WEAPONS": {
+  "source": "read by hand (see scripts/second.mjs)",
+  "names": [
+   "RAI K-84",
+   "CRBR-S",
+   "Silver Spoon"
+  ]
  }
 }

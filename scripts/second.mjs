@@ -12,6 +12,10 @@ const BP = "https://bulbapedia.bulbagarden.net/w", MC = "https://minecraft.wiki"
 /** Never an answer: wiki housekeeping pages, "X's mother". */
 const JUNK = /^(List|Category|Template|User|Unnamed|Unknown|Minor|Gallery|Cast|Transcript)\b|'s? (mother|father|sister|brother|wife|husband|son|daughter|cousin|friend|parents|grandfather|grandmother)$|^(Outline|History|Comparison|Glossary|Timeline|Usage share) (of|in) |[/:]|\b(family|employees|characters|crew|clients)$/i;
 const TYPES = "Fire Water Grass Electric Psychic Ghost Dragon Bug Fairy Steel Ice Rock Ground Fighting Poison Dark Normal Flying".split(" ");
+const TEAMS = { AVALANCHE: ["Colorado Avalanche", "Quebec Nordiques"], BLACKHAWKS: ["Chicago Blackhawks"], BLUES: ["St. Louis Blues"], BRUINS: ["Boston Bruins"], CANADIENS: ["Montreal Canadiens"], CANUCKS: ["Vancouver Canucks"], CAPITALS: ["Washington Capitals"],
+  DEVILS: ["New Jersey Devils", "Colorado Rockies (NHL)", "Kansas City Scouts"], DUCKS: ["Anaheim Ducks", "Mighty Ducks of Anaheim"], FLAMES: ["Calgary Flames", "Atlanta Flames"], FLYERS: ["Philadelphia Flyers"], GOLDEN_KNIGHTS: ["Vegas Golden Knights"], HURRICANES: ["Carolina Hurricanes", "Hartford Whalers"],
+  ISLANDERS: ["New York Islanders"], JETS: ["Winnipeg Jets", "Atlanta Thrashers"], KINGS: ["Los Angeles Kings"], KRAKEN: ["Seattle Kraken"], LEAFS: ["Toronto Maple Leafs"], LIGHTNING: ["Tampa Bay Lightning"], OILERS: ["Edmonton Oilers"], PANTHERS: ["Florida Panthers"], PENGUINS: ["Pittsburgh Penguins"],
+  PREDATORS: ["Nashville Predators"], RANGERS: ["New York Rangers"], RED_WINGS: ["Detroit Red Wings"], SABRES: ["Buffalo Sabres"], SENATORS: ["Ottawa Senators"], SHARKS: ["San Jose Sharks"], STARS: ["Dallas Stars", "Minnesota North Stars"], WILD: ["Minnesota Wild"], BLUE_JAYS: ["Toronto Blue Jays"], RAPTORS: ["Toronto Raptors"] };
 /** LIST: [[host, categories], ..., drop?] ; a plain array of strings is names read off a page (say where in the comment). */
 export const SECOND = {
   OFFICE_CHARACTERS: [[f("theoffice"), ["Characters"]], /^(Chris Finch|Dawn Tinsley|Gareth Keenan|Keith Bishop|Garbage|Background .*|Dunder Mifflin .*)$/],
@@ -89,6 +93,21 @@ export const SECOND = {
   // MITRE's other official catalogue ("Golden Ticket", "Kerberoasting") + Wikipedia's names for the same attacks.
   CAPEC_ATTACK_TYPES: [[W, ["Types of cyberattacks", "Types of malware", "Cryptographic attacks", "Denial-of-service attacks", "Social engineering (security)", "Computer security exploits", "Web security exploits"]], /^(JavaScript|Hardware|Databases|Domains?|Software|Server|Client|Python|Visual Basic|Lua|Gardening|Threat|Kiss|Keychain|Cron|At|Launchd|Cloud .*Account|.*Accounts?|Systemd Timers)$/,
     async () => (await get("https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json")).objects.filter((o) => o.type === "attack-pattern" && !o.revoked && !o.x_mitre_deprecated && !o.kill_chain_phases.every((k) => /reconnaissance|resource-development/.test(k.phase_name))).map((o) => o.name)],
+  // Rosters: Wikipedia's player categories (other spellings: "Eddie Giacomin", "Olaf Kölzig").
+  ...Object.fromEntries(Object.entries(TEAMS).map(([l, cats]) => [`${l}_PLAYERS`, [[W, cats.map((c) => `${c} players`)], /^List of|roster$/]])),
+  NHL_PLAYERS: [[W, Object.entries(TEAMS).filter(([l]) => !/^(BLUE_JAYS|RAPTORS)$/.test(l)).flatMap(([, c]) => c.map((x) => `${x} players`)).concat(["Minnesota North Stars players", "Montreal Maroons players", "New York Americans players", "Ottawa Senators (original) players", "Hamilton Tigers (ice hockey) players", "Pittsburgh Pirates (NHL) players", "California Golden Seals players", "Cleveland Barons (NHL) players", "Toronto St. Pats players", "Toronto Arenas players", "Montreal Wanderers players", "St. Louis Eagles players", "Philadelphia Quakers (NHL) players", "Quebec Bulldogs players"])], /^List of|roster$/],
+  NBA_PLAYERS: [[W, "Atlanta Hawks|Boston Celtics|Brooklyn Nets|New Jersey Nets|Charlotte Hornets|Charlotte Bobcats|Chicago Bulls|Cleveland Cavaliers|Dallas Mavericks|Denver Nuggets|Detroit Pistons|Golden State Warriors|San Francisco Warriors|Houston Rockets|Indiana Pacers|Los Angeles Clippers|Los Angeles Lakers|Memphis Grizzlies|Vancouver Grizzlies|Miami Heat|Milwaukee Bucks|Minnesota Timberwolves|New Orleans Pelicans|New Orleans Hornets|New York Knicks|Oklahoma City Thunder|Seattle SuperSonics|Orlando Magic|Philadelphia 76ers|Phoenix Suns|Portland Trail Blazers|Sacramento Kings|Kansas City Kings|San Antonio Spurs|Toronto Raptors|Utah Jazz|Washington Wizards|Washington Bullets".split("|").map((t) => `${t} players`)], /^List of|roster$/],
+  MK_ITEMS: [[f("mariokart"), ["Items"]], /^(Items?|Item Gallery|Avoiding Obstacles|Start Signal|Special Item|Prize Item|Shells)$/],
+  MK_CUPS: [["", ["DK Cup", "Wario Cup", "Yoshi Cup", "Nitro Cup", "Reverse Cup"]]], // Mario Kart Racing Wiki, Category:Cups
+  MINECRAFT_BIOMES: [[f("minecraft"), ["Biomes"]], /^(Biomes?|Shapes|Biome For .*)$/],
+  NINTENDO_GAMES: [[W, ["Nintendo games"]], /^Lists? of/],
+  WONDER_WEAPONS: [["", ["RAI K-84", "CRBR-S", "Silver Spoon"]]], // Nazi Zombies wiki, Category:Wonder Weapons
+  OTTAWA_NEIGHBOURHOODS: [[W, ["Neighbourhoods in Ottawa"]], /^List/],
+  // Read off MusicBrainz (every recording by the artist) and Wikipedia's song lists, Dec 2026: features, covers and extras Deezer files elsewhere.
+  TWICE_SONGS: [["", ["F.I.L.A.", "Fall in Love Again", "I'm Gonna Be a Star", "Mamushi", "We Pray", "Headphone", "Headphone 써", "I'll Show You", "Greedy", "Wait", "녹아요", "Sleep Tight, Good Night"]]],
+  AESPA_SONGS: [["", ["Get Goin'", "Rum Pum Pum Pum", "My Lemonade", "Dollhouse World", "Over You", "Good Day 2025", "Regret of the Times"]]],
+  TATE_MCRAE_SONGS: [["", ["10:35", "You", "What I Want", "U Love U", "Heather", "Better Than I Was", "Good at What I Do", "Awaken", "Boys Ain't Shit", "Don't Dream It's Over", "As It Was", "Call My Bluff", "Fix Me", "Everything I Wanted", "I Will Say Goodnight", "Remembering", "I'll Be Home for Christmas", "The One That Got Away"]]],
+  BABYMONSTER_SONGS: [["", ["Christmas Without You"]]],
   MINECRAFT_ENCHANTMENTS: [[MC, ["Enchantments"]], /^Enchantment$/],
 };
 /** A second source that names our list's things with different categories than the prompt needs goes in by hand: [["", names]]. */
@@ -106,12 +125,12 @@ for (const list of Object.keys(SECOND)) {
   for (const t in file.tiers) file.tiers[t] = file.tiers[t].filter((n) => !was.has(n)); // re-run safe
   file.exact = file.exact?.filter((n) => !was.has(n));
   const have = new Set([...Object.values(file.tiers).flat(), ...Object.keys(file.aliases ?? {})].map(key));
-  const names = [], from = [];
+  const names = [], from = [], hand = [];
   for (const s of SECOND[list]) {
     if (typeof s === "function") { names.push(...await s()); from.push("MITRE ATT&CK"); continue; }
     if (!Array.isArray(s)) continue;
     const [host, cats] = s;
-    if (!host) { names.push(...cats); from.push("read by hand (see scripts/second.mjs)"); continue; }
+    if (!host) { hand.push(...cats); names.push(...cats); from.push("read by hand (see scripts/second.mjs)"); continue; }
     for (const c of cats) {
       const l = await category(c, host).catch(() => []);
       if (!l.length) console.log(`  ✗ empty: ${list} ← ${host.slice(8)} Category:${c}`);
@@ -119,7 +138,7 @@ for (const list of Object.keys(SECOND)) {
       names.push(...l.map((p) => (/\//.test(p.title) ? "" : p.name)));
     }
   }
-  const add = [...new Set(names.map(noParen))].filter((n) => key(n) && !JUNK.test(n) && !drop?.test(n) && !have.has(key(n)) && have.add(key(n)));
+  const add = [...new Set(names.map(noParen))].filter((n) => key(n) && (hand.includes(n) || !JUNK.test(n)) && !drop?.test(n) && !have.has(key(n)) && have.add(key(n)));
   const exact = SECOND[list].includes("exact");
   if (add.length) all[list] = { source: from.join(" + "), ...(exact && { exact }), names: add };
   else delete all[list];
