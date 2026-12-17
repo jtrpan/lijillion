@@ -3,7 +3,7 @@ import type { Tier } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
 import { MAX_POINTS, rankFor, shareText, TIERS, total, validAnswers } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { topAnswer } from "./Feedback.tsx";
+import { Michigan } from "./Feedback.tsx";
 import type { Run } from "./GameScreen.tsx";
 import { Puck } from "./Puck.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, TierBadge } from "./ui.tsx";
@@ -64,7 +64,6 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
       <ol className="space-y-3">
         {run.prompts.map((p, i) => {
           const o = run.outcomes[i];
-          const top = topAnswer(p);
           return (
             <li key={p.id} className={CARD}>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -78,10 +77,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
                 You: <b>{o?.input || "—"}</b> · <span className="tabular-nums">+{o?.points ?? 0} pts</span>
               </p>
               {o && <p className="text-sm text-ink/70">{o.message}</p>}
-              <div className="mt-3 rounded-2xl bg-yellow-400/10 p-3 ring-1 ring-yellow-300/30">
-                <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} The Michigan: {top.text}</p>
-                <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
-              </div>
+              <Michigan prompt={p} className="mt-3" />
               <details className="mt-3">
                 <summary className="cursor-pointer text-sm font-bold text-amber-200">All answers</summary>
                 <ul className="mt-2 space-y-1.5 text-sm">

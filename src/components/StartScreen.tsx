@@ -92,7 +92,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
           <li>One game a day: 7 shots (prompts), 25 seconds each.</li>
           <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>
           <li>Rarer answer = prettier goal = more points. Perfect game: 700.</li>
-          <li>Each prompt has one secret answer that scores The Michigan.</li>
+          <li>Each prompt has one secret answer that scores The Michigan. You see them all after the last shot.</li>
           <li>Practice: play forever, your streak stays safe.</li>
           <li>Shootout: pass the phone. Repeat an answer, say a wrong one or run out of time and the goalie stops you.</li>
         </ul>

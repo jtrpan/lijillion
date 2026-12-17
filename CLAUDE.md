@@ -33,6 +33,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - `public/sw.js`: tiny network-first service worker (offline after first visit).
 
 ## Rules for prompt content
+- **Never reveal the Michigan right after a shot** (James, 2026-12-17): only in the recap (Shootout: on the final screen), unless the player
+  scored it. Hints and notes must not name it either.
 - Matt: Ottawa; weak at English (short, simple prompts); doesn't read books; OK at geography. **No in-game cosmetics** (skins etc).
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.

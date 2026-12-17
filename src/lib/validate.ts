@@ -18,6 +18,7 @@ export function problems(p: Prompt): string[] {
   const top = p.answers.filter((a) => a.tier === "one-in-a-krillion");
   if (top.length !== 1) out.push(`${at} needs exactly one "one-in-a-krillion" answer, has ${top.length}`);
   else if (!top[0].funFact?.trim()) out.push(`${at} the one-in-a-krillion answer "${top[0].text}" needs a funFact`);
+  else if (p.hint?.toLowerCase().includes(top[0].text.toLowerCase())) out.push(`${at} the hint gives away the Michigan "${top[0].text}"`);
   for (const [short, full] of Object.entries(p.listAliases ?? {}))
     if (!valid.some((a) => key(a.text) === key(full))) out.push(`${at} listAliases "${short}" points at "${full}", which isn't an answer`);
   const owner = new Map<string, string>();

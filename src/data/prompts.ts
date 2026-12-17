@@ -1774,7 +1774,7 @@ export const PROMPTS: Prompt[] = [
     id: "f1-team",
     category: "F1",
     prompt: "Name an F1 team since 2019",
-    hint: "Old names count (Toro Rosso, Racing Point...).",
+    hint: "Old team names count too.",
     sources: ["Jolpica F1 API: every constructor 2019 on"],
     alsoValid: "F1_CONSTRUCTORS",
     listAliases: { Haas: "Haas F1 Team", Alpine: "Alpine F1 Team", Cadillac: "Cadillac F1 Team", RB: "RB F1 Team", "Racing Bulls": "RB F1 Team", VCARB: "RB F1 Team", "Visa Cash App RB": "RB F1 Team", "Kick Sauber": "Sauber", Stake: "Sauber", "Alfa Romeo Racing": "Alfa Romeo" },

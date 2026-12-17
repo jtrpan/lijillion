@@ -2,13 +2,23 @@ import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { key, TIERS, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { BTN_PRIMARY, CARD, TierBadge } from "./ui.tsx";
+import { BTN_PRIMARY, TierBadge } from "./ui.tsx";
 
-export const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
+const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
 
-/** The reveal after each prompt. Only the top (Michigan) answer is shown; the full list waits for the recap. */
-export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; outcome: Outcome; last: boolean; onNext: () => void }) {
+/** A prompt's secret best answer and its fun fact. Never shown mid-game unless the player scored it (James's rule). */
+export function Michigan({ prompt, className = "" }: { prompt: Prompt; className?: string }) {
   const top = topAnswer(prompt);
+  return (
+    <div className={`rounded-2xl bg-yellow-400/10 p-3 ring-1 ring-yellow-300/30 ${className}`}>
+      <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} The Michigan: {top.text}</p>
+      <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
+    </div>
+  );
+}
+
+/** After each shot: the goal type and points. The Michigan stays secret until the recap. */
+export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; outcome: Outcome; last: boolean; onNext: () => void }) {
   const [ready, setReady] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -43,11 +53,11 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
           )}
         </p>
       )}
-      <div className={`${CARD} ring-yellow-300/40`}>
-        <p className="text-xs font-bold tracking-wider text-yellow-200 uppercase">{TIERS["one-in-a-krillion"].icon} The Michigan</p>
-        <p className="mt-1 text-2xl font-black">{top.text}</p>
-        <p className="mt-2 leading-relaxed text-ink/85">{top.funFact}</p>
-      </div>
+      {outcome.tier === "one-in-a-krillion" ? (
+        <Michigan prompt={prompt} />
+      ) : (
+        <p className="text-sm text-ink/60">{TIERS["one-in-a-krillion"].icon} The Michigan stays secret until the final buzzer.</p>
+      )}
       <button ref={next} disabled={!ready} onClick={onNext} className={`${BTN_PRIMARY} w-full text-lg`}>
         {last ? "Final buzzer →" : "Next shot →"}
       </button>

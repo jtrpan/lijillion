@@ -2,10 +2,10 @@ import { useState } from "react";
 import type { Tier } from "../data/prompts.ts";
 import { PLAYABLE, shuffle } from "../lib/daily.ts";
 import { loadLists } from "../lib/lists-browser.ts";
-import { key, TIERS, type Outcome } from "../lib/scoring.ts";
+import { key, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { topAnswer } from "./Feedback.tsx";
+import { Michigan } from "./Feedback.tsx";
 import { Round } from "./GameScreen.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, TierBadge } from "./ui.tsx";
 
@@ -165,8 +165,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
       </div>
     );
 
-  if (stage === "popped") {
-    const top = topAnswer(prompt);
+  if (stage === "popped")
     return (
       <div className="space-y-5">
         <div className="animate-pop text-center">
@@ -177,10 +176,6 @@ export function Shootout({ onExit }: { onExit: () => void }) {
         </div>
         <p className="text-center text-xl">{popped}</p>
         {saidList}
-        <div className={`${CARD} ring-yellow-300/40`}>
-          <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} The Michigan: {top.text}</p>
-          <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
-        </div>
         <div className={CARD}>{board}</div>
         <div className="grid gap-2 sm:grid-cols-2">
           <button autoFocus className={BTN_PRIMARY} onClick={() => newRound(round + 1)}>
@@ -192,7 +187,6 @@ export function Shootout({ onExit }: { onExit: () => void }) {
         </div>
       </div>
     );
-  }
 
   const best = Math.max(...scores);
   return (
@@ -202,6 +196,14 @@ export function Shootout({ onExit }: { onExit: () => void }) {
         👑 {names.filter((_, i) => scores[i] === best).join(" & ")} {best > 0 ? "wins!" : "...nobody scored?"}
       </h2>
       <div className={`${CARD} text-left`}>{board}</div>
+      <ol className="space-y-3 text-left">
+        {deck.slice(0, round + 1).map((p) => (
+          <li key={p.id} className={CARD}>
+            <p className="font-bold">{p.prompt}</p>
+            <Michigan prompt={p} className="mt-3" />
+          </li>
+        ))}
+      </ol>
       <div className="grid gap-2 sm:grid-cols-2">
         <button className={BTN_PRIMARY} onClick={start}>
           Play again
