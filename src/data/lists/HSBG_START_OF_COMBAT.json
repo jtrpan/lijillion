@@ -1,0 +1,80 @@
+{
+ "name": "HSBG_START_OF_COMBAT",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 59 Start of Combat minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
+ "retrieved": "2026-12-17",
+ "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+  "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/all-time/overview-from-hourly.gz.json"
+ ],
+ "tiers": {
+  "schooler": [
+   "Electric Synthesizer",
+   "Prized Promo-Drake",
+   "Humming Bird",
+   "Mantid Queen",
+   "Corrupted Myrmidon",
+   "Amber Guardian",
+   "Flighty Scout",
+   "Red Whelp",
+   "Choral Mrrrglr"
+  ],
+  "rare": [
+   "Misfit Dragonling",
+   "Diremuck Forager",
+   "Fire-forged Evoker",
+   "Interrogator Whitemane",
+   "Hawkstrider Herald",
+   "Soulsplitter",
+   "Ultraviolet Ascendant",
+   "Irate Rooster",
+   "Thousandth Paper Drake",
+   "Runic Arcanist",
+   "Hoarding Hatespawn",
+   "Sky Pirate Flagbearer",
+   "Yu'lon, Fortune Granter",
+   "Costume Enthusiast",
+   "Audacious Anchor",
+   "Carbonic Copy",
+   "Skulking Bristlemane"
+  ],
+  "deep-cut": [
+   "Lightfeather Screecher",
+   "Sun Screener",
+   "Vorkai Guardian",
+   "Boom-in-a-Box",
+   "Stitched Salvager",
+   "All-Seeing Elder",
+   "Sanctum Rester",
+   "Heroic Broodmother",
+   "Hopebringer",
+   "Psychus",
+   "Sandy",
+   "Elder Taggawag",
+   "Master Gadrin",
+   "Piloted Whirl-O-Tron",
+   "The Uninvited Guest",
+   "Timewarped Bubblebot",
+   "Timewarped Chameleon",
+   "Timewarped Dragonling",
+   "Timewarped Eye of Go'rath",
+   "Timewarped Hag",
+   "Timewarped Hawkstrider",
+   "Timewarped Immortal",
+   "Timewarped Mrrrglr",
+   "Timewarped Mythrax",
+   "Timewarped Promo-Drake",
+   "Timewarped Ragnaros",
+   "Timewarped Red Whelp",
+   "Timewarped Stone Drake",
+   "Timewarped Stoneshell",
+   "Timewarped Ultralisk",
+   "Timewarped Whirl-O-Tron",
+   "Ultralisk",
+   "Zergling"
+  ]
+ },
+ "aliases": {
+  "Yu'lon": "Yu'lon, Fortune Granter"
+ }
+}

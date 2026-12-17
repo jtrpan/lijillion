@@ -1,0 +1,46 @@
+{
+ "name": "LEAGUE_ATTACK_SPEED_ITEMS",
+ "source": "Riot Data Dragon v16.24.1: Summoner's Rift shop items with attack speed in their stats",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Dagger",
+   "Recurve Bow",
+   "Doran's Bow",
+   "Dusk and Dawn",
+   "Fiendhunter Bolts",
+   "Berserker's Greaves",
+   "Yun Tal Wildarrows",
+   "Phantom Dancer",
+   "Hearthbound Axe",
+   "Experimental Hexplate",
+   "Trinity Force",
+   "Runaan's Hurricane",
+   "Zeal",
+   "Statikk Shiv",
+   "Wit's End",
+   "Rapid Firecannon",
+   "Stormrazor",
+   "Nashor's Tooth",
+   "Guinsoo's Rageblade",
+   "Scout's Slingshot",
+   "Blade of The Ruined King",
+   "Gunmetal Greaves",
+   "Terminus",
+   "Stridebreaker",
+   "Kraken Slayer",
+   "Navori Flickerblade",
+   "Zephyr"
+  ]
+ },
+ "aliases": {
+  "Navori": "Navori Flickerblade",
+  "Triforce": "Trinity Force",
+  "Hexplate": "Experimental Hexplate"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "name": "TFT_SWORD_ITEMS",
+ "source": "CommunityDragon TFT data, patches 9.14 to latest: items made with B.F. Sword",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://raw.communitydragon.org/9.14/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/10.1/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/10.13/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/11.1/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/11.15/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/12.1/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/12.12/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/13.1/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/14.1/cdragon/tft/en_us.json",
+  "https://raw.communitydragon.org/latest/cdragon/tft/en_us.json"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Zeke's Herald",
+   "Guardian Angel",
+   "Spear of Shojin",
+   "Infinity Edge",
+   "Edge of Night",
+   "Hextech Gunblade",
+   "Bloodthirster",
+   "Sterak's Gage",
+   "Giant Slayer",
+   "Deathblade"
+  ]
+ },
+ "aliases": {}
+}

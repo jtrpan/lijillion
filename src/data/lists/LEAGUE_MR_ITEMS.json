@@ -1,0 +1,48 @@
+{
+ "name": "LEAGUE_MR_ITEMS",
+ "source": "Riot Data Dragon v16.24.1: Summoner's Rift shop items with magic resist in their stats",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://ddragon.leagueoflegends.com/api/versions.json",
+  "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/item.json"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Null-Magic Mantle",
+   "Negatron Cloak",
+   "Doran's Helm",
+   "Kaenic Rookern",
+   "Bandlepipes",
+   "Spirit Visage",
+   "Wit's End",
+   "Banshee's Veil",
+   "Mercury's Treads",
+   "Mercurial Scimitar",
+   "Quicksilver Sash",
+   "Hexdrinker",
+   "Maw of Malmortius",
+   "Chainlaced Crushers",
+   "Spectre's Cowl",
+   "Force of Nature",
+   "Verdant Barrier",
+   "Hollow Radiance",
+   "Jak'Sho, The Protean",
+   "Zeke's Convergence",
+   "Locket of the Iron Solari",
+   "Abyssal Mask",
+   "Cloak of Starry Night",
+   "Gargoyle Stoneplate",
+   "Cruelty"
+  ]
+ },
+ "aliases": {
+  "FoN": "Force of Nature",
+  "Kaenic": "Kaenic Rookern",
+  "Rookern": "Kaenic Rookern",
+  "Locket": "Locket of the Iron Solari",
+  "Zekes": "Zeke's Convergence",
+  "Maw": "Maw of Malmortius",
+  "Stoneplate": "Gargoyle Stoneplate"
+ }
+}

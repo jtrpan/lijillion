@@ -35,7 +35,7 @@ const champs = (what, keep) => async () => {
     .sort((a, b) => (n.get(b) ?? 0) - (n.get(a) ?? 0));
   return { source: `Riot Universe champion index (universe.leagueoflegends.com): ${names.length} champions ${what}`,
     method: "Ranked by pro picks since 2019 (Leaguepedia).", tiers: { schooler: names },
-    aliases: Object.fromEntries(Object.entries(NICKNAMES).filter(([a, c]) => a !== c && names.includes(c))), shortForms: "nicknames" };
+    aliases: Object.fromEntries(Object.entries({ ...NICKNAMES, Nunu: "Nunu & Willump", Willump: "Nunu & Willump", Malz: "Malzahar", Fiddle: "Fiddlesticks", Heimer: "Heimerdinger" }).filter(([a, c]) => a !== c && names.includes(c))), shortForms: "nicknames" };
 };
 const region = (label, ...slugs) => champs(`from ${label}`, (c) => slugs.includes(c["associated-faction-slug"]));
 const items = (label, tags) => async () => {
@@ -61,6 +61,7 @@ const firstNames = (names) => Object.fromEntries(names.map((n) => [n.split(" ")[
   f !== n && !/^(Lady|Madam)$/.test(f) && !isCommonWord(f) && !names.includes(f) && all.filter(([g]) => g === f).length === 1));
 const POKE = "https://pokemon.fandom.com";
 
+export { SC, COD, DESTINY, MC, FR, cats, both, champs, region, items, owRole, unique };
 export default {
   SC2_PROTOSS: units("Protoss"),
   SC2_TERRAN: units("Terran"),

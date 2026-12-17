@@ -10322,5 +10322,1408 @@
       "table",
       "zqxjv"
     ]
+  },
+  "lol-shurima": {
+    "accept": [
+      "Azir",
+      "Nasus",
+      "Renekton",
+      "Xerath"
+    ],
+    "reject": [
+      "Garen",
+      "Ahri",
+      "Jinx",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-targon": {
+    "accept": [
+      "Leona",
+      "Diana",
+      "Pantheon",
+      "Taric"
+    ],
+    "reject": [
+      "Garen",
+      "Ahri",
+      "Jinx",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-bilgewater": {
+    "accept": [
+      "Gangplank",
+      "Miss Fortune",
+      "Pyke",
+      "Nilah"
+    ],
+    "reject": [
+      "Garen",
+      "Ahri",
+      "Jinx",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-ixtal": {
+    "accept": [
+      "Qiyana",
+      "Rengar",
+      "Nidalee",
+      "Milio"
+    ],
+    "reject": [
+      "Garen",
+      "Ahri",
+      "Jinx",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-void": {
+    "accept": [
+      "Cho'Gath",
+      "Kha'Zix",
+      "Kai'Sa",
+      "Rek'Sai"
+    ],
+    "reject": [
+      "Garen",
+      "Ahri",
+      "Jinx",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-bandle-city": {
+    "accept": [
+      "Teemo",
+      "Veigar",
+      "Tristana",
+      "Lulu",
+      "Rumble",
+      "Yuumi",
+      "Corki"
+    ],
+    "reject": [
+      "Garen",
+      "Ahri",
+      "Jinx",
+      "Darius",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-no-region": {
+    "accept": [
+      "Annie",
+      "Alistar",
+      "Shaco",
+      "Tahm Kench"
+    ],
+    "reject": [
+      "Garen",
+      "Ahri",
+      "Jinx",
+      "Darius",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-wings": {
+    "accept": [
+      "Aatrox",
+      "Kayle",
+      "Anivia",
+      "Galio"
+    ],
+    "reject": [
+      "Garen",
+      "Jinx",
+      "Teemo",
+      "Darius",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-tail": {
+    "accept": [
+      "Ahri",
+      "Renekton",
+      "Wukong",
+      "Skarner"
+    ],
+    "reject": [
+      "Garen",
+      "Jinx",
+      "Lux",
+      "Darius",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-horns": {
+    "accept": [
+      "Alistar",
+      "Ornn",
+      "Aatrox",
+      "Soraka"
+    ],
+    "reject": [
+      "Garen",
+      "Jinx",
+      "Lux",
+      "Darius",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-hidden-face": {
+    "accept": [
+      "Jhin",
+      "Zed",
+      "Shen",
+      "Kennen"
+    ],
+    "reject": [
+      "Garen",
+      "Jinx",
+      "Lux",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-beard": {
+    "accept": [
+      "Braum",
+      "Gragas",
+      "Gangplank",
+      "Lucian"
+    ],
+    "reject": [
+      "Ahri",
+      "Jinx",
+      "Lux",
+      "Garen",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-gun": {
+    "accept": [
+      "Jinx",
+      "Caitlyn",
+      "Lucian",
+      "Urgot"
+    ],
+    "reject": [
+      "Ahri",
+      "Ashe",
+      "Lux",
+      "Garen",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-sword": {
+    "accept": [
+      "Garen",
+      "Yasuo",
+      "Riven",
+      "Kassadin"
+    ],
+    "reject": [
+      "Ahri",
+      "Ashe",
+      "Lux",
+      "Jinx",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-staff": {
+    "accept": [
+      "Nidalee",
+      "Pantheon",
+      "Lux",
+      "Karthus"
+    ],
+    "reject": [
+      "Garen",
+      "Yasuo",
+      "Jinx",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-axe": {
+    "accept": [
+      "Darius",
+      "Draven",
+      "Olaf",
+      "Sion"
+    ],
+    "reject": [
+      "Ahri",
+      "Yasuo",
+      "Jinx",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-white-hair": {
+    "accept": [
+      "Ashe",
+      "Riven",
+      "Diana",
+      "Camille"
+    ],
+    "reject": [
+      "Garen",
+      "Yasuo",
+      "Jinx",
+      "Miss Fortune",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-red-hair": {
+    "accept": [
+      "Katarina",
+      "Miss Fortune",
+      "Vi",
+      "Zyra"
+    ],
+    "reject": [
+      "Garen",
+      "Yasuo",
+      "Ashe",
+      "Jinx",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-blue-hair": {
+    "accept": [
+      "Jinx",
+      "Sona",
+      "Gwen",
+      "Vex"
+    ],
+    "reject": [
+      "Garen",
+      "Yasuo",
+      "Katarina",
+      "Miss Fortune",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-animal": {
+    "accept": [
+      "Rammus",
+      "Nasus",
+      "Warwick",
+      "Cassiopeia"
+    ],
+    "reject": [
+      "Garen",
+      "Yasuo",
+      "Katarina",
+      "Lux",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-not-human": {
+    "accept": [
+      "Teemo",
+      "Ahri",
+      "Cho'Gath",
+      "Orianna"
+    ],
+    "reject": [
+      "Garen",
+      "Katarina",
+      "Lux",
+      "Darius",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-vastaya": {
+    "accept": [
+      "Ahri",
+      "Xayah",
+      "Rakan",
+      "Udyr"
+    ],
+    "reject": [
+      "Garen",
+      "Katarina",
+      "Lux",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-stun": {
+    "accept": [
+      "Leona",
+      "Annie",
+      "Nautilus",
+      "Elise"
+    ],
+    "reject": [
+      "Garen",
+      "Katarina",
+      "Lux",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-knockup": {
+    "accept": [
+      "Malphite",
+      "Yasuo",
+      "Alistar",
+      "Cho'Gath"
+    ],
+    "reject": [
+      "Garen",
+      "Katarina",
+      "Lux",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-pull": {
+    "accept": [
+      "Blitzcrank",
+      "Thresh",
+      "Nautilus",
+      "Singed"
+    ],
+    "reject": [
+      "Garen",
+      "Katarina",
+      "Lux",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-invisible": {
+    "accept": [
+      "Evelynn",
+      "Shaco",
+      "Twitch",
+      "Aurora"
+    ],
+    "reject": [
+      "Garen",
+      "Yasuo",
+      "Lux",
+      "Jinx",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-summon": {
+    "accept": [
+      "Annie",
+      "Yorick",
+      "Heimerdinger",
+      "Illaoi"
+    ],
+    "reject": [
+      "Garen",
+      "Katarina",
+      "Lux",
+      "Darius",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-ap-item": {
+    "accept": [
+      "Rabadon's Deathcap",
+      "Deathcap",
+      "Rabadon",
+      "Zhonya's Hourglass",
+      "Zhonyas",
+      "Zhonya",
+      "Needlessly Large Rod",
+      "NLR",
+      "Lich Bane",
+      "Void Staff",
+      "Morellonomicon",
+      "Morello",
+      "Liandry's Torment",
+      "Liandrys",
+      "Amplifying Tome",
+      "Amp Tome",
+      "Luden's Echo",
+      "Ludens",
+      "Rod of Ages",
+      "ROA",
+      "Nashor's Tooth",
+      "Nashors",
+      "Rylai's Crystal Scepter",
+      "Rylais",
+      "Banshee's Veil",
+      "Banshees",
+      "Mejai's Soulstealer",
+      "Mejais",
+      "Archangel's Staff",
+      "Archangels",
+      "Doran's Ring",
+      "Dark Seal",
+      "Blasting Wand",
+      "Hextech Gunblade",
+      "Gunblade",
+      "Shadowflame",
+      "Riftmaker",
+      "Stormsurge",
+      "Cosmic Drive",
+      "Horizon Focus",
+      "Malignance",
+      "Hextech Rocketbelt",
+      "Rocketbelt",
+      "Cryptbloom",
+      "Blackfire Torch",
+      "Actualizer"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Thornmail",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-ad-item": {
+    "accept": [
+      "Infinity Edge",
+      "IE",
+      "Bloodthirster",
+      "BT",
+      "Long Sword",
+      "B. F. Sword",
+      "BF Sword",
+      "The Collector",
+      "Collector",
+      "Black Cleaver",
+      "Trinity Force",
+      "Triforce",
+      "Blade of The Ruined King",
+      "BORK",
+      "BOTRK",
+      "Bork",
+      "Guardian Angel",
+      "GA",
+      "Ravenous Hydra",
+      "Hydra",
+      "Sterak's Gage",
+      "Steraks",
+      "Doran's Blade",
+      "Youmuu's Ghostblade",
+      "Youmuus",
+      "Ghostblade",
+      "Death's Dance",
+      "Kraken Slayer",
+      "Kraken",
+      "Lord Dominik's Regards",
+      "LDR",
+      "Essence Reaver",
+      "Tiamat",
+      "Manamune",
+      "Maw of Malmortius",
+      "Maw",
+      "Titanic Hydra",
+      "Pickaxe",
+      "Eclipse",
+      "Serylda's Grudge",
+      "Hullbreaker",
+      "Edge of Night",
+      "Umbral Glaive",
+      "Stridebreaker",
+      "Sundered Sky",
+      "Profane Hydra",
+      "Hubris",
+      "Voltaic Cyclosword"
+    ],
+    "reject": [
+      "Zhonya's Hourglass",
+      "Thornmail",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-armor-item": {
+    "accept": [
+      "Thornmail",
+      "Randuin's Omen",
+      "Randuins",
+      "Cloth Armor",
+      "Zhonya's Hourglass",
+      "Zhonyas",
+      "Sunfire Aegis",
+      "Sunfire Cape",
+      "Sunfire",
+      "Plated Steelcaps",
+      "Ninja Tabi",
+      "Tabis",
+      "Steelcaps",
+      "Frozen Heart",
+      "Guardian Angel",
+      "GA",
+      "Chain Vest",
+      "Bramble Vest",
+      "Locket of the Iron Solari",
+      "Locket",
+      "Iceborn Gauntlet",
+      "Iceborn",
+      "Warden's Mail",
+      "Seeker's Armguard",
+      "Death's Dance",
+      "Knight's Vow",
+      "Zeke's Convergence",
+      "Zekes",
+      "Unending Despair",
+      "Jak'Sho, The Protean",
+      "Jak'Sho",
+      "Glacial Buckler",
+      "Dead Man's Plate"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Void Staff",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-mr-item": {
+    "accept": [
+      "Spirit Visage",
+      "Mercury's Treads",
+      "Mercs",
+      "Merc Treads",
+      "Banshee's Veil",
+      "Banshees",
+      "Abyssal Mask",
+      "Maw of Malmortius",
+      "Maw",
+      "Force of Nature",
+      "Quicksilver Sash",
+      "QSS",
+      "Locket of the Iron Solari",
+      "Locket",
+      "Null-Magic Mantle",
+      "Null Magic Mantle",
+      "Negatron Cloak",
+      "Mercurial Scimitar",
+      "Mercurial",
+      "Hexdrinker",
+      "Wit's End",
+      "Spectre's Cowl",
+      "Kaenic Rookern",
+      "Jak'Sho, The Protean",
+      "Jak'Sho",
+      "Zeke's Convergence",
+      "Zekes",
+      "Verdant Barrier",
+      "Bandlepipes",
+      "Hollow Radiance"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Void Staff",
+      "Thornmail",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-mana-item": {
+    "accept": [
+      "Tear of the Goddess",
+      "Tear",
+      "Archangel's Staff",
+      "Archangels",
+      "Seraph's Embrace",
+      "Manamune",
+      "Muramana",
+      "Rod of Ages",
+      "ROA",
+      "Luden's Echo",
+      "Ludens",
+      "Sapphire Crystal",
+      "Frozen Heart",
+      "Lost Chapter",
+      "Catalyst of Aeons",
+      "Catalyst",
+      "Glacial Buckler",
+      "Malignance",
+      "Blackfire Torch",
+      "Winter's Approach",
+      "Fimbulwinter",
+      "Actualizer",
+      "Whispering Circlet"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Void Staff",
+      "Thornmail",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-health-item": {
+    "accept": [
+      "Warmog's Armor",
+      "Warmogs",
+      "Warmog",
+      "Heartsteel",
+      "Ruby Crystal",
+      "Giant's Belt",
+      "Sunfire Aegis",
+      "Sunfire Cape",
+      "Sunfire",
+      "Trinity Force",
+      "Triforce",
+      "Black Cleaver",
+      "Doran's Shield",
+      "Spirit Visage",
+      "Rod of Ages",
+      "ROA",
+      "Doran's Blade",
+      "Randuin's Omen",
+      "Randuins",
+      "Sterak's Gage",
+      "Steraks",
+      "Titanic Hydra",
+      "Rylai's Crystal Scepter",
+      "Rylais",
+      "Dead Man's Plate",
+      "Thornmail",
+      "Liandry's Torment",
+      "Liandrys",
+      "Doran's Ring",
+      "Hullbreaker",
+      "Riftmaker",
+      "Kaenic Rookern",
+      "Force of Nature",
+      "Winter's Approach",
+      "Guardian's Horn",
+      "Winged Moonplate",
+      "Protoplasm Harness"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Void Staff",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-attack-speed-item": {
+    "accept": [
+      "Berserker's Greaves",
+      "Berserkers",
+      "Dagger",
+      "Blade of The Ruined King",
+      "BORK",
+      "BOTRK",
+      "Bork",
+      "Phantom Dancer",
+      "PD",
+      "Guinsoo's Rageblade",
+      "Guinsoos",
+      "Rageblade",
+      "Runaan's Hurricane",
+      "Runaans",
+      "Hurricane",
+      "Nashor's Tooth",
+      "Nashors",
+      "Trinity Force",
+      "Triforce",
+      "Kraken Slayer",
+      "Kraken",
+      "Statikk Shiv",
+      "Shiv",
+      "Rapid Firecannon",
+      "RFC",
+      "Stormrazor",
+      "Recurve Bow",
+      "Zeal",
+      "Ardent Censer",
+      "Ardent",
+      "Terminus",
+      "Navori Flickerblade",
+      "Yun Tal Wildarrows",
+      "Yun Tal",
+      "Stridebreaker",
+      "Experimental Hexplate",
+      "Hearthbound Axe",
+      "Zephyr",
+      "Wit's End"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Void Staff",
+      "Thornmail",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-haste-item": {
+    "accept": [
+      "Black Cleaver",
+      "Trinity Force",
+      "Triforce",
+      "Ionian Boots of Lucidity",
+      "Ionian Boots",
+      "Lucidity Boots",
+      "Lucids",
+      "Frozen Heart",
+      "Spirit Visage",
+      "Essence Reaver",
+      "Lich Bane",
+      "Sheen",
+      "Nashor's Tooth",
+      "Nashors",
+      "Morellonomicon",
+      "Morello",
+      "Cosmic Drive",
+      "Redemption",
+      "Shurelya's Battlesong",
+      "Shurelyas",
+      "Kindlegem",
+      "Caulfield's Warhammer",
+      "Warhammer",
+      "Spear of Shojin",
+      "Shojin",
+      "Iceborn Gauntlet",
+      "Iceborn",
+      "Moonstone Renewer",
+      "Moonstone",
+      "Malignance",
+      "Horizon Focus",
+      "Serylda's Grudge",
+      "Axiom Arc",
+      "Umbral Glaive",
+      "Echoes of Helia",
+      "Knight's Vow",
+      "Fiendish Codex",
+      "Glowing Mote"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Void Staff",
+      "Thornmail",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "lol-boots": {
+    "accept": [
+      "Berserker's Greaves",
+      "Berserkers",
+      "Zerkers",
+      "Sorcerer's Shoes",
+      "Sorcs",
+      "Sorc Shoes",
+      "Boots",
+      "Mercury's Treads",
+      "Mercs",
+      "Merc Treads",
+      "Plated Steelcaps",
+      "Ninja Tabi",
+      "Tabis",
+      "Steelcaps",
+      "Boots of Swiftness",
+      "Swifties",
+      "Ionian Boots of Lucidity",
+      "Ionian Boots",
+      "Lucidity Boots",
+      "Lucidity",
+      "Gunmetal Greaves",
+      "Armored Advance",
+      "Chainlaced Crushers",
+      "Crimson Lucidity",
+      "Spellslinger's Shoes",
+      "Immortal Path",
+      "Gluttonous Greaves",
+      "Swiftmarch"
+    ],
+    "reject": [
+      "Infinity Edge",
+      "Void Staff",
+      "Thornmail",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-battlecry": {
+    "accept": [
+      "Alleycat",
+      "Rockpool Hunter",
+      "Murozond",
+      "Nightmare Par-tea Guest"
+    ],
+    "reject": [
+      "Deathwing",
+      "Ragnaros",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-taunt": {
+    "accept": [
+      "Annoy-o-Tron",
+      "Voidlord",
+      "Imprisoner",
+      "Dozy Whelp"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-reborn": {
+    "accept": [
+      "Micro Mummy",
+      "Bronze Warden",
+      "Risen Rider",
+      "Sinrunner Blanchy"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-windfury": {
+    "accept": [
+      "Zapp Slywick",
+      "Zapp",
+      "Crackling Cyclone",
+      "Cyclone",
+      "Bonker",
+      "Sin'dorei Straight Shot"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-venomous": {
+    "accept": [
+      "Maexxna",
+      "Deadly Spore",
+      "Mannoroth",
+      "Tide Oracle Morgl",
+      "Morgl"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-avenge": {
+    "accept": [
+      "Bird Buddy",
+      "Mechano-Tank",
+      "Palescale Crocolisk",
+      "Impatient Doomsayer"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-rally": {
+    "accept": [
+      "Monstrous Macaw",
+      "Macaw",
+      "Roadboar",
+      "Bonker",
+      "Niuzao"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-start-of-combat": {
+    "accept": [
+      "Amber Guardian",
+      "Humming Bird",
+      "Prized Promo-Drake",
+      "Thousandth Paper Drake"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-spellcraft": {
+    "accept": [
+      "Deep-Sea Angler",
+      "Reef Riffer",
+      "Glowscale",
+      "Surf n' Surf"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-magnetic": {
+    "accept": [
+      "Annoy-o-Module",
+      "Replicating Menace",
+      "Accord-o-Tron",
+      "Lullabot"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-stealth": {
+    "accept": [
+      "Cultist S'Thara",
+      "Raptor Elder",
+      "Heroic Underdog",
+      "Primeval Monstrosity",
+      "Implant Subject"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-choose-one": {
+    "accept": [
+      "Sprightly Scarab",
+      "Fearless Foodie",
+      "Intrepid Botanist",
+      "Disco Shuffler"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-end-of-turn": {
+    "accept": [
+      "Lightfang Enforcer",
+      "Lightfang",
+      "Razorgore, the Untamed",
+      "Razorgore",
+      "Micro Mummy",
+      "Famished Felbat"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-sell": {
+    "accept": [
+      "Sellemental",
+      "Tad",
+      "Patient Scout",
+      "Sun-Bacon Relaxer"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-blood-gem": {
+    "accept": [
+      "Razorfen Geomancer",
+      "Geomancer",
+      "Roadboar",
+      "Bristleback Brute",
+      "Bongo Bopper"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "hsbg-naga": {
+    "accept": [
+      "Deep-Sea Angler",
+      "Lava Lurker",
+      "Glowscale",
+      "The Glad-iator"
+    ],
+    "reject": [
+      "Alleycat",
+      "Murozond",
+      "Teemo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "tft-bow-item": {
+    "accept": [
+      "Guinsoo's Rageblade",
+      "Guinsoos",
+      "Rageblade",
+      "Last Whisper",
+      "LW",
+      "Giant Slayer",
+      "GS",
+      "Runaan's Hurricane",
+      "Runaans",
+      "Hurricane",
+      "Titan's Resolve",
+      "Titans",
+      "Statikk Shiv",
+      "Shiv",
+      "Nashor's Tooth",
+      "Nashors",
+      "Rapid Firecannon",
+      "RFC",
+      "Red Buff",
+      "Phantom Dancer",
+      "PD",
+      "Zz'Rot Portal",
+      "Zzrot",
+      "Titanic Hydra",
+      "Cursed Blade",
+      "Void Staff",
+      "Kraken's Fury",
+      "Kraken"
+    ],
+    "reject": [
+      "Teemo",
+      "Trinity Force",
+      "Ashe",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "tft-rod-item": {
+    "accept": [
+      "Rabadon's Deathcap",
+      "Rabadons",
+      "Deathcap",
+      "Dcap",
+      "Jeweled Gauntlet",
+      "JG",
+      "Guinsoo's Rageblade",
+      "Guinsoos",
+      "Rageblade",
+      "Morellonomicon",
+      "Morello",
+      "Archangel's Staff",
+      "Archangels",
+      "Hextech Gunblade",
+      "Gunblade",
+      "Ionic Spark",
+      "Locket of the Iron Solari",
+      "Locket",
+      "Luden's Echo",
+      "Ludens",
+      "Crownguard"
+    ],
+    "reject": [
+      "Teemo",
+      "Trinity Force",
+      "Ashe",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "tft-tear-item": {
+    "accept": [
+      "Blue Buff",
+      "Spear of Shojin",
+      "Shojin",
+      "Archangel's Staff",
+      "Archangels",
+      "Redemption",
+      "Hand Of Justice",
+      "HOJ",
+      "Statikk Shiv",
+      "Shiv",
+      "Chalice of Power",
+      "Chalice",
+      "Adaptive Helm",
+      "Frozen Heart",
+      "Protector's Vow",
+      "Spirit Visage",
+      "Seraph's Embrace",
+      "Seraphs",
+      "Luden's Echo",
+      "Ludens",
+      "Void Staff",
+      "Hush"
+    ],
+    "reject": [
+      "Teemo",
+      "Trinity Force",
+      "Ashe",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "tft-vest-item": {
+    "accept": [
+      "Bramble Vest",
+      "Bramble",
+      "Sunfire Cape",
+      "Sunfire",
+      "Gargoyle Stoneplate",
+      "Gargoyle",
+      "Guardian Angel",
+      "GA",
+      "Titan's Resolve",
+      "Titans",
+      "Locket of the Iron Solari",
+      "Locket",
+      "Crownguard",
+      "Edge of Night",
+      "EON",
+      "Steadfast Heart",
+      "Thornmail",
+      "Protector's Vow",
+      "Frozen Heart",
+      "Phantom Dancer",
+      "PD",
+      "Sword Breaker",
+      "Iceborn Gauntlet",
+      "Iceborn",
+      "Shroud of Stillness",
+      "Shroud"
+    ],
+    "reject": [
+      "Teemo",
+      "Trinity Force",
+      "Ashe",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "tft-cloak-item": {
+    "accept": [
+      "Dragon's Claw",
+      "Dclaw",
+      "Quicksilver",
+      "QSS",
+      "Bloodthirster",
+      "BT",
+      "Gargoyle Stoneplate",
+      "Gargoyle",
+      "Ionic Spark",
+      "Runaan's Hurricane",
+      "Runaans",
+      "Hurricane",
+      "Adaptive Helm",
+      "Evenshroud",
+      "Chalice of Power",
+      "Chalice",
+      "Kraken's Fury",
+      "Hush",
+      "Cursed Blade",
+      "Sword Breaker",
+      "Zephyr"
+    ],
+    "reject": [
+      "Teemo",
+      "Trinity Force",
+      "Ashe",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "tft-belt-item": {
+    "accept": [
+      "Warmog's Armor",
+      "Warmogs",
+      "Sunfire Cape",
+      "Sunfire",
+      "Morellonomicon",
+      "Morello",
+      "Redemption",
+      "Sterak's Gage",
+      "Steraks",
+      "Zeke's Herald",
+      "Zekes",
+      "Nashor's Tooth",
+      "Nashors",
+      "Red Buff",
+      "Zephyr",
+      "Spirit Visage",
+      "Evenshroud",
+      "Guardbreaker",
+      "Banshee's Claw",
+      "Trap Claw",
+      "Titanic Hydra",
+      "Striker's Flail",
+      "Zz'Rot Portal",
+      "Zzrot"
+    ],
+    "reject": [
+      "Teemo",
+      "Trinity Force",
+      "Ashe",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "tft-gloves-item": {
+    "accept": [
+      "Infinity Edge",
+      "IE",
+      "Jeweled Gauntlet",
+      "JG",
+      "Last Whisper",
+      "LW",
+      "Thief's Gloves",
+      "TG",
+      "Hand Of Justice",
+      "HOJ",
+      "Quicksilver",
+      "QSS",
+      "Striker's Flail",
+      "Guardbreaker",
+      "Steadfast Heart",
+      "Shroud of Stillness",
+      "Shroud",
+      "Trap Claw",
+      "Iceborn Gauntlet",
+      "Iceborn",
+      "Banshee's Claw"
+    ],
+    "reject": [
+      "Teemo",
+      "Trinity Force",
+      "Ashe",
+      "James",
+      "table",
+      "zqxjv"
+    ]
   }
 }

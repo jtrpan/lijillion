@@ -1,0 +1,46 @@
+{
+ "name": "HSBG_MAGNETIC",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 27 Magnetic minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
+ "retrieved": "2026-12-17",
+ "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+  "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/all-time/overview-from-hourly.gz.json"
+ ],
+ "tiers": {
+  "schooler": [
+   "Annoy-o-Module",
+   "Replicating Menace",
+   "Prosthetic Hand",
+   "Accord-o-Tron",
+   "Lullabot"
+  ],
+  "rare": [
+   "The Boommobile",
+   "Technical Element",
+   "Wargear",
+   "Frantic Alarm-o-Bot",
+   "Auto Assembler",
+   "Dr. Boom's Monster",
+   "Enchanted Sentinel",
+   "Blue Volumizer"
+  ],
+  "deep-cut": [
+   "Green Volumizer",
+   "Red Volumizer",
+   "Springy Spriggan",
+   "Whirring Protector",
+   "Zilliax: Bonding Module",
+   "Transport Reactor",
+   "Baltharak",
+   "Magtheridon Prime",
+   "Probius",
+   "Rusted Reggie",
+   "Shield of the Legion",
+   "Timewarped Bronze Gatekeeper",
+   "Timewarped Probius",
+   "Timewarped Wargear"
+  ]
+ },
+ "aliases": {}
+}

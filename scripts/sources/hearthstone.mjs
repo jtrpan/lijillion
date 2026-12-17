@@ -10,6 +10,8 @@ import { get, isCommonWord, key } from "../lib.mjs";
 const URL = "https://api.hearthstonejson.com/v1/latest/enUS/cards.json";
 const SOURCE = "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json)";
 const PLAYS = "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/all-time/overview-from-hourly.gz.json"; // Firestone, all ranks
+// Today's file has lost some old minions (Red Whelp) and old keywords: every past version (node scripts/bg-retired.mjs).
+const PAST = Object.entries(JSON.parse(readFileSync(`${import.meta.dirname}/bg-retired.json`, "utf8"))).map(([name, c]) => ({ name, ...c, text: c.text.join(" ") }));
 const MONTHS = JSON.parse(readFileSync(`${import.meta.dirname}/bg-pool-months.json`, "utf8"));
 
 /**
@@ -25,7 +27,7 @@ function shortNames(names, firstWord = true) {
 
 const tribe = (race, label, keep = (c) => (c.races ?? []).includes(race)) => async () => {
   const all = await get(URL), byId = new Map(all.map((c) => [c.id, c]));
-  const cards = all.filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId && keep(c));
+  const cards = [...all.filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId), ...PAST].filter(keep);
   const plays = new Map();
   for (const s of (await get(PLAYS)).cardStats) { const c = byId.get(s.cardId); if (c) plays.set(c.name, (plays.get(c.name) ?? 0) + s.totalPlayed); }
   const inPool = new Set(cards.filter((c) => c.isBattlegroundsPoolMinion).map((c) => c.name));
@@ -40,11 +42,29 @@ const tribe = (race, label, keep = (c) => (c.races ?? []).includes(race)) => asy
     tiers: { schooler: order }, aliases: shortNames(order, false) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
 };
 
-const withKeyword = (mechanic, label) => tribe(null, label, (c) => c.mechanics?.includes(mechanic));
+const withKeyword = (label, ...mechanics) => tribe(null, label, (c) => mechanics.some((m) => c.mechanics?.includes(m)));
+/** Keywords HearthstoneJSON has no mechanic for: the words on the card. */
+const withText = (label, re) => tribe(null, label, (c) => re.test((c.text ?? "").replace(/<[^>]*>|\[x\]/g, "").replace(/\s+/g, " ")));
 
 export default {
-  HSBG_DEATHRATTLES: withKeyword("DEATHRATTLE", "Deathrattle minions"),
-  HSBG_DIVINE_SHIELDS: withKeyword("DIVINE_SHIELD", "Divine Shield minions"),
+  HSBG_DEATHRATTLES: withKeyword("Deathrattle minions", "DEATHRATTLE"),
+  HSBG_DIVINE_SHIELDS: withKeyword("Divine Shield minions", "DIVINE_SHIELD"),
+  HSBG_BATTLECRIES: withKeyword("Battlecry minions", "BATTLECRY"),
+  HSBG_TAUNTS: withKeyword("Taunt minions", "TAUNT"),
+  HSBG_REBORN: withKeyword("Reborn minions", "REBORN"),
+  HSBG_WINDFURY: withKeyword("Windfury minions", "WINDFURY", "MEGA_WINDFURY"),
+  HSBG_VENOMOUS: withKeyword("Venomous or Poisonous minions", "VENOMOUS", "POISONOUS"),
+  HSBG_AVENGE: withKeyword("Avenge minions", "AVENGE"),
+  HSBG_RALLY: withKeyword("Rally minions", "BACON_RALLY"),
+  HSBG_START_OF_COMBAT: withText("Start of Combat minions", /Start of Combat:/),
+  HSBG_SPELLCRAFT: withKeyword("Spellcraft minions", "BACON_SPELLCRAFT_ID"),
+  HSBG_MAGNETIC: withKeyword("Magnetic minions", "MAGNETIC"),
+  HSBG_STEALTH: withKeyword("Stealth minions", "STEALTH"),
+  HSBG_CHOOSE_ONE: withKeyword("Choose One minions", "CHOOSE_ONE"),
+  HSBG_END_OF_TURN: withText("minions that do something at the end of your turn", /at the end of (your|every) turn/i),
+  HSBG_SELL: withText("minions that do something when you sell them", /when you sell (this|me)/i),
+  HSBG_BLOOD_GEMS: withText("minions about Blood Gems", /Blood Gem/),
+  HSBG_REFRESH: withText("minions about refreshing the tavern", /refresh/i),
   async HS_CLASSES() {
     const cards = await get(URL);
     const ids = [...new Set(cards.flatMap((c) => [...(c.classes ?? []), ...(c.playerClass ? [c.playerClass] : [])]))]

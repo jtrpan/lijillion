@@ -1,0 +1,78 @@
+{
+ "name": "HSBG_AVENGE",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 56 Avenge minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
+ "retrieved": "2026-12-17",
+ "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+  "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/all-time/overview-from-hourly.gz.json"
+ ],
+ "tiers": {
+  "schooler": [
+   "Deathly Striker",
+   "Bird Buddy",
+   "Bristlebach",
+   "Scrap Scraper",
+   "Champion of the Primus",
+   "Pashmar the Vengeful",
+   "Witchwing Nestmatron",
+   "Palescale Crocolisk",
+   "Dazzling Lightspawn"
+  ],
+  "rare": [
+   "Impatient Doomsayer",
+   "Budding Greenthumb",
+   "Hungering Abomination",
+   "Mechano-Tank",
+   "Corpse Refiner",
+   "Tony Two-Tusk",
+   "Silithid Burrower",
+   "Phaerix, Wrath of the Sun",
+   "Merciless Warden",
+   "Drustfallen Butcher",
+   "SI:Sefin",
+   "Runed Progenitor",
+   "Ghoul of the Feast",
+   "Vindictive Preacher",
+   "Eternal Tycoon",
+   "Karmic Chameleon"
+  ],
+  "deep-cut": [
+   "Ribbiting Magician",
+   "Dreaming Thornweaver",
+   "P-0UL-TR-0N",
+   "Relentless Mur'ghoul",
+   "Augmented Laborer",
+   "Cupcake Peddler",
+   "Improviser",
+   "Incubation Researcher",
+   "Metal Dispenser",
+   "Murgl Mk II",
+   "Relentless Deflector",
+   "Skeletal Strafer",
+   "Spirit Drake",
+   "Stuntdrake",
+   "Relentless Sentry",
+   "Trembling Trolley",
+   "Corpse Recycler",
+   "Ghostly Ymirjar",
+   "Lichling Hoarder",
+   "Grave Narrator",
+   "Lurker",
+   "Mothership",
+   "Timewarped Cage Gnawer",
+   "Timewarped Copter",
+   "Timewarped Duskmaw",
+   "Timewarped Geomancer",
+   "Timewarped Mothership",
+   "Timewarped Pashmar",
+   "Timewarped Recycler",
+   "Timewarped Stormcloud",
+   "Timewarped Traveler"
+  ]
+ },
+ "aliases": {
+  "Pashmar": "Pashmar the Vengeful",
+  "Phaerix": "Phaerix, Wrath of the Sun"
+ }
+}
