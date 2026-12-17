@@ -104,7 +104,6 @@ export default {
   MINECRAFT_ENCHANTMENTS: cats(MC, ["Enchantments"], { drop: /^(Enchant|Potatofication)/ }),
   MINECRAFT_FOOD: cats(MC, ["Food"], { drop: /^(Food|3D|Cheese|Pizza|Hash Browns|Hot potato|Potato Fruit|Poisonous Potato .+|.*Golden Poisonous Potato)$/ }),
   DND_CANTRIPS: spells("level 0", (s) => s.level === 0, "Cantrips"),
-  DND_FIRE_SPELLS: spells("spells whose text deals fire damage", (s) => /\dd\d+ fire damage/i.test(s.desc), "Fire spells", "Flame spells"),
   DND_PLANES: cats(FR, ["Planes of existence"]),
   POKEMON_GYM_LEADERS: cats(POKE, ["Gym Leaders"], { drop: /^(Gym Leaders?|Orange Islands)$/ }),
   async POKEMON_FIRE_MOVES() {

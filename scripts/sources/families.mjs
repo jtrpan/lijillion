@@ -95,13 +95,13 @@ const classSpells = (c) => async () => {
   const srd = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.filter((x) => (x.dnd_class ?? "").toLowerCase().split(", ").includes(c)).map((x) => x.name);
   return list(`D&D 5e: the ${c} spell list (dnd5e.wikidot.com, open5e.com)`, [...all, ...srd]);
 };
-/** Spells whose 5e text deals this damage, plus the wiki's category for older editions. */
+/** Spells whose 5e text deals this damage (dnd-damage.json: names only, from all 574 spell pages of dnd5e.wikidot.com), the 2024 free rules, and the wiki's category for older editions. */
+const DAMAGE = JSON.parse(readFileSync(new URL("./dnd-damage.json", import.meta.url), "utf8"));
 const damage = (type, ...frCats) => async () => {
-  const v1 = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results;
   const v2 = (await get("https://api.open5e.com/v2/spells/?document__key=srd-2024&limit=500")).results;
   const fr = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().map((p) => p.name);
-  return list(`D&D 5e SRD 2014 and 2024 (open5e.com): spells with ${type} damage in the text${frCats.length ? ` + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}` : ""}`,
-    [...[...v1, ...v2].filter((s) => new RegExp(`\\b${type}\\b[^.]{0,40}damage|damage[^.]{0,60}\\b${type}\\b`, "i").test(s.desc)).map((s) => s.name), ...fr]);
+  return list(`D&D 5e spells that deal ${type} damage (dnd5e.wikidot.com spell pages, SRD 2024 on open5e.com)${frCats.length ? ` + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}` : ""}`,
+    [...DAMAGE[type], ...v2.filter((s) => new RegExp(`\\dd\\d+ (extra )?${type} damage`, "i").test(s.desc)).map((s) => s.name), ...fr]);
 };
 const monsters = (srdType, ...frCats) => async () => {
   const d = (await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500")).results;
@@ -244,13 +244,15 @@ export default {
   MINECRAFT_VILLAGER_JOBS: cats(MC, ["Villager professions"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost/ }),
   ...Object.fromEntries(["Abjuration", "Conjuration", "Divination", "Enchantment", "Evocation", "Illusion", "Necromancy", "Transmutation"].map((s) => [`DND_${s.toUpperCase()}_SPELLS`, school(s)])),
   ...Object.fromEntries(["bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard", "artificer"].map((c) => [`DND_${c.toUpperCase()}_SPELLS`, classSpells(c)])),
+  DND_FIRE_SPELLS: damage("fire", "Fire spells", "Flame spells"),
   DND_COLD_SPELLS: damage("cold", "Cold spells"),
   DND_LIGHTNING_SPELLS: damage("lightning", "Lightning spells", "Electricity spells"),
   DND_ACID_SPELLS: damage("acid", "Acid spells"),
+  ...Object.fromEntries(["poison", "necrotic", "radiant", "thunder", "psychic", "force"].map((t) => [`DND_${t.toUpperCase()}_SPELLS`, damage(t, `${t[0].toUpperCase()}${t.slice(1)} spells`)])),
   DND_HEALING_SPELLS: async () => {
     const all = [...(await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results, ...(await get("https://api.open5e.com/v2/spells/?document__key=srd-2024&limit=500")).results];
     return list(`D&D 5e SRD (open5e.com): spells that give back hit points + ${FR.slice(8)}: Category:Healing spells`,
-      [...all.filter((s) => /regains?[^.]{0,60}hit points?|restores?[^.]{0,40}hit points?/i.test(s.desc)).map((s) => s.name), ...(await category("Healing spells", FR)).map((p) => p.name)]);
+      [...DAMAGE.healing, ...all.filter((s) => /regains?[^.]{0,60}hit points?|restores?[^.]{0,40}hit points?/i.test(s.desc)).map((s) => s.name), ...(await category("Healing spells", FR)).map((p) => p.name)]);
   },
   DND_DRAGONS: monsters("dragon", "Dragons"),
   DND_UNDEAD: monsters("undead", "Undead"),
