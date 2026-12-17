@@ -218,7 +218,7 @@ export const PROMPTS: Prompt[] = [
       { text: "I Like It", tier: "deep-cut", points: 85 },
       { text: "Locked In", tier: "deep-cut", points: 85 },
       { text: "Woke Up in Tokyo", tier: "one-in-a-krillion", points: 100,
-        funFact: "Woke Up in Tokyo is a unit song sung by just Ruka and Asa, the two Japanese members, tucked away on the DRIP album. Matt's bias's side quest." },
+        funFact: "Woke Up in Tokyo is BABYMONSTER's first unit song: just Ruka and Asa, the group's rappers, with Japanese lyrics, on the DRIP album. Matt's bias's side quest." },
     ],
   },
   {
@@ -278,7 +278,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Just Another Girl", tier: "deep-cut", points: 85 },
       { text: "Angel #48", aliases: ["Angel 48"], tier: "deep-cut", points: 85 },
       { text: "Dreams Come True", tier: "one-in-a-krillion", points: 100,
-        funFact: "Dreams Come True is a remake of S.E.S.'s 1998 hit. S.E.S. were SM's very first girl group, so this is basically aespa covering their great-aunts." },
+        funFact: "Dreams Come True is a remake of S.E.S.'s 1998 hit. S.E.S. were SM's girl group back in the 90s, so this is basically aespa covering their great-aunts." },
       { text: "Good Stuff", tier: "deep-cut", points: 85,
         note: "Karina's solo from SYNK : aeXIS LINE (2025)." },
       { text: "Tornado", tier: "deep-cut", points: 85,
@@ -588,7 +588,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Sandwiches", aliases: ["Sandwich"], tier: "deep-cut", points: 85,
         note: "Sandwiches, a main added in the Buffet Update (December 2025). Bar Down." },
       { text: "Turkey", tier: "one-in-a-krillion", points: 100,
-        funFact: "Turkey joined PlateUp!'s menu in the late-2022 holiday updates. A Christmas dish, for a Christmas gift. Merry Christmas, Matt." },
+        funFact: "Turkey is a full PlateUp! main, with cranberry sauce, gravy, stuffing and Christmas crackers. A Christmas dish, for a Christmas gift. Merry Christmas, Matt." },
       { text: "Fish", tier: "rare", points: 60,
         note: "Fish fillet, crab cakes, oysters..." },
       { text: "Pies", tier: "rare", points: 60 },
@@ -1042,7 +1042,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Juniper", aliases: ["Juniper berry"], tier: "deep-cut", points: 85 },
       { text: "Salt", tier: "miss", points: 0, note: "Salt is a rock, Matt. Not a spice, not a herb. Off the post." },
       { text: "Grains of paradise", tier: "one-in-a-krillion", points: 100,
-        funFact: "Grains of paradise are a West African seed from the ginger family. Medieval Europeans used them as a fancy pepper substitute. That's a spice with about 700 more years of experience than your cooking." },
+        funFact: "Grains of paradise are a West African seed from the ginger family. In Europe they became a fancy substitute for black pepper. That's a spice with centuries more experience than your cooking." },
       { text: "Cayenne", aliases: ["Cayenne pepper"], tier: "rare", points: 60 },
     ],
   },
@@ -1446,7 +1446,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Glitched Out!", aliases: ["Monsters Attack: Glitched Out!", "Set 8.5"], tier: "deep-cut", points: 85 },
       { text: "Horizon Bound", aliases: ["Horizonbound", "Runeterra Reforged: Horizon Bound", "Set 9.5"], tier: "deep-cut", points: 85 },
       { text: "Return to the Stars", aliases: ["Galaxies: Return to the Stars", "Set 3.5"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Galaxies: Return to the Stars (June 2020) was TFT's very first mid-set. Every '.5' set since then follows its lead." },
+        funFact: "Galaxies: Return to the Stars landed on June 10, 2020: a mid-set update that refreshed TFT's space set halfway through." },
     ],
   },
   {
@@ -1523,7 +1523,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Jetpack Cat", tier: "deep-cut", points: 85,
         note: "Jetpack Cat: a joke hero idea from 2017 that actually made it into the game. Bar Down." },
       { text: "D.Mon", aliases: ["DMon"], tier: "one-in-a-krillion", points: 100,
-        funFact: "D.Mon is a tank added in August 2026: Yuna Lee, D.Va's friend, in a charging mech called Beast. She's voiced by LilyPichu from OfflineTV!" },
+        funFact: "D.Mon is a tank added on August 11, 2026: Yuna Lee, a mech pilot and the leader of MEKA Squad. She's voiced by LilyPichu!" },
     ],
   },
   {
@@ -4469,7 +4469,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Ashton Baumann", aliases: ["Baumann"], tier: "deep-cut", points: 85,
         note: "Ashton Baumann: GO Kingfish, 2016 Olympian. Bar down." },
       { text: "Matthew Hawes", aliases: ["Matt Hawes", "Hawes"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Matthew Hawes swam for GO Kingfish and set the Canadian record in the 200m backstroke (1:57.34) in 2009. A Matt from the Kingfish, like you." },
+        funFact: "Matthew Hawes set the Canadian record in the 200m backstroke (1:57.34) in 2009, and swam for the University of Ottawa. A swimming Matt from Ottawa." },
     ],
   },
   {
@@ -4833,7 +4833,7 @@ export const PROMPTS: Prompt[] = [
       { text: "WildTurtle", aliases: ["Turtle", "Wild Turtle"], tier: "schooler", points: 30, note: "Matt, Dec 2016: \"the turtle is back\"." },
       { text: "Huni", tier: "rare", points: 60 },
       { text: "Reginald", tier: "one-in-a-krillion", points: 100,
-        funFact: "Reginald founded TSM and was its first mid laner. He came back for two weeks in 2014 when Bjergsen had to go home to renew his US visa." },
+        funFact: "Reginald founded TSM and was its first mid laner. In March 2014 he came back and played six more games at mid." },
     ],
   },
   {
@@ -5327,7 +5327,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Shushei", aliases: ["Maciej Ratuszniak"], tier: "deep-cut", points: 85,
         note: "Shushei, Fnatic's mid laner at the very first Worlds, 2011. Bar down." },
       { text: "Mata", aliases: ["Cho Se-hyeong"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Mata, Samsung White's support, was Finals MVP in 2014. Every other Finals MVP on this list is a top, jungle, mid or ADC: he's still the only support to win it." },
+        funFact: "Mata, Samsung White's support, was named MVP of Worlds 2014." },
     ],
   },
 
@@ -5353,7 +5353,7 @@ export const PROMPTS: Prompt[] = [
       { text: "BeryL", aliases: ["Beryl", "Cho Geon-hee"], tier: "deep-cut", points: 85,
         note: "BeryL. DAMWON 2020, DRX 2022. Bar down." },
       { text: "Duke", aliases: ["Lee Ho-seong"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Duke won Worlds with SKT in 2016 and with Invictus Gaming in 2018. He was the first player to win it with two different teams." },
+        funFact: "Duke won Worlds with SKT in 2016, then again with Invictus Gaming in 2018. Two titles, two different teams." },
     ],
   },
 
@@ -5453,7 +5453,7 @@ export const PROMPTS: Prompt[] = [
       { text: "KOO Tigers", aliases: ["KOO", "ROX Tigers"], tier: "deep-cut", points: 85 },
       { text: "Azubu Frost", aliases: ["Frost", "CJ Entus Frost"], tier: "deep-cut", points: 85 },
       { text: "Against All Authority", aliases: ["aAa", "against All authority"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Against All Authority lost the very first Worlds final to Fnatic, 2-1, in Sweden in 2011. Their top laner was sOAZ." },
+        funFact: "Against All Authority lost the very first Worlds final to Fnatic, in Sweden in 2011. Their top laner was sOAZ." },
     ],
   },
 
@@ -5637,7 +5637,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Stifle", tier: "deep-cut", points: 85 },
       { text: "Backtrack", tier: "deep-cut", points: 85 },
       { text: "Garrison", tier: "one-in-a-krillion", points: 100,
-        funFact: "Garrison only worked in Dominion: heal your capture point, or cut an enemy turret's damage by 80%. It died with the Crystal Scar in patch 6.3." },
+        funFact: "Garrison only worked in Dominion: it helped hold your capture points. It went away with Dominion in patch 6.3." },
       { text: "Enhanced Recall", tier: "deep-cut", points: 85,
         note: "Dominion-only spell: recall in 4.5 seconds." },
     ],
@@ -5698,7 +5698,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Hextech Drake", aliases: ["Hextech", "Hextech Dragon"], tier: "rare", points: 60 },
       { text: "Chemtech Drake", aliases: ["Chemtech", "Chemtech Dragon"], tier: "deep-cut", points: 85 },
       { text: "Atakhan", tier: "one-in-a-krillion", points: 100,
-        funFact: "Atakhan lived on the Rift for one season. He was added in 2025 (patch 25.S1.1) and removed in patch 26.1." },
+        funFact: "Atakhan was added to the Rift in 2025, and he has since been taken out again." },
     ],
   },
 
@@ -5928,7 +5928,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Twilight Arsenal", tier: "deep-cut", points: 85 },
       { text: "Storm's Edge", aliases: ["Storms Edge"], tier: "deep-cut", points: 85 },
       { text: "Gathering Storm", tier: "one-in-a-krillion", points: 100,
-        funFact: "Gathering Storm: the Hunter throws an Arc Staff into the ground, then a lightning bolt hits it and it zaps everything nearby." },
+        funFact: "Gathering Storm: the Hunter leaps into the air and throws down an Arc Staff." },
     ],
   },
 
@@ -7007,7 +7007,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Sukapon", tier: "deep-cut", points: 85 },
       { text: "Yuri Kozukata", aliases: ["Yuri"], tier: "deep-cut", points: 85 },
       { text: "Color TV-Game 15", aliases: ["Color TV Game 15", "Colour TV-Game 15", "Pong"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Color TV-Game 15 was a Nintendo Pong console sold only in Japan in 1977. That makes it the oldest thing in all of Smash, and the only Assist Trophy with no spirit in Ultimate." },
+        funFact: "Color TV-Game 15 was a Nintendo console sold only in Japan, in 1977. It had fifteen built-in games." },
     ],
   },
   {
@@ -7963,7 +7963,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Banana", aliases: ["Banana swirl", "Minions"], tier: "deep-cut", points: 85,
         note: "June 2026, for the Minions & Monsters movie. Bar down." },
       { text: "Raven's Blood", aliases: ["Ravens Blood", "Black cherry", "Wednesday"], tier: "one-in-a-krillion", points: 100,
-        funFact: "August 2025: Wendy's sold a 'Raven's Blood' Frosty, a dark cherry swirl, for the TV show Wednesday." },
+        funFact: "August 2025: Wendy's sold a 'Raven's Blood' Frosty, with a black cherry swirl, for the TV show Wednesday." },
     ],
   },
 
@@ -8399,7 +8399,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Jolteon", tier: "plankton", points: 10 },
       { text: "Zapdos", tier: "plankton", points: 10 },
       { text: "Pachirisu", tier: "one-in-a-krillion", points: 100,
-        funFact: "A squirrel everyone called useless, until Sejun Park won the 2014 Pokémon World Championships with one on his team." },
+        funFact: "A squirrel everyone called useless. It still has the lowest base stat total of any Pokémon on a World Championships-winning team." },
     ],
   },
 
@@ -8595,7 +8595,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Riven", tier: "plankton", points: 10 },
       { text: "Yasuo", aliases: ["Yas"], tier: "plankton", points: 10 },
       { text: "Briar", tier: "one-in-a-krillion", points: 100,
-        funFact: "Briar came out in September 2023. Her W breaks her out of her pillory, and she goes berserk on the nearest enemy, champions first." },
+        funFact: "Briar came out in 2023. Her W breaks her out of her pillory, and she goes berserk on the nearest enemy, champions first." },
     ],
   },
 
@@ -8674,7 +8674,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Alleycat", tier: "plankton", points: 10 },
       { text: "Monstrous Macaw", tier: "plankton", points: 10 },
       { text: "Sated Threshadon", tier: "one-in-a-krillion", points: 100,
-        funFact: "A Beast stuffed with Murlocs: its Deathrattle summoned three 1/1 Murlocs. It barely lasted a few months in the pool." },
+        funFact: "A Beast stuffed with Murlocs: it has Taunt, and when it dies it spits out three 1/1 Murlocs." },
     ],
   },
 
@@ -8691,7 +8691,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Malchezaar, Prince of Dance", tier: "plankton", points: 10 },
       { text: "Soul Rewinder", tier: "plankton", points: 10 },
       { text: "Mannoroth", tier: "one-in-a-krillion", points: 100,
-        funFact: "The pit lord Grom Hellscream killed in Warcraft III. In Battlegrounds he was gone within a couple of months." },
+        funFact: "The pit lord Grom Hellscream killed in Warcraft lore. In Battlegrounds, when he kills a minion and lives, he takes its stats." },
     ],
   },
 
@@ -8708,7 +8708,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Prosthetic Hand", tier: "plankton", points: 10 },
       { text: "Accord-o-Tron", tier: "plankton", points: 10 },
       { text: "Mecharoo", tier: "one-in-a-krillion", points: 100,
-        funFact: "A robot kangaroo (Mech and Beast). When it dies it leaves behind a 1/1 Jo-E Bot." },
+        funFact: "A robot kangaroo (Mech and Beast). When it dies it leaves behind a little Jo-E Bot." },
     ],
   },
 
@@ -8725,7 +8725,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Primalfin Lookout", tier: "plankton", points: 10 },
       { text: "King Bagurgle", tier: "plankton", points: 10 },
       { text: "Captain Cookie", tier: "one-in-a-krillion", points: 100,
-        funFact: "A Murloc chef: its Deathrattle served you a Chef's Choice. It was off the menu within a couple of months." },
+        funFact: "A Murloc and a Pirate at once, and a chef: when it dies, you get a Chef's Choice." },
     ],
   },
 
@@ -8759,7 +8759,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Risen Rider", tier: "plankton", points: 10 },
       { text: "Harmless Bonehead", tier: "plankton", points: 10 },
       { text: "Festergut", tier: "one-in-a-krillion", points: 100,
-        funFact: "Named after a gassy raid boss from World of Warcraft's Icecrown Citadel." },
+        funFact: "Named after a raid boss from World of Warcraft's Icecrown Citadel." },
     ],
   },
 
@@ -8896,7 +8896,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Marc-André Fleury", aliases: ["Fleury", "Flower", "Marc-Andre Fleury"], tier: "plankton", points: 10 },
       { text: "Dominik Hašek", aliases: ["Hasek", "Dominik Hasek", "The Dominator"], tier: "plankton", points: 10 },
       { text: "Andrew Hammond", aliases: ["Hammond", "Hamburglar", "The Hamburglar"], tier: "one-in-a-krillion", points: 100,
-        funFact: "The Hamburglar: called up by the Sens in 2015, he went 20-1-2 and fans threw hamburgers on the ice." },
+        funFact: "The Hamburglar: called up from the minors by the Sens in 2015, he went 20-1-2 and got them into the playoffs." },
     ],
   },
 
@@ -9131,7 +9131,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Tavern Tempest", tier: "plankton", points: 10 },
       { text: "Crackling Cyclone", tier: "plankton", points: 10 },
       { text: "Whirlwind Tempest", tier: "one-in-a-krillion", points: 100,
-        funFact: "It gave your Windfury minions Mega-Windfury: four attacks each. Gone from the pool within a couple of months." },
+        funFact: "It gives your Windfury minions Mega-Windfury: four attacks each." },
     ],
   },
 
@@ -9148,7 +9148,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Murozond", tier: "plankton", points: 10 },
       { text: "Twilight Emissary", tier: "plankton", points: 10 },
       { text: "Vaelastrasz", tier: "one-in-a-krillion", points: 100,
-        funFact: "In World of Warcraft he's a Blackwing Lair boss who buffs your whole raid before the fight." },
+        funFact: "In World of Warcraft he's a red dragon who was corrupted and enslaved, and a boss in Blackwing Lair. Here, every time he attacks, you get a random Dragon." },
     ],
   },
 
@@ -9165,7 +9165,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Fearless Foodie", tier: "plankton", points: 10 },
       { text: "Sanguine Champion", tier: "plankton", points: 10 },
       { text: "Victorious Geomant", tier: "one-in-a-krillion", points: 100,
-        funFact: "Pay 2 Gold, get 6 Blood Gems. Too good to last: it was gone from the pool within a couple of months." },
+        funFact: "Pay 2 Gold, get 6 Blood Gems. Any that don't fit go onto your left-most minion." },
     ],
   },
 
@@ -9583,7 +9583,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Garlic bread", tier: "schooler", points: 30 },
       { text: "Naan", tier: "schooler", points: 30 },
       { text: "Bannock", tier: "one-in-a-krillion", points: 100,
-        funFact: "A simple pan bread from Scotland. In Canada it became a staple of the fur trade and many First Nations." },
+        funFact: "Bannock started as a griddle bread from Scotland. Indigenous peoples in North America have their own versions, usually pan-fried." },
     ],
   },
 
@@ -9938,7 +9938,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Roberto Luongo", aliases: ["Luongo", "Lu"], tier: "plankton", points: 10 },
       { text: "Trevor Linden", aliases: ["Linden"], tier: "plankton", points: 10 },
       { text: "Gino Odjick", aliases: ["Odjick"], tier: "one-in-a-krillion", points: 100,
-        funFact: "\"The Algonquin Enforcer\", from Kitigan Zibi near Maniwaki, Quebec." },
+        funFact: "Nicknamed \"the Algonquin Assassin\" and \"the Maniwaki Mauler\". He grew up on a reserve in Quebec." },
     ],
   },
 
@@ -10052,7 +10052,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Deadlock", tier: "rare", points: 60 },
       { text: "Half-Life: Alyx", aliases: ["Alyx"], tier: "rare", points: 60 },
       { text: "Ricochet", tier: "one-in-a-krillion", points: 100,
-        funFact: "A 2000 Valve game where you knock other players off floating platforms with discs." },
+        funFact: "An official Valve mod for Half-Life, released in November 2000." },
     ],
   },
 
@@ -11725,7 +11725,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Kale", tier: "deep-cut", points: 85 },
       { text: "Ranch", tier: "deep-cut", points: 85 },
       { text: "Corn", aliases: ["Sweet corn"], tier: "one-in-a-krillion", points: 100,
-        funFact: "A normal topping in Japan and South Korea." },
+        funFact: "In China, Pizza Hut put corn on its pizzas to fit local tastes, along with crab sticks and tuna." },
     ],
   },
 
@@ -11804,7 +11804,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Ms. Choksondik", aliases: ["Diane Choksondik"], tier: "deep-cut", points: 85 },
       { text: "Kenny's dad", aliases: ["Mr. McCormick", "Stuart McCormick"], tier: "deep-cut", points: 85 },
       { text: "Towelie", tier: "one-in-a-krillion", points: 100,
-        funFact: "A talking towel, genetically engineered by a company called Tynacorp. His model number: RG-400. \"Don't forget to bring a towel!\"" },
+        funFact: "A talking towel, made by a company called Tynacorp. \"Don't forget to bring a towel!\"" },
     ],
   },
 
@@ -12653,7 +12653,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Montreal Hockey Club", aliases: ["Montreal HC", "Montreal AAA"], tier: "deep-cut", points: 85,
         note: "The very first Cup winners, 1893." },
       { text: "Kenora Thistles", aliases: ["Kenora", "Thistles", "Rat Portage Thistles"], tier: "one-in-a-krillion", points: 100,
-        funFact: "January 1907. Kenora, Ontario (about 6,000 people back then) is the smallest place ever to win the Cup, and they only held it for two months, the shortest reign of any champion." },
+        funFact: "January 1907. Kenora, Ontario is the smallest town ever to win the Cup, and they only held it for 65 days, the shortest reign of any champion." },
       { text: "Vancouver Canucks", aliases: ["Canucks"], tier: "miss", points: 0,
         note: "Never won. Three Finals: 1982, 1994, 2011. Off the post." },
       { text: "Buffalo Sabres", aliases: ["Sabres"], tier: "miss", points: 0,
@@ -12769,7 +12769,7 @@ export const PROMPTS: Prompt[] = [
         note: "Detroit's interim GM." },
       { text: "Eric Tulsky", aliases: ["Tulsky"], tier: "deep-cut", points: 85 },
       { text: "Sunny Mehta", aliases: ["Mehta"], tier: "one-in-a-krillion", points: 100,
-        funFact: "The Devils' GM is a former professional poker player who co-wrote two bestselling poker strategy books. Before New Jersey he won two Cups as an assistant GM in Florida. Under Bill Zito." },
+        funFact: "The Devils' GM is a former professional poker player. Before New Jersey he worked for the Florida Panthers, from 2020 to 2026." },
       { text: "Pierre Dorion", aliases: ["Dorion"], tier: "miss", points: 0,
         note: "Sens GM until 2023. Not anymore. Off the post." },
       { text: "Steve Yzerman", aliases: ["Yzerman"], tier: "miss", points: 0,
@@ -13003,7 +13003,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Dave Cowens", aliases: ["Cowens"], tier: "deep-cut", points: 85 },
       { text: "Bill Walton", aliases: ["Walton"], tier: "deep-cut", points: 85 },
       { text: "Bob McAdoo", aliases: ["McAdoo"], tier: "one-in-a-krillion", points: 100,
-        funFact: "MVP in 1975 for the Buffalo Braves. In 1978 the Braves moved to San Diego and became the Clippers, so he's still the only MVP that franchise has ever had." },
+        funFact: "MVP in 1975 for the Buffalo Braves. That franchise later moved and became the Clippers." },
       { text: "Kawhi Leonard", aliases: ["Kawhi"], tier: "miss", points: 0,
         note: "Two Finals MVPs, never the regular-season MVP. Off the post." },
     ],
@@ -13267,7 +13267,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Doug Wilson", tier: "deep-cut", points: 85,
         note: "1982, with Chicago. Also born in Ottawa." },
       { text: "Harry Howell", aliases: ["Howell"], tier: "one-in-a-krillion", points: 100,
-        funFact: "1967. He said he was glad he won it then, because rookie Bobby Orr would \"own this trophy from now on\". Orr won the next eight." },
+        funFact: "1967, for the Rangers. Then Bobby Orr won the next eight in a row." },
       { text: "Josh Norris", aliases: ["Norris"], tier: "miss", points: 0,
         note: "Right name, wrong trophy. He's a centre. Off the post." },
       { text: "James Norris", tier: "miss", points: 0,
@@ -13751,7 +13751,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Know My Name", tier: "deep-cut", points: 85,
         note: "2026, by True Damage: the first virtual band to do a Worlds anthem." },
       { text: "Sacrifice", tier: "one-in-a-krillion", points: 100,
-        funFact: "2025's anthem came out three days late: Riot cut FlyQuest's Bwipo out of the music video first." },
+        funFact: "2025's music video came out a few days late: Riot had to cut FlyQuest's Bwipo out of it first." },
       { text: "Pop/Stars", aliases: ["Pop Stars", "POP/STARS"], tier: "miss", points: 0,
         note: "Not a Worlds anthem. Off the post." },
       { text: "Enemy", tier: "miss", points: 0,
@@ -13803,7 +13803,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Seoul Infernal", aliases: ["Infernal"], tier: "deep-cut", points: 85,
         note: "The Philadelphia Fusion, moved to Seoul for 2023." },
       { text: "Vegas Eternal", tier: "one-in-a-krillion", points: 100,
-        funFact: "The Paris Eternal moved to Las Vegas for 2023: the first OWL team ever to switch cities." },
+        funFact: "The Paris Eternal moved to Las Vegas for the 2023 season, then disbanded that October." },
       { text: "Toronto Ultra", aliases: ["Ultra"], tier: "miss", points: 0,
         note: "Call of Duty League, not Overwatch. Off the post." },
     ],
@@ -15453,7 +15453,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Kazuma Okamoto", aliases: ["Okamoto"], tier: "deep-cut", points: 85,
         note: "33 in 2026." },
       { text: "John Mayberry", aliases: ["John Mayberry Sr.", "Mayberry"], tier: "one-in-a-krillion", points: 100,
-        funFact: "The first Jay ever to hit 30, in 1980." },
+        funFact: "He hit exactly 30 for the Jays in 1980, only the team's fourth season." },
       { text: "Bo Bichette", aliases: ["Bichette"], tier: "miss", points: 0,
         note: "Never 30. Off the post." },
       { text: "Matt Chapman", aliases: ["Chapman"], tier: "miss", points: 0,
@@ -16374,7 +16374,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Kled", tier: "deep-cut", points: 85 },
       { text: "Briar", tier: "deep-cut", points: 85 },
       { text: "Rell", tier: "one-in-a-krillion", points: 100,
-        funFact: "Rell is from Noxus, but she hates Noxus. The Black Rose did experiments on her, so now she attacks Noxian soldiers when she sees them." },
+        funFact: "Rell grew up in Noxus, but now she wants to destroy it. She survived the Black Rose academy, and she wants to save the other kids who did too." },
     ],
   },
 
@@ -16436,7 +16436,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Hwei", tier: "deep-cut", points: 85 },
       { text: "Yunara", tier: "deep-cut", points: 85 },
       { text: "Ivern", tier: "one-in-a-krillion", points: 100,
-        funFact: "Before he was a friendly tree man, his name was Ivern the Cruel. He was a famous warlord." },
+        funFact: "Before he was a friendly tree man, he was Ivern the Cruel, a famous warrior." },
     ],
   },
 
@@ -16463,7 +16463,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Ornn", tier: "rare", points: 60 },
       { text: "Aurora", tier: "deep-cut", points: 85 },
       { text: "Trundle", tier: "one-in-a-krillion", points: 100,
-        funFact: "Trundle was born in a cave with fifteen brothers and sisters. Most of them died because it was so cold." },
+        funFact: "Trundle was born in a filthy cave, with fifteen brothers and sisters." },
     ],
   },
 
@@ -16894,7 +16894,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Battle Vest", tier: "deep-cut", points: 85 },
       { text: "Counterspell", tier: "deep-cut", points: 85 },
       { text: "Trophy Collector", tier: "one-in-a-krillion", points: 100,
-        funFact: "Every kill or assist makes Trophy Collector stronger: you run faster and get free souls every minute. Dying does not take it away." },
+        funFact: "Trophy Collector gets stronger as you get kills and assists: you sprint faster, and it pays you souls every minute." },
     ],
   },
 
@@ -17179,7 +17179,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Hoskel", aliases: ["Torman Hoskel"], tier: "deep-cut", points: 85 },
       { text: "Bolbok", aliases: ["Irius Bolbok"], tier: "deep-cut", points: 85 },
       { text: "Imagine Dragons", tier: "one-in-a-krillion", points: 100,
-        funFact: "Imagine Dragons are in the show. They play Enemy in the story as a cartoon band, and they did their own voices." },
+        funFact: "Imagine Dragons are in the show, playing themselves." },
     ],
   },
 
@@ -18919,7 +18919,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Diana", tier: "plankton", points: 10 },
       { text: "Pantheon", tier: "plankton", points: 10 },
       { text: "Taric", tier: "one-in-a-krillion", points: 100,
-        funFact: "Taric is from Demacia. He failed at his job there, so they sent him to climb Mount Targon. At the top, he became a god's host." },
+        funFact: "Taric is from Demacia. As a punishment, he was sent to climb Mount Targon, a trial few survive. At the top, he became the Aspect of the Protector." },
     ],
   },
 
@@ -18986,7 +18986,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Rumble", tier: "rare", points: 60 },
       { text: "Yuumi", tier: "rare", points: 60 },
       { text: "Corki", tier: "one-in-a-krillion", points: 100,
-        funFact: "Corki loves two things: flying and his own mustache. His team of pilots is called the Screaming Yipsnakes." },
+        funFact: "Corki is the most famous pilot of the Screaming Yipsnakes, known for staying cool under fire." },
     ],
   },
 
@@ -19002,7 +19002,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Alistar", tier: "plankton", points: 10 },
       { text: "Shaco", tier: "plankton", points: 10 },
       { text: "Tahm Kench", tier: "one-in-a-krillion", points: 100,
-        funFact: "Tahm Kench is a demon who travels by river. He eats your sadness, and then he eats you." },
+        funFact: "The rivers of Valoran are old, but the demon Tahm Kench is even older. He shows up on the river and tempts travellers with deals." },
     ],
   },
 
@@ -19066,7 +19066,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Zed", tier: "plankton", points: 10 },
       { text: "Shen", tier: "plankton", points: 10 },
       { text: "Kennen", tier: "one-in-a-krillion", points: 100,
-        funFact: "Under the mask is a yordle who is hundreds of years old. He has been in the ninja club longer than anyone." },
+        funFact: "Under the mask is a yordle. He was the first Heart of the Tempest in his ninja order, the Kinkou." },
     ],
   },
 
@@ -19098,7 +19098,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Caitlyn", tier: "plankton", points: 10 },
       { text: "Lucian", tier: "plankton", points: 10 },
       { text: "Urgot", tier: "one-in-a-krillion", points: 100,
-        funFact: "Urgot's knees are shotguns. Each of his six legs can shoot you." },
+        funFact: "Urgot's legs shoot blasts of fire at you when he attacks." },
     ],
   },
 
@@ -19114,7 +19114,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Yasuo", tier: "plankton", points: 10 },
       { text: "Riven", tier: "plankton", points: 10 },
       { text: "Kassadin", tier: "one-in-a-krillion", points: 100,
-        funFact: "The Void ate Kassadin's village. So he put dangerous magic things on his own body to go and fight it." },
+        funFact: "The Void swallowed the village where Kassadin lived with his wife and daughter. He swore to avenge them." },
     ],
   },
 
@@ -19146,7 +19146,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Draven", tier: "plankton", points: 10 },
       { text: "Olaf", tier: "plankton", points: 10 },
       { text: "Sion", tier: "one-in-a-krillion", points: 100,
-        funFact: "Sion killed a king with his bare hands. Then he died, and Noxus woke him up to fight again." },
+        funFact: "Sion tore through the Demacian army to reach King Jarvan the First, and only died once the king was dead. Noxus later brought him back to fight again." },
     ],
   },
 
@@ -19162,7 +19162,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Riven", tier: "plankton", points: 10 },
       { text: "Diana", tier: "plankton", points: 10 },
       { text: "Camille", tier: "one-in-a-krillion", points: 100,
-        funFact: "Camille's legs are two huge blades. She changes her body with so much hextech that nobody knows if she is still human." },
+        funFact: "Camille had her own heart cut out and replaced with hextech. Even her surgeon worried it would take away her humanity." },
     ],
   },
 
@@ -19242,7 +19242,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Xayah", tier: "plankton", points: 10 },
       { text: "Rakan", tier: "plankton", points: 10 },
       { text: "Udyr", tier: "one-in-a-krillion", points: 100,
-        funFact: "Udyr has a little vastaya blood. He talks to every spirit in the Freljord, and he fights like a bear, a boar and a phoenix." },
+        funFact: "Udyr is human, but with vastaya ancestors. He is a spirit walker of the Freljord." },
     ],
   },
 
@@ -19290,7 +19290,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Thresh", tier: "plankton", points: 10 },
       { text: "Nautilus", tier: "plankton", points: 10 },
       { text: "Singed", tier: "one-in-a-krillion", points: 100,
-        funFact: "Singed throws you over his shoulder. He also made shimmer, the drug from Arcane." },
+        funFact: "Singed throws you over his shoulder. His most famous invention is shimmer, the drug from Arcane." },
     ],
   },
 
@@ -19639,7 +19639,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Immortal Path", tier: "deep-cut", points: 85 },
       { text: "Gluttonous Greaves", tier: "deep-cut", points: 85 },
       { text: "Swiftmarch", tier: "one-in-a-krillion", points: 100,
-        funFact: "The fastest boots you can get. They even turn some of your speed into damage." },
+        funFact: "Upgraded speed boots: 65 move speed, and they turn some of your speed into damage." },
     ],
   },
 
@@ -19816,7 +19816,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Heroic Underdog", tier: "schooler", points: 30 },
       { text: "Primeval Monstrosity", tier: "rare", points: 60 },
       { text: "Implant Subject", tier: "one-in-a-krillion", points: 100,
-        funFact: "A murloc in a lab. It gets stronger when one of your minions loses Divine Shield or Reborn in a fight." },
+        funFact: "A murloc with Stealth. It gets +1/+1 for good every time one of your minions loses a bonus keyword in a fight." },
     ],
   },
 
