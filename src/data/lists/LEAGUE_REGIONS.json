@@ -1,0 +1,48 @@
+{
+ "name": "LEAGUE_REGIONS",
+ "source": "https://wiki.leagueoflegends.com/en-us: Category:Geopolitical factions (nations, regions and city-states of Runeterra)",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AGeopolitical+factions&cmlimit=500"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Arbormark",
+   "Arctic",
+   "Aurma",
+   "Bandle City",
+   "Bilgewater",
+   "Boleham",
+   "Buhru",
+   "Camavor",
+   "Freljord",
+   "Harelport",
+   "Holdrum",
+   "Houhjo",
+   "Icathia",
+   "Ionia",
+   "Ixtal",
+   "Kalstead",
+   "Kathkan",
+   "Kumangra",
+   "Marai Village",
+   "Mitna Rachnun",
+   "Mudtown",
+   "Nazumah",
+   "Nockmirch",
+   "Noxus",
+   "Palclyff",
+   "Piltover",
+   "Shadow Isles",
+   "Shurima",
+   "Skaggorn",
+   "Stonewall",
+   "Targon",
+   "The Void",
+   "Tokogol",
+   "Zaun"
+  ]
+ },
+ "aliases": {}
+}

@@ -111,6 +111,8 @@ export default {
   BREADS: wd("all labeled breads (instance or subclass of bread Q7802, any depth)", "{ ?item wdt:P279+ wd:Q7802 } UNION { ?item wdt:P31/wdt:P279* wd:Q7802 }",
     { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / bread$/i }),
   NINTENDO_GAMES: wd("video games published by Nintendo (Q8093)", "?item wdt:P31 wd:Q7889; wdt:P123 wd:Q8093.", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  GTA_GAMES: wd("released Grand Theft Auto games, add-ons and collections (part of the series)", '?item wdt:P179/wdt:P179? ?s. ?s rdfs:label "Grand Theft Auto"@en.',
+    { complete: true, drop: (e) => e.score === 0 || /cancel|minigame|preview special|website/i.test(e.desc) }),
   VALVE_GAMES: wd("video games developed or published by Valve (Q193559)", "?item wdt:P31 wd:Q7889. { ?item wdt:P178 wd:Q193559 } UNION { ?item wdt:P123 wd:Q193559 }", { min: 1, cuts: { plankton: 0, schooler: 0.3, rare: 0.65 } }),
   // Everything Wikidata places in Ottawa (or a place inside it) that a person could visit: buildings, museums, parks,
   // monuments, venues, bridges, streets, neighbourhoods... ranked by sitelinks.

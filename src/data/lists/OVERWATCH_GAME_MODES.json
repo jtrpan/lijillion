@@ -1,0 +1,51 @@
+{
+ "name": "OVERWATCH_GAME_MODES",
+ "source": "overwatch.fandom.com: Category:Game Modes, Category:Playlists",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AGame+Modes&cmlimit=500&cmtype=page%7Csubcat",
+  "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3APlaylists&cmlimit=500&cmtype=page%7Csubcat"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Assault",
+   "Battle for Olympus Deathmatch",
+   "Battle of the Beasts",
+   "Clash",
+   "Control",
+   "Cosmic Crisis",
+   "Deathmatch",
+   "Elimination",
+   "Escort",
+   "Flashpoint",
+   "Hero Mastery",
+   "Hero Mastery: Gauntlet",
+   "Hero Missions",
+   "Hybrid",
+   "Junkenstein's Laboratory",
+   "Junkenstein's Revenge",
+   "Love of Geometry",
+   "Low Gravity",
+   "Mirrorwatch",
+   "Mischief and Magic",
+   "Mystery Heroes",
+   "Overwatch x Diablo IV",
+   "Overwatch: Classic",
+   "Practice vs. AI",
+   "Push",
+   "Stadium",
+   "Starwatch: Galactic Rescue",
+   "Story Missions",
+   "Trials of Sanctuary",
+   "Tutorial",
+   "Wrath of the Bride",
+   "Yeti Hunt",
+   "Arcade",
+   "Competitive Play",
+   "Custom Game",
+   "Unranked"
+  ]
+ },
+ "aliases": {}
+}

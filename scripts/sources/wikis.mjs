@@ -83,6 +83,43 @@ export default {
       method: "Canonical unit names from the Unit rows under each race and expansion section; buildings excluded. Famous head is tiered in prompts.ts.",
       tiers: { "deep-cut": list } };
   },
+  // The Office, Friends, SpongeBob: the wiki's whole Characters category. Personas (Prison Mike, Regina Phalange) are hand answers.
+  OFFICE_CHARACTERS: wiki("https://theoffice.fandom.com", ["Characters"], { drop: /^(Background|Clients of|Dunder Mifflin family|Mentioned|Voiced|Camera crew|Unnamed|Dawn Tinsley|Tim Canterbury|Gareth Keenan|Chris Finch|Keith Bishop)/ }),
+  FRIENDS_CHARACTERS: wiki("https://friends.fandom.com", ["Characters"], { drop: /^(Unnamed|The female guest)/ }),
+  SPONGEBOB_CHARACTERS: wiki("https://spongebob.fandom.com", ["Characters"], { drop: /incidental|^ESB:|fish-types|^Unknown|\d+$/i }),
+  COD_GAMES: async () => {
+    const host = "https://callofduty.fandom.com";
+    const cancelled = new Set((await category("Cancelled Games", host)).map((p) => p.title));
+    const names = (await category("Games", host)).map((p) => p.title).filter((t) => !cancelled.has(t) && !/\//.test(t)).map(noParen);
+    const short = (n) => n.replace(/^Call of Duty: /, ""); // the hand answers' spelling, so both forms score the same
+    return { source: `${host}: Category:Games minus Category:Cancelled Games`, tiers: flat("deep-cut", [...new Set(names.map(short))]),
+      aliases: Object.fromEntries(names.filter((n) => short(n) !== n).map((n) => [n, short(n)])) };
+  },
+  ZELDA_GAMES: async () => {
+    const host = "https://zelda.fandom.com";
+    // Guest appearances (Smash, Soulcalibur, Skyrim, NES Remix) sit in the same category; only titles naming the series or its spin-offs count.
+    const own = (await category("Games", host)).map((p) => p.title).filter((t) => /Zelda/.test(t) && !/\(series\)/.test(t));
+    const spin = (await category("Spin-Offs", host)).map((p) => p.title).filter((t) => t !== "Vermin");
+    const names = [...new Set([...own, ...spin].map(noParen))];
+    const short = (n) => n.replace(/^The Legend of Zelda: |: Crypt of the NecroDancer.*$/g, "");
+    return { source: `${host}: Category:Games (titles with Zelda) + Category:Spin-Offs`, tiers: flat("deep-cut", [...new Set(names.map(short))].filter((n) => n !== "Zelda")),
+      aliases: Object.fromEntries(names.filter((n) => short(n) !== n).map((n) => [n, short(n)])) };
+  },
+  POKEMON_PROFESSORS: async () => {
+    const host = "https://pokemon.fandom.com";
+    const names = [...new Set((await category("Pokémon Professors", host)).map((p) => p.name).filter((n) => !/^Pokémon Professor$|grandmother/.test(n)))];
+    return { source: `${host}: Category:Pokémon Professors (games, anime, manga)`, tiers: flat("deep-cut", names),
+      aliases: Object.fromEntries(names.filter((n) => /^Professor \w{2,}/.test(n)).map((n) => [n.replace(/^Professor /, ""), n])) };
+  },
+  POKEMON_STARTERS: wiki("https://pokemon.fandom.com", ["First partner Pokémon"], { words: true, drop: /partner Pokémon$|^(Marill|Ralts)$/i }),
+  LEAGUE_REGIONS: async () => {
+    const host = "https://wiki.leagueoflegends.com/en-us";
+    const d = await api(host, { action: "query", list: "categorymembers", cmtitle: "Category:Geopolitical factions", cmlimit: "500" });
+    return { source: `${host}: Category:Geopolitical factions (nations, regions and city-states of Runeterra)`,
+      tiers: flat("deep-cut", d.query.categorymembers.filter((m) => /^Universe:/.test(m.title)).map((m) => m.title.replace(/^Universe:/, ""))) };
+  },
+  OVERWATCH_GAME_MODES: wiki("https://overwatch.fandom.com", ["Game Modes", "Playlists"], { words: true, drop: /^(Game Modes|Playlist|Event Missions|Training|Experimental)$/ }),
+  POKEMON_REGIONS: wiki("https://pokemon.fandom.com", ["Regions"], { words: true, drop: /^Region$|Biome$|^Chargestone Cavern$|^Torchlit Labyrinth$/ }),
   SOUTH_PARK_CHARACTERS: wiki("https://southpark.fandom.com", ["Characters"], { depth: 1 }),
   STRANGER_THINGS_CHARACTERS: wiki("https://strangerthings.fandom.com", ["Characters"], { depth: 1 }),
   AVATAR_CHARACTERS: wiki("https://avatar.fandom.com", ["Avatar: The Last Airbender characters"]),

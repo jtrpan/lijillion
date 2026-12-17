@@ -77,7 +77,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `lol-yordle` (HAND, 15 answers): Name a yordle champion in League
 - [x] `lol-item-s` (LIST LEAGUE_ITEMS_WITH_S, 75 answers): Name a League item with 's in its name
 - [x] `lol-champion` (LIST LEAGUE_CHAMPIONS, 173 answers): Name a League of Legends champion
-- [ ] `lol-region` (HAND, 18 answers): Name a region of Runeterra
+- [x] `lol-region` (HAND, 18 answers): Name a region of Runeterra
 - [x] `lol-summoner-spell` (LIST LEAGUE_SUMMONER_SPELLS + hand tiers): Name a League summoner spell
 - [x] `lol-keystone` (LIST LEAGUE_KEYSTONES + hand tiers): Name a keystone rune in League
 - [x] `lol-epic-monster` (LIST LEAGUE_EPIC_MONSTERS + hand tiers): Name an epic monster on Summoner's Rift
@@ -121,7 +121,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 ### Overwatch
 - [x] `overwatch-hero` (LIST OVERWATCH_HEROES, 55 answers): Name an Overwatch hero
 - [ ] `ow-control-map` (HAND, 11 answers): Name an Overwatch Control map
-- [ ] `ow-game-mode` (HAND, 12 answers): Name an Overwatch game mode
+- [x] `ow-game-mode` (HAND, 12 answers): Name an Overwatch game mode
 - [x] `ow-map` (LIST OVERWATCH_MAPS, 66 answers): Name an Overwatch map
 - [x] `ow-ultimate` (LIST OVERWATCH_ULTIMATES + hand tiers): Name an Overwatch ultimate
 - [x] `owl-team` (LIST OVERWATCH_LEAGUE_TEAMS + hand tiers): Name an Overwatch League team
@@ -150,9 +150,9 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `tv-anime` (LIST TV_ANIME, 601 answers): Name an anime
 - [x] `tv-netflix` (LIST TV_NETFLIX, 734 answers): Name a Netflix original series
 - [x] `tv-hbo` (LIST TV_HBO, 166 answers): Name an HBO show
-- [ ] `office-character` (HAND, 47 answers): Name a character from The Office (US)
-- [ ] `friends-character` (HAND, 52 answers): Name a character from Friends
-- [ ] `spongebob-character` (HAND, 33 answers): Name a SpongeBob SquarePants character
+- [x] `office-character` (HAND, 47 answers): Name a character from The Office (US)
+- [x] `friends-character` (HAND, 52 answers): Name a character from Friends
+- [x] `spongebob-character` (HAND, 33 answers): Name a SpongeBob SquarePants character
 - [x] `simpsons-character` (LIST SIMPSONS_CHARACTERS, 214 answers): Name a Simpsons character
 - [x] `got-character` (LIST GOT_CHARACTERS, 894 answers): Name a Game of Thrones character
 - [x] `breaking-bad-character` (LIST BREAKING_BAD_CHARACTERS, 197 answers): Name a Breaking Bad character
@@ -241,15 +241,15 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [ ] `pizza-topping` (HAND, 50 answers): Name a pizza topping
 
 ### Games
-- [ ] `poker-hand` (HAND, 11 answers): Name a poker hand
+- [x] `poker-hand` (HAND, 11 answers): Name a poker hand
 - [x] `board-game` (LIST BOARD_GAMES, 3,148 answers): Name a board game
 - [x] `game-console` (LIST CONSOLES, 836 answers): Name a video game console
 - [x] `nintendo-game` (LIST NINTENDO_GAMES, 1,026 answers): Name a Nintendo game
 - [x] `valve-game` (LIST VALVE_GAMES, 54 answers): Name a Valve game
 - [x] `video-game` (LIST VIDEO_GAMES, 225,640 answers): Name a video game
-- [ ] `cod-game` (HAND, 28 answers): Name a Call of Duty game
-- [ ] `zelda-game` (HAND, 28 answers): Name a Legend of Zelda game
-- [ ] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
+- [x] `cod-game` (HAND, 28 answers): Name a Call of Duty game
+- [x] `zelda-game` (HAND, 28 answers): Name a Legend of Zelda game
+- [x] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
 - [x] `minecraft-mob` (LIST MINECRAFT_MOBS, 138 answers): Name a Minecraft mob
 - [x] `halo-game` (LIST HALO_GAMES, 21 answers): Name a released Halo video game
 - [x] `assassins-creed-game` (LIST ASSASSINS_CREED_GAMES, 34 answers): Name an Assassin's Creed video game
@@ -277,10 +277,10 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 
 ### Pokémon
 - [x] `pokemon-type` (HAND, 21 answers): Name a Pokémon type
-- [ ] `pokemon-starter` (HAND, 31 answers): Name a starter Pokémon
+- [x] `pokemon-starter` (HAND, 31 answers): Name a starter Pokémon
 - [x] `pokemon-legendary` (LIST POKEMON_LEGENDARY, 94 answers): Name a Legendary Pokémon
 - [x] `ash-kanto-pokemon` (HAND, 14 answers): Name a Pokémon Ash owned in Kanto
-- [ ] `pokemon-region` (HAND, 34 answers): Name a Pokémon region
+- [x] `pokemon-region` (HAND, 34 answers): Name a Pokémon region
 - [x] `pokemon-any` (LIST POKEMON, 1024 answers): Name a Pokémon
 - [x] `pokemon-gen1` (LIST POKEMON_GEN1, 150 answers): Name one of the first 151 Pokémon
 - [x] `pokemon-fire` (LIST POKEMON_FIRE, 87 answers): Name a Fire-type Pokémon
@@ -307,7 +307,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `pokemon-move` (LIST POKEMON_MOVES, 902 answers): Name a Pokémon move
 - [x] `pokemon-ability` (LIST POKEMON_ABILITIES, 314 answers): Name a Pokémon ability
 - [x] `poke-ball` (LIST POKE_BALLS, 37 answers): Name a type of Poké Ball
-- [ ] `pokemon-professor` (HAND, 58 answers): Name a Pokémon professor
+- [x] `pokemon-professor` (HAND, 58 answers): Name a Pokémon professor
 - [x] `pokemon-gen5` (LIST POKEMON_GEN5, 156 answers): Name a Gen 5 Pokémon
 - [x] `pokemon-gen6` (LIST POKEMON_GEN6, 72 answers): Name a Gen 6 Pokémon
 - [x] `pokemon-gen7` (LIST POKEMON_GEN7, 88 answers): Name a Gen 7 Pokémon
