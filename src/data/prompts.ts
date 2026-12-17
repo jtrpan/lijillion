@@ -5424,12 +5424,10 @@ export const PROMPTS: Prompt[] = [
     id: "faker-worlds-champ",
     category: "LoL Esports",
     prompt: "Name a champion Faker played at Worlds",
-    hint: "World Championship games through 2026.",
     sources: ["Leaguepedia Cargo ScoreboardPlayers: Faker's champions in 2013-2026 World Championship games"],
     alsoValid: "LEAGUE_FAKER_WORLDS_CHAMPIONS",
     headByHand: true,
     hint: "Any Worlds game, 2013 to 2026.",
-    sources: ["Leaguepedia Cargo: ScoreboardPlayers Link=Faker at Worlds main events + play-ins (184 games), grouped by champion"],
     answers: [
       { text: "Orianna", aliases: ["Ori"], tier: "plankton", points: 10,
         note: "Orianna. His most played Worlds champ: 21 games. Empty netter." },
