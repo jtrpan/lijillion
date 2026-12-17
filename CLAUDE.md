@@ -231,3 +231,9 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   so huge or name-like lists can't catch typos. The James test now caps only hits worth more than a Wrister.
   Second pass on League looks (fixed: Lux isn't red-haired; 15 champions added). Fixed: "A. J. Burnett" lost its "A"
   as an article. Commits 13bea90, 36568ec.
+- **2026-12-18**: Every public fun fact checked against its source (scratch `facts.mjs`: names and numbers must be on the
+  page). 51 rewritten to say only what Leaguepedia (Cargo), Riot lore bios (universe-meeps), Data Dragon, CommunityDragon
+  TFT, HearthstoneJSON, Bulbapedia, open5e/wikidot and Wikipedia say (e.g. Odjick is "the Algonquin Assassin", Mata was
+  tournament MVP, Kingfish/Hawes and "gone within months" Battlegrounds claims dropped). Rule: a fun fact states nothing
+  its source doesn't. Second sources added: Leaguepedia RosterChanges (subs, trainees), K-pop wiki idols/girl groups,
+  Wikipedia rosters (NHL/NBA/Jays/Raptors), Nintendo games, Ottawa neighbourhoods, cheeses and board games.
