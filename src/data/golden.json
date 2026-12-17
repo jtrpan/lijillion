@@ -9093,5 +9093,1234 @@
       "table",
       "zqxjv"
     ]
+  },
+  "pokemon-wings": {
+    "accept": [
+      "Charizard",
+      "Pidgey",
+      "Butterfree",
+      "Mothim"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Doduo",
+      "Snorlax",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-tail": {
+    "accept": [
+      "Pikachu",
+      "Charmander",
+      "Squirtle",
+      "Skitty"
+    ],
+    "reject": [
+      "Voltorb",
+      "Jynx",
+      "Diglett",
+      "Machamp",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-arms": {
+    "accept": [
+      "Machamp",
+      "Pikachu",
+      "Charizard",
+      "Cofagrigus"
+    ],
+    "reject": [
+      "Ekans",
+      "Voltorb",
+      "Magikarp",
+      "Pidgey",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-no-limbs": {
+    "accept": [
+      "Magikarp",
+      "Ekans",
+      "Voltorb",
+      "Luvdisc"
+    ],
+    "reject": [
+      "Pikachu",
+      "Machamp",
+      "Charizard",
+      "Bulbasaur",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-four-legs": {
+    "accept": [
+      "Bulbasaur",
+      "Eevee",
+      "Growlithe",
+      "Numel"
+    ],
+    "reject": [
+      "Charizard",
+      "Machamp",
+      "Ekans",
+      "Pidgey",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-horns": {
+    "accept": [
+      "Nidoking",
+      "Rapidash",
+      "Rhydon",
+      "Stantler"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Snorlax",
+      "Ditto",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-beak": {
+    "accept": [
+      "Pidgey",
+      "Psyduck",
+      "Piplup",
+      "Spritzee"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charizard",
+      "Zubat",
+      "Butterfree",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-shell": {
+    "accept": [
+      "Squirtle",
+      "Blastoise",
+      "Torterra",
+      "Clamperl"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charizard",
+      "Ditto",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-flower": {
+    "accept": [
+      "Venusaur",
+      "Vileplume",
+      "Bellossom",
+      "Comfey"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Machamp",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-tusks": {
+    "accept": [
+      "Mamoswine",
+      "Donphan",
+      "Walrein",
+      "Sealeo"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Gengar",
+      "Eevee",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-mustache": {
+    "accept": [
+      "Alakazam",
+      "Kadabra",
+      "Probopass"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Gengar",
+      "Ditto",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-antennae": {
+    "accept": [
+      "Butterfree",
+      "Dragonite",
+      "Beedrill",
+      "Surskit"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Gengar",
+      "Ditto",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-on-fire": {
+    "accept": [
+      "Charmander",
+      "Charizard",
+      "Ponyta",
+      "Litwick"
+    ],
+    "reject": [
+      "Vulpix",
+      "Squirtle",
+      "Growlithe",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-holds": {
+    "accept": [
+      "Cubone",
+      "Farfetch’d",
+      "Farfetch'd",
+      "Alakazam",
+      "Gurdurr"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Gengar",
+      "Ditto",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-heads": {
+    "accept": [
+      "Dodrio",
+      "Doduo",
+      "Dugtrio",
+      "Girafarig"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Charizard",
+      "Onix",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-one-eye": {
+    "accept": [
+      "Magnemite",
+      "Unown",
+      "Dusclops",
+      "Sigilyph"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Charizard",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-cat": {
+    "accept": [
+      "Meowth",
+      "Persian",
+      "Litten",
+      "Purugly"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Growlithe",
+      "Psyduck",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-dog": {
+    "accept": [
+      "Growlithe",
+      "Arcanine",
+      "Vulpix",
+      "Snubbull"
+    ],
+    "reject": [
+      "Meowth",
+      "Squirtle",
+      "Pikachu",
+      "Psyduck",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-bird": {
+    "accept": [
+      "Pidgey",
+      "Psyduck",
+      "Pidgeot",
+      "Cramorant"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Zubat",
+      "Butterfree",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-fish": {
+    "accept": [
+      "Magikarp",
+      "Goldeen",
+      "Sharpedo",
+      "Veluza"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Growlithe",
+      "Psyduck",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-rodent": {
+    "accept": [
+      "Pikachu",
+      "Rattata",
+      "Raichu",
+      "Togedemaru"
+    ],
+    "reject": [
+      "Magikarp",
+      "Growlithe",
+      "Psyduck",
+      "Machamp",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-monkey": {
+    "accept": [
+      "Mankey",
+      "Primeape",
+      "Chimchar",
+      "Passimian"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Growlithe",
+      "Psyduck",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-bear": {
+    "accept": [
+      "Snorlax",
+      "Teddiursa",
+      "Ursaring",
+      "Stufful"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Growlithe",
+      "Psyduck",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-rabbit": {
+    "accept": [
+      "Scorbunny",
+      "Buneary",
+      "Cinderace",
+      "Diggersby"
+    ],
+    "reject": [
+      "Squirtle",
+      "Growlithe",
+      "Psyduck",
+      "Meowth",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-snake": {
+    "accept": [
+      "Ekans",
+      "Arbok",
+      "Onix",
+      "Silicobra"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Growlithe",
+      "Psyduck",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-turtle": {
+    "accept": [
+      "Squirtle",
+      "Blastoise",
+      "Turtwig",
+      "Carracosta"
+    ],
+    "reject": [
+      "Pikachu",
+      "Growlithe",
+      "Psyduck",
+      "Charizard",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-horse": {
+    "accept": [
+      "Ponyta",
+      "Rapidash",
+      "Mudbray"
+    ],
+    "reject": [
+      "Pikachu",
+      "Growlithe",
+      "Psyduck",
+      "Charizard",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-farm": {
+    "accept": [
+      "Miltank",
+      "Mareep",
+      "Torchic",
+      "Oinkologne"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charizard",
+      "Gengar",
+      "Squirtle",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-dinosaur": {
+    "accept": [
+      "Charizard",
+      "Tyranitar",
+      "Aerodactyl",
+      "Bastiodon"
+    ],
+    "reject": [
+      "Pikachu",
+      "Growlithe",
+      "Psyduck",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-frog": {
+    "accept": [
+      "Greninja",
+      "Froakie",
+      "Bulbasaur",
+      "Bellibolt"
+    ],
+    "reject": [
+      "Pikachu",
+      "Growlithe",
+      "Psyduck",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-food": {
+    "accept": [
+      "Vanillite",
+      "Exeggcute",
+      "Applin",
+      "Slurpuff"
+    ],
+    "reject": [
+      "Pikachu",
+      "Growlithe",
+      "Psyduck",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-object": {
+    "accept": [
+      "Voltorb",
+      "Magnemite",
+      "Klefki",
+      "Trubbish"
+    ],
+    "reject": [
+      "Pikachu",
+      "Growlithe",
+      "Psyduck",
+      "Squirtle",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-red": {
+    "accept": [
+      "Charizard",
+      "Charmeleon",
+      "Magikarp",
+      "Crawdaunt"
+    ],
+    "reject": [
+      "Squirtle",
+      "Bulbasaur",
+      "Psyduck",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-blue": {
+    "accept": [
+      "Squirtle",
+      "Blastoise",
+      "Totodile",
+      "Quagsire"
+    ],
+    "reject": [
+      "Charmander",
+      "Psyduck",
+      "Eevee",
+      "Jigglypuff",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-yellow": {
+    "accept": [
+      "Pikachu",
+      "Psyduck",
+      "Jolteon",
+      "Chingling"
+    ],
+    "reject": [
+      "Squirtle",
+      "Gengar",
+      "Jigglypuff",
+      "Mewtwo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-green": {
+    "accept": [
+      "Bulbasaur",
+      "Caterpie",
+      "Scyther",
+      "Cacnea"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charmander",
+      "Jigglypuff",
+      "Squirtle",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-pink": {
+    "accept": [
+      "Jigglypuff",
+      "Clefairy",
+      "Mew",
+      "Munna"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Bulbasaur",
+      "Charizard",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-purple": {
+    "accept": [
+      "Gengar",
+      "Mewtwo",
+      "Ekans",
+      "Swalot"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Bulbasaur",
+      "Charizard",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-orange": {
+    "accept": [
+      "Charmander",
+      "Charizard",
+      "Dragonite",
+      "Buizel"
+    ],
+    "reject": [
+      "Squirtle",
+      "Bulbasaur",
+      "Gengar",
+      "Jigglypuff",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-brown": {
+    "accept": [
+      "Eevee",
+      "Geodude",
+      "Diglett",
+      "Bibarel"
+    ],
+    "reject": [
+      "Pikachu",
+      "Squirtle",
+      "Jigglypuff",
+      "Gengar",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-white": {
+    "accept": [
+      "Togepi",
+      "Mewtwo",
+      "Seel",
+      "Swanna"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charmander",
+      "Bulbasaur",
+      "Squirtle",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-black": {
+    "accept": [
+      "Umbreon",
+      "Snorlax",
+      "Houndoom",
+      "Murkrow"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charmander",
+      "Bulbasaur",
+      "Jigglypuff",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-color-gray": {
+    "accept": [
+      "Onix",
+      "Machamp",
+      "Geodude",
+      "Klinklang"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charmander",
+      "Bulbasaur",
+      "Jigglypuff",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-tiny": {
+    "accept": [
+      "Eevee",
+      "Caterpie",
+      "Diglett",
+      "Joltik"
+    ],
+    "reject": [
+      "Charizard",
+      "Snorlax",
+      "Machamp",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-giant": {
+    "accept": [
+      "Onix",
+      "Gyarados",
+      "Wailord",
+      "Xurkitree"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charmander",
+      "Eevee",
+      "Squirtle",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-light": {
+    "accept": [
+      "Gastly",
+      "Haunter",
+      "Diglett",
+      "Flabébé"
+    ],
+    "reject": [
+      "Snorlax",
+      "Charizard",
+      "Machamp",
+      "Geodude",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-heavy": {
+    "accept": [
+      "Groudon",
+      "Metagross",
+      "Giratina",
+      "Mudsdale"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charizard",
+      "Machamp",
+      "Onix",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-mega": {
+    "accept": [
+      "Charizard",
+      "Mewtwo",
+      "Blastoise",
+      "Audino"
+    ],
+    "reject": [
+      "Pikachu",
+      "Eevee",
+      "Ditto",
+      "Arcanine",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-trade-evolution": {
+    "accept": [
+      "Gengar",
+      "Machamp",
+      "Alakazam",
+      "Gorebyss"
+    ],
+    "reject": [
+      "Charizard",
+      "Pikachu",
+      "Eevee",
+      "Snorlax",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-no-evolution": {
+    "accept": [
+      "Mewtwo",
+      "Lapras",
+      "Ditto",
+      "Carnivine"
+    ],
+    "reject": [
+      "Charizard",
+      "Pikachu",
+      "Eevee",
+      "Machamp",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-baby": {
+    "accept": [
+      "Pichu",
+      "Togepi",
+      "Munchlax",
+      "Wynaut"
+    ],
+    "reject": [
+      "Charizard",
+      "Pikachu",
+      "Eevee",
+      "Machamp",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-eeveelution": {
+    "accept": [
+      "Vaporeon",
+      "Jolteon",
+      "Flareon",
+      "Umbreon",
+      "Espeon",
+      "Leafeon",
+      "Glaceon",
+      "Sylveon"
+    ],
+    "reject": [
+      "Eevee",
+      "Pikachu",
+      "Charizard",
+      "Meowth",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-fossil": {
+    "accept": [
+      "Aerodactyl",
+      "Kabuto",
+      "Omanyte",
+      "Cradily"
+    ],
+    "reject": [
+      "Charizard",
+      "Pikachu",
+      "Eevee",
+      "Machamp",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-ultra-beast": {
+    "accept": [
+      "Buzzwole",
+      "Nihilego",
+      "Kartana",
+      "Blacephalon"
+    ],
+    "reject": [
+      "Charizard",
+      "Pikachu",
+      "Lunala",
+      "Solgaleo",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-paradox": {
+    "accept": [
+      "Koraidon",
+      "Miraidon",
+      "Great Tusk",
+      "Iron Bundle"
+    ],
+    "reject": [
+      "Charizard",
+      "Pikachu",
+      "Donphan",
+      "Tinkaton",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-normal-move": {
+    "accept": [
+      "Tackle",
+      "Hyper Beam",
+      "Scratch",
+      "Celebrate"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Thunderbolt",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-fighting-move": {
+    "accept": [
+      "Karate Chop",
+      "Brick Break",
+      "Close Combat",
+      "Flying Press"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-flying-move": {
+    "accept": [
+      "Fly",
+      "Wing Attack",
+      "Gust",
+      "Beak Blast"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-poison-move": {
+    "accept": [
+      "Poison Sting",
+      "Toxic",
+      "Sludge Bomb",
+      "Belch",
+      "Purify"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-ground-move": {
+    "accept": [
+      "Earthquake",
+      "Dig",
+      "Sand Attack",
+      "Shore Up"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-rock-move": {
+    "accept": [
+      "Rock Throw",
+      "Rock Slide",
+      "Stone Edge",
+      "Salt Cure"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-bug-move": {
+    "accept": [
+      "String Shot",
+      "X-Scissor",
+      "Bug Bite",
+      "Fell Stinger"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-ghost-move": {
+    "accept": [
+      "Shadow Ball",
+      "Lick",
+      "Night Shade",
+      "Trick-or-Treat",
+      "Trick or Treat"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-steel-move": {
+    "accept": [
+      "Iron Tail",
+      "Metal Claw",
+      "Flash Cannon",
+      "Gigaton Hammer"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-water-move": {
+    "accept": [
+      "Water Gun",
+      "Surf",
+      "Hydro Pump",
+      "Fishious Rend"
+    ],
+    "reject": [
+      "Ember",
+      "Earthquake",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-grass-move": {
+    "accept": [
+      "Vine Whip",
+      "Razor Leaf",
+      "Solar Beam",
+      "Matcha Gotcha"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-electric-move": {
+    "accept": [
+      "Thunderbolt",
+      "Thunder Shock",
+      "Thunder",
+      "Double Shock"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-psychic-move": {
+    "accept": [
+      "Psychic",
+      "Confusion",
+      "Hypnosis",
+      "Kinesis"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-ice-move": {
+    "accept": [
+      "Ice Beam",
+      "Blizzard",
+      "Ice Punch",
+      "Chilly Reception"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-dragon-move": {
+    "accept": [
+      "Dragon Claw",
+      "Dragon Breath",
+      "Dragon Rage",
+      "Order Up"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-dark-move": {
+    "accept": [
+      "Bite",
+      "Crunch",
+      "Dark Pulse",
+      "Topsy-Turvy"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
+  },
+  "pokemon-fairy-move": {
+    "accept": [
+      "Moonblast",
+      "Dazzling Gleam",
+      "Play Rough",
+      "Decorate"
+    ],
+    "reject": [
+      "Ember",
+      "Surf",
+      "Tackle",
+      "Pikachu",
+      "James",
+      "table",
+      "zqxjv"
+    ]
   }
 }

@@ -80,18 +80,24 @@ export const pickSeven = (rand: () => number): Prompt[] => takeDive(shuffle(PLAY
  * so no prompt repeats until nearly every other prompt has had a turn.
  */
 const cycles = new Map<number, Prompt[][]>();
+/** One category's most prompts per cycle (Pokémon has 115): the rest sit out and get their chance in a later cycle. */
+const PER_CATEGORY = 35;
+const capped = (pool: Prompt[]) => {
+  const seen = new Map<string, number>();
+  return pool.filter((p) => GROUP.has(p.category) || (seen.set(p.category, (seen.get(p.category) ?? 0) + 1), seen.get(p.category)! <= PER_CATEGORY));
+};
 export function cycleDives(c: number): Prompt[][] {
   let dives = cycles.get(c);
   if (!dives) {
-    const pool = shuffle(PLAYABLE, seeded(`cycle-${c}`));
+    const pool = capped(shuffle(PLAYABLE, seeded(`cycle-${c}`)));
     const n = Math.floor(pool.length / DIVE_LENGTH);
     // Inside jokes first (James: "we LOVE group prompts"), spread evenly: never two days in a row without one.
     const group = pool.filter((p) => GROUP.has(p.category)).slice(0, n);
-    // Spread each theme evenly through the cycle (the k-th of a theme's n prompts sits near k/n of the way), so the last
+    // Spread each category evenly through the cycle (the k-th of a category's n prompts sits near k/n of the way), so the last
     // dives aren't whatever was left over: with ~100 sports prompts, greedy dealing piled them into the final days.
     const rand = seeded(`spread-${c}`), seen = new Map<string, number>(), size = new Map<string, number>();
-    for (const p of pool) size.set(themeOf(p), (size.get(themeOf(p)) ?? 0) + 1);
-    const at = new Map(pool.map((p) => { const t = themeOf(p), k = seen.get(t) ?? 0; seen.set(t, k + 1); return [p, (k + rand()) / size.get(t)!]; }));
+    for (const p of pool) size.set(p.category, (size.get(p.category) ?? 0) + 1);
+    const at = new Map(pool.map((p) => { const t = p.category, k = seen.get(t) ?? 0; seen.set(t, k + 1); return [p, (k + rand()) / size.get(t)!]; }));
     const rest = pool.filter((p) => !group.includes(p)).sort((a, b) => at.get(a)! - at.get(b)!);
     const g = (d: number) => Math.floor((d * group.length) / n);
     dives = [];
@@ -102,7 +108,7 @@ export function cycleDives(c: number): Prompt[][] {
 }
 export const diveFor = (k: string): Prompt[] => {
   if (DAILY_DIVES[k]) return DAILY_DIVES[k].flatMap((id) => byId.get(id) ?? []);
-  const perCycle = Math.floor(PLAYABLE.length / DIVE_LENGTH);
+  const perCycle = Math.floor(capped(PLAYABLE).length / DIVE_LENGTH);
   const day = Math.round(utc(k) / 864e5);
   return cycleDives(Math.floor(day / perCycle))[day % perCycle];
 };

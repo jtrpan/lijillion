@@ -1,0 +1,79 @@
+{
+ "name": "POKEMON_FIGHTING_MOVES",
+ "source": "PokéAPI database (moves.csv, pokemon_moves.csv): 56 fighting-type moves; familiarity = Pokémon that learn it ÷ generation",
+ "retrieved": "2026-12-17",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 18%, Snipe to 45%, Bar Down after. Score at the cuts: 271 / 77.66666666666667 / 13. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_moves.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv"
+ ],
+ "tiers": {
+  "schooler": [
+   "Low Kick",
+   "Counter",
+   "Rock Smash",
+   "Brick Break",
+   "Seismic Toss",
+   "Reversal",
+   "Focus Punch",
+   "Detect",
+   "Focus Blast"
+  ],
+  "rare": [
+   "Dynamic Punch",
+   "Superpower",
+   "Double Kick",
+   "Bulk Up",
+   "Submission",
+   "Drain Punch",
+   "Close Combat",
+   "Power-Up Punch",
+   "Revenge",
+   "Low Sweep",
+   "Vacuum Wave",
+   "Body Press",
+   "High Jump Kick",
+   "Aura Sphere",
+   "Hammer Arm",
+   "Quick Guard"
+  ],
+  "deep-cut": [
+   "Jump Kick",
+   "Cross Chop",
+   "Mach Punch",
+   "Karate Chop",
+   "Coaching",
+   "Upper Hand",
+   "Wake-Up Slap",
+   "Circle Throw",
+   "Vital Throw",
+   "Final Gambit",
+   "Rolling Kick",
+   "Sky Uppercut",
+   "Sacred Sword",
+   "Force Palm",
+   "Arm Thrust",
+   "Storm Throw",
+   "Triple Kick",
+   "Mat Block",
+   "Axe Kick",
+   "Collision Course",
+   "Flying Press",
+   "Secret Sword",
+   "Octolock",
+   "No Retreat",
+   "Meteor Assault",
+   "Thunderous Kick",
+   "Victory Dance",
+   "Triple Arrows",
+   "All-Out Pummeling",
+   "Max Knuckle",
+   "Combat Torque"
+  ]
+ },
+ "aliases": {
+  "Hi Jump Kick": "High Jump Kick"
+ }
+}

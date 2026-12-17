@@ -1,0 +1,72 @@
+{
+ "name": "POKEMON_DARK_MOVES",
+ "source": "PokéAPI database (moves.csv, pokemon_moves.csv): 51 dark-type moves; familiarity = Pokémon that learn it ÷ generation",
+ "retrieved": "2026-12-17",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 18%, Snipe to 45%, Bar Down after. Score at the cuts: 291.5 / 61.75 / 29.5. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_moves.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv"
+ ],
+ "tiers": {
+  "schooler": [
+   "Thief",
+   "Bite",
+   "Taunt",
+   "Crunch",
+   "Knock Off",
+   "Fling",
+   "Payback",
+   "Torment",
+   "Dark Pulse"
+  ],
+  "rare": [
+   "Nasty Plot",
+   "Snatch",
+   "Pursuit",
+   "Assurance",
+   "Fake Tears",
+   "Feint Attack",
+   "Sucker Punch",
+   "Hone Claws",
+   "Foul Play",
+   "Snarl",
+   "Beat Up",
+   "Night Slash",
+   "Brutal Swing",
+   "Throat Chop"
+  ],
+  "deep-cut": [
+   "Embargo",
+   "Memento",
+   "Lash Out",
+   "Flatter",
+   "Switcheroo",
+   "Quash",
+   "Punishment",
+   "Parting Shot",
+   "Darkest Lariat",
+   "Power Trip",
+   "Comeuppance",
+   "Topsy-Turvy",
+   "Jaw Lock",
+   "Night Daze",
+   "Dark Void",
+   "Ruination",
+   "False Surrender",
+   "Hyperspace Fury",
+   "Baddy Bad",
+   "Obstruct",
+   "Wicked Blow",
+   "Fiery Wrath",
+   "Ceaseless Edge",
+   "Kowtow Cleave",
+   "Black Hole Eclipse",
+   "Malicious Moonsault",
+   "Max Darkness",
+   "Wicked Torque"
+  ]
+ },
+ "aliases": {}
+}

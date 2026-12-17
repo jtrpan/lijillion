@@ -1,0 +1,59 @@
+{
+ "name": "POKEMON_LOOK_SNAKE",
+ "source": "Official artwork (PokéAPI sprites) + Bulbapedia Biology sections: snake: 28 Pokémon; familiarity = Wikidata sitelinks",
+ "retrieved": "2026-12-17",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 17.09 / 15.09 / 7.08. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
+ ],
+ "tiers": {
+  "schooler": [
+   "Gyarados",
+   "Rayquaza",
+   "Arbok"
+  ],
+  "rare": [
+   "Ekans",
+   "Dragonair",
+   "Giratina",
+   "Onix",
+   "Dratini",
+   "Milotic",
+   "Dunsparce"
+  ],
+  "deep-cut": [
+   "Steelix",
+   "Seviper",
+   "Snivy",
+   "Serperior",
+   "Servine",
+   "Zygarde",
+   "Huntail",
+   "Gorebyss",
+   "Silicobra",
+   "Eelektrik",
+   "Eelektross",
+   "Drampa",
+   "Applin",
+   "Sandaconda",
+   "Dudunsparce",
+   "Orthworm",
+   "Dipplin",
+   "Hydrapple"
+  ]
+ },
+ "aliases": {
+  "Mega Gyarados": "Gyarados",
+  "Mega Rayquaza": "Rayquaza",
+  "Mega Steelix": "Steelix",
+  "Mega Zygarde": "Zygarde",
+  "Mega Eelektross": "Eelektross",
+  "Mega Drampa": "Drampa",
+  "Gigantamax Sandaconda": "Sandaconda"
+ }
+}
