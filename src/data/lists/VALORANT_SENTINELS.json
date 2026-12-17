@@ -1,0 +1,21 @@
+{
+ "name": "VALORANT_SENTINELS",
+ "source": "valorant-api.com agents: role = Sentinel",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://valorant-api.com/v1/agents?isPlayableCharacter=true"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Deadlock",
+   "Chamber",
+   "Cypher",
+   "Killjoy",
+   "Vyse",
+   "Veto",
+   "Sage"
+  ]
+ },
+ "aliases": {}
+}

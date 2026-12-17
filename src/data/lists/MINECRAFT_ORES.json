@@ -1,0 +1,25 @@
+{
+ "name": "MINECRAFT_ORES",
+ "source": "minecraft.wiki: Category:Ore",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://minecraft.wiki/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AOre&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Ancient Debris",
+   "Coal Ore",
+   "Copper Ore",
+   "Diamond Ore",
+   "Emerald Ore",
+   "Gold Ore",
+   "Iron Ore",
+   "Lapis Lazuli Ore",
+   "Nether Gold Ore",
+   "Nether Quartz Ore",
+   "Redstone Ore"
+  ]
+ },
+ "aliases": {}
+}

@@ -1,0 +1,28 @@
+{
+ "name": "BO1_ASSAULT_RIFLES",
+ "source": "callofduty.fandom.com: Category:Call of Duty: Black Ops Assault Rifles",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+Assault+Rifles&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "AK-47",
+   "AUG",
+   "Commando",
+   "Enfield",
+   "FAL",
+   "FAMAS",
+   "G11",
+   "Galil",
+   "Gewehr 43",
+   "M1 Carbine",
+   "M1 Garand",
+   "M14",
+   "M16",
+   "STG-44"
+  ]
+ },
+ "aliases": {}
+}

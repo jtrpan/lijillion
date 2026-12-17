@@ -1,0 +1,22 @@
+{
+ "name": "POKEMON_KALOS_LEADERS",
+ "source": "bulbapedia.bulbagarden.net: Gym Leader, Kalos League table",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://bulbapedia.bulbagarden.net/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Gym+Leader"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Viola",
+   "Grant",
+   "Korrina",
+   "Ramos",
+   "Clemont",
+   "Valerie",
+   "Olympia",
+   "Wulfric"
+  ]
+ },
+ "aliases": {}
+}

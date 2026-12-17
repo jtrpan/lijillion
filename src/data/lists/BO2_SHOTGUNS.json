@@ -1,0 +1,20 @@
+{
+ "name": "BO2_SHOTGUNS",
+ "source": "callofduty.fandom.com: Category:Call of Duty: Black Ops II Shotguns",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Shotguns&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "KSG",
+   "M1216",
+   "Olympia",
+   "Remington 870 MCS",
+   "S12",
+   "SPAS-12"
+  ]
+ },
+ "aliases": {}
+}

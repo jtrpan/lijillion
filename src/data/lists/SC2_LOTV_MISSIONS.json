@@ -1,0 +1,40 @@
+{
+ "name": "SC2_LOTV_MISSIONS",
+ "source": "starcraft.fandom.com: Category:Legacy of the Void missions",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://starcraft.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ALegacy+of+the+Void+missions&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Amon's Fall",
+   "Amon's Reach",
+   "Brothers in Arms",
+   "Dark Whispers",
+   "Evil Awoken",
+   "For Aiur!",
+   "Forbidden Weapon",
+   "Ghosts in the Fog",
+   "Harbinger of Oblivion",
+   "Into the Void",
+   "Last Stand",
+   "Purification",
+   "Rak'Shir",
+   "Salvation",
+   "Sky Shield",
+   "Steps of the Rite",
+   "Templar's Charge",
+   "Templar's Return",
+   "Temple of Unification",
+   "The Essence of Eternity",
+   "The Growing Shadow",
+   "The Host",
+   "The Infinite Cycle",
+   "The Spear of Adun",
+   "Unsealing the Past",
+   "Whispers of Oblivion"
+  ]
+ },
+ "aliases": {}
+}

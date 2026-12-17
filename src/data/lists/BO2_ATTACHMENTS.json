@@ -1,0 +1,42 @@
+{
+ "name": "BO2_ATTACHMENTS",
+ "source": "callofduty.fandom.com: Category:Call of Duty: Black Ops II Attachments",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Attachments&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "ACOG Scope",
+   "Adjustable Stock",
+   "Ballistics CPU",
+   "Dual Band Scope",
+   "Dual Wield",
+   "Extended Mags",
+   "Fast Mag",
+   "FMJ",
+   "GP-25",
+   "Grenade Launcher",
+   "Grip",
+   "Holographic Sight",
+   "Hybrid Optic",
+   "Iron Sight",
+   "Laser Sight",
+   "Long Barrel",
+   "M203",
+   "M320",
+   "Millimeter Scanner",
+   "Quickdraw Handle",
+   "Rapid Fire",
+   "Reflex Sight",
+   "Select Fire",
+   "Silencer",
+   "Tactical Knife",
+   "Target Finder",
+   "Tri Bolt",
+   "Variable Zoom"
+  ]
+ },
+ "aliases": {}
+}

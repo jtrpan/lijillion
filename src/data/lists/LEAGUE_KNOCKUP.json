@@ -1,6 +1,6 @@
 {
  "name": "LEAGUE_KNOCKUP",
- "source": "League of Legends Wiki: Category:Knockup champion + Category:Knockback champion",
+ "source": "League of Legends Wiki: Category:Knockup champion + Category:Knockback champion + scripts/sources/league-looks.json",
  "retrieved": "2026-12-17",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
@@ -18,11 +18,12 @@
    "Lee Sin",
    "Xin Zhao",
    "Azir",
+   "Orianna",
    "Sejuani",
-   "Alistar",
-   "Wukong"
+   "Alistar"
   ],
   "rare": [
+   "Wukong",
    "Gnar",
    "Braum",
    "K'Sante",
@@ -40,26 +41,31 @@
    "Taliyah",
    "Maokai",
    "Sion",
-   "Camille",
-   "Galio"
+   "Camille"
   ],
   "deep-cut": [
+   "Galio",
    "Lulu",
    "Trundle",
    "Kalista",
    "Graves",
    "Poppy",
+   "Tahm Kench",
+   "Neeko",
    "Yone",
    "Renata Glasc",
    "Nami",
    "Hecarim",
+   "Skarner",
    "Ziggs",
    "Rek'Sai",
    "Malphite",
    "Milio",
    "Yasuo",
+   "Draven",
    "Vayne",
    "Blitzcrank",
+   "Urgot",
    "Qiyana",
    "Ivern",
    "Samira",
@@ -79,15 +85,9 @@
    "Nunu & Willump",
    "Quinn",
    "Fizz",
-   "Rammus",
-   "Briar",
-   "Orianna",
    "Singed",
-   "Draven",
-   "Urgot",
-   "Tahm Kench",
-   "Neeko",
-   "Skarner"
+   "Rammus",
+   "Briar"
   ]
  },
  "aliases": {
@@ -103,6 +103,9 @@
   "Trist": "Tristana",
   "Xin": "Xin Zhao",
   "Lee": "Lee Sin",
+  "Tahm": "Tahm Kench",
+  "TK": "Tahm Kench",
+  "Ori": "Orianna",
   "Hec": "Hecarim",
   "Monkey King": "Wukong",
   "Nunu": "Nunu & Willump",

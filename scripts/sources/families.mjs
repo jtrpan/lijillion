@@ -32,7 +32,6 @@ const plus = (make, tag) => async () => {
   const r = await make(), names = new Set([...Object.values(r.tiers).flat(), ...LOOKS[tag]].map(key));
   return { ...(await champs("", (c) => names.has(key(c.name)))()), source: `${r.source} + scripts/sources/league-looks.json` };
 };
-};
 /** The species line of every champion's lore page on the League wiki. */
 const species = (what, keep) => async () => {
   const names = (await get("https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json")).champions.map((c) => c.name.replace(/’/g, "'")).filter((n) => n !== "Norra"), yes = new Set();
@@ -58,7 +57,7 @@ const stat = (label, re) => async () => {
 // Valorant agents by role, from the game files.
 const agents = (role) => async () => list(`valorant-api.com agents: role = ${role}`,
   (await get("https://valorant-api.com/v1/agents?isPlayableCharacter=true")).data.filter((a) => a.role.displayName === role).map((a) => a.displayName));
-const guns = (...c) => cats(COD, c);
+const guns = (...c) => cats(COD, c, { fix: (n) => n.replace(/\/Black Ops.*/, "") });
 const apex = (cat, k, re) => async () => {
   const pages = (await category(cat, APEX)).filter((p) => !/\//.test(p.title));
   const out = [];
@@ -115,7 +114,7 @@ const monsters = (srdType, ...frCats) => async () => {
 const leaders = (league) => async () => {
   const w = await wikitext("Gym Leader", BULBA), at = w.indexOf(`===${league} League===`), rest = w.slice(at + 10);
   const part = rest.slice(0, rest.search(/\n===?[^=]/));
-  const names = [...part.matchAll(/ldr\d?=([^|}\n]+)/g)].flatMap((m) => m[1].replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/<[^>]*>/g, "").split(/\s*\/\s*/)).map((n) => noParen(n.trim())).filter(Boolean);
+  const names = [...part.matchAll(/ldr\d?=([^|}\n]+)/g), ...part.matchAll(/\[\[File:VS(\w+)\.png\]\]<br>/g)].flatMap((m) => m[1].replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/<[^>]*>/g, "").split(/\s*\/\s*/)).map((n) => noParen(n.trim())).filter(Boolean);
   return list(`bulbapedia.bulbagarden.net: Gym Leader, ${league} League table`, names);
 };
 const POKEWIKI = "https://pokemon.fandom.com";
@@ -234,16 +233,15 @@ export default {
   SC_PROTOSS_BUILDINGS: buildings("Protoss"),
   SC_ZERG_BUILDINGS: buildings("Zerg"),
   SC2_COMMANDERS: cats(SC, ["Co-op Commanders"]),
-  MINECRAFT_HOSTILE_MOBS: cats(MC, ["Hostile mobs"], { more: ["Neutral mobs"] }),
-  MINECRAFT_FRIENDLY_MOBS: cats(MC, ["Passive mobs", "Neutral mobs"], { drop: /^(Camera|Agent|NPC)$/ }),
-  MINECRAFT_UNDEAD_MOBS: cats(MC, ["Undead mobs"], { drop: /^Undead$/ }),
-  MINECRAFT_WATER_MOBS: cats(MC, ["Aquatic mobs"], { drop: /^(Aquatic|Fish)$/ }),
-  MINECRAFT_STRUCTURES: cats(MC, ["Generated structures"], { drop: /^(Structure|Jigsaw structure)$/ }),
-  MINECRAFT_ORES: cats(MC, ["Ore"], { drop: /^Ore$|^Ore[ /]|^Block of|^Resin/ }),
-  MINECRAFT_EFFECTS: cats(MC, ["Effects"], { drop: /^(Effect|Potion|Big|Small|Sharing)$/ }),
-  MINECRAFT_POTIONS: cats(MC, ["Potions"], { drop: /^Potion$/ }),
-  MINECRAFT_VILLAGER_JOBS: cats(MC, ["Villager professions"]),
-  MINECRAFT_TOOLS: cats(MC, ["Tools", "Weapons"], { drop: /^Tool$/ }),
+  MINECRAFT_HOSTILE_MOBS: cats(MC, ["Hostile mobs"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost/, more: ["Neutral mobs"] }),
+  MINECRAFT_FRIENDLY_MOBS: cats(MC, ["Passive mobs", "Neutral mobs"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost|^(Camera|Agent|NPC)$/ }),
+  MINECRAFT_UNDEAD_MOBS: cats(MC, ["Undead mobs"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost|^Undead$/ }),
+  MINECRAFT_WATER_MOBS: cats(MC, ["Aquatic mobs"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost|^(Aquatic|Fish)$/ }),
+  MINECRAFT_STRUCTURES: cats(MC, ["Generated structures"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost|^(Structure|Jigsaw structure)$/ }),
+  MINECRAFT_ORES: cats(MC, ["Ore"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost|^Ore$|^Ore[ /]|^Block of|^Resin/ }),
+  MINECRAFT_EFFECTS: cats(MC, ["Effects"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost|^(Effect|Potion|Big|Small|Sharing)$/ }),
+  MINECRAFT_POTIONS: cats(MC, ["Potions"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost|^Potion$/, aliases: (l) => Object.fromEntries(l.map((n) => [n.replace(/^Potion of (the )?/, ""), n]).filter(([a, n]) => a !== n).flatMap(([a, n]) => [[a, n], [`${a} Potion`, n]])) }),
+  MINECRAFT_VILLAGER_JOBS: cats(MC, ["Villager professions"], { drop: /Potat|Poton|Portatol|Toxifin|Redstone Bug|Caring|Shazboots|slippery|Sticky|Pink Wither|Traitor|Lunar Base|Colosseum|Hash Well|Obsidian Wall|Elder Guardian Ghost|Sulfur Cube Ghost/ }),
   ...Object.fromEntries(["Abjuration", "Conjuration", "Divination", "Enchantment", "Evocation", "Illusion", "Necromancy", "Transmutation"].map((s) => [`DND_${s.toUpperCase()}_SPELLS`, school(s)])),
   ...Object.fromEntries(["bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard", "artificer"].map((c) => [`DND_${c.toUpperCase()}_SPELLS`, classSpells(c)])),
   DND_COLD_SPELLS: damage("cold", "Cold spells"),
@@ -259,7 +257,7 @@ export default {
   DND_FIENDS: monsters("fiend", "Fiends", "Demons", "Devils"),
   DND_GIANTS: monsters("giant", "Giants"),
   ...Object.fromEntries(Object.entries({ KANTO: "Indigo", JOHTO: "Johto", HOENN: "Hoenn", SINNOH: "Sinnoh", UNOVA: "Unova", KALOS: "Kalos", GALAR: "Galar", PALDEA: "Paldea" }).map(([r, l]) => [`POKEMON_${r}_LEADERS`, leaders(l)])),
-  POKEMON_ELITE_FOUR: cats(POKEWIKI, ["Elite Fours"], { drop: /^Elite Four$/ }),
+  POKEMON_ELITE_FOUR: cats(POKEWIKI, ["Elite Fours"], { drop: /^(Elite Four|Geeta|Hapu)$/ }),
   POKEMON_CHAMPIONS: cats(POKEWIKI, ["Pokémon Champions"], { drop: /^Pokémon Champion$/ }),
   SMASH_MARIO: smash("from Mario, Donkey Kong, Yoshi and Wario games", inSeries("Mario", "Donkey Kong", "Yoshi", "Wario")),
   SMASH_POKEMON: smash("from Pokémon", inSeries("Pokémon")),

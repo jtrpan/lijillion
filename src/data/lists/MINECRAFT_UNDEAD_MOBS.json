@@ -1,0 +1,32 @@
+{
+ "name": "MINECRAFT_UNDEAD_MOBS",
+ "source": "minecraft.wiki: Category:Undead mobs",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://minecraft.wiki/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AUndead+mobs&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Bogged",
+   "Camel Husk",
+   "Drowned",
+   "Frostbite",
+   "Husk",
+   "Parched",
+   "Phantom",
+   "Skeleton",
+   "Skeleton Horse",
+   "Stray",
+   "Wither",
+   "Wither Skeleton",
+   "Zoglin",
+   "Zombie",
+   "Zombie Horse",
+   "Zombie Nautilus",
+   "Zombie Villager",
+   "Zombified Piglin"
+  ]
+ },
+ "aliases": {}
+}

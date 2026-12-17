@@ -1,0 +1,44 @@
+{
+ "name": "SMASH_MELEE",
+ "source": "ssbwiki.com: playable fighters in Super Smash Bros. Melee",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.ssbwiki.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACharacters+%28SSBU%29&cmlimit=500&cmnamespace=0",
+  "https://www.ssbwiki.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACharacters+%28SSB4%29&cmlimit=500&cmnamespace=0",
+  "https://www.ssbwiki.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACharacters+%28SSBB%29&cmlimit=500&cmnamespace=0",
+  "https://www.ssbwiki.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACharacters+%28SSBM%29&cmlimit=500&cmnamespace=0",
+  "https://www.ssbwiki.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACharacters+%28SSB%29&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Bowser",
+   "Captain Falcon",
+   "Donkey Kong",
+   "Dr. Mario",
+   "Falco",
+   "Fox",
+   "Ganondorf",
+   "Ice Climbers",
+   "Jigglypuff",
+   "Kirby",
+   "Link",
+   "Luigi",
+   "Mario",
+   "Marth",
+   "Mewtwo",
+   "Mr. Game & Watch",
+   "Ness",
+   "Peach",
+   "Pichu",
+   "Pikachu",
+   "Roy",
+   "Samus",
+   "Sheik",
+   "Yoshi",
+   "Young Link",
+   "Zelda"
+  ]
+ },
+ "aliases": {}
+}

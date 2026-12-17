@@ -1,0 +1,37 @@
+{
+ "name": "SC_PROTOSS_BUILDINGS",
+ "source": "starcraft.fandom.com: Category:StarCraft II Protoss buildings + Category:StarCraft Protoss buildings",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://starcraft.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AStarCraft+II+Protoss+buildings&cmlimit=500&cmnamespace=0",
+  "https://starcraft.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AStarCraft+Protoss+buildings&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Dark shrine",
+   "Robotics bay",
+   "Stasis ward",
+   "Tesseract cannon",
+   "Twilight council",
+   "Warp gate",
+   "Arbiter tribunal",
+   "Assimilator",
+   "Citadel of Adun",
+   "Cybernetics core",
+   "Fleet beacon",
+   "Forge",
+   "Gateway",
+   "Nexus",
+   "Observatory",
+   "Photon cannon",
+   "Pylon",
+   "Robotics facility",
+   "Robotics support bay",
+   "Shield battery",
+   "Stargate",
+   "Templar archives"
+  ]
+ },
+ "aliases": {}
+}

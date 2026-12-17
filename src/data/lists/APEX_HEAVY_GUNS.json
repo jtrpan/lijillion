@@ -1,0 +1,41 @@
+{
+ "name": "APEX_HEAVY_GUNS",
+ "source": "apexlegends.fandom.com: Category:Weapons, infobox ammoType",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AWeapons&cmlimit=500&cmnamespace=0",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Weapon",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=30-30+Repeater",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=30-30+Repeater+%28Mobile%29",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Alternator+SMG",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Alternator+SMG+%28Mobile%29",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Bocek+Compound+Bow",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=C.A.R.+SMG",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Charge+Rifle",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Charge+Rifle+%28Mobile%29",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Devotion+LMG",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Devotion+LMG+%28Mobile%29",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=EVA-8+Auto",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=EVA-8+Auto+%28Mobile%29",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Fully+Kitted+Weapon",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=G7+Scout",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=G7+Scout+%28Mobile%29",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Grenade",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=HAVOC+Rifle",
+  "https://apexlegends.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=HAVOC+Rifle+%28Mobile%29"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "30-30 Repeater",
+   "C.A.R. SMG",
+   "Hemlok Burst AR",
+   "M600 Spitfire",
+   "Prowler Burst PDW",
+   "Rampage LMG",
+   "VK-47 Flatline",
+   "Wingman"
+  ]
+ },
+ "aliases": {}
+}

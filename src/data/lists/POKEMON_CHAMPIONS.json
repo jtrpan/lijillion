@@ -1,0 +1,35 @@
+{
+ "name": "POKEMON_CHAMPIONS",
+ "source": "pokemon.fandom.com: Category:Pokémon Champions",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://pokemon.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3APok%C3%A9mon+Champions&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Alder",
+   "Cynthia",
+   "Diantha",
+   "Drake",
+   "Elio",
+   "Geeta",
+   "Iris",
+   "Ash Ketchum",
+   "Lance",
+   "Leon",
+   "Moon",
+   "Mustard",
+   "Nemona",
+   "Blue",
+   "Peony",
+   "Red",
+   "Selene",
+   "Steven Stone",
+   "Sun",
+   "Trace",
+   "Wallace"
+  ]
+ },
+ "aliases": {}
+}

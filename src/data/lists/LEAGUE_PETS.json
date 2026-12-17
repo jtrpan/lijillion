@@ -1,6 +1,6 @@
 {
  "name": "LEAGUE_PETS",
- "source": "League of Legends Wiki: Category:Pet champion",
+ "source": "League of Legends Wiki: Category:Pet champion + scripts/sources/league-looks.json",
  "retrieved": "2026-12-17",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
@@ -12,54 +12,60 @@
  "tiers": {
   "schooler": [
    "Aphelios",
+   "Azir",
    "Orianna",
-   "Maokai",
-   "Lulu",
-   "LeBlanc"
+   "Sejuani",
+   "Wukong"
   ],
   "rare": [
+   "Ornn",
+   "Viego",
+   "Sylas",
+   "Maokai",
+   "Lulu",
+   "LeBlanc",
    "Kalista",
+   "Neeko"
+  ],
+  "deep-cut": [
    "Gangplank",
    "Bard",
+   "Yuumi",
    "Annie",
    "Kindred",
    "Elise",
+   "Mordekaiser",
    "Naafiri",
-   "Yorick"
-  ],
-  "deep-cut": [
+   "Yorick",
    "Ivern",
    "Zyra",
    "Zac",
+   "Zed",
    "Heimerdinger",
+   "Kled",
    "Bel'Veth",
+   "Fiddlesticks",
+   "Nunu & Willump",
    "Malzahar",
    "Illaoi",
-   "Shaco",
-   "Azir",
    "Quinn",
-   "Wukong",
-   "Neeko",
-   "Zed",
-   "Nunu & Willump",
-   "Teemo",
-   "Sejuani",
-   "Yuumi",
-   "Fiddlesticks",
-   "Viego",
-   "Sylas",
-   "Ornn",
-   "Mordekaiser",
-   "Kled"
+   "Shaco",
+   "Teemo"
   ]
  },
  "aliases": {
+  "Sej": "Sejuani",
+  "Mord": "Mordekaiser",
   "GP": "Gangplank",
   "Heimer": "Heimerdinger",
   "Donger": "Heimerdinger",
+  "Fiddle": "Fiddlesticks",
   "Aph": "Aphelios",
   "Ori": "Orianna",
+  "Monkey King": "Wukong",
+  "Nunu": "Nunu & Willump",
   "Mao": "Maokai",
+  "Willump": "Nunu & Willump",
   "Malz": "Malzahar"
  }
 }

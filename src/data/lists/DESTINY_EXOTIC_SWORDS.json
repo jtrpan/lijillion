@@ -1,0 +1,26 @@
+{
+ "name": "DESTINY_EXOTIC_SWORDS",
+ "source": "destinypedia.com: pages in Category:Exotic weapons and Category:Swords",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASwords&cmlimit=500&cmnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+weapons&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Black Talon",
+   "Bolt-Caster",
+   "Dark-Drinker",
+   "Ergo Sum",
+   "Heartshadow",
+   "Praxic Blade",
+   "Raze-Lighter",
+   "The Lament",
+   "The Young Wolf's Howl",
+   "Wolfsbane",
+   "Worldline Zero"
+  ]
+ },
+ "aliases": {}
+}

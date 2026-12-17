@@ -1,6 +1,6 @@
 {
  "name": "LEAGUE_PULL",
- "source": "League of Legends Wiki: Category:Pull champion",
+ "source": "League of Legends Wiki: Category:Pull champion + scripts/sources/league-looks.json",
  "retrieved": "2026-12-17",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
@@ -24,10 +24,12 @@
    "Sett",
    "Yone",
    "Renata Glasc",
-   "Hwei",
-   "Mordekaiser"
+   "Ambessa",
+   "Skarner"
   ],
   "deep-cut": [
+   "Hwei",
+   "Mordekaiser",
    "Diana",
    "Blitzcrank",
    "Pyke",
@@ -38,11 +40,9 @@
    "Kled",
    "Zaahen",
    "Nunu & Willump",
+   "Illaoi",
    "Nilah",
-   "Singed",
-   "Skarner",
-   "Ambessa",
-   "Illaoi"
+   "Singed"
   ]
  },
  "aliases": {

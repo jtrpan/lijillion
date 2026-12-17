@@ -1,6 +1,6 @@
 {
  "name": "LEAGUE_STUN",
- "source": "League of Legends Wiki: Category:Stun champion",
+ "source": "League of Legends Wiki: Category:Stun champion + scripts/sources/league-looks.json",
  "retrieved": "2026-12-17",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
@@ -46,6 +46,7 @@
    "Renata Glasc",
    "Seraphine",
    "Ambessa",
+   "Nami",
    "Bard",
    "Hecarim",
    "Skarner",
@@ -82,8 +83,7 @@
    "Riven",
    "Vel'Koz",
    "Nunu & Willump",
-   "Rammus",
-   "Nami"
+   "Rammus"
   ]
  },
  "aliases": {
