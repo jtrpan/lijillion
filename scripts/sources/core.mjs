@@ -92,7 +92,8 @@ export default {
     }
     // People say "Sicilian", "Najdorf", "Fried Liver": the name without its last word, when that's unique and not a common word
     // (common ones like French, Dragon, London are hand aliases on chess-opening).
-    const short = (n) => [n.replace(/ (Defense|Opening|Game|Gambit|Attack|Variation|System|Countergambit|Counterattack)$/, "")].filter((x) => x !== n && !isCommonWord(x));
+    const short = (n) => [n.replace(/ (Defense|Opening|Game|Gambit|Attack|Variation|System|Countergambit|Counterattack)$/, "")]
+      .filter((x) => x !== n && !isCommonWord(x) && !/^\d+$/.test(x));
     const all = withAliases([...names].map((name) => ({ name })), short);
     return ["Lichess chess-openings database (github.com/lichess-org/chess-openings), every family and named variation", { ...flat("deep-cut", [...names]), aliases: aliasMap(all) }];
   },

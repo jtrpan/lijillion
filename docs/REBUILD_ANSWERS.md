@@ -249,83 +249,83 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `video-game` (LIST VIDEO_GAMES, 225,640 answers): Name a video game
 - [ ] `cod-game` (HAND, 28 answers): Name a Call of Duty game
 - [ ] `zelda-game` (HAND, 28 answers): Name a Legend of Zelda game
-- [ ] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
-- [ ] `minecraft-mob` (LIST MINECRAFT_MOBS, 137 answers): Name a Minecraft mob
-- [ ] `halo-game` (HAND, 17 answers): Name a Halo game
-- [ ] `assassins-creed-game` (HAND, 25 answers): Name an Assassin's Creed game
-- [ ] `elder-scrolls-game` (HAND, 13 answers): Name an Elder Scrolls game
-- [ ] `chess-opening` (LIST CHESS_OPENINGS, 2133 answers): Name a chess opening
+- [x] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
+- [x] `minecraft-mob` (LIST MINECRAFT_MOBS, 138 answers): Name a Minecraft mob
+- [x] `halo-game` (LIST HALO_GAMES, 21 answers): Name a released Halo video game
+- [x] `assassins-creed-game` (LIST ASSASSINS_CREED_GAMES, 34 answers): Name an Assassin's Creed video game
+- [x] `elder-scrolls-game` (LIST ELDER_SCROLLS_GAMES, 22 answers): Name an Elder Scrolls video game
+- [x] `chess-opening` (LIST CHESS_OPENINGS, 2137 answers): Name a chess opening
 - [ ] `game-rank` (HAND, 28 answers): Name a ranked tier in a game the boys play
 
 ### Halo Reach
-- [ ] `reach-weapon` (HAND, 28 answers): Name a Halo Reach weapon
-- [ ] `reach-map` (HAND, 35 answers): Name a Halo Reach map
-- [ ] `reach-vehicle` (HAND, 18 answers): Name a vehicle you can drive in Halo Reach
+- [x] `reach-weapon` (LIST REACH_WEAPONS, 46 answers): Name a Halo Reach weapon
+- [x] `reach-map` (LIST REACH_MAPS, 35 answers): Name a Halo Reach map
+- [x] `reach-vehicle` (LIST REACH_VEHICLES, 30 answers): Name a vehicle you can drive in Halo Reach
 
 ### Mario Kart
-- [ ] `mkwii-track` (HAND, 32 answers): Name a Mario Kart Wii track
-- [ ] `mk-item` (HAND, 54 answers): Name a Mario Kart item
-- [ ] `mk8-driver` (HAND, 49 answers): Name a Mario Kart 8 Deluxe driver
-- [ ] `mk-cup` (HAND, 27 answers): Name a Mario Kart cup
+- [x] `mkwii-track` (LIST MKWII_TRACKS, 32 answers): Name a Mario Kart Wii track
+- [x] `mk-item` (LIST MK_ITEMS, 54 answers): Name a Mario Kart item
+- [x] `mk8-driver` (LIST MK8D_DRIVERS, 50 answers): Name a Mario Kart 8 Deluxe driver
+- [x] `mk-cup` (LIST MK_CUPS, 27 answers): Name a Mario Kart cup
 
 ### Myths
-- [ ] `greek-god` (LIST GREEK_GODS, 331 answers): Name a Greek god or goddess
-- [ ] `norse-god` (LIST NORSE_GODS, 61 answers): Name a Norse god or goddess
+- [x] `greek-god` (LIST GREEK_GODS, 915 answers): Name a Greek god or goddess
+- [x] `norse-god` (LIST NORSE_GODS, 76 answers): Name a Norse god or goddess
 
 ### PlateUp!
-- [ ] `plateup-dish` (HAND, 14 answers): Name a main dish in PlateUp!
+- [x] `plateup-dish` (HAND, 15 answers): Name a main dish in PlateUp!
 
 ### Pokémon
-- [ ] `pokemon-type` (HAND, 21 answers): Name a Pokémon type
+- [x] `pokemon-type` (HAND, 21 answers): Name a Pokémon type
 - [ ] `pokemon-starter` (HAND, 31 answers): Name a starter Pokémon
-- [ ] `pokemon-legendary` (LIST POKEMON_LEGENDARY, 94 answers): Name a Legendary Pokémon
-- [ ] `ash-kanto-pokemon` (HAND, 14 answers): Name a Pokémon Ash owned in Kanto
+- [x] `pokemon-legendary` (LIST POKEMON_LEGENDARY, 94 answers): Name a Legendary Pokémon
+- [x] `ash-kanto-pokemon` (HAND, 14 answers): Name a Pokémon Ash owned in Kanto
 - [ ] `pokemon-region` (HAND, 34 answers): Name a Pokémon region
-- [ ] `pokemon-any` (LIST POKEMON, 1024 answers): Name a Pokémon
-- [ ] `pokemon-gen1` (LIST POKEMON_GEN1, 150 answers): Name one of the first 151 Pokémon
-- [ ] `pokemon-fire` (LIST POKEMON_FIRE, 87 answers): Name a Fire-type Pokémon
-- [ ] `pokemon-water` (LIST POKEMON_WATER, 159 answers): Name a Water-type Pokémon
-- [ ] `pokemon-grass` (LIST POKEMON_GRASS, 130 answers): Name a Grass-type Pokémon
-- [ ] `pokemon-electric` (LIST POKEMON_ELECTRIC, 73 answers): Name an Electric-type Pokémon
-- [ ] `pokemon-psychic` (LIST POKEMON_PSYCHIC, 109 answers): Name a Psychic-type Pokémon
-- [ ] `pokemon-ghost` (LIST POKEMON_GHOST, 74 answers): Name a Ghost-type Pokémon
-- [ ] `pokemon-dragon` (LIST POKEMON_DRAGON, 75 answers): Name a Dragon-type Pokémon
-- [ ] `pokemon-bug` (LIST POKEMON_BUG, 92 answers): Name a Bug-type Pokémon
-- [ ] `pokemon-fairy` (LIST POKEMON_FAIRY, 70 answers): Name a Fairy-type Pokémon
-- [ ] `pokemon-steel` (LIST POKEMON_STEEL, 79 answers): Name a Steel-type Pokémon
-- [ ] `pokemon-ice` (LIST POKEMON_ICE, 58 answers): Name an Ice-type Pokémon
-- [ ] `pokemon-rock` (LIST POKEMON_ROCK, 78 answers): Name a Rock-type Pokémon
-- [ ] `pokemon-ground` (LIST POKEMON_GROUND, 77 answers): Name a Ground-type Pokémon
-- [ ] `pokemon-fighting` (LIST POKEMON_FIGHTING, 84 answers): Name a Fighting-type Pokémon
-- [ ] `pokemon-poison` (LIST POKEMON_POISON, 86 answers): Name a Poison-type Pokémon
-- [ ] `pokemon-dark` (LIST POKEMON_DARK, 82 answers): Name a Dark-type Pokémon
-- [ ] `pokemon-normal` (LIST POKEMON_NORMAL, 133 answers): Name a Normal-type Pokémon
-- [ ] `pokemon-flying` (LIST POKEMON_FLYING, 113 answers): Name a Flying-type Pokémon
-- [ ] `pokemon-gen2` (LIST POKEMON_GEN2, 100 answers): Name a Gen 2 Pokémon
-- [ ] `pokemon-gen3` (LIST POKEMON_GEN3, 135 answers): Name a Gen 3 Pokémon
-- [ ] `pokemon-gen4` (LIST POKEMON_GEN4, 107 answers): Name a Gen 4 Pokémon
-- [ ] `pokemon-move` (LIST POKEMON_MOVES, 902 answers): Name a Pokémon move
-- [ ] `pokemon-ability` (LIST POKEMON_ABILITIES, 314 answers): Name a Pokémon ability
-- [ ] `poke-ball` (LIST POKE_BALLS, 37 answers): Name a type of Poké Ball
+- [x] `pokemon-any` (LIST POKEMON, 1024 answers): Name a Pokémon
+- [x] `pokemon-gen1` (LIST POKEMON_GEN1, 150 answers): Name one of the first 151 Pokémon
+- [x] `pokemon-fire` (LIST POKEMON_FIRE, 87 answers): Name a Fire-type Pokémon
+- [x] `pokemon-water` (LIST POKEMON_WATER, 159 answers): Name a Water-type Pokémon
+- [x] `pokemon-grass` (LIST POKEMON_GRASS, 130 answers): Name a Grass-type Pokémon
+- [x] `pokemon-electric` (LIST POKEMON_ELECTRIC, 73 answers): Name an Electric-type Pokémon
+- [x] `pokemon-psychic` (LIST POKEMON_PSYCHIC, 109 answers): Name a Psychic-type Pokémon
+- [x] `pokemon-ghost` (LIST POKEMON_GHOST, 74 answers): Name a Ghost-type Pokémon
+- [x] `pokemon-dragon` (LIST POKEMON_DRAGON, 76 answers): Name a Dragon-type Pokémon
+- [x] `pokemon-bug` (LIST POKEMON_BUG, 92 answers): Name a Bug-type Pokémon
+- [x] `pokemon-fairy` (LIST POKEMON_FAIRY, 70 answers): Name a Fairy-type Pokémon
+- [x] `pokemon-steel` (LIST POKEMON_STEEL, 79 answers): Name a Steel-type Pokémon
+- [x] `pokemon-ice` (LIST POKEMON_ICE, 58 answers): Name an Ice-type Pokémon
+- [x] `pokemon-rock` (LIST POKEMON_ROCK, 78 answers): Name a Rock-type Pokémon
+- [x] `pokemon-ground` (LIST POKEMON_GROUND, 77 answers): Name a Ground-type Pokémon
+- [x] `pokemon-fighting` (LIST POKEMON_FIGHTING, 84 answers): Name a Fighting-type Pokémon
+- [x] `pokemon-poison` (LIST POKEMON_POISON, 86 answers): Name a Poison-type Pokémon
+- [x] `pokemon-dark` (LIST POKEMON_DARK, 82 answers): Name a Dark-type Pokémon
+- [x] `pokemon-normal` (LIST POKEMON_NORMAL, 133 answers): Name a Normal-type Pokémon
+- [x] `pokemon-flying` (LIST POKEMON_FLYING, 113 answers): Name a Flying-type Pokémon
+- [x] `pokemon-gen2` (LIST POKEMON_GEN2, 100 answers): Name a Gen 2 Pokémon
+- [x] `pokemon-gen3` (LIST POKEMON_GEN3, 135 answers): Name a Gen 3 Pokémon
+- [x] `pokemon-gen4` (LIST POKEMON_GEN4, 107 answers): Name a Gen 4 Pokémon
+- [x] `pokemon-move` (LIST POKEMON_MOVES, 902 answers): Name a Pokémon move
+- [x] `pokemon-ability` (LIST POKEMON_ABILITIES, 314 answers): Name a Pokémon ability
+- [x] `poke-ball` (LIST POKE_BALLS, 37 answers): Name a type of Poké Ball
 - [ ] `pokemon-professor` (HAND, 58 answers): Name a Pokémon professor
-- [ ] `pokemon-gen5` (LIST POKEMON_GEN5, 156 answers): Name a Gen 5 Pokémon
-- [ ] `pokemon-gen6` (LIST POKEMON_GEN6, 72 answers): Name a Gen 6 Pokémon
-- [ ] `pokemon-gen7` (LIST POKEMON_GEN7, 88 answers): Name a Gen 7 Pokémon
-- [ ] `pokemon-gen8` (LIST POKEMON_GEN8, 96 answers): Name a Gen 8 Pokémon
-- [ ] `pokemon-gen9` (LIST POKEMON_GEN9, 120 answers): Name a Gen 9 Pokémon
-- [ ] `pokemon-game` (HAND, 39 answers): Name a main-series Pokémon game
+- [x] `pokemon-gen5` (LIST POKEMON_GEN5, 156 answers): Name a Gen 5 Pokémon
+- [x] `pokemon-gen6` (LIST POKEMON_GEN6, 72 answers): Name a Gen 6 Pokémon
+- [x] `pokemon-gen7` (LIST POKEMON_GEN7, 88 answers): Name a Gen 7 Pokémon
+- [x] `pokemon-gen8` (LIST POKEMON_GEN8, 96 answers): Name a Gen 8 Pokémon
+- [x] `pokemon-gen9` (LIST POKEMON_GEN9, 120 answers): Name a Gen 9 Pokémon
+- [x] `pokemon-game` (HAND, 41 answers): Name a main-series Pokémon game
 
 ### Rainbow Six Siege
-- [ ] `siege-map` (HAND, 31 answers): Name a Rainbow Six Siege map
-- [ ] `siege-operator` (LIST SIEGE_OPERATORS, 79 answers): Name a Rainbow Six Siege operator
-- [ ] `siege-season` (HAND, 44 answers): Name a Rainbow Six Siege season
-- [ ] `siege-op-country` (HAND, 43 answers): Name a country a Siege operator is from
+- [x] `siege-map` (HAND, 31 answers): Name a Rainbow Six Siege map
+- [x] `siege-operator` (LIST SIEGE_OPERATORS, 79 answers): Name a Rainbow Six Siege operator
+- [x] `siege-season` (HAND, 44 answers): Name a Rainbow Six Siege season
+- [x] `siege-op-country` (HAND, 43 answers): Name a country a Siege operator is from
 
 ### Smash Bros
-- [ ] `smash-fighter` (HAND, 90 answers): Name a Smash Ultimate fighter
-- [ ] `smash-item` (HAND, 87 answers): Name a Smash Ultimate item
-- [ ] `smash-assist-trophy` (HAND, 59 answers): Name a Smash Ultimate Assist Trophy
-- [ ] `smash-pokeball` (HAND, 55 answers): Name a Pokémon that pops out of a Poké Ball in Smash Ultimate
+- [x] `smash-fighter` (HAND, 90 answers): Name a Smash Ultimate fighter
+- [x] `smash-item` (HAND, 87 answers): Name a Smash Ultimate item
+- [x] `smash-assist-trophy` (HAND, 59 answers): Name a Smash Ultimate Assist Trophy
+- [x] `smash-pokeball` (HAND, 55 answers): Name a Pokémon that pops out of a Poké Ball in Smash Ultimate
 
 ## Lane: open (74 still to do)
 

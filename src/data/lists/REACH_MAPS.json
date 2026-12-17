@@ -1,0 +1,49 @@
+{
+ "name": "REACH_MAPS",
+ "source": "Halopedia: Halo: Reach Multiplayer maps, including DLC and Firefight",
+ "retrieved": "2026-12-13",
+ "method": "Every distinct map linked in the multiplayer and Firefight lists. The article's prose says 34 maps (24 standard and 10 Firefight), but its bullets contain 35 names because Forge World is also listed; it remains included as a map. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.halopedia.org/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Halo%3A+Reach"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Boardwalk",
+   "Boneyard",
+   "Countdown",
+   "Forge World",
+   "Asylum",
+   "Hemorrhage",
+   "Paradiso",
+   "Pinnacle",
+   "The Cage",
+   "Powerhouse",
+   "Reflection",
+   "Spire",
+   "Sword Base",
+   "Zealot",
+   "Anchor 9",
+   "Breakpoint",
+   "Tempest",
+   "Condemned",
+   "Highlands",
+   "Battle Canyon",
+   "Penance",
+   "Ridgeline",
+   "Solitary",
+   "High Noon",
+   "Breakneck",
+   "Beachhead",
+   "Corvette",
+   "Courtyard",
+   "Glacier",
+   "Holdout",
+   "Outpost",
+   "Overlook",
+   "Waterfront",
+   "Unearthed",
+   "Installation 04"
+  ]
+ },
+ "aliases": {}
+}

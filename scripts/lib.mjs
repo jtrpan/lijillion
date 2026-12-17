@@ -232,16 +232,20 @@ function wordnet(roots, { exclude = [], depth } = {}) {
 /**
  * Wikidata items matching a SPARQL pattern on ?item, with English label, aliases (skos:altLabel in `aliasLangs`)
  * and familiarity = sitelinks (how many Wikipedias/Wikimedia sites cover it). Returns { entries, query }.
+ * Set `complete` to include items with no sitelinks, ranked at zero.
  *   wikidata("?item wdt:P31 wd:Q5; wdt:P106 wd:Q10843402.", { min: 3, limit: 3000 })
  */
-async function wikidata(where, { aliasLangs = ["en"], min = 1, label = "en" } = {}) {
+async function wikidata(where, { aliasLangs = ["en"], min = 1, complete = false, label = "en" } = {}) {
   // Flat rows (one per alias), grouped here: GROUP_CONCAT + a sub-select times out on today's query service.
   // Many people now have only a "mul" (all-languages) label, e.g. Kevin Durant: fall back to it.
   // Also the English description ("Canadian singer": what the item is known for) and the English Wikipedia title (patrolled,
   // so it survives label vandalism like "agsjnKzyw," on a tennis player).
+  const familiarity = complete
+    ? "OPTIONAL { ?item wikibase:sitelinks ?links. } BIND(COALESCE(?links, 0) AS ?n)"
+    : `?item wikibase:sitelinks ?n. FILTER(?n >= ${min})`;
   const query = `SELECT ?item ?l ?n ?alt ?d ?t WHERE {
   ${where}
-  ?item wikibase:sitelinks ?n. FILTER(?n >= ${min})
+  ${familiarity}
   OPTIONAL { ?item rdfs:label ?own. FILTER(LANG(?own) = "${label}") }
   OPTIONAL { ?item rdfs:label ?mul. FILTER(LANG(?mul) = "mul") }
   BIND(COALESCE(?own, ?mul) AS ?l) FILTER(BOUND(?l))

@@ -1,0 +1,40 @@
+{
+ "name": "ELDER_SCROLLS_GAMES",
+ "source": "Elder Scrolls Wiki Category:Games, excluding canceled projects, expansions, and tabletop games; Wikipedia: List of The Elder Scrolls video games for the Oblivion Mobile title",
+ "retrieved": "2026-12-13",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://elderscrolls.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AGames&cmlimit=500&cmnamespace=0",
+  "https://elderscrolls.fandom.com/api.php?format=json&formatversion=2&action=query&prop=categories&titles=An+Elder+Scrolls+Legend%3A+Battlespire%7CThe+Elder+Scrolls+Adventures%3A+Eye+of+Argonia%7CThe+Elder+Scrolls+Adventures%3A+Paradise+Sugar%7CThe+Elder+Scrolls+Adventures%3A+Redguard%7CThe+Elder+Scrolls+II%3A+Daggerfall%7CThe+Elder+Scrolls+II%3A+Daggerfall+CompUSA+Expansion%7CThe+Elder+Scrolls+III%3A+Morrowind%7CThe+Elder+Scrolls+IV%3A+Oblivion%7CThe+Elder+Scrolls+IV%3A+Oblivion+%28Mobile%29%7CThe+Elder+Scrolls+IV%3A+Oblivion+Remastered%7CThe+Elder+Scrolls+Online%7CThe+Elder+Scrolls+Travels%7CThe+Elder+Scrolls+Travels%3A+Dawnstar%7CThe+Elder+Scrolls+Travels%3A+Oblivion+%28PSP%29%7CThe+Elder+Scrolls+Travels%3A+Shadowkey%7CThe+Elder+Scrolls+Travels%3A+Stormhold%7CThe+Elder+Scrolls+V%3A+Skyrim%7CThe+Elder+Scrolls+V%3A+Skyrim+Anniversary+Edition%7CThe+Elder+Scrolls+V%3A+Skyrim+Legendary+Edition%7CThe+Elder+Scrolls+V%3A+Skyrim+Special+Edition%7CThe+Elder+Scrolls+V%3A+Skyrim+VR%7CThe+Elder+Scrolls+VI%3A+Sentinel%7CThe+Elder+Scrolls%3A+Arena%7CThe+Elder+Scrolls%3A+Blades%7CThe+Elder+Scrolls%3A+Castles%7CThe+Elder+Scrolls%3A+Legends&cllimit=max",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+The+Elder+Scrolls+video+games"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "An Elder Scrolls Legend: Battlespire",
+   "The Elder Scrolls Adventures: Redguard",
+   "The Elder Scrolls II: Daggerfall",
+   "The Elder Scrolls III: Morrowind",
+   "The Elder Scrolls IV: Oblivion",
+   "The Elder Scrolls IV: Oblivion (Mobile)",
+   "The Elder Scrolls IV: Oblivion Remastered",
+   "The Elder Scrolls Online",
+   "The Elder Scrolls Travels",
+   "The Elder Scrolls Travels: Dawnstar",
+   "The Elder Scrolls Travels: Shadowkey",
+   "The Elder Scrolls Travels: Stormhold",
+   "The Elder Scrolls V: Skyrim",
+   "The Elder Scrolls V: Skyrim Anniversary Edition",
+   "The Elder Scrolls V: Skyrim Legendary Edition",
+   "The Elder Scrolls V: Skyrim Special Edition",
+   "The Elder Scrolls V: Skyrim VR",
+   "The Elder Scrolls VI: Sentinel",
+   "The Elder Scrolls: Arena",
+   "The Elder Scrolls: Blades",
+   "The Elder Scrolls: Castles",
+   "The Elder Scrolls: Legends"
+  ]
+ },
+ "aliases": {
+  "The Elder Scrolls Travels: Oblivion": "The Elder Scrolls IV: Oblivion (Mobile)"
+ }
+}

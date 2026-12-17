@@ -1,6 +1,6 @@
 // Characters and mobs from each show's or game's own fan wiki (category members, one level of subcategories): the
 // complete cast, which a hand list can't be. All Bar Down; the famous head is hand-tiered in prompts.ts, which wins.
-import { api, clean, flat, isCommonWord, noParen, wikitext } from "../lib.mjs";
+import { api, category, clean, flat, isCommonWord, noParen, wikitext } from "../lib.mjs";
 
 async function members(host, cats, depth, seen = new Set()) {
   const pages = new Set();
@@ -28,6 +28,15 @@ async function cast(host, cats, { depth = 0, drop, words = false } = {}) {
     // "Animal", "Character": category pages that aren't characters. `words`: the cast really has one-word names (Stark, Panda).
     .filter((n) => (words || !isCommonWord(n)) && !drop?.test(n))
     .filter((n) => !/'s? (father|mother|parents|son|daughter|wife|husband|brother|sister|grand\w+|uncle|aunt|cousin|family|friend|bodyguard|servant|guard|owl|wand)$/i.test(n)); // unnamed
+}
+function mobIcons(page, heading, nextHeading) {
+  const start = page.indexOf(heading), end = page.indexOf(nextHeading, start + heading.length);
+  if (start < 0 || end < 0) throw new Error(`Missing Minecraft Wiki mob section: ${heading}`);
+  return [...page.slice(start, end).matchAll(/^\{\{Mob icon\|([^\n]+)$/gm)].map(([, line]) => {
+    const raw = line.replace(/^\{\{Mob icon\|/, "");
+    const wrapped = raw.match(/^\{\{nowrap\|([^}]+)\}\}\s*([^|]*)/);
+    return (wrapped ? `${wrapped[1]} ${wrapped[2].trim()}` : raw.split("|")[0].replace(/\}\}$/, "")).trim();
+  }).filter(Boolean);
 }
 const wiki = (host, cats, opts = {}) => async () => [label(host, cats, opts.depth), flat("deep-cut", await cast(host, cats, opts))];
 /** For wd()'s `more`: a fan wiki's full cast added under a Wikidata list (whose sitelinks still rank the famous head). */
@@ -80,5 +89,35 @@ export default {
   BREAKING_BAD_CHARACTERS: wiki("https://breakingbad.fandom.com", ["Breaking Bad Characters"]),
   TOY_STORY_CHARACTERS: wiki("https://pixar.fandom.com", ["Toy Story Characters", "Toy Story 2 Characters", "Toy Story 3 Characters", "Toy Story 4 Characters"]),
   FAMILY_GUY_CHARACTERS: wiki("https://familyguy.fandom.com", ["Major Characters", "Griffin Family", "Pewterschmidt Family", "Quagmire Family", "Spooner Street Neighbors", "Enemy characters", "Bit Characters"]),
-  MINECRAFT_MOBS: wiki("https://minecraft.wiki", ["Mobs", "Hostile mobs", "Passive mobs", "Neutral mobs"], { depth: 1, drop: /^Mobs?( |$)|^Character$|^Arthropod$/ }),
+  async MINECRAFT_MOBS() {
+    const host = "https://minecraft.wiki";
+    const page = await wikitext("Mob", host);
+    const names = [
+      ...mobIcons(page, "=== Passive mobs ===", "=== Neutral mobs ==="),
+      ...mobIcons(page, "=== Neutral mobs ===", "=== Hostile mobs ==="),
+      ...mobIcons(page, "=== Hostile mobs ===", "=== Upcoming mobs ==="),
+    ];
+    const unused = mobIcons(page, "=== Unused mobs ===", "=== Similar entities ===");
+    const summonable = new Set(["Elder Guardian Ghost", "Giant", "Illusioner"]);
+    const inaccessible = new Set(["Old Villager", "Old Zombie Villager"]);
+    const unknownUnused = unused.filter((name) => !summonable.has(name) && !inaccessible.has(name));
+    if (unknownUnused.length || [...summonable].some((name) => !unused.includes(name)))
+      throw new Error(`Review Minecraft Wiki unused mobs: ${[...unknownUnused, ...[...summonable].filter((name) => !unused.includes(name))].join(", ")}`);
+
+    const jokes = mobIcons(page, "=== Joke mobs ===", "=== Unimplemented mobs ===");
+    const jockeys = (await category("Jockeys", host)).map(({ title }) => title).filter((title) => title !== "Jockey");
+    if (!jockeys.includes("Chicken Jockey")) throw new Error("Minecraft Wiki Category:Jockeys is incomplete");
+    const rabbit = await wikitext("Rabbit", host);
+    if (!rabbit.includes("RabbitType:99") || !rabbit.includes("can only be spawned by"))
+      throw new Error("Minecraft Wiki Rabbit article no longer verifies the command-only Killer Bunny");
+    const humanoids = await category("Humanoid mobs", host);
+    if (!humanoids.some(({ title }) => title === "Illager"))
+      throw new Error("Minecraft Wiki Category:Humanoid mobs no longer contains Illager");
+
+    return {
+      source: "Minecraft Wiki: Mob (Passive, Neutral, Hostile, Unused and Joke mobs); Category:Jockeys; Category:Humanoid mobs; Rabbit article",
+      method: "Parsed the current Java/Bedrock mob lists, all listed joke mobs, command-spawnable unused mobs, and specific jockeys; added Illager and the Rabbit article's command-only Killer Bunny. Excluded the old villager variants that cannot be summoned, removed/unimplemented/upcoming mobs, and non-Java/Bedrock spin-offs. The famous head is hand-tiered in prompts.ts.",
+      tiers: flat("deep-cut", [...new Set([...names, ...unused.filter((name) => summonable.has(name)), ...jokes, ...jockeys, "Killer Bunny", "Illager"])]),
+    };
+  },
 };

@@ -3,7 +3,7 @@ import { byGames, byQuantile, get, isCommonWord, key, surname, wikidata, wikitex
 import { castOf } from "./wikis.mjs";
 
 const SRC = "Wikidata (query.wikidata.org)";
-/** One Wikidata list: `where` binds ?item; `min` sitelinks drops the obscure long tail; `cuts` as in byQuantile. */
+/** One Wikidata list: `where` binds ?item; use `complete` to retain zero-sitelink items; `cuts` as in byQuantile. */
 /** Every game on Steam: github.com/jsnli/steamappidlist (daily dump of Steam's IStoreService/GetAppList, games only). */
 // Every NBA player: the NBA stats API's player index, as shipped in the nba_api project (swar/nba_api static data).
 async function nbaPlayers() {
@@ -19,8 +19,8 @@ async function steamGames() {
   return { source: "Steam IStoreService app list (github.com/jsnli/steamappidlist): games only", entries: names.map((name) => ({ name, aliases: [], score: 0, desc: "" })) };
 }
 
-const wd = (what, where, { min = 1, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more, drop } = {}) => async () => {
-  const { entries, query } = await wikidata(where, { min, aliasLangs });
+const wd = (what, where, { min = 1, complete = false, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more, drop } = {}) => async () => {
+  const { entries, query } = await wikidata(where, { min, complete, aliasLangs });
   // `more`: entries from a second source for what Wikidata lacks; score 0 puts them in Bar Down, and Wikidata's copy wins.
   if (drop) for (let i = entries.length - 1; i >= 0; i--) if (drop(entries[i])) entries.splice(i, 1);
   const extra = more ? await more() : null;
@@ -78,8 +78,10 @@ export default {
     "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   CONSOLES: wd("video game consoles (instance or subclass of home Q17589470 / handheld Q941818 console, or console model Q56682555/Q115187350, or plain video game console Q8076: Ouya, Atari Jaguar)",
     "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 wd:Q8076 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, drop: (e) => e.name === "Atari" }),
-  GREEK_GODS: wd("Greek deities (Q22989102 and subclasses)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
-  NORSE_GODS: wd("Norse deities (Q16513881 / Æsir Q170358)", "{ ?item wdt:P31/wdt:P279* wd:Q16513881 } UNION { ?item wdt:P31 wd:Q170358 }", { min: 5, cuts: { plankton: 0, schooler: 0.2, rare: 0.5 } }),
+  GREEK_GODS: wd("all labeled Greek deity class members (Q22989102 and subclasses; no sitelink cutoff)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { complete: true, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+  NORSE_GODS: wd("all labeled Norse deity class members plus Norse gods identified in the broader mythical-character class (no sitelink cutoff)",
+    "{ ?item wdt:P31/wdt:P279* wd:Q16513881 } UNION { ?item wdt:P31 wd:Q170358 } UNION { ?item wdt:P31/wdt:P279* wd:Q16513904; schema:description ?desc. FILTER(LANG(?desc) = \"en\" && REGEX(LCASE(STR(?desc)), \"norse .*(god|goddess|godess|deity)\")) }",
+    { complete: true, cuts: { plankton: 0, schooler: 0.2, rare: 0.5 } }),
   WEB_BROWSERS: wd("web browsers (Q6368 and subclasses), all Wikidata sitelink counts", "?item wdt:P31/wdt:P279* wd:Q6368.", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / browser$/i }),
   SOCIAL_APPS: wd("social networking services (Q3220391), social media (Q202833), and instant messaging clients (Q2462003), all Wikidata sitelink counts", "{ ?item wdt:P31 wd:Q3220391 } UNION { ?item wdt:P31 wd:Q202833 } UNION { ?item wdt:P31 wd:Q2462003 }", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   // The Hudson, Ohio and Fraser are filed under subclasses of river (2,047 → 4,603 with them).

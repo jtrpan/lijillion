@@ -1,0 +1,41 @@
+{
+ "name": "MK_CUPS",
+ "source": "Super Mario Wiki: Cup, List of Mario Kart cups table",
+ "retrieved": "2026-12-13",
+ "method": "Every cup row before the separate Mario Kart Tour section; Tour cups are excluded as the prompt specifies. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.mariowiki.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Cup"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Mushroom Cup",
+   "Flower Cup",
+   "Star Cup",
+   "Special Cup",
+   "Shell Cup",
+   "Banana Cup",
+   "Leaf Cup",
+   "Lightning Cup",
+   "Egg Cup",
+   "Triforce Cup",
+   "Crossing Cup",
+   "Bell Cup",
+   "Golden Dash Cup",
+   "Lucky Cat Cup",
+   "Turnip Cup",
+   "Propeller Cup",
+   "Rock Cup",
+   "Moon Cup",
+   "Fruit Cup",
+   "Boomerang Cup",
+   "Feather Cup",
+   "Cherry Cup",
+   "Acorn Cup",
+   "Spiny Cup",
+   "Mario Cup",
+   "Luigi Cup",
+   "All Cup Tour"
+  ]
+ },
+ "aliases": {}
+}
