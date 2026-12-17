@@ -19,6 +19,19 @@ async function steamGames() {
   return { source: "Steam IStoreService app list (github.com/jsnli/steamappidlist): games only", entries: names.map((name) => ({ name, aliases: [], score: 0, desc: "" })) };
 }
 
+function foldDuplicates(entries) {
+  const owner = new Map();
+  for (const e of entries) for (const a of e.aliases) if (!(owner.get(key(a))?.score >= e.score)) owner.set(key(a), e);
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i], f = owner.get(key(e.name));
+    if (!f || f === e || e.score > 5 || f.score < 5 * Math.max(e.score, 1)) continue;
+    f.aliases.push(...e.aliases);
+    entries.splice(i, 1);
+  }
+}
+/** Wikidata items filed under a food or game class that aren't one (museum pieces, overview articles, companies). */
+const JUNK = /^(Cookbook|Category|Template|List of)\b|^Louis XVI|^Eucharist|basket S\.|papyrus|^parbaking$|bread crumbs|official cocktail type|cocktail variations|iced tea variations|Cheese Company|^Cheese in |^cheese horses$|^Chessboard and|console generations|hardware clone/i;
+const isJunk = (e) => JUNK.test(e.name);
 const wd = (what, where, { min = 1, complete = false, cuts = { plankton: 0 }, aliasLangs = ["en"], shortForms, strip, people, first, role, plainWords = !people, more, drop } = {}) => async () => {
   const { entries, query } = await wikidata(where, { min, complete, aliasLangs });
   // `more`: entries from a second source for what Wikidata lacks; score 0 puts them in Bar Down, and Wikidata's copy wins.
@@ -33,6 +46,9 @@ const wd = (what, where, { min = 1, complete = false, cuts = { plankton: 0 }, al
   if (role) for (const e of entries) if (!role.test(e.desc.split(/,| and | who /)[0])) e.score = 0;
   // "Persian cat" → also "Persian"
   if (strip) for (const e of entries) for (const n of [e.name, ...e.aliases]) if (strip.test(n)) e.aliases.push(n.replace(strip, ""));
+  // Wikidata has obscure duplicates named after a famous item's nickname ("SNES", "PS1", "Family Computer" next to the
+  // real ones). The duplicate would take the nickname and make it Bar Down: fold it into the famous item.
+  if (!people) foldDuplicates(entries);
   // Wikidata alt labels that are ordinary words ("Billy" for Muggsy Bogues, "A'dam" → "Adam", "Mount Austin" → "Austin")
   // are junk for people and places. Names stay: "Daniel" the mountain is a real one.
   if (plainWords === false) for (const e of entries) e.aliases = e.aliases.filter((a) => !isCommonWord(key(a)));
@@ -75,9 +91,9 @@ export default {
     { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   // Carcassonne, Dixit and Hive are filed as "tabletop game", Shogi as "chess variant", Reversi as "game on cell board".
   BOARD_GAMES: wd("board games (instances of board game Q131436, tabletop game Q3244175, abstract strategy game Q573573, chess variant Q299191 or game on cell board Q18703581)",
-    "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
+    "?item wdt:P31 ?c. VALUES ?c { wd:Q131436 wd:Q3244175 wd:Q573573 wd:Q299191 wd:Q18703581 }", { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   CONSOLES: wd("video game consoles (instance or subclass of home Q17589470 / handheld Q941818 console, or console model Q56682555/Q115187350, or plain video game console Q8076: Ouya, Atari Jaguar)",
-    "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 wd:Q8076 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, drop: (e) => e.name === "Atari" }),
+    "?item wdt:P31|wdt:P279 ?c. VALUES ?c { wd:Q17589470 wd:Q941818 wd:Q56682555 wd:Q115187350 wd:Q8076 }", { min: 1, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, drop: (e) => e.name === "Atari" || isJunk(e) }),
   GREEK_GODS: wd("all labeled Greek deity class members (Q22989102 and subclasses; no sitelink cutoff)", "?item wdt:P31/wdt:P279* wd:Q22989102.", { complete: true, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 } }),
   NORSE_GODS: wd("all labeled Norse deity class members plus Norse gods identified in the broader mythical-character class (no sitelink cutoff)",
     "{ ?item wdt:P31/wdt:P279* wd:Q16513881 } UNION { ?item wdt:P31 wd:Q170358 } UNION { ?item wdt:P31/wdt:P279* wd:Q16513904; schema:description ?desc. FILTER(LANG(?desc) = \"en\" && REGEX(LCASE(STR(?desc)), \"norse .*(god|goddess|godess|deity)\")) }",
@@ -89,11 +105,11 @@ export default {
   MOUNTAINS: wd("mountains (Q8502) with 15+ sitelinks", "?item wdt:P31 wd:Q8502.", { min: 15, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: /^Mount /}),
   VOLCANOES: wd("volcanoes (Q8072 and subclasses, any depth) with 10+ sitelinks", "?item wdt:P31/wdt:P279* wd:Q8072.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: /^Mount /}),
   CHEESES: wd("all labeled cheeses (subclass or instance of cheese Q10943, any depth)", "{ ?item wdt:P279+ wd:Q10943 } UNION { ?item wdt:P31/wdt:P279* wd:Q10943 }",
-    { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / (cheese|PDO|PGI)$/i }),
+    { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / (cheese|PDO|PGI)$/i }),
   COCKTAILS: wd("all labeled cocktails (instance or subclass of cocktail Q134768, any depth)", "{ ?item wdt:P279+ wd:Q134768 } UNION { ?item wdt:P31/wdt:P279* wd:Q134768 }",
-    { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+    { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   BREADS: wd("all labeled breads (instance or subclass of bread Q7802, any depth)", "{ ?item wdt:P279+ wd:Q7802 } UNION { ?item wdt:P31/wdt:P279* wd:Q7802 }",
-    { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / bread$/i }),
+    { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / bread$/i }),
   NINTENDO_GAMES: wd("video games published by Nintendo (Q8093)", "?item wdt:P31 wd:Q7889; wdt:P123 wd:Q8093.", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   VALVE_GAMES: wd("video games developed or published by Valve (Q193559)", "?item wdt:P31 wd:Q7889. { ?item wdt:P178 wd:Q193559 } UNION { ?item wdt:P123 wd:Q193559 }", { min: 1, cuts: { plankton: 0, schooler: 0.3, rare: 0.65 } }),
   // Everything Wikidata places in Ottawa (or a place inside it) that a person could visit: buildings, museums, parks,

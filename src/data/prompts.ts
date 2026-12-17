@@ -9167,7 +9167,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any game played on a board.",
     sources: ["Wikidata (query.wikidata.org): board games (what counts; the top tiers are picked by hand), retrieved 2026-12-13"],
     alsoValid: "BOARD_GAMES",
-    listAliases: { "Chutes and Ladders": "snakes and ladders", "Life": "The Game of Life" },
+    listAliases: { "3D tic-tac-toe": "Qubic", "Chutes and Ladders": "snakes and ladders", "Life": "The Game of Life" },
     headByHand: true,
     answers: [
       { text: "Brass: Birmingham", aliases: ["Brass Birmingham", "Brass"], tier: "deep-cut", points: 85 },
@@ -9238,7 +9238,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any home or handheld console, old or new.",
     sources: ["Wikidata (query.wikidata.org): video game consoles, ranked by sitelinks, retrieved 2026-12-13"],
     alsoValid: "CONSOLES",
-    listAliases: { "Jaguar": "Atari Jaguar", "Magnavox Odyssey": "Odyssey", "Vita": "PlayStation Vita", "Genesis": "Sega Genesis/Mega Drive", "Saturn": "Sega Saturn" },
+    listAliases: { "DS": "Nintendo DS", "SNES Mini": "Super NES Classic Edition", "Jaguar": "Atari Jaguar", "Magnavox Odyssey": "Odyssey", "Vita": "PlayStation Vita", "Genesis": "Sega Genesis/Mega Drive", "Saturn": "Sega Saturn" },
     answers: [
       { text: "PlayStation 2", aliases: ["PS2"], tier: "plankton", points: 10 },
       { text: "Nintendo Switch", aliases: ["Switch"], tier: "plankton", points: 10 },
@@ -9412,8 +9412,9 @@ export const PROMPTS: Prompt[] = [
     hint: "Any mixed drink.",
     sources: ["Wikidata (query.wikidata.org): all labeled cocktail instances/subclasses at any depth, retrieved 2026-12-13"],
     alsoValid: "COCKTAILS",
-    headByHand: true,
     answers: [
+      { text: "Dark 'n' Stormy", aliases: ["Dark and Stormy", "Dark n Stormy"], tier: "rare", points: 60 },
+      { text: "Vodka soda", tier: "schooler", points: 30 },
       { text: "Margarita", tier: "plankton", points: 10 },
       { text: "Mojito", tier: "plankton", points: 10 },
       { text: "Martini", tier: "plankton", points: 10 },
@@ -9485,7 +9486,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Doughnut", tier: "rare", points: 60 },
       { text: "White bread", aliases: ["Wonder Bread"], tier: "plankton", points: 10 },
       { text: "Sourdough", aliases: ["Sourdough bread"], tier: "plankton", points: 10 },
-      { text: "Baguette", tier: "plankton", points: 10 },
+      { text: "Baguette", aliases: ["French bread", "French loaf"], tier: "plankton", points: 10 },
       { text: "Bagel", tier: "schooler", points: 30 },
       { text: "Garlic bread", tier: "schooler", points: 30 },
       { text: "Naan", tier: "schooler", points: 30 },
@@ -11304,7 +11305,7 @@ export const PROMPTS: Prompt[] = [
   {
     id: "halo-game",
     category: "Games",
-    prompt: "Name a released Halo video game",
+    prompt: "Name a Halo game",
     hint: "The main games, spin-offs, remakes and collections.",
     rules: "Released Halo video games from Bungie, 343/Halo Studios and partners.",
     sources: ["Wikipedia: List of Halo media (Mainline games + Other games); Halopedia Category:Halo games, Dec 2026"],
@@ -11339,7 +11340,7 @@ export const PROMPTS: Prompt[] = [
   {
     id: "assassins-creed-game",
     category: "Games",
-    prompt: "Name an Assassin's Creed video game",
+    prompt: "Name an Assassin's Creed game",
     hint: "Main games and released spin-offs count.",
     rules: "Main games, handheld and phone games, remasters, collections, and Freedom Cry; not browser-only, canceled, or upcoming projects.",
     sources: ["Wikipedia: Assassin's Creed release history and handheld/mobile games; Ubisoft's official Black Flag Resynced page."],
@@ -11384,7 +11385,7 @@ export const PROMPTS: Prompt[] = [
   {
     id: "elder-scrolls-game",
     category: "Games",
-    prompt: "Name an Elder Scrolls video game",
+    prompt: "Name an Elder Scrolls game",
     hint: "Main games, spin-offs, and officially announced titles count.",
     rules: "Main games and released video-game spin-offs; announced official titles count, but not expansions or canceled projects.",
     sources: ["Elder Scrolls Wiki Category:Games; Wikipedia: List of The Elder Scrolls video games; Bethesda's official site for The Elder Scrolls VI: Sentinel; UESP for the Battlespire fact."],

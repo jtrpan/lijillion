@@ -200,6 +200,9 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   gemini lane 101 (Codex top-down after its own lane, Copilot bottom-up; Gemini CLI personal login is dead),
   friend-group 51 (Claude only, private data; later, when usage allows).
   Claude's helper scripts: ~/Documents/Personal/Projects/Mattillion-tools (ship.sh = test-gated commit+push).
+- **2026-12-17**: Third merge (codex 331328a + copilot 8172010), reviewed and fixed (docs/REBUILD_LOG.md, last section): 292/380
+  ticked. Codex and Copilot are out of quota until January, so the 37 public leftovers are Claude's too. After removing a
+  sitelink cutoff, always list the answers that got RARER in a replay, not only the ones that became a miss.
 - **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle

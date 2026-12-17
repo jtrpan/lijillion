@@ -85,17 +85,14 @@ export default {
       }
     };
     const categories = ["League of Legends game modes", "Temporary game modes"];
-    const grouped = await Promise.all(categories.map(async (cat) => [await members(cat, 0), await members(cat, 14)]));
-    const childCats = [...new Set(grouped.flatMap(([, children]) => children))];
-    const childPages = await Promise.all(childCats.map((cat) => members(cat, 0)));
-    const clashPage = await wikitext("Clash", host);
-    const modePages = [...grouped.flatMap(([pages]) => pages), ...childPages.flat(), ...(clashPage ? ["Clash"] : [])];
+    // Only the categories' own pages: their subcategories hold each mode's items, audio, champions and shops.
+    const modePages = [...(await Promise.all(categories.map((cat) => members(cat, 0)))).flat(), "Clash"];
     const [gameModes, queues] = await Promise.all([
       get("https://static.developer.riotgames.com/docs/lol/gameModes.json"),
       get("https://static.developer.riotgames.com/docs/lol/queues.json"),
     ]);
-    const excluded = /(?:\/|:).*(?:patch history|patch and buff history)|^(?:User:|League Classic$|Featured game mode$|Rotating Game Mode$|WR:)/i;
-    const queueNames = queues.flatMap((q) => [q.map, q.description?.replace(/\s+games?$/i, "")]).filter(Boolean);
+    const excluded = /\/|^(?:User:|League Classic$|Featured game mode$|Rotating Game Mode$|WR:)/i;
+    const queueNames = queues.map((q) => q.description?.replace(/\s+games?$/i, "")).filter(Boolean);
     const names = [...new Set([
       ...modePages.map((n) => n.replace(/\s+\(game\)$/i, "")).filter((n) => !excluded.test(n)),
       ...gameModes.map((m) => m.description.replace(/\s+games?$/i, "")).filter((n) => n && !/ and /.test(n)),
@@ -108,7 +105,7 @@ export default {
     }
     if (names.includes("Ranked game")) aliases.Ranked = "Ranked game";
     return { source: `${host} mode and temporary-mode categories + Riot gameModes.json (${gameModes.length}) and queues.json (${queues.length})`,
-      method: "Union of all main-namespace pages in the game-mode and temporary-mode categories (including their subcategories), every official Riot game-mode description, and every official queue map/name.",
+      method: "Union of all main-namespace pages in the game-mode and temporary-mode categories (their subcategories hold items and audio, not modes), every official Riot game-mode description, and every official queue name.",
       tiers: { "deep-cut": names }, aliases };
   },
   async LEAGUE_SUMMONER_SPELLS() {

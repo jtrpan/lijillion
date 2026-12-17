@@ -230,18 +230,18 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `destiny-dungeon` (HAND, 11 answers): Name a Destiny 2 dungeon
 
 ### Food
-- [x] `wendys-menu` (HAND, 38 answers): Name something Wendy's sells (or sold)
-- [x] `burger-chain` (HAND, 37 answers): Name a burger chain
-- [x] `bbq-meat` (HAND, 26 answers): Name a BBQ meat or cut
-- [x] `frosty-flavour` (HAND, 17 answers): Name a Frosty flavour
+- [ ] `wendys-menu` (HAND, 38 answers): Name something Wendy's sells (or sold)
+- [ ] `burger-chain` (HAND, 37 answers): Name a burger chain
+- [ ] `bbq-meat` (HAND, 26 answers): Name a BBQ meat or cut
+- [ ] `frosty-flavour` (HAND, 17 answers): Name a Frosty flavour
 - [x] `cheese` (LIST CHEESES, 1,218 answers): Name a cheese
 - [x] `cocktail` (LIST COCKTAILS, 608 answers): Name a cocktail
 - [x] `bread` (LIST BREADS, 1,012 answers): Name a type of bread
-- [x] `canadian-food` (HAND, 43 answers): Name a Canadian food
-- [x] `pizza-topping` (HAND, 50 answers): Name a pizza topping
+- [ ] `canadian-food` (HAND, 43 answers): Name a Canadian food
+- [ ] `pizza-topping` (HAND, 50 answers): Name a pizza topping
 
 ### Games
-- [x] `poker-hand` (HAND, 11 answers): Name a poker hand
+- [ ] `poker-hand` (HAND, 11 answers): Name a poker hand
 - [x] `board-game` (LIST BOARD_GAMES, 3,148 answers): Name a board game
 - [x] `game-console` (LIST CONSOLES, 836 answers): Name a video game console
 - [x] `nintendo-game` (LIST NINTENDO_GAMES, 1,026 answers): Name a Nintendo game
@@ -249,7 +249,7 @@ Legend: HAND = answers typed by hand, rebuild from a source. LIST = has a genera
 - [x] `video-game` (LIST VIDEO_GAMES, 225,640 answers): Name a video game
 - [ ] `cod-game` (HAND, 28 answers): Name a Call of Duty game
 - [ ] `zelda-game` (HAND, 28 answers): Name a Legend of Zelda game
-- [x] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
+- [ ] `gta-game` (HAND, 17 answers): Name a Grand Theft Auto game
 - [x] `minecraft-mob` (LIST MINECRAFT_MOBS, 138 answers): Name a Minecraft mob
 - [x] `halo-game` (LIST HALO_GAMES, 21 answers): Name a released Halo video game
 - [x] `assassins-creed-game` (LIST ASSASSINS_CREED_GAMES, 34 answers): Name an Assassin's Creed video game
