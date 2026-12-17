@@ -1771,7 +1771,24 @@
    "XBL",
    "YQL",
    "Z shell",
-   "Zebra, ZPL, ZPL2"
+   "Zebra, ZPL, ZPL2",
+   "The C Programming Language",
+   "C Sharp",
+   "Concordion",
+   "Dartmouth Oversimplified Programming Experiment",
+   "Deductive language",
+   "General-purpose programming language",
+   "Java technology",
+   "Language interoperability",
+   "Lightweight programming language",
+   "Macroprogramming",
+   "MiniKanren",
+   "Multi-adjoint logic programming",
+   "Petit Computer",
+   "Reversible programming language",
+   "Rosetta Code",
+   "Tuple space",
+   "Visual Basic"
   ]
  },
  "aliases": {
@@ -2460,5 +2477,8 @@
   "User Defined Key": "Xerox Escape Sequence",
   "Fred Lin": "ZhPy",
   "gasolin": "ZhPy"
- }
+ },
+ "exact": [
+  "Cedar"
+ ]
 }

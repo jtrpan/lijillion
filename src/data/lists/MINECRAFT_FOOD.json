@@ -48,8 +48,21 @@
    "Steak",
    "Suspicious Stew",
    "Sweet Berries",
-   "Tropical Fish"
-  ]
+   "Tropical Fish",
+   "Enchanted Golden Poisonous Potato",
+   "Golden Poisonous Potato",
+   "Hash Browns",
+   "Poisonous Potato Chips",
+   "Poisonous Potato Fries",
+   "Poisonous Potato Slices",
+   "Poisonous Potato Sticks",
+   "Potato Fruit"
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Cheese",
+  "Pizza"
+ ]
 }

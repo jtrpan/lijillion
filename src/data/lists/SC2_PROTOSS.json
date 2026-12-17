@@ -80,8 +80,38 @@
    "Void reanimator",
    "Warden support alpha",
    "Warden support omega",
-   "Wrathwalker"
-  ]
+   "Wrathwalker",
+   "Aurana's transport",
+   "Infantry bot",
+   "Megalith",
+   "Phase prism",
+   "Repair drone",
+   "Replicant",
+   "Servitor drone",
+   "Shuriken",
+   "Tycho Reaver",
+   "War Reaver",
+   "Arkship",
+   "Atmospheric vessel",
+   "Cybros arbiter",
+   "Escape pod",
+   "Escort Leader",
+   "Fleet Carrier",
+   "High Arbiter",
+   "Mothership core",
+   "Paganite",
+   "Pathfinder Scout",
+   "Scout Hero",
+   "Star relic",
+   "Super carrier",
+   "Nerazim watcher",
+   "Praetor Guard",
+   "Twilight templar"
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Escort"
+ ]
 }

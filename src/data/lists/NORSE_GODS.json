@@ -87,7 +87,29 @@
    "Irpa",
    "Veraldur",
    "asar",
-   "Frigg's mother"
+   "Frigg's mother",
+   "Auðr",
+   "Borr",
+   "Búri",
+   "Dagr",
+   "Hermóðr",
+   "Ítreksjóð",
+   "Lýtir",
+   "Máni",
+   "Móði and Magni",
+   "Naglfari",
+   "Rígsþula",
+   "Vili and Vé",
+   "Álfröðull",
+   "Gersemi",
+   "Mjoll",
+   "Æsir–Vanir War",
+   "Hjúki and Bil",
+   "Horses of the Æsir",
+   "Vanir",
+   "Gullveig",
+   "Nerthus",
+   "Vanaheimr"
   ]
  },
  "aliases": {
@@ -170,5 +192,8 @@
   "son of Odin": "Sons of Odin",
   "the son of Odin": "Sons of Odin",
   "the sons of Odin": "Sons of Odin"
- }
+ },
+ "exact": [
+  "Æsir"
+ ]
 }

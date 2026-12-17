@@ -2723,7 +2723,15 @@
    "Airi Kanna",
    "Shado Temple",
    "TechTuber",
-   "Erika Momose"
+   "Erika Momose",
+   "ARIatHOME",
+   "Kenny Beecham",
+   "Dangoheart Animation",
+   "Did You Know Gaming?",
+   "Orochinho",
+   "StudBudz",
+   "Vargskelethor Joel",
+   "Wanessa Wolf"
   ]
  },
  "aliases": {
@@ -4373,5 +4381,9 @@
   "airikanna_stellive": "Airi Kanna",
   "realstromen": "TechTuber",
   "myxx_erika": "Erika Momose"
- }
+ },
+ "exact": [
+  "AMP",
+  "Kai"
+ ]
 }

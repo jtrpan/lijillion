@@ -839,7 +839,40 @@
    "Telegioco Color",
    "Telejuego Color",
    "Multiplay 80",
-   "Electronic TV Game"
+   "Electronic TV Game",
+   "Amiga",
+   "APF-MP1000",
+   "Coleco Telstar Arcade",
+   "Coleco Telstar Marksman",
+   "CT510",
+   "Intellivision Sprint",
+   "LaserActive",
+   "Magnavox Odyssey",
+   "Nintendo Switch 2",
+   "Philips Videopac",
+   "Video Information System",
+   "X68000",
+   "Anbernic RG552",
+   "Design Master Denshi Mangajuku",
+   "Dingoo",
+   "Game Axe",
+   "Neo Geo X",
+   "Pepper Pad",
+   "PlayStation Portal",
+   "ROG Xbox Ally",
+   "Rubik's WOWCube",
+   "VG Pocket",
+   "Atari Cosmos",
+   "Atari Flashback",
+   "Atari Joystick Controller TV Video Game System",
+   "Famiclone",
+   "Computer Mah-jong Yakuman",
+   "Homebrew",
+   "TV Boy",
+   "Amazon Fire TV",
+   "Nexus Player",
+   "Nvidia Shield TV",
+   "OnLive"
   ]
  },
  "aliases": {
@@ -1766,5 +1799,8 @@
   "Model 7511": "Odyssey 4000",
   "Atari Super Pong": "Super Pong",
   "C-140": "Super Pong"
- }
+ },
+ "exact": [
+  "Jungle"
+ ]
 }

@@ -1,0 +1,32 @@
+{
+ "name": "PLATEUP_MAINS",
+ "source": "wiki.plateupgame.com/recipes (the official wiki): every base recipe, mains and desserts",
+ "retrieved": "2026-12-17",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://wiki.plateupgame.com/recipes"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Steak",
+   "Salad",
+   "Pizza",
+   "Dumplings",
+   "Black Coffee",
+   "Burgers",
+   "Sandwich",
+   "Turkey",
+   "Pies",
+   "Cakes (Pastry)",
+   "Spaghetti",
+   "Sundaes",
+   "Fish",
+   "Tacos",
+   "Hot Dogs",
+   "Fajitas",
+   "Breakfast",
+   "Stir Fry"
+  ]
+ },
+ "aliases": {}
+}

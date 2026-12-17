@@ -230,7 +230,43 @@
    "Surebo Browselorer",
    "Amigo",
    "FreeBrowser",
-   "vimb"
+   "vimb",
+   "BrowserChoice.eu",
+   "Cross-site leaks",
+   "DoD Secure Kiosk",
+   "Dolphin Anty",
+   "Fooz Kids",
+   "Frecency",
+   "Fresco",
+   "GreenBrowser",
+   "Headless browser",
+   "Web browsing history",
+   "HtmlUnit",
+   "ILoo",
+   "KidZui",
+   "Multimodal browser",
+   "NPAPI",
+   "Polyfill",
+   "Proxy auto-config",
+   "Pwn2Own",
+   "Sailfish Browser",
+   "Search plugin",
+   "Site-specific browser",
+   "Smart bookmark",
+   "SpaceTime",
+   "Sputnik",
+   "SurfWatch",
+   "Tkhtml",
+   "Variant object",
+   "Version targeting",
+   "View-source URI scheme",
+   "Voice browser",
+   "WapTV",
+   "Web Archive",
+   "Web IDL",
+   "Web Proxy Auto-Discovery Protocol",
+   "WebView",
+   "ZuiTube"
   ]
  },
  "aliases": {
@@ -451,5 +487,8 @@
   "MultiWeb Internet": "MultiWeb Internet Browser",
   "JIG": "JIG browser",
   "Picsel": "Picsel Browser"
- }
+ },
+ "exact": [
+  "Flow"
+ ]
 }

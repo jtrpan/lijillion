@@ -12,7 +12,7 @@
 // Rarity works like Krillion's: a familiarity score per answer (games played, wins, races held, Wikidata
 // sitelinks, Wikipedia page views, word frequency), cut into tiers by position. Hand answers in prompts.ts win.
 import { readdirSync, writeFileSync } from "node:fs";
-import { fetched, krillionShape, SHAPE_NOTE } from "./lib.mjs";
+import { addSecond, fetched, krillionShape, SHAPE_NOTE } from "./lib.mjs";
 
 const DIR = new URL("./sources/", import.meta.url);
 const OUT = new URL("../src/data/lists/", import.meta.url);
@@ -51,7 +51,7 @@ for (const [name, fn] of Object.entries(SOURCES)) {
   const { source, tiers: raw, aliases = {}, method, query, shortForms } = Array.isArray(r)
     ? { source: r[0], tiers: Object.fromEntries(Object.entries(r[1]).filter(([k]) => k !== "aliases")), aliases: r[1].aliases }
     : r;
-  const tiers = krillionShape(raw);
+  const { tiers, exact } = addSecond(name, krillionShape(raw), r.exact);
   const counts = Object.entries(tiers).map(([t, l]) => `${t} ${l.length}`).join(", ");
   console.log(`${counts}, aliases ${Object.keys(aliases).length}`);
   if (!write) {
@@ -61,7 +61,7 @@ for (const [name, fn] of Object.entries(SOURCES)) {
   }
   const file = {
     name, source, retrieved: today, method: `${method ?? "Tiers from the source's own ranking (see this source in scripts/sources/)."} ${SHAPE_NOTE}`,
-    ...(query ? { query } : {}), fetched: [...new Set(fetched)].slice(0, 20), ...(shortForms ? { shortForms } : {}), tiers, aliases,
+    ...(query ? { query } : {}), fetched: [...new Set(fetched)].slice(0, 20), ...(shortForms ? { shortForms } : {}), tiers, ...(exact && { exact }), aliases,
   };
   writeFileSync(new URL(`${name}.json`, OUT), JSON.stringify(file, null, 1) + "\n");
 }

@@ -143,13 +143,12 @@ test("the James test: common names and words never get autocorrected into answer
   const bad = PLAYABLE.flatMap(jamesFailures);
   assert.deepEqual(bad, [], `${bad.length} James-test failures:\n${bad.join("\n")}`);
   // Hand answers and their aliases are deliberate ("Michael" = Michael Scott on the Office prompt); only count words a
-  // generated list accepts. ~150 as of 12 Dec 2026 (34 NHL teams), all real: surnames ("Roy", "Little"), titles ("Logan",
-  // "Turbo"), breeds ("Billy"). 189 after one-word films with 50k+ IMDb votes came back (Lion, Arthur, Christine,
-  // Abigail: real films). Check new hits are real before raising (node scratch script: list hits per prompt).
-  // "Name a video game" lists every Steam game, and "Chair", "Banana" and "Karen" really are games: exact titles there
-  // don't count. Typo-fixes there still do (huge lists match their Bar Down tail exactly, see match.ts).
+  // generated list accepts. Real characters called just "Gary" or "Bob" do count since 17 Dec 2026 (James: never reject a
+  // real niche answer), but typed exactly and only as a Wrister, so the cap is on hits that pay more than that.
+  // Check new hits are real before raising it. "Name a video game" lists every Steam game, and "Chair", "Banana" and
+  // "Karen" really are games: exact titles there don't count.
   const everyTitle = (p: Prompt, w: string, m?: string) => p.alsoValid === "VIDEO_GAMES" && !!m && key(w) === key(m);
-  const fromLists = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => { const j = judge(p, w); return j.tier !== "miss" && j.how !== "exact" && j.how !== "alias" && !everyTitle(p, w, j.matched); }));
+  const fromLists = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => { const j = judge(p, w); return j.points > 30 && j.how !== "exact" && j.how !== "alias" && !everyTitle(p, w, j.matched); }));
   assert.ok(fromLists.length < 200, `${fromLists.length} list hits on common words: lists are swallowing ordinary words`);
 });
 

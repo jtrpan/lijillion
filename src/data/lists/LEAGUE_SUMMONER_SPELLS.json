@@ -48,8 +48,43 @@
    "Teleport",
    "Teleport",
    "Unleashed Smite",
-   "Unleashed Teleport"
-  ]
+   "Unleashed Teleport",
+   "Bounce of the Poro King",
+   "Droppybara",
+   "Evocation",
+   "Laser Heal",
+   "Poro Charge",
+   "Resuscitate",
+   "When the Darkness Comes",
+   "Zhonya's Epiphany",
+   "A Dance with Death",
+   "Banner of Command",
+   "Blade Waltz",
+   "Brass Blast",
+   "Defensive Maneuvers",
+   "Demonic Clasp",
+   "Die Another Day",
+   "Feel the Burn",
+   "Frozen Foundations",
+   "Get Jinxed!",
+   "Growth Spurt",
+   "Now You See Me",
+   "Orbital Laser",
+   "Poltergeist",
+   "Spellcraft",
+   "Surge Field",
+   "Time Stop",
+   "Vanish",
+   "Warmup Routine"
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Recall",
+  "Warp",
+  "Castle",
+  "Flee",
+  "Interference"
+ ]
 }

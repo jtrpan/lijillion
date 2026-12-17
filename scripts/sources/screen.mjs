@@ -33,15 +33,15 @@ async function* tsv(file) {
 }
 const N = (v) => (v === "\\N" ? null : v);
 let TITLES;
-/** Every IMDb title (not episodes or games) with 500+ votes: { id, type, title, original, year, end, runtime, genres, votes }. Cached as JSON. */
+/** Every IMDb title (not episodes or games) with 20+ votes: { id, type, title, original, year, end, runtime, genres, votes }. Cached as JSON. */
 async function imdbTitles() {
   if (TITLES) return TITLES;
   const basics = imdbFile("title.basics"), ratings = imdbFile("title.ratings");
-  const cache = `${IMDB_DIR.replace(/\/$/, "")}/titles-500.json`;
+  const cache = `${IMDB_DIR.replace(/\/$/, "")}/titles-20.json`;
   if (existsSync(cache) && statSync(cache).mtimeMs > Math.max(statSync(basics).mtimeMs, statSync(ratings).mtimeMs))
     return (TITLES = JSON.parse(readFileSync(cache, "utf8")));
   const votes = new Map();
-  for await (const [id, , n] of tsv(ratings)) if (Number(n) >= 500) votes.set(id, Number(n));
+  for await (const [id, , n] of tsv(ratings)) if (Number(n) >= 20) votes.set(id, Number(n));
   const out = [];
   for await (const [id, type, title, original, adult, year, end, runtime, genres] of tsv(basics)) {
     if (!votes.has(id) || adult === "1" || /tvEpisode|videoGame|podcast/.test(type)) continue;
@@ -143,8 +143,11 @@ const films = (what, keep, cuts = { plankton: 0, schooler: 0.08, rare: 0.35 }, c
 /** A TV list: IMDb series and miniseries with `floor`+ votes that pass `keep`, ranked by votes. */
 const shows = (what, keep, floor = 4000, cap = true) => async () => {
   if (keep.length === 0) keep = await keep();
-  const entries = imdbEntries((await imdbTitles()).filter((r) => /^tv(Series|MiniSeries)$/.test(r.type) && r.votes >= floor && keep(r)));
-  return { source: `IMDb non-commercial datasets (title.basics + title.ratings): ${entries.length} ${what} with ${floor.toLocaleString("en")}+ votes; familiarity = IMDb votes`,
+  const all = (await imdbTitles()).filter((r) => /^tv(Series|MiniSeries)$/.test(r.type) && keep(r));
+  const entries = imdbEntries(all.filter((r) => r.votes >= floor));
+  // Every other real series counts too, down to 20 votes: typed exactly, Bar Down (a common-word title only as a Wrister, via second.json's rule).
+  const exact = [...new Set(all.sort((a, b) => b.votes - a.votes).flatMap((r) => [r.title, ...(r.original && LATIN.test(r.original) ? [r.original] : [])]))];
+  return { exact, source: `IMDb non-commercial datasets (title.basics + title.ratings): ${entries.length} ${what} with ${floor.toLocaleString("en")}+ votes (the rest, down to 20 votes, count when typed exactly); familiarity = IMDb votes`,
     ...(cap ? (r) => capCommon(r, entries) : (r) => r)(byQuantile(entries, { cuts: { plankton: 0, schooler: 0.08, rare: 0.35 } })) };
 };
 /**

@@ -132,6 +132,11 @@ export function index(p: Prompt): Index {
           add(text, a, "list");
         }
       }
+    for (const text of list.exact ?? []) {
+      const k = key(text);
+      const tier = isCommon(k) ? "schooler" : "deep-cut"; // a show called "Bob" is real, but no brag
+      if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: norm(text).split(" "), how: "list", x: true });
+    }
   }
   // Short forms → full names. Hand-written ones first, so they beat generated ones.
   for (const [short, full] of Object.entries(p.listAliases ?? {})) if (byName.has(key(full))) add(short, byName.get(key(full))!, "alias");

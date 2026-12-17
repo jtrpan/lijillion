@@ -1,0 +1,124 @@
+// Wide lists for open-ended prompts (food, gear, teams…): whole Wikipedia/wiki categories + list pages merged, so a rare real answer is never rejected.
+// Over-accepting here is deliberate (James, 2026-12-17): turning down a real niche answer is the worst thing the game can do.
+import { readFileSync } from "node:fs";
+import { category, flat, get, isCommonWord, noParen, wikitext } from "../lib.mjs";
+import { FR, unique } from "./inside.mjs";
+
+const W = "https://en.wikipedia.org/w";
+const LP = "https://lol.fandom.com";
+const un = (s) => s.replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>|<!--[\s\S]*?-->|<[^>]+>/g, "").replace(/\{\{[^{}]*\}\}/g, "").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/'''?|&nbsp;/g, " ").trim();
+/** Names on a list page: the start of each bullet, and the first cell of each table row (later cells are countries and the like). */
+const onPage = (t, stop) => {
+  let first = false;
+  return t.split(/\n==\s*(?:See also|References|External links|Further reading|Notes|Bibliography)/)[0].split(stop ?? /$^/)[0].split("\n").flatMap((l) => {
+    const b = l.match(/^[*#]+\s*(.+)/);
+    if (b) return [un(b[1]).split(/\s+[–-]\s+|\s*[—:,(]|\.\s|\.$|\bthumb\|/)[0]];
+    if (/^\|-/.test(l)) first = true;
+    else if (first && /^[|!]/.test(l)) {
+      first = false;
+      const c = l.match(/\[\[(?!File:|Image:)([^\]]+)\]\]/);
+      return c && !/^[^[]*\|\|/.test(l) ? [un(`[[${c[1]}]]`)] : [];
+    }
+    return [];
+  });
+};
+const JUNK = /^[-–{]|^from |found nationwide|^(List|Lists|Outline|History|Index|Category|Template|Portal|Glossary|Timeline) |^\d+$|https?:|^(See also|References|External links|Further reading|Notes|Canada|United States|Japan|Korea|Thailand|Vietnam|China)$| (cuisine|Awards?|Association|Museum|Festival)$/i;
+/** cats: whole categories; pages: list pages. */
+const wide = ({ cats = [], pages = [], host = W, stop, drop, lists = [], aliases }) => async () => {
+  const out = [];
+  for (const c of cats) {
+    const l = await category(c, host);
+    if (!l.length) throw new Error(`Empty: Category:${c}`);
+    out.push(...l.map((p) => p.name));
+  }
+  for (const p of pages) out.push(...onPage(await wikitext(p, host), stop));
+  const names = unique([...lists.flatMap(listFile), ...out].map((n) => noParen(n.replace(/&amp;/g, "&").trim())).filter((n) => n.length > 1 && n.length < 46 && !JUNK.test(n) && !drop?.test(n)));
+  return { source: `${host.slice(8)}: ${[...cats.map((c) => `Category:${c}`), ...pages, ...lists.map((l) => `our list ${l}`)].join(" + ")}`,
+    // "Rice", "Round": everyday words only count typed exactly, for a Wrister.
+    tiers: flat("deep-cut", names.filter((n) => !isCommonWord(n))), exact: names.filter((n) => isCommonWord(n)), ...(aliases && { aliases: aliases(names) }) };
+};
+const listFile = (n) => Object.values(JSON.parse(readFileSync(new URL(`../../src/data/lists/${n}.json`, import.meta.url), "utf8")).tiers).flat();
+/** "2014 eBay data breach" is what people call "eBay breach" / "eBay hack" / "eBay". */
+const hackNames = (names) => Object.fromEntries(names.flatMap((n) => {
+  const s = n.replace(/^\d{4}(–\d+)? /, "").replace(/ (data |security )?(breach(es)?|leaks?|hacks?|hacking|cyber-?attacks?|ransomware attacks?|attacks?|incident|scandal|worm|virus|malware|ransomware|trojan|botnet)$/i, "");
+  return s !== n && s.length > 3 ? [[s, n], [`${s} hack`, n], [`${s} breach`, n], [`${s} attack`, n]] : [[`${n} hack`, n], [`${n} breach`, n]];
+}));
+
+const lines = async (url) => (await get(url, { text: true })).replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/<(br|\/p|\/li|\/h\d|\/div|\/td|\/a|\/span)[^>]*>/g, "\n").replace(/<[^>]+>/g, "")
+  .replace(/&amp;/g, "&").replace(/&#0?39;|&rsquo;|’/g, "'").replace(/&nbsp;|&reg;|[®™]/g, " ").split("\n").map((l) => l.trim()).filter(Boolean);
+const FFN = "https://fastfoodnutrition.org/wendys";
+/** Read off the articles named in each source (no list to fetch): only names printed there. */
+const WENDYS_READ = `Superbar|Salad bar|Frescata|Fresh Stuffed Pita|Chicken Caesar pita|Classic Greek pita|Garden Veggie pita|Garden Ranch Chicken pita|Chicken Cordon Bleu Sandwich|Hot Stuffed Potatoes|Broccoli and cheese baked potato|Biggie Fries|Biggie Drink|Chili, Chips 'n Cheese|Carolina Classic|Country French Chicken Sandwich|Cheddar Lovers' Bacon Cheeseburger|Wendy Melt|Country Fried Steak Sandwich|Bacon Portabella Mushroom Melt|Bacon Mushroom Melt|Wild Mountain Chicken Sandwich|4-Alarm Spicy Chicken Sandwich|Bacon Fondue Fries|Queso Burger|Queso Chicken Sandwich|Queso Fries|Coffee Toffee Twisted Frosty|Twisted Frosty|BLT Cobb Salad|Chicken Asiago Ranch Flatbread|Original Fries|Big Classic|Super Value Menu|Dave's Deluxe|Fresh Salads to Go|Boneless Wings|Mac and cheese|Pretzel Bacon Cheeseburger|S'Awesome Sauce|Hot Honey Sauce`.split("|");
+// Every one of these is named in at least one of the articles in the source line, as thrown on the ice at a hockey game.
+const ICE_READ = `Hats|Octopus|Teddy bears|Hamburgers|Jerseys|Plastic rats|Catfish|Waffles|Beef|Rat traps|Lobster|Fish|Salmon|Rubber snakes|Shark|Dead duck|Bra|Water bottle|Beer bottle|Beer cups|Umbrella|Smoke bomb|Stink bomb|Flare|Orange pucks|Gophers|Prosthetic leg|Chicken|Paper airplanes|Alarm clock|Programs|Stick|Bench`.split("|");
+
+export default {
+  WENDYS_ITEMS: async () => {
+    const menu = (await lines(FFN)), now = menu.flatMap((l, i) => (/^-? ?[\d-]+ calories/.test(menu[i + 1] ?? "") ? [l] : []));
+    const all = await lines(`${FFN}/discontinued`);
+    const old = all.flatMap((l, i) => (/^-? ?[\d-]+ calories/.test(all[i + 1] ?? "") ? [l] : []));
+    if (now.length < 100 || old.length < 80) throw new Error(`Wendy's: ${now.length} + ${old.length}`);
+    const names = unique([...now, ...old, ...WENDYS_READ].map((n) => noParen(n).replace(/, (Small|Small Cup|Plain|Kids' Meal|Jr\. Single)$/, "")));
+    return { source: `${FFN} (today's menu) + ${FFN}/discontinued + discontinued items named by Stacker, AOL, Mental Floss, History Oasis, The Takeout and Chowhound`, tiers: flat("deep-cut", names),
+      aliases: Object.fromEntries(names.flatMap((n) => [n.replace(/ (Sandwich|Cheeseburger|Burger|Salad|Frosty|Nutrition)$/, ""), n.replace(/\bJr\.? /, "Junior "), n.replace(/ Sandwich$/, " Burger")].filter((a) => a !== n && a.length > 4 && !names.includes(a)).map((a) => [a, n]))) };
+  },
+  PLATEUP_MAINS: async () => {
+    const l = await lines("https://wiki.plateupgame.com/recipes"), from = l.indexOf("Eating Time");
+    const names = unique(l.slice(from + 1).filter((n, i, a) => a[i - 1] === "Main" || a[i - 1] === "Dessert"));
+    if (names.length < 18) throw new Error(`PlateUp: ${names.length}`);
+    return { source: "wiki.plateupgame.com/recipes (the official wiki): every base recipe, mains and desserts", tiers: flat("deep-cut", names) };
+  },
+  BEAVERTAILS: async () => {
+    const l = (await lines("https://beavertails.com/products")).filter((n) => !/^Salty/.test(n));
+    const names = unique(l.filter((n, i, a) => /^BeaverTails.*Pastry$/.test(a[i - 1] ?? "") && n.length < 40));
+    if (names.length < 10) throw new Error(`BeaverTails: ${names.length}`);
+    return { source: "beavertails.com/products: every BeaverTails Pastry on the menu", tiers: flat("deep-cut", names) };
+  },
+  ICE_THROWS: async () => ({ source: "Read from CBC Sports (7 memorable things hockey fans have thrown on the ice), Mental Floss (10 Weird Things; Octopuses, Beef & Other Items), The Hockey News (Things thrown on the ice), Bleacher Report (Craziest Items)", tiers: flat("deep-cut", ICE_READ) }),
+  ESPORTS_ORGS: async () => {
+    const lol = (await category("Teams", LP)).map((p) => p.name);
+    const wd = (await get("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent('SELECT DISTINCT ?l WHERE { ?x wdt:P31 wd:Q61974339; rdfs:label ?l FILTER(LANG(?l)="en") }'))).results.bindings.map((b) => b.l.value);
+    const wp = [];
+    for (const c of ["Counter-Strike teams", "Dota teams", "Valorant teams", "Overwatch League teams", "Call of Duty League teams", "Esports teams based in the United States", "Esports teams based in South Korea", "Esports teams based in China"]) wp.push(...(await category(c, W)).map((p) => p.name));
+    const names = unique([...wp, ...wd, ...lol].map(noParen).filter((n) => !/^Q\d+$|^List of/.test(n)));
+    const have = new Set(names.map((n) => n.toLowerCase()));
+    return { source: "lol.fandom.com: Category:Teams + Wikidata: esports teams (Q61974339) + en.wikipedia.org: Counter-Strike, Dota, Valorant, Overwatch League, Call of Duty League, US, Korean and Chinese team categories",
+      tiers: flat("deep-cut", names), aliases: Object.fromEntries(names.map((n) => [n.replace(/^Team | (Esports|Gaming|eSports|E-sports|Esports Club|Club)$/g, ""), n]).filter(([a, n]) => a !== n && a.length > 2 && !have.has(a.toLowerCase()))) };
+  },
+  FAMOUS_HACKS: wide({ cats: ["Cyberattacks", "Data breaches", "Computer worms", "Ransomware"], pages: ["List of data breaches", "List of cyberattacks"], drop: /Hack Team|Group$|Squad$|Hacktivista|Foundation$|notification laws|cell ?phone surveillance|^(Cyberattacks (by|against)|Data breaches in)|^(Anonymous|Anonplus|Antisec Movement|CyberBerkut|LulzRaft|Dark Basin|The Dark Overlord|World of Hell|Denis Periša|Park Jin Hyok|Stargazer Goblin|Li Yi Bar|Cyberterrorism|Cyberwarfare.*|Email hacking|Medical data breach|Record sealing|Anti-worm|Attack vector|Patriotic hacking|Stresser|Supply chain attack|Ransomware as a service|Initial access broker|No More Ransom|The Ransomware Hunting Team|U\.S\. Ransomware Task Force|Cyberattack|Ransomware|Data breach|Computer worm|zero-day|voice phishing|Various|Brute-force attack|Data center security|Unknown)$/i, aliases: hackNames }),
+  BURGER_CHAINS: wide({ cats: ["Fast-food hamburger restaurants", "Hamburger restaurants", "Hamburger restaurants in the United States"], pages: ["List of hamburger restaurants"], drop: /Bodenstedt|franchisees/ }),
+  BBQ_MEATS: wide({ cats: ["Barbecue", "Smoked meat", "Cuts of beef", "Cuts of pork", "Cuts of lamb", "Grilled skewers", "Sausages"], pages: ["List of sausages", "List of steak dishes"],
+    drop: /grill|charcoal|starter|lighter|smoking|oven|griddle|iron$|\b(Inc|Company|Society|Farm|BBQGuys|circuit|horno|mangal|tandoor|shichirin|rotisserie|buccan)\b|^[-–']|^from |found nationwide|do not have|brand name|Barbecue in|Regional variations|Alliance|Affair of|sausage making|casing|Ardie|Schafer|Bugyou|Roštiljijada|^(Barbecue|Smoked meat|Sausage|Salumi|Round|St|Medallion|Corn on the cob|Quail eggs|Cut of .*|Beef alternative merchandising)$/i }),
+  CANADIAN_FOODS: wide({ cats: ["Canadian cuisine", "Canadian desserts", "Canadian snack foods", "Cuisine of Quebec", "Cuisine of Newfoundland and Labrador", "Canadian confectionery", "Canadian drinks", "Indigenous cuisine in Canada", "Canadian cuisine stubs"], pages: ["Canadian cuisine"], stop: /\n==+\s*(?:Food festivals|Festivals|Cultivars|Agricultur)/i, drop: /Brew|Factories|Food Guide|with the Wolfman|Oven$|grilling|^(AnnaLena|Back|Calgary|Labrador|West Coast|Brands|St\. Lawrence|La Binerie Mont-Royal|Le Riopelle|Clam garden|Liliget Feast House|Coffeehouses.*|Miscellaneous.*|Pizzerias|Condiments|Mr|Québécois dish|Doukhobour-Canadian|La Poutine Week|Reload|J\.P|hamburger|chow mein|Pancake|Donald Sutherland|Snacks|Cereal|Coffee|Bread|Toffee|Fast food|Alcohol Global.*|Non-alcoholic drinks|Pudding|Chocolate (bars|candy)|Candy\/sweets)$/ }),
+  JAPANESE_FOODS: wide({ lists: ["JAPANESE_DISHES"], cats: ["Japanese cuisine", "Ramen", "Japanese desserts and sweets"], pages: ["List of Japanese desserts and sweets", "List of Japanese condiments"], drop: /restaurant|museum|instant noodle brands/i }),
+  KOREAN_FOODS: wide({ lists: ["KOREAN_DISHES"], cats: ["Korean cuisine", "Street food in South Korea"], pages: ["List of Korean desserts"] }),
+  THAI_FOODS: wide({ lists: ["THAI_DISHES"], cats: ["Thai cuisine", "Thai desserts and snacks"], pages: ["List of Thai desserts and snacks"] }),
+  VIETNAMESE_FOODS: wide({ lists: ["VIETNAMESE_DISHES"], cats: ["Vietnamese cuisine"] }),
+  DIM_SUM_ALL: wide({ lists: ["DIM_SUM"], cats: ["Dim sum"] }),
+  KITCHEN_TOOLS: wide({ lists: ["KITCHEN_UTENSILS"], cats: ["Kitchenware", "Cooking appliances", "Cookware and bakeware", "Food preparation utensils", "Kitchen knives", "Eating utensils", "Serving utensils"], pages: ["List of cooking appliances", "List of cooking vessels", "List of eating utensils"] }),
+  SEASONINGS: wide({ lists: ["SPICES_AND_HERBS"], cats: ["Herbs", "Spices", "Herb and spice mixtures"] }),
+  EGG_DISHES: wide({ cats: ["Egg dishes"], pages: ["List of egg dishes"] }),
+  HOCKEY_GEAR: wide({ cats: ["Ice hockey equipment"], pages: ["Ice hockey equipment"], drop: /Compan|Corporation|Partners|^(CCM|Bauer|Sherwood|New Balance|Warrior|Vaughn|Fischer|STX|True Temper|Ice hockey equipment)$/ }),
+  PIZZA_TOPPINGS: async () => {
+    const r = await wide({ cats: ["Cuts of beef", "Cuts of pork", "Smoked meat", "Edible fungi", "Leaf vegetables", "Condiments"], pages: ["List of vegetables", "List of culinary fruits", "List of sausages", "List of sauces", "List of types of seafood"] })();
+    return { ...r, source: `${r.source} + our cheese and herb lists`, tiers: flat("deep-cut", unique([...r.tiers["deep-cut"], ...listFile("CHEESES"), ...listFile("SPICES_AND_HERBS")]).filter((n) => !/ice-cream/i.test(n))) };
+  },
+  // "Anything from the series": every page on the Infinity Blade wiki.
+  INFINITY_BLADE: async () => {
+    const names = [];
+    for (let from = ""; from !== undefined;) {
+      const r = await get(`https://infinityblade.fandom.com/api.php?action=query&list=allpages&aplimit=500&apfilterredir=nonredirects&format=json&apfrom=${encodeURIComponent(from)}`);
+      names.push(...r.query.allpages.map((p) => noParen(p.title)));
+      from = r.continue?.apcontinue;
+    }
+    const ok = unique(names).filter((n) => !/ in Infinity Blade|^Archives|Wiki|\/|^(Goals|Mods|Keys|Currency|Codex|Dice|Box|Cardboard|Fortnite|Official Podcasts)$/.test(n));
+    return { source: "Infinity Blade Wiki: every article", tiers: flat("deep-cut", ok.filter((n) => !isCommonWord(n))), exact: ok.filter((n) => isCommonWord(n)) };
+  },
+  OTTAWA_SPORTS_TEAMS: wide({ cats: ["Sports clubs and teams in Ottawa", "Ice hockey teams in Ottawa", "Soccer clubs in Ottawa", "Defunct sports clubs and teams in Ottawa"], drop: /^Ottawa (Senators|67's|Lynx)$/ }),
+  YG_ARTISTS: wide({ cats: ["YG Entertainment artists"], drop: /discography/ }),
+  DND_CLASSES: async () => {
+    const names = (await category("Classes", FR)).map((p) => p.name).filter((n) => !/^(Class|Subclass|List of)/.test(n));
+    return { source: "forgottenrealms.fandom.com: Category:Classes (every edition, prestige classes too)", tiers: flat("deep-cut", unique(names)) };
+  },
+  DND_SEA_MONSTERS: wide({ host: FR, cats: ["Aquatic creatures", "Creatures found in seas and oceans", "Swimming creatures"] }),
+};

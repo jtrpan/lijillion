@@ -45,7 +45,11 @@
    "Competitive Play",
    "Custom Game",
    "Unranked"
-  ]
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Experimental"
+ ]
 }

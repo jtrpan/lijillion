@@ -63,8 +63,25 @@
    "Big Malasada",
    "Pewter Crunchies",
    "Max Honey",
-   "Rage Candy Bar"
-  ]
+   "Rage Candy Bar",
+   "ApriJuice",
+   "Bitter Berry",
+   "Burnt Berry",
+   "Gold Berry",
+   "Ice Berry",
+   "Mint Berry",
+   "MiracleBerry",
+   "MysteryBerry",
+   "Pokéblock",
+   "PRZCureBerry",
+   "PSNCureBerry",
+   "Secret Potion",
+   "White Herb"
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Tea"
+ ]
 }

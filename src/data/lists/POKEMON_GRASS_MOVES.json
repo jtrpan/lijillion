@@ -72,8 +72,15 @@
    "Flower Trick",
    "Matcha Gotcha",
    "Bloom Doom",
-   "Max Overgrowth"
+   "Max Overgrowth",
+   "G-Max Drum Solo",
+   "G-Max Sweetness",
+   "G-Max Tartness",
+   "G-Max Vine Lash"
   ]
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Growth"
+ ]
 }

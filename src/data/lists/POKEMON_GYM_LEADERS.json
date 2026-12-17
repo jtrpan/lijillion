@@ -87,8 +87,42 @@
    "Wattson",
    "Whitney",
    "Winona",
-   "Wulfric"
-  ]
+   "Wulfric",
+   "Agatha",
+   "Bede",
+   "Clembot",
+   "Kaz",
+   "Kiyo",
+   "Klara",
+   "Koichi",
+   "Liza",
+   "Lola",
+   "Marnie",
+   "Meowth",
+   "Mr. Moore",
+   "Peony",
+   "Tyme",
+   "Visquez",
+   "Yas"
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Aaron",
+  "Avery",
+  "Daisy",
+  "Drake",
+  "Flint",
+  "Forrest",
+  "Gold",
+  "James",
+  "Jessie",
+  "Lily",
+  "Miles",
+  "Mustard",
+  "Tate",
+  "Violet",
+  "Walker"
+ ]
 }

@@ -1225,7 +1225,8 @@
       "MyDoom",
       "CryptoLocker",
       "Colonial Pipline",
-      "Conficer"
+      "Conficer",
+      "petya"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -1886,14 +1887,15 @@
       "chilling smite",
       "unleashed teleport",
       "Primal Smite",
-      "Hexflash"
+      "Hexflash",
+      "Flee",
+      "Banner of Command",
+      "Resuscitate",
+      "Recall"
     ],
     "reject": [
       "Poro Toss",
       "To the King",
-      "Flee",
-      "Banner of Command",
-      "Resuscitate",
       "Conqueror",
       "Blink",
       "Shield",
@@ -1902,8 +1904,7 @@
       "table",
       "xkqzv",
       "Hextech Mark",
-      "Flashtraption",
-      "Recall"
+      "Flashtraption"
     ]
   },
   "lol-yordle": {
@@ -2660,7 +2661,9 @@
       "Flossie",
       "Glossie",
       "Speckless",
-      "Rudolph the Red Nosed Reindeer"
+      "Rudolph the Red Nosed Reindeer",
+      "Clarice",
+      "Fireball"
     ],
     "reject": [
       "Sven",
@@ -2671,7 +2674,6 @@
       "Frosty",
       "Thunder",
       "Lightning",
-      "Clarice",
       "Elf",
       "Reindeer",
       "Moose",
@@ -3071,14 +3073,14 @@
       "Warden",
       "Bandit",
       "vandal",
-      "Operater"
+      "Operater",
+      "Golden Gun"
     ],
     "reject": [
       "AWP",
       "AK-47",
       "M4A4",
       "Desert Eagle",
-      "Golden Gun",
       "Knife",
       "Wingman",
       "Kraber",
@@ -3424,7 +3426,8 @@
       "Deadpool",
       "Wolverine",
       "Miles Morales",
-      "Squirrel Girl"
+      "Squirrel Girl",
+      "Agent 33"
     ],
     "reject": [
       "Batman",
@@ -3753,7 +3756,8 @@
       "Two pair",
       "Quads",
       "Royal flush",
-      "Straight"
+      "Straight",
+      "dead man's hand"
     ],
     "reject": [
       "Blackjack",
@@ -4279,10 +4283,10 @@
       "Creed",
       "Mose",
       "Holly",
-      "Toby"
+      "Toby",
+      "Rachel"
     ],
     "reject": [
-      "Rachel",
       "Ross",
       "Sheldon"
     ]
@@ -4294,7 +4298,10 @@
       "Gunther",
       "Janice",
       "Ugly Naked Guy",
-      "Phoebe"
+      "Phoebe",
+      "Gary",
+      "Doug",
+      "Joanna"
     ],
     "reject": [
       "Dwight",
@@ -8642,12 +8649,12 @@
       "Raw Beef",
       "Beef",
       "Suspicious Stew",
-      "Sus Stew"
+      "Sus Stew",
+      "Pizza"
     ],
     "reject": [
       "Diamond",
       "Creeper",
-      "Pizza",
       "Stick",
       "James",
       "table",
@@ -8862,14 +8869,14 @@
       "Liza",
       "Grusha",
       "Crasher Wake",
-      "Wake"
+      "Wake",
+      "James"
     ],
     "reject": [
       "Ash",
       "Pikachu",
       "Professor Oak",
       "Cynthia",
-      "James",
       "table",
       "zqxjv"
     ]
@@ -15529,6 +15536,36 @@
       "James",
       "table",
       "zqxjv"
+    ]
+  },
+  "korean-food": {
+    "accept": [
+      "kimchi fried rice"
+    ]
+  },
+  "ottawa-sports-team": {
+    "accept": [
+      "Nepean Raiders",
+      "Ottawa Jr Senators",
+      "Gee-Gees"
+    ]
+  },
+  "smash-fighter": {
+    "accept": [
+      "Fox McCloud",
+      "Samus Aran"
+    ]
+  },
+  "cyberattack-type": {
+    "accept": [
+      "golden ticket",
+      "web skimming"
+    ]
+  },
+  "nhl-gone-team": {
+    "accept": [
+      "Toronto St Pats",
+      "Mighty Ducks of Anaheim"
     ]
   }
 }

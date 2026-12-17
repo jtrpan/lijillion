@@ -223,7 +223,35 @@
    "Zhang leader",
    "Zhao",
    "Zuko"
-  ]
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Chan",
+  "Chin",
+  "Ding",
+  "Due",
+  "Hide",
+  "Hope",
+  "How",
+  "Jet",
+  "Jin",
+  "June",
+  "La",
+  "Lee",
+  "Li",
+  "Lily",
+  "Mai",
+  "Ming",
+  "Oh",
+  "Slim",
+  "Song",
+  "Star",
+  "Sung",
+  "Than",
+  "Tho",
+  "Wu",
+  "Yu"
+ ]
 }

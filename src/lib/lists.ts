@@ -10,12 +10,14 @@ export interface ListFile {
   query?: string;
   method?: string;
   tiers: Partial<Record<Tier, string[]>>;
+  /** Bar Down names that only count typed exactly (every small TV show, every Marvel extra). */
+  exact?: string[];
   aliases?: Record<string, string>;
   shortForms?: "nicknames" | "surnames";
 }
 
 const LISTS = new Map<string, Tiered>();
-export const registerList = (f: ListFile) => void LISTS.set(f.name, { ...f.tiers, aliases: f.aliases ?? {}, shortForms: f.shortForms });
+export const registerList = (f: ListFile) => void LISTS.set(f.name, { ...f.tiers, exact: f.exact, aliases: f.aliases ?? {}, shortForms: f.shortForms });
 export const getList = (name?: string) => (name ? LISTS.get(name) : undefined);
 export const hasList = (name: string) => LISTS.has(name);
 

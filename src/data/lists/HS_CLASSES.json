@@ -19,7 +19,11 @@
    "Shaman",
    "Warlock",
    "Warrior"
-  ]
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Monk"
+ ]
 }

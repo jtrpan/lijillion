@@ -2135,7 +2135,45 @@
    "Chinese Family",
    "City Pho Workers",
    "Late Zipline Couple"
-  ]
+  ],
+  "schooler": []
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Allison",
+  "Ashley",
+  "Beth",
+  "Billy",
+  "Chad",
+  "Charlotte",
+  "Chris",
+  "Clark",
+  "Connor",
+  "Diego",
+  "Douglas",
+  "Esther",
+  "Francis",
+  "Gregory",
+  "Helen",
+  "Jake",
+  "Jenny",
+  "Jessie",
+  "Jim",
+  "Kelly",
+  "Kevin",
+  "Larry",
+  "Laura",
+  "Megan",
+  "Mercedes",
+  "Michael",
+  "Mike",
+  "Nancy",
+  "Nate",
+  "Nathan",
+  "Peter",
+  "Sarah",
+  "Theresa",
+  "Thomas",
+  "Vladimir"
+ ]
 }

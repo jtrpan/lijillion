@@ -289,7 +289,19 @@
    "Baxcalibur",
    "Walking Wake",
    "Iron Crown",
-   "Sinistea"
+   "Sinistea",
+   "Alcremie",
+   "Castform",
+   "Darmanitan",
+   "Gastrodon",
+   "Gimmighoul",
+   "Meowth",
+   "Minior",
+   "Necrozma",
+   "Ninetales",
+   "Roaring Moon",
+   "Shellos",
+   "Vivillon"
   ]
  },
  "aliases": {
@@ -342,5 +354,8 @@
   "Gigantamax Hatterene": "Hatterene",
   "Mega Glimmora": "Glimmora",
   "Mega Baxcalibur": "Baxcalibur"
- }
+ },
+ "exact": [
+  "Persian"
+ ]
 }

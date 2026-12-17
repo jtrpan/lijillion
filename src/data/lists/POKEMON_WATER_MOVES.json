@@ -62,8 +62,16 @@
    "Hydro Steam",
    "Hydro Vortex",
    "Oceanic Operetta",
-   "Max Geyser"
+   "Max Geyser",
+   "G-Max Cannonade",
+   "G-Max Foam Burst",
+   "G-Max Hydrosnipe",
+   "G-Max Rapid Flow",
+   "G-Max Stonesurge"
   ]
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Splash"
+ ]
 }

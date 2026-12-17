@@ -213,8 +213,20 @@
    "Extreme Evoboost",
    "Veevee Volley",
    "Max Guard",
-   "Max Strike"
+   "Max Strike",
+   "G-Max Cuddle",
+   "G-Max Gold Rush",
+   "G-Max Replenish",
+   "Gust",
+   "Karate Chop",
+   "Sand Attack",
+   "Sweet Kiss"
   ]
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Bite",
+  "Charm",
+  "Moonlight"
+ ]
 }

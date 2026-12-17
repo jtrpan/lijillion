@@ -35,7 +35,17 @@
    "Refinery",
    "Science facility",
    "Starport",
-   "Supply depot"
+   "Supply depot",
+   "Drakken Laser",
+   "Hive Mind Emulator",
+   "Merc Compound",
+   "Mercenary Compound",
+   "Perdition Turret",
+   "Psi Disrupter",
+   "Tech Reactor",
+   "Devastation Turret",
+   "Radar Tower",
+   "Starbase"
   ]
  },
  "aliases": {}

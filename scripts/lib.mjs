@@ -33,6 +33,7 @@ async function get(url, { text = false } = {}) {
       writeFileSync(file, JSON.stringify(json));
       return json;
     }
+    if (r?.status === 404 || json?.error?.code === "missingtitle") throw new Error(`Not there: ${url}`); // a retry can't help
     // MediaWiki answers rate limits with HTTP 200 + {error}: retry those too, and never cache them
     const wait = Number(r?.headers.get("retry-after")) * 1000 || 4000 * attempt; // be polite on 429s
     console.warn(`  retry ${attempt} (${json?.error?.code ?? r?.status ?? "network"}) in ${wait / 1000}s`);
@@ -305,6 +306,20 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
     `Wrister to ${(c.schooler * 100).toFixed(0)}%, Snipe to ${(c.rare * 100).toFixed(0)}%, Bar Down after. ` +
     `Score at the cuts: ${at(bounds.plankton)} / ${at(bounds.schooler)} / ${at(bounds.rare)}.`;
   return { tiers, aliases, method, ...(shortForms ? { shortForms } : {}) };
+}
+
+/**
+ * Names a second, independent source has and ours didn't (scripts/sources/second.json, written by scripts/second.mjs).
+ * A name that's also an everyday word or first name ("Gary" on Friends) counts, but only as a Wrister: right, not a brag.
+ */
+export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSync(new URL("./sources/second.json", import.meta.url), "utf8"))) {
+  const { names = [], exact } = second[name] ?? {};
+  const have = new Set(Object.values(tiers).flat().map(key));
+  const fresh = (l) => l.filter((n) => key(n) && !have.has(key(n)) && have.add(key(n)));
+  // Everyday words and first names only ever count typed exactly, so they can't catch typos of something else.
+  const loose = exact ? [] : fresh(names.filter((n) => !isCommonWord(n))), tail = fresh([...more, ...names]);
+  if (loose.length) (tiers["deep-cut"] ??= []).push(...loose);
+  return { tiers, ...(tail.length && { exact: tail }) };
 }
 
 export { LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
