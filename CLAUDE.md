@@ -203,7 +203,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - **2026-12-17**: Third merge (codex 331328a + copilot 8172010), reviewed and fixed (docs/REBUILD_LOG.md, last section): then 12 leftovers from wiki categories: 304/380
   ticked. Codex and Copilot are out of quota until January, so the 25 public leftovers are Claude's too. After removing a
   sitelink cutoff, always list the answers that got RARER in a replay, not only the ones that became a miss.
-- **Still open**: 3 `placeholder: true` friend-group prompts need James's real answers (dish, disaster, gift); the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
+- **Still open**: no placeholder prompts are left; the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
 - **Next (agreed 2026-12-02)**: rank answers per prompt type, since there will never be enough players to calibrate:
   common nouns (fruit, weapon) → Small World of Words association counts for the most common answers + subtitle
   word frequency for the rest; films → IMDb vote counts; famous people → Pantheon / Wikidata language-edition count;
