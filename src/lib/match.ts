@@ -150,6 +150,8 @@ export function index(p: Prompt): Index {
     // A generated surname that's also a common word ("Paul", "House") only points at a famous entry (Wrister or better).
     const generic = isCommon(key(short)) || /^\d+$/.test(key(short)); // "Six" is "6" by now
     if (a && (list?.shortForms === "nicknames" || !generic || a.points <= POINTS.schooler)) add(short, a, "listAlias");
+    // A cast's common first name ("Val" = Val Johnson) counts, but as a Wrister: typing "Gary" everywhere mustn't pay.
+    else if (a && list?.shortForms === "names") add(short, { ...a, tier: "schooler", points: POINTS.schooler }, "listAlias");
   }
   // Subtitled names: "Captain Toad: Treasure Tracker" is also "Captain Toad" and "Treasure Tracker". Existing names keep
   // their key, and the most popular of several "WarioWare: …" games gets the bare title (entries are in tier order).

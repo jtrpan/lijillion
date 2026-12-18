@@ -26,7 +26,7 @@ async function wikiAliases(host, cats_, out, { drop, fix = (n) => n } = {}) {
   for (const c of cats_)
     for (const [from, to] of await redirectsInto(c, host).catch(() => [])) {
       const name = keep.get(key(fix(noParen(to)))), short = noParen(from);
-      if (!name || keep.has(key(short)) || key(short).length < 2 || /\/|[^\u0000-\u024F’'“”–—…]/.test(short) || drop?.test(short)) continue;
+      if (!name || keep.has(key(short)) || key(short).length < 2 || /\/|[^\u0000-\u024F’'“”–—…]/.test(short) || drop?.test(short) || /\b(unnamed|unknown|parents?|mother|father|mom|dad|daughter|wife|husband|brother|sister|uncle|aunt|(boy|girl)?friend)\b|['’]s$/i.test(short)) continue; // a description, not a name
       al[short] = name;
     }
   return al;
@@ -71,7 +71,7 @@ const spells = (label, keep, ...frCats) => async () => {
 const units = (race) => cats(SC, [`StarCraft II ${race} units`, `StarCraft ${race} units`, `StarCraft II ${race} campaign units`],
   { more: [`StarCraft II ${race} NPC units`], drop: /\b(cocoon|egg)$/i, fix: (n) => n.replace("AH/G-24 ", "").replace("Quantradyne APOD-33 ", "") });
 /** The first name of everyone with a surname, unless two share it or it's a normal word. */
-const firstNames = (names) => Object.fromEntries(names.map((n) => [n.split(" ")[0], n]).filter(([f, n], _, all) =>
+const firstNames = (names) => Object.fromEntries(names.filter((n) => !/['’]s\b/.test(n)).map((n) => [n.split(" ")[0], n]).filter(([f, n], _, all) =>
   f !== n && !/^(Lady|Madam)$/.test(f) && !isCommonWord(f) && !names.includes(f) && all.filter(([g]) => g === f).length === 1));
 const POKE = "https://pokemon.fandom.com";
 

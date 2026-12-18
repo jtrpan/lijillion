@@ -3,6 +3,7 @@
 
   words.py common                       → writes src/data/common.json (words the matcher never "autocorrects")
   words.py zipf "ray gun" Nuketown ...  → {"ray gun": 3.1, ...}  word/phrase familiarity (wordfreq Zipf scale, 0-8)
+  words.py dictionary Kenny Pirate ...  → ["Pirate"]: the ones that are dictionary words, not only names
   words.py wordnet fruit.n.01 [--depth 2] [-x edible_nut.n.01 ...]
                                         → every word under those WordNet synsets: [{"name", "aliases", "zipf"}],
                                           one entry per synset (its most common lemma), synonyms as aliases.
@@ -40,6 +41,27 @@ def common():
     }
     (ROOT / "src/data/common.json").write_text(json.dumps(out) + "\n")
     print(f"wrote src/data/common.json: {len(words)} words")
+
+
+def _wn():
+    import nltk
+    nltk.data.path.insert(0, str(ROOT / ".venv/nltk_data"))
+    try:
+        from nltk.corpus import wordnet as wn
+        wn.synsets("dog")
+    except LookupError:
+        nltk.download("wordnet", download_dir=str(ROOT / ".venv/nltk_data"), quiet=True)
+        from nltk.corpus import wordnet as wn
+    return wn
+
+
+def dictionary(words):
+    """The words a dictionary has in lower case ("pirate", "will"): not just a name ("Kenny", "Trevor")."""
+    wn = _wn()
+    def known(w):
+        forms = {w.lower(), wn.morphy(w.lower()) or w.lower()}  # "tentacles" → tentacle
+        return any(l.name() in forms for s in wn.synsets(w.lower()) for l in s.lemmas())
+    print(json.dumps([w for w in words if known(w)]))
 
 
 def wordnet(args):
@@ -86,5 +108,7 @@ if __name__ == "__main__":
         print(json.dumps({w: round(zipf(w), 2) for w in rest}))
     elif cmd == "wordnet":
         wordnet(rest)
+    elif cmd == "dictionary":
+        dictionary(rest)
     else:
         print(__doc__)

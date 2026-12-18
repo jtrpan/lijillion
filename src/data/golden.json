@@ -15618,7 +15618,10 @@
       "Goggles",
       "towel",
       "swim cap",
-      "aquafit"
+      "aquafit",
+      "pool deck",
+      "pool lift",
+      "diving well"
     ],
     "reject": [
       "Ice",
@@ -15654,7 +15657,9 @@
       "patrol rider",
       "Swim Patrol",
       "IFA",
-      "NL Waterfront"
+      "NL Waterfront",
+      "Assistant Instructor",
+      "Award of Merit"
     ],
     "reject": [
       "Gold Medallion",
@@ -15903,6 +15908,43 @@
       "Mario",
       "Pikachu",
       "Kirby"
+    ]
+  },
+  "swim-stroke": {
+    "accept": [
+      "front crawl",
+      "breaststroke",
+      "fly",
+      "doggy paddle",
+      "eggbeater",
+      "arm tow",
+      "whip kick",
+      "trudgen",
+      "sidestroke"
+    ],
+    "reject": [
+      "Penalty kill",
+      "Slapshot",
+      "Cannonball",
+      "Bellyflop"
+    ]
+  },
+  "swim-event": {
+    "accept": [
+      "100 free",
+      "200 IM",
+      "4x100 medley relay",
+      "10k",
+      "50 fly",
+      "1 mile freestyle",
+      "200m obstacle event",
+      "Mile"
+    ],
+    "reject": [
+      "Water polo",
+      "Diving",
+      "Plunge for distance",
+      "1650 free"
     ]
   }
 }

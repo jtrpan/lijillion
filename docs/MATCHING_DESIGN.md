@@ -119,3 +119,7 @@ A leading title drops when the rest isn't a common word ("Sir Roland" = "Roland"
 "Doctor/Dr", "Mister/Mr", "Saint/St" are one word. Lists built from wiki categories (`cats`/`both` in inside.mjs) take every
 redirect into those pages as an alias (`redirectsInto` in lib.mjs): old names ("Superstorm"), short forms ("EDZ"),
 misspellings and real names. Small game lists where short forms are normal ("Sub", "Spain") set `shortForms: "nicknames"`.
+Fan-wiki character casts (`wiki()` in wikis.mjs) take the wiki's redirects too, minus descriptions ("Zuko's mother",
+"Unnamed fire Avatar": you need to know the name) and common dictionary words ("Pirate" for Patchy the Pirate; WordNet via
+`words.py dictionary`). Their lists set `shortForms: "names"`: a unique first name that is also a common word counts
+as a Wrister ("Val" = Val Johnson), so typing "Gary" on a 2,400-character cast can't pay a Bar Down.

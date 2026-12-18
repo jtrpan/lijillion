@@ -13,7 +13,7 @@ export interface ListFile {
   /** Bar Down names that only count typed exactly (every small TV show, every Marvel extra). */
   exact?: string[];
   aliases?: Record<string, string>;
-  shortForms?: "nicknames" | "surnames";
+  shortForms?: "nicknames" | "surnames" | "names";
 }
 
 const LISTS = new Map<string, Tiered>();

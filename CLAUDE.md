@@ -278,3 +278,12 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Slay the Spire relics/cards, BG3 companions, Humankind cultures, Helldivers 2 stratagems (model codes stripped),
   Brawlhalla legends. headByHand: the heads are Claude's picks, all checked to exist in the list. New categories are in
   the games theme + "Other games" pack. Not done: Avorion, Total War: Warhammer II, Monster Hunter, Borderlands, XCOM 2.
+- **2026-12-18 (James away, alias pass)**: lists built from wiki categories take the wiki's own redirects as aliases (old names,
+  short forms, misspellings, real names: `redirectsInto`/`redirectsOf` in lib.mjs), minus descriptions ("Zuko's mother") and
+  common dictionary words. Leading titles drop ("Sir Roland"), Dr = Doctor. Casts: a common first name is a Wrister
+  (`shortForms: "names"`). Coverage passes over ~4,000 known answers (steam, inside-game, swim, League, Overwatch, Pokémon,
+  D&D, HSBG, characters) → verified fixes: BTD6/Civ/Snap/RoR2/HD2 short forms, StS token cards, Corvus, Odin, Kerrigan,
+  Avernus, Milk Bucket, Kiri, Jesse McCree, Deadlock's old Skill Rating badges (Alchemist/Arcanist/Archon), every Olympic
+  swimming event since 1896 + the 2028 50s, every style on Wikipedia's List of swimming styles (lifeguard tows), Lifesaving
+  Society awards from its sitemap (Assistant Instructor, Rescue Award of Merit...). Checked and left as misses: Riot's
+  "unaffiliated" champions on region prompts, HSBG minions that only grant Divine Shield, RLSS UK's Distinction.

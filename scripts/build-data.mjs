@@ -49,7 +49,7 @@ for (const [name, fn] of Object.entries(SOURCES)) {
   fetched.length = 0;
   const r = await fn();
   const { source, tiers: raw, aliases = {}, method, query, shortForms } = Array.isArray(r)
-    ? { source: r[0], tiers: Object.fromEntries(Object.entries(r[1]).filter(([k]) => k !== "aliases")), aliases: r[1].aliases }
+    ? { source: r[0], tiers: Object.fromEntries(Object.entries(r[1]).filter(([k]) => k !== "aliases" && k !== "shortForms")), aliases: r[1].aliases, shortForms: r[1].shortForms }
     : r;
   const { tiers, exact } = addSecond(name, krillionShape(raw), r.exact);
   const counts = Object.entries(tiers).map(([t, l]) => `${t} ${l.length}`).join(", ");

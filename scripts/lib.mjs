@@ -86,6 +86,22 @@ async function redirectsInto(cat, host = WP) {
   }
 }
 
+/** Redirects to these page titles, 50 per request: [redirect title, page title] pairs (section redirects left out where
+ *  the wiki records them). */
+async function redirectsOf(titles, host = WP) {
+  const out = [];
+  for (let i = 0; i < titles.length; i += 50) {
+    let cont = {};
+    for (;;) {
+      const d = await api(host, { action: "query", titles: titles.slice(i, i + 50).join("|"), prop: "redirects", rdprop: "title|fragment", rdlimit: "max", rdnamespace: "0", ...cont });
+      for (const pg of d.query?.pages ?? []) for (const r of pg.redirects ?? []) if (!r.fragment) out.push([r.title, pg.title]);
+      if (!d.continue) break;
+      cont = Object.fromEntries(Object.entries(d.continue).filter(([k]) => k !== "continue"));
+    }
+  }
+  return out;
+}
+
 // ── popularity ───────────────────────────────────────────────────────────────
 const PV = (t) => `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(t.replace(/ /g, "_"))}/monthly/2025120100/2026113000`;
 /** 12 months of English Wikipedia page reads for one article (Dec 2025–Nov 2026; 0 if it has none). The REST API, not
@@ -228,6 +244,8 @@ const PY = new URL("../.venv/bin/python", import.meta.url).pathname;
 const WORDS = new URL("./words.py", import.meta.url).pathname;
 /** wordfreq / WordNet via scripts/words.py (setup: python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt). */
 const py = (...args) => JSON.parse(execFileSync(PY, [WORDS, ...args], { maxBuffer: 1 << 28 }).toString());
+/** The words a dictionary has ("Pirate", "Tentacles"), as opposed to names only ("Kenny", "Krabs"). */
+const dictionary = (words) => new Set(words.length ? py("dictionary", ...new Set(words)) : []);
 /** Zipf word frequency (0–8) for each name: Krillion-style familiarity for common words. */
 const zipf = (names) => (names.length ? py("zipf", ...names) : {});
 
@@ -339,7 +357,7 @@ export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSy
   return { tiers, ...(tail.length && { exact: tail }) };
 }
 
-export { redirectsInto, views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
+export { dictionary, redirectsInto, redirectsOf, views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
 
 /**
  * Krillion's tier sizes, fitted on 37 of its archive prompts (docs/KRILLION_RESEARCH.md §8): the head barely grows with

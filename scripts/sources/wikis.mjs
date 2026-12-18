@@ -1,6 +1,6 @@
 // Characters and mobs from each show's or game's own fan wiki (category members, one level of subcategories): the
 // complete cast, which a hand list can't be. All Bar Down; the famous head is hand-tiered in prompts.ts, which wins.
-import { aliasMap, api, category, clean, flat, isCommonWord, noParen, wikitext, withAliases } from "../lib.mjs";
+import { aliasMap, api, category, clean, dictionary, flat, isCommonWord, key, noParen, redirectsOf, wikitext, withAliases } from "../lib.mjs";
 
 async function members(host, cats, depth, seen = new Set()) {
   const pages = new Set();
@@ -21,8 +21,22 @@ async function members(host, cats, depth, seen = new Set()) {
 }
 
 const label = (host, cats, depth) => `${host.replace(/^https:\/\/|\/w$/g, "")}: ${cats.map((c) => `Category:${c}`).join(", ")}${depth ? " (and subcategories)" : ""}`;
+/** A description, not a name: "Zuko's mother", "Unnamed fire Avatar", "Incidental 87" (James: you need to know the name). */
+const DESCRIBES = /['’]s\b|\b(unnamed|unknown|incidental)\b/i;
+/** The wiki's own other names for the cast: redirects into their pages ("Pam Beesly" → Pam Beesly-Halpert, "Krusty"). */
+async function nicknames(host, titles, names) {
+  const have = new Map(names.map((n) => [key(n), n])), out = {};
+  for (const [from, to] of await redirectsOf(titles, host).catch(() => [])) {
+    const name = have.get(key(noParen(to))), short = noParen(from);
+    if (name && !have.has(key(short)) && key(short).length > 1 && !/\/|[^\u0000-\u024F’'“”–—…]/.test(short) && !DESCRIBES.test(short) && !isCommonWord(short)) out[short] = name;
+  }
+  return out;
+}
+const titlesOf = new Map(); // host+cats → page titles, for nicknames()
 async function cast(host, cats, { depth = 0, drop, words = false } = {}) {
-  return [...await members(host, cats, depth)]
+  const pages = [...await members(host, cats, depth)];
+  titlesOf.set(host + cats.join("|"), pages);
+  return pages
     .filter((t) => !/^(Portal|List of|Template)|\//.test(t)) // portals, lists, subpages
     .map(noParen)
     // "Animal", "Character": category pages that aren't characters. `words`: the cast really has one-word names (Stark, Panda).
@@ -40,16 +54,29 @@ function mobIcons(page, heading, nextHeading) {
 }
 /** Characters go by first name ("Astrid" = Astrid Levinson) or surname: each counts when only one character has it. */
 const NOT_A_NAME = /^(the|mr|mrs|ms|miss|dr|doctor|uncle|aunt|captain|officer|king|queen|lord|lady|sir|prince|princess|general|big|little|old|young|baby|mister|agent|detective|professor|chief|jr|sr|ii|iii)\.?$/i;
-const byName = (n) => { const w = noParen(n).split(" ").filter((x) => !NOT_A_NAME.test(x)); return w.length > 1 ? [w[0], w.at(-1)] : w.length === 1 && w[0] !== noParen(n) ? w : []; }; // "Mr. Krabs" → Krabs
-const castNames = (names, cats) => cats.some((c) => /character|family/i.test(c)) ? withAliases(names.map((name) => ({ name })), byName) : names.map((name) => ({ name, aliases: [] })); // not "Capture" for Capture the Flag
+const byName = (n) => DESCRIBES.test(n) ? [] : byName_(n); // not "Angela's" for Angela's cats
+const byName_ = (n) => { const w = noParen(n).split(" ").filter((x) => !NOT_A_NAME.test(x)); return w.length > 1 ? [w[0], w.at(-1)] : w.length === 1 && w[0] !== noParen(n) ? w : []; }; // "Mr. Krabs" → Krabs
+const isCast = (cats) => cats.some((c) => /character|family/i.test(c));
+/** A character's unique first name or surname, unless it's a common dictionary word ("Kenny" yes, "Pirate" for Patchy the Pirate no). */
+const castNames = (names, cats) => {
+  if (!isCast(cats)) return names.map((name) => ({ name, aliases: [] }));
+  const all = withAliases(names.map((name) => ({ name })), byName), words = dictionary(all.flatMap((e) => e.aliases));
+  return all.map((e) => ({ ...e, aliases: e.aliases.filter((a) => !(words.has(a) && isCommonWord(a))) })); // rare words stay: "Chow" (Duane Chow)
+}; // not "Capture" for Capture the Flag
 const wiki = (host, cats, opts = {}) => async () => {
   const names = await cast(host, cats, opts);
-  return [label(host, cats, opts.depth), { ...flat("deep-cut", names), aliases: aliasMap(castNames(names, cats)) }];
+  const redirects = await nicknames(host, titlesOf.get(host + cats.join("|")), names);
+  // A cast's aliases are names, not words (filtered above): a common first name counts as a Wrister ("Val" = Val Johnson).
+  return [label(host, cats, opts.depth), { ...flat("deep-cut", names), aliases: { ...redirects, ...aliasMap(castNames(names, cats)) }, ...(isCast(cats) && { shortForms: "names" }) }];
 };
 /** For wd()'s `more`: a fan wiki's full cast added under a Wikidata list (whose sitelinks still rank the famous head). */
 export const castOf = (...wikis) => async () => {
   const entries = [];
-  for (const [host, cats, opts = {}] of wikis) for (const e of castNames(await cast(host, cats, opts), cats)) entries.push({ ...e, score: 0 });
+  for (const [host, cats, opts = {}] of wikis) {
+    const names = await cast(host, cats, opts), redirects = await nicknames(host, titlesOf.get(host + cats.join("|")), names);
+    const extra = Object.entries(redirects).reduce((m, [a, n]) => m.set(n, [...(m.get(n) ?? []), a]), new Map());
+    for (const e of castNames(names, cats)) entries.push({ ...e, aliases: [...e.aliases, ...(extra.get(e.name) ?? [])], score: 0 });
+  }
   return { entries, source: wikis.map(([host, cats, opts = {}]) => label(host, cats, opts.depth)).join(" + ") };
 };
 
