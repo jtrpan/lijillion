@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
 import { index, key } from "../lib/match.ts";
-import { judge, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
+import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { cheer, play, soundOn } from "../lib/sound.ts";
 import { ShotTracker } from "./Arena.tsx";
@@ -39,8 +39,10 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
     sent.current = true;
     onSubmit(o);
   };
+  const checking = useRef(false); // a live check in flight: the clock waits for it, then the miss stands
+  const [checkingUi, setCheckingUi] = useState(false);
   useEffect(() => {
-    if (left > 0) return;
+    if (left > 0 || checking.current) return;
     // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else the last miss stands.
     const o = text.trim() ? judge(prompt, text) : undefined;
     send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
@@ -72,9 +74,18 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
   useEffect(() => {
     if (secs <= 5 && secs > 0) play("tick");
   }, [secs]);
-  const shoot = () => {
+  const shoot = async () => {
+    if (checking.current) return;
     // After "check your spelling", the same text again counts (capped at a Snipe) instead of asking forever.
     const o = judge(prompt, text, { canRetry: keepShooting ? key(text) !== retried.current : !hint });
+    if (o.tier === "miss" && !o.retry && prompt.live) {
+      checking.current = true;
+      setCheckingUi(true);
+      const l = await liveCheck(prompt, text);
+      checking.current = false;
+      setCheckingUi(false);
+      if (l) return send(l);
+    }
     if (o.retry) {
       retried.current = key(text);
       return setHint(keepShooting ? `${o.message} Fix it, or shoot it again as is for a Snipe.` : o.message);
@@ -130,11 +141,13 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
           placeholder="Type your answer…"
           className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-4 text-2xl font-bold ring-1 ring-white/20 placeholder:text-ink/30 focus:bg-white/15"
         />
-        <button className={BTN_PRIMARY} disabled={!text.trim()}>
-          Shoot
+        <button className={BTN_PRIMARY} disabled={!text.trim() || checkingUi}>
+          {checkingUi ? "…" : "Shoot"}
         </button>
       </div>
-      {hint ? (
+      {checkingUi ? (
+        <p role="status" className="mt-2 text-xs font-bold text-ink/60">Not on the list: checking Twitch…</p>
+      ) : hint ? (
         <p id="spelling" role="alert" className="mt-2 font-bold text-yellow-200">
           {keepShooting ? hint : `${hint} Fix it and shoot again (one try).`}
         </p>

@@ -74,6 +74,24 @@ export function judge(p: Prompt, raw: string, { canRetry = false } = {}): Outcom
   return outcome(p, input, "miss", line(ROASTS.wrong, input));
 }
 
+/**
+ * No list holds every Twitch channel, so a miss on a `live: "twitch"` prompt asks IVR (api.ivr.fi, a public, CORS-open
+ * Twitch lookup; only the typed name is sent). A real channel (500+ followers, has streamed, not banned: so squatted
+ * words like "banana" don't count) is a Bar Down. Offline or down: undefined, and the miss stands.
+ */
+export async function liveCheck(p: Prompt, raw: string): Promise<Outcome | undefined> {
+  const login = raw.toLowerCase().replace(/[^a-z0-9_]/g, "");
+  if (p.live !== "twitch" || !/^[a-z0-9_]{3,25}$/.test(login)) return;
+  try {
+    const r = await fetch(`https://api.ivr.fi/v2/twitch/user?login=${login}`, { signal: AbortSignal.timeout(4000) });
+    const u = ((await r.json()) as { displayName: string; followers: number; banned: boolean; lastBroadcast?: { startedAt?: string } }[])[0];
+    if (!u || u.banned || u.followers < 500 || !u.lastBroadcast?.startedAt) return;
+    return outcome(p, raw.trim(), "deep-cut", `${line(ROASTS["deep-cut"], u.displayName)} (Checked live: ${u.followers.toLocaleString("en")} followers on Twitch.)`, u.displayName);
+  } catch {
+    return;
+  }
+}
+
 export const total = (os: Outcome[]) => os.reduce((s, o) => s + o.points, 0);
 
 export const RANKS = [

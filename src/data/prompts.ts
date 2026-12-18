@@ -93,6 +93,8 @@ export interface Prompt {
   /** The list only says what counts: all of it is Bar Down, and every tier above that is a hand answer. For lists whose
    *  own ranking is poor (common nouns ranked by sitelinks put "Capers" above "Dill"). */
   headByHand?: boolean;
+  /** A miss is checked live: "twitch" = any real Twitch channel (500+ followers, has streamed, not banned) is a Bar Down. */
+  live?: "twitch";
   /** Answers are everyday nouns: a singular counts for a plural answer ("burger" = "Burgers"). Plurals always count. */
   nouns?: boolean;
   /** TODO prompts for James. `npm test` prints a reminder while any remain. Delete the line once it's real. */
@@ -1299,7 +1301,9 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Twitch streamer",
     alsoValid: "TWITCH_STREAMERS",
     headByHand: true,
-    sources: ["~2,600 streamers/YouTubers/pro gamers with a Twitch channel (Wikidata), handles count"],
+    live: "twitch",
+    rules: "Any real Twitch channel. Not on the list? It's checked live on Twitch: 500+ followers, has streamed, not banned = Bar Down.",
+    sources: ["Wikidata streamers/YouTubers/pro gamers with a Twitch channel, handles count", "TwitchTracker: top 20,000 channels by followers and by hours watched, Dec 2026", "IVR Twitch API (api.ivr.fi), live, for any other channel"],
     listAliases: {"Jerma":"Jerma985"},
     answers: [
       { text: "MontanaBlack", tier: "deep-cut", points: 85 },
