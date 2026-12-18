@@ -52,13 +52,14 @@ function render(p, oldLines, oldPrompt, alsoValidName) {
   const done = new Set();
   let i = 1;
   // Header: keep line order and comments; rewrite only changed fields.
+  let keep = true; // false while skipping the old lines of a field that was rewritten or dropped
   for (; oldLines && !oldLines[i].startsWith("    answers: ["); i++) {
     const m = oldLines[i].match(/^    (\w+): /);
-    if (!m) { out.push(oldLines[i]); continue; }
+    if (!m) { if (keep || /^ {4}\/\//.test(oldLines[i])) out.push(oldLines[i]); continue; }
     const k = m[1]; done.add(k);
-    const before = oldPrompt[k];
+    keep = want[k] !== undefined && same(oldPrompt[k], want[k]);
     if (want[k] === undefined) continue;
-    out.push(same(before, want[k]) ? oldLines[i] : `    ${k}: ${val(k, want[k])},`);
+    out.push(keep ? oldLines[i] : `    ${k}: ${val(k, want[k])},`);
   }
   for (const k of HEADER) if (!done.has(k) && want[k] !== undefined) out.push(`    ${k}: ${val(k, want[k])},`);
   out.push("    answers: [");
