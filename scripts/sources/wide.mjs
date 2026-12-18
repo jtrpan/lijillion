@@ -100,8 +100,8 @@ export default {
   EGG_DISHES: wide({ cats: ["Egg dishes"], pages: ["List of egg dishes"] }),
   HOCKEY_GEAR: wide({ cats: ["Ice hockey equipment"], pages: ["Ice hockey equipment"], drop: /Compan|Corporation|Partners|^(CCM|Bauer|Sherwood|New Balance|Warrior|Vaughn|Fischer|STX|True Temper|Ice hockey equipment)$/ }),
   PIZZA_TOPPINGS: async () => {
-    const r = await wide({ cats: ["Cuts of beef", "Cuts of pork", "Smoked meat", "Edible fungi", "Leaf vegetables", "Condiments"], pages: ["List of vegetables", "List of culinary fruits", "List of sausages", "List of sauces", "List of types of seafood"] })();
-    return { ...r, source: `${r.source} + our cheese and herb lists`, tiers: flat("deep-cut", unique([...r.tiers["deep-cut"], ...listFile("CHEESES"), ...listFile("SPICES_AND_HERBS")]).filter((n) => !/ice-cream/i.test(n))) };
+    const r = await wide({ cats: ["Cuts of beef", "Cuts of pork", "Smoked meat", "Edible fungi", "Leaf vegetables", "Condiments", "Salumi", "Hot sauces"], pages: ["List of vegetables", "List of culinary fruits", "List of sausages", "List of sauces", "List of types of seafood"] })();
+    return { ...r, source: `${r.source} + our cheese and herb lists`, tiers: flat("deep-cut", unique([...r.tiers["deep-cut"], ...listFile("CHEESES"), ...listFile("SPICES_AND_HERBS")]).filter((n) => !/ice-cream|Company|Foods$|Sauces and Snacks|Gourmet|^(Ro-Tel|Salumeria|Salumi|Le Snak|Nali Sauce)$/i.test(n))) };
   },
   // "Anything from the series": every page on the Infinity Blade wiki.
   INFINITY_BLADE: async () => {

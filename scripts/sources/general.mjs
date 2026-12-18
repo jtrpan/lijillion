@@ -1,5 +1,6 @@
 // General-knowledge and sports lists from Wikidata. Familiarity = sitelinks (how many language Wikipedias cover it).
-import { byGames, byQuantile, get, isCommonWord, key, surname, wikidata, wikitext } from "../lib.mjs";
+import { byGames, byQuantile, category, get, isCommonWord, key, noParen, surname, wikidata, wikiRedirects, wikitext } from "../lib.mjs";
+const WP = "https://en.wikipedia.org/w";
 import { castOf } from "./wikis.mjs";
 
 const SRC = "Wikidata (query.wikidata.org)";
@@ -120,8 +121,20 @@ export default {
   VOLCANOES: wd("volcanoes (Q8072 and subclasses, any depth) with 10+ sitelinks", "?item wdt:P31/wdt:P279* wd:Q8072.", { min: 10, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: /^Mount /}),
   CHEESES: wd("all labeled cheeses (subclass or instance of cheese Q10943, any depth)", "{ ?item wdt:P279+ wd:Q10943 } UNION { ?item wdt:P31/wdt:P279* wd:Q10943 }",
     { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / (cheese|PDO|PGI)$/i }),
-  COCKTAILS: wd("all labeled cocktails (instance or subclass of cocktail Q134768, any depth)", "{ ?item wdt:P279+ wd:Q134768 } UNION { ?item wdt:P31/wdt:P279* wd:Q134768 }",
-    { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
+  // "Any mixed drink" (the hint): + Wikipedia's non-alcoholic mixed drinks (Shirley Temple, Roy Rogers, Arnold Palmer; not
+  // smoothies, brands or "Mocktail" itself) and IBA cocktails, with Wikipedia's redirects to them, section redirects too
+  // (Frozen margarita, Long Beach Iced Tea, Dirty Shirley). Category:Mixed drinks was too wide (Ayahuasca, Lean, Shot).
+  COCKTAILS: async () => {
+    const r = await wd("all labeled cocktails (instance or subclass of cocktail Q134768, any depth)", "{ ?item wdt:P279+ wd:Q134768 } UNION { ?item wdt:P31/wdt:P279* wd:Q134768 }",
+      { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } })();
+    const names = new Map(Object.values(r.tiers).flat().map((n) => [key(n), n]));
+    const wp = (await Promise.all(["Non-alcoholic mixed drinks", "IBA official cocktails"].map((c) => category(c, WP)))).flat().map((p) => p.title)
+      .filter((t) => !/^(List|Glossary|Outline) of|^(Smoothie|Seedlip|Mocktail|Red bean ice|IBA Tiki)$/.test(t));
+    for (const t of wp) if (!names.has(key(noParen(t)))) { (r.tiers["deep-cut"] ??= []).push(noParen(t)); names.set(key(noParen(t)), noParen(t)); }
+    for (const [a, t] of Object.entries(await wikiRedirects(wp, WP, /^(Mixed drink|Cocktails?|Hibiscus|Bradford|Dean Lyder|Moose can|Emergency protocol \d+)$|glass$|mug$|^List of|variations$| mix$/i, { fragments: true })))
+      if (names.has(key(t)) && !names.has(key(a)) && !r.aliases[a]) r.aliases[a] = names.get(key(t));
+    return { ...r, source: `${r.source} + Wikipedia: Category:Non-alcoholic mixed drinks, IBA official cocktails, and redirects to them` };
+  },
   BREADS: wd("all labeled breads (instance or subclass of bread Q7802, any depth)", "{ ?item wdt:P279+ wd:Q7802 } UNION { ?item wdt:P31/wdt:P279* wd:Q7802 }",
     { min: 1, drop: isJunk, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, strip: / bread$/i }),
   NINTENDO_GAMES: wd("video games published by Nintendo (Q8093)", "?item wdt:P31 wd:Q7889; wdt:P123 wd:Q8093.", { min: 1, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
