@@ -20261,6 +20261,8 @@ export const PROMPTS: Prompt[] = [
       { text: "Kiparis", tier: "deep-cut", points: 85 },
       { text: "Type 100", tier: "deep-cut", points: 85 },
       { text: "Sten", tier: "deep-cut", points: 85 },
+      { text: "Skorpion EVO", aliases: ["Skorpion EVO 3", "EVO"], tier: "miss", points: 0,
+        note: "The Skorpion EVO is from Black Ops 2. Off the post." }, // CoD wiki: Skorpion EVO is BO2; BO1 has the vz. 61
       { text: "Skorpion", tier: "one-in-a-krillion", points: 100,
         funFact: "It was already in COD 4. It's also hidden inside Modern Warfare 2, but you can't get it without cheats." },
     ],
