@@ -16034,5 +16034,37 @@
       "table",
       "qzvxw"
     ]
+  },
+  "esports-org": {
+    "accept": [
+      "T1",
+      "Team Liquid",
+      "Cloud9",
+      "Fnatic",
+      "Complexity Gaming",
+      "Toronto Defiant"
+    ],
+    "reject": [
+      "McDonald's",
+      "James",
+      "table",
+      "qzvxk"
+    ]
+  },
+  "ottawa-landmark": {
+    "accept": [
+      "Parliament Hill",
+      "Rideau Canal",
+      "ByWard Market",
+      "Diefenbunker",
+      "CFS Carp"
+    ],
+    "reject": [
+      "CN Tower",
+      "Eiffel Tower",
+      "James",
+      "table",
+      "qzvxk"
+    ]
   }
 }
