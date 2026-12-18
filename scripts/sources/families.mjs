@@ -55,14 +55,18 @@ const stat = (label, re) => async () => {
 };
 
 // Valorant agents by role, from the game files.
-const agents = (role) => async () => list(`valorant-api.com agents: role = ${role}`,
-  (await get("https://valorant-api.com/v1/agents?isPlayableCharacter=true")).data.filter((a) => a.role.displayName === role).map((a) => a.displayName));
+/** The aliases a main list already has (real names, short forms), for the members of a role list. Build the main list first. */
+const aliasesOf = (main, r) => { const have = new Set(Object.values(r.tiers).flat()), a = JSON.parse(readFileSync(new URL(`../../src/data/lists/${main}.json`, import.meta.url), "utf8")).aliases ?? {};
+  return { ...r, source: `${r.source}; aliases from ${main}`, aliases: Object.fromEntries(Object.entries(a).filter(([, to]) => have.has(to))) }; };
+const agents = (role) => async () => aliasesOf("VALORANT_AGENTS", list(`valorant-api.com agents: role = ${role}`,
+  (await get("https://valorant-api.com/v1/agents?isPlayableCharacter=true")).data.filter((a) => a.role.displayName === role).map((a) => a.displayName)));
 const guns = (...c) => cats(COD, c, { fix: (n) => n.replace(/\/Black Ops.*/, "") });
 const apex = (cat, k, re) => async () => {
   const pages = (await category(cat, APEX)).filter((p) => !/\//.test(p.title));
   const out = [];
   for (const p of pages) if (re.test(field(await wikitext(p.title, APEX), k))) out.push(p.name);
-  return list(`apexlegends.fandom.com: Category:${cat}, infobox ${k}`, out);
+  const r = list(`apexlegends.fandom.com: Category:${cat}, infobox ${k}`, out);
+  return cat === "Legends" ? aliasesOf("APEX_LEGENDS", r) : r;
 };
 /** Exotic armor by the class that wears it (Destinypedia infobox). Some pieces exist for two classes. */
 const exoticArmor = (cls) => async () => {

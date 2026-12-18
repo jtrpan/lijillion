@@ -1,7 +1,7 @@
 {
  "name": "VALORANT_INITIATORS",
- "source": "valorant-api.com agents: role = Initiator",
- "retrieved": "2026-12-17",
+ "source": "valorant-api.com agents: role = Initiator; aliases from VALORANT_AGENTS",
+ "retrieved": "2026-12-18",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://valorant-api.com/v1/agents?isPlayableCharacter=true"
@@ -17,5 +17,12 @@
    "Sova"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Alexander Novikov": "Sova",
+  "Sasha Novikov": "Sova",
+  "Erik Torsten": "Breach",
+  "Kirra Foster": "Skye",
+  "Hazal Eyletmez": "Fade",
+  "Mateo Armendáriz De la Fuente": "Gekko"
+ }
 }
