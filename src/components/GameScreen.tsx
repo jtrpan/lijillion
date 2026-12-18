@@ -44,6 +44,9 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
     const o = text.trim() ? judge(prompt, text) : undefined;
     send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
   });
+  useEffect(() => {
+    play("charge"); // puck drop
+  }, []);
   // Last five seconds: a clock tick each second, and the rink glows red.
   const secs = Math.ceil(left / 1000);
   useEffect(() => {
@@ -124,7 +127,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
 
 /** Horn + organ for a Michigan, crossbar ping for Bar Down, the crowd for anything rare; post or buzzer for a miss. */
 export function goalSound(o: Outcome) {
-  if (o.tier === "one-in-a-krillion") (play("horn"), play("charge"), cheer(1));
+  if (o.tier === "one-in-a-krillion") (play("horn"), cheer(1));
   else if (o.tier === "deep-cut") (play("ping"), cheer(0.7));
   else if (o.tier === "rare") (play("puck"), cheer(0.35));
   else if (o.points) play("puck");

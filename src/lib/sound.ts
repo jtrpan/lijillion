@@ -30,10 +30,10 @@ const SOUNDS = {
   tick: [["square", 1000, 1000, 0.05, 0]],
   buzzer: [["sawtooth", 110, 108, 0.9, 0], ["square", 165, 163, 0.9, 0]],
   horn: [["sawtooth", 147, 147, 1.9, 0], ["sawtooth", 185, 185, 1.9, 0], ["sawtooth", 220, 220, 1.9, 0]],
-  // The arena organ's "Charge!" (a traditional bugle call), after the horn.
+  // The arena organ's "Charge!" (a traditional bugle call): the puck drops on every question.
   charge: ([[G4, 0], [C5, 0.16], [E5, 0.32], [G5, 0.48], [E5, 0.86], [G5, 1.02]] as const).flatMap(([f, at], i) => [
-    ["square", f, f, i === 3 || i === 5 ? 0.42 : 0.15, 1.9 + at] as const,
-    ["sine", f * 2, f * 2, i === 3 || i === 5 ? 0.42 : 0.15, 1.9 + at] as const,
+    ["square", f, f, i === 3 || i === 5 ? 0.42 : 0.15, at] as const,
+    ["sine", f * 2, f * 2, i === 3 || i === 5 ? 0.42 : 0.15, at] as const,
   ]),
 } satisfies Record<string, (readonly [OscillatorType, number, number, number, number])[]>;
 

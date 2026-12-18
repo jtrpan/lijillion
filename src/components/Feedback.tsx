@@ -68,7 +68,7 @@ function useSong(prompt: Prompt, outcome: Outcome) {
       (t) => {
         if (!live || !t) return;
         setTrack(t);
-        playSong(t, outcome.tier === "one-in-a-krillion" ? 3200 : 400);
+        playSong(t, outcome.tier === "one-in-a-krillion" ? 2000 : 400);
       },
       () => {},
     );

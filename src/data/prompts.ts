@@ -268,7 +268,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Yeppi Yeppi", tier: "deep-cut", points: 85 },
       { text: "Iconic", tier: "deep-cut", points: 85 },
       { text: "Lingo", tier: "deep-cut", points: 85 },
-      { text: "Salty & Sweet", tier: "deep-cut", points: 85 },
+      { text: "Salty & Sweet", aliases: ["Salty Sweet"], tier: "deep-cut", points: 85 },
       { text: "Thirsty", tier: "deep-cut", points: 85 },
       { text: "'Til We Meet Again", aliases: ["Till We Meet Again"], tier: "deep-cut", points: 85 },
       { text: "Trick or Trick", tier: "deep-cut", points: 85 },
