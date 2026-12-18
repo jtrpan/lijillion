@@ -423,11 +423,12 @@
       "MP40",
       "Kar98k",
       "Death Machine",
-      "Grim Reaper"
-    ],
-    "reject": [
+      "Grim Reaper",
       "Ray Gun",
       "Thundergun",
+      "Wunderwaffe"
+    ],
+    "reject": [
       "MSMC",
       "DSR 50",
       "ACR",
@@ -616,7 +617,9 @@
       "Executioner",
       "Excutioner",
       "Peacekeepr",
-      "Death Machine"
+      "Death Machine",
+      "Ray Gun Mark II",
+      "Blundergat"
     ],
     "reject": [
       "Kuda",
@@ -627,7 +630,6 @@
       "L96A1",
       "Commando",
       "Thundergun",
-      "Ray Gun Mark II",
       "Type 26",
       "M28",
       "DSR 51",
@@ -3320,10 +3322,10 @@
       "Li'l Arnie",
       "Ragnarok DG-4",
       "Wrath of the Ancients",
-      "CRBR-S"
+      "CRBR-S",
+      "D.I.E. Machine"
     ],
     "reject": [
-      "D.I.E. Machine",
       "Mustang & Sally",
       "Bowie Knife",
       "Death Machine",

@@ -6239,6 +6239,8 @@ export const PROMPTS: Prompt[] = [
       { text: "AK47", aliases: ["AK-47", "AK"], tier: "schooler", points: 30 },
       { text: "M16", aliases: ["M-16"], tier: "schooler", points: 30 },
       { text: "Ballistic Knife", aliases: ["Ballistic", "BK"], tier: "schooler", points: 30 },
+      { text: "Ray Gun", tier: "schooler", points: 30,
+        note: "The Zombies wonder weapon. Wrister." },
       { text: "Crossbow", tier: "rare", points: 60 },
       { text: "China Lake", tier: "rare", points: 60 },
       { text: "Stakeout", tier: "rare", points: 60 },

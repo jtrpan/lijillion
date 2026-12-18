@@ -1,10 +1,11 @@
 {
  "name": "BO2_SCORESTREAKS",
- "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops II Scorestreaks",
- "retrieved": "2026-12-13",
+ "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops II Scorestreaks (+ redirects)",
+ "retrieved": "2026-12-18",
  "method": "Every Black Ops 2 scorestreak: every page in those categories (22). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Scorestreaks&cmlimit=500&cmnamespace=0"
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Scorestreaks&cmlimit=500&cmnamespace=0",
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&titles=A.G.R.%7CAttack+Dogs%7CCare+Package%7CCounter-UAV%7CDeath+Machine+%28Weapon%29%7CEMP%7CEscort+Drone%7CGuardian%7CHellstorm+Missile%7CHunter+Killer+Drone%7CLightning+Strike%7CLodestar%7CMQ-27+Dragonfire%7COrbital+VSAT%7CRC-XD%7CSentry+Gun%7CStealth+Chopper%7CSwarm%7CUAV+Recon%7CVTOL+Warship%7CWar+Machine%7CWarthog&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -32,5 +33,33 @@
    "Warthog"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "UAV": "UAV Recon",
+  "Uav": "UAV Recon",
+  "K9 Unit": "Attack Dogs",
+  "Air Drop": "Care Package",
+  "CUAV": "Counter-UAV",
+  "Sentry Turret": "Sentry Gun",
+  "EMP Systems": "EMP",
+  "RC bomb": "RC-XD",
+  "RC Bomb": "RC-XD",
+  "RC": "RC-XD",
+  "RC-DX": "RC-XD",
+  "ARC-XD": "RC-XD",
+  "Quadrotor Drones": "MQ-27 Dragonfire",
+  "Quadrotors": "MQ-27 Dragonfire",
+  "Quadrotor": "MQ-27 Dragonfire",
+  "Dragonfire": "MQ-27 Dragonfire",
+  "ASD": "A.G.R.",
+  "AGR Drone": "A.G.R.",
+  "Guardian-SC": "Guardian",
+  "Hellstorm": "Hellstorm Missile",
+  "Hunter Killer": "Hunter Killer Drone",
+  "MGL": "War Machine",
+  "Milkor MGL": "War Machine",
+  "X-47 Pegasus": "Lodestar",
+  "Drone MK II": "Lodestar",
+  "VSAT": "Orbital VSAT",
+  "VTOL Warbird": "VTOL Warship"
+ }
 }
