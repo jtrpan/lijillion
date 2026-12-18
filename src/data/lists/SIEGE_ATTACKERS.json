@@ -1,10 +1,11 @@
 {
  "name": "SIEGE_ATTACKERS",
- "source": "rainbowsix.fandom.com: Category:Attacker",
- "retrieved": "2026-12-17",
+ "source": "rainbowsix.fandom.com: Category:Attacker (+ redirects to them as aliases)",
+ "retrieved": "2026-12-18",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://rainbowsix.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AAttacker&cmlimit=500&cmnamespace=0"
+  "https://rainbowsix.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AAttacker&cmlimit=500&cmnamespace=0",
+  "https://rainbowsix.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AAttacker&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -50,5 +51,52 @@
    "Zofia"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Seamus Cowden": "Sledge",
+  "Shuhrat Kessikbayev": "Fuze",
+  "Elias Kötz": "Blitz",
+  "G-52 Tactical Shield": "Blitz",
+  "G52-Tactical Shield": "Blitz",
+  "Monika Weiss": "IQ",
+  "Emmanuelle Pichon": "Twitch",
+  "Gilles Touré": "Montagne",
+  "Le Roc": "Montagne",
+  "Jordan Trace": "Thermite",
+  "Eliza Cohen": "Ash",
+  "Lara Croft": "Ash",
+  "Mike Baker": "Thatcher",
+  "Timur Glazkov": "Glaz",
+  "Sébastien Côté": "Buck",
+  "Craig Jenson": "Blackbeard",
+  "Vicente Souza": "Capitão",
+  "Yumiko Imagawa": "Hibana",
+  "Kaoru Sayama": "Hibana",
+  "Ryad Ramírez Al-Hassar": "Jackal",
+  "Ryad Ramírez": "Jackal",
+  "Siu Mei Lin": "Ying",
+  "Zofia Bosak": "Zofia",
+  "Grace Nam": "Dokkaebi",
+  "Lera Melnikova": "Finka",
+  "Olivier Flament": "Lion",
+  "Erik Thorn": "Maverick",
+  "Nokk": "Nøkk",
+  "Karina Gaarddhøje": "Nøkk",
+  "Azucena Quispe": "Amaru",
+  "Jaimini Kalimohan Shah": "Kali",
+  "Nienke Meijer": "Iana",
+  "Håvard Haugland": "Ace",
+  "Havard Haugland": "Ace",
+  "Sam Fisher": "Zero",
+  "Scout": "Zero",
+  "Splinter Cell": "Zero",
+  "Santiago Lucero": "Flores",
+  "Anja Janković": "Osa",
+  "Néon Mutombo": "Sens",
+  "Charlie Tho Keng Boon": "Grim",
+  "Gerald Morris": "Deimos",
+  "Nayara Cardoso": "Brava",
+  "Snake": "Solid Snake",
+  "Iroquois Pliskin": "Solid Snake",
+  "David": "Solid Snake"
+ }
 }

@@ -1,10 +1,11 @@
 {
  "name": "DESTINY_STRIKES",
- "source": "www.destinypedia.com: Category:Strikes",
- "retrieved": "2026-12-17",
+ "source": "www.destinypedia.com: Category:Strikes (+ redirects to them as aliases)",
+ "retrieved": "2026-12-18",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AStrikes&cmlimit=500&cmnamespace=0"
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AStrikes&cmlimit=500&cmnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AStrikes&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -49,5 +50,20 @@
    "Winter's Run"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Sepiks Perfected": "The Devils' Lair",
+  "Summoning Pits": "The Summoning Pits",
+  "The Abomination Heist": "The Summoning Pits",
+  "The Nexus: Revisited": "The Nexus",
+  "Will of Crota: Revisted": "The Will of Crota",
+  "The Will of Crota: Revisited": "The Will of Crota",
+  "Will of Crota": "The Will of Crota",
+  "Traitors' Ketch": "The Shadow Thief",
+  "The Shadow Thief: Revisited": "The Shadow Thief",
+  "The Fallen Saber": "Fallen S.A.B.E.R.",
+  "The Shield Brothers": "Shield Brothers",
+  "The Blighted Chalice": "Blighted Chalice",
+  "Wretched Eye": "The Wretched Eye",
+  "Proving Ground": "Proving Grounds"
+ }
 }

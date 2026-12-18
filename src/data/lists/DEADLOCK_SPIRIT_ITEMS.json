@@ -1,10 +1,11 @@
 {
  "name": "DEADLOCK_SPIRIT_ITEMS",
- "source": "deadlock.wiki: Category:Spirit Items",
- "retrieved": "2026-12-17",
+ "source": "deadlock.wiki: Category:Spirit Items (+ redirects to them as aliases)",
+ "retrieved": "2026-12-18",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://deadlock.wiki/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpirit+Items&cmlimit=500&cmnamespace=0"
+  "https://deadlock.wiki/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpirit+Items&cmlimit=500&cmnamespace=0",
+  "https://deadlock.wiki/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ASpirit+Items&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -66,5 +67,45 @@
    "Vortex Web"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Improved Burst": "Tankbuster",
+  "Mystic Reach": "Mystic Expansion",
+  "Expansion": "Mystic Expansion",
+  "Brs": "Bullet Resist Shredder",
+  "Improved Cooldown": "Compress Cooldown",
+  "Qsr": "Quicksilver Reload",
+  "Quicksilver": "Quicksilver Reload",
+  "Supressor": "Suppressor",
+  "Suppress": "Suppressor",
+  "Shiva": "Cold Front",
+  "Shiva's Guard": "Cold Front",
+  "Withering Whip": "Rusted Barrel",
+  "Refresher Orb": "Refresher",
+  "Carpet": "Magic Carpet",
+  "Curse": "Cursed Relic",
+  "Reverb": "Mystic Reverb",
+  "Escalating": "Escalating Exposure",
+  "Improved Reach": "Greater Expansion",
+  "Boundless": "Boundless Spirit",
+  "Silence Glyph": "Silence Wave",
+  "Anvil": "Knockdown",
+  "Shifting Shroud": "Ethereal Shift",
+  "Eul's": "Ethereal Shift",
+  "Eul's Scepter of Divinity": "Ethereal Shift",
+  "Snatch": "Spirit Snatch",
+  "Mystic Regen": "Mystic Regeneration",
+  "Orchid Malevolence": "Focus Lens",
+  "Orchid": "Focus Lens",
+  "Magnum": "Mercurial Magnum",
+  "Mercurial": "Mercurial Magnum",
+  "Vortex": "Vortex Web",
+  "Radiant": "Radiant Regeneration",
+  "Radiant regen": "Radiant Regeneration",
+  "Piano": "Mystical Piano",
+  "Omnicharge": "Omnicharge Signet",
+  "Egg": "Golden Goose Egg",
+  "Golden egg": "Golden Goose Egg",
+  "Goose egg": "Golden Goose Egg",
+  "GGE": "Golden Goose Egg"
+ }
 }

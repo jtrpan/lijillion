@@ -73,6 +73,19 @@ async function category(cat, host = WP) {
   }
 }
 
+/** Redirects to the pages of a category: a wiki's own short forms, old names and nicknames ("Superstorm" → "Monarch of
+ *  Storms", "Obyn" → "Obyn Greenfoot"). Returns [redirect title, page title] pairs. */
+async function redirectsInto(cat, host = WP) {
+  const out = [];
+  let cont = {};
+  for (;;) {
+    const d = await api(host, { action: "query", generator: "categorymembers", gcmtitle: `Category:${cat}`, gcmlimit: "500", gcmnamespace: "0", prop: "redirects", rdprop: "title|fragment", rdlimit: "max", rdnamespace: "0", ...cont });
+    for (const pg of d.query?.pages ?? []) for (const r of pg.redirects ?? []) if (!r.fragment) out.push([r.title, pg.title]); // "#Ability" redirects aren't names
+    if (!d.continue) return out;
+    cont = Object.fromEntries(Object.entries(d.continue).filter(([k]) => k !== "continue"));
+  }
+}
+
 // ── popularity ───────────────────────────────────────────────────────────────
 const PV = (t) => `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(t.replace(/ /g, "_"))}/monthly/2025120100/2026113000`;
 /** 12 months of English Wikipedia page reads for one article (Dec 2025–Nov 2026; 0 if it has none). The REST API, not
@@ -326,7 +339,7 @@ export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSy
   return { tiers, ...(tail.length && { exact: tail }) };
 }
 
-export { views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
+export { redirectsInto, views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
 
 /**
  * Krillion's tier sizes, fitted on 37 of its archive prompts (docs/KRILLION_RESEARCH.md §8): the head barely grows with

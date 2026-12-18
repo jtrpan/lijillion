@@ -1,5 +1,5 @@
 // "Inside the game" lists: one game's things cut by a property (a race, a region, a weapon class, a campaign).
-import { byQuantile, category, flat, get, isCommonWord, key, noParen, wikitext } from "../lib.mjs";
+import { byQuantile, category, flat, get, isCommonWord, key, noParen, redirectsInto, wikitext } from "../lib.mjs";
 import { NICKNAMES, proPicks } from "./riot.mjs";
 import { pokeRows, species } from "./pokemon.mjs";
 
@@ -16,13 +16,27 @@ const cats = (host, names, { more = [], drop, fix = (n) => n, aliases } = {}) =>
     .filter((t) => !/\/(Walkthrough|Alternate Universe)$/.test(t) && !/^(List of|Template)/.test(t)).map(noParen);
   const out = unique([...(await pages(names)), ...(await pages(more)).filter((n) => !isCommonWord(n))].filter((n) => !drop?.test(n)).map(fix));
   if (!out.length) throw new Error(`Empty: ${names}`);
-  return { source: `${host.slice(8)}: ${[...names, ...more].map((c) => `Category:${c}`).join(" + ")}`, tiers: flat("deep-cut", out), ...(aliases && { aliases: aliases(out) }) };
+  const redirects = await wikiAliases(host, [...names, ...more], out, { drop, fix });
+  return { source: `${host.slice(8)}: ${[...names, ...more].map((c) => `Category:${c}`).join(" + ")} (+ redirects to them as aliases)`, tiers: flat("deep-cut", out), aliases: { ...redirects, ...(aliases && aliases(out)) } };
 };
+/** The wiki's redirects into those categories, as aliases of names we kept: not another name, a translation, or junk. */
+async function wikiAliases(host, cats_, out, { drop, fix = (n) => n } = {}) {
+  const keep = new Map(out.map((n) => [key(n), n]));
+  const al = {};
+  for (const c of cats_)
+    for (const [from, to] of await redirectsInto(c, host).catch(() => [])) {
+      const name = keep.get(key(fix(noParen(to)))), short = noParen(from);
+      if (!name || keep.has(key(short)) || key(short).length < 2 || /\/|[^\u0000-\u024F’'“”–—…]/.test(short) || drop?.test(short)) continue;
+      al[short] = name;
+    }
+  return al;
+}
 /** Pages in both categories (exotic weapons that are hand cannons). */
-const both = (host, a, b) => async () => {
+const both = (host, a, b, { also } = {}) => async () => {
   const inB = new Set((await category(b, host)).map((p) => p.title));
-  return { source: `${host.slice(8)}: pages in both Category:${a} and Category:${b}`,
-    tiers: flat("deep-cut", [...new Set((await category(a, host)).filter((p) => inB.has(p.title)).map((p) => p.name))]) };
+  const out = [...new Set((await category(a, host)).filter((p) => inB.has(p.title) || also?.test(p.title)).map((p) => p.name))];
+  return { source: `${host.slice(8)}: pages in both Category:${a} and Category:${b}${also ? ` (or titled ${also})` : ""} (+ redirects to them as aliases)`,
+    tiers: flat("deep-cut", out), aliases: await wikiAliases(host, [a], out) };
 };
 
 // Pre-release Siege roles that were cut before launch. (Striker and Sentry, the Recruit remasters, are real operators.)
@@ -61,7 +75,7 @@ const firstNames = (names) => Object.fromEntries(names.map((n) => [n.split(" ")[
   f !== n && !/^(Lady|Madam)$/.test(f) && !isCommonWord(f) && !names.includes(f) && all.filter(([g]) => g === f).length === 1));
 const POKE = "https://pokemon.fandom.com";
 
-export { SC, COD, DESTINY, MC, FR, cats, both, champs, region, items, owRole, unique };
+export { SC, COD, DESTINY, MC, FR, cats, both, wikiAliases, champs, region, items, owRole, unique };
 export default {
   SC2_PROTOSS: units("Protoss"),
   SC2_TERRAN: units("Terran"),

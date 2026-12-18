@@ -113,3 +113,9 @@ or a series (two or more "A: …" entries; the most popular gets it), and a one-
 "Captain Toad", "WarioWare", "Avatar" count; "Breaking Bad" ≠ "Breaking Bad: Original Minisodes". "B" needs two or more
 words and isn't an edition phrase ("New Horizons", "Treasure Tracker"; not "Definitive Edition"). Generated short forms
 never take a key a real name or hand alias already has. A final lone "V" after a word reads as 5 ("GTA V" = "GTA 5").
+
+### Titles and wiki redirects (2026-12-18)
+A leading title drops when the rest isn't a common word ("Sir Roland" = "Roland", "Lady Sif" = "Sif"; "Stone" ≠ Dr. Stone).
+"Doctor/Dr", "Mister/Mr", "Saint/St" are one word. Lists built from wiki categories (`cats`/`both` in inside.mjs) take every
+redirect into those pages as an alias (`redirectsInto` in lib.mjs): old names ("Superstorm"), short forms ("EDZ"),
+misspellings and real names. Small game lists where short forms are normal ("Sub", "Spain") set `shortForms: "nicknames"`.

@@ -16193,6 +16193,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any StarCraft, campaign units too. Not buildings.",
     sources: ["StarCraft Wiki: Terran unit categories, retrieved 2026-12-17"],
     alsoValid: "SC2_TERRAN",
+    listAliases: {"Hercules":"Hercules dropship"},
     answers: [
       { text: "Marine", tier: "plankton", points: 10 },
       { text: "Siege Tank", aliases: ["Tank"], tier: "plankton", points: 10 },
@@ -16220,6 +16221,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Spectre", tier: "deep-cut", points: 85 },
       { text: "Valkyrie", tier: "deep-cut", points: 85 },
       { text: "Diamondback", tier: "deep-cut", points: 85 },
+      { text: "Odin", tier: "deep-cut", points: 85 },
       { text: "MULE", aliases: ["Mobile utility lunar excavator"], tier: "one-in-a-krillion", points: 100,
         funFact: "MULE means Mobile Utility Lunar Excavator. It mines three times faster than an SCV, then its battery runs out." },
     ],
@@ -16260,6 +16262,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Infested Terran", tier: "deep-cut", points: 85 },
       { text: "Brutalisk", tier: "deep-cut", points: 85 },
       { text: "Leviathan", tier: "deep-cut", points: 85 },
+      { text: "Kerrigan", aliases: ["Sarah Kerrigan", "Queen of Blades"], tier: "deep-cut", points: 85 },
       { text: "Infested turkey", tier: "one-in-a-krillion", points: 100,
         funFact: "Infested turkeys are from the Turkey Shoot mutator in Co-op. Normal turkeys give you supply. These ones attack your buildings." },
     ],
@@ -17132,6 +17135,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Season 1 or 2. Small characters count.",
     sources: ["Arcane Wiki: Category:Characters, retrieved 2026-12-17"],
     alsoValid: "ARCANE_CHARACTERS",
+    listAliases: {"Cait":"Caitlyn"},
     answers: [
       { text: "Jinx", aliases: ["Powder"], tier: "plankton", points: 10 },
       { text: "Vi", aliases: ["Violet"], tier: "plankton", points: 10 },
@@ -17330,6 +17334,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Pufferfish", tier: "deep-cut", points: 85 },
       { text: "Tropical Fish", tier: "deep-cut", points: 85 },
       { text: "Raw Beef", aliases: ["Beef"], tier: "deep-cut", points: 85 },
+      { text: "Milk Bucket", aliases: ["Milk", "Bucket of Milk"], tier: "deep-cut", points: 85 },
       { text: "Suspicious Stew", aliases: ["Sus Stew"], tier: "one-in-a-krillion", points: 100,
         funFact: "You can milk Suspicious Stew out of a brown mooshroom cow. Feed it a flower first: the flower decides what the stew does to you." },
     ],
@@ -17462,6 +17467,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Elemental Chaos", tier: "deep-cut", points: 85 },
       { text: "Sigil", tier: "deep-cut", points: 85 },
       { text: "Domains of Dread", aliases: ["Ravenloft", "Barovia"], tier: "deep-cut", points: 85 },
+      { text: "Avernus", tier: "deep-cut", points: 85 },
       { text: "Mechanus", tier: "one-in-a-krillion", points: 100,
         funFact: "Mechanus is a plane made only of giant gears. Each gear is as big as a country, and people live on both sides." },
     ],
@@ -23841,6 +23847,7 @@ export const PROMPTS: Prompt[] = [
     hint: "The face across the diplomacy screen.",
     sources: ["Civilization Wiki (civilization.fandom.com): Category:Leaders (Civ5), retrieved 2026-12-18"],
     alsoValid: "CIV5_LEADERS",
+    listAliases: {"Monty":"Montezuma","Pedro":"Pedro II"},
     answers: [
       { text: "Gandhi", aliases: ["Mahatma Gandhi"], tier: "plankton", points: 10 },
       { text: "Washington", aliases: ["George Washington"], tier: "plankton", points: 10 },
@@ -23870,6 +23877,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any world wonder, scenarios too.",
     sources: ["Civilization Wiki (civilization.fandom.com): Category:Wonders (Civ5), retrieved 2026-12-18"],
     alsoValid: "CIV5_WONDERS",
+    listAliases: {"Hubble":"Hubble Space Telescope","ISS":"International Space Station","UN":"United Nations","Christ the Redeemer":"Cristo Redentor","Lighthouse":"Great Lighthouse","Great Pyramids":"Pyramids","Pyramids of Giza":"Pyramids","Mosque of Djenne":"Great Mosque of Djenne"},
     answers: [
       { text: "Pyramids", tier: "plankton", points: 10 },
       { text: "Great Wall", tier: "plankton", points: 10 },
@@ -23899,6 +23907,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any card in the game.",
     sources: ["Marvel Snap Wiki (marvelsnap.fandom.com): Category:Cards, retrieved 2026-12-18"],
     alsoValid: "SNAP_CARDS",
+    listAliases: {"Kamala Khan":"Ms. Marvel","Kamala":"Ms. Marvel","Zola":"Arnim Zola","Rocket":"Rocket Raccoon","Doc Ock":"Doctor Octopus","Jeff":"Jeff the Baby Land Shark","Agatha":"Agatha Harkness","Phoenix":"Phoenix Force","Dark Phoenix":"Phoenix Force"},
     answers: [
       { text: "Spider-Man", aliases: ["Spiderman"], tier: "plankton", points: 10 },
       { text: "Iron Man", tier: "plankton", points: 10 },
@@ -23957,6 +23966,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Monkeys, not heroes.",
     sources: ["Bloons Wiki (bloons.fandom.com): pages in both Category:Towers and Category:Bloons TD 6, retrieved 2026-12-18"],
     alsoValid: "BTD6_TOWERS",
+    listAliases: {"Ace":"Monkey Ace","Heli":"Heli Pilot","Helicopter":"Heli Pilot","Wizard":"Wizard Monkey","Sniper":"Sniper Monkey","Mortar":"Mortar Monkey","Ninja":"Ninja Monkey","Village":"Monkey Village","Engineer":"Engineer Monkey","Engi":"Engineer Monkey","Farm":"Banana Farm","Bucc":"Monkey Buccaneer","Buccaneer":"Monkey Buccaneer","Boat":"Monkey Buccaneer","Spactory":"Spike Factory","Tack":"Tack Shooter","Bomb":"Bomb Shooter","Boomer":"Boomerang Monkey","Boomerang":"Boomerang Monkey","Alch":"Alchemist","Dartling":"Dartling Gunner","Super":"Super Monkey","Sub":"Monkey Sub","Submarine":"Monkey Sub","Beast":"Beast Handler","Merm":"Mermonkey"},
     answers: [
       { text: "Dart Monkey", tier: "plankton", points: 10 },
       { text: "Super Monkey", tier: "plankton", points: 10 },
@@ -24013,6 +24023,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any tier, any path, any tower.",
     sources: ["Bloons Wiki (bloons.fandom.com): Category:BTD6 Upgrades, retrieved 2026-12-18"],
     alsoValid: "BTD6_UPGRADES",
+    listAliases: {"Sentry Paragon":"Sentry Champion","Superstorm":"Monarch of Storms"},
     answers: [
       { text: "Sun Avatar", tier: "plankton", points: 10 },
       { text: "Tsar Bomba", tier: "plankton", points: 10 },
@@ -24042,6 +24053,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Items or equipment.",
     sources: ["Risk of Rain 2 Wiki (riskofrain2.wiki.gg): Category:Items + Category:Equipment, retrieved 2026-12-18"],
     alsoValid: "ROR2_ITEMS",
+    listAliases: {"ATG":"AtG Missile Mk. 1","ATG Missile":"AtG Missile Mk. 1","Behemoth":"Brilliant Behemoth","Preon":"Preon Accumulator","Lens Maker's Glasses":"Lens-Maker's Glasses","Glasses":"Lens-Maker's Glasses","Syringe":"Soldier's Syringe","Goat Hoof":"Paul's Goat Hoof","Hoof":"Paul's Goat Hoof","Clover":"57 Leaf Clover","Fungus":"Bustling Fungus","Dios":"Dio's Best Friend","Tesla Coil":"Unstable Tesla Coil","Tesla":"Unstable Tesla Coil","Knurl":"Titanic Knurl","Scythe":"Harvester's Scythe","Feather":"Hopoo Feather","Brooch":"Topaz Brooch","Wisp":"Will-o'-the-wisp","Quail":"Wax Quail","Polyp":"Squid Polyp"},
     answers: [
       { text: "Soldier's Syringe", tier: "plankton", points: 10 },
       { text: "Ukulele", tier: "plankton", points: 10 },
@@ -24071,6 +24083,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone you can play as.",
     sources: ["Risk of Rain 2 Wiki (riskofrain2.wiki.gg): Category:Survivors, retrieved 2026-12-18"],
     alsoValid: "ROR2_SURVIVORS",
+    listAliases: {"Engi":"Engineer","Mult":"MUL-T","Rail":"Railgunner","Void Fiend":"Void Fiend","Chef":"CHEF"},
     answers: [
       { text: "Commando", tier: "plankton", points: 10 },
       { text: "Huntress", tier: "plankton", points: 10 },
@@ -24129,6 +24142,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any character, curses and statuses too.",
     sources: ["Slay the Spire Wiki (slaythespire.wiki.gg): Category:Cards (StS1) + Category:Cards (StS2), retrieved 2026-12-18"],
     alsoValid: "STS_CARDS",
+    listAliases: {},
     answers: [
       { text: "Strike", tier: "plankton", points: 10 },
       { text: "Defend", tier: "plankton", points: 10 },
@@ -24146,6 +24160,10 @@ export const PROMPTS: Prompt[] = [
       { text: "Barricade", tier: "rare", points: 60 },
       { text: "Feed", tier: "rare", points: 60 },
       { text: "Offering", tier: "rare", points: 60 },
+      { text: "Beta", tier: "deep-cut", points: 85 },
+      { text: "Omega", tier: "deep-cut", points: 85 },
+      { text: "Expunger", tier: "deep-cut", points: 85 },
+      { text: "Safety", tier: "deep-cut", points: 85 },
       { text: "J.A.X.", aliases: ["JAX"], tier: "one-in-a-krillion", points: 100,
         funFact: "The name is a pun on getting jacked: you pay HP to play it and get stronger." },
     ],
@@ -24158,6 +24176,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Party members and hirelings.",
     sources: ["bg3.wiki: Category:Companions, retrieved 2026-12-18"],
     alsoValid: "BG3_COMPANIONS",
+    listAliases: {},
     answers: [
       { text: "Astarion", tier: "plankton", points: 10 },
       { text: "Shadowheart", tier: "plankton", points: 10 },
@@ -24169,6 +24188,8 @@ export const PROMPTS: Prompt[] = [
       { text: "Minthara", tier: "rare", points: 60 },
       { text: "Jaheira", tier: "rare", points: 60 },
       { text: "Minsc", tier: "rare", points: 60 },
+      { text: "Scratch", aliases: ["Scratch the dog"], tier: "deep-cut", points: 85 },
+      { text: "Owlbear Cub", aliases: ["Owlbear", "Owlbear cub"], tier: "deep-cut", points: 85 },
       { text: "Sir Fuzzalump", aliases: ["Fuzzalump"], tier: "one-in-a-krillion", points: 100,
         funFact: "A Rock Gnome Wizard you can hire at camp. He studies cave moss, hasn't giggled in over a decade, and has never frolicked." },
     ],
@@ -24181,6 +24202,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any era, DLC too.",
     sources: ["Humankind Wiki (humankind.fandom.com): Category:Cultures, retrieved 2026-12-18"],
     alsoValid: "HUMANKIND_CULTURES",
+    listAliases: {"Mayans":"Maya","Mayan":"Maya","Vikings":"Norsemen","Viking":"Norsemen","Norse":"Norsemen","Koreans":"Joseon","Korea":"Joseon","Korean":"Joseon"},
     answers: [
       { text: "Romans", aliases: ["Rome", "Roman"], tier: "plankton", points: 10 },
       { text: "Egyptians", aliases: ["Egypt", "Egyptian"], tier: "plankton", points: 10 },
@@ -24210,6 +24232,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anything you call down. Model numbers optional.",
     sources: ["Helldivers Wiki (helldivers.wiki.gg): Category:Stratagems (model codes dropped: A/MG-43 → Machine Gun Sentry), retrieved 2026-12-18"],
     alsoValid: "HD2_STRATAGEMS",
+    listAliases: {"120":"Orbital 120mm HE Barrage","380":"Orbital 380mm HE Barrage","EAT":"Expendable Anti-Tank","Railcannon":"Orbital Railcannon Strike","Guard Dog Rover":"Rover","Mech":"Patriot Exosuit","Wasp":"W.A.S.P. Launcher","Fast Recon Vehicle":"FRV","Bastion":"Bastion MK XVI","HMG":"Heavy Machine Gun","AMR":"Anti-Materiel Rifle","MG":"Machine Gun","Quasar":"Quasar Cannon","Laser":"Orbital Laser","Precision Strike":"Orbital Precision Strike","Airstrike":"Eagle Airstrike","Napalm":"Eagle Napalm Airstrike","Cluster Bomb":"Eagle Cluster Bomb","Strafing Run":"Eagle Strafing Run","Gatling":"Orbital Gatling Barrage","Walking Barrage":"Orbital Walking Barrage"},
     answers: [
       { text: "Reinforce", tier: "plankton", points: 10 },
       { text: "Resupply", tier: "plankton", points: 10 },
@@ -24239,6 +24262,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anyone on the roster.",
     sources: ["Brawlhalla Wiki (brawlhalla.wiki.gg): Category:Legends, retrieved 2026-12-18"],
     alsoValid: "BRAWLHALLA_LEGENDS",
+    listAliases: {"Vera":"Lady Vera","Ezio":"Ezio","Ezio Auditore":"Ezio","Roland":"Sir Roland","Nai":"Queen Nai","Zuva":"King Zuva","Vraxx":"Lord Vraxx"},
     answers: [
       { text: "Bödvar", aliases: ["Bodvar"], tier: "plankton", points: 10 },
       { text: "Orion", tier: "plankton", points: 10 },

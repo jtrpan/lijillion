@@ -14,6 +14,9 @@ const ORDINALS: Record<string, string> = { first: "1st", second: "2nd", third: "
 // Roman numerals II–XX, only after another word ("Jarvan IV", "Elizabeth II"), never alone ("Malcolm X", "Xi Jinping" stay words).
 const ROMAN = Object.fromEntries("ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx".split(" ").map((r, i) => [r, String(i + 2)]).filter(([r]) => r.length > 1));
 
+/** One spelling for words people write both ways: "Dr. Strange" = "Doctor Strange", "St. Louis" = "Saint Louis". */
+const SAME: Record<string, string> = { doctor: "dr", mister: "mr", saint: "st" };
+
 function numbers(w: string[]): string[] {
   const out: string[] = [];
   for (let i = 0; i < w.length; i++) {
@@ -25,7 +28,8 @@ function numbers(w: string[]): string[] {
     } else if (unit >= 0) out.push(String(unit));
     else if (t in ORDINALS) out.push(ORDINALS[t]);
     else if (i > 0 && t in ROMAN) out.push(ROMAN[t]);
-    else if (i > 0 && t === "v" && i === w.length - 1) out.push("5"); // "GTA V", "Civilization V" (X stays: "Malcolm X")
+    else if (i > 0 && t === "v" && i === w.length - 1) out.push("5");
+    else if (t in SAME) out.push(SAME[t]); // "GTA V", "Civilization V" (X stays: "Malcolm X")
     else out.push(t);
   }
   return out;
@@ -159,6 +163,14 @@ export function index(p: Prompt): Index {
     if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1]))) add(m[1], e.a, "listAlias");
     if (sub.length > 1 && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
       add(m[2], e.a, "listAlias");
+  }
+
+  // A leading title drops: "Sir Roland" is "Roland", "Queen Nai" is "Nai" (never to a common word: "Stone" ≠ Dr. Stone).
+  for (const e of [...exact.values()]) {
+    if (e.how === "alias" || e.how === "listAlias" || e.w.length < 2) continue;
+    const d = TITLE.test(e.w.slice(0, 2).join(" ")) && e.w.length > 2 ? 2 : TITLE.test(e.w[0]) ? 1 : 0;
+    const rest = e.w.slice(d).join(" ");
+    if (d && key(rest).length >= 3 && !/^(\d+|of|the|and|who|what|in|on|at|to|for)( |$)/.test(rest) && !isCommon(key(rest))) add(rest, e.a, "listAlias"); // "Robot" isn't Mr. Robot
   }
 
   const loose = [...exact.values()].filter((e) => !e.x);
