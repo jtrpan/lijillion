@@ -252,19 +252,35 @@ function nick(ix: Index, iw: string[]): Match {
   return found.size ? { kind: "hit", a: [...found][0], how: "nick" } : { kind: "none" };
 }
 
-const TITLE = /^(princess|prince|fire lord|lord|lady|king|queen|uncle|aunt|auntie|avatar|general|admiral|commander|captain|colonel|lieutenant|sergeant|officer|detective|agent|chief|master|professor|doctor|dr|mr|mrs|ms|miss|sir|dame|saint|father|mother|brother|sister|grandpa|grandma|coach|principal|president|senator|sheriff|emperor|empress) (?=\S)/;
-export function match(p: Prompt, input: string): Match {
+const SURE: How[] = ["exact", "alias", "list", "listAlias", "stem"];
+// Only titles and forms: any other word in front makes a different real thing ("Matthew Tkachuk", "Texas Rangers",
+// "Utada Hikaru", "Old Spice": the golden set caught 14 of those when any 2 words counted).
+const TITLE = /^(princess|prince|fire lord|lord|lady|king|queen|uncle|aunt|auntie|avatar|general|admiral|commander|captain|colonel|lieutenant|sergeant|officer|detective|agent|chief|master|professor|doctor|dr|mr|mrs|ms|miss|sir|dame|saint|st|father|mother|brother|sister|grandpa|grandma|coach|principal|president|senator|sheriff|emperor|empress|mega|shiny|alolan|galarian|hisuian|paldean|gigantamax)$/;
+/**
+ * "Princess Azula", "Uncle Iroh", "Fire Lord Ozai", "Mega Charizard": a title or form IN FRONT of an answer counts.
+ * The name has to come last, so "Zuko's uncle" is no Zuko (James: you need to know his name). `sure`: the rest must
+ * match without a typo fix.
+ */
+function lead(p: Prompt, input: string, sure: boolean): Match | undefined {
+  const w = norm(input).split(" ");
+  for (let d = 1; d <= 2 && d < w.length; d++) {
+    const head = w.slice(0, d).join(" ");
+    if (!TITLE.test(head)) continue;
+    const h = match(p, head, false);
+    if (h.kind === "hit" && h.a.tier !== "miss" && SURE.includes(h.how)) return;
+    const r = match(p, w.slice(d).join(" "), false);
+    if (r.kind === "hit" && (sure ? SURE.includes(r.how) : r.how !== "partial")) return r;
+  }
+}
+
+export function match(p: Prompt, input: string, extra = true): Match {
   const ix = index(p);
   const k = key(input);
   if (!k) return { kind: "none" };
   const e = ix.exact.get(k);
   if (e) return { kind: "hit", a: e.a, how: e.how };
-  // "Princess Azula", "Uncle Iroh", "Fire Lord Ozai", "Mr. Krabs" when the list says Krabs: drop a leading title and retry.
-  const t = norm(input).match(TITLE);
-  if (t) {
-    const r = match(p, norm(input).slice(t[0].length));
-    if (r.kind === "hit" && r.how !== "partial") return r; // the rest must be a whole name (typos fixed as usual), not part of one
-  }
+  const l = extra ? lead(p, input, true) : undefined;
+  if (l) return l;
   const iw = norm(input).split(" ");
   const sk = stemKey(input);
   const s = ix.stems.get(sk);
@@ -276,7 +292,9 @@ export function match(p: Prompt, input: string): Match {
   const ni = nick(ix, iw);
   if (ni.kind !== "none") return ni;
   const f = fuzzy(ix, k, iw);
-  return f.kind === "none" ? pa : f;
+  if (f.kind !== "none") return f;
+  // Last resort, after a typo fix of the whole thing failed: extra words + a typo ("Princess Azulla").
+  return (extra && lead(p, input, false)) || pa;
 }
 
 /** Every valid (non-trap) answer, for the recap. */
