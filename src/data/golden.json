@@ -15613,13 +15613,18 @@
       "lifeguard",
       "hot tub",
       "deep end",
-      "pee"
+      "pee",
+      "Bikini",
+      "Goggles",
+      "towel",
+      "swim cap",
+      "aquafit"
     ],
     "reject": [
       "Ice",
       "Zamboni",
-      "Bikini",
-      "Goggles"
+      "Hockey stick",
+      "Laptop"
     ]
   },
   "lifeguard-gear": {
