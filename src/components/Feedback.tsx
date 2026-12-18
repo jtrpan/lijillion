@@ -41,7 +41,7 @@ function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
 }
 
 /** Counts the points up over `ms`, writing the text directly (no React re-render per frame). */
-function CountUp({ to, ms = 700 }: { to: number; ms?: number }) {
+export function CountUp({ to, ms = 700 }: { to: number; ms?: number }) {
   const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const t0 = performance.now();
