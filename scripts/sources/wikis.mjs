@@ -40,7 +40,7 @@ function mobIcons(page, heading, nextHeading) {
 }
 /** Characters go by first name ("Astrid" = Astrid Levinson) or surname: each counts when only one character has it. */
 const NOT_A_NAME = /^(the|mr|mrs|ms|miss|dr|doctor|uncle|aunt|captain|officer|king|queen|lord|lady|sir|prince|princess|general|big|little|old|young|baby|mister|agent|detective|professor|chief|jr|sr|ii|iii)\.?$/i;
-const byName = (n) => { const w = noParen(n).split(" ").filter((x) => !NOT_A_NAME.test(x)); return w.length > 1 ? [w[0], w.at(-1)] : []; };
+const byName = (n) => { const w = noParen(n).split(" ").filter((x) => !NOT_A_NAME.test(x)); return w.length > 1 ? [w[0], w.at(-1)] : w.length === 1 && w[0] !== noParen(n) ? w : []; }; // "Mr. Krabs" → Krabs
 const castNames = (names, cats) => cats.some((c) => /character|family/i.test(c)) ? withAliases(names.map((name) => ({ name })), byName) : names.map((name) => ({ name, aliases: [] })); // not "Capture" for Capture the Flag
 const wiki = (host, cats, opts = {}) => async () => {
   const names = await cast(host, cats, opts);
