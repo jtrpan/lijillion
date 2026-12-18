@@ -24,6 +24,17 @@ export default function App() {
   }, [view.name]);
 
   const home = () => setView({ name: "start" });
+  // Mid-game the logo asks twice, so a stray tap can't end a game. In the daily game the shot you leave on is a miss (like a reload).
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(() => setLeaving(false), 3000);
+    return () => clearTimeout(t);
+  }, [leaving]);
+  const logo = () => {
+    if (view.name !== "play" || leaving) return (setLeaving(false), home());
+    setLeaving(true);
+  };
 
   const openDaily = (k: string) => {
     const rec = dives[k];
@@ -54,13 +65,8 @@ export default function App() {
     <div className="relative isolate min-h-dvh">
       <Arena heat={heat / MAX_POINTS} />
       <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/60 px-4 py-3 backdrop-blur-md">
-        <button
-          onClick={home}
-          disabled={view.name === "play"}
-          className="glow-text text-sm font-black tracking-[.25em] disabled:cursor-default"
-          aria-label="Mattillion home"
-        >
-          MATTILLION
+        <button onClick={logo} className={`font-arena text-sm tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this game" : "Mattillion home"}>
+          {leaving ? (run?.mode === "daily" ? "TAP AGAIN · SHOT = MISS" : "TAP AGAIN TO LEAVE") : "MATTILLION"}
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
         <button
@@ -79,6 +85,7 @@ export default function App() {
       <main className="mx-auto w-full max-w-2xl px-4 pt-4 pb-[max(4rem,env(safe-area-inset-bottom))]">
         {view.name === "start" && (
           <StartScreen
+            dives={dives}
             today={today}
             label={diveLabel(today)}
             record={dives[today]}

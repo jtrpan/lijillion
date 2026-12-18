@@ -117,7 +117,7 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
       <div className="animate-pop">
         <TierBadge tier={outcome.tier} big />
       </div>
-      <p className={`animate-rise-in text-4xl font-black tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
+      <p className={`animate-rise-in font-arena text-4xl tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
         +{pts} pts
       </p>
       <p className="text-xl leading-snug">{outcome.message}</p>

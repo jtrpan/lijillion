@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
+/* Bungee (SIL Open Font License, src/assets/Bungee-OFL.txt): arena signage lettering for titles and goal calls. */
+@font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.ttf") format("truetype"); font-display: swap; }
+
 @theme {
+  --font-arena: "Bungee", ui-rounded, system-ui, sans-serif;
   --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-ink: #f2f6fc;
   --color-glow: #f2c14e;
@@ -58,10 +62,6 @@ input:focus-visible { outline-offset: 1px; }
 
 .glow-gold { color: #ffe28a; text-shadow: 0 0 22px rgb(242 193 78 / 0.7); }
 
-/* Title: a light sweeping across the letters. */
-.sheen { text-shadow: none; filter: drop-shadow(0 0 12px rgb(227 24 55 / 0.7)); background: linear-gradient(100deg, #fff 40%, #ffe28a 50%, #fff 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 5s ease-in-out infinite; }
-@keyframes sheen { from { background-position: 100% 0; } 60%, to { background-position: -50% 0; } }
-
 /* Primary buttons: a glint that passes every few seconds. */
 .shine { position: relative; overflow: hidden; }
 .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); animation: glint 4.5s ease-in-out infinite; pointer-events: none; }
@@ -88,7 +88,7 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes shot-post { 55% { transform: translate(30vw, -62vh) scale(0.6); } to { transform: translate(55vw, -20vh) scale(0.5) rotate(200deg); opacity: 0; } }
 
 /* Goal call: slams in big, then fades. */
-.goal-call { position: fixed; inset: 0; z-index: 46; display: grid; place-items: center; pointer-events: none; font-weight: 900; font-size: clamp(2.6rem, 13vw, 7rem); letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 30px rgb(169 220 255 / 0.9), 0 6px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+.goal-call { position: fixed; inset: 0; z-index: 46; display: grid; place-items: center; text-align: center; pointer-events: none; font-family: var(--font-arena); font-weight: 400; font-size: clamp(2.6rem, 13vw, 7rem); letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 30px rgb(169 220 255 / 0.9), 0 6px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
 .goal-call[data-tier="one-in-a-krillion"] { color: #ffe28a; text-shadow: 0 0 40px rgb(227 24 55 / 0.95), 0 0 80px rgb(242 193 78 / 0.7), 0 6px 0 rgb(0 0 0 / 0.5); animation-duration: 2.4s; }
 .goal-call[data-tier="deep-cut"] { color: #e3d4ff; text-shadow: 0 0 34px rgb(167 139 250 / 0.95), 0 6px 0 rgb(0 0 0 / 0.5); }
 @keyframes slam { from { transform: scale(3) rotate(-6deg); opacity: 0; } 18% { transform: scale(1) rotate(-6deg); opacity: 1; } 75% { opacity: 1; } to { transform: scale(0.9) rotate(-6deg); opacity: 0; } }
@@ -102,6 +102,23 @@ input:focus-visible { outline-offset: 1px; }
 .ring-drain { animation: drain linear forwards; }
 @keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--c) * 1px); } }
 
+/* Title: letters drop onto the ice one by one. */
+.drop-letter { display: inline-block; animation: drop-in 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes drop-in { from { transform: translateY(-90px) rotate(-12deg); opacity: 0; } }
+
+/* Drop the Puck: a slow glowing pulse so it's the obvious thing to press. */
+.pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(227 24 55 / 0.6), 0 0 28px rgb(227 24 55 / 0.4); } 70%, 100% { box-shadow: 0 0 0 18px rgb(227 24 55 / 0), 0 0 28px rgb(227 24 55 / 0.4); } }
+
+/* Scoreboard ticker. */
+.ticker { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker > span { display: inline-block; padding-left: 100%; animation: ticker 22s linear infinite; }
+@keyframes ticker { to { transform: translateX(-100%); } }
+
+/* Christmas snow over the rink (December and January). */
+.flake { position: fixed; top: -10px; z-index: 1; color: #fff; opacity: 0.7; pointer-events: none; animation: snow linear infinite; }
+@keyframes snow { to { transform: translate(var(--sway), 105vh); } }
+
 /* Now playing: a little equaliser. */
 .eq { display: flex; gap: 3px; align-items: flex-end; height: 18px; }
 .eq i { width: 4px; background: var(--color-gold); border-radius: 2px; animation: eq 0.9s ease-in-out infinite; }
@@ -110,7 +127,7 @@ input:focus-visible { outline-offset: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .burst-bit, .goal-flash, .shot, .goal-call, .cam-flash, .danger-vignette { display: none; }
-  .sheen { color: #fff; background: none; }
+  .burst-bit, .goal-flash, .shot, .goal-call, .cam-flash, .danger-vignette, .flake { display: none; }
+  .ticker > span { padding-left: 0; }
   .ring-drain { animation: none !important; }
 }

@@ -1,6 +1,6 @@
 import { INTRO_MESSAGE, type Tier } from "../data/prompts.ts";
-import { useState } from "react";
-import { isComplete, offPacks, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
+import { useState, type CSSProperties } from "react";
+import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
 import { Puck } from "./Puck.tsx";
 import { useNow } from "./Timer.tsx";
@@ -48,6 +48,38 @@ function Packs() {
   );
 }
 
+/** Scoreboard ticker: Matt's career numbers, or the house rules before his first game. */
+function Ticker({ dives, today }: { dives: Dives; today: string }) {
+  const s = careerStats(dives, today);
+  const items = s.played
+    ? [`🏒 ${s.played} game${s.played > 1 ? "s" : ""} played`, `🏆 Best ${s.best?.points} pts`, `📊 Average ${s.average}`, `🚨 ${s.michigans.length} Michigan${s.michigans.length === 1 ? "" : "s"}`, `🔥 Streak ${s.streak}`, `⭐ Best streak ${s.bestStreak}`]
+    : ["🏒 Welcome to the rink", "7 shots a day", "Rarest answer wins", "Find The Michigan 🚨", "No Googling!!"];
+  return (
+    <div className="ticker rounded-xl bg-black/60 py-2 font-arena text-sm tracking-wider text-gold ring-1 ring-white/10" aria-label={items.join(", ")}>
+      <span aria-hidden>{items.join("   •   ")}</span>
+    </div>
+  );
+}
+
+/** A little snow over the rink in December and January (it's a Christmas present). */
+function Snow() {
+  const m = new Date().getMonth();
+  if (m !== 11 && m !== 0) return null;
+  return (
+    <div aria-hidden>
+      {Array.from({ length: 24 }, (_, i) => (
+        <span
+          key={i}
+          className="flake"
+          style={{ left: `${(i * 41) % 100}%`, fontSize: 8 + (i % 4) * 4, animationDuration: `${9 + (i % 7) * 2}s`, animationDelay: `${-((i * 3.3) % 16)}s`, "--sway": `${(i % 2 ? 1 : -1) * (20 + (i % 5) * 12)}px` } as CSSProperties}
+        >
+          ❄
+        </span>
+      ))}
+    </div>
+  );
+}
+
 function NextGameIn() {
   const now = new Date(useNow(1000));
   const ms = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime();
@@ -60,6 +92,7 @@ function NextGameIn() {
 }
 
 interface Props {
+  dives: Dives;
   today: string;
   label: string;
   record?: DiveRecord;
@@ -72,15 +105,22 @@ interface Props {
   soundOff: boolean;
 }
 
-export function StartScreen({ today, label, record, streak, onDaily, onUnlimited, onArchive, onParty, onStats, soundOff }: Props) {
+export function StartScreen({ dives, today, label, record, streak, onDaily, onUnlimited, onArchive, onParty, onStats, soundOff }: Props) {
   const done = isComplete(record);
   const pts = record ? total(record.outcomes) : 0;
 
   return (
     <div className="space-y-7 text-center">
+      <Snow />
       <header className="pt-4">
         <Puck className="mx-auto w-36 animate-bob drop-shadow-[0_0_20px_rgba(227,24,55,.5)]" />
-        <h1 className="glow-text sheen mt-2 text-5xl font-black tracking-[.1em] sm:text-7xl">MATTILLION</h1>
+        <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Mattillion">
+          {[..."MATTILLION"].map((c, i) => (
+            <span key={i} aria-hidden className="drop-letter" style={{ animationDelay: `${i * 0.07}s` }}>
+              {c}
+            </span>
+          ))}
+        </h1>
         <p className="mt-1 bg-gradient-to-r from-sens to-gold bg-clip-text text-2xl font-black text-transparent">One in a Matthew.</p>
         <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = empty netter. Obscure = bar down.</p>
       </header>
@@ -102,10 +142,12 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
           </button>
         </section>
       ) : (
-        <button className={`${BTN_PRIMARY} w-full py-5 text-2xl`} onClick={onDaily}>
+        <button className={`${BTN_PRIMARY} pulse-ring w-full py-5 font-arena text-2xl font-normal`} onClick={onDaily}>
           {record?.outcomes.length ? "Resume today's game 🏒" : "Drop the Puck 🏒"}
         </button>
       )}
+
+      <Ticker dives={dives} today={today} />
 
       {soundOff && <p className="text-sm text-ink/65">🔊 Turn the sound on (top right) for the goal horn.</p>}
       <p className="text-sm text-ink/65">

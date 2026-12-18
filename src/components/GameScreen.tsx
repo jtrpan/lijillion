@@ -3,7 +3,8 @@ import type { Prompt } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
 import { index, key } from "../lib/match.ts";
 import { judge, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
-import { cheer, play } from "../lib/sound.ts";
+import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
+import { cheer, play, soundOn } from "../lib/sound.ts";
 import { ShotTracker } from "./Arena.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
@@ -23,7 +24,7 @@ export interface Run {
  * With `keepShooting` (the daily game), a wrong answer doesn't end the shot either, like Krillion: only the first answer
  * that scores locks in, and the clock is the only limit. Shootout leaves it off: there a miss ends your turn.
  */
-export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean }) {
+export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, bgm = false }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean; bgm?: boolean }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
   const lastMiss = useRef<Outcome>(undefined); // shown in the recap if time runs out: the trap note beats "time's up"
@@ -47,6 +48,25 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
   useEffect(() => {
     play("charge"); // puck drop
   }, []);
+  // A quiet theme under the question, after the organ. Never one whose title or artist would score here (no free answers).
+  const [theme, setTheme] = useState<Track>();
+  useEffect(() => {
+    const m = bgm && soundOn() ? themeFor(prompt) : undefined;
+    if (!m) return;
+    let live = true;
+    findSong(m).then(
+      (t) => {
+        if (!live || !t || [t.title, t.artist].some((x) => judge(prompt, x).tier !== "miss")) return;
+        setTheme(t);
+        playSong(t, 1500, 0.22);
+      },
+      () => {},
+    );
+    return () => {
+      live = false;
+      stopSong();
+    };
+  }, [prompt, bgm]);
   // Last five seconds: a clock tick each second, and the rink glows red.
   const secs = Math.ceil(left / 1000);
   useEffect(() => {
@@ -121,6 +141,19 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
       ) : (
         <p className="mt-2 text-xs text-ink/50">{keepShooting ? "Enter to shoot · wrong answers just cost time · first goal counts" : "Enter to submit · small typos are OK · no take-backs"}</p>
       )}
+      {theme && (
+        <a href={theme.link} target="_blank" rel="noreferrer" tabIndex={-1} className="mt-3 flex items-center gap-2 text-xs text-ink/45 hover:text-ink/70">
+          <span aria-hidden className="eq scale-75">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="truncate">
+            {theme.title} · {theme.artist} · Apple Music ↗
+          </span>
+        </a>
+      )}
     </form>
   );
 }
@@ -179,7 +212,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : setRevealing(false))}
           />
         ) : ready ? (
-          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} keepShooting />
+          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} keepShooting bgm />
         ) : (
           failed ? (
             <div className="space-y-3 py-16 text-center">

@@ -245,3 +245,9 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   `music` field plays a 30 s Apple preview after the shot (src/lib/music.ts, iTunes Search API, CORS-open; Apple asks for
   the link back the card shows): the song Matt named, or the artist he named ("{answer}"). Full-screen effects go through
   `Overlay` (a portal): a transformed parent traps position:fixed.
+- **2026-12-18 (evening)**: Background themes under the question (`themeFor` in music.ts: by prompt id, else category;
+  40 tracks, all checked on Apple; Blizzard and Nintendo music isn't there). A theme is skipped when its title or artist
+  would score on that prompt (no free answers: The Avengers, Halo were caught). The organ "Charge!" is the puck drop on
+  every question. Logo exits mid-game on a second tap (daily: that shot is a miss, like a reload). Homepage: Bungee font
+  (OFL, src/assets), letters drop in, career ticker, December/January snow, pulsing Drop the Puck. Shot clock is one CSS
+  animation. Unreproduced report: red edges + time-out buzzer on the question after a last-5-seconds answer.

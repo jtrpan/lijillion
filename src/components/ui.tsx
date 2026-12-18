@@ -25,7 +25,7 @@ export function TierBadge({ tier, big }: { tier: Tier; big?: boolean }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full font-black ring-1 ${TIER_STYLE[tier]} ${
-        big ? "px-5 py-2 text-2xl min-[400px]:text-3xl sm:text-4xl" : "px-2.5 py-0.5 text-xs whitespace-nowrap"
+        big ? "px-5 py-2 font-arena text-2xl font-normal min-[400px]:text-3xl sm:text-4xl" : "px-2.5 py-0.5 text-xs whitespace-nowrap"
       }`}
     >
       <span aria-hidden>{t.icon}</span>
