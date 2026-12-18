@@ -291,3 +291,14 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   = Sansa Stark, not Sansa Hunter: 10× the sitelinks), common dictionary words never ("Pie" for Hot Pie). GoT now has
   every book character (An API of Ice and Fire; the hint says show or books; awoiaf.westeros.org is behind a Cloudflare
   bot check, not used). HP/LotR/Star Wars lists are unused by any prompt.
+- **2026-12-19 (James away, alias pass 2)**: more coverage passes, fixes at the source. `wikiRedirects()` in lib.mjs (a wiki's
+  redirects into a list's pages, minus descriptions/junk; `{ fragments: true }` keeps section redirects). Real names now count
+  on Overwatch/Apex/Valorant/Siege lists and their role lists (Apex: infobox realName). Deadlock: Hero Labs heroes (Fathom,
+  Trapper, Wrecker) + codenames. Pokémon: every PokéAPI form name (Primal Groudon, Origin Giratina, "Giratina Origin"); on type
+  prompts only forms of that type; Gigantamax forms on pokemon-giant typed in full only (list `exact` names skip title drop).
+  F1: entrant names per season (Oracle Red Bull Racing...) and track redirects. CoD: Zombies wonder weapons are guns on
+  bo1/bo2-gun (golden rejects from before the hints widened flipped), wiki redirects on every CoD list, PaP names on
+  wonder-weapon. MKWii battle courses count. Reach model codes. Sens chat nicknames on sens-player. merge.mjs/editor bug fixed:
+  rewriting a multi-line header field (listAliases) left its old lines. Tried and reverted: folding every list name whose
+  short form is a hand answer into that answer (Neil Brady → Brady Tkachuk, Robot Krabs → Mr. Krabs); did it by hand for
+  50 verified pairs instead.
