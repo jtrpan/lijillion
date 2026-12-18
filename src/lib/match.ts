@@ -25,6 +25,7 @@ function numbers(w: string[]): string[] {
     } else if (unit >= 0) out.push(String(unit));
     else if (t in ORDINALS) out.push(ORDINALS[t]);
     else if (i > 0 && t in ROMAN) out.push(ROMAN[t]);
+    else if (i > 0 && t === "v" && i === w.length - 1) out.push("5"); // "GTA V", "Civilization V" (X stays: "Malcolm X")
     else out.push(t);
   }
   return out;
@@ -145,6 +146,19 @@ export function index(p: Prompt): Index {
     // A generated surname that's also a common word ("Paul", "House") only points at a famous entry (Wrister or better).
     const generic = isCommon(key(short)) || /^\d+$/.test(key(short)); // "Six" is "6" by now
     if (a && (list?.shortForms === "nicknames" || !generic || a.points <= POINTS.schooler)) add(short, a, "listAlias");
+  }
+  // Subtitled names: "Captain Toad: Treasure Tracker" is also "Captain Toad" and "Treasure Tracker". Existing names keep
+  // their key, and the most popular of several "WarioWare: …" games gets the bare title (entries are in tier order).
+  const series_: Record<string, number> = {};
+  for (const e of [...exact.values()]) {
+    const m = e.a.text.match(/^(.+?)\s*(?::|\s[–—-]\s)\s*(.+)$/);
+    if (!m || e.how === "alias" || e.how === "listAlias") continue;
+    const [main, sub] = [m[1], m[2]].map((s) => norm(s).split(" "));
+    // The bare title only for a famous entry or a series ("Breaking Bad: Original Minisodes" isn't "Breaking Bad").
+    const series = (series_[key(m[1])] ??= [...exact.values()].filter((o) => o.a.text.startsWith(m[1] + ":")).length) > 1;
+    if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1]))) add(m[1], e.a, "listAlias");
+    if (sub.length > 1 && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
+      add(m[2], e.a, "listAlias");
   }
 
   const loose = [...exact.values()].filter((e) => !e.x);

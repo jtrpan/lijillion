@@ -106,3 +106,10 @@ Some real names are too many or too word-like to typo-match: every IMDb series d
 Marvel and DC wikis, a show called "House". They sit in the list file's `exact` array and count only when typed exactly
 (case, accents and punctuation still forgiven): Bar Down, or a Wrister when the name is a common word or first name.
 A hand answer or an ordinary list entry always wins over an exact-only one.
+
+### Subtitles (2026-12-18)
+A name "A: B" (or "A – B") also answers to "A" and "B". "A" (the bare title) only for a famous entry (Snipe or better)
+or a series (two or more "A: …" entries; the most popular gets it), and a one-word common title only for a famous one:
+"Captain Toad", "WarioWare", "Avatar" count; "Breaking Bad" ≠ "Breaking Bad: Original Minisodes". "B" needs two or more
+words and isn't an edition phrase ("New Horizons", "Treasure Tracker"; not "Definitive Edition"). Generated short forms
+never take a key a real name or hand alias already has. A final lone "V" after a word reads as 5 ("GTA V" = "GTA 5").
