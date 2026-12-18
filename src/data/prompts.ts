@@ -430,7 +430,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a League of Legends champion",
     sources: ["every champion from Riot's own data, so a wrong name is a Miss"],
     alsoValid: "LEAGUE_CHAMPIONS",
-    listAliases: { GP: "Gangplank", Kass: "Kassadin", Cass: "Cassiopeia", Mao: "Maokai", LB: "LeBlanc", Hec: "Hecarim", Vlad: "Vladimir", Ori: "Orianna", Liss: "Lissandra", Naut: "Nautilus", Ali: "Alistar", Aph: "Aphelios", Trist: "Tristana", Noc: "Nocturne", Irel: "Irelia", Cam: "Camille" },
+    listAliases: {"GP":"Gangplank","Kass":"Kassadin","Cass":"Cassiopeia","Mao":"Maokai","LB":"LeBlanc","Hec":"Hecarim","Vlad":"Vladimir","Ori":"Orianna","Liss":"Lissandra","Naut":"Nautilus","Ali":"Alistar","Aph":"Aphelios","Trist":"Tristana","Noc":"Nocturne","Irel":"Irelia","Cam":"Camille","Malz":"Malzahar"},
     answers: [
       { text: "Yasuo", aliases: ["Yas"], tier: "plankton", points: 10 },
       { text: "Ahri", tier: "plankton", points: 10 },
@@ -536,6 +536,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["every released hero, from deadlock.wiki (44 as of Dec 2026)"],
     alsoValid: "DEADLOCK_HEROES",
     headByHand: true,
+    listAliases: {"Atlas":"Abrams","Forge":"McGinnis","McG":"McGinnis","Sumo":"Dynamo","Orion":"Grey Talon","GT":"Grey Talon","Talon":"Grey Talon","Inferno":"Infernus","Tengu":"Ivy","Ghost":"Lady Geist","LG":"Lady Geist","Digger":"Mo & Krill","Chrono":"Paradox","Synth":"Pocket","Gigawatt":"Seven","Hornet":"Vindicta","Vin":"Vindicta","Astro":"Holliday","Nano":"Calico","Viper":"Vyper","Magician":"Sinclair","Bookworm":"Paige","Priest":"Venator","Familiar":"Rem","Werewolf":"Silver","Fencer":"Apollo","Necro":"Graves","Necromancer":"Graves","Yaga":"Baba","Chessmaster":"Solomon","Danny":"Deadman Danny","Harrow":"Nurse Harrow","Slork":"Fathom"},
     answers: [
       { text: "Haze", tier: "plankton", points: 10 },
       { text: "Seven", tier: "plankton", points: 10 },

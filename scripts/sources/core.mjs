@@ -64,8 +64,13 @@ export default {
     return [`Riot Data Dragon v${v}, Summoner's Rift items with 's`, flat("deep-cut", names)];
   },
   async DEADLOCK_HEROES() {
-    const heroes = await category("Heroes", "https://deadlock.wiki");
-    return ["deadlock.wiki Category:Heroes", flat("deep-cut", heroes.map((h) => h.title).filter((t) => !t.startsWith("Heroes")))];
+    const DL = "https://deadlock.wiki";
+    const heroes = (await category("Heroes", DL)).map((h) => h.title).filter((t) => !t.startsWith("Heroes"));
+    // Heroes that were playable in Hero Labs and then shelved (Fathom, Trapper...): real heroes someone may have played.
+    const labs = [];
+    for (const { title } of await category("Unused Heroes", DL)) if (/previously available in the (\[\[)?Hero Labs/i.test(await wikitext(title, DL).catch(() => ""))) labs.push(title);
+    // The wiki's redirects are mostly ability names and jokes: the codenames worth having are hand aliases in prompts.ts.
+    return [`${DL.slice(8)}: Category:Heroes + Unused Heroes once in Hero Labs`, flat("deep-cut", [...heroes, ...labs])];
   },
   async OTTAWA_BORN_NHL() {
     const towns = ["Ottawa", "Nepean", "Kanata", "Orleans", "Orléans", "Gloucester", "Vanier", "Cumberland", "Manotick", "Stittsville", "Carp", "Osgoode", "Barrhaven", "Navan", "Greely", "Metcalfe"];
