@@ -123,7 +123,13 @@ export default {
   MINECRAFT_ENCHANTMENTS: cats(MC, ["Enchantments"], { drop: /^(Enchant|Potatofication)/ }),
   MINECRAFT_FOOD: cats(MC, ["Food"], { drop: /^(Food|3D|Cheese|Pizza|Hash Browns|Hot potato|Potato Fruit|Poisonous Potato .+|.*Golden Poisonous Potato)$/ }),
   DND_CANTRIPS: spells("level 0", (s) => s.level === 0, "Cantrips"),
-  DND_PLANES: cats(FR, ["Planes of existence"]),
+  // + the Inner/Outer Planes categories (Frostfell, the Para-Elemental Plane of Ice, wasn't under Planes of existence),
+  // and "Plane of Ice" for each para-elemental plane the wiki names that way.
+  DND_PLANES: async () => {
+    const r = await cats(FR, ["Planes of existence", "Inner Planes", "Outer Planes"])();
+    for (const [a, to] of Object.entries(r.aliases)) { const m = a.match(/^Para-?elemental Plane of (\w+)$/i); if (m) r.aliases[`Plane of ${m[1]}`] ??= to; }
+    return r;
+  },
   POKEMON_GYM_LEADERS: cats(POKE, ["Gym Leaders"], { drop: /^(Gym Leaders?|Orange Islands)$/ }),
   async POKEMON_FIRE_MOVES() {
     const fire = (await pokeRows("types.csv")).find((t) => t.identifier === "fire").id;
