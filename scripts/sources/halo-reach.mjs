@@ -83,9 +83,24 @@ function usableEntries(block, { includePatterns = false } = {}) {
   return { names, aliases };
 }
 
+/** "M68 Gauss cannon" also counts as "Gauss cannon", and as "M68" when no other name has that code. */
+function modelAliases(names, aliases) {
+  const CODE = /^(M\d+\w*(\/\w+)?|MA\d+\w*|Mark \d+|Type[- ]\d+|Class-\d+|H-\d+|SRS\d+(-AM)?|ST\/)\s*/i;
+  const codes = new Map();
+  for (const n of names) {
+    const m = n.match(CODE);
+    if (!m || !n.slice(m[0].length).trim()) continue;
+    addAlias(aliases, n.slice(m[0].length), n);
+    const c = m[1].replace(/\/$/, "");
+    if (/\d/.test(c)) codes.set(key(c), codes.has(key(c)) ? null : [c, n]);
+  }
+  for (const v of codes.values()) if (v) { addAlias(aliases, v[0], v[1]); if (/-AM$/i.test(v[0])) addAlias(aliases, v[0].replace(/-AM$/i, ""), v[1]); }
+}
+
 function weapons(page, sevenWood) {
   const block = between(page, "|title-6=Weapons|", "|title-7=Vehicles|");
   const { names, aliases } = usableEntries(block, { includePatterns: true });
+  modelAliases(names, aliases);
   if (uniqueNames(names).length !== 46) throw new Error("Halo: Reach usable weapon list changed; review its coverage");
   if (!sevenWood.includes("is a melee weapon") || !sevenWood.includes("Halo: Reach"))
     throw new Error("Halopedia 7 wood page no longer confirms it is a Reach weapon");
@@ -111,6 +126,7 @@ function maps(page) {
 function vehicles(page) {
   const block = between(page, "|title-7=Vehicles|", "|title-8=Equipment & technology|");
   const { names, aliases } = usableEntries(block);
+  modelAliases(names, aliases);
   if (uniqueNames(names).length !== 30) throw new Error("Halo: Reach usable vehicle list changed; review its coverage");
   addAlias(aliases, "Tractor", "Tractor unit");
   return result("Halopedia: Halo: Reach Vehicles featurelist (UNSC/Covenant Usable sections)",

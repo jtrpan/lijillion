@@ -1,7 +1,7 @@
 {
  "name": "REACH_VEHICLES",
  "source": "Halopedia: Halo: Reach Vehicles featurelist (UNSC/Covenant Usable sections)",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-18",
  "method": "Every named vehicle and variant in the UNSC and Covenant Usable subsections, including named Sabre and Pelican craft; Unusable entries and linked Easter egg annotations are excluded. Pattern-template variants are aliases of their vehicle. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://www.halopedia.org/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Halo%3A+Reach"
@@ -47,6 +47,18 @@
   "Karo'etba-pattern Ghost": "Ghost",
   "Rizvum-pattern Revenant": "Revenant",
   "Ru'swum-pattern Phantom": "Phantom",
+  "Warthog": "M12 Warthog",
+  "LRV Warthog": "M12 LRV Warthog",
+  "Gauss Warthog": "M12G1 Gauss Warthog",
+  "Rocket Warthog": "M12R Rocket Warthog",
+  "Mongoose": "M274R Mongoose",
+  "Scorpion": "M808C Scorpion",
+  "Troop Transport Warthog": "M831 Troop Transport Warthog",
+  "M12G1": "M12G1 Gauss Warthog",
+  "M12R": "M12R Rocket Warthog",
+  "M274R": "M274R Mongoose",
+  "M808C": "M808C Scorpion",
+  "M831": "M831 Troop Transport Warthog",
   "Tractor": "Tractor unit"
  }
 }
