@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { key, TIERS, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { BTN_PRIMARY, TierBadge } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, TierBadge } from "./ui.tsx";
 
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
 
@@ -14,6 +14,27 @@ export function Michigan({ prompt, className = "" }: { prompt: Prompt; className
       <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} The Michigan: {top.text}</p>
       <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
     </div>
+  );
+}
+
+/** On a miss: send James the answer that should have counted. The site is static (GitHub Pages), so it goes out through the phone's share sheet, or the clipboard. */
+function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
+  const [sent, setSent] = useState("");
+  const text = `Mattillion: "${input}" should count for "${prompt.prompt}" (${prompt.id})`;
+  const send = async () => {
+    const share = "share" in navigator;
+    try {
+      if (share) await navigator.share({ text });
+      else await navigator.clipboard.writeText(text);
+      setSent(share ? "Sent!" : "Copied — text it to James");
+    } catch {
+      // ponytail: share cancelled; nothing to do
+    }
+  };
+  return (
+    <button onClick={send} className={`${BTN_GHOST} w-full text-sm`}>
+      {sent || "That should count! →  tell James"}
+    </button>
   );
 }
 
@@ -58,6 +79,7 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
       ) : (
         <p className="text-sm text-ink/60">{TIERS["one-in-a-krillion"].icon} The Michigan stays secret until the final buzzer.</p>
       )}
+      {outcome.tier === "miss" && outcome.input && !outcome.retry && <ShouldCount prompt={prompt} input={outcome.input} />}
       <button ref={next} disabled={!ready} onClick={onNext} className={`${BTN_PRIMARY} w-full text-lg`}>
         {last ? "Final buzzer →" : "Next shot →"}
       </button>
