@@ -5,6 +5,19 @@ import { castOf } from "./wikis.mjs";
 const SRC = "Wikidata (query.wikidata.org)";
 /** One Wikidata list: `where` binds ?item; use `complete` to retain zero-sitelink items; `cuts` as in byQuantile. */
 /** Every game on Steam: github.com/jsnli/steamappidlist (daily dump of Steam's IStoreService/GetAppList, games only). */
+/** Every character in the books: An API of Ice and Fire (anapioficeandfire.com), with the books' own epithets as aliases
+ *  ("Moon Boy", "Strong Belwas"; unnamed ones go by their epithet). */
+const iceAndFire = async () => {
+  const entries = [];
+  for (let page = 1; ; page++) {
+    const d = await get(`https://anapioficeandfire.com/api/characters?page=${page}&pageSize=50`);
+    for (const c of d) { const al = c.aliases.filter(Boolean), name = c.name || al.shift(); if (name) entries.push({ name, aliases: al, score: 0, epithet: !c.name }); }
+    if (d.length < 50) return { entries, source: "An API of Ice and Fire (anapioficeandfire.com): every character in the books" };
+  }
+};
+/** Several `more` sources for one wd() list. */
+const moreOf = (...fs) => async () => { const r = await Promise.all(fs.map((f) => f())); return { entries: r.flatMap((x) => x.entries), source: r.map((x) => x.source).join(" + ") }; };
+
 // Every NBA player: the NBA stats API's player index, as shipped in the nba_api project (swar/nba_api static data).
 async function nbaPlayers() {
   const py = await get("https://raw.githubusercontent.com/swar/nba_api/master/src/nba_api/stats/library/data.py", { text: true });
@@ -52,9 +65,10 @@ const wd = (what, where, { min = 1, complete = false, cuts = { plankton: 0 }, al
   // Wikidata alt labels that are ordinary words ("Billy" for Muggsy Bogues, "A'dam" → "Adam", "Mount Austin" → "Austin")
   // are junk for people and places. Names stay: "Daniel" the mountain is a real one.
   if (plainWords === false) for (const e of entries) e.aliases = e.aliases.filter((a) => !isCommonWord(key(a)));
-  if (people) for (const e of entries) e.aliases.push(...surname(e.name)); // shared surnames are dropped by byQuantile
+  // (not for an epithet: "The Last Dragon" isn't anyone's surname Dragon)
+  if (people) for (const e of entries) if (!e.epithet) e.aliases.push(...surname(e.name)); // shared surnames are dropped by byQuantile
   // "Homer Simpson" → Homer, unless the first word is a title (`first` matches it): "Mr. Burns", "Chief Wiggum"
-  if (first) for (const e of entries) { const [w, ...rest] = e.name.split(" "); if (rest.length && !first.test(w)) e.aliases.push(w); }
+  if (first) for (const e of entries) { const [w, ...rest] = e.name.split(" "); if (rest.length && !e.epithet && !first.test(w)) e.aliases.push(w); }
   const how = role ? `, ranked by sitelinks among those whose description says ${role} (the rest are Bar Down)` : ", ranked by sitelinks";
   return { source: `${SRC}: ${entries.length - (extra?.entries.length ?? 0)} ${what}${how}${extra ? ` + ${extra.source}` : ""}`, query, ...byQuantile(entries, { cuts, shortForms }) };
 };
@@ -132,11 +146,11 @@ export default {
   LAKES: wd("lakes (Q23397 and subclasses) with 6+ sitelinks", "?item wdt:P31/wdt:P279* wd:Q23397.", { min: 6, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, plainWords: false, strip: /^Lake /}),
   DESERTS: wd("deserts (Q8514 and subclasses) with 6+ sitelinks", "?item wdt:P31/wdt:P279* wd:Q8514.", { min: 6, cuts: { plankton: 0, schooler: 0.15, rare: 0.45 }, plainWords: false, strip: / Desert$/ }),
   TENNIS_PLAYERS: wd("tennis players (occupation Q10833314) with 25+ sitelinks", "?item wdt:P106 wd:Q10833314; wdt:P31 wd:Q5.", { min: 25, cuts: { plankton: 0, schooler: 0.08, rare: 0.3 }, people: true, role: /tennis/i }),
-  SIMPSONS_CHARACTERS: wd("characters from The Simpsons (P1441 Q886)", "?item wdt:P1441 wd:Q886; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, first: /\.$|^(Principal|Chief|Mayor|Groundskeeper|Sideshow|Captain|Professor|Reverend|Superintendent|Rabbi|Lunchlady|Squeaky-Voiced|Bleeding|Radioactive|Crazy|Rich|Baby|Comic|Fat|Disco|Yes)$/ }),
-  GOT_CHARACTERS: wd("characters from Game of Thrones / A Song of Ice and Fire (P1441)", "{ ?item wdt:P1441 wd:Q23572 } UNION { ?item wdt:P1441 wd:Q45875 } ?item wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/, more: castOf(["https://gameofthrones.fandom.com", ["Individuals from Game of Thrones"], { depth: 2 }]) }),
-  STAR_WARS_CHARACTERS: wd("Star Wars characters (P8345 Q462) with 3+ sitelinks", "?item wdt:P8345 wd:Q462; wdt:P31/wdt:P279* wd:Q95074.", { min: 3, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 }, people: true, first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/ }),
-  LOTR_CHARACTERS: wd("characters from The Lord of the Rings (P1441 Q15228)", "?item wdt:P1441 wd:Q15228; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, people: true, first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/, more: castOf(["https://tolkiengateway.net/w", ["Characters in The Lord of the Rings"]], ["https://lotr.fandom.com", ["The Lord of the Rings characters", "The Fellowship of the Ring (film) characters", "The Two Towers (film) characters", "The Return of the King (film) characters", "Characters created for Peter Jackson's trilogy"]]) }),
-  HP_CHARACTERS: wd("characters from Harry Potter (P1441 Q8337)", "?item wdt:P1441 wd:Q8337; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/, more: castOf(["https://harrypotter.fandom.com", ["Wizards", "House-elves", "Goblins", "Squibs", "Ghosts", "Centaurs", "Giants", "Half-giants", "Werewolves", "Acromantulas", "Owls"]]) }),
+  SIMPSONS_CHARACTERS: wd("characters from The Simpsons (P1441 Q886)", "?item wdt:P1441 wd:Q886; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, shortForms: "names", first: /\.$|^(Principal|Chief|Mayor|Groundskeeper|Sideshow|Captain|Professor|Reverend|Superintendent|Rabbi|Lunchlady|Squeaky-Voiced|Bleeding|Radioactive|Crazy|Rich|Baby|Comic|Fat|Disco|Yes)$/ }),
+  GOT_CHARACTERS: wd("characters from Game of Thrones / A Song of Ice and Fire (P1441)", "{ ?item wdt:P1441 wd:Q23572 } UNION { ?item wdt:P1441 wd:Q45875 } ?item wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, shortForms: "names", first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/, more: moreOf(castOf(["https://gameofthrones.fandom.com", ["Individuals from Game of Thrones"], { depth: 2 }]), iceAndFire) }),
+  STAR_WARS_CHARACTERS: wd("Star Wars characters (P8345 Q462) with 3+ sitelinks", "?item wdt:P8345 wd:Q462; wdt:P31/wdt:P279* wd:Q95074.", { min: 3, cuts: { plankton: 0, schooler: 0.06, rare: 0.25 }, people: true, shortForms: "names", first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/ }),
+  LOTR_CHARACTERS: wd("characters from The Lord of the Rings (P1441 Q15228)", "?item wdt:P1441 wd:Q15228; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.12, rare: 0.4 }, people: true, shortForms: "names", first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/, more: castOf(["https://tolkiengateway.net/w", ["Characters in The Lord of the Rings"]], ["https://lotr.fandom.com", ["The Lord of the Rings characters", "The Fellowship of the Ring (film) characters", "The Two Towers (film) characters", "The Return of the King (film) characters", "Characters created for Peter Jackson's trilogy"]]) }),
+  HP_CHARACTERS: wd("characters from Harry Potter (P1441 Q8337)", "?item wdt:P1441 wd:Q8337; wdt:P31/wdt:P279* wd:Q95074.", { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 }, people: true, shortForms: "names", first: /\.$|^(Lord|Lady|Ser|King|Queen|Prince|Princess|Maester|Grand|High|Captain|Professor|Uncle|Aunt|Mr|Mrs|Madam|Mad|Old|Young|Little|Big|The|Darth|General|Admiral|Count|Master|Emperor|Supreme|Commander)$/, more: castOf(["https://harrypotter.fandom.com", ["Wizards", "House-elves", "Goblins", "Squibs", "Ghosts", "Centaurs", "Giants", "Half-giants", "Werewolves", "Acromantulas", "Owls"]]) }),
   CARD_GAMES: wd("card games (Q142714) with 5+ sitelinks", "?item wdt:P31 wd:Q142714.", { min: 5, cuts: { plankton: 0, schooler: 0.12, rare: 0.4 } }),
   // 15+ sitelinks lost Blue Rodeo, Hedley, April Wine and Great Big Sea: 5+ keeps them (425 → 1,763).
   CANADIAN_MUSICIANS: wd("Canadian singers, rappers, players and DJs (P27 Q16) and bands (P495 Q16) with 5+ sitelinks",

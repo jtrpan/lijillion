@@ -287,3 +287,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   swimming event since 1896 + the 2028 50s, every style on Wikipedia's List of swimming styles (lifeguard tows), Lifesaving
   Society awards from its sitemap (Assistant Instructor, Rescue Award of Merit...). Checked and left as misses: Riot's
   "unaffiliated" champions on region prompts, HSBG minions that only grant Divine Shield, RLSS UK's Distinction.
+  Later: Wikidata casts (GoT, Simpsons) get `names` too; a shared first name goes to the far more famous owner ("Sansa"
+  = Sansa Stark, not Sansa Hunter: 10× the sitelinks), common dictionary words never ("Pie" for Hot Pie). GoT now has
+  every book character (An API of Ice and Fire; the hint says show or books; awoiaf.westeros.org is behind a Cloudflare
+  bot check, not used). HP/LotR/Star Wars lists are unused by any prompt.

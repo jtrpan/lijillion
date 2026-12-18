@@ -41,7 +41,7 @@ async function cast(host, cats, { depth = 0, drop, words = false } = {}) {
     .map(noParen)
     // "Animal", "Character": category pages that aren't characters. `words`: the cast really has one-word names (Stark, Panda).
     .filter((n) => (words || !isCommonWord(n)) && !drop?.test(n))
-    .filter((n) => !/'s? (father|mother|parents|son|daughter|wife|husband|brother|sister|grand\w+|uncle|aunt|cousin|family|friend|bodyguard|servant|guard|owl|wand)$/i.test(n)); // unnamed
+    .filter((n) => !/'s? (father|mother|parents|son|daughter|wife|husband|brother|sister|grand\w+|uncle|aunt|cousin|family|friend|bodyguard|servant|guard|owl|wand|handmaiden|squire|lover)$/i.test(n)); // unnamed
 }
 function mobIcons(page, heading, nextHeading) {
   const start = page.indexOf(heading), end = page.indexOf(nextHeading, start + heading.length);

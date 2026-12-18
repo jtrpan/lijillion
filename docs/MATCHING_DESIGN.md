@@ -123,3 +123,5 @@ Fan-wiki character casts (`wiki()` in wikis.mjs) take the wiki's redirects too, 
 "Unnamed fire Avatar": you need to know the name) and common dictionary words ("Pirate" for Patchy the Pirate; WordNet via
 `words.py dictionary`). Their lists set `shortForms: "names"`: a unique first name that is also a common word counts
 as a Wrister ("Val" = Val Johnson), so typing "Gary" on a 2,400-character cast can't pay a Bar Down.
+Wikidata casts (`wd()` with `shortForms: "names"`): when two characters share a first name, it goes to the one with 10×
+the sitelinks ("Sansa" = Sansa Stark, not the book-only Sansa Hunter); otherwise it's ambiguous and dropped.

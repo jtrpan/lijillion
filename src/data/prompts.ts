@@ -10387,6 +10387,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["SpongeBob wiki (spongebob.fandom.com), Category:Characters, retrieved 2026-12-17"],
     alsoValid: "SPONGEBOB_CHARACTERS",
     headByHand: true,
+    listAliases: {"Flats":"Flats the Flounder"},
     answers: [
       { text: "Potty the Parrot", aliases: ["Potty"], tier: "deep-cut", points: 85 },
       { text: "Old Man Jenkins", tier: "deep-cut", points: 85 },
@@ -10743,7 +10744,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata (from The Simpsons), plus a few it misses.",
     sources: ["Wikidata (query.wikidata.org): Simpsons characters, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "SIMPSONS_CHARACTERS",
-    listAliases: { "Patty": "Patty Bouvier", "Gil": "Gil Gunderson", "Jasper": "Jasper Beardsley", "Ms. Hoover": "Elizabeth Hoover", "Miss Hoover": "Elizabeth Hoover", "Bob": "Sideshow Bob", "Ralph": "Ralph Wiggum", "Skinner": "Principal Skinner", "Willie": "Groundskeeper Willie" },
+    listAliases: {"Patty":"Patty Bouvier","Gil":"Gil Gunderson","Jasper":"Jasper Beardsley","Ms. Hoover":"Elizabeth Hoover","Miss Hoover":"Elizabeth Hoover","Bob":"Sideshow Bob","Ralph":"Ralph Wiggum","Skinner":"Principal Skinner","Willie":"Groundskeeper Willie","Abe":"Grampa Simpson","Grampa Abe":"Grampa Simpson","Chalmers":"Superintendent Chalmers","Captain McCallister":"Sea Captain","McCallister":"Sea Captain","Professor Lombardo":"Lombardo","Snake":"Snake Jailbird","Rod":"Rod Flanders","Ling":"Ling Bouvier"},
     answers: [
       { text: "Homer Simpson", aliases: ["Homer"], tier: "plankton", points: 10 },
       { text: "Bart Simpson", aliases: ["Bart"], tier: "plankton", points: 10 },
@@ -11063,7 +11064,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata from the show or the books, plus the Game of Thrones fan wiki's full cast.",
     sources: ["Wikidata (query.wikidata.org): Game of Thrones characters, ranked by sitelinks, retrieved 2026-12-12", "Game of Thrones Wiki (gameofthrones.fandom.com): Individuals from Game of Thrones"],
     alsoValid: "GOT_CHARACTERS",
-    listAliases: { "The Mountain": "Gregor Clegane", "Mountain": "Gregor Clegane", "Viserys": "Viserys Targaryen", "Septa Unella": "Unella", "Maester Pycelle": "Pycelle", "Grand Maester Pycelle": "Pycelle", "Dunk": "Duncan the Tall", "Ser Duncan": "Duncan the Tall", "Egg": "Aegon V Targaryen", "The Spider": "Varys" },
+    listAliases: {"The Mountain":"Gregor Clegane","Mountain":"Gregor Clegane","Viserys":"Viserys Targaryen","Septa Unella":"Unella","Maester Pycelle":"Pycelle","Grand Maester Pycelle":"Pycelle","Dunk":"Duncan the Tall","Ser Duncan":"Duncan the Tall","Egg":"Aegon V Targaryen","The Spider":"Varys","Meera":"Meera Reed","Beric":"Beric Dondarrion","Dolorous Edd":"Eddison Tollett","Edd":"Eddison Tollett","Eddison":"Eddison Tollett","Eddison Tollet":"Eddison Tollett"},
     answers: [
       { text: "Ghost", aliases: ["Jon's direwolf"], tier: "rare", points: 60 },
       { text: "Summer", tier: "deep-cut", points: 85 },
@@ -11233,6 +11234,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Named characters from Breaking Bad (not Better Call Saul only).",
     sources: ["Every name: Breaking Bad Wiki (breakingbad.fandom.com) Category:Breaking Bad Characters, 2026-12-12. Tiers of the famous ones: hand-picked."],
     alsoValid: "BREAKING_BAD_CHARACTERS",
+    listAliases: {"Jack":"Jack Welker","Uncle Jack":"Jack Welker","Max":"Max Arciniega"},
     answers: [
       { text: "Victor", tier: "deep-cut", points: 85 },
       { text: "Walter White", aliases: ["Walter", "Walt", "Heisenberg", "Mr. White"], tier: "plankton", points: 10 },

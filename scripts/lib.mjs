@@ -328,12 +328,18 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
   for (const e of list) for (const a of new Set(e.aliases ?? [])) {
     const k = key(a);
     if (!k || k === key(e.name) || seen.has(k)) continue;
-    owners.set(k, owners.has(k) && owners.get(k)?.e !== e ? null : { a, e }); // null = shared, never used
+    // null = shared, never used. In a cast (`names`) the far more famous one wins: "Sansa" is Sansa Stark (31 sitelinks),
+    // not Sansa Hunter (0). `list` is sorted by score, so the first owner is the most famous.
+    const o = owners.get(k), famous = shortForms === "names" && o && o.e.score > 0 && e.score * 10 <= o.e.score;
+    owners.set(k, !owners.has(k) ? { a, e } : o?.e === e || famous ? o : null); // one entry spelling it twice isn't sharing
   }
   const aliases = {};
+  // `names` keeps a common name ("Barney", the matcher pays a Wrister) but not a common word ("Pie" for Hot Pie).
+  const words = shortForms === "names" ? dictionary([...owners].filter(([k, o]) => o && isCommonWord(k)).map(([, o]) => o.a)) : new Set();
   for (const [k, o] of owners) {
     if (!o || k.length < 3 || /^\d+$/.test(k) || o.a.length > 60) continue;
-    if (shortForms !== "nicknames" && isCommonWord(k) && !["plankton", "schooler"].includes(tierOf.get(key(o.e.name)))) continue;
+    const famous = ["plankton", "schooler"].includes(tierOf.get(key(o.e.name)));
+    if (shortForms !== "nicknames" && isCommonWord(k) && !famous && (shortForms !== "names" || words.has(o.a))) continue;
     aliases[o.a] = o.e.name;
   }
   const at = (i) => list[Math.min(i, n - 1)]?.score;
