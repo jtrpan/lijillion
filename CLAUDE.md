@@ -260,3 +260,9 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   followers, has streamed, not banned) because no list has every channel. Packs: all off now greys out Practice and
   Shootout (no silent fallback). James plays on the dev server: every file Claude saves hot-reloads it to the start
   screen while the old question's audio keeps going. That is not an app bug; tell him, don't chase it.
+- **2026-12-18 (late night)**: Krillion study (headless, cookies rejected) → our version. Recap: count-up score, shot chart
+  (the net from the front, a puck per shot by tier, tier column right of the post), share, a box score whose rows open
+  inline with a search that judges ANY answer (real judge + Twitch live check), tier chips with counts and the full list
+  (Michigan pinned with its fun fact), then the standings. Smoothness: every screen change goes through `smooth()` in
+  ui.tsx (View Transitions + flushSync); `vt-header`/`vt-hud` hold still, `vt-main` slides+crossfades; never fade a
+  whole screen in from opacity 0 (that was the "black screen"). A game waits only for the current shot's list.

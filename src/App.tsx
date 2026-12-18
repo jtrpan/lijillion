@@ -9,6 +9,7 @@ import { Stats } from "./components/Stats.tsx";
 import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, saveDive, streak } from "./lib/daily.ts";
 import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
+import { smooth } from "./components/ui.tsx";
 
 type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
 
@@ -23,7 +24,8 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [view.name]);
 
-  const home = () => setView({ name: "start" });
+  const go = (v: View) => smooth(() => setView(v));
+  const home = () => go({ name: "start" });
   // Mid-game the logo asks twice, so a stray tap can't end a game. In the daily game the shot you leave on is a miss (like a reload).
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
@@ -43,12 +45,12 @@ export default function App() {
     const outcomes = rec ? rec.outcomes.filter((o) => promptById(o.id)) : [];
     const run: Run = { mode: "daily", key: k, label: diveLabel(k), prompts, outcomes };
     setLivePoints(total(outcomes));
-    setView(isComplete(rec) ? { name: "recap", run } : { name: "play", run });
+    go(isComplete(rec) ? { name: "recap", run } : { name: "play", run });
   };
 
   const playUnlimited = () => {
     setLivePoints(0);
-    setView({ name: "play", run: { mode: "unlimited", key: "unlimited", label: "Practice", prompts: pickSeven(Math.random), outcomes: [] } });
+    go({ name: "play", run: { mode: "unlimited", key: "unlimited", label: "Practice", prompts: pickSeven(Math.random), outcomes: [] } });
   };
 
   const progress = (run: Run) => (outcomes: Outcome[]) => {
@@ -64,7 +66,7 @@ export default function App() {
   return (
     <div className="relative isolate min-h-dvh">
       <Arena heat={heat / MAX_POINTS} />
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3">
+      <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3">
         <button onClick={logo} className={`font-arena text-sm tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this game" : "Mattillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · SHOT = MISS" : "TAP AGAIN TO LEAVE") : "MATTILLION"}
         </button>
@@ -82,7 +84,7 @@ export default function App() {
         </button>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl px-4 pt-4 pb-[max(4rem,env(safe-area-inset-bottom))]">
+      <main className="vt-main mx-auto w-full max-w-2xl px-4 pt-4 pb-[max(4rem,env(safe-area-inset-bottom))]">
         {view.name === "start" && (
           <StartScreen
             dives={dives}
@@ -92,14 +94,14 @@ export default function App() {
             streak={streak(dives, today)}
             onDaily={() => openDaily(today)}
             onUnlimited={playUnlimited}
-            onArchive={() => setView({ name: "archive" })}
-            onParty={() => setView({ name: "party" })}
-            onStats={() => setView({ name: "stats" })}
+            onArchive={() => go({ name: "archive" })}
+            onParty={() => go({ name: "party" })}
+            onStats={() => go({ name: "stats" })}
             soundOff={!sound}
           />
         )}
         {view.name === "play" && (
-          <GameScreen run={view.run} onProgress={progress(view.run)} onDone={(outcomes) => setView({ name: "recap", run: { ...view.run, outcomes } })} />
+          <GameScreen run={view.run} onProgress={progress(view.run)} onDone={(outcomes) => go({ name: "recap", run: { ...view.run, outcomes } })} />
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}

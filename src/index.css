@@ -132,6 +132,17 @@ input:focus-visible { outline-offset: 1px; }
 .goal-lamp { animation: lamp 0.9s ease-in-out 1.8s infinite alternate; filter: drop-shadow(0 0 6px #ff2a3d); }
 @keyframes lamp { to { opacity: 0.35; } }
 
+/* Screen changes morph (smooth() in ui.tsx): the header and shot tracker hold still, the content slides up and crossfades,
+   and the arena behind (root) just crossfades with itself, so there is never a blank frame. */
+.vt-header { view-transition-name: header; }
+.vt-main { view-transition-name: main; }
+.vt-hud { view-transition-name: hud; }
+::view-transition-group(*) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+::view-transition-old(main) { animation: vt-out 0.22s ease-in both; }
+::view-transition-new(main) { animation: vt-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-14px) scale(0.98); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .burst-bit, .goal-flash, .shot, .goal-call, .cam-flash, .danger-vignette, .flake { display: none; }

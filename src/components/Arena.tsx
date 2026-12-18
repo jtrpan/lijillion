@@ -40,7 +40,7 @@ export function ShotTracker({ outcomes, shots, current, points }: { outcomes: Ou
     <div
       role="img"
       aria-label={`Shot ${Math.min(current + 1, shots)} of ${shots}, ${points} points`}
-      className="flex items-center justify-between gap-3 rounded-2xl bg-black/60 px-3 py-2 ring-1 ring-white/10"
+      className="vt-hud flex items-center justify-between gap-3 rounded-2xl bg-black/60 px-3 py-2 ring-1 ring-white/10"
     >
       <ol className="flex gap-1.5">
         {Array.from({ length: shots }, (_, i) => {

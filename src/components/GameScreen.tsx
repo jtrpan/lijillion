@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
+import { hasList } from "../lib/lists.ts";
 import { index, key } from "../lib/match.ts";
 import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
@@ -8,7 +9,7 @@ import { cheer, play, soundOn } from "../lib/sound.ts";
 import { ShotTracker } from "./Arena.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
-import { BTN_PRIMARY, Chip, Overlay } from "./ui.tsx";
+import { BTN_PRIMARY, Chip, Overlay, smooth } from "./ui.tsx";
 
 export interface Run {
   mode: "daily" | "unlimited";
@@ -100,7 +101,6 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
 
   return (
     <form
-      className="animate-rise-in"
       onSubmit={(e) => {
         e.preventDefault();
         if (text.trim()) shoot();
@@ -183,19 +183,19 @@ export function goalSound(o: Outcome) {
 export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; onDone: (os: Outcome[]) => void }) {
   const [outcomes, setOutcomes] = useState(run.outcomes);
   const [revealing, setRevealing] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [, loaded] = useState(0);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    // Lists load, and answer indexes build, behind the loading line: big lists (films) take a moment on a phone.
-    setFailed(false);
-    void loadLists(run.prompts).then(() => {
-      run.prompts.forEach((p) => index(p));
-      setReady(true);
-    }, () => setFailed(true));
-  }, [run.prompts, attempt]);
   const i = revealing ? outcomes.length - 1 : outcomes.length;
   const prompt = run.prompts[i];
+  // No waiting for all 7 lists: this shot waits only for its own (never judged without it); the rest load behind it.
+  const ready = !prompt?.alsoValid || hasList(prompt.alsoValid);
+  useEffect(() => void loadLists(run.prompts).then(() => run.prompts.forEach((p) => index(p)), () => undefined), [run.prompts]);
+  useEffect(() => {
+    if (ready || !prompt) return;
+    setFailed(false);
+    loadLists([prompt]).then(() => loaded((n) => n + 1), () => setFailed(true));
+  }, [prompt, ready, attempt]);
   const points = total(outcomes);
 
   useEffect(() => {
@@ -207,8 +207,10 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   const submit = (o: Outcome) => {
     goalSound(o);
     const next = [...outcomes, o];
-    setOutcomes(next);
-    setRevealing(true);
+    smooth(() => {
+      setOutcomes(next);
+      setRevealing(true);
+    });
     onProgress(next);
   };
 
@@ -222,7 +224,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             prompt={prompt}
             outcome={outcomes[i]}
             last={outcomes.length >= run.prompts.length}
-            onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : setRevealing(false))}
+            onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : smooth(() => setRevealing(false)))}
           />
         ) : ready ? (
           <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} keepShooting bgm />

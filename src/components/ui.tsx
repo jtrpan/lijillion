@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import type { Tier } from "../data/prompts.ts";
 import { TIERS } from "../lib/scoring.ts";
 
@@ -44,6 +44,10 @@ export const Chip = ({ category }: { category: string }) => (
     {category}
   </span>
 );
+
+/** Every screen change morphs instead of cutting (View Transitions: Chrome, Safari 18+); elsewhere it just changes. */
+export const smooth = (change: () => void) =>
+  "startViewTransition" in document && !matchMedia("(prefers-reduced-motion: reduce)").matches ? void document.startViewTransition(() => flushSync(change)) : change();
 
 /** Full-screen effects live on <body>: an animated (transformed) parent would otherwise trap position:fixed inside it. */
 export const Overlay = ({ children }: { children: ReactNode }) => createPortal(children, document.body);
