@@ -15675,5 +15675,26 @@
       "Defibrillator",
       "Pizza"
     ]
+  },
+  "matt-steam-game": {
+    "accept": [
+      "siege",
+      "civ 5",
+      "bloons",
+      "snap",
+      "risk of rain",
+      "bg3",
+      "nightreign",
+      "jackbox",
+      "gta",
+      "monopoly plus"
+    ],
+    "reject": [
+      "Fortnite",
+      "League of Legends",
+      "Minecraft",
+      "Overwatch",
+      "Valorant"
+    ]
   }
 }
