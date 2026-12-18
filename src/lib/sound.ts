@@ -8,6 +8,7 @@ let on = (() => {
   }
 })();
 let ctx: AudioContext | undefined;
+let noise: AudioBuffer | undefined;
 
 export const soundOn = () => on;
 export function setSound(v: boolean) {
@@ -43,9 +44,12 @@ export function cheer(size = 1) {
   try {
     ctx ??= new AudioContext();
     const t = ctx.currentTime, dur = 1.2 + size * 1.8;
-    const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    if (!noise) {
+      noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const buf = noise;
     const src = ctx.createBufferSource();
     const f = ctx.createBiquadFilter();
     const g = ctx.createGain();

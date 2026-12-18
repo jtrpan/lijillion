@@ -40,21 +40,21 @@ function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
   );
 }
 
-/** Counts up to `to` over `ms`, for the points. */
-function useCountUp(to: number, ms = 700) {
-  const [n, setN] = useState(0);
+/** Counts the points up over `ms`, writing the text directly (no React re-render per frame). */
+function CountUp({ to, ms = 700 }: { to: number; ms?: number }) {
+  const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const t0 = performance.now();
     let raf = 0;
     const step = (t: number) => {
       const k = Math.min(1, (t - t0) / ms);
-      setN(Math.round(to * (1 - (1 - k) ** 3)));
+      if (el.current) el.current.textContent = String(Math.round(to * (1 - (1 - k) ** 3)));
       if (k < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [to, ms]);
-  return n;
+  return <span ref={el}>0</span>;
 }
 
 /** The song for a music prompt (the one Matt named, when Apple has it), with the link back Apple asks for. */
@@ -97,7 +97,6 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
     if (ready) next.current?.focus({ preventScroll: true });
   }, [ready]);
   const corrected = outcome.matched && key(outcome.matched) !== key(outcome.input);
-  const pts = useCountUp(outcome.points);
   const track = useSong(prompt, outcome);
   const call = CALL[outcome.tier];
 
@@ -118,7 +117,7 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
         <TierBadge tier={outcome.tier} big />
       </div>
       <p className={`animate-rise-in font-arena text-4xl tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
-        +{pts} pts
+        +<CountUp to={outcome.points} /> pts
       </p>
       <p className="text-xl leading-snug">{outcome.message}</p>
       {outcome.input && (

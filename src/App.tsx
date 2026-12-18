@@ -64,7 +64,7 @@ export default function App() {
   return (
     <div className="relative isolate min-h-dvh">
       <Arena heat={heat / MAX_POINTS} />
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/60 px-4 py-3 backdrop-blur-md">
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3">
         <button onClick={logo} className={`font-arena text-sm tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this game" : "Mattillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · SHOT = MISS" : "TAP AGAIN TO LEAVE") : "MATTILLION"}
         </button>

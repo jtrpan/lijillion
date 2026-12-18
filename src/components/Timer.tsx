@@ -32,7 +32,7 @@ export function Timer({ left, total }: { left: number; total: number }) {
           strokeDasharray={C}
           strokeDashoffset={C * (1 - left / total)}
           className="ring-drain"
-          style={{ "--c": C, animationDuration: `${total}ms`, animationDelay: `${-elapsed}ms`, transition: "stroke .3s", filter: `drop-shadow(0 0 4px ${danger ? "#f87171" : "#f2c14e"})` } as CSSProperties}
+          style={{ "--c": C, animationDuration: `${total}ms`, animationDelay: `${-elapsed}ms`, transition: "stroke .3s" } as CSSProperties}
         />
       </svg>
       <span aria-hidden className={`absolute inset-0 grid place-items-center leading-none ${danger ? "text-red-300" : ""}`}>
