@@ -88,13 +88,13 @@ async function redirectsInto(cat, host = WP) {
 
 /** Redirects to these page titles, 50 per request: [redirect title, page title] pairs (section redirects left out where
  *  the wiki records them). */
-async function redirectsOf(titles, host = WP) {
+async function redirectsOf(titles, host = WP, { fragments = false } = {}) {
   const out = [];
   for (let i = 0; i < titles.length; i += 50) {
     let cont = {};
     for (;;) {
       const d = await api(host, { action: "query", titles: titles.slice(i, i + 50).join("|"), prop: "redirects", rdprop: "title|fragment", rdlimit: "max", rdnamespace: "0", ...cont });
-      for (const pg of d.query?.pages ?? []) for (const r of pg.redirects ?? []) if (!r.fragment) out.push([r.title, pg.title]);
+      for (const pg of d.query?.pages ?? []) for (const r of pg.redirects ?? []) if (fragments || !r.fragment) out.push([r.title, pg.title]);
       if (!d.continue) break;
       cont = Object.fromEntries(Object.entries(d.continue).filter(([k]) => k !== "continue"));
     }
@@ -246,9 +246,9 @@ const WORDS = new URL("./words.py", import.meta.url).pathname;
 const py = (...args) => JSON.parse(execFileSync(PY, [WORDS, ...args], { maxBuffer: 1 << 28 }).toString());
 /** A wiki's redirects into these pages as aliases: real names, old names, short forms. Not descriptions ("Zuko's
  *  mother"), subpages or `junk` (skins, abilities). { alias: page name without "(Operator)" }. */
-async function wikiRedirects(titles, host, junk = /$^/) {
+async function wikiRedirects(titles, host, junk = /$^/, opts) {
   const have = new Set(titles.map((t) => key(noParen(t)))), out = {};
-  for (const [from, to] of await redirectsOf(titles, host).catch(() => [])) {
+  for (const [from, to] of await redirectsOf(titles, host, opts).catch(() => [])) {
     const s = noParen(from);
     if (!have.has(key(s)) && key(s).length > 1 && !/\/|['’]s\b|\b(unnamed|unknown)\b/i.test(s) && !junk.test(s)) out[s] = noParen(to);
   }

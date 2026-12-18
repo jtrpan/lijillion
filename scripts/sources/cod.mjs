@@ -7,13 +7,13 @@ const BO = { 1: "Call of Duty: Black Ops", 2: "Call of Duty: Black Ops II", 3: "
 // "M1911/Black Ops" → "M1911", "Thompson (weapon)" → "Thompson", "Nuketown (map)" → "Nuketown", '"Five"' → "Five"
 const clean = (t) => noParen(t.replace(/\/.*$/, "")).replace(/^"(.*)"$/, "$1").trim();
 
-const cats = (label, names, { drop } = {}) => async () => {
+const cats = (label, names, { drop, fragments } = {}) => async () => {
   const out = new Set(), titles = [];
   for (const c of names) for (const m of await category(c, H)) { const n = clean(m.title); if (n && !drop?.test(n)) { out.add(n); titles.push(m.title); } }
   const list = [...out].sort();
   // The wiki's redirects ("Wunderwaffe", "Baby Gun", "AK47") for names we kept.
   // Not areas inside a map or other items that redirect there.
-  const aliases = Object.fromEntries(Object.entries(await wikiRedirects(titles, H, /^(Survive|Receiving Area|Purgatory Point|Great Leap Forward|Bus Stop|Lighting bolt|Silver Spoon|Combat Shotgun)$/i)).map(([a, t]) => [clean(a), clean(t)]).filter(([a, t]) => a && out.has(t) && !out.has(a)));
+  const aliases = Object.fromEntries(Object.entries(await wikiRedirects(titles, H, /^(Survive|Receiving Area|Purgatory Point|Great Leap Forward|Bus Stop|Lighting bolt|Silver Spoon|Combat Shotgun|DG-2 Turret)$/i, { fragments })).map(([a, t]) => [clean(a), clean(t)]).filter(([a, t]) => a && out.has(t) && !out.has(a)));
   return { source: `Call of Duty Wiki: ${names.map((c) => `Category:${c}`).join(", ")} (+ redirects)`, method: `${label}: every page in those categories (${list.length}). Unranked: the prompt hand-tiers the head.`, tiers: { "deep-cut": list }, aliases };
 };
 const GUNS = ["Assault Rifles", "Submachine Guns", "Light Machine Guns", "Sniper Rifles", "Shotguns", "Handguns", "Launchers", "Specials"];
@@ -30,5 +30,5 @@ export default {
   BO2_MAPS: cats("Every Black Ops 2 multiplayer map", [`${BO[2]} Multiplayer Maps`]),
   BO_ZOMBIES_MAPS: cats("Every Zombies map in every Black Ops game", allBO("Maps"), { drop: /^Tutorial$/ }),
   ZOMBIES_PERKS: cats("Every Perk-a-Cola in every Zombies game", ["Call of Duty: World at War Zombies Perk-a-Colas", ...allBO("Perk-a-Colas"), "Call of Duty: Modern Warfare III Zombies Perk-a-Colas", "Call of Duty: Mobile Zombies Perk-a-Colas", "Call of Duty: Zombies Perk-a-Colas"]),
-  WONDER_WEAPONS: cats("Every Wonder Weapon in every Zombies game", ["Wonder Weapons", ...allBO("Wonder Weapons"), "Call of Duty: Infinite Warfare Zombies Wonder Weapons", "Call of Duty: WWII Nazi Zombies Wonder Weapons", "Call of Duty: Vanguard Zombies Wonder Weapons", "Call of Duty: Modern Warfare III Zombies Wonder Weapons"]),
+  WONDER_WEAPONS: cats("Every Wonder Weapon in every Zombies game", ["Wonder Weapons", ...allBO("Wonder Weapons"), "Call of Duty: Infinite Warfare Zombies Wonder Weapons", "Call of Duty: WWII Nazi Zombies Wonder Weapons", "Call of Duty: Vanguard Zombies Wonder Weapons", "Call of Duty: Modern Warfare III Zombies Wonder Weapons"], { fragments: true }), // upgraded names: Acid Gat, Chaos Theory, Wunderwaffe DG-3 JZ
 };
