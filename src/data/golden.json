@@ -15946,5 +15946,66 @@
       "Plunge for distance",
       "1650 free"
     ]
+  },
+  "hockey-penalty": {
+    "accept": [
+      "tripping",
+      "slashing",
+      "too many men",
+      "double minor",
+      "major",
+      "high sticking",
+      "goalie interference",
+      "delay of game"
+    ],
+    "reject": [
+      "icing",
+      "offside",
+      "hand pass",
+      "celly",
+      "five-hole"
+    ]
+  },
+  "hockey-gear": {
+    "accept": [
+      "stick",
+      "skates",
+      "shin pads",
+      "breezers",
+      "blocker",
+      "trapper",
+      "jock",
+      "suspenders",
+      "neck guard"
+    ],
+    "reject": [
+      "Zamboni",
+      "Puck bunny",
+      "Celly",
+      "Toque"
+    ]
+  },
+  "nhl-award": {
+    "accept": [
+      "Hart",
+      "Vezina",
+      "Norris",
+      "Calder",
+      "Conn Smythe",
+      "Art Ross",
+      "Rocket",
+      "Selke",
+      "Lady Byng",
+      "Ted Lindsay",
+      "Jack Adams",
+      "Masterton",
+      "Jennings"
+    ],
+    "reject": [
+      "Grey Cup",
+      "Heisman",
+      "Ballon d'Or",
+      "Celly"
+    ]
   }
 }
