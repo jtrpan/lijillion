@@ -56,6 +56,31 @@ const deezerSongs = (me, label, skip) => async () => {
   return [`Deezer API: every song on ${label}'s ${albums.length} albums, EPs and singles, most played first (Deezer rank)`, { schooler: songs }];
 };
 
+/** Official entrant names per season ("Rich Energy Haas F1 Team", "Scuderia AlphaTauri Honda") → Jolpica's team name. */
+async function f1Entrants(years, teams) {
+  const link = (x) => x.replace(/\[\[([^|\]]+\|)?([^\]]+)\]\]/g, "$2"), cell = (l) => l.replace(/^[|!]\s*/, "").replace(/^[^|[{]*=[^|[{]*\|/, "");
+  // Wikipedia's constructor label → Jolpica's name where they differ
+  const SAME = { "alfa romeo racing": "Alfa Romeo", "red bull racing": "Red Bull", "scuderia toro rosso": "Toro Rosso", "aston martin aramco": "Aston Martin",
+    "kick sauber": "Sauber", "racing bulls": "RB F1 Team", rb: "RB F1 Team", haas: "Haas F1 Team", alpine: "Alpine F1 Team", cadillac: "Cadillac F1 Team" };
+  const out = new Map();
+  for (const y of years) {
+    const w = (await wikitext(`${y} Formula One World Championship`, "https://en.wikipedia.org/w").catch(() => ""))
+      .replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/g, "").replace(/<ref[\s\S]*?<\/ref>/g, "");
+    const t = w.slice(w.search(/rowspan="?2"?\s*\|\s*Entrant/));
+    for (const row of t.slice(0, t.indexOf("\n|}")).split("\n|-").slice(1)) {
+      const lines = row.trim().split("\n").filter((l) => /^[|!]/.test(l)), ent = cell(lines[0] ?? ""), con = cell(lines[1] ?? "");
+      const m = con.match(/\[\[([^\]|]*)(?:\|([^\]]*))?\]\]/), label = (m?.[2] ?? m?.[1] ?? "").trim();
+      const team = SAME[label.toLowerCase()] ?? teams.find((n) => key(n) === key(label));
+      if (!team) continue;
+      const quoted = [...ent.matchAll(/as "([^"]+)"/g)].map((q) => link(q[1])); // efn: "entered rounds 1-14 as ..."
+      const main = link(ent.replace(/\{\{efn[\s\S]*$/, "").replace(/\{\{nowrap\|/, "").replace(/\{\{[^}]*\}\}/g, "")).replace(/\}\}$/, "").replace(/^nowrap\|/, "").trim();
+      for (const n of [main, ...quoted, label, `${label} F1`, `${label} F1 Team`]) for (const v of [n, n.replace(/ (Honda|Renault|Ferrari|Mercedes|TAG Heuer)$/, ""), n.replace(/ (F1|Formula 1|Formula One) Team$/, "")])
+        if (v && key(v) !== key(team)) out.set(v, team);
+    }
+  }
+  return out;
+}
+
 export default {
   async LEAGUE_ITEMS_WITH_S() {
     const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
@@ -493,7 +518,8 @@ export default {
     for (const [name, ys] of [...seasons].sort((a, b) => b[1].length - a[1].length)) tiers[ys.includes(last) ? "schooler" : "rare"].push(name);
     const aliases = {};
     for (const name of seasons.keys()) for (const al of coreName(name)) if (al !== name && al.length * 2 >= name.length) aliases[al] = name; // not "Point"
-    return [`Jolpica F1 API: every F1 team since ${years[0]}`, { ...tiers, aliases }];
+    for (const [entrant, team] of await f1Entrants(years, [...seasons.keys()])) if (!seasons.has(entrant)) aliases[entrant] = team;
+    return [`Jolpica F1 API: every F1 team since ${years[0]}; entrant names (Oracle Red Bull Racing...) from each season's Wikipedia entries table`, { ...tiers, aliases }];
   },
   async F1_CIRCUITS() {
     // City/area names ("Sochi", "Monza") are aliases. Tier by how many races the track held since 2019.
@@ -507,6 +533,11 @@ export default {
       // City names count ("Melbourne", "Monza"); a stripped core name that's just a common word ("Albert") doesn't.
       for (const al of [info.get(name).Location.locality, ...coreName(name).filter((c) => !isCommonWord(c))]) if (al && al !== name) aliases[al] = name;
     }
+    // Wikipedia's redirects to each track's page, only those naming a track ("Autodromo Nazionale Monza", "Losail", "A1-Ring"),
+    // not corners ("Maggots Becketts"), races or the Nordschleife.
+    const wiki = new Map([...info].map(([name, c]) => [decodeURIComponent(c.url.split("/wiki/")[1] ?? "").replace(/_/g, " "), name]));
+    for (const [from, to] of Object.entries(await wikiRedirects([...wiki.keys()], "https://en.wikipedia.org/w", /corner|straight|chicane|courbe|grand prix|nordsch|karting|green hell|strecke/i)))
+      if (/circuit|ring|park|autodrom|otodrom|race ?track|losail|interlagos/i.test(from) && wiki.has(to) && !aliases[from]) aliases[from] = wiki.get(to);
     // "City names work too" (the hint): Budapest, Istanbul, Madrid must get past the common-word guard.
     return { source: `Jolpica F1 API: every circuit raced since ${F1_YEARS()[0]}, by races held`, tiers, aliases, shortForms: "nicknames" };
   },

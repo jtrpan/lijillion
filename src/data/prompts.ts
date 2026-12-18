@@ -1801,6 +1801,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["Jolpica F1 API: every circuit raced 2019 on"],
     alsoValid: "F1_CIRCUITS",
     headByHand: true,
+    listAliases: {"Outer Circuit":"Bahrain International Circuit","Bahrain Outer Circuit":"Bahrain International Circuit","Yas Island":"Yas Marina Circuit"},
     answers: [
       { text: "Circuit de Monaco", aliases: ["Monaco", "Monte Carlo"], tier: "plankton", points: 10 },
       { text: "Silverstone Circuit", aliases: ["Silverstone"], tier: "plankton", points: 10 },
