@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
+import { findSong, playSong, stopSong, type Track } from "../lib/music.ts";
 import { key, TIERS, type Outcome } from "../lib/scoring.ts";
+import { soundOn } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { BTN_GHOST, BTN_PRIMARY, TierBadge } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge } from "./ui.tsx";
 
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
 
@@ -38,6 +40,50 @@ function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
   );
 }
 
+/** Counts up to `to` over `ms`, for the points. */
+function useCountUp(to: number, ms = 700) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const t0 = performance.now();
+    let raf = 0;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / ms);
+      setN(Math.round(to * (1 - (1 - k) ** 3)));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, ms]);
+  return n;
+}
+
+/** The song for a music prompt (the one Matt named, when Apple has it), with the link back Apple asks for. */
+function useSong(prompt: Prompt, outcome: Outcome) {
+  const [track, setTrack] = useState<Track>();
+  useEffect(() => {
+    if (!prompt.music || !soundOn()) return;
+    let live = true;
+    const answer = outcome.tier === "miss" ? undefined : (outcome.matched ?? outcome.input);
+    findSong(prompt.music, answer).then(
+      (t) => {
+        if (!live || !t) return;
+        setTrack(t);
+        playSong(t, outcome.tier === "one-in-a-krillion" ? 3200 : 400);
+      },
+      () => {},
+    );
+    return () => {
+      live = false;
+      stopSong();
+    };
+  }, [prompt, outcome]);
+  return track;
+}
+
+/** Big goal call across the screen for the best shots. */
+const CALL: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "THE MICHIGAN!", "deep-cut": "BAR DOWN!", rare: "SNIPE!" };
+const SHAKE: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "shake-big", "deep-cut": "shake", rare: "shake-small" };
+
 /** After each shot: the goal type and points. The Michigan stays secret until the recap. */
 export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; outcome: Outcome; last: boolean; onNext: () => void }) {
   const [ready, setReady] = useState(false);
@@ -51,16 +97,28 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
     if (ready) next.current?.focus({ preventScroll: true });
   }, [ready]);
   const corrected = outcome.matched && key(outcome.matched) !== key(outcome.input);
+  const pts = useCountUp(outcome.points);
+  const track = useSong(prompt, outcome);
+  const call = CALL[outcome.tier];
 
   return (
-    <section aria-live="polite" className="space-y-5">
-      {outcome.tier === "one-in-a-krillion" && <Celebrate horn />}
+    <section aria-live="polite" className={`space-y-5 ${SHAKE[outcome.tier] ?? ""}`}>
+      <Overlay>
+        {outcome.input && <div aria-hidden className={outcome.points ? "shot" : "shot shot-post"} />}
+        {call && (
+          <div aria-hidden className="goal-call" data-tier={outcome.tier}>
+            {call}
+          </div>
+        )}
+        {outcome.tier === "one-in-a-krillion" && <Celebrate horn />}
+        {outcome.tier === "deep-cut" && <Celebrate count={28} />}
+      </Overlay>
       <p className="text-sm text-ink/60">{prompt.prompt}</p>
       <div className="animate-pop">
         <TierBadge tier={outcome.tier} big />
       </div>
-      <p className="animate-rise-in text-3xl font-black tabular-nums">
-        +{outcome.points} pts
+      <p className={`animate-rise-in text-4xl font-black tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
+        +{pts} pts
       </p>
       <p className="text-xl leading-snug">{outcome.message}</p>
       {outcome.input && (
@@ -78,6 +136,20 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
         <Michigan prompt={prompt} />
       ) : (
         <p className="text-sm text-ink/60">{TIERS["one-in-a-krillion"].icon} The Michigan stays secret until the final buzzer.</p>
+      )}
+      {track && (
+        <a href={track.link} target="_blank" rel="noreferrer" className="now-playing flex items-center gap-3 rounded-2xl bg-white/8 px-4 py-3 text-left ring-1 ring-white/15 hover:bg-white/12">
+          <span aria-hidden className="eq">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="min-w-0 flex-1 truncate">
+            <b>{track.title}</b> <span className="text-ink/65">· {track.artist}</span>
+          </span>
+          <span className="shrink-0 text-xs text-ink/60">Apple Music ↗</span>
+        </a>
       )}
       {outcome.tier === "miss" && outcome.input && !outcome.retry && <ShouldCount prompt={prompt} input={outcome.input} />}
       <button ref={next} disabled={!ready} onClick={onNext} className={`${BTN_PRIMARY} w-full text-lg`}>

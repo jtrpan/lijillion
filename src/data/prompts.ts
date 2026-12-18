@@ -1,3 +1,5 @@
+import type { Music } from "../lib/music.ts";
+
 /* =============================================================================
  *  MATTILLION: THE PROMPT BANK
  *  This is the ONLY file you need to edit to add prompts, answers or fun facts
@@ -82,6 +84,8 @@ export interface Prompt {
   rules?: string;
   /** Where the answers and facts come from. */
   sources?: string[];
+  /** A 30-second song preview after the shot (src/lib/music.ts). */
+  music?: Music;
   /** Name of a generated list (src/data/lists/<NAME>.json). Every name in it counts at its tier unless hand-listed in `answers`. */
   alsoValid?: string;
   /** Extra short forms for entries of the generated list, e.g. { GP: "Gangplank" }. */
@@ -161,6 +165,7 @@ export const PROMPTS: Prompt[] = [
     id: "babymonster-member",
     category: "BABYMONSTER",
     prompt: "Name a BABYMONSTER member who isn't Asa",
+    music: { artist: "BABYMONSTER" },
     hint: "7 members. Asa doesn't count.",
     rules: "Use the complete current seven-member lineup from YG's official profile, excluding Asa.",
     sources: [
@@ -185,6 +190,7 @@ export const PROMPTS: Prompt[] = [
     id: "babymonster-song",
     category: "BABYMONSTER",
     prompt: "Name a BABYMONSTER song",
+    music: { artist: "BABYMONSTER", song: true },
     hint: "Singles, b-sides, Japanese tracks, all count.",
     sources: ["Deezer API: every BABYMONSTER song, Dec 2026", "every song on Wikipedia's discography, through \"Deserve\" (Oct 2026)"],
     alsoValid: "BABYMONSTER_SONGS",
@@ -225,6 +231,7 @@ export const PROMPTS: Prompt[] = [
     id: "aespa-song",
     category: "aespa",
     prompt: "Name an aespa song",
+    music: { artist: "aespa", song: true },
     hint: "Title tracks, b-sides, solos, English or Japanese.",
     alsoValid: "AESPA_SONGS",
     answers: [
@@ -1899,6 +1906,7 @@ export const PROMPTS: Prompt[] = [
     id: "kpop-girl-group",
     category: "K-pop",
     prompt: "Name a K-pop girl group",
+    music: { artist: "{answer}" },
     sources: ["every South Korean girl group on Wikipedia"],
     alsoValid: "KPOP_GIRL_GROUPS",
     headByHand: true,
@@ -4107,6 +4115,7 @@ export const PROMPTS: Prompt[] = [
     id: "yg-artist",
     category: "K-pop",
     prompt: "Name a YG Entertainment artist",
+    music: { artist: "{answer}" },
     hint: "Asa's label. Groups or solo, past or present.",
     sources: ["Wikipedia: YG Entertainment, current + former artists (Dec 2026)"],
     alsoValid: "YG_ARTISTS",
@@ -8067,6 +8076,7 @@ export const PROMPTS: Prompt[] = [
     id: "twice-single",
     category: "K-pop",
     prompt: "Name a TWICE song",
+    music: { artist: "TWICE", song: true },
     hint: "Any song: singles, b-sides, Korean, Japanese or English.",
     sources: ["Deezer API: every TWICE song, Dec 2026", "Wikipedia \"Twice singles discography\" (Korean/Japanese/English singles + promo singles), Dec 2026; \"Takedown (song)\""],
     alsoValid: "TWICE_SONGS",
@@ -11064,6 +11074,7 @@ export const PROMPTS: Prompt[] = [
     id: "canadian-musician",
     category: "Music",
     prompt: "Name a Canadian singer or band",
+    music: { artist: "{answer}" },
     hint: "Any Canadian music act.",
     rules: "Canadian singers, rappers, players, DJs and bands on Wikidata (pages in 15+ languages), plus a few it misses.",
     sources: ["Wikidata (query.wikidata.org): Canadian musicians and bands, ranked by sitelinks, retrieved 2026-12-12"],
@@ -12536,6 +12547,7 @@ export const PROMPTS: Prompt[] = [
     id: "tate-mcrae-song",
     category: "Music",
     prompt: "Name a Tate McRae song",
+    music: { artist: "Tate McRae", song: true },
     hint: "Any song she put out: albums, EPs, singles. Your #1 artist of 2024.",
     sources: ["Deezer API: every Tate McRae album, EP and single, ranked by plays; birthplace and birthday from Wikidata"],
     alsoValid: "TATE_MCRAE_SONGS",
@@ -13720,6 +13732,7 @@ export const PROMPTS: Prompt[] = [
     id: "worlds-anthem",
     category: "League of Legends",
     prompt: "Name a League Worlds anthem",
+    music: { artist: "League of Legends", song: true },
     alsoValid: "LEAGUE_WORLDS_ANTHEMS",
     headByHand: true,
     hint: "The official song of a Worlds, 2014 to 2026.",

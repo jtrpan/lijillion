@@ -3,11 +3,11 @@ import type { Prompt } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
 import { index, key } from "../lib/match.ts";
 import { judge, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
-import { play } from "../lib/sound.ts";
+import { cheer, play } from "../lib/sound.ts";
 import { ShotTracker } from "./Arena.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
-import { BTN_PRIMARY, Chip } from "./ui.tsx";
+import { BTN_PRIMARY, Chip, Overlay } from "./ui.tsx";
 
 export interface Run {
   mode: "daily" | "unlimited";
@@ -44,6 +44,11 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
     const o = text.trim() ? judge(prompt, text) : undefined;
     send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
   });
+  // Last five seconds: a clock tick each second, and the rink glows red.
+  const secs = Math.ceil(left / 1000);
+  useEffect(() => {
+    if (secs <= 5 && secs > 0) play("tick");
+  }, [secs]);
   const shoot = () => {
     // After "check your spelling", the same text again counts (capped at a Snipe) instead of asking forever.
     const o = judge(prompt, text, { canRetry: keepShooting ? key(text) !== retried.current : !hint });
@@ -74,8 +79,15 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
         </div>
         <Timer left={left} total={seconds * 1000} />
       </div>
-      <h2 className="mt-3 text-3xl leading-tight font-black text-balance sm:text-4xl">{prompt.prompt}</h2>
-      {prompt.hint && <p className="mt-2 text-ink/65">{prompt.hint}</p>}
+      {left > 0 && left < 5000 && (
+        <Overlay>
+          <div aria-hidden className="danger-vignette" />
+        </Overlay>
+      )}
+      <div className="jumbo mt-3 rounded-3xl bg-black/55 px-5 py-6 ring-1 ring-white/15">
+        <h2 className="jumbo-text text-3xl leading-tight font-black text-balance sm:text-4xl">{prompt.prompt}</h2>
+        {prompt.hint && <p className="mt-2 text-ink/65">{prompt.hint}</p>}
+      </div>
       <label htmlFor="answer" className="sr-only">
         Your answer
       </label>
@@ -110,6 +122,15 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false }
   );
 }
 
+/** Horn + organ for a Michigan, crossbar ping for Bar Down, the crowd for anything rare; post or buzzer for a miss. */
+export function goalSound(o: Outcome) {
+  if (o.tier === "one-in-a-krillion") (play("horn"), play("charge"), cheer(1));
+  else if (o.tier === "deep-cut") (play("ping"), cheer(0.7));
+  else if (o.tier === "rare") (play("puck"), cheer(0.35));
+  else if (o.points) play("puck");
+  else play(o.input ? "post" : "buzzer");
+}
+
 export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; onDone: (os: Outcome[]) => void }) {
   const [outcomes, setOutcomes] = useState(run.outcomes);
   const [revealing, setRevealing] = useState(false);
@@ -135,7 +156,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   }, [i, revealing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = (o: Outcome) => {
-    play(o.tier === "one-in-a-krillion" ? "horn" : o.points ? "puck" : "post");
+    goalSound(o);
     const next = [...outcomes, o];
     setOutcomes(next);
     setRevealing(true);

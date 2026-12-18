@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { Tier } from "../data/prompts.ts";
 import { TIERS } from "../lib/scoring.ts";
 
 const BTN =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold transition active:scale-[.97] disabled:opacity-40 disabled:active:scale-100";
-export const BTN_PRIMARY = `${BTN} bg-gradient-to-b from-sens to-[#9e0c22] text-white ring-1 ring-gold/50 shadow-[0_0_28px_rgba(227,24,55,.4)] hover:brightness-110`;
+export const BTN_PRIMARY = `${BTN} shine bg-gradient-to-b from-sens to-[#9e0c22] text-white ring-1 ring-gold/50 shadow-[0_0_28px_rgba(227,24,55,.4)] hover:brightness-110`;
 export const BTN_GHOST = `${BTN} bg-white/8 ring-1 ring-white/15 hover:bg-white/15`;
 export const CARD = "rounded-3xl bg-[#0c1220]/75 p-5 ring-1 ring-white/10 backdrop-blur-sm";
 
@@ -42,3 +44,6 @@ export const Chip = ({ category }: { category: string }) => (
     {category}
   </span>
 );
+
+/** Full-screen effects live on <body>: an animated (transformed) parent would otherwise trap position:fixed inside it. */
+export const Overlay = ({ children }: { children: ReactNode }) => createPortal(children, document.body);

@@ -1,11 +1,52 @@
 import { INTRO_MESSAGE, type Tier } from "../data/prompts.ts";
-import { isComplete, prettyDate, type DiveRecord } from "../lib/daily.ts";
+import { useState } from "react";
+import { isComplete, offPacks, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
 import { Puck } from "./Puck.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, TierBadge } from "./ui.tsx";
 
 const LEGEND = Object.keys(TIERS) as Tier[];
+
+const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK];
+const SIZE = Object.fromEntries(ALL_PACKS.map((n) => [n, PLAYABLE.filter((p) => packOf(p) === n).length]));
+
+/** Toggle chips: which categories Practice and the Shootout deal from. Saved on this device. */
+function Packs() {
+  const [off, setOff] = useState(offPacks);
+  const save = (next: string[]) => {
+    setOff(next);
+    setOffPacks(next);
+  };
+  const n = packPool(off).length;
+  return (
+    <details className={`${CARD} text-left`} open={off.length > 0}>
+      <summary className="cursor-pointer text-lg font-black">
+        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Shootout · {off.length ? `${n} prompts` : "all on"}</span>
+      </summary>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {ALL_PACKS.map((name) => {
+          const on = !off.includes(name);
+          return (
+            <button
+              key={name}
+              aria-pressed={on}
+              onClick={() => save(on ? [...off, name] : off.filter((x) => x !== name))}
+              className={`rounded-full px-3 py-1.5 text-sm font-bold ring-1 transition active:scale-95 ${on ? "bg-gold/20 text-ink ring-gold/60 shadow-[0_0_12px_rgba(242,193,78,.35)]" : "bg-white/5 text-ink/40 ring-white/10 line-through"}`}
+            >
+              {name} <span className="font-normal opacity-60">{SIZE[name]}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-3 flex gap-2 text-sm">
+        <button className="underline opacity-75" onClick={() => save([])}>All on</button>
+        <button className="underline opacity-75" onClick={() => save(ALL_PACKS)}>All off</button>
+        <span className="text-ink/50">(tap one after "All off" to play only that)</span>
+      </div>
+    </details>
+  );
+}
 
 function NextGameIn() {
   const now = new Date(useNow(1000));
@@ -39,7 +80,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
     <div className="space-y-7 text-center">
       <header className="pt-4">
         <Puck className="mx-auto w-36 animate-bob drop-shadow-[0_0_20px_rgba(227,24,55,.5)]" />
-        <h1 className="glow-text mt-2 text-5xl font-black tracking-[.1em] sm:text-7xl">MATTILLION</h1>
+        <h1 className="glow-text sheen mt-2 text-5xl font-black tracking-[.1em] sm:text-7xl">MATTILLION</h1>
         <p className="mt-1 bg-gradient-to-r from-sens to-gold bg-clip-text text-2xl font-black text-transparent">One in a Matthew.</p>
         <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = empty netter. Obscure = bar down.</p>
       </header>
@@ -86,6 +127,8 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
         </button>
       </div>
 
+      <Packs />
+
       <details className={`${CARD} text-left`}>
         <summary className="cursor-pointer text-lg font-black">How to play</summary>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/85">
@@ -93,7 +136,7 @@ export function StartScreen({ today, label, record, streak, onDaily, onUnlimited
           <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>
           <li>Rarer answer = prettier goal = more points. Perfect game: 700.</li>
           <li>Each prompt has one secret answer that scores The Michigan. You see them all after the last shot.</li>
-          <li>Practice: play forever, your streak stays safe.</li>
+          <li>Practice: play forever, your streak stays safe. Pick your categories to play only the ones you want.</li>
           <li>Shootout: pass the phone. Repeat an answer, say a wrong one or run out of time and the goalie stops you.</li>
         </ul>
         <p className="mt-4 font-black">The goal ladder (worst to best)</p>

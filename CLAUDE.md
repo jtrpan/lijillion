@@ -237,3 +237,11 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   tournament MVP, Kingfish/Hawes and "gone within months" Battlegrounds claims dropped). Rule: a fun fact states nothing
   its source doesn't. Second sources added: Leaguepedia RosterChanges (subs, trainees), K-pop wiki idols/girl groups,
   Wikipedia rosters (NHL/NBA/Jays/Raptors), Nintendo games, Ottawa neighbourhoods, cheeses and board games.
+- **2026-12-18 (later)**: James's ideas: category packs (`PACKS` in daily.ts, toggles on the start screen, saved per device;
+  Practice and Shootout only, the daily game stays the full mix), "That should count" share button on a miss, and flash:
+  goal calls (SNIPE!/BAR DOWN!/THE MICHIGAN!), screen shake, puck shot, count-up points, jumbotron prompt, red edges and
+  a tick in the last 5 s, crowd camera flashes, title sheen, button glint. Sounds (all synthesized in sound.ts): crossbar
+  ping for Bar Down, crowd roar, the organ's "Charge!" after the Michigan horn, buzzer on time-out. Music: a prompt's
+  `music` field plays a 30 s Apple preview after the shot (src/lib/music.ts, iTunes Search API, CORS-open; Apple asks for
+  the link back the card shows): the song Matt named, or the artist he named ("{answer}"). Full-screen effects go through
+  `Overlay` (a portal): a transformed parent traps position:fixed.

@@ -72,8 +72,45 @@ function takeDive(pool: Prompt[], first?: Prompt): Prompt[] {
   return dive;
 }
 
-/** 7 random prompts with a good mix (Unlimited mode). */
-export const pickSeven = (rand: () => number): Prompt[] => takeDive(shuffle(PLAYABLE, rand));
+/** Category packs Matt can switch off for Practice and the Shootout (the daily game is always the full mix). */
+export const PACKS: [string, string[]][] = [
+  ["🟡 Pokémon", ["Pokémon"]],
+  ["⚔️ League", ["League of Legends", "LoL Esports", "TFT", "Riot", "Caedrel"]],
+  ["🃏 Hearthstone", ["Battlegrounds", "Hearthstone", "Blizzard"]],
+  ["🎮 Other games", ["Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart", "PlateUp!", "Avorion"]],
+  ["🏒 Hockey", ["NHL", "Senators"]],
+  ["🏀 Other sports", ["NBA", "Blue Jays", "NFL", "MLB", "F1", "Swimming", "Sports", "Golf"]],
+  ["🎤 K-pop & music", ["K-pop", "BABYMONSTER", "aespa", "Music"]],
+  ["🐉 D&D", ["D&D"]],
+  ["📺 TV & streamers", ["TV", "Movies", "Streamers", "Superheroes"]],
+  ["🍜 Food", ["Food", "Cooking", "Asian Food"]],
+  ["👥 Friend group", ["Friend Group", "Our Campaign"]],
+];
+export const OTHER_PACK = "🎲 Everything else";
+export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.category))?.[0] ?? OTHER_PACK;
+const PACK_STORE = "mattillion:off-packs";
+export function offPacks(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");
+  } catch {
+    return [];
+  }
+}
+export function setOffPacks(off: string[]) {
+  try {
+    localStorage.setItem(PACK_STORE, JSON.stringify(off));
+  } catch {
+    /* fine */
+  }
+}
+/** The playable prompts in the packs that are on (all of them if every pack is off). */
+export function packPool(off = offPacks()): Prompt[] {
+  const pool = PLAYABLE.filter((p) => !off.includes(packOf(p)));
+  return pool.length ? pool : PLAYABLE;
+}
+
+/** 7 random prompts with a good mix (Practice), from the packs that are on. */
+export const pickSeven = (rand: () => number, pool = packPool()): Prompt[] => takeDive(shuffle(pool, rand));
 
 /**
  * Daily dives come in cycles: each cycle shuffles the whole bank (seeded) and deals it out 7 at a time,

@@ -1,12 +1,12 @@
 import { useState } from "react";
 import type { Tier } from "../data/prompts.ts";
-import { PLAYABLE, shuffle } from "../lib/daily.ts";
+import { packPool, PLAYABLE, shuffle } from "../lib/daily.ts";
 import { loadLists } from "../lib/lists-browser.ts";
 import { key, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { Michigan } from "./Feedback.tsx";
-import { Round } from "./GameScreen.tsx";
+import { goalSound, Round } from "./GameScreen.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, TierBadge } from "./ui.tsx";
 
 const TURN_SECONDS = 15;
@@ -42,7 +42,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     const players = names.map((n) => n.trim()).filter(Boolean);
     setNames(players);
     setScores(players.map(() => 0));
-    const d = shuffle(PLAYABLE);
+    const d = shuffle(packPool());
     setDeck(d);
     setLoadFailed(false);
     try {
@@ -52,19 +52,19 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     }
     newRound(0);
   };
-  const pop = (why: string) => {
-    play("post");
+  const pop = (why: string, buzzer = false) => {
+    play(buzzer ? "buzzer" : "post");
     setPopped(why);
     setStage("popped");
   };
   const answer = (o: Outcome) => {
     const name = names[turn];
-    if (!o.input) return pop(`${name} ran out of time.`);
+    if (!o.input) return pop(`${name} ran out of time.`, true);
     if (o.tier === "miss") return pop(`${name} said “${o.input}”. ${o.message}`);
     const k = key(o.matched ?? o.input);
     const dupe = said.find((s) => s.k === k);
     if (dupe) return pop(`${name} repeated ${names[dupe.who]}'s answer: ${o.matched ?? o.input}.`);
-    play(o.tier === "one-in-a-krillion" ? "horn" : "puck");
+    goalSound(o);
     setScores((sc) => sc.map((s, i) => (i === turn ? s + o.points : s)));
     setSaid((s) => [...s, { who: turn, text: o.matched ?? o.input, tier: o.tier, points: o.points, k }]);
     setTurn((t) => (t + 1) % names.length);

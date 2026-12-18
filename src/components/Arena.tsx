@@ -4,6 +4,10 @@ import { TIERS, type Outcome } from "../lib/scoring.ts";
 export function Arena({ heat }: { heat: number }) {
   return (
     <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden bg-[radial-gradient(ellipse_at_50%_-10%,#1c2a45_0%,#0a0f1a_55%,#05070c_100%)]">
+      {/* Camera flashes in the crowd. */}
+      {Array.from({ length: 14 }, (_, i) => (
+        <span key={i} className="cam-flash" style={{ left: `${(i * 37) % 100}%`, top: `${4 + ((i * 53) % 30)}%`, animationDelay: `${(i * 1.7) % 9}s`, animationDuration: `${6 + (i % 5)}s` }} />
+      ))}
       <div className="spot left-[5%]" />
       <div className="spot right-[5%] [animation-delay:-7s]" />
       <div

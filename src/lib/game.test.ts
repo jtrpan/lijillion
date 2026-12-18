@@ -7,7 +7,7 @@ import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
-import { addDays, careerStats, cycleDives, GROUP, PLAYABLE, diveFor, freshDive, isComplete, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { addDays, careerStats, cycleDives, GROUP, PLAYABLE, diveFor, freshDive, isComplete, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -202,6 +202,11 @@ test("daily dives are fixed per date; streaks need same-day plays", () => {
   assert.notDeepEqual(a, diveFor("2027-03-15").map((p) => p.id));
   for (const [date, list] of Object.entries(DAILY_DIVES)) assert.deepEqual(diveFor(date).map((p) => p.id), list);
   assert.equal(new Set(pickSeven(Math.random).map((p) => p.id)).size, 7);
+  // Category packs: Pokémon only deals 7 Pokémon prompts; switching every pack off falls back to everything.
+  const onlyPokemon = packPool([...PACKS.slice(1).map(([n]) => n), OTHER_PACK]);
+  assert.ok(onlyPokemon.length > 7 && onlyPokemon.every((p) => p.category === "Pokémon"));
+  assert.equal(new Set(pickSeven(Math.random, onlyPokemon).map((p) => p.id)).size, 7);
+  assert.equal(packPool([...PACKS.map(([n]) => n), OTHER_PACK]).length, PLAYABLE.length);
   const joke = (k: string) => diveFor(k).some((p) => GROUP.has(p.category));
   for (let k = "2026-12-26", i = 0; i < 400; i++, k = addDays(k, 1)) // never two days in a row without an inside joke
     assert.ok(joke(k) || joke(addDays(k, 1)), `${k} and the day after have no group prompt`);
