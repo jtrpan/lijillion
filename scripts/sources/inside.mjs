@@ -1,5 +1,5 @@
 // "Inside the game" lists: one game's things cut by a property (a race, a region, a weapon class, a campaign).
-import { byQuantile, category, flat, get, isCommonWord, key, noParen, redirectsInto, wikitext } from "../lib.mjs";
+import { byQuantile, category, flat, get, isCommonWord, key, noParen, redirectsInto, redirectsOf, wikitext } from "../lib.mjs";
 import { NICKNAMES, proPicks } from "./riot.mjs";
 import { pokeRows, species } from "./pokemon.mjs";
 
@@ -58,8 +58,13 @@ const items = (label, tags) => async () => {
   const names = all.filter((i) => i.maps?.["11"] && i.gold?.purchasable && i.tags.some((t) => tags.includes(t))).map((i) => i.name);
   return { source: `Riot Data Dragon v${v}: Summoner's Rift items tagged ${tags.join(" or ")} (${label})`, tiers: flat("deep-cut", [...new Set(names)]) };
 };
-const owRole = (role) => async () => ({ source: `OverFast API (Blizzard's hero pages): role = ${role}`,
-  tiers: flat("deep-cut", (await get("https://overfast-api.tekrop.fr/heroes")).filter((h) => h.role === role).map((h) => h.name)) });
+const owRole = (role) => async () => {
+  const heroes = (await get("https://overfast-api.tekrop.fr/heroes")).filter((h) => h.role === role).map((h) => h.name), have = new Set(heroes.map(key));
+  // The Overwatch Wiki's redirects: real names (Lena Oxton), old names, short forms; not skins or abilities.
+  const aliases = Object.fromEntries((await redirectsOf(heroes, "https://overwatch.fandom.com"))
+    .filter(([from]) => !have.has(key(from)) && !/\/|skin|sniper|unnamed|fan the hammer|bonebreaker|space ranger/i.test(from)));
+  return { source: `OverFast API (Blizzard's hero pages): role = ${role}; Overwatch Wiki redirects as aliases`, tiers: flat("deep-cut", heroes), aliases };
+};
 const spells = (label, keep, ...frCats) => async () => {
   const v1 = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.map((s) => ({ ...s, level: s.level_int }));
   const v2 = (await get("https://api.open5e.com/v2/spells/?document__key=srd-2024&limit=500")).results;

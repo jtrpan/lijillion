@@ -1,5 +1,5 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
-import { LABEL, byGames, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
+import { LABEL, byGames, redirectsOf, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
 
 /** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
@@ -248,7 +248,11 @@ export default {
   async OVERWATCH_HEROES() {
     // The game's own wiki. Ranking comes from the hand tiers (overwatch-hero is headByHand).
     const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");
-    return ["Overwatch Wiki (overwatch.fandom.com): Category:Heroes", flat("deep-cut", heroes)];
+    // The wiki's redirects: real names (Lena Oxton), old names (McCree), short forms (Cass, Kiri); not skins or abilities.
+    const have = new Set(heroes.map(key)), aliases = {};
+    for (const [from, to] of await redirectsOf(heroes, "https://overwatch.fandom.com"))
+      if (!have.has(key(from)) && !/\/|skin|sniper|unnamed|fan the hammer|bonebreaker|space ranger/i.test(from)) aliases[from] = to;
+    return ["Overwatch Wiki (overwatch.fandom.com): Category:Heroes, and the redirects into them", { ...flat("deep-cut", heroes), aliases }];
   },
   async OVERWATCH_ULTIMATES() {
     const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");

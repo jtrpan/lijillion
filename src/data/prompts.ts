@@ -1497,6 +1497,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["all 55 heroes as of Dec 2026 (Wikipedia)"],
     alsoValid: "OVERWATCH_HEROES",
     headByHand: true,
+    listAliases: {"Cass":"Cassidy"},
     answers: [
       { text: "Tracer", aliases: ["Lena Oxton"], tier: "plankton", points: 10 },
       { text: "Mercy", aliases: ["Angela Ziegler"], tier: "plankton", points: 10 },
