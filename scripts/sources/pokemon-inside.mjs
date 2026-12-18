@@ -19,9 +19,17 @@ const ranked = async (source, entries) => {
 const pick = (source, keep) => async () => ranked(source, (await species()).filter(keep));
 const look = (tag) => pick(`${ART}: ${tag}`, (s) => LOOKS[tag].includes(s.id));
 /** Every form's height (dm) and weight (hg). Gigantamax sizes are unknown in the games. */
+// Gigantamax / Eternamax heights are in the games ("28.0+ m"), their weights aren't. They count typed in full only
+// (`exact`): "Pikachu" alone isn't 3 m.
 const size = (label, keep) => async () => {
-  const forms = Map.groupBy((await pokeRows("pokemon.csv")).filter((r) => !/-gmax|-eternamax|-totem|-starter/.test(r.identifier)), (r) => Number(r.species_id));
-  return ranked(`PokéAPI database (pokemon.csv): ${label}`, (await species()).filter((s) => forms.get(s.id).some((f) => keep(Number(f.height), Number(f.weight)))));
+  const all = await pokeRows("pokemon.csv"), sp = await species(), huge = (r) => /-gmax|-eternamax/.test(r.identifier);
+  const forms = Map.groupBy(all.filter((r) => !huge(r) && !/-totem|-starter/.test(r.identifier)), (r) => Number(r.species_id));
+  const big = all.filter((r) => huge(r) && keep(Number(r.height), NaN)).flatMap((r) => {
+    const s = sp.find((x) => x.id === Number(r.species_id));
+    return s && !forms.get(s.id).some((f) => keep(Number(f.height), Number(f.weight))) ? [`${/eternamax/.test(r.identifier) ? "Eternamax" : "Gigantamax"} ${s.name}`] : [];
+  });
+  const out = await ranked(`PokéAPI database (pokemon.csv): ${label}`, sp.filter((s) => forms.get(s.id).some((f) => keep(Number(f.height), Number(f.weight)))));
+  return big.length ? { ...out, exact: big } : out;
 };
 /** A Bulbapedia category of species pages, "Pikachu (Pokémon)". */
 const bulba = (...cats) => async () => {

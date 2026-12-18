@@ -99,6 +99,8 @@ interface Entry {
   how: How;
   /** Exact-only: a Bar Down name in a huge list (every Steam game). Typo and part-of-name matching skip it. */
   x?: boolean;
+  /** From a list's `exact` names: counts typed in full only, no title drop either ("Pikachu" isn't Gigantamax Pikachu). */
+  only?: boolean;
 }
 interface Index {
   exact: Map<string, Entry>;
@@ -140,7 +142,7 @@ export function index(p: Prompt): Index {
     for (const text of list.exact ?? []) {
       const k = key(text);
       const tier = isCommon(k) ? "schooler" : "deep-cut"; // a show called "Bob" is real, but no brag
-      if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: norm(text).split(" "), how: "list", x: true });
+      if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: norm(text).split(" "), how: "list", x: true, only: true });
     }
   }
   // Short forms → full names. Hand-written ones first, so they beat generated ones.
@@ -169,7 +171,7 @@ export function index(p: Prompt): Index {
 
   // A leading title drops: "Sir Roland" is "Roland", "Queen Nai" is "Nai" (never to a common word: "Stone" ≠ Dr. Stone).
   for (const e of [...exact.values()]) {
-    if (e.how === "alias" || e.how === "listAlias" || e.w.length < 2) continue;
+    if (e.how === "alias" || e.how === "listAlias" || e.only || e.w.length < 2) continue;
     const d = TITLE.test(e.w.slice(0, 2).join(" ")) && e.w.length > 2 ? 2 : TITLE.test(e.w[0]) ? 1 : 0;
     const rest = e.w.slice(d).join(" ");
     if (d && key(rest).length >= 3 && !/^(\d+|of|the|and|who|what|in|on|at|to|for)( |$)/.test(rest) && !isCommon(key(rest))) add(rest, e.a, "listAlias"); // "Robot" isn't Mr. Robot
