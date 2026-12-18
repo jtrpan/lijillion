@@ -271,7 +271,10 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   lifeguard-gear, lifesaving-award (Lifesaving Society's own program pages; no robots.txt), first-aid-kit. Hand tiers
   are Claude's guess: James (a swimmer) reviews them. Anything swim- or pool-related counts (bikini, towel). James
   doesn't want group prompts with ≤6 real answers. `views()` (12-month page reads) moved into lib.mjs.
-- **2026-12-18 (small hours, later)**: matt-steam-game ("Name a game you've played on Steam", Friend Group): Matt's 76
-  played Steam games from his profile (James pasted it; Steam's page is client-rendered, no data in the HTML), tiered by
-  hours, Monopoly Plus (2 min) = Michigan. 13 never-launched games aren't listed. Big Steam games with no prompts yet:
-  Civ V (433 h), Marvel Snap, Avorion, Bloons TD 6, Risk of Rain 2, Humankind, BG3, Total War: Warhammer II, Slay the Spire.
+- **2026-12-18 (small hours, later)**: James gave Matt's Steam library to design prompts INSIDE those games (not a "name a
+  game from his library" prompt: Matt plays on many other launchers and consoles; that prompt was made and removed). 16 prompts,
+  `scripts/sources/steam.mjs`: Civ V civs/leaders/wonders, Marvel Snap cards/locations (snap.fan + wiki: the Snap wiki
+  misses Thor/Wong; marvelsnapzone.com blocks AI bots, don't use it), BTD6 towers/heroes/upgrades, RoR2 items/survivors,
+  Slay the Spire relics/cards, BG3 companions, Humankind cultures, Helldivers 2 stratagems (model codes stripped),
+  Brawlhalla legends. headByHand: the heads are Claude's picks, all checked to exist in the list. New categories are in
+  the games theme + "Other games" pack. Not done: Avorion, Total War: Warhammer II, Monster Hunter, Borderlands, XCOM 2.

@@ -1,0 +1,36 @@
+{
+ "name": "ROR2_SURVIVORS",
+ "source": "riskofrain2.wiki.gg: Category:Survivors",
+ "retrieved": "2026-12-18",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://riskofrain2.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASurvivors&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Acolyte",
+   "Acrid",
+   "Artificer",
+   "Bandit",
+   "Captain",
+   "CHEF",
+   "Commando",
+   "Drifter",
+   "Enforcer",
+   "Engineer",
+   "False Son",
+   "Heretic",
+   "Huntress",
+   "Loader",
+   "Mercenary",
+   "MUL-T",
+   "Operator",
+   "Railgunner",
+   "REX",
+   "Seeker",
+   "Void Fiend",
+   "Warden"
+  ]
+ },
+ "aliases": {}
+}

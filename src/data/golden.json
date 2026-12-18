@@ -15676,25 +15676,228 @@
       "Pizza"
     ]
   },
-  "matt-steam-game": {
+  "civ5-civ": {
     "accept": [
-      "siege",
-      "civ 5",
-      "bloons",
-      "snap",
-      "risk of rain",
-      "bg3",
-      "nightreign",
-      "jackbox",
-      "gta",
-      "monopoly plus"
+      "America",
+      "Rome",
+      "venice",
+      "Zulu",
+      "Songhai"
     ],
     "reject": [
-      "Fortnite",
-      "League of Legends",
-      "Minecraft",
-      "Overwatch",
-      "Valorant"
+      "Canada",
+      "Atlantis",
+      "Wakanda"
+    ]
+  },
+  "civ5-leader": {
+    "accept": [
+      "Gandhi",
+      "george washington",
+      "Dandolo",
+      "Pocatello",
+      "Wu Zetian"
+    ],
+    "reject": [
+      "Lincoln",
+      "Hitler",
+      "Churchill"
+    ]
+  },
+  "civ5-wonder": {
+    "accept": [
+      "Pyramids",
+      "Great Wall",
+      "CN Tower",
+      "Prora",
+      "Moorehead Circle"
+    ],
+    "reject": [
+      "Burj Khalifa",
+      "Golden Gate Bridge",
+      "Mount Rushmore"
+    ]
+  },
+  "snap-card": {
+    "accept": [
+      "Spider-Man",
+      "Thanos",
+      "Jennifer Kale",
+      "Hulkling",
+      "Galactus"
+    ],
+    "reject": [
+      "Batman",
+      "Superman",
+      "Pikachu"
+    ]
+  },
+  "snap-location": {
+    "accept": [
+      "Wakanda",
+      "Asgard",
+      "Murderworld",
+      "Sakaar",
+      "Xandar"
+    ],
+    "reject": [
+      "Gotham",
+      "Metropolis",
+      "Hogwarts"
+    ]
+  },
+  "btd6-tower": {
+    "accept": [
+      "Dart Monkey",
+      "Super Monkey",
+      "Mermonkey",
+      "Desperado",
+      "Ninja Monkey"
+    ],
+    "reject": [
+      "Quincy",
+      "Pontoon",
+      "Tech Bot"
+    ]
+  },
+  "btd6-hero": {
+    "accept": [
+      "Quincy",
+      "Churchill",
+      "Rosalia",
+      "Silas",
+      "Adora"
+    ],
+    "reject": [
+      "Dart Monkey",
+      "Super Monkey",
+      "Bloonarius"
+    ]
+  },
+  "btd6-upgrade": {
+    "accept": [
+      "Sun Avatar",
+      "Tsar Bomba",
+      "Heart of Oak",
+      "Absolute Zero",
+      "XXXL Trap"
+    ],
+    "reject": [
+      "Dart Monkey",
+      "Quincy",
+      "MOAB"
+    ]
+  },
+  "ror2-item": {
+    "accept": [
+      "Soldier's Syringe",
+      "ukulele",
+      "Interstellar Desk Plant",
+      "Brilliant Behemoth",
+      "Preon Accumulator"
+    ],
+    "reject": [
+      "Commando",
+      "Mithrix",
+      "Crowbar Hammer"
+    ]
+  },
+  "ror2-survivor": {
+    "accept": [
+      "Commando",
+      "Huntress",
+      "Heretic",
+      "MUL-T",
+      "Captain"
+    ],
+    "reject": [
+      "Mithrix",
+      "Imp",
+      "Lemurian"
+    ]
+  },
+  "sts-relic": {
+    "accept": [
+      "Burning Blood",
+      "Snecko Eye",
+      "N'loth's Hungry Face",
+      "Strawberry",
+      "Pen Nib"
+    ],
+    "reject": [
+      "Bash",
+      "Neow",
+      "Time Eater"
+    ]
+  },
+  "sts-card": {
+    "accept": [
+      "Strike",
+      "Bash",
+      "J.A.X.",
+      "Corruption",
+      "Demon Form"
+    ],
+    "reject": [
+      "Snecko Eye",
+      "Neow",
+      "Burning Blood"
+    ]
+  },
+  "bg3-companion": {
+    "accept": [
+      "Astarion",
+      "Shadowheart",
+      "Sir Fuzzalump",
+      "Karlach",
+      "Lae'zel"
+    ],
+    "reject": [
+      "Raphael",
+      "Orin",
+      "Gortash"
+    ]
+  },
+  "humankind-culture": {
+    "accept": [
+      "Romans",
+      "Egyptians",
+      "Garamantes",
+      "Olmecs",
+      "Harappans"
+    ],
+    "reject": [
+      "Canadians",
+      "Atlanteans",
+      "Elves"
+    ]
+  },
+  "hd2-stratagem": {
+    "accept": [
+      "Reinforce",
+      "Eagle 500kg Bomb",
+      "Orbital Confetti",
+      "Machine Gun Sentry",
+      "Railgun"
+    ],
+    "reject": [
+      "Liberator",
+      "Bile Titan",
+      "Terminid"
+    ]
+  },
+  "brawlhalla-legend": {
+    "accept": [
+      "Bodvar",
+      "Orion",
+      "Xull",
+      "Hattori",
+      "Rayman"
+    ],
+    "reject": [
+      "Mario",
+      "Pikachu",
+      "Kirby"
     ]
   }
 }

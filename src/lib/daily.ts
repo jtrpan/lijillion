@@ -51,7 +51,7 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 const THEME: Record<string, string> = {
   F1: "sports", Senators: "sports", Swimming: "sports", Golf: "sports", Food: "food", Cooking: "food", "Asian Food": "food", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
   BABYMONSTER: "kpop", aespa: "kpop", "K-pop": "kpop",
-  "League of Legends": "games", "LoL Esports": "esports", Caedrel: "esports", "Black Ops": "games", "Halo Reach": "games", "Smash Bros": "games", "Mario Kart": "games", "Pokémon": "games", "Rainbow Six Siege": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", TFT: "games", Battlegrounds: "games",
+  "League of Legends": "games", "LoL Esports": "esports", Caedrel: "esports", "Black Ops": "games", "Halo Reach": "games", "Smash Bros": "games", "Mario Kart": "games", "Pokémon": "games", "Rainbow Six Siege": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", "Civilization V": "games", "Marvel Snap": "games", "Bloons TD 6": "games", "Risk of Rain 2": "games", "Slay the Spire": "games", "Baldur's Gate 3": "games", "Humankind": "games", "Helldivers 2": "games", "Brawlhalla": "games", TFT: "games", Battlegrounds: "games",
   Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "esports",
   Cybersecurity: "tech", Code: "tech", AI: "tech", Ottawa: "places", Geography: "places", Canada: "places", "D&D": "dnd", "Our Campaign": "dnd",
   Movies: "screen", TV: "screen", Science: "science", Christmas: "holiday",
@@ -77,7 +77,7 @@ export const PACKS: [string, string[]][] = [
   ["🟡 Pokémon", ["Pokémon"]],
   ["⚔️ League", ["League of Legends", "LoL Esports", "TFT", "Riot", "Caedrel"]],
   ["🃏 Hearthstone", ["Battlegrounds", "Hearthstone", "Blizzard"]],
-  ["🎮 Other games", ["Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart", "PlateUp!", "Avorion"]],
+  ["🎮 Other games", ["Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart", "PlateUp!", "Avorion", "Civilization V", "Marvel Snap", "Bloons TD 6", "Risk of Rain 2", "Slay the Spire", "Baldur's Gate 3", "Humankind", "Helldivers 2", "Brawlhalla"]],
   ["🏒 Hockey", ["NHL", "Senators"]],
   ["🏀 Other sports", ["NBA", "Blue Jays", "NFL", "MLB", "F1", "Swimming", "Sports", "Golf"]],
   ["🎤 K-pop & music", ["K-pop", "BABYMONSTER", "aespa", "Music"]],

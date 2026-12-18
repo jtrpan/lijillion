@@ -1,0 +1,33 @@
+{
+ "name": "BTD6_HEROES",
+ "source": "bloons.fandom.com: pages in both Category:Heroes and Category:Bloons TD 6",
+ "retrieved": "2026-12-18",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://bloons.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ABloons+TD+6&cmlimit=500&cmnamespace=0",
+  "https://bloons.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ABloons+TD+6&cmlimit=500&cmnamespace=0&cmcontinue=page%7C4c4f4e47204c494645205350494b4553%7C91950",
+  "https://bloons.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ABloons+TD+6&cmlimit=500&cmnamespace=0&cmcontinue=page%7C5354524f4e47%7C117417",
+  "https://bloons.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AHeroes&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Admiral Brickell",
+   "Adora",
+   "Benjamin",
+   "Captain Churchill",
+   "Etienne",
+   "Ezili",
+   "Geraldo",
+   "Gwendolin",
+   "Obyn Greenfoot",
+   "Pat Fusty",
+   "Psi",
+   "Quincy",
+   "Rosalia",
+   "Sauda",
+   "Silas",
+   "Striker Jones"
+  ]
+ },
+ "aliases": {}
+}

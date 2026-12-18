@@ -1,0 +1,37 @@
+{
+ "name": "BG3_COMPANIONS",
+ "source": "bg3.wiki/w: Category:Companions",
+ "retrieved": "2026-12-18",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://bg3.wiki/w/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACompanions&cmlimit=500&cmnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Astarion",
+   "Bat",
+   "Brinna Brightsong",
+   "Danton",
+   "Eldra Luthrinn",
+   "Gale",
+   "Halsin",
+   "Jacelyn",
+   "Jaheira",
+   "Karlach",
+   "Kerz",
+   "Kree Derryck",
+   "Lae'zel",
+   "Maddala Deadeye",
+   "Minsc",
+   "Minthara",
+   "Shadowheart",
+   "Sina'zith",
+   "Sir Fuzzalump",
+   "Varanna Sunblossom",
+   "Ver'yll Wenkiir",
+   "Wyll",
+   "Zenith Feur'sel"
+  ]
+ },
+ "aliases": {}
+}
