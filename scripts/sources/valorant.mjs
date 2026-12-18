@@ -1,5 +1,5 @@
 // Valorant game data from the valorant-api.com API mirror. Hand answers tier the famous head.
-import { get, wikitext } from "../lib.mjs";
+import { get, wikiRedirects, wikitext } from "../lib.mjs";
 
 const ROOT = "https://valorant-api.com/v1";
 const playableAgents = async () => (await get(`${ROOT}/agents?isPlayableCharacter=true`)).data
@@ -9,8 +9,9 @@ const simple = (source, names) => ({ source, method: "Complete names from the ga
 
 export default {
   async VALORANT_AGENTS() {
-    const agents = await playableAgents();
-    return simple(`${ROOT}/agents?isPlayableCharacter=true: ${agents.length} playable agents`, agents.map((a) => a.displayName));
+    const agents = await playableAgents(), names = agents.map((a) => a.displayName);
+    // Real names and short forms: the Valorant Wiki's redirects (Sabine Callas → Viper, Sunwoo Han → Jett).
+    return { ...simple(`${ROOT}/agents?isPlayableCharacter=true: ${agents.length} playable agents + valorant.fandom.com redirects`, names), aliases: await wikiRedirects(names, "https://valorant.fandom.com") };
   },
   async VALORANT_MAPS() {
     const excluded = new Set(["Range", "The Range", "Basic Training", "Skirmish"]);

@@ -244,6 +244,16 @@ const PY = new URL("../.venv/bin/python", import.meta.url).pathname;
 const WORDS = new URL("./words.py", import.meta.url).pathname;
 /** wordfreq / WordNet via scripts/words.py (setup: python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt). */
 const py = (...args) => JSON.parse(execFileSync(PY, [WORDS, ...args], { maxBuffer: 1 << 28 }).toString());
+/** A wiki's redirects into these pages as aliases: real names, old names, short forms. Not descriptions ("Zuko's
+ *  mother"), subpages or `junk` (skins, abilities). { alias: page name without "(Operator)" }. */
+async function wikiRedirects(titles, host, junk = /$^/) {
+  const have = new Set(titles.map((t) => key(noParen(t)))), out = {};
+  for (const [from, to] of await redirectsOf(titles, host).catch(() => [])) {
+    const s = noParen(from);
+    if (!have.has(key(s)) && key(s).length > 1 && !/\/|['’]s\b|\b(unnamed|unknown)\b/i.test(s) && !junk.test(s)) out[s] = noParen(to);
+  }
+  return out;
+}
 /** The words a dictionary has ("Pirate", "Tentacles"), as opposed to names only ("Kenny", "Krabs"). */
 const dictionary = (words) => new Set(words.length ? py("dictionary", ...new Set(words)) : []);
 /** Zipf word frequency (0–8) for each name: Krillion-style familiarity for common words. */
@@ -363,7 +373,7 @@ export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSy
   return { tiers, ...(tail.length && { exact: tail }) };
 }
 
-export { dictionary, redirectsInto, redirectsOf, views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
+export { dictionary, redirectsInto, redirectsOf, wikiRedirects, views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
 
 /**
  * Krillion's tier sizes, fitted on 37 of its archive prompts (docs/KRILLION_RESEARCH.md §8): the head barely grows with

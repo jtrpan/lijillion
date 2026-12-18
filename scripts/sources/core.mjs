@@ -1,5 +1,5 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
-import { LABEL, byGames, redirectsOf, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
+import { LABEL, byGames, redirectsOf, wikiRedirects, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
 
 /** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
@@ -81,7 +81,7 @@ export default {
     const host = "https://rainbowsix.fandom.com";
     const skip = /^(Assaulter|Breacher|Pointman|Protector|Sentry \(Recruit\)|Striker \(Recruit\))$/; // role pages, not operators
     const ops = [...(await category("Attacker", host)), ...(await category("Defender", host))].map((o) => o.title).filter((t) => !skip.test(noParen(t)) && !skip.test(t));
-    return ["Rainbow Six wiki (rainbowsix.fandom.com) Category:Attacker + Category:Defender", flat("deep-cut", [...new Set(ops.map(noParen))])];
+    return ["Rainbow Six wiki (rainbowsix.fandom.com) Category:Attacker + Category:Defender, and the redirects into them", { ...flat("deep-cut", [...new Set(ops.map(noParen))]), aliases: await wikiRedirects(ops, host) }];
   },
   TATE_MCRAE_SONGS: deezerSongs(13817211, "Tate McRae", /^(heather|hostage)$/i), // covers of Conan Gray and Billie Eilish
   BABYMONSTER_SONGS: deezerSongs(244386532, "BABYMONSTER"),

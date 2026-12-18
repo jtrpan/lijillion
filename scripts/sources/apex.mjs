@@ -1,6 +1,6 @@
 // Apex Legends, from the Apex Legends Wiki (apexlegends.wiki.gg): every Legend (including Mobile), Map, and Weapon.
 // Unranked: the prompts hand-tier the head (headByHand), the rest is Bar Down.
-import { between, category, noParen, wikitext } from "../lib.mjs";
+import { between, category, noParen, wikiRedirects, wikitext } from "../lib.mjs";
 
 const H = "https://apexlegends.wiki.gg";
 
@@ -15,13 +15,27 @@ function links(text) {
   return out;
 }
 
+/** Each Legend's infobox realName: "Elliott Rodger Witt" → that and "Elliott Witt" (Mirage). */
+async function realNames(legends) {
+  const out = {};
+  for (const l of legends) {
+    let real = (await wikitext(l, H).catch(() => "")).match(/\|\s*realName\s*=\s*([^\n<{|]+)/)?.[1]?.replace(/\[\[([^|\]]+\|)?([^\]]+)\]\]/g, "$2").trim();
+    if (!real || /unknown|classified|redacted|\?/i.test(real)) continue;
+    const w = (real = noParen(real)).split(" "); // "Kairi Imahara (今原カイリ)"
+    out[real] = l;
+    if (w.length > 2) out[`${w[0]} ${w.at(-1)}`] = l;
+  }
+  return out;
+}
+
 export default {
   async APEX_LEGENDS() {
     const main = await wikitext("Template:Nav-Legends", H);
     const mobile = await wikitext("Template:Nav-MobileLegends", H);
-    const names = new Set();
+    const names = new Set(), pages = new Set();
     for (const { target, label } of [...links(main), ...links(mobile)]) {
       if (target === "Legend" || target === "Legends" || target === "Apex Legends" || target === "Apex Legends Mobile") continue;
+      pages.add(target);
       if (target.includes("/")) {
         // e.g. [[Bloodhound/Mobile|Bloodhound]] -> Bloodhound
         names.add(noParen(label));
@@ -31,9 +45,10 @@ export default {
     }
     const list = [...names].sort();
     return {
-      source: "Apex Legends Wiki (apexlegends.wiki.gg): Template:Nav-Legends + Template:Nav-MobileLegends",
+      source: "Apex Legends Wiki (apexlegends.wiki.gg): Template:Nav-Legends + Template:Nav-MobileLegends, and the redirects into them",
       method: `Every playable Legend in Apex Legends and Apex Legends Mobile (${list.length}). Unranked: the prompt hand-tiers the head.`,
       tiers: { "deep-cut": list },
+      aliases: { ...Object.fromEntries(Object.entries(await wikiRedirects([...pages], H, /^medic$/i)).filter(([, to]) => names.has(to))), ...await realNames([...pages].filter((t) => names.has(t))) },
     };
   },
 

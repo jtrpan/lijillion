@@ -1,10 +1,11 @@
 {
  "name": "VALORANT_AGENTS",
- "source": "https://valorant-api.com/v1/agents?isPlayableCharacter=true: 30 playable agents",
- "retrieved": "2026-12-13",
+ "source": "https://valorant-api.com/v1/agents?isPlayableCharacter=true: 30 playable agents + valorant.fandom.com redirects",
+ "retrieved": "2026-12-18",
  "method": "Complete names from the game data endpoint; existing hand answers tier the famous head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://valorant-api.com/v1/agents?isPlayableCharacter=true"
+  "https://valorant-api.com/v1/agents?isPlayableCharacter=true",
+  "https://valorant.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Gekko%7CFade%7CBreach%7CDeadlock%7CTejo%7CRaze%7CChamber%7CKAY%2FO%7CSkye%7CCypher%7CSova%7CMiks%7CKilljoy%7CHarbor%7CVyse%7CViper%7CHush%7CPhoenix%7CVeto%7CAstra%7CBrimstone%7CIso%7CClove%7CNeon%7CYoru%7CWaylay%7CSage%7CReyna%7COmen%7CJett&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -40,5 +41,37 @@
    "Yoru"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Liam Byrne": "Brimstone",
+  "Jamie Adeyemi": "Phoenix",
+  "Jamie": "Phoenix",
+  "Sunwoo Han": "Jett",
+  "Han Sunwoo": "Jett",
+  "Sabine Callas": "Viper",
+  "Amir El Amari": "Cypher",
+  "Ling Ying Wei": "Sage",
+  "Wei Ling Ying": "Sage",
+  "Alexander Novikov": "Sova",
+  "Sasha Novikov": "Sova",
+  "Erik Torsten": "Breach",
+  "Tayane Alves": "Raze",
+  "Bombshell": "Raze",
+  "Zyanya Mondragón": "Reyna",
+  "Klara Böhringer": "Killjoy",
+  "Klara Bohringer": "Killjoy",
+  "Kirra Foster": "Skye",
+  "Ryo Kiritani": "Yoru",
+  "Kiritani Ryo": "Yoru",
+  "Efia Danso": "Astra",
+  "Vincent Fabron": "Chamber",
+  "Sprinter": "Neon",
+  "Tala Nicole Dimaapi Valdez": "Neon",
+  "Hazal Eyletmez": "Fade",
+  "Varun Batra": "Harbor",
+  "Mateo Armendáriz De la Fuente": "Gekko",
+  "Dead Lilac": "Iso",
+  "Li Zhao Yu": "Iso",
+  "Ollie Baird": "Clove",
+  "Ariya Saengkaew": "Waylay"
+ }
 }
