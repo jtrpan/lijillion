@@ -7079,7 +7079,7 @@ export const PROMPTS: Prompt[] = [
     id: "mkwii-track",
     category: "Mario Kart",
     prompt: "Name a Mario Kart Wii track",
-    hint: "Retro tracks count. \"GCN\", \"N64\" etc. optional.",
+    hint: "Retro tracks and battle courses count. \"GCN\", \"N64\" etc. optional.",
     sources: ["Super Mario Wiki, Mario Kart Wii (Wii and Retro Grand Prix course tables, retrieved 2026-12-13)"],
     alsoValid: "MKWII_TRACKS",
     headByHand: true,

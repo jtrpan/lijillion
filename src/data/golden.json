@@ -16013,5 +16013,26 @@
       "Ballon d'Or",
       "Celly"
     ]
+  },
+  "mkwii-track": {
+    "accept": [
+      "Coconut Mall",
+      "Moo Moo Meadows",
+      "Peach Beach",
+      "GCN Peach Beach",
+      "DK Jungle Parkway",
+      "DK's Jungle Parkway",
+      "Block Plaza",
+      "Cookie Land",
+      "Chain Chomp Roulette"
+    ],
+    "reject": [
+      "Baby Park",
+      "Toad Harbor",
+      "Neon Castle",
+      "James",
+      "table",
+      "qzvxw"
+    ]
   }
 }

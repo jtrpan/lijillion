@@ -1,4 +1,4 @@
-import { key, wikitext } from "../lib.mjs";
+import { key, wikiRedirects, wikitext } from "../lib.mjs";
 
 const HOST = "https://www.mariowiki.com";
 const clean = (s) => s.replace(/<[^>]*>/g, "").replace(/''+/g, "").replace(/\s+/g, " ").trim();
@@ -51,12 +51,13 @@ function marioKartWiiTracks(page) {
   const courses = section(page, "Courses");
   const newCourses = between(courses, "===Wii Grand Prix===", "===Retro Grand Prix===");
   const retroCourses = between(courses, "===Retro Grand Prix===", "===Battle stages===");
+  const battleStages = between(courses, "===Battle stages===", "===Tournament arena==="); // battle courses are tracks too (Block Plaza)
   const names = [];
   const aliases = new Map();
   const classic = /\{\{classic link\|([^|{}]+)\|([^|{}]+)(?:\|([^{}]+))?\}\}/g;
   const links = /\[\[([^|\]#]+)(?:\|([^\]]+))?\]\]/g;
 
-  for (const line of `${newCourses}\n${retroCourses}`.split("\n")) {
+  for (const line of `${newCourses}\n${retroCourses}\n${battleStages}`.split("\n")) {
     if (!line.trimStart().startsWith("|") || /^\s*\|-/.test(line)) continue;
     const found = [];
     for (const m of line.matchAll(classic)) {
@@ -151,7 +152,14 @@ function marioKartCups(page) {
 
 export default {
   async MKWII_TRACKS() {
-    return marioKartWiiTracks(await wikitext("Mario Kart Wii", HOST));
+    const r = marioKartWiiTracks(await wikitext("Mario Kart Wii", HOST));
+    // The wiki's redirects to each track ("DK Jungle Parkway" → DK's Jungle Parkway), onto the name we keep.
+    const names = new Set(r.tiers["deep-cut"]), to = (t) => (names.has(t) ? t : r.aliases[t]);
+    // Not names every game has (their pages are the series-wide place: "Neon Castle" is another Bowser's Castle).
+    const shared = /^(Bowser's Castle|Rainbow Road|Mario Circuit|Luigi Circuit)$/;
+    for (const [a, t] of Object.entries(await wikiRedirects([...names, ...Object.keys(r.aliases)].filter((n) => !shared.test(n)), HOST, /^Donkey Kong Cannon$/)))
+      if (to(t) && !names.has(a) && !r.aliases[a]) r.aliases[a] = to(t);
+    return r;
   },
   async MK_ITEMS() {
     return seriesItems(await wikitext("List of items in the Mario Kart series", HOST));
