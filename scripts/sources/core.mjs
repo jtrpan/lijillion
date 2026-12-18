@@ -333,6 +333,8 @@ export default {
     return [`League of Legends Wiki Template:Teamfight Tactics/Sets: all set and expansion entries (${names.length} names)`, flat("deep-cut", names)];
   },
   async TWITCH_STREAMERS() {
+    // People say "Jeef", "Rdu", "Day9", not jeefhs / rdulive / day9tv: a login without its channel suffix counts too.
+    const handle = (h) => h.replace(/^(its|the)(?=[a-z]{3})/, "").replace(/(?<=[a-z][a-z0-9]{2})(_*(hs|tv|ttv|live|lol|gaming|official)|_+|\d+)$/, ""); // one suffix: day9tv → day9
     // Everyone (people + VTubers) with a Twitch channel on Wikidata, most familiar first; the handle is an alias.
     const t = await wikitext("List of most-followed Twitch channels");
     const top = [...t.matchAll(/\[https:\/\/www\.twitch\.tv\/\S+ ([^\]]+)\]/g)].map((m) => ({ name: m[1] })).filter((e) => !["Riot Games", "ESLCS", "Fortnite"].includes(e.name));
@@ -342,8 +344,29 @@ export default {
       { ?p wdt:P106 ?o. VALUES ?o { wd:Q4379701 wd:Q17125263 wd:Q50279140 wd:Q57414145 wd:Q109459317 wd:Q4110598 wd:Q2906862 wd:Q2045208 wd:Q120122399 } }
       UNION { ?p wdt:P31 wd:Q15632617 } } GROUP BY ?p ?l ?h ORDER BY DESC(?n)`);
     const byItem = new Map();
-    for (const r of rows) byItem.set(r.p, { name: noParen(r.l), aliases: [...(byItem.get(r.p)?.aliases ?? []), ...(/^\d+$/.test(r.h) ? [] : [r.h])] }); // numeric ids aren't handles
-    return ["Wikipedia most-followed Twitch channels + Wikidata streamers/YouTubers/pro gamers with a Twitch channel, by sitelinks", ranked([...top, ...byItem.values()], { schooler: top.length, rare: 400 })];
+    for (const r of rows) byItem.set(r.p, { name: noParen(r.l), aliases: [...(byItem.get(r.p)?.aliases ?? []), ...(/^\d+$/.test(r.h) ? [] : [r.h, handle(r.h.toLowerCase())])] }); // numeric ids aren't handles
+    // TwitchTracker's follower ranking (robots.txt allows it): the top 20,000 channels, so streamers without a Wikipedia page
+    // (Battlegrounds, Overwatch, League streamers) count too. Channels only TwitchTracker knows
+    // count typed exactly (display name or login), so a typo can't land on some random channel. Cloudflare 520s: retried.
+    const tt = [];
+    // Both rankings: all-time followers, and hours watched in the last 30 days (active mid-size streamers: Battlegrounds, League).
+    for (const ranking of ["most-followers", "hours-watched"]) for (let page = 1; page <= 200; page++) { // each ends at page 200
+      let html = "";
+      for (let tries = 0; tries < 4 && !html.includes('target="_blank"'); tries++)
+        html = await get(`https://twitchtracker.com/channels/${ranking}?page=${page}${tries ? `&r=${tries}` : ""}`, { text: true }).catch(() => "");
+      if (!html.includes('target="_blank"')) throw new Error(`TwitchTracker ${ranking} page ${page} wouldn't load`);
+      for (const m of html.matchAll(/href="\/([a-z0-9_]+)" target="_blank">([^<]*)</g)) { // empty text (name in a nested tag): the login
+        const name = /^[\x20-\x7e]+$/.test(m[2].trim()) ? m[2].trim() : m[1];
+        if (m[1].startsWith("twitch")) continue; // Twitch's own channels: "Twitch" isn't a streamer (golden set)
+        tt.push({ name, aliases: [...new Set([m[1], handle(m[1])])].filter((a) => a !== name.toLowerCase()) });
+      }
+    }
+    const head = ranked([...top, ...byItem.values()], { schooler: top.length, rare: 400 });
+    const { aliases, ...tiers } = head;
+    const known = new Set([...Object.values(tiers).flat(), ...Object.keys(aliases)].map(key));
+    const exact = [...new Set(tt.flatMap((e) => [e.name, ...e.aliases]).filter((n) => !known.has(key(n))))];
+    return { source: `Wikipedia most-followed Twitch channels + Wikidata streamers/YouTubers/pro gamers with a Twitch channel (by sitelinks) + TwitchTracker's top 20,000 channels by followers and by hours watched (last 30 days), ${exact.length} exact names`,
+      tiers, aliases, exact };
   },
   // ── sports ──
   // Today's teams only: old NHL names (Whalers, Nordiques, Coyotes) are their own prompt, and nhl-team's golden set

@@ -1400,6 +1400,9 @@ export const PROMPTS: Prompt[] = [
       { text: "Masayoshi", aliases: ["John Cable"], tier: "deep-cut", points: 85 },
       { text: "QuarterJade", aliases: ["Jodi", "Jodi Lee"], tier: "deep-cut", points: 85 },
       { text: "Yvonnie", aliases: ["Yvonne Ng"], tier: "deep-cut", points: 85 },
+      { text: "Bofur", aliases: ["bofur_hs"], tier: "deep-cut", points: 85 }, // TwitchTracker channel bofur_hs
+      { text: "GuardsmanBob", aliases: ["Guardsman Bob"], tier: "deep-cut", points: 85 }, // TwitchTracker channel guardsmanbob
+      { text: "Odoamne", tier: "deep-cut", points: 85 }, // TwitchTracker channel odoamne ("Professional Top Laner since Season 4")
       { text: "Fedmyster", tier: "deep-cut", points: 85 },
       { text: "TheeMarkZ", tier: "deep-cut", points: 85 },
       { text: "Tarzaned", tier: "deep-cut", points: 85 },
