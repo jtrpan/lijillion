@@ -103,10 +103,9 @@ export function setOffPacks(off: string[]) {
     /* fine */
   }
 }
-/** The playable prompts in the packs that are on (all of them if every pack is off). */
+/** The playable prompts in the packs that are on. */
 export function packPool(off = offPacks()): Prompt[] {
-  const pool = PLAYABLE.filter((p) => !off.includes(packOf(p)));
-  return pool.length ? pool : PLAYABLE;
+  return PLAYABLE.filter((p) => !off.includes(packOf(p))); // empty when every pack is off: the start screen greys out Practice
 }
 
 /** 7 random prompts with a good mix (Practice), from the packs that are on. */

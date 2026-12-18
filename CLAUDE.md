@@ -251,3 +251,12 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   every question. Logo exits mid-game on a second tap (daily: that shot is a miss, like a reload). Homepage: Bungee font
   (OFL, src/assets), letters drop in, career ticker, December/January snow, pulsing Drop the Puck. Shot clock is one CSS
   animation. Unreproduced report: red edges + time-out buzzer on the question after a last-5-seconds answer.
+- **2026-12-18 (night)**: James: **typo fixes never change the score** (the Snipe cap on corrections, CORRECTION_CAP, was
+  Claude's invention and is gone; only "Which one?" for a typo that fits two answers remains). Matching: a leading title
+  is dropped when the rest is a whole name ("Princess Azula", "Uncle Iroh", "Fire Lord Ozai"; TITLE in match.ts). Fan-wiki
+  character lists add each character's unique first name and surname as aliases ("Astrid" = Astrid Levinson; castNames
+  in wikis.mjs, character/family categories only). Twitch: TwitchTracker's top 20,000 by followers and hours watched
+  (exact only, login suffixes dropped: jeefhs → Jeef) + a LIVE check on a miss (`live: "twitch"`, IVR API, 500+
+  followers, has streamed, not banned) because no list has every channel. Packs: all off now greys out Practice and
+  Shootout (no silent fallback). James plays on the dev server: every file Claude saves hot-reloads it to the start
+  screen while the old question's audio keeps going. That is not an app bug; tell him, don't chase it.

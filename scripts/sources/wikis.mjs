@@ -1,6 +1,6 @@
 // Characters and mobs from each show's or game's own fan wiki (category members, one level of subcategories): the
 // complete cast, which a hand list can't be. All Bar Down; the famous head is hand-tiered in prompts.ts, which wins.
-import { api, category, clean, flat, isCommonWord, noParen, wikitext } from "../lib.mjs";
+import { aliasMap, api, category, clean, flat, isCommonWord, noParen, wikitext, withAliases } from "../lib.mjs";
 
 async function members(host, cats, depth, seen = new Set()) {
   const pages = new Set();
@@ -38,11 +38,18 @@ function mobIcons(page, heading, nextHeading) {
     return (wrapped ? `${wrapped[1]} ${wrapped[2].trim()}` : raw.split("|")[0].replace(/\}\}$/, "")).trim();
   }).filter(Boolean);
 }
-const wiki = (host, cats, opts = {}) => async () => [label(host, cats, opts.depth), flat("deep-cut", await cast(host, cats, opts))];
+/** Characters go by first name ("Astrid" = Astrid Levinson) or surname: each counts when only one character has it. */
+const NOT_A_NAME = /^(the|mr|mrs|ms|miss|dr|doctor|uncle|aunt|captain|officer|king|queen|lord|lady|sir|prince|princess|general|big|little|old|young|baby|mister|agent|detective|professor|chief|jr|sr|ii|iii)\.?$/i;
+const byName = (n) => { const w = noParen(n).split(" ").filter((x) => !NOT_A_NAME.test(x)); return w.length > 1 ? [w[0], w.at(-1)] : []; };
+const castNames = (names, cats) => cats.some((c) => /character|family/i.test(c)) ? withAliases(names.map((name) => ({ name })), byName) : names.map((name) => ({ name, aliases: [] })); // not "Capture" for Capture the Flag
+const wiki = (host, cats, opts = {}) => async () => {
+  const names = await cast(host, cats, opts);
+  return [label(host, cats, opts.depth), { ...flat("deep-cut", names), aliases: aliasMap(castNames(names, cats)) }];
+};
 /** For wd()'s `more`: a fan wiki's full cast added under a Wikidata list (whose sitelinks still rank the famous head). */
 export const castOf = (...wikis) => async () => {
   const entries = [];
-  for (const [host, cats, opts = {}] of wikis) for (const name of await cast(host, cats, opts)) entries.push({ name, score: 0, aliases: [] });
+  for (const [host, cats, opts = {}] of wikis) for (const e of castNames(await cast(host, cats, opts), cats)) entries.push({ ...e, score: 0 });
   return { entries, source: wikis.map(([host, cats, opts = {}]) => label(host, cats, opts.depth)).join(" + ") };
 };
 

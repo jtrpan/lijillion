@@ -12,17 +12,12 @@ const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK];
 const SIZE = Object.fromEntries(ALL_PACKS.map((n) => [n, PLAYABLE.filter((p) => packOf(p) === n).length]));
 
 /** Toggle chips: which categories Practice and the Shootout deal from. Saved on this device. */
-function Packs() {
-  const [off, setOff] = useState(offPacks);
-  const save = (next: string[]) => {
-    setOff(next);
-    setOffPacks(next);
-  };
+function Packs({ off, save }: { off: string[]; save: (next: string[]) => void }) {
   const n = packPool(off).length;
   return (
     <details className={`${CARD} text-left`} open={off.length > 0}>
       <summary className="cursor-pointer text-lg font-black">
-        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Shootout · {off.length ? `${n} prompts` : "all on"}</span>
+        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Shootout · {!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
       </summary>
       <div className="mt-3 flex flex-wrap gap-2">
         {ALL_PACKS.map((name) => {
@@ -108,6 +103,12 @@ interface Props {
 export function StartScreen({ dives, today, label, record, streak, onDaily, onUnlimited, onArchive, onParty, onStats, soundOff }: Props) {
   const done = isComplete(record);
   const pts = record ? total(record.outcomes) : 0;
+  const [off, setOff] = useState(offPacks);
+  const save = (next: string[]) => {
+    setOff(next);
+    setOffPacks(next);
+  };
+  const none = !packPool(off).length; // every category off: nothing to deal, so no Practice or Shootout
 
   return (
     <div className="space-y-7 text-center">
@@ -155,13 +156,13 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
       </p>
 
       <div className="grid grid-cols-2 gap-2">
-        <button className={BTN_GHOST} onClick={onUnlimited}>
+        <button className={`${BTN_GHOST} disabled:opacity-40`} disabled={none} onClick={onUnlimited}>
           ♾️ Practice
         </button>
         <button className={BTN_GHOST} onClick={onArchive}>
           🗓️ Archive
         </button>
-        <button className={BTN_GHOST} onClick={onParty}>
+        <button className={`${BTN_GHOST} disabled:opacity-40`} disabled={none} onClick={onParty}>
           🥅 Shootout
         </button>
         <button className={BTN_GHOST} onClick={onStats}>
@@ -169,7 +170,8 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
         </button>
       </div>
 
-      <Packs />
+      {none && <p className="text-sm font-bold text-yellow-200">Every category is off: turn one on below for Practice and Shootout.</p>}
+      <Packs off={off} save={save} />
 
       <details className={`${CARD} text-left`}>
         <summary className="cursor-pointer text-lg font-black">How to play</summary>

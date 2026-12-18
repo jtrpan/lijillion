@@ -252,12 +252,19 @@ function nick(ix: Index, iw: string[]): Match {
   return found.size ? { kind: "hit", a: [...found][0], how: "nick" } : { kind: "none" };
 }
 
+const TITLE = /^(princess|prince|fire lord|lord|lady|king|queen|uncle|aunt|auntie|avatar|general|admiral|commander|captain|colonel|lieutenant|sergeant|officer|detective|agent|chief|master|professor|doctor|dr|mr|mrs|ms|miss|sir|dame|saint|father|mother|brother|sister|grandpa|grandma|coach|principal|president|senator|sheriff|emperor|empress) (?=\S)/;
 export function match(p: Prompt, input: string): Match {
   const ix = index(p);
   const k = key(input);
   if (!k) return { kind: "none" };
   const e = ix.exact.get(k);
   if (e) return { kind: "hit", a: e.a, how: e.how };
+  // "Princess Azula", "Uncle Iroh", "Fire Lord Ozai", "Mr. Krabs" when the list says Krabs: drop a leading title and retry.
+  const t = norm(input).match(TITLE);
+  if (t) {
+    const r = match(p, norm(input).slice(t[0].length));
+    if (r.kind === "hit" && r.how !== "partial") return r; // the rest must be a whole name (typos fixed as usual), not part of one
+  }
   const iw = norm(input).split(" ");
   const sk = stemKey(input);
   const s = ix.stems.get(sk);

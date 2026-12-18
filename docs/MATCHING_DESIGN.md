@@ -67,8 +67,9 @@ tie-breaker would, and phonetic codes are what make Karen ≈ Garen. Add one onl
 phonetic misspellings failing.
 
 ## Scoring a corrected answer (`judge`)
-- A typo or partial match can't score above **Rare (Snipe, 60)**, unless it's one letter off a name of 9+ letters
-  (a clear slip on a long name: "Heimerdinher").
+- ~~A typo or partial match can't score above **Rare (Snipe, 60)**, unless it's one letter off a name of 9+ letters
+  (a clear slip on a long name: "Heimerdinher").~~ Removed 2026-12-18 (James: "typo fixes do not alter the score"):
+  a fixed typo or partial match scores the answer's full tier.
 - During a round, a correction that would be capped, or an ambiguous one, returns **"Check your spelling!"** instead
   of scoring. Matt gets one retry per prompt while the clock keeps running; at the buzzer, the capped result counts.
 - After every answer the reveal shows the tier, the points, and "counted as <canonical name>" when the input was

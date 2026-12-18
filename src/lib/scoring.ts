@@ -1,5 +1,5 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
-import { key, match, POINTS, type How } from "./match.ts";
+import { key, match, type How } from "./match.ts";
 
 export { distance, key, norm, validAnswers } from "./match.ts";
 
@@ -31,9 +31,6 @@ export interface Outcome {
   retry?: boolean;
 }
 
-/** A corrected answer (typo or part of a name) never scores above this, unless it's one letter off a long name. */
-export const CORRECTION_CAP: Tier = "rare";
-
 const line = (lines: string[], a = "") => lines[Math.floor(Math.random() * lines.length)].replaceAll("{a}", a);
 
 function outcome(p: Prompt, input: string, tier: Tier, message: string, matched?: string): Outcome {
@@ -46,24 +43,18 @@ export const refreshOutcome = (p: Prompt) => outcome(p, "", "miss", line(ROASTS.
 export const retryOutcome = (p: Prompt, input: string, message = "Check your spelling!"): Outcome => ({ ...outcome(p, input, "miss", message), retry: true });
 
 /**
- * Score one answer. With `canRetry`, a risky correction (a typo or part of a name that would score above a Snipe,
- * or a typo that fits two answers) asks "check your spelling" instead of guessing; without it, it's capped or missed.
+ * Score one answer. With `canRetry`, a typo or part of a name that fits two answers asks "Which one?" / "check your
+ * spelling" instead of guessing; without it, that's a miss. Any other fix scores in full.
  */
 export function judge(p: Prompt, raw: string, { canRetry = false } = {}): Outcome {
   const input = raw.trim();
   if (!input) return timeoutOutcome(p);
   const m = match(p, input);
   if (m.kind === "hit") {
+    // A fixed typo or part of a name scores the answer's full tier (James: "typo fixes do not alter the score").
     const { a, how } = m;
-    let tier = a.tier;
-    const corrected = how === "fuzzy" || how === "partial";
-    if (corrected && tier !== "miss" && POINTS[tier] > POINTS[CORRECTION_CAP] && !(how === "fuzzy" && m.dist! <= 1 && m.long)) {
-      if (canRetry) return retryOutcome(p, input, how === "partial" ? "Full name, please!" : undefined);
-      tier = CORRECTION_CAP;
-    }
-    const lines = tier === "miss" ? ROASTS.wrong : ROASTS[tier];
-    const message = tier === a.tier ? (a.note ?? line(lines, a.text)) : `${line(lines, a.text)} (Spelling fixed, so it counts as a ${TIERS[tier].label}.)`;
-    return { ...outcome(p, input, tier, message, a.text), how };
+    const lines = a.tier === "miss" ? ROASTS.wrong : ROASTS[a.tier];
+    return { ...outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text), how };
   }
   // Part of two names ("New York": Rangers or Islanders) needs more words; a typo that fits two needs a fix.
   if (m.kind === "ambiguous" && canRetry)

@@ -173,7 +173,7 @@ test("speed: judging stays well under a frame, even on the biggest lists", () =>
   assert.deepEqual(slow, []);
 });
 
-test("guardrails: typos need the first letter, word-by-word budgets and a unique winner; corrections are capped", () => {
+test("guardrails: typos need the first letter, word-by-word budgets and a unique winner; a fixed typo keeps its full tier", () => {
   const lol = get("lol-champion");
   assert.equal(judge(lol, "Karen").tier, "miss"); // old engine: Garen (Krillion's James method)
   assert.equal(judge(lol, "Ralph").tier, "miss"); // old engine: Malphite
@@ -182,6 +182,9 @@ test("guardrails: typos need the first letter, word-by-word budgets and a unique
   const corrected = judge(get("dnd-class"), "artficer"); // the Michigan, one letter off a 9-letter name: full points
   assert.equal(corrected.tier, "one-in-a-krillion");
   assert.equal(judge(get("dnd-class"), "artficer", { canRetry: true }).retry, undefined);
+  const typo = judge(get("avatar-character"), "Princess Azulla"); // a typo after a title, no cap (James, 2026-12-18)
+  assert.equal(typo.matched, "Azula");
+  assert.equal(typo.tier, judge(get("avatar-character"), "Azula").tier);
 }); 
 
 test("ranks and share text", () => {
@@ -206,7 +209,7 @@ test("daily dives are fixed per date; streaks need same-day plays", () => {
   const onlyPokemon = packPool([...PACKS.slice(1).map(([n]) => n), OTHER_PACK]);
   assert.ok(onlyPokemon.length > 7 && onlyPokemon.every((p) => p.category === "Pokémon"));
   assert.equal(new Set(pickSeven(Math.random, onlyPokemon).map((p) => p.id)).size, 7);
-  assert.equal(packPool([...PACKS.map(([n]) => n), OTHER_PACK]).length, PLAYABLE.length);
+  assert.equal(packPool([...PACKS.map(([n]) => n), OTHER_PACK]).length, 0);
   const joke = (k: string) => diveFor(k).some((p) => GROUP.has(p.category));
   for (let k = "2026-12-26", i = 0; i < 400; i++, k = addDays(k, 1)) // never two days in a row without an inside joke
     assert.ok(joke(k) || joke(addDays(k, 1)), `${k} and the day after have no group prompt`);

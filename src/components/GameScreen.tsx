@@ -76,7 +76,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
   }, [secs]);
   const shoot = async () => {
     if (checking.current) return;
-    // After "check your spelling", the same text again counts (capped at a Snipe) instead of asking forever.
+    // "Which one?" / "check your spelling" asks once; the same text again is judged as it is.
     const o = judge(prompt, text, { canRetry: keepShooting ? key(text) !== retried.current : !hint });
     if (o.tier === "miss" && !o.retry && prompt.live) {
       checking.current = true;
@@ -88,7 +88,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
     }
     if (o.retry) {
       retried.current = key(text);
-      return setHint(keepShooting ? `${o.message} Fix it, or shoot it again as is for a Snipe.` : o.message);
+      return setHint(keepShooting ? `${o.message} Fix it and shoot again.` : o.message);
     }
     if (o.tier === "miss" && keepShooting) {
       lastMiss.current = o;
