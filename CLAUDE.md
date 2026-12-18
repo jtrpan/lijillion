@@ -266,3 +266,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   (Michigan pinned with its fun fact), then the standings. Smoothness: every screen change goes through `smooth()` in
   ui.tsx (View Transitions + flushSync); `vt-header`/`vt-hud` hold still, `vt-main` slides+crossfades; never fade a
   whole screen in from opacity 0 (that was the "black screen"). A game waits only for the current shot's list.
+- **2026-12-18 (small hours)**: James: **no prompts naming famous swimmers** (famous-swimmer, its SWIMMERS list and source removed), but
+  swimming/pool/lifeguard prompts are wanted (Matt was a National Lifeguard for years). Added swim-bag, pool-thing,
+  lifeguard-gear, lifesaving-award (Lifesaving Society's own program pages; no robots.txt), first-aid-kit. Hand tiers
+  are Claude's guess: James (a swimmer) reviews them. Anything swim- or pool-related counts (bikini, towel). James
+  doesn't want group prompts with ≤6 real answers. `views()` (12-month page reads) moved into lib.mjs.

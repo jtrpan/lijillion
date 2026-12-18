@@ -15583,5 +15583,97 @@
     "accept": [
       "Gold Shell"
     ]
+  },
+  "swim-bag": {
+    "accept": [
+      "goggles",
+      "googles",
+      "Shammy",
+      "pull bouy",
+      "jammers",
+      "nose clip",
+      "kick board",
+      "tech suit",
+      "flip flops",
+      "parka"
+    ],
+    "reject": [
+      "Laptop",
+      "Hockey stick",
+      "Skates",
+      "Diving board"
+    ]
+  },
+  "pool-thing": {
+    "accept": [
+      "lane rope",
+      "diving board",
+      "skimmer",
+      "backstroke flags",
+      "lifeguard",
+      "hot tub",
+      "deep end",
+      "pee"
+    ],
+    "reject": [
+      "Ice",
+      "Zamboni",
+      "Bikini",
+      "Goggles"
+    ]
+  },
+  "lifeguard-gear": {
+    "accept": [
+      "whistle",
+      "rescue tube",
+      "spine board",
+      "AED",
+      "emily",
+      "jet ski",
+      "CPR mask",
+      "shepherds crook"
+    ],
+    "reject": [
+      "Bikini",
+      "Zamboni",
+      "Hockey stick",
+      "Kickboard"
+    ]
+  },
+  "lifesaving-award": {
+    "accept": [
+      "Bronze Cross",
+      "bronze medalion",
+      "NL",
+      "national lifeguard",
+      "patrol rider",
+      "Swim Patrol",
+      "IFA",
+      "NL Waterfront"
+    ],
+    "reject": [
+      "Gold Medallion",
+      "Silver Cross",
+      "Red Cross",
+      "Black belt"
+    ]
+  },
+  "first-aid-kit": {
+    "accept": [
+      "bandaid",
+      "gauze",
+      "tweezers",
+      "tensor",
+      "polysporin",
+      "space blanket",
+      "petrolatum gauze",
+      "epi pen"
+    ],
+    "reject": [
+      "Chainsaw",
+      "Hockey stick",
+      "Defibrillator",
+      "Pizza"
+    ]
   }
 }

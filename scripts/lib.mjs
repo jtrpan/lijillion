@@ -74,6 +74,10 @@ async function category(cat, host = WP) {
 }
 
 // ── popularity ───────────────────────────────────────────────────────────────
+const PV = (t) => `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(t.replace(/ /g, "_"))}/monthly/2025120100/2026113000`;
+/** 12 months of English Wikipedia page reads for one article (Dec 2025–Nov 2026; 0 if it has none). The REST API, not
+ *  prop=pageviews, which 429s. */
+const views = async (title) => (await get(PV(title)).catch(() => ({ items: [] }))).items.reduce((s, i) => s + i.views, 0);
 /** Wikipedia page views (last 60 days) per title, following redirects. Missing page = -1. */
 async function pageviews(titles) {
   const out = new Map();
@@ -322,7 +326,7 @@ export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSy
   return { tiers, ...(tail.length && { exact: tail }) };
 }
 
-export { LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
+export { views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };
 
 /**
  * Krillion's tier sizes, fitted on 37 of its archive prompts (docs/KRILLION_RESEARCH.md §8): the head barely grows with
