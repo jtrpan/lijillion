@@ -364,13 +364,13 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
  * A name that's also an everyday word or first name ("Gary" on Friends) counts, but only as a Wrister: right, not a brag.
  */
 export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSync(new URL("./sources/second.json", import.meta.url), "utf8"))) {
-  const { names = [], exact } = second[name] ?? {};
+  const { names = [], exact, aliases = {} } = second[name] ?? {};
   const have = new Set(Object.values(tiers).flat().map(key));
   const fresh = (l) => l.filter((n) => key(n) && !have.has(key(n)) && have.add(key(n)));
   // Everyday words and first names only ever count typed exactly, so they can't catch typos of something else.
   const loose = exact ? [] : fresh(names.filter((n) => !isCommonWord(n))), tail = fresh([...more, ...names]);
   if (loose.length) (tiers["deep-cut"] ??= []).push(...loose);
-  return { tiers, ...(tail.length && { exact: tail }) };
+  return { tiers, ...(tail.length && { exact: tail }), aliases };
 }
 
 export { dictionary, redirectsInto, redirectsOf, wikiRedirects, views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };

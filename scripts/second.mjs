@@ -5,7 +5,7 @@
 //   node scripts/second.mjs            fetch all and rewrite second.json + the lists
 //   node scripts/second.mjs LIST ...   just these
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { addSecond, category, get, key, noParen } from "./lib.mjs";
+import { addSecond, category, get, isCommonWord, key, noParen, wikiRedirects } from "./lib.mjs";
 
 const W = "https://en.wikipedia.org/w", f = (h) => `https://${h}.fandom.com`;
 const BP = "https://bulbapedia.bulbagarden.net/w", MC = "https://minecraft.wiki", FR = f("forgottenrealms"), SC = f("starcraft"), LOL = f("leagueoflegends"), LW = "https://wiki.leagueoflegends.com/en-us";
@@ -72,7 +72,9 @@ export const SECOND = {
   PASTA_SHAPES: [[W, ["Types of pasta"]]],
   LINUX_DISTROS: [[W, ["Linux distributions"]], /^(Comparison|Linux distribution)/],
   PROGRAMMING_LANGUAGES: [[W, ["Programming languages"]], /^(Programming language|.*(journals|development tools))$/],
-  BREADS: [[W, ["Breads", "Flatbreads", "Sourdough breads", "Sweet breads", "Quick breads", "Yeast breads"]], /knife|machine|trough|plate$|price|process|alveograph|yeast|token|sauce$|^Bread in|^(Bread|Loaf|Alphitomancy|Breadcrumbs)$/i],
+  // + every "X breads" category under Category:Breads by country and Category:Breads (Breadstick is only under Italian breads)
+  BREADS: [[W, ["Breads", "Flatbreads", "Sourdough breads", "Sweet breads", "Quick breads", "Yeast breads", "Buns", "Easter bread", "Breads of the Czech Republic", "Flatbread dishes",
+    ..."Albanian|Algerian|American|Argentine|Armenian|Australian|Austrian|Azerbaijani|Belgian|Brazilian|British|Chilean|Chinese|Egyptian|Emirati|Finnish|French|French Polynesian|German|Greek|Hungarian|Icelandic|Indian|Indonesian|Iranian|Irish|Israeli|Italian|Jamaican|Japanese|Korean|Malaysian|Mexican|Moroccan|New Zealand|Norwegian|Pakistani|Philippine|Polish|Portuguese|Romanian|Serbian|South African|South Asian|South Korean|Spanish|Sri Lankan|Swedish|Swiss|Taiwanese|Turkish|Ukrainian|Yemeni|African|Arab|Caribbean|Jewish|Latin American|Southeast Asian".split("|").map((c) => `${c} breads`)]], /knife|machine|trough|plate$|price|process|alveograph|yeast|token|sauce$|^Bread in|^(Bread|Loaf|Alphitomancy|Breadcrumbs)$|^(Proofing|Staling|Pre-ferment|Sponge and dough|Straight dough|Khrushchev dough|Toast rack|Cinnamon Roll Day|Abingdon bun throwing|Bolludagur|Nordic bread culture|Persian|Pas Yisroel|Evangeline Maid|Gyoza|Migas|Açorda|Gyros|Pizza|Kottu|Wrap|Matzah pizza|Matzo lasagna|Goat roti|Beirute)$|^(Indian|Mexican) breads$|sourdough starter|Sourdough Library|^(Trencherman|Trencher-knives|Olive salad|Golden Table|Table of Showbread|Churro wagon|Pullman pan|Everlasting|Pandan|Toscano|Carioca|Dipping sticks?)$/i],
   COCKTAILS: [[W, "gin|vodka|light rum|rum|whisky|tequila|brandy|liqueur|wine|beer|vermouth|absinthe|bitters|coffee liqueur|fruit liqueur|lemon juice|eggs|cola".split("|").map((x) => `Cocktails with ${x}`)]],
   CHESS_OPENINGS: [[W, ["Chess openings"]], /^(Chess opening|Closed Game|Encyclopaedia)/],
   AI_TERMS: [[W, ["Machine learning", "Artificial intelligence", "Deep learning", "Large language models", "Generative artificial intelligence", "Artificial neural networks"]], /^(Outline|2025–|The 2028)|journals|shortage/],
@@ -135,8 +137,9 @@ for (const list of Object.keys(SECOND)) {
   const was = new Set(all[list]?.names ?? []);
   for (const t in file.tiers) file.tiers[t] = file.tiers[t].filter((n) => !was.has(n)); // re-run safe
   file.exact = file.exact?.filter((n) => !was.has(n));
+  for (const a of Object.keys(all[list]?.aliases ?? {})) delete file.aliases?.[a];
   const have = new Set([...Object.values(file.tiers).flat(), ...Object.keys(file.aliases ?? {})].map(key));
-  const names = [], from = [], hand = [];
+  const names = [], from = [], hand = [], titles = {}; // host → [[name, page title]]
   for (const s of SECOND[list]) {
     if (typeof s === "function") { names.push(...await s()); from.push("MITRE ATT&CK"); continue; }
     if (!Array.isArray(s)) continue;
@@ -147,13 +150,22 @@ for (const list of Object.keys(SECOND)) {
       if (!l.length) console.log(`  ✗ empty: ${list} ← ${host.slice(8)} Category:${c}`);
       else from.push(`${host.slice(8)} Category:${c}`);
       names.push(...l.map((p) => (/\//.test(p.title) ? "" : p.name)));
+      (titles[host] ??= []).push(...l.map((p) => [noParen(p.name), p.title]));
     }
   }
   const add = [...new Set(names.map(noParen))].filter((n) => key(n) && (hand.includes(n) || !JUNK.test(n)) && !drop?.test(n) && !have.has(key(n)) && have.add(key(n)));
   const exact = SECOND[list].includes("exact");
-  if (add.length) all[list] = { source: from.join(" + "), ...(exact && { exact }), names: add };
+  // The wiki's own redirects to the names we add (Grissini → Breadstick, Lahmajun → Lahmacun), minus words and names we have.
+  const added = new Set(add), aliases = {};
+  for (const [host, l] of Object.entries(titles)) {
+    const ours = l.filter(([n]) => added.has(n)), byTitle = new Map(ours.map(([n, t]) => [key(noParen(t)), n]));
+    for (const [a, to] of Object.entries(await wikiRedirects(ours.map(([, t]) => t), host).catch(() => ({}))))
+      if (byTitle.has(key(to)) && !have.has(key(a)) && !isCommonWord(a) && !JUNK.test(a) && !drop?.test(a)) { aliases[a] = byTitle.get(key(to)); have.add(key(a)); }
+  }
+  if (add.length) all[list] = { source: from.join(" + "), ...(exact && { exact }), names: add, ...(Object.keys(aliases).length && { aliases }) };
   else delete all[list];
   writeFileSync(OUT, JSON.stringify(all, null, 1) + "\n");
-  writeFileSync(path, JSON.stringify({ ...file, ...addSecond(list, file.tiers, file.exact, all) }, null, 1) + "\n");
-  console.log(`${list} +${add.length}${add.length ? ": " + add.slice(0, 40).join(" | ") : ""}`);
+  const sec = addSecond(list, file.tiers, file.exact, all);
+  writeFileSync(path, JSON.stringify({ ...file, tiers: sec.tiers, ...(sec.exact && { exact: sec.exact }), aliases: { ...sec.aliases, ...file.aliases } }, null, 1) + "\n");
+  console.log(`${list} +${add.length} (${Object.keys(aliases).length} aliases)${add.length ? ": " + add.slice(0, 40).join(" | ") : ""}`);
 }
