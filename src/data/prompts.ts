@@ -17233,6 +17233,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Overworld, Nether or End.",
     sources: ["Minecraft Wiki: Overworld, Nether and End biome categories, retrieved 2026-12-17"],
     alsoValid: "MINECRAFT_BIOMES",
+    listAliases: {"Hell":"Nether Wastes"},
     answers: [
       { text: "Desert", tier: "plankton", points: 10 },
       { text: "Jungle", tier: "plankton", points: 10 },

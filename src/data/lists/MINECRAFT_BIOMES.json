@@ -89,11 +89,9 @@
    "Tundra"
   ]
  },
- "exact": [
-  "Hell",
-  "Mountains"
- ],
+ "exact": [],
  "aliases": {
+  "Old Growth Tree Taiga": "Old Growth Taiga",
   "Deserts": "Desert",
   "Desert biome": "Desert",
   "Dessert": "Desert",
