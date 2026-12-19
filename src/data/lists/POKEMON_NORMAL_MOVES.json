@@ -223,7 +223,10 @@
    "Sweet Kiss"
   ]
  },
- "aliases": {},
+ "aliases": {
+  "Stir Up Wind": "Gust",
+  "Spoiled Pout": "Charm"
+ },
  "exact": [
   "Bite",
   "Charm",

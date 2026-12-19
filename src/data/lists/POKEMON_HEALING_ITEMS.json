@@ -80,7 +80,9 @@
   ],
   "schooler": []
  },
- "aliases": {},
+ "aliases": {
+  "PokéBlocks": "Pokéblock"
+ },
  "exact": [
   "Tea"
  ]

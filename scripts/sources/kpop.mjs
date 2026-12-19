@@ -1,8 +1,18 @@
 // K-pop: dbkpop.com is the purpose-built idol database (every idol: stage name, real name, group, country).
 // It has no popularity data and Wikidata sitelinks rank idols badly (Seulgi above Jungkook), so the prompts that use
 // these lists set headByHand: the list says who counts, the famous head is hand-tiered in prompts.ts.
-import { category, get, key, noParen, sparql } from "../lib.mjs";
+import { readFileSync } from "node:fs";
+import { category, get, key, noParen, sparql, wikiRedirects, WP } from "../lib.mjs";
 
+/** A redirect that is another spelling of the name (A Pink, Kepler, Le Seraphim, Gu9udan), not a song or a member. */
+const spelling = (a, b) => {
+  const [x, y] = [a, b].map((s) => key(s).replace(/[^a-z0-9]/g, ""));
+  if (/^(list|timeline) of/i.test(a) || x.length < 3) return false;
+  if (x.includes(y) || y.includes(x)) return true;
+  const d = Array.from({ length: y.length + 1 }, (_, j) => j); // Levenshtein, one row
+  for (let i = 1; i <= x.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= y.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (x[i - 1] !== y[j - 1])); p = t; } }
+  return d[y.length] <= 3 && d[y.length] < y.length / 2;
+};
 const cell = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#0?39;|&#8217;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/†/g, "").trim();
 
 async function idols(keep = () => true) {
@@ -40,11 +50,16 @@ export default {
       if (c[1]) add(c[1], c[2]);
     }
     const nDb = names.size;
-    for (const g of await category("South Korean girl groups")) if (!g.title.startsWith("List of")) add(g.title);
+    const wp = (await category("South Korean girl groups")).filter((g) => !g.title.startsWith("List of"));
+    for (const g of wp) add(g.title);
     const wd = await sparql(`SELECT DISTINCT ?l WHERE { ?i wdt:P31 wd:Q641066; rdfs:label ?l. { ?i wdt:P495 wd:Q884 } UNION { ?i wdt:P136 wd:Q213665 } FILTER(LANG(?l) IN ("en","mul")) }`);
     for (const { l } of wd) add(l);
     const all = [...names.values()].sort((a, b) => a.localeCompare(b));
-    return { source: `dbkpop.com girl group table (${nDb}) + Wikipedia Category:South Korean girl groups + Wikidata Korean/K-pop girl groups: ${all.length} groups`,
+    // Wikipedia's redirects to the group pages (A Pink → Apink, Fromis → Fromis 9), not members, songs, tours or albums.
+    const idol = new Set(Object.values(JSON.parse(readFileSync(new URL("../../src/data/lists/KPOP_IDOLS.json", import.meta.url), "utf8")).tiers).flat().map(key));
+    for (const [a, to] of Object.entries(await wikiRedirects(wp.map((g) => g.title), WP, /discography|videography|filmography|tour\b|concert|album|song|members?\b|reality|show|\bEP\b|world|fandom|label/i)))
+      if (names.has(key(to)) && !names.has(key(a)) && !idol.has(key(a)) && !aliases[a] && spelling(a, to)) aliases[a] = names.get(key(to));
+    return { source: `dbkpop.com girl group table (${nDb}) + Wikipedia Category:South Korean girl groups (+ redirects) + Wikidata Korean/K-pop girl groups: ${all.length} groups`,
       method: "Every girl group in any of the three sources; dbkpop short names are aliases. No ranking: the prompt hand-tiers the head.",
       tiers: { "deep-cut": all }, aliases };
   },

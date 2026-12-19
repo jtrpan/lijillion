@@ -2374,7 +2374,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name a Destiny exotic weapon",
     hint: "Destiny 1 or 2.",
     alsoValid: "DESTINY_EXOTICS",
-    listAliases: { "Khvostov": "Khvostov 7G-0X" },
+    listAliases: {"Khvostov":"Khvostov 7G-0X","MIDA":"MIDA Multi-Tool","Thousand Voices":"One Thousand Voices"},
     answers: [
       { text: "Gjallarhorn", tier: "plankton", points: 10 },
       { text: "Ace of Spades", tier: "plankton", points: 10 },
@@ -9362,6 +9362,8 @@ export const PROMPTS: Prompt[] = [
       { text: "Steam Deck", tier: "rare", points: 60 },
       { text: "Virtual Boy", tier: "one-in-a-krillion", points: 100,
         funFact: "Nintendo's 1995 red-and-black 3D console you looked into like goggles. It flopped and was dropped within about a year." },
+      { text: "Atari", tier: "miss", points: 0,
+        note: "That's the company. Name the console: the Atari 2600, Lynx, Jaguar..." },
     ],
   },
 
@@ -10762,6 +10764,8 @@ export const PROMPTS: Prompt[] = [
       { text: "Kodos", tier: "rare", points: 60 },
       { text: "Frank Grimes", aliases: ["Grimey"], tier: "one-in-a-krillion", points: 100,
         funFact: "Homer's enemy. He's in one episode (1997) and dies at the end of it." },
+      { text: "SpongeBob SquarePants", aliases: ["SpongeBob"], tier: "miss", points: 0,
+        note: "Wrong town. He lives in Bikini Bottom; Springfield only jokes about him." },
     ],
   },
 
@@ -11077,6 +11081,8 @@ export const PROMPTS: Prompt[] = [
       { text: "Podrick Payne", aliases: ["Podrick", "Pod"], tier: "rare", points: 60 },
       { text: "Hot Pie", tier: "one-in-a-krillion", points: 100,
         funFact: "The baker boy who travels with Arya. He bakes her bread shaped like a wolf." },
+      { text: "Geralt", aliases: ["Geralt of Rivia"], tier: "miss", points: 0,
+        note: "Wrong fantasy. That's The Witcher." },
     ],
   },
 
@@ -11305,7 +11311,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Nanaimo bar", aliases: ["Nanaimo bars"], tier: "schooler", points: 30 },
       { text: "Ketchup chips", tier: "schooler", points: 30 },
       { text: "Kraft Dinner", aliases: ["KD"], tier: "schooler", points: 30 },
-      { text: "Peameal bacon", aliases: ["Back bacon", "Canadian bacon"], tier: "schooler", points: 30 },
+      { text: "Peameal bacon", aliases: ["Back bacon", "Canadian bacon", "Peameal"], tier: "schooler", points: 30 },
       { text: "BeaverTails", aliases: ["Beaver tail", "Beavertail"], tier: "schooler", points: 30 },
       { text: "Timbits", tier: "rare", points: 60 },
       { text: "Caesar", aliases: ["Bloody Caesar", "Caesar cocktail"], tier: "rare", points: 60 },
@@ -16240,7 +16246,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any StarCraft, campaign units too. Not buildings.",
     sources: ["StarCraft Wiki: Terran unit categories, retrieved 2026-12-17"],
     alsoValid: "SC2_TERRAN",
-    listAliases: {"Hercules":"Hercules dropship"},
+    listAliases: {"Hercules":"Hercules dropship","Nova":"Nova Terra"},
     answers: [
       { text: "Marine", tier: "plankton", points: 10 },
       { text: "Siege Tank", aliases: ["Tank"], tier: "plankton", points: 10 },
@@ -21318,6 +21324,7 @@ export const PROMPTS: Prompt[] = [
     hint: "The heroes you pick in co-op missions.",
     sources: ["StarCraft Wiki categories, retrieved 2026-12-17"],
     alsoValid: "SC2_COMMANDERS",
+    listAliases: {"Han":"Mira Han and Matt Horner"},
     answers: [
       { text: "Jim Raynor", aliases: ["Raynor"], tier: "plankton", points: 10 },
       { text: "Sarah Kerrigan", aliases: ["Kerrigan"], tier: "plankton", points: 10 },

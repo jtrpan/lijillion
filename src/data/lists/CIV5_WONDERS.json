@@ -1,11 +1,13 @@
 {
  "name": "CIV5_WONDERS",
  "source": "civilization.fandom.com: Category:Wonders (Civ5) (+ redirects to them as aliases)",
- "retrieved": "2026-12-18",
+ "retrieved": "2026-12-19",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://civilization.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AWonders+%28Civ5%29&cmlimit=500&cmnamespace=0",
-  "https://civilization.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AWonders+%28Civ5%29&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://civilization.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AWonders+%28Civ5%29&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://civilization.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Natural+wonder+%28Civ5%29%7CAlhambra+%28Civ5%29%7CAngkor+Wat+%28Civ5%29%7CBig+Ben+%28Civ5%29%7CBorobudur+%28Civ5%29%7CBrandenburg+Gate+%28Civ5%29%7CBroadway+%28Civ5%29%7CChichen+Itza+%28Civ5%29%7CCN+Tower+%28Civ5%29%7CColossus+%28Civ5%29%7CCristo+Redentor+%28Civ5%29%7CEiffel+Tower+%28Civ5%29%7CForbidden+Palace+%28Civ5%29%7CGlobe+Theatre+%28Civ5%29%7CGreat+Firewall+%28Civ5%29%7CGreat+Library+%28Civ5%29%7CGreat+Lighthouse+%28Civ5%29%7CGreat+Mosque+of+Djenne+%28Civ5%29%7CGreat+Wall+%28Civ5%29%7CHagia+Sophia+%28Civ5%29%7CHanging+Gardens+%28Civ5%29%7CHimeji+Castle+%28Civ5%29%7CHubble+Space+Telescope+%28Civ5%29%7CInternational+Space+Station+%28Civ5%29%7CKremlin+%28Civ5%29%7CLarge+Hadron+Collider+%28Civ5%29%7CLeaning+Tower+of+Pisa+%28Civ5%29%7CLouvre+%28Civ5%29%7CMachu+Picchu+%28Civ5%29%7CMausoleum+of+Halicarnassus+%28Civ5%29%7CMoorehead+Circle+%28Civ5%29%7CMotherland+Calls+%28Civ5%29%7CNeuschwanstein+%28Civ5%29%7CNotre+Dame+%28Civ5%29%7COracle+%28Civ5%29%7CPanama+Canal+%28Civ5%29%7CParthenon+%28Civ5%29%7CPentagon+%28Civ5%29%7CPetra+%28Civ5%29%7CPorcelain+Tower+%28Civ5%29%7CProra+%28Civ5%29%7CPyramids+%28Civ5%29%7CRed+Fort+%28Civ5%29%7CSistine+Chapel+%28Civ5%29%7CSt.+Peter%27s+Basilica+%28Civ5%29%7CStatue+of+Liberty+%28Civ5%29%7CStatue+of+Zeus+%28Civ5%29%7CStonehenge+%28Civ5%29%7CSuez+Canal+%28Civ5%29%7CSydney+Opera+House+%28Civ5%29&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://civilization.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Taj+Mahal+%28Civ5%29%7CTemple+of+Artemis+%28Civ5%29%7CTerracotta+Army+%28Civ5%29%7CTexcotzingo+%28Civ5%29%7CThree+Gorges+Dam+%28Civ5%29%7CUffizi+%28Civ5%29%7CUnited+Nations+%28Civ5%29&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [

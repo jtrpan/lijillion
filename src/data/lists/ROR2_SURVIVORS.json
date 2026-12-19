@@ -1,11 +1,12 @@
 {
  "name": "ROR2_SURVIVORS",
  "source": "riskofrain2.wiki.gg: Category:Survivors (+ redirects to them as aliases)",
- "retrieved": "2026-12-18",
+ "retrieved": "2026-12-19",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://riskofrain2.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASurvivors&cmlimit=500&cmnamespace=0",
-  "https://riskofrain2.wiki.gg/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ASurvivors&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://riskofrain2.wiki.gg/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ASurvivors&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://riskofrain2.wiki.gg/api.php?format=json&formatversion=2&action=query&titles=Survivors%7CAcolyte%7CAcrid%7CArtificer%7CBandit%7CCaptain%7CCHEF%7CCommando%7CCommando%2Ffr%7CDrifter%7CEnforcer%7CEngineer%7CFalse+Son%7CHeretic%7CHuntress%7CLoader%7CMercenary%7CMUL-T%7COperator%7CRailgunner%7CREX%7CSeeker%7CVoid+Fiend%7CWarden+%28unreleased%29%7C%D0%92%D1%8B%D0%B6%D0%B8%D0%B2%D1%88%D0%B8%D0%B5%7C%D0%98%D1%81%D1%87%D0%B0%D0%B4%D0%B8%D0%B5+%D0%9F%D1%83%D1%81%D1%82%D0%BE%D1%82%D1%8B%7C%D0%9A%D0%BE%D0%BC%D0%BC%D0%B0%D0%BD%D0%B4%D0%BE%7C%D0%9E%D1%85%D0%BE%D1%82%D0%BD%D0%B8%D1%86%D0%B0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "shortForms": "nicknames",
  "tiers": {

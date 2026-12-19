@@ -68,5 +68,8 @@
    "G-Max Volt Crash"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "1000まんボルト": "10,000,000 Volt Thunderbolt",
+  "10 Million Volt Thunderbolt": "10,000,000 Volt Thunderbolt"
+ }
 }

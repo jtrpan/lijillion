@@ -1,11 +1,13 @@
 {
  "name": "ARCANE_CHARACTERS",
  "source": "arcane.fandom.com: Category:Characters (+ redirects to them as aliases)",
- "retrieved": "2026-12-18",
+ "retrieved": "2026-12-19",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://arcane.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACharacters&cmlimit=500&cmnamespace=0",
-  "https://arcane.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ACharacters&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://arcane.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ACharacters&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://arcane.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Allira+Salo%7CAmara%7CAmbessa+Medarda%7CBabette%7CBenzo%7CCaitlyn+Kiramman%7CCassandra+Kiramman%7CCecil+B.+Heimerdinger%7CChross%7CClaggor%7CCrystal%7CDeckard%7CEkko%7CElora%7CFelicia%7CFinn%7CGert%7CGrayson%7CGustove+Jowler%7CHexcore%7CHuck%7CImagine+Dragons+%28characters%29%7CIrius+Bolbok%7CIsha%7CJanna%7CJayce+Talis%7CJinx%7CJules%7CKatye+Medarda%7CKindred%7CKino+Medarda%7CLady+Mion%7CLeBlanc%7CLest%7CLoris%7CMadam+Margot%7CMaddie+Nolen%7CMarcus%7CMel+Medarda%7CMenelik+Medarda%7CMinor+Characters%7CMylo%7COrianna+Reveck%7CPiltover+Police+Department%7CRell%7CRen%7CRenni%7CRenni%27s+Son%7CRictus%7CRio&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://arcane.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Scar%7CSevika%7CShimmer%7CShoola%7CSilco%7CSinged%7CSky+Young%7CSmeech%7CSpecies%7CSteb%7CTa%27Fik+Medarda%7CThieram%7CTobias+Kiramman%7CTorman+Hoskel%7CVander%7CVern%7CVi%7CViktor%7CVladimir%7CXimena+Talis&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [

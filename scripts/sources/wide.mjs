@@ -1,7 +1,7 @@
 // Wide lists for open-ended prompts (food, gear, teams…): whole Wikipedia/wiki categories + list pages merged, so a rare real answer is never rejected.
 // Over-accepting here is deliberate (James, 2026-12-17): turning down a real niche answer is the worst thing the game can do.
 import { readFileSync } from "node:fs";
-import { category, flat, get, isCommonWord, noParen, wikitext } from "../lib.mjs";
+import { category, flat, get, isCommonWord, key, noParen, wikiRedirects, wikitext } from "../lib.mjs";
 import { FR, unique } from "./inside.mjs";
 
 const W = "https://en.wikipedia.org/w";
@@ -25,18 +25,25 @@ const onPage = (t, stop) => {
 const JUNK = /^[-–{]|^from |found nationwide|^(List|Lists|Outline|History|Index|Category|Template|Portal|Glossary|Timeline) |^\d+$|https?:|^(See also|References|External links|Further reading|Notes|Canada|United States|Japan|Korea|Thailand|Vietnam|China)$| (cuisine|Awards?|Association|Museum|Festival)$/i;
 /** cats: whole categories; pages: list pages. */
 const wide = ({ cats = [], pages = [], host = W, stop, drop, lists = [], aliases }) => async () => {
-  const out = [];
+  const out = [], titles = [];
   for (const c of cats) {
     const l = await category(c, host);
     if (!l.length) throw new Error(`Empty: Category:${c}`);
-    out.push(...l.map((p) => p.name));
+    out.push(...l.map((p) => p.name)); titles.push(...l.map((p) => p.title));
   }
   for (const p of pages) out.push(...onPage(await wikitext(p, host), stop));
   const names = unique([...lists.flatMap(listFile), ...out].map((n) => noParen(n.replace(/&amp;/g, "&").trim())).filter((n) => n.length > 1 && n.length < 46 && !JUNK.test(n) && !drop?.test(n)));
   return { source: `${host.slice(8)}: ${[...cats.map((c) => `Category:${c}`), ...pages, ...lists.map((l) => `our list ${l}`)].join(" + ")}`,
     // "Rice", "Round": everyday words only count typed exactly, for a Wrister.
-    tiers: flat("deep-cut", names.filter((n) => !isCommonWord(n))), exact: names.filter((n) => isCommonWord(n)), ...(aliases && { aliases: aliases(names) }) };
+    tiers: flat("deep-cut", names.filter((n) => !isCommonWord(n))), exact: names.filter((n) => isCommonWord(n)), aliases: { ...await redirects(titles, names, host, drop), ...aliases?.(names) } };
 };
+/** The wiki's own redirects to the category pages we took (Perogies → Pierogi, Sugar on snow → Maple taffy), minus words. */
+async function redirects(titles, names, host, drop) {
+  const have = new Map(names.map((n) => [key(n), n])), out = {};
+  for (const [a, to] of Object.entries(await wikiRedirects(titles, host, drop ?? /$^/)))
+    if (have.has(key(to)) && !have.has(key(a)) && !isCommonWord(a) && !JUNK.test(a) && !/^Lists? of|\bstate (snack|grain|food|dish|cooking)|^State |^National .* Day$/i.test(a)) out[a] = have.get(key(to));
+  return out;
+}
 const listFile = (n) => Object.values(JSON.parse(readFileSync(new URL(`../../src/data/lists/${n}.json`, import.meta.url), "utf8")).tiers).flat();
 /** "2014 eBay data breach" is what people call "eBay breach" / "eBay hack" / "eBay". */
 const hackNames = (names) => Object.fromEntries(names.flatMap((n) => {
@@ -89,16 +96,18 @@ export default {
   BURGER_CHAINS: wide({ cats: ["Fast-food hamburger restaurants", "Hamburger restaurants", "Hamburger restaurants in the United States"], pages: ["List of hamburger restaurants"], drop: /Bodenstedt|franchisees/ }),
   BBQ_MEATS: wide({ cats: ["Barbecue", "Smoked meat", "Cuts of beef", "Cuts of pork", "Cuts of lamb", "Grilled skewers", "Sausages"], pages: ["List of sausages", "List of steak dishes"],
     drop: /grill|charcoal|starter|lighter|smoking|oven|griddle|iron$|\b(Inc|Company|Society|Farm|BBQGuys|circuit|horno|mangal|tandoor|shichirin|rotisserie|buccan)\b|^[-–']|^from |found nationwide|do not have|brand name|Barbecue in|Regional variations|Alliance|Affair of|sausage making|casing|Ardie|Schafer|Bugyou|Roštiljijada|^(Barbecue|Smoked meat|Sausage|Salumi|Round|St|Medallion|Corn on the cob|Quail eggs|Cut of .*|Beef alternative merchandising)$/i }),
-  CANADIAN_FOODS: wide({ cats: ["Canadian cuisine", "Canadian desserts", "Canadian snack foods", "Cuisine of Quebec", "Cuisine of Newfoundland and Labrador", "Canadian confectionery", "Canadian drinks", "Indigenous cuisine in Canada", "Canadian cuisine stubs"], pages: ["Canadian cuisine"], stop: /\n==+\s*(?:Food festivals|Festivals|Cultivars|Agricultur)/i, drop: /Brew|Factories|Food Guide|with the Wolfman|Oven$|grilling|^(AnnaLena|Back|Calgary|Labrador|West Coast|Brands|St\. Lawrence|La Binerie Mont-Royal|Le Riopelle|Clam garden|Liliget Feast House|Coffeehouses.*|Miscellaneous.*|Pizzerias|Condiments|Mr|Québécois dish|Doukhobour-Canadian|La Poutine Week|Reload|J\.P|hamburger|chow mein|Pancake|Donald Sutherland|Snacks|Cereal|Coffee|Bread|Toffee|Fast food|Alcohol Global.*|Non-alcoholic drinks|Pudding|Chocolate (bars|candy)|Candy\/sweets)$/ }),
+  CANADIAN_FOODS: wide({ cats: ["Canadian cuisine", "Canadian desserts", "Canadian snack foods", "Cuisine of Quebec", "Cuisine of Newfoundland and Labrador", "Canadian confectionery", "Canadian drinks", "Indigenous cuisine in Canada", "Canadian cuisine stubs",
+    ..."Alberta|British Columbia|Manitoba|New Brunswick|Ontario|Prince Edward Island|Saskatchewan|Nova Scotia|Yukon|Atlantic Canada|Western Canada".split("|").map((p) => `Cuisine of ${p}`),
+    "Acadian cuisine", "Canadian Chinese cuisine", "First Nations cuisine in Canada", "Inuit cuisine", "Jewish Canadian cuisine", "Métis cuisine", "Canadian meat dishes", "Canadian seafood dishes", "Food made from maple"], pages: ["Canadian cuisine"], stop: /\n==+\s*(?:Food festivals|Festivals|Cultivars|Agricultur)/i, drop: /Brew|Factories|Food Guide|with the Wolfman|Oven$|grilling|^(Beauty's Luncheonette|Big 8 Beverages|Co-op Atlantic|Corby Spirit and Wine|East Coast Bakery|Eric Chong|Extra Foods|Inez Cook|Le Piment Rouge|Needs Convenience|Real Atlantic Superstore|Save-On-Foods|SaveEasy|Wok with Yan|Yukon Liquor Corporation|Cuisine of the Maritimes|Chinese restaurant|House dish|Jardin Tiki)$|^(AnnaLena|Back|Calgary|Labrador|West Coast|Brands|St\. Lawrence|La Binerie Mont-Royal|Le Riopelle|Clam garden|Liliget Feast House|Coffeehouses.*|Miscellaneous.*|Pizzerias|Condiments|Mr|Québécois dish|Doukhobour-Canadian|La Poutine Week|Reload|J\.P|hamburger|chow mein|Pancake|Donald Sutherland|Snacks|Cereal|Coffee|Bread|Toffee|Fast food|Alcohol Global.*|Non-alcoholic drinks|Pudding|Chocolate (bars|candy)|Candy\/sweets)$/ }),
   JAPANESE_FOODS: wide({ lists: ["JAPANESE_DISHES"], cats: ["Japanese cuisine", "Ramen", "Japanese desserts and sweets"], pages: ["List of Japanese desserts and sweets", "List of Japanese condiments"], drop: /restaurant|museum|instant noodle brands/i }),
   KOREAN_FOODS: wide({ lists: ["KOREAN_DISHES"], cats: ["Korean cuisine", "Street food in South Korea"], pages: ["List of Korean desserts"] }),
   THAI_FOODS: wide({ lists: ["THAI_DISHES"], cats: ["Thai cuisine", "Thai desserts and snacks"], pages: ["List of Thai desserts and snacks"] }),
   VIETNAMESE_FOODS: wide({ lists: ["VIETNAMESE_DISHES"], cats: ["Vietnamese cuisine"] }),
   DIM_SUM_ALL: wide({ lists: ["DIM_SUM"], cats: ["Dim sum"] }),
   KITCHEN_TOOLS: wide({ lists: ["KITCHEN_UTENSILS"], cats: ["Kitchenware", "Cooking appliances", "Cookware and bakeware", "Food preparation utensils", "Kitchen knives", "Eating utensils", "Serving utensils"], pages: ["List of cooking appliances", "List of cooking vessels", "List of eating utensils"] }),
-  SEASONINGS: wide({ lists: ["SPICES_AND_HERBS"], cats: ["Herbs", "Spices", "Herb and spice mixtures"] }),
-  EGG_DISHES: wide({ cats: ["Egg dishes"], pages: ["List of egg dishes"] }),
-  HOCKEY_GEAR: wide({ cats: ["Ice hockey equipment"], pages: ["Ice hockey equipment"], drop: /Compan|Corporation|Partners|^(CCM|Bauer|Sherwood|New Balance|Warrior|Vaughn|Fischer|STX|True Temper|Ice hockey equipment)$/ }),
+  SEASONINGS: wide({ lists: ["SPICES_AND_HERBS"], cats: ["Herbs", "Spices", "Herb and spice mixtures"], drop: /^Spinach dock$/i }), // a sorrel redirect: "Spinach" would match it
+  EGG_DISHES: wide({ cats: ["Egg dishes"], pages: ["List of egg dishes"], drop: /^Egg pancake$/i }), // Danbing's redirect: "Pancake" would match it
+  HOCKEY_GEAR: wide({ cats: ["Ice hockey equipment"], pages: ["Ice hockey equipment"], drop: /Compan|Corporation|Partners|resurfac|Zamboni|^(CCM|Bauer|Sherwood|New Balance|Warrior|Vaughn|Fischer|STX|True Temper|Ice hockey equipment)$/ }),
   PIZZA_TOPPINGS: async () => {
     const r = await wide({ cats: ["Cuts of beef", "Cuts of pork", "Smoked meat", "Edible fungi", "Leaf vegetables", "Condiments", "Salumi", "Hot sauces"], pages: ["List of vegetables", "List of culinary fruits", "List of sausages", "List of sauces", "List of types of seafood"] })();
     return { ...r, source: `${r.source} + our cheese and herb lists`, tiers: flat("deep-cut", unique([...r.tiers["deep-cut"], ...listFile("CHEESES"), ...listFile("SPICES_AND_HERBS")]).filter((n) => !/ice-cream|Company|Foods$|Sauces and Snacks|Gourmet|^(Ro-Tel|Salumeria|Salumi|Le Snak|Nali Sauce)$/i.test(n))) };

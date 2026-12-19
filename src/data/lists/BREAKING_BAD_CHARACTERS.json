@@ -207,9 +207,6 @@
   ]
  },
  "exact": [
-  "Adam",
-  "Antonio",
-  "Barry",
   "Ben",
   "Benny",
   "Billy",
@@ -243,12 +240,10 @@
   "Miguel",
   "Nick",
   "Nurse",
-  "Patrick",
   "Ricky",
   "Russell",
   "Stan",
   "Steve",
-  "Tim",
   "Trent",
   "Tucker",
   "Victor",
@@ -256,6 +251,7 @@
   "Wendy"
  ],
  "aliases": {
+  "Christian Ortega": "Combo",
   "Juarez Cartel": "The Cartel",
   "Maximino Arciniega": "Max Arciniega",
   "Brandon Mayhew": "Badger",

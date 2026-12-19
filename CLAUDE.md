@@ -302,3 +302,14 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   rewriting a multi-line header field (listAliases) left its old lines. Tried and reverted: folding every list name whose
   short form is a hand answer into that answer (Neil Brady → Brady Tkachuk, Robot Krabs → Mr. Krabs); did it by hand for
   50 verified pairs instead.
+- **2026-12-19 (James away, alias pass 3)**: redirects everywhere. `second.mjs` now stores each second source's wiki redirects
+  to the names it adds (`aliases` in second.json, merged by addSecond/build-data; the list's own aliases win). `wide()` lists
+  (food, esports, hacks, burger chains, gear) take Wikipedia's redirects to their category pages (Perogies → Pierogi, Micky
+  Ds, Wannacry). `cats()`/`both()` in inside.mjs take every redirect to their pages, not only redirects filed in the
+  category. Destiny lists moved onto `cats()` (+ exotic infobox `othernames`). Cocktails + Wikipedia non-alcoholic mixed
+  drinks and IBA cocktails; pizza toppings + Salumi and hot sauces; breads + every national bread category and flatbread
+  dishes; Canadian food + provincial cuisines (retailers/people dropped); D&D planes + para-elemental names; SC units +
+  campaign heroes (with first/last names); K-pop groups + Wikipedia redirects that are spellings of the name (`spelling()`
+  in kpop.mjs: redirects to group pages are mostly songs and members); NHL team abbreviations from the NHL API (NYR, TOR).
+  Checked and left: Fatebringer (Legendary), TFT "Galaxy"/"Fate" short forms and Gjally (no source), Cats/Buds/Oil/B's
+  (not on Wikipedia), Hearthstone hero names on hearthstone-class, Grim Reaper/Death Machine on bo1-killstreak.

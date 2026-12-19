@@ -12,19 +12,21 @@ const unique = (names) => [...new Map(names.map((n) => [key(n), n]).reverse()).v
  * `more`: looser categories where a title that's a normal English word ("Bus", "Garden") is left out.
  */
 const cats = (host, names, { more = [], drop, fix = (n) => n, aliases } = {}) => async () => {
+  const titles = [];
   const pages = async (list) => (await Promise.all(list.map((c) => category(c, host)))).flat().map((p) => p.title)
-    .filter((t) => !/\/(Walkthrough|Alternate Universe)$/.test(t) && !/^(List of|Template)/.test(t)).map(noParen);
+    .filter((t) => !/\/(Walkthrough|Alternate Universe)$/.test(t) && !/^(List of|Template)/.test(t) && titles.push(t)).map(noParen);
   const out = unique([...(await pages(names)), ...(await pages(more)).filter((n) => !isCommonWord(n))].filter((n) => !drop?.test(n)).map(fix));
   if (!out.length) throw new Error(`Empty: ${names}`);
-  const redirects = await wikiAliases(host, [...names, ...more], out, { drop, fix });
+  const redirects = await wikiAliases(host, [...names, ...more], out, { drop, fix, titles });
   return { source: `${host.slice(8)}: ${[...names, ...more].map((c) => `Category:${c}`).join(" + ")} (+ redirects to them as aliases)`, tiers: flat("deep-cut", out), aliases: { ...redirects, ...(aliases && aliases(out)) } };
 };
 /** The wiki's redirects into those categories, as aliases of names we kept: not another name, a translation, or junk. */
-async function wikiAliases(host, cats_, out, { drop, fix = (n) => n } = {}) {
+async function wikiAliases(host, cats_, out, { drop, fix = (n) => n, titles = [] } = {}) {
   const keep = new Map(out.map((n) => [key(n), n]));
   const al = {};
-  for (const c of cats_)
-    for (const [from, to] of await redirectsInto(c, host).catch(() => [])) {
+  // Redirects filed in the category, and every redirect to one of its pages (MIDA → MIDA Multi-Tool).
+  const all = [...(await Promise.all(cats_.map((c) => redirectsInto(c, host).catch(() => [])))).flat(), ...await redirectsOf(titles, host).catch(() => [])];
+  for (const [from, to] of all) {
       const name = keep.get(key(fix(noParen(to)))), short = noParen(from);
       if (!name || keep.has(key(short)) || key(short).length < 2 || /\/|[^\u0000-\u024F’'“”–—…]/.test(short) || drop?.test(short) || /\b(unnamed|unknown|parents?|mother|father|mom|dad|daughter|wife|husband|brother|sister|uncle|aunt|(boy|girl)?friend)\b|['’]s$/i.test(short)) continue; // a description, not a name
       al[short] = name;
@@ -34,9 +36,9 @@ async function wikiAliases(host, cats_, out, { drop, fix = (n) => n } = {}) {
 /** Pages in both categories (exotic weapons that are hand cannons). */
 const both = (host, a, b, { also } = {}) => async () => {
   const inB = new Set((await category(b, host)).map((p) => p.title));
-  const out = [...new Set((await category(a, host)).filter((p) => inB.has(p.title) || also?.test(p.title)).map((p) => p.name))];
+  const pages = (await category(a, host)).filter((p) => inB.has(p.title) || also?.test(p.title)), out = [...new Set(pages.map((p) => p.name))];
   return { source: `${host.slice(8)}: pages in both Category:${a} and Category:${b}${also ? ` (or titled ${also})` : ""} (+ redirects to them as aliases)`,
-    tiers: flat("deep-cut", out), aliases: await wikiAliases(host, [a], out) };
+    tiers: flat("deep-cut", out), aliases: await wikiAliases(host, [a], out, { titles: pages.map((p) => p.title) }) };
 };
 
 // Pre-release Siege roles that were cut before launch. (Striker and Sentry, the Recruit remasters, are real operators.)
@@ -73,11 +75,24 @@ const spells = (label, keep, ...frCats) => async () => {
     tiers: flat("deep-cut", unique([...[...v1, ...v2].filter(keep).map((s) => s.name), ...fr])) };
 };
 /** A race's units in any StarCraft: both multiplayers and the StarCraft II campaigns. */
-const units = (race) => cats(SC, [`StarCraft II ${race} units`, `StarCraft ${race} units`, `StarCraft II ${race} campaign units`],
-  { more: [`StarCraft II ${race} NPC units`], drop: /\b(cocoon|egg)$/i, fix: (n) => n.replace("AH/G-24 ", "").replace("Quantradyne APOD-33 ", "") });
+// + the campaign heroes you control (Zagara, Dehaka, Talandar, Tychus Findlay: "campaign units too"), with their first
+// names and surnames ("Tychus", "Raynor"); rooms, transports and nameless stand-ins left out.
+const units = (race) => async () => {
+  const r = await cats(SC, [`StarCraft II ${race} units`, `StarCraft ${race} units`, `StarCraft II ${race} campaign units`],
+    { more: [`StarCraft II ${race} NPC units`], drop: /\b(cocoon|egg)$/i, fix: (n) => n.replace("AH/G-24 ", "").replace("Quantradyne APOD-33 ", "") })();
+  const h = await cats(SC, [`StarCraft II ${race} heroes`, `StarCraft ${race} heroes`],
+    { drop: /Room$|transport$|^(Gary|Base Commander|Santa Claus|Civilian|Pilot|Mercenary recruiter|Commander|Sergeant|Escort|Escort Leader|Shadow Pirate|Space Pirate|Stone|Martin|Unclean One|Meat Eater|Screamer|Devours Children|Devouring One|Shield of Aiur|Praetor armor|.* Hero)$/i })();
+  const people = h.tiers["deep-cut"].filter((n) => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(n) && !/^(Infested|Kimeran|War|Wise) /.test(n));
+  const names = unique([...r.tiers["deep-cut"], ...h.tiers["deep-cut"]]), taken = new Set(names.map(key)); // a unit's own name is never a hero's alias
+  const aliases = Object.fromEntries(Object.entries({ ...lastNames(people), ...firstNames(people), ...h.aliases }).filter(([a]) => !taken.has(key(a))));
+  return { ...r, source: `${r.source} + ${h.source}`, tiers: flat("deep-cut", names), aliases: { ...aliases, ...r.aliases } };
+};
 /** The first name of everyone with a surname, unless two share it or it's a normal word. */
 const firstNames = (names) => Object.fromEntries(names.filter((n) => !/['’]s\b/.test(n)).map((n) => [n.split(" ")[0], n]).filter(([f, n], _, all) =>
   f !== n && !/^(Lady|Madam)$/.test(f) && !isCommonWord(f) && !names.includes(f) && all.filter(([g]) => g === f).length === 1));
+/** The surname of everyone with one, same rules ("Raynor", "Findlay"). */
+const lastNames = (names) => Object.fromEntries(names.filter((n) => /^[A-Z][a-z]+ [A-Z][a-z]+$/.test(n)).map((n) => [n.split(" ")[1], n]).filter(([f, n], _, all) =>
+  !isCommonWord(f) && !names.includes(f) && all.filter(([g]) => g === f).length === 1));
 const POKE = "https://pokemon.fandom.com";
 
 export { SC, COD, DESTINY, MC, FR, cats, both, wikiAliases, champs, region, items, owRole, unique };

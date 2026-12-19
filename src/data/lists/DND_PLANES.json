@@ -1,7 +1,7 @@
 {
  "name": "DND_PLANES",
  "source": "forgottenrealms.fandom.com: Category:Planes of existence + Category:Inner Planes + Category:Outer Planes (+ redirects to them as aliases)",
- "retrieved": "2026-12-18",
+ "retrieved": "2026-12-19",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3APlanes+of+existence&cmlimit=500&cmnamespace=0",
@@ -9,7 +9,10 @@
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AOuter+Planes&cmlimit=500&cmnamespace=0",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3APlanes+of+existence&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AInner+Planes&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
-  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AOuter+Planes&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AOuter+Planes&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Abyss%7CAcheron%7CArborea%7CArcadia%7CArvandor%7CAstral+Plane%7CBanehold%7CBarrens+of+Doom+and+Despair%7CBeastlands+%28plane%29%7CBrightwater%7CBytopia%7CCarceri%7CMount+Celestia%7CCelestial+Nadir%7CCity+of+the+Star%7CClangor%7CCourt+of+Stars%7CCresting+Spires%7CCynosure+%28plane%29%7CDeep+Caverns%7CDeep+Wilds%7CDemiplane%7CDemiplane+of+Imprisonment%7CDemiplane+of+Nightmares%7CDemonweb+Pits%7CDimensional+plane%7CDismal+Caverns%7CDomains+of+Delight%7CDomains+of+Dread%7CDragon+Eyrie%7CDwarfhome%7CElemental+Plane+of+Air%7CElemental+Plane+of+Earth%7CElemental+Plane+of+Fire%7CElemental+Plane+of+Water%7CElysium%7CEternal+Sun%7CEthereal+plane%7CFar+Realm%7CFated+Depths%7CFeywild%7CFountains+of+Creation%7CFugue+Plane%7CFundamental+plane%7CFury%27s+Heart%7CGates+of+the+Moon%7CGehenna%7CGolden+Hills%7CGrashmog%7CGreat+Conflagration&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Great+Wheel+cosmology%7CGreen+Fields%7CHades%7CHammergrim%7CHeliopolis%7CHoard+%28demiplane%29%7CHouse+of+Knowledge+%28plane%29%7CHouse+of+Nature%7CHouse+of+the+Triad%7CHruggekolohk%7CLimbo%7CLower+World%7CMazes%7CMechanus%7CMindscape%7CNegative+Energy+plane%7CNine+Hells%7CNishrek%7COuter+Planes%7COutlands%7CPandemonium%7CParallel+plane%7CPlane+of+Mirrors%7CPositive+Energy+plane%7CPrime+Material+plane%7CQuasi-Elemental+Plane+of+Ash%7CQuasi-Elemental+Plane+of+Dust%7CQuasi-Elemental+Plane+of+Lightning%7CQuasi-Elemental+Plane+of+Minerals%7CQuasi-Elemental+Plane+of+Radiance%7CQuasi-Elemental+Plane+of+Salt%7CQuasi-Elemental+Plane+of+Steam%7CQuasi-Elemental+Plane+of+Vacuum%7CRoot+Hold%7CShadowfell%7CSild%C3%AByuir%7CSky+Home%7CSpirit+World%7CStardeep%7CStardrive+galaxy%7CSupreme+Throne%7CSwamp+of+Oblivion%7CTheros%7CUndying+Pyre%7CUpper+World%7CWarrior%27s+Rest%7CWorld+Axis+cosmology%7CWorld+Tree+cosmology%7CYsgard%7CZigguraxus&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Elemental+Chaos%7CElemental+Plane+of+Air%7CElemental+Plane+of+Earth%7CElemental+Plane+of+Fire%7CElemental+Plane+of+Water%7CFountains+of+Creation%7CFrostfell+%28plane%29%7CGreat+Conflagration%7CNegative+Energy+plane%7CPositive+Energy+plane%7CQuasi-Elemental+Plane+of+Ash%7CQuasi-Elemental+Plane+of+Dust%7CQuasi-Elemental+Plane+of+Lightning%7CQuasi-Elemental+Plane+of+Minerals%7CQuasi-Elemental+Plane+of+Radiance%7CQuasi-Elemental+Plane+of+Salt%7CQuasi-Elemental+Plane+of+Steam%7CQuasi-Elemental+Plane+of+Vacuum%7CSwamp+of+Oblivion%7CAbyss%7CAcheron%7CArborea%7CArcadia%7CArvandor%7CBeastlands+%28plane%29%7CBlood+Rift%7CBytopia%7CCarceri%7CCity+of+the+Star%7CClangor%7CDeep+Caverns%7CDragon+Eyrie%7CElysium%7CGehenna%7CGrashmog%7CHades%7CHeliopolis%7CHouse+of+Nature%7CHruggekolohk%7CJotunheim%7CLimbo%7CMechanus%7CNine+Hells%7COinos%7COutlands%7CPandemonium%7CYsgard%7CZigguraxus&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -225,6 +228,15 @@
   "Plane of Smoke": "Great Conflagration",
   "Plane of Ash": "Great Conflagration",
   "Plane of Ooze": "Swamp of Oblivion",
-  "Plane of Ice": "Frostfell"
+  "Plane of Ice": "Frostfell",
+  "City of Doors": "Sigil",
+  "City of Secrets": "Sigil",
+  "Time Plane": "Demiplane of Time",
+  "Temporal Energy Plane": "Demiplane of Time",
+  "Plane of Time": "Demiplane of Time",
+  "Temporal Prime": "Demiplane of Time",
+  "Semktet": "Matet",
+  "Plane of dreams": "Region of Dreams",
+  "World of dreams": "Region of Dreams"
  }
 }

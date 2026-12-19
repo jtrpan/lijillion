@@ -1,11 +1,13 @@
 {
  "name": "BRAWLHALLA_LEGENDS",
  "source": "brawlhalla.wiki.gg: Category:Legends (+ redirects to them as aliases)",
- "retrieved": "2026-12-18",
+ "retrieved": "2026-12-19",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://brawlhalla.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ALegends&cmlimit=500&cmnamespace=0",
-  "https://brawlhalla.wiki.gg/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ALegends&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://brawlhalla.wiki.gg/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ALegends&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://brawlhalla.wiki.gg/api.php?format=json&formatversion=2&action=query&titles=Ada%7CArcadia%7CArtemis%7CAsuri%7CAurus%7CAzoth%7CBarraza%7CBrynn%7CB%C3%B6dvar%7CCaspian%7CCassidy%7CCross%7CDiana%7CDusk%7CEmber%7CEzio%7CFait%7CGnash%7CHattori%7CImugi%7CIsaiah%7CJaeyun%7CJhala%7CJiro%7CKaya%7CKing+Zuva%7CKoji%7CKor%7CLady+Vera%7CLin+Fei%7CLoki%7CLord+Vraxx%7CLucien%7CMagyar%7CMako%7CMirage%7CMordex%7CMorgwyn%7CMunin%7CNix%7COnyx%7COrion%7CPetra%7CPriya%7CQinghua+%26+Baobao%7CQueen+Nai%7CRagnir%7CRansom%7CRayman%7CRed+Raptor&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://brawlhalla.wiki.gg/api.php?format=json&formatversion=2&action=query&titles=Reno%7CRupture%7CScarlet%7CSentinel%7CSeven%7CSidra%7CSir+Roland%7CTeros%7CTezca%7CThatch%7CThea%7CThor%7CUlgrim%7CVal%7CVector%7CVivi%7CVolkov%7CWu+Shang%7CXull%7CYumiko%7CZariel&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "shortForms": "nicknames",
  "tiers": {

@@ -974,7 +974,29 @@
    "Wide Slash"
   ]
  },
- "aliases": {},
+ "aliases": {
+  "Dark Attack": "Shadow Blitz",
+  "Dark Thunder": "Shadow Bolt",
+  "Dark Freeze": "Shadow Chill",
+  "Dark Fire": "Shadow Fire",
+  "Dark Break": "Shadow Break",
+  "Dark Down": "Shadow Down",
+  "Dark End": "Shadow End",
+  "Dark Half": "Shadow Half",
+  "Dark Hold": "Shadow Hold",
+  "Dark Mist": "Shadow Mist",
+  "Dark Panic": "Shadow Panic",
+  "Dark Rave": "Shadow Rave",
+  "Z-moves": "Z-Move",
+  "1000まんボルト": "10,000,000 Volt Thunderbolt",
+  "10 Million Volt Thunderbolt": "10,000,000 Volt Thunderbolt",
+  "Dark Remove": "Shadow Shed",
+  "Dark Weather": "Shadow Sky",
+  "Dark Storm": "Shadow Storm",
+  "Dark Wave": "Shadow Wave",
+  "Horizontal Cut": "Wide Slash",
+  "Horizontial Cut": "Wide Slash"
+ },
  "exact": [
   "Status"
  ]

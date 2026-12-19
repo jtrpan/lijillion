@@ -1,6 +1,7 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
 import { LABEL, byGames, redirectsOf, wikiRedirects, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
+import { cats, DESTINY } from "./inside.mjs";
 
 /** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
  * type, so the common-word guard is off; an earlier name (and its nickname) counts as today's team. */
@@ -406,8 +407,10 @@ export default {
   // Today's teams only: old NHL names (Whalers, Nordiques, Coyotes) are their own prompt, and nhl-team's golden set
   // rejects them. MLB keeps every earlier name of a franchise as today's team (Expos → Nationals, Indians → Guardians).
   async NHL_TEAMS() {
-    const names = (await get("https://api-web.nhle.com/v1/standings/now")).standings.map((t) => t.teamName.default);
-    return teams("NHL API (api-web.nhle.com/v1/standings/now): the 32 current teams", names);
+    const st = (await get("https://api-web.nhle.com/v1/standings/now")).standings, names = st.map((t) => t.teamName.default);
+    const r = teams("NHL API (api-web.nhle.com/v1/standings/now): the 32 current teams + their NHL abbreviations (NYR, TBL)", names);
+    for (const t of st) r.aliases[t.teamAbbrev.default] = t.teamName.default; // "Car", "Sea" are words, but no other team is
+    return r;
   },
   async MLB_TEAMS() {
     const cur = (await get("https://statsapi.mlb.com/api/v1/teams?sportId=1")).teams;
@@ -593,17 +596,10 @@ export default {
     const fr = await castOf(["https://forgottenrealms.fandom.com", ["Creatures"], { depth: 1 }])();
     return [`D&D 5e SRD via open5e.com + ${fr.source}`, flat("deep-cut", [...d.results.map((m) => m.name), ...fr.entries.map((e) => e.name)])];
   },
-  async DESTINY_RAIDS() {
-    const raids = await category("Raids", "https://www.destinypedia.com");
-    const lairs = await category("Raid Lairs", "https://www.destinypedia.com");
-    const names = [...new Set([...raids, ...lairs].map((x) => x.name.replace(/^Leviathan, /, "")))];
-    return { source: "Destinypedia Categories:Raids + Raid Lairs (Destiny 1 and Destiny 2; raid-lair titles shortened to the playable encounter name)", tiers: flat("deep-cut", names) };
-  },
-  async DESTINY_SUBCLASSES() {
-    const entries = await category("Subclasses", "https://www.destinypedia.com");
-    const names = entries.map((x) => x.name).filter((n) => n !== "Subclass");
-    return { source: "Destinypedia Category:Subclasses (all named Destiny 1 and Destiny 2 subclasses, including the three Prismatic class variants)", tiers: flat("deep-cut", names) };
-  },
+  // Destinypedia's redirects are aliases on every Destiny list (MIDA → MIDA Multi-Tool, VoG → Vault of Glass).
+  // Raid-lair titles are shortened to the playable encounter name.
+  DESTINY_RAIDS: cats(DESTINY, ["Raids", "Raid Lairs"], { fix: (n) => n.replace(/^Leviathan, /, "") }),
+  DESTINY_SUBCLASSES: cats(DESTINY, ["Subclasses"], { drop: /^Subclass$/ }),
   async DESTINY_RAID_BOSSES() {
     const names = [];
     for (const [page, groups] of [["Template:Bosses/D1", [4]], ["Template:Bosses/D2", [4, 5]]]) {
@@ -622,13 +618,19 @@ export default {
     }
     return { source: "Destinypedia Templates:Bosses/D1 and Bosses/D2, Raid and Raid Lair groups (all listed raid encounters)", tiers: flat("deep-cut", [...new Set(names)]) };
   },
-  async DESTINY_DUNGEONS() {
-    const dungeons = await category("Dungeons", "https://www.destinypedia.com");
-    return { source: "Destinypedia Category:Dungeons (complete Destiny 2 dungeon list)", tiers: flat("deep-cut", dungeons.map((x) => x.name)) };
-  },
+  DESTINY_DUNGEONS: cats(DESTINY, ["Dungeons"]),
   async DESTINY_EXOTICS() {
-    const w = await category("Exotic weapons", "https://www.destinypedia.com");
-    return ["Destinypedia Category:Exotic weapons", flat("rare", w.map((x) => x.name).filter((n) => !/\(\(|Adept|Timelost|Harrowed/.test(n)))];
+    const r = await cats(DESTINY, ["Exotic weapons"], { drop: /\(\(|Adept|Timelost|Harrowed/ })();
+    // + each infobox's othernames (Red Death: "Red Death Reformed", its Final Shape return)
+    const names = r.tiers["deep-cut"], have = new Set([...names, ...Object.keys(r.aliases)].map(key));
+    for (const n of names) {
+      const o = (await wikitext(n, DESTINY).catch(() => "")).match(/^\|\s*othernames\s*=(.*)$/m)?.[1] ?? "";
+      for (const x of o.split(/<br\s*\/?>|,|;/)) {
+        const a = clean(x).replace(/\{\{[^}]*\}\}/g, "").replace(/'{2,}/g, "").trim();
+        if (a.length > 2 && !have.has(key(a)) && !/[{}[\]=|]/.test(a)) { r.aliases[a] = n; have.add(key(a)); }
+      }
+    }
+    return { ...r, source: `${r.source} + infobox othernames`, tiers: flat("rare", names) };
   },
   async HEARTHSTONE_SETS() {
     const e = await category("Expansions", "https://hearthstone.wiki.gg");

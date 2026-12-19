@@ -1,10 +1,29 @@
 {
  "name": "DESTINY_EXOTICS",
- "source": "Destinypedia Category:Exotic weapons",
- "retrieved": "2026-12-13",
+ "source": "www.destinypedia.com: Category:Exotic weapons (+ redirects to them as aliases) + infobox othernames",
+ "retrieved": "2026-12-19",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+weapons&cmlimit=500&cmnamespace=0"
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+weapons&cmlimit=500&cmnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AExotic+weapons&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&titles=%28%28CHAOS+DOGMA%7E%29%29%7C%28%28GENESIS+CHAIN%7E%29%29%7C%28%28STEEL+MEDULLA%7E%29%29%7CAbbadon%7CAbyss+Defiant+%28Adept%29%7CAce+of+Spades%7CAger%27s+Scepter%7CAlethonym%7CAnarchy%7CArbalest%7CBad+Juju%7CBarrow-Dyad%7CBastion+%28weapon%29%7CBlack+Spindle%7CBlack+Talon%7CBolt-Caster%7CBoolean+Gemini%7CBorealis%7CBuried+Bloodline%7CCentrifuse%7CCerberus%2B1%7CChoir+of+One%7CCloudstrike%7CColdheart%7CCollective+Obligation%7CConditional+Finality%7CCrimson%7CCryosthesia+77K%7CCull%27s+Shadow%7CD.A.R.C.I.%7CDark-Drinker%7CDead+Man%27s+Tale%7CDead+Messenger%7CDeathbringer%7CDelicate+Tomb%7CDeterministic+Chaos%7CDevil%27s+Ruin%7CDivinity%7CDragon%27s+Breath%7CDreg%27s+Promise%7CDuality+%28Exotic%29%7CEdge+of+Action%7CEdge+of+Concurrence%7CEdge+of+Intent%7CErgo+Sum%7CEriana%27s+Vow%7CEuphony%7CEx+Diris%7CEyes+of+Tomorrow%7CFabian+Strategy&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&titles=Fafnir%7CFang+of+Ir+Y%C3%BBt+%28Adept%29%7CFighting+Lion%7CFinal+Warning%7CFinality%27s+Auger%7CForerunner%7CGjallarhorn%7CGrand+Overture%7CGraviton+Lance%7CGraviton+Spike%7CHard+Light%7CHawkmoon%7CHeartshadow%7CHeir+Apparent%7CHeirloom%7CHereafter%7CHierarchy+of+Needs%7CIce+Breaker%7CInvective%7CIzanagi%27s+Burden%7CJ%C3%B6tunn%7CKhvostov+7G-0X%7CLe+Monarque%7CLegend+of+Acrius%7CLeviathan%27s+Breath%7CLodestar%7CLord+of+Wolves%7CLorentz+Driver%7CLumina%7CMalfeasance%7CMerciless%7CMicrocosm%7CMIDA+Multi-Tool%7CMonte+Carlo%7CNecrochasm%7CNemesis+Star%7CNew+Malpais%7CNo+Land+Beyond%7CNo+Time+To+Explain%7CNova+Mortis%7COne+Thousand+Voices%7COsteo+Striga%7COutbreak+Prime%7COversoul+Edict+%28Adept%29%7CParasite%7CPatience+and+Time%7CPlan+C%7CPocket+Infinity%7CPolaris+Lance%7CPraxic+Blade&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&titles=Prometheus+Lens%7CQueenbreakers%27+Bow%7CQuicksilver+Storm%7CRat+King%7CRaze-Lighter%7CRed+Death%7CRevision+Zero%7CRiskrunner%7CRuinous+Effigy%7CSalvation%27s+Grip%7CService+of+Luzaku%7CSkyburner%27s+Oath%7CSlayer%27s+Fang%7CSleeper+Simulant%7CStill+Hunt%7CSturm%7CSunshot%7CSuper+Good+Advice%7CSUROS+Regime%7CSweet+Business%7CSymmetry+%28weapon%29%7CTarrabah%7CTelesto%7CTessellation%7CThe+Chaperone%7CThe+Colony%7CThe+First+Curse%7CThe+Fourth+Horseman%7CThe+Huckleberry%7CThe+Jade+Rabbit%7CThe+Lament%7CThe+Last+Word%7CThe+Manticore%7CThe+Navigator%7CThe+Prospector%7CThe+Wardcliff+Coil%7CThe+Young+Wolf%27s+Howl%7CThird+Iteration%7CThorn%7CThunderlord%7CTicuu%27s+Divination%7CTlaloc%7CTommy%27s+Matchbook%7CTouch+of+Malice%7CTractor+Cannon%7CTraveler%27s+Chosen+%28Exotic%29%7CTrinity+Ghoul%7CTruth%7CTurncoat%7CTwo-Tailed+Fox&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&titles=Universal+Remote%7CVerglas+Curve%7CVex+Mythoclast%7CVexcalibur%7CVigilance+Wing%7CWavesplitter%7CWhirling+Ovation%7CWhisper+of+the+Worm%7CWicked+Implement%7CWinterbite%7CWish-Ender%7CWish-Keeper%7CWitherhoard%7CWolfsbane%7CWorldline+Zero%7CXenophage%7CZen+Meteor%7CZhalo+Supercell&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Abbadon",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Abyss+Defiant",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Ace+of+Spades",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Ager%27s+Scepter",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Alethonym",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Anarchy",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Arbalest",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Bad+Juju",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Barrow-Dyad",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Bastion",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Black+Spindle",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Black+Talon",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Bolt-Caster",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Boolean+Gemini"
  ],
  "tiers": {
   "rare": [],
@@ -176,5 +195,20 @@
    "Zhalo Supercell"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Shut Up and Get Behind Me": "Patience and Time",
+  "Last Word": "The Last Word",
+  "Nechrochasm": "Necrochasm",
+  "New Land Beyond": "No Land Beyond",
+  "The 4th Horseman": "The Fourth Horseman",
+  "The Queenbreaker": "Queenbreakers' Bow",
+  "Jade Rabbit": "The Jade Rabbit",
+  "Sleeper Stimulant": "Sleeper Simulant",
+  "Ukonvasara": "Zhalo Supercell",
+  "Young Wolf's Howl": "The Young Wolf's Howl",
+  "Outbreak Perfected": "Outbreak Prime",
+  "Atmospheric Spectrometer #003a": "Final Warning",
+  "X-032782": "Ice Breaker",
+  "Red Death Reformed": "Red Death"
+ }
 }
