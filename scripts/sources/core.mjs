@@ -36,25 +36,22 @@ async function nhl(filter, kinds = ["skater", "goalie"], report = "summary") { /
 /** League-wide lists, best known first: Wikidata sitelinks (via the NHL.com player ID, P3522) × log(games). Games alone
  *  made Glen Wesley a Wrister and Bobby Orr, Mike Bossy and Auston Matthews Bar Down; sitelinks alone favour Europeans
  *  with a few NHL games (many-language Wikipedias). */
-/** Wikipedia's List of ice hockey nicknames: nickname → player ("Jumbo Joe", "The Russian Rocket", "Johnny Hockey").
- *  A nickname two players share is dropped. Added to the aliases of every NHL player list it names a player on. */
+/** Wikipedia's List of ice hockey nicknames: [nickname, player] pairs ("Jumbo Joe", "The Russian Rocket", "Johnny Hockey").
+ *  A nickname counts on a list where exactly one player has it (onlyOne): "Razor" is Raycroft among goalies. */
 let NICKS;
 async function hockeyNicks(names, aliases) {
   if (!NICKS) {
-    const w = await wikitext("List of ice hockey nicknames", WP), seen = new Map();
-    for (const row of w.split(/\n\|-/)) {
+    NICKS = [];
+    for (const row of (await wikitext("List of ice hockey nicknames", WP)).split(/\n\|-/)) {
       const m = row.match(/^\s*\|'*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]'*\s*\n\|[^\n]*\n\|([^\n]*)/);
       if (!m) continue;
-      const who = (m[2] ?? m[1]).replace(/\s*\(.*\)$/, "");
+      const whos = new Set([m[1], m[2] ?? m[1]].map((w) => w.replace(/\s*\(.*\)$/, ""))); // [[Gump Worsley|Lorne Worsley]]
       for (const n of m[3].replace(/<ref[\s\S]*$|\[\[(?:[^|\]]*\|)?([^\]]*)\]\]|''+/g, "$1").split(/,|;|\bor\b/).map((x) => x.replace(/^["“]|["”]$/g, "").trim()))
-        if (n.length > 1 && n.length < 30) { const k = key(n), prev = seen.get(k); seen.set(k, prev === undefined ? [n, who] : prev?.[1] === who ? prev : null); }
+        // "The Swedish Bobby Orr" names someone else ("Bobby Orr" would score Karlsson)
+        if (n.length > 1 && n.length < 30 && !/^(The )?[A-Z][a-z]+(ian|ish|ese|an|ch|ic) [A-Z][a-z]+ [A-Z][a-z'-]+$/.test(n)) for (const w of whos) NICKS.push([n, w]);
     }
-    // "The Swedish Bobby Orr" names someone else ("Bobby Orr" would score Karlsson): no "the <nationality> <First Last>".
-    NICKS = [...seen.values()].filter((v) => v && !/^(The )?[A-Z][a-z]+(ian|ish|ese|an|ch|ic) [A-Z][a-z]+ [A-Z][a-z'-]+$/.test(v[0]));
   }
-  const have = new Map(names.map((n) => [key(n), n]));
-  for (const [nick, who] of NICKS) if (have.has(key(who)) && !have.has(key(nick)) && !Object.hasOwn(aliases, nick)) aliases[nick] = have.get(key(who));
-  return aliases;
+  return onlyOne(NICKS, names, aliases);
 }
 
 async function byFame(all) {
