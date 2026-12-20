@@ -1,5 +1,5 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
-import { LABEL, byGames, redirectsOf, wikiRedirects, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
+import { LABEL, byGames, onlyOne, wikiNicks, redirectsOf, wikiRedirects, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
 import { spellTable } from "./families.mjs";
 import { cats, DESTINY } from "./inside.mjs";
@@ -54,32 +54,6 @@ async function hockeyNicks(names, aliases) {
   }
   const have = new Map(names.map((n) => [key(n), n]));
   for (const [nick, who] of NICKS) if (have.has(key(who)) && !have.has(key(nick)) && !Object.hasOwn(aliases, nick)) aliases[nick] = have.get(key(who));
-  return aliases;
-}
-
-/** Wikipedia's List of baseball nicknames: [nickname, player] pairs, from `* [[Player]]: "'''Nick'''"` lines, table rows
- *  (| [[Player]] || years || "Nick"), and rows listing everyone with one nickname ([[Doc (nickname)|Doc]] ... [[Roy Halladay]]). */
-async function baseballNicks() {
-  const w = await wikitext("List of baseball nicknames", WP), out = [];
-  for (const line of w.split("\n")) {
-    const bare = line.replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, "");
-    const links = [...bare.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)].map((m) => [m[1], (m[2] ?? m[1]).replace(/\s*\(.*\)$/, "")]);
-    const quoted = [...bare.matchAll(/"(?:''')?([^"]+?)(?:''')?"/g)].map((m) => m[1].replace(/'''/g, "").trim()).filter((q) => q.length > 1 && q.length < 30);
-    if (quoted.length && links.length) for (const q of quoted) out.push([q, links[0][1]]);
-    else if (links[0]?.[0].includes("(nickname)")) for (const [, who] of links.slice(1)) out.push([links[0][1], who]);
-  }
-  return out;
-}
-/** Nicknames exactly one player on this list has. */
-function onlyOne(pairs, names, aliases) {
-  const have = new Map(names.map((n) => [key(n), n])), by = new Map();
-  for (const [nick, who] of pairs) if (have.has(key(who))) by.set(nick, new Set([...(by.get(nick) ?? []), have.get(key(who))]));
-  for (const [nick, s] of by) {
-    const [who] = s;
-    if (s.size === 1 && !have.has(key(nick)) && !Object.hasOwn(aliases, nick)) aliases[nick] = who;
-    const full = `${nick} ${surname(who)[0]}`; // "Robbie Alomar"
-    if (/^[A-Z][a-z]+$/.test(nick) && s.size === 1 && !have.has(key(full))) aliases[full] ??= who;
-  }
   return aliases;
 }
 
@@ -258,7 +232,7 @@ export default {
       }
     const all = [...gp].map(([name, g]) => ({ name, gp: g })).sort((a, b) => b.gp - a.gp);
     const r = byGames(all, 500, 100);
-    onlyOne(await baseballNicks(), all.map((p) => p.name), r.aliases); // "Doc" = Halladay, "Joey Bats"
+    onlyOne(await wikiNicks("List of baseball nicknames"), all.map((p) => p.name), r.aliases); // "Doc" = Halladay, "Joey Bats"
     return [`MLB Stats API: all ${all.length} Blue Jays, by games played for Toronto + Wikipedia's List of baseball nicknames`, r];
   },
 

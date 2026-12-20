@@ -1,5 +1,5 @@
 // General-knowledge and sports lists from Wikidata. Familiarity = sitelinks (how many language Wikipedias cover it).
-import { byGames, byQuantile, category, get, isCommonWord, key, noParen, surname, wikidata, wikiRedirects, wikitext } from "../lib.mjs";
+import { byGames, byQuantile, onlyOne, wikiNicks, category, get, isCommonWord, key, noParen, surname, wikidata, wikiRedirects, wikitext } from "../lib.mjs";
 const WP = "https://en.wikipedia.org/w";
 import { castOf } from "./wikis.mjs";
 
@@ -187,7 +187,9 @@ export default {
       const [, first, last] = l.match(/\{\{sortname\|([^|}]+)\|([^|}]+)/);
       return { name: `${first} ${last}`.trim(), gp: Number(l.replace(/\{\{sortname[^}]*\}\}/, "").split("||")[5].replace(/[^\d]/g, "")) }; // "{{sortname|Ron|Harper Jr.||Harper, Ron Jr.}}" has its own ||
     }).sort((a, b) => b.gp - a.gp);
-    return [`Wikipedia: List of Toronto Raptors players (all ${all.length}, by games played for Toronto: 300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+    const r = byGames(all, 300, 82);
+    onlyOne(await wikiNicks("List of nicknames in basketball"), all.map((p) => p.name), r.aliases); // "Spicy P", "OG", "Vinsanity"
+    return [`Wikipedia: List of Toronto Raptors players (all ${all.length}, by games played for Toronto: 300+ = Wrister, a season+ = Snipe) + Wikipedia's List of nicknames in basketball`, r];
   },
   // Wikidata lacks the NFL team claims of most QBs since ~2020 (Herbert, Stroud, Caleb Williams): nflverse has them.
   NFL_QUARTERBACKS: wd("NFL quarterbacks (position Q622747, played for an NFL team)",
