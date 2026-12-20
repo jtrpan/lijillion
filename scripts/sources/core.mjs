@@ -301,7 +301,12 @@ export default {
     const have = new Set(heroes.map(key)), aliases = {};
     for (const [from, to] of await redirectsOf(heroes, "https://overwatch.fandom.com"))
       if (!have.has(key(from)) && !/\/|skin|sniper|unnamed|fan the hammer|bonebreaker|space ranger/i.test(from)) aliases[from] = to;
-    return ["Overwatch Wiki (overwatch.fandom.com): Category:Heroes, and the redirects into them", { ...flat("deep-cut", heroes), aliases }];
+    // Infobox real names the redirects miss (Elizabeth Caledonia Ashe, Juno Teo Minh, Findlay Docherty)
+    for (const h of heroes) {
+      const real = (await wikitext(h, "https://overwatch.fandom.com")).match(/\|\s*realname\s*=\s*([^\n<(|]+)/)?.[1]?.replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").trim();
+      if (real && real.length > 2 && !/unknown|classified|none/i.test(real) && !have.has(key(real))) aliases[real] ??= h;
+    }
+    return ["Overwatch Wiki (overwatch.fandom.com): Category:Heroes, the redirects into them, infobox real names", { ...flat("deep-cut", heroes), aliases }];
   },
   async OVERWATCH_ULTIMATES() {
     const heroes = (await category("Heroes", "https://overwatch.fandom.com")).map((h) => h.title).filter((t) => t !== "Heroes");
