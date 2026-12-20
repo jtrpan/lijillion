@@ -322,3 +322,11 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   List of ice hockey nicknames on every NHL player list, `shortForms: "surnames"` (everyday-word surname = Wrister, no stems).
   **NHL stats API changed**: needs `seasonId<=… and seasonId>=…`, clauses in alphabetical order, no stat thresholds and no
   bios birthCity filter (both done client-side now).
+  Later: Jays/Raptors on byGames + `wikiNicks()`/`onlyOne()` in lib.mjs (Wikipedia baseball/basketball nickname lists; a
+  nickname counts where one player on the list has it); hockey nicknames the same way. League: champion full names from the
+  League wiki's Module:ChampionData into riot.mjs NICKS (James: "nobody types full names", kept since harmless; Vander now
+  counts as Warwick). Overwatch: infobox realname aliases. Pokémon: Nidoran/Bulba redirects. **Packs** (James): Games,
+  Sports, K-pop, Music, D&D, TV & movies, Streamers, Friend group (campaign prompts live here), Everything else (food too).
+  Music and Streamers have 2 prompts each: asked James whether to fold them back or add prompts (no answer yet).
+  **Next**: D&D classes/conditions/damage types, Destiny, then other prompts; remaining Steam games (Avorion, TW:WH2,
+  Monster Hunter, Borderlands, XCOM 2); paused MLB/NBA/NFL batch (untracked us-sports.mjs, don't stage).
