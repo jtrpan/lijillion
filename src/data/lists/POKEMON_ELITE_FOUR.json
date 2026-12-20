@@ -43,8 +43,14 @@
    "Sidney",
    "Siebold",
    "Wikstrom",
-   "Will"
+   "Will",
+   "Koga",
+   "Mr. Moore"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Mura": "Mr. Moore",
+  "Kyo": "Koga",
+  "Kyou": "Koga"
+ }
 }
