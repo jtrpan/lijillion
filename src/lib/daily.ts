@@ -74,18 +74,18 @@ function takeDive(pool: Prompt[], first?: Prompt): Prompt[] {
 
 /** Category packs Matt can switch off for Practice and the Shootout (the daily game is always the full mix). */
 export const PACKS: [string, string[]][] = [
-  ["🟡 Pokémon", ["Pokémon"]],
-  ["⚔️ League", ["League of Legends", "LoL Esports", "TFT", "Riot", "Caedrel"]],
-  ["🃏 Hearthstone", ["Battlegrounds", "Hearthstone", "Blizzard"]],
-  ["🎮 Other games", ["Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart", "PlateUp!", "Avorion", "Civilization V", "Marvel Snap", "Bloons TD 6", "Risk of Rain 2", "Slay the Spire", "Baldur's Gate 3", "Humankind", "Helldivers 2", "Brawlhalla"]],
-  ["🏒 Hockey", ["NHL", "Senators"]],
-  ["🏀 Other sports", ["NBA", "Blue Jays", "NFL", "MLB", "F1", "Swimming", "Sports", "Golf"]],
-  ["🎤 K-pop & music", ["K-pop", "BABYMONSTER", "aespa", "Music"]],
+  ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Riot", "Caedrel", "Battlegrounds", "Hearthstone", "Blizzard",
+    "Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock",
+    "Halo Reach", "Mario Kart", "PlateUp!", "Avorion", "Civilization V", "Marvel Snap", "Bloons TD 6", "Risk of Rain 2", "Slay the Spire",
+    "Baldur's Gate 3", "Humankind", "Helldivers 2", "Brawlhalla"]],
+  ["🏒 Sports", ["NHL", "Senators", "NBA", "Blue Jays", "NFL", "MLB", "F1", "Swimming", "Sports", "Golf"]],
+  ["🎤 K-pop", ["K-pop", "BABYMONSTER", "aespa"]],
+  ["🎵 Music", ["Music"]],
   ["🐉 D&D", ["D&D"]],
-  ["📺 TV & streamers", ["TV", "Movies", "Streamers", "Superheroes"]],
-  ["🍜 Food", ["Food", "Cooking", "Asian Food"]],
+  ["📺 TV & movies", ["TV", "Movies", "Superheroes"]],
+  ["🎥 Streamers", ["Streamers"]],
   ["👥 Friend group", ["Friend Group", "Our Campaign"]],
-];
+]; // anything else, food included, is "Everything else"
 export const OTHER_PACK = "🎲 Everything else";
 export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.category))?.[0] ?? OTHER_PACK;
 const PACK_STORE = "mattillion:off-packs";
