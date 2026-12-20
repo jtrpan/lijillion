@@ -597,7 +597,21 @@ export default {
   async DND_MONSTERS() {
     const d = await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500");
     const fr = await castOf(["https://forgottenrealms.fandom.com", ["Creatures"], { depth: 1 }])();
-    return [`D&D 5e SRD via open5e.com + ${fr.source}`, flat("deep-cut", [...d.results.map((m) => m.name), ...fr.entries.map((e) => e.name)])];
+    // Wikipedia's per-edition monster lists ({{D&D creature list}} Name + Variants): Juiblex, Graz'zt, Kobold Dragonshield.
+    const wp = [];
+    const tidy = (s) => s.replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>|\{\{[^}]*\}\}|''+/g, "").replace(/\s*\([^)]*\)/g, "").trim();
+    const flip = (n) => n.includes(", ") ? n.split(", ").reverse().join(" ") : n; // "Unicorn, Black" → "Black Unicorn"
+    for (const p of ["List of Dungeons & Dragons monsters (1974–76)", "List of Dungeons & Dragons monsters (1977–94)", "List of Advanced Dungeons & Dragons 1st edition monsters",
+      "List of Dungeons & Dragons 3rd edition monsters", "List of Dungeons & Dragons 3.5 edition monsters", "List of Dungeons & Dragons 4th edition monsters", "List of Dungeons & Dragons 5th edition monsters"]) {
+      const w = await wikitext(p, "https://en.wikipedia.org/w");
+      for (const m of w.matchAll(/\|Name=([^\n]*)(?:\n\|PageNumber=[^\n]*)?(?:\n\|OtherAppearances=[^\n]*)?(?:\n\|Variants=([^\n]*))?/g)) {
+        const name = tidy(m[1]), vars = (m[2] ?? "").split(/,|;/).map(tidy);
+        if (name && !/[()–]|^(the|a|an) /i.test(name)) wp.push(flip(name));
+        for (const v of vars) if (v.length > 2 && v.length < 40 && /^[A-Z]/.test(v) && !isCommonWord(v) && !/[()–]|^(Described|See|Various|None)\b/.test(v)) wp.push(v);
+      }
+    }
+    if (wp.length < 3000) throw new Error("Wikipedia D&D monster lists changed");
+    return [`D&D 5e SRD via open5e.com + ${fr.source} + Wikipedia's List of D&D monsters pages (1974-76, 1977-94, AD&D 1e, 3e, 3.5e, 4e, 5e)`, flat("deep-cut", [...d.results.map((m) => m.name), ...fr.entries.map((e) => e.name), ...wp])];
   },
   // Destinypedia's redirects are aliases on every Destiny list (MIDA → MIDA Multi-Tool, VoG → Vault of Glass).
   // Raid-lair titles are shortened to the playable encounter name.
