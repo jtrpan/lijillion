@@ -20,12 +20,14 @@ const trophy = (id, label, { team = false } = {}) => async () => {
 
 const STATS = "https://api.nhle.com/stats/rest/en";
 const COMMON_COLOURS = new Set(["red", "blue", "black", "white", "green", "brown", "gold", "cardinal"]);
+// Since Dec 2026 the stats API wants a season range and its clauses in alphabetical order ("CANONICAL_ORDER").
+const canonical = (f) => [...f.split(" and "), "seasonId<=20262027", "seasonId>=19171918"].sort().join(" and ");
 /** Every row of an NHL stats report (all pages), sorted by `stat` desc, while keep(row) holds. */
 async function stats(kind, { aggregate = true, stat, filter = "gameTypeId=2", keep }) {
   const out = [];
   for (let start = 0; ; start += 100) {
     const sort = encodeURIComponent(JSON.stringify([{ property: stat, direction: "DESC" }, { property: "playerId", direction: "ASC" }]));
-    const d = (await get(`${STATS}/${kind}/summary?isAggregate=${aggregate}&isGame=false&start=${start}&limit=100&sort=${sort}&cayenneExp=${encodeURIComponent(filter)}`)).data;
+    const d = (await get(`${STATS}/${kind}/summary?isAggregate=${aggregate}&isGame=false&start=${start}&limit=100&sort=${sort}&cayenneExp=${encodeURIComponent(canonical(filter))}`)).data;
     const ok = d.filter(keep);
     out.push(...ok);
     if (d.length < 100 || ok.length < d.length) return out;
@@ -37,7 +39,7 @@ const career = (stat, min, label) => async () => {
     method: `Every player with ${label}, most first.`, tiers: { schooler: rows.map((r) => r.skaterFullName) } };
 };
 const seasons = (stat, min, label, filter = "") => async () => {
-  const rows = await stats("skater", { aggregate: false, stat, filter: `gameTypeId=2 and ${stat}>=${min}${filter}`, keep: () => true });
+  const rows = await stats("skater", { aggregate: false, stat, filter: `gameTypeId=2${filter}`, keep: (r) => r[stat] >= min }); // most first: stops below min
   const names = rank(rows.map((r) => ({ name: r.skaterFullName, year: Math.floor(r.seasonId / 10000) })));
   return { source: `NHL stats API (api.nhle.com skater summary by season): ${rows.length} ${label} seasons by ${names.length} players`,
     method: `Every player with a ${label} season, most such seasons first.`, tiers: { schooler: names } };

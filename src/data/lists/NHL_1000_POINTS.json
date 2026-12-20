@@ -1,11 +1,11 @@
 {
  "name": "NHL_1000_POINTS",
  "source": "NHL stats API (api.nhle.com skater summary, career regular season): all 104 players with 1,000+ career points",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-20",
  "method": "Every player with 1,000+ career points, most first. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
-  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=gameTypeId%3D2",
-  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=100&limit=100&sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=gameTypeId%3D2"
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=gameTypeId%3D2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=true&isGame=false&start=100&limit=100&sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=gameTypeId%3D2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918"
  ],
  "tiers": {
   "schooler": [
@@ -52,8 +52,8 @@
    "Gilbert Perreault",
    "Anze Kopitar",
    "Jarome Iginla",
-   "Steven Stamkos",
    "Connor McDavid",
+   "Steven Stamkos",
    "Alex Delvecchio",
    "Al MacInnis",
    "Jean Ratelle",
@@ -66,16 +66,16 @@
    "Bobby Clarke",
    "Bernie Nicholls",
    "Vincent Damphousse",
-   "Dino Ciccarelli",
    "John Tavares",
+   "Dino Ciccarelli",
    "Patrick Marleau",
-   "Rod Brind'Amour",
    "Claude Giroux",
+   "Rod Brind'Amour",
    "Sergei Fedorov",
    "Nathan MacKinnon",
    "Bobby Hull",
-   "Daniel Alfredsson",
    "Nikita Kucherov",
+   "Daniel Alfredsson",
    "Michel Goulet",
    "Nicklas Lidstrom",
    "Marian Hossa",
@@ -115,8 +115,8 @@
    "Pat LaFontaine",
    "Steve Larmer",
    "Lanny McDonald",
-   "Brian Propp",
-   "Jamie Benn"
+   "Jamie Benn",
+   "Brian Propp"
   ]
  },
  "aliases": {}
