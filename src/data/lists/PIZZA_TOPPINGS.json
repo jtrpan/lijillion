@@ -1,7 +1,7 @@
 {
  "name": "PIZZA_TOPPINGS",
  "source": "en.wikipedia.org/w: Category:Cuts of beef + Category:Cuts of pork + Category:Smoked meat + Category:Edible fungi + Category:Leaf vegetables + Category:Condiments + Category:Salumi + Category:Hot sauces + List of vegetables + List of culinary fruits + List of sausages + List of sauces + List of types of seafood + our cheese and herb lists",
- "retrieved": "2026-12-19",
+ "retrieved": "2026-12-20",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACuts+of+beef&cmlimit=500&cmnamespace=0",
@@ -6321,6 +6321,7 @@
   "Mustard green": "Brassica juncea",
   "Japanese mustard": "Brassica juncea",
   "Japanese giant red mustard": "Brassica juncea",
+  "Korean green mustard": "Brassica juncea",
   "Celosia plumosa": "Celosia argentea",
   "Celosia caracas": "Celosia argentea",
   "Plumed cockscomb": "Celosia argentea",
@@ -8054,6 +8055,7 @@
   "Yautía": "Xanthosoma",
   "Quequisque": "Xanthosoma",
   "Cyrtospadix": "Xanthosoma",
+  "Malanga islena": "Xanthosoma",
   "Ajvar relish": "Ajvar",
   "Ayvar relish": "Ajvar",
   "Ayvar": "Ajvar",
@@ -8438,7 +8440,6 @@
   "Huy Fong": "Huy Fong Foods",
   "David Tran": "Huy Fong Foods",
   "Tuong ot toi Viet Nam": "Huy Fong Foods",
-  "Huy Fong Foods, Inc.": "Huy Fong Foods",
   "Hoy Fong Foods": "Huy Fong Foods",
   "Hoy Fong": "Huy Fong Foods",
   "Sriracha chicken": "Huy Fong Foods",

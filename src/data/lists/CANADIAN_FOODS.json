@@ -1,7 +1,7 @@
 {
  "name": "CANADIAN_FOODS",
  "source": "en.wikipedia.org/w: Category:Canadian cuisine + Category:Canadian desserts + Category:Canadian snack foods + Category:Cuisine of Quebec + Category:Cuisine of Newfoundland and Labrador + Category:Canadian confectionery + Category:Canadian drinks + Category:Indigenous cuisine in Canada + Category:Canadian cuisine stubs + Category:Cuisine of Alberta + Category:Cuisine of British Columbia + Category:Cuisine of Manitoba + Category:Cuisine of New Brunswick + Category:Cuisine of Ontario + Category:Cuisine of Prince Edward Island + Category:Cuisine of Saskatchewan + Category:Cuisine of Nova Scotia + Category:Cuisine of Yukon + Category:Cuisine of Atlantic Canada + Category:Cuisine of Western Canada + Category:Acadian cuisine + Category:Canadian Chinese cuisine + Category:First Nations cuisine in Canada + Category:Inuit cuisine + Category:Jewish Canadian cuisine + Category:Métis cuisine + Category:Canadian meat dishes + Category:Canadian seafood dishes + Category:Food made from maple + Canadian cuisine",
- "retrieved": "2026-12-19",
+ "retrieved": "2026-12-20",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACanadian+cuisine&cmlimit=500&cmnamespace=0",
@@ -974,7 +974,6 @@
   "Thanksgiving feast": "Thanksgiving dinner",
   "Thanksgiving food": "Thanksgiving dinner",
   "Thanksgiving meal": "Thanksgiving dinner",
-  "BeaverTails Canada Inc": "BeaverTails",
   "Queues de Castor": "BeaverTails",
   "BeaverTails Pastry Queues de Castor pâtisserie": "BeaverTails",
   "Maple spread": "Maple butter",
@@ -1090,7 +1089,6 @@
   "Montreal seasoning": "Montreal steak seasoning",
   "Pets de soeur": "Nun's Farts",
   "Pets de soeurs": "Nun's Farts",
-  "Frito-Lay Canada, Inc.": "Frito-Lay Canada",
   "Saskatoon pie": "Saskatoon berry pie",
   "Ketchup potato chip": "Ketchup chips",
   "Ketchup potato chips": "Ketchup chips",
@@ -1260,7 +1258,6 @@
   "Aqutak": "Alaskan ice cream",
   "Inuit ice cream": "Alaskan ice cream",
   "Nivagi": "Alaskan ice cream",
-  "Bec Soda Inc.": "Bec Cola",
   "Vancouver fog": "London fog",
   "Lu'skinikn": "Bannock",
   "Luskinikn": "Bannock",

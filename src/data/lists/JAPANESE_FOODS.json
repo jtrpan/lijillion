@@ -1,7 +1,7 @@
 {
  "name": "JAPANESE_FOODS",
  "source": "en.wikipedia.org/w: Category:Japanese cuisine + Category:Ramen + Category:Japanese desserts and sweets + List of Japanese desserts and sweets + List of Japanese condiments + our list JAPANESE_DISHES",
- "retrieved": "2026-12-19",
+ "retrieved": "2026-12-20",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AJapanese+cuisine&cmlimit=500&cmnamespace=0",
@@ -593,7 +593,6 @@
   "Kanikama": "Crab stick",
   "Food in the Occupation of Japan": "Food during the occupation of Japan",
   "Gochisosama": "Customs and etiquette in Japanese dining",
-  "Etiquette of Japanese dining": "Customs and etiquette in Japanese dining",
   "Gochisōsama": "Customs and etiquette in Japanese dining",
   "Kippers": "Kipper",
   "Kippered": "Kipper",
@@ -648,7 +647,6 @@
   "Hoshinoya": "Hoshino Resorts",
   "Hoshino Resorts Group": "Hoshino Resorts",
   "Hoshino Resorts Co.": "Hoshino Resorts",
-  "Hoshino Resorts REIT Inc.": "Hoshino Resorts",
   "Hoshino Resort Co., Ltd.": "Hoshino Resorts",
   "Hoshino Onsen Co., Ltd": "Hoshino Resorts",
   "Hoshino Onsen": "Hoshino Resorts",
