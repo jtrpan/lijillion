@@ -313,3 +313,12 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   in kpop.mjs: redirects to group pages are mostly songs and members); NHL team abbreviations from the NHL API (NYR, TOR).
   Checked and left: Fatebringer (Legendary), TFT "Galaxy"/"Fate" short forms and Gjally (no source), Cats/Buds/Oil/B's
   (not on Wikipedia), Hearthstone hero names on hearthstone-class, Grim Reaper/Death Machine on bo1-killstreak.
+- **2026-12-20**: James renamed the game **Lijiang Tower** (logo, tab, manifest, share text, top rank "Lijiang Legend",
+  tagline "Merry Christmas, boys."; URL path and localStorage keys stay `mattillion`). New intro text is James's.
+  Cut korean-food / thai-food / vietnamese-food (James: no Matt hook); japanese-food stays. **Every prompt needs a Matt or
+  group hook** before effort goes into it. `wide()` can walk a category tree (`trees:`). D&D spells + dnd5e.wikidot table;
+  D&D monsters + Wikipedia's per-edition monster lists. HSBG: a made-up word only one minion has is its name (Tethys, Blanchy).
+  NHL: shared surnames go to the best-known player (byFame) / most games (byGames: it gave them to the fewest), Wikipedia's
+  List of ice hockey nicknames on every NHL player list, `shortForms: "surnames"` (everyday-word surname = Wrister, no stems).
+  **NHL stats API changed**: needs `seasonId<=… and seasonId>=…`, clauses in alphabetical order, no stat thresholds and no
+  bios birthCity filter (both done client-side now).
