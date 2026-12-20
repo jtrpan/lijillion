@@ -150,7 +150,7 @@ export const ROASTS = {
     "{a}. Ping, bar down. Somebody clip this.",
   ],
   "one-in-a-krillion": [
-    "{a}. THE MICHIGAN. One in a Matthew. Frame it next to the Displates.",
+    "{a}. THE MICHIGAN. Lijiang Legend. Frame it next to the Displates.",
     "{a}!!! Lacrosse-style, top shelf. The rarest answer on the board. Send this to the group chat.",
   ],
   timeout: ["Time's up. You held it too long and got poke-checked.", "Nothing? Not even Asa?", "Blank. The bench is concerned."],

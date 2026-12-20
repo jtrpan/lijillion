@@ -86,7 +86,7 @@ export async function liveCheck(p: Prompt, raw: string): Promise<Outcome | undef
 export const total = (os: Outcome[]) => os.reduce((s, o) => s + o.points, 0);
 
 export const RANKS = [
-  { min: 450, title: "One in a Matthew", verdict: "Hall of Fame. Frame this next to the Displates. Asa would be proud." },
+  { min: 450, title: "Lijiang Legend", verdict: "Hall of Fame. Frame this next to the Displates. Asa would be proud." },
   { min: 351, title: "Hat Trick", verdict: "Hats on the ice. Alex is checking for a phone under the table." },
   { min: 251, title: "Top Six", verdict: "First-unit power play. Garrick raises a tankard." },
   { min: 151, title: "Third Liner", verdict: "Solid minutes. Nobody's writing chants about it." },
@@ -96,5 +96,5 @@ export const rankFor = (points: number) => RANKS.find((r) => points >= r.min)!;
 
 export const shareText = (label: string, os: Outcome[]) => {
   const pts = total(os);
-  return `Mattillion — ${label}\n🚨 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
+  return `Lijiang Tower — ${label}\n🚨 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
 };

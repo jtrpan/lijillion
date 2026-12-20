@@ -115,14 +115,18 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
       <Snow />
       <header className="pt-4">
         <Puck className="mx-auto w-36 animate-bob drop-shadow-[0_0_20px_rgba(227,24,55,.5)]" />
-        <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Mattillion">
-          {[..."MATTILLION"].map((c, i) => (
-            <span key={i} aria-hidden className="drop-letter" style={{ animationDelay: `${i * 0.07}s` }}>
-              {c}
+        <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Lijiang Tower">
+          {["LIJIANG", "TOWER"].map((w, j) => (
+            <span key={w} className="block">
+              {[...w].map((c, i) => (
+                <span key={i} aria-hidden className="drop-letter" style={{ animationDelay: `${(j * 7 + i) * 0.07}s` }}>
+                  {c}
+                </span>
+              ))}
             </span>
           ))}
         </h1>
-        <p className="mt-1 bg-gradient-to-r from-sens to-gold bg-clip-text text-2xl font-black text-transparent">One in a Matthew.</p>
+        <p className="mt-1 bg-gradient-to-r from-sens to-gold bg-clip-text text-2xl font-black text-transparent">Merry Christmas, boys.</p>
         <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = empty netter. Obscure = bar down.</p>
       </header>
 

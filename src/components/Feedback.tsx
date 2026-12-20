@@ -22,7 +22,7 @@ export function Michigan({ prompt, className = "" }: { prompt: Prompt; className
 /** On a miss: send James the answer that should have counted. The site is static (GitHub Pages), so it goes out through the phone's share sheet, or the clipboard. */
 function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
   const [sent, setSent] = useState("");
-  const text = `Mattillion: "${input}" should count for "${prompt.prompt}" (${prompt.id})`;
+  const text = `Lijiang Tower: "${input}" should count for "${prompt.prompt}" (${prompt.id})`;
   const send = async () => {
     const share = "share" in navigator;
     try {

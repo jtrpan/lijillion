@@ -189,12 +189,12 @@ test("guardrails: typos need the first letter, word-by-word budgets and a unique
 test("ranks and share text", () => {
   const bands: [number, string][] = [
     [0, "Healthy Scratch"], [150, "Healthy Scratch"], [151, "Third Liner"], [250, "Third Liner"], [251, "Top Six"],
-    [350, "Top Six"], [351, "Hat Trick"], [449, "Hat Trick"], [450, "One in a Matthew"], [700, "One in a Matthew"],
+    [350, "Top Six"], [351, "Hat Trick"], [449, "Hat Trick"], [450, "Lijiang Legend"], [700, "Lijiang Legend"],
   ];
   for (const [pts, title] of bands) assert.equal(rankFor(pts).title, title, String(pts));
   const p = get("dnd-class");
   const os = ["wizard", "", "artificer", "monk", "bard", "", "warlock"].map((s) => judge(p, s));
-  assert.equal(shareText("Game #12", os), "Mattillion — Game #12\n🚨 260 points · Top Six\n⬜⬛🟨🟦🟩⬛🟦");
+  assert.equal(shareText("Game #12", os), "Lijiang Tower — Game #12\n🚨 260 points · Top Six\n⬜⬛🟨🟦🟩⬛🟦");
 });
 
 test("daily dives are fixed per date; streaks need same-day plays", () => {
