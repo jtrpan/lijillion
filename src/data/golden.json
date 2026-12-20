@@ -3691,11 +3691,11 @@
     "accept": [
       "Sellemental",
       "Wildfire Elemental",
-      "Lieutenant Garr"
+      "Lieutenant Garr",
+      "Ragnaros"
     ],
     "reject": [
-      "Roadboar",
-      "Ragnaros"
+      "Roadboar"
     ]
   },
   "hsbg-dragon": {

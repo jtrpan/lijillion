@@ -1,7 +1,7 @@
 {
  "name": "HSBG_RALLY",
  "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 80 Rally minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-20",
  "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
@@ -10,8 +10,8 @@
  "tiers": {
   "schooler": [
    "Monstrous Macaw",
-   "Roadboar",
    "Sin'dorei Straight Shot",
+   "Roadboar",
    "Bonker",
    "Tusked Camper",
    "Bigwig Bandit",
@@ -23,29 +23,30 @@
   "rare": [
    "Niuzao",
    "Holo Rover",
-   "Sanguine Refiner",
    "Whirling Lass-o-Matic",
+   "Sanguine Refiner",
    "Rampager",
    "Sleepy Supporter",
    "Vanessa VanCleef",
    "Heroic Underdog",
    "Expert Aviator",
    "Yrel",
-   "Obsidian Ravager",
    "Greenskeeper",
    "Seafloor Recruiter",
-   "Razorfen Vineweaver",
-   "Highkeeper Ra",
+   "Obsidian Ravager",
    "Sickly Ooze",
+   "Razorfen Vineweaver",
+   "Timeless Mount",
+   "Highkeeper Ra",
    "Charmwing",
    "Dustbone Devastator",
-   "Greedy Snaketongue",
-   "Stomping Stegodon"
+   "Greedy Snaketongue"
   ],
   "deep-cut": [
+   "Stomping Stegodon",
    "Headhunter Gryphon",
-   "Timeless Mount",
    "The Last One Standing",
+   "Great Direwolf",
    "Apexis Guardian",
    "Bramble Tunneler",
    "Bronze Timewalker",
@@ -64,7 +65,6 @@
    "Whirring Protector",
    "Wolf Pup",
    "Worgen Executive",
-   "Great Direwolf",
    "Super Constructor",
    "Arcane Cannoneer",
    "Dark Paradox",
@@ -95,5 +95,33 @@
    "Vaelastrasz"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Sin'dorei": "Sin'dorei Straight Shot",
+  "Transmuted": "Transmuted Bramblewitch",
+  "Bramblewitch": "Transmuted Bramblewitch",
+  "Glim": "Glim Guardian",
+  "Holo": "Holo Rover",
+  "Lass-o-Matic": "Whirling Lass-o-Matic",
+  "VanCleef": "Vanessa VanCleef",
+  "Seafloor": "Seafloor Recruiter",
+  "Vineweaver": "Razorfen Vineweaver",
+  "Highkeeper": "Highkeeper Ra",
+  "Dustbone": "Dustbone Devastator",
+  "Snaketongue": "Greedy Snaketongue",
+  "Stomping": "Stomping Stegodon",
+  "Stegodon": "Stomping Stegodon",
+  "Gryphon": "Headhunter Gryphon",
+  "Direwolf": "Great Direwolf",
+  "Apexis": "Apexis Guardian",
+  "Timewalker": "Bronze Timewalker",
+  "Felblaze": "Felblaze Leader",
+  "Flittering": "Flittering Bat",
+  "Queensguard": "Ruthless Queensguard",
+  "C'Thrax": "C'Thrax Wrecker",
+  "Breakout": "Timewarped Breakout",
+  "Calligrapher": "Timewarped Calligrapher",
+  "Contortionist": "Timewarped Contortionist",
+  "Sea Glass": "Timewarped Sea Glass",
+  "Tuskarr": "Tuskarr Raider"
+ }
 }

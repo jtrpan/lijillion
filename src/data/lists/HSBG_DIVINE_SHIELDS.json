@@ -1,7 +1,7 @@
 {
  "name": "HSBG_DIVINE_SHIELDS",
  "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 71 Divine Shield minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-20",
  "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
@@ -16,18 +16,18 @@
    "Cord Puller",
    "Bronze Warden",
    "Grease Bot",
-   "Persistent Poet",
-   "Elemental of Surprise"
+   "Elemental of Surprise",
+   "Bristleback Knight"
   ],
   "rare": [
-   "Bristleback Knight",
    "Annoy-o-Tron",
+   "Persistent Poet",
    "The Glad-iator",
    "Charging Czarina",
    "The Boommobile",
-   "Geomagus Roogug",
    "Gemsplitter",
    "Pupbot",
+   "Geomagus Roogug",
    "Bolvar, Fireblood",
    "Humon'gozz",
    "Ichoron the Protector",
@@ -37,16 +37,16 @@
    "Righteous Protector",
    "Colossus of the Sun",
    "'Loc Prince",
-   "Cogwork Copter"
+   "Bot Launcher"
   ],
   "deep-cut": [
-   "Bot Launcher",
+   "Cogwork Copter",
    "Divine Sparkbot",
    "Surging Sanctifier",
-   "Costume Enthusiast",
    "Abyssal Bruiser",
    "Cyborg Drake",
    "Falling Sky Golem",
+   "Costume Enthusiast",
    "Bronze Sandspewer",
    "Annoy-o-Troupe",
    "Crimson Vindicator",
@@ -87,9 +87,26 @@
   ]
  },
  "aliases": {
+  "Sin'dorei": "Sin'dorei Straight Shot",
+  "Glad-iator": "The Glad-iator",
+  "Boommobile": "The Boommobile",
+  "Geomagus": "Geomagus Roogug",
+  "Roogug": "Geomagus Roogug",
   "Bolvar": "Bolvar, Fireblood",
+  "Fireblood": "Bolvar, Fireblood",
   "Ichoron": "Ichoron the Protector",
+  "Holo": "Holo Rover",
+  "Lass-o-Matic": "Whirling Lass-o-Matic",
   "Phaerix": "Phaerix, Wrath of the Sun",
-  "Elistra": "Elistra the Immortal"
+  "Cogwork": "Cogwork Copter",
+  "Sparkbot": "Divine Sparkbot",
+  "Cyborg": "Cyborg Drake",
+  "Sandspewer": "Bronze Sandspewer",
+  "Murkbrine": "Murkbrine Expeditioner",
+  "Expeditioner": "Murkbrine Expeditioner",
+  "Minibot": "Shielded Minibot",
+  "Elistra": "Elistra the Immortal",
+  "Copter": "Timewarped Copter",
+  "Mecherel": "Timewarped Mecherel"
  }
 }

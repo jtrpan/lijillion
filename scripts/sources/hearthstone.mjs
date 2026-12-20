@@ -4,7 +4,7 @@
 // × how often it's played today relative to its tribe (Firestone's public play counts; a retired minion counts as
 // average). Tokens and Timewarped cards that were never in the pool go last. Krillion's tier sizes cut the order.
 // Heroes: in order of release (card id), so the 2019 originals are the most familiar.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { get, isCommonWord, key } from "../lib.mjs";
 
 const URL = "https://api.hearthstonejson.com/v1/latest/enUS/cards.json";
@@ -18,9 +18,19 @@ const MONTHS = JSON.parse(readFileSync(`${import.meta.dirname}/bg-pool-months.js
  * "Sylvanas Windrunner" → Sylvanas, "Kel'Thuzad, the Inevitable" → Kel'Thuzad. Any card with that name is a right answer,
  * so a shared short name goes to the oldest card (names come oldest first). Common words ("King", "Old") never.
  */
-function shortNames(names, firstWord = true) {
-  const full = new Set(names.map(key)), out = {};
-  for (const n of names) for (const a of [n.split(/,| the /)[0], firstWord && n.split(" ")[0]].filter(Boolean))
+const DICT = new Set(existsSync("/usr/share/dict/words") ? readFileSync("/usr/share/dict/words", "utf8").split("\n").filter((w) => w === w.toLowerCase()) : []);
+function shortNames(names, firstWord = true, pool = names) {
+  const full = new Set(names.map(key)), out = {}, poolKeys = new Set(pool.map(key));
+  // A word only one Battlegrounds minion has is that minion's name: "Tethys" = Fleet Admiral Tethys, "Blanchy", "Ur'zul".
+  // "Timewarped Peggy" = Peggy.
+  // Only made-up words: an English word ("Defiant", "Parrot", "Gambler") isn't a name. Dictionary: macOS /usr/share/dict/words.
+  const words = (n) => n.replace(/^Timewarped /, "").split(/[ ,]+/).filter((w) => /^[A-Z]/.test(w) && w.length > 3 && !isCommonWord(w) && !w.toLowerCase().split(/[-']/).every((p) => p.length < 2 || DICT.has(p)));
+  // Shared only by cards on this list ("Eliza", "Peggy": two Pirates each): the first, most played, owns it.
+  const count = new Map(), mine = new Set(names);
+  for (const n of new Set(pool)) if (!mine.has(n)) for (const w of words(n)) count.set(key(w), 2);
+  for (const n of names) for (const w of new Set(words(n))) count.set(key(w), count.get(key(w)) === 2 ? 2 : 1);
+  for (const n of names) for (const a of [n.split(/,| the /)[0], firstWord && n.split(" ")[0], n.startsWith("Timewarped ") && !poolKeys.has(key(n.slice(11))) && n.slice(11), // "Alleycat" is the normal card
+    ...words(n).filter((w) => count.get(key(w)) === 1)].filter(Boolean))
     if (a.length > 2 && !/ (of|in|on|to|at|for|from|with)$/i.test(a) && !full.has(key(a)) && !isCommonWord(a) && !Object.keys(out).some((k) => key(k) === key(a))) out[a] = n;
   return out;
 }
@@ -39,7 +49,7 @@ const tribe = (race, label, keep = (c) => (c.races ?? []).includes(race)) => asy
   const order = names.sort((a, b) => score(b) - score(a) || a.localeCompare(b));
   return { source: `${SOURCE}: ${names.length} ${label} that have been Battlegrounds minions; ${MONTHS.source}; Firestone play counts (all ranks)`,
     method: "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last.",
-    tiers: { schooler: order }, aliases: shortNames(order, false) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
+    tiers: { schooler: order }, aliases: shortNames(order, false, [...all.filter((c) => c.type === "MINION" && c.techLevel).map((c) => c.name), ...PAST.map((c) => c.name)]) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
 };
 
 const withKeyword = (label, ...mechanics) => tribe(null, label, (c) => mechanics.some((m) => c.mechanics?.includes(m)));
