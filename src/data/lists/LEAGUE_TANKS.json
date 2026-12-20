@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_TANKS",
  "source": "Riot Data Dragon v16.24.1: 46 champions tagged Tank (first or second tag)",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-20",
  "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -44,8 +44,8 @@
    "Malphite",
    "Shen",
    "Blitzcrank",
-   "Urgot",
    "Dr. Mundo",
+   "Urgot",
    "Yorick",
    "Cho'Gath",
    "Taric",
@@ -81,7 +81,17 @@
   "Leo": "Leona",
   "Hec": "Hecarim",
   "Monkey King": "Wukong",
+  "Jarvan Lightshield": "Jarvan IV",
   "Nunu": "Nunu & Willump",
-  "Mao": "Maokai"
+  "Mao": "Maokai",
+  "Doctor Mundo": "Dr. Mundo",
+  "Garen Crownguard": "Garen",
+  "Jarvan Lightshield IV": "Jarvan IV",
+  "Rell Canwell": "Rell",
+  "Settrigh": "Sett",
+  "Corin Reveck": "Singed",
+  "Erlok Grael": "Thresh",
+  "Vander": "Warwick",
+  "Yorick Mori": "Yorick"
  }
 }

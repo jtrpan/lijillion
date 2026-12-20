@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_MARKSMEN",
  "source": "Riot Data Dragon v16.24.1: 33 champions tagged Marksman (first or second tag)",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-20",
  "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -56,6 +56,20 @@
   "Cait": "Caitlyn",
   "Kog": "Kog'Maw",
   "Aph": "Aphelios",
-  "Trist": "Tristana"
+  "Trist": "Tristana",
+  "Omah Azir": "Azir",
+  "Caitlyn Kiramman": "Caitlyn",
+  "Malcolm Graves": "Graves",
+  "Jayce Talis": "Jayce",
+  "Khada Jhin": "Jhin",
+  "Powder": "Jinx",
+  "Kalista vol Kalah Heigaari": "Kalista",
+  "Lamb and Wolf": "Kindred",
+  "Sarah Fortune": "Miss Fortune",
+  "Quinn and Valor": "Quinn",
+  "Senna Abaru": "Senna",
+  "Ignacarious Gigantareno Rex Le Spes Offerentis": "Smolder",
+  "Tobias Felix": "Twisted Fate",
+  "Shauna Vayne": "Vayne"
  }
 }

@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_NOXUS",
  "source": "Riot Universe champion index (universe.leagueoflegends.com): 17 champions from Noxus",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-20",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers&fields=Champion%2C+COUNT%28*%29%3DN&where=DateTime_UTC+%3E%3D+%222019-01-01%22&group_by=Champion&order_by=COUNT%28*%29+DESC",
@@ -37,6 +37,17 @@
   "Mord": "Mordekaiser",
   "Cass": "Cassiopeia",
   "Kat": "Katarina",
-  "Vlad": "Vladimir"
+  "Vlad": "Vladimir",
+  "Ambessa Medarda": "Ambessa",
+  "Cassiopeia Du Couteau": "Cassiopeia",
+  "Katarina Du Couteau": "Katarina",
+  "Kled and Skaarl": "Kled",
+  "Emilia LeBlanc": "LeBlanc",
+  "Mel Medarda": "Mel",
+  "Sahn-Uzal": "Mordekaiser",
+  "Rell Canwell": "Rell",
+  "Konte Riven": "Riven",
+  "Jericho Swain": "Swain",
+  "Talon Du Couteau": "Talon"
  }
 }

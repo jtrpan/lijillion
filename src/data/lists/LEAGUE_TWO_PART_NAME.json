@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_TWO_PART_NAME",
  "source": "Riot Data Dragon v16.24.1 champion.json: 19 names containing a space or apostrophe",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-20",
  "method": "Filtered the complete current champion catalog by the exact prompt rule. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -43,8 +43,13 @@
   "Lee": "Lee Sin",
   "Tahm": "Tahm Kench",
   "TK": "Tahm Kench",
+  "Jarvan Lightshield": "Jarvan IV",
   "Nunu": "Nunu & Willump",
   "Renata": "Renata Glasc",
-  "Kha": "Kha'Zix"
+  "Kha": "Kha'Zix",
+  "Doctor Mundo": "Dr. Mundo",
+  "Jarvan Lightshield IV": "Jarvan IV",
+  "Sarah Fortune": "Miss Fortune",
+  "Tobias Felix": "Twisted Fate"
  }
 }

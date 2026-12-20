@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_NO_MANA",
  "source": "Riot Data Dragon v16.24.1 champion.json: 27 champions with a non-Mana resource",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-20",
  "method": "Filtered the complete champion catalog by Riot's partype field; hand answers in prompts.ts tier the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -45,6 +45,16 @@
   "Trynd": "Tryndamere",
   "Mundo": "Dr. Mundo",
   "Lee": "Lee Sin",
-  "Vlad": "Vladimir"
+  "Vlad": "Vladimir",
+  "Akali Jhomen Tethi": "Akali",
+  "Ambessa Medarda": "Ambessa",
+  "Doctor Mundo": "Dr. Mundo",
+  "Garen Crownguard": "Garen",
+  "Katarina Du Couteau": "Katarina",
+  "Kled and Skaarl": "Kled",
+  "Sahn-Uzal": "Mordekaiser",
+  "Konte Riven": "Riven",
+  "Settrigh": "Sett",
+  "Viego Santiarul Molach vol Kalah Heigaari": "Viego"
  }
 }
