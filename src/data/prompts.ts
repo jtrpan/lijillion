@@ -9682,7 +9682,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Drivers in a season's standings (started a race) from 2019 on. Practice-only drivers don't count.",
     sources: ["Jolpica F1 API (the Ergast database), season standings 2019-2026, retrieved 2026-12-13"],
     alsoValid: "F1_DRIVERS",
-    listAliases: { Checo: "Sergio Pérez", Kimi: "Kimi Räikkönen", Stroll: "Lance Stroll", "Kimi Antonelli": "Andrea Kimi Antonelli", "Zhou Guanyu": "Guanyu Zhou" }, // "stroll" is a common word, so the generated alias only works for Wristers
+    listAliases: {"Checo":"Sergio Pérez","Kimi":"Kimi Räikkönen","Stroll":"Lance Stroll","Kimi Antonelli":"Andrea Kimi Antonelli","Zhou Guanyu":"Guanyu Zhou","Hulk":"Nico Hülkenberg","The Hulk":"Nico Hülkenberg"},
     answers: [
       { text: "Max Verstappen", aliases: ["Max", "Verstappen"], tier: "plankton", points: 10 },
       { text: "Lewis Hamilton", aliases: ["Hamilton"], tier: "plankton", points: 10 },
