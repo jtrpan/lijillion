@@ -23931,7 +23931,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Items or equipment.",
     sources: ["Risk of Rain 2 Wiki (riskofrain2.wiki.gg): Category:Items + Category:Equipment, retrieved 2026-12-18"],
     alsoValid: "ROR2_ITEMS",
-    listAliases: {"ATG":"AtG Missile Mk. 1","ATG Missile":"AtG Missile Mk. 1","Behemoth":"Brilliant Behemoth","Preon":"Preon Accumulator","Lens Maker's Glasses":"Lens-Maker's Glasses","Glasses":"Lens-Maker's Glasses","Syringe":"Soldier's Syringe","Goat Hoof":"Paul's Goat Hoof","Hoof":"Paul's Goat Hoof","Clover":"57 Leaf Clover","Fungus":"Bustling Fungus","Dios":"Dio's Best Friend","Tesla Coil":"Unstable Tesla Coil","Tesla":"Unstable Tesla Coil","Knurl":"Titanic Knurl","Scythe":"Harvester's Scythe","Feather":"Hopoo Feather","Brooch":"Topaz Brooch","Wisp":"Will-o'-the-wisp","Quail":"Wax Quail","Polyp":"Squid Polyp"},
+    listAliases: {"ATG":"AtG Missile Mk. 1","ATG Missile":"AtG Missile Mk. 1","Behemoth":"Brilliant Behemoth","Preon":"Preon Accumulator","Lens Maker's Glasses":"Lens-Maker's Glasses","Glasses":"Lens-Maker's Glasses","Syringe":"Soldier's Syringe","Goat Hoof":"Paul's Goat Hoof","Hoof":"Paul's Goat Hoof","Clover":"57 Leaf Clover","Fungus":"Bustling Fungus","Dios":"Dio's Best Friend","Tesla Coil":"Unstable Tesla Coil","Tesla":"Unstable Tesla Coil","Knurl":"Titanic Knurl","Scythe":"Harvester's Scythe","Feather":"Hopoo Feather","Brooch":"Topaz Brooch","Wisp":"Will-o'-the-wisp","Quail":"Wax Quail","Polyp":"Squid Polyp","Fireworks":"Bundle of Fireworks"},
     answers: [
       { text: "Soldier's Syringe", tier: "plankton", points: 10 },
       { text: "Ukulele", tier: "plankton", points: 10 },
@@ -24080,7 +24080,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any era, DLC too.",
     sources: ["Humankind Wiki (humankind.fandom.com): Category:Cultures, retrieved 2026-12-18"],
     alsoValid: "HUMANKIND_CULTURES",
-    listAliases: {"Mayans":"Maya","Mayan":"Maya","Vikings":"Norsemen","Viking":"Norsemen","Norse":"Norsemen","Koreans":"Joseon","Korea":"Joseon","Korean":"Joseon"},
+    listAliases: {"Mayans":"Maya","Mayan":"Maya","Vikings":"Norsemen","Viking":"Norsemen","Norse":"Norsemen","Koreans":"Joseon","Korea":"Joseon","Korean":"Joseon","Iroquois":"Haudenosaunee"},
     answers: [
       { text: "Romans", aliases: ["Rome", "Roman"], tier: "plankton", points: 10 },
       { text: "Egyptians", aliases: ["Egypt", "Egyptian"], tier: "plankton", points: 10 },
