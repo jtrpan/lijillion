@@ -1,11 +1,12 @@
 {
  "name": "RAPTORS_PLAYERS",
  "source": "Wikipedia: List of Toronto Raptors players (all 308, by games played for Toronto: 300+ = Wrister, a season+ = Snipe)",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-20",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+Toronto+Raptors+players"
  ],
+ "shortForms": "surnames",
  "tiers": {
   "schooler": [
    "DeMar DeRozan",
@@ -331,13 +332,6 @@
   ]
  },
  "aliases": {
-  "Kyle Forman Anderson": "Kyle Anderson",
-  "Li Kaier": "Kyle Anderson",
-  "Sviatoslav Yuriyovych Mykhailiuk": "Sviatoslav Mykhailiuk",
-  "Jacob Poeltl": "Jakob Pöltl",
-  "Jacob Poltl": "Jakob Pöltl",
-  "Nathan Bittle": "Nate Bittle",
-  "Jayden Bradley": "Jaden Bradley",
   "DeRozan": "DeMar DeRozan",
   "Lowry": "Kyle Lowry",
   "Peterson": "Morris Peterson",
@@ -585,6 +579,34 @@
   "Dekker": "Sam Dekker",
   "McCann": "Bob McCann",
   "Morgan": "Juwan Morgan",
-  "Nowell": "Markquis Nowell"
+  "Nowell": "Markquis Nowell",
+  "Johnson": "Amir Johnson",
+  "Williams": "Alvin Williams",
+  "Carter": "Vince Carter",
+  "Davis": "Antonio Davis",
+  "Trent": "Gary Trent Jr.",
+  "Curry": "Dell Curry",
+  "Wright": "Delon Wright",
+  "Joseph": "Cory Joseph",
+  "Murray": "Tracy Murray",
+  "Miller": "Oliver Miller",
+  "Barrett": "RJ Barrett",
+  "Rogers": "Carlos Rogers",
+  "Brown": "Dee Brown",
+  "Thomas": "John Thomas",
+  "Jones": "Popeye Jones",
+  "Martin": "Darrick Martin",
+  "Anderson": "Alan Anderson",
+  "Jackson": "Mark Jackson",
+  "Long": "John Long",
+  "Porter": "Jontay Porter",
+  "Lewis": "Martin Lewis",
+  "Kyle Forman Anderson": "Kyle Anderson",
+  "Li Kaier": "Kyle Anderson",
+  "Sviatoslav Yuriyovych Mykhailiuk": "Sviatoslav Mykhailiuk",
+  "Jacob Poeltl": "Jakob Pöltl",
+  "Jacob Poltl": "Jakob Pöltl",
+  "Nathan Bittle": "Nate Bittle",
+  "Jayden Bradley": "Jaden Bradley"
  }
 }

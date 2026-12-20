@@ -233,8 +233,11 @@ function byGames(all, wrister, snipe) {
   const seen = new Set(); // two players can share a name: the one with more games sets the tier
   for (const p of all) if (!seen.has(p.name) && seen.add(p.name)) tiers[p.gp >= wrister ? "schooler" : p.gp >= snipe ? "rare" : "deep-cut"].push(p.name);
   const aliases = {};
-  for (const e of withAliases(all, surname)) for (const al of e.aliases) aliases[al] = e.name;
-  return { ...tiers, aliases };
+  for (const e of withAliases(all, surname)) for (const al of e.aliases) aliases[al] ??= e.name;
+  const full = new Set(all.map((p) => key(p.name))); // a shared surname goes to the one with the most games
+  for (const p of all) { const [sn] = surname(p.name); if (sn && sn.length > 2 && !full.has(key(sn))) aliases[sn] ??= p.name; }
+  // Every surname here is a real player's: "Smith" or "Price" counts too, as a Wrister (shortForms "surnames" in match.ts).
+  return { ...tiers, aliases, shortForms: "surnames" };
 }
 
 // ── generic list builders (use these for new lists) ──────────────────────────

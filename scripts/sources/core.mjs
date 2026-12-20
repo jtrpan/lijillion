@@ -15,17 +15,19 @@ function teams(source, names, moved = []) {
 /** Every player in an NHL franchise's history (NHL stats API franchise id), by games played for it. */
 const franchise = (id, label) => async () => {
   const all = await nhl(`franchiseId=${id} and gameTypeId=2`);
-  return [`NHL stats API: all ${all.length} ${label} players, by games played for the team (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+  const r = byGames(all, 300, 82);
+  await hockeyNicks(all.map((p) => p.name), r.aliases);
+  return [`NHL stats API: all ${all.length} ${label} players, by games played for the team (300+ = Wrister, a season+ = Snipe) + Wikipedia's List of ice hockey nicknames`, r];
 };
 // NHL's own stats API: every skater and/or goalie matching a cayenne filter, by regular-season games played.
-async function nhl(filter, kinds = ["skater", "goalie"], report = "summary") { // report "bios" can filter by birthCity
+async function nhl(filter, kinds = ["skater", "goalie"], report = "summary") { // report "bios" has birthCity
   const out = [];
   for (const kind of kinds)
     for (let start = 0; ; start += 100) { // the API returns at most 100 rows a page
       const d = await get(`https://api.nhle.com/stats/rest/en/${kind}/${report}?isAggregate=true&isGame=false&start=${start}&limit=100&` +
         `sort=${encodeURIComponent('[{"property":"gamesPlayed","direction":"DESC"},{"property":"playerId","direction":"ASC"}]')}` + // playerId: ties otherwise repeat/skip across pages
-        `&cayenneExp=${encodeURIComponent(filter)}`);
-      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId), birthCountryCode: x.birthCountryCode })));
+        `&cayenneExp=${encodeURIComponent(`${filter} and seasonId<=20262027 and seasonId>=19171918`)}`); // since Dec 2026 a season range is required, fields in alphabetical order
+      out.push(...d.data.map((x) => ({ name: x[`${kind}FullName`], gp: x.gamesPlayed, id: String(x.playerId), birthCountryCode: x.birthCountryCode, birthCity: x.birthCity, birthState: x.birthStateProvinceCode })));
       if (d.data.length < 100) break;
     }
   return out.sort((a, b) => b.gp - a.gp);
@@ -34,11 +36,35 @@ async function nhl(filter, kinds = ["skater", "goalie"], report = "summary") { /
 /** League-wide lists, best known first: Wikidata sitelinks (via the NHL.com player ID, P3522) × log(games). Games alone
  *  made Glen Wesley a Wrister and Bobby Orr, Mike Bossy and Auston Matthews Bar Down; sitelinks alone favour Europeans
  *  with a few NHL games (many-language Wikipedias). */
+/** Wikipedia's List of ice hockey nicknames: nickname → player ("Jumbo Joe", "The Russian Rocket", "Johnny Hockey").
+ *  A nickname two players share is dropped. Added to the aliases of every NHL player list it names a player on. */
+let NICKS;
+async function hockeyNicks(names, aliases) {
+  if (!NICKS) {
+    const w = await wikitext("List of ice hockey nicknames", WP), seen = new Map();
+    for (const row of w.split(/\n\|-/)) {
+      const m = row.match(/^\s*\|'*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]'*\s*\n\|[^\n]*\n\|([^\n]*)/);
+      if (!m) continue;
+      const who = (m[2] ?? m[1]).replace(/\s*\(.*\)$/, "");
+      for (const n of m[3].replace(/<ref[\s\S]*$|\[\[(?:[^|\]]*\|)?([^\]]*)\]\]|''+/g, "$1").split(/,|;|\bor\b/).map((x) => x.replace(/^["“]|["”]$/g, "").trim()))
+        if (n.length > 1 && n.length < 30) { const k = key(n), prev = seen.get(k); seen.set(k, prev === undefined ? [n, who] : prev?.[1] === who ? prev : null); }
+    }
+    // "The Swedish Bobby Orr" names someone else ("Bobby Orr" would score Karlsson): no "the <nationality> <First Last>".
+    NICKS = [...seen.values()].filter((v) => v && !/^(The )?[A-Z][a-z]+(ian|ish|ese|an|ch|ic) [A-Z][a-z]+ [A-Z][a-z'-]+$/.test(v[0]));
+  }
+  const have = new Map(names.map((n) => [key(n), n]));
+  for (const [nick, who] of NICKS) if (have.has(key(who)) && !have.has(key(nick)) && !Object.hasOwn(aliases, nick)) aliases[nick] = have.get(key(who));
+  return aliases;
+}
+
 async function byFame(all) {
   const links = new Map((await sparql("SELECT ?id ?n WHERE { ?p wdt:P3522 ?id; wikibase:sitelinks ?n. }")).map((r) => [r.id, +r.n]));
   const order = all.map((p) => ({ ...p, n: (links.get(p.id) ?? 0) * Math.log10(p.gp + 10) })).sort((a, b) => b.n - a.n || b.gp - a.gp);
   const names = [...new Set(order.map((p) => p.name))]; // two players can share a name: the better-known one counts
-  return { schooler: names, aliases: aliasMap(withAliases(order, surname)) }; // krillionShape cuts this to Krillion's sizes
+  // A surname two players share ("Orr", "Messier", "Hughes") goes to the better-known one: either is a right answer.
+  const aliases = aliasMap(withAliases(order, surname)), full = new Set(names.map(key));
+  for (const n of names) { const [sn] = surname(n); if (sn && sn !== n && !full.has(key(sn)) && !Object.hasOwn(aliases, sn)) aliases[sn] = n; }
+  return { schooler: names, aliases: await hockeyNicks(names, aliases), shortForms: "surnames" }; // krillionShape cuts this to Krillion's sizes
 }
 
 /** Every song on an artist's Deezer albums, EPs and singles, most played first (Deezer rank). Versions fold into one
@@ -101,7 +127,8 @@ export default {
   },
   async OTTAWA_BORN_NHL() {
     const towns = ["Ottawa", "Nepean", "Kanata", "Orleans", "Orléans", "Gloucester", "Vanier", "Cumberland", "Manotick", "Stittsville", "Carp", "Osgoode", "Barrhaven", "Navan", "Greely", "Metcalfe"];
-    const all = await nhl(`(${towns.map((t) => `birthCity="${t}"`).join(" or ")}) and birthStateProvinceCode="ON" and gameTypeId=2`, ["skater", "goalie"], "bios");
+    // The API stopped filtering bios by birthCity (Dec 2026): fetch every bio, filter here.
+    const all = (await nhl("gameTypeId=2", ["skater", "goalie"], "bios")).filter((p) => p.birthState === "ON" && towns.includes(p.birthCity));
     return [`NHL stats API (bios): all ${all.length} NHL players born in today's City of Ottawa (Ottawa + the towns amalgamated in 2001), by fame`, await byFame(all)];
   },
   async SIEGE_OPERATORS() {
@@ -134,7 +161,7 @@ export default {
   async SENATORS_PLAYERS() {
     const all = await nhl("franchiseId=30 and gameTypeId=2");
     const unique = new Set(all.map((player) => player.name)).size;
-    return [`NHL stats API: ${unique} unique Senators player names from ${all.length} regular-season skater/goalie records, by games played (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+    return [`NHL stats API: ${unique} unique Senators player names from ${all.length} regular-season skater/goalie records, by games played (300+ = Wrister, a season+ = Snipe) + Wikipedia's List of ice hockey nicknames`, await (async (r) => (await hockeyNicks(all.map((p) => p.name), r.aliases), r))(byGames(all, 300, 82))];
   },
   async SENATORS_GOALIES() {
     const all = await nhl("franchiseId=30 and gameTypeId=2", ["goalie"]);
@@ -161,7 +188,7 @@ export default {
   },
   async LEAFS_PLAYERS() {
     const all = await nhl("franchiseId=5 and gameTypeId=2");
-    return [`NHL stats API: all ${all.length} Maple Leafs players, by games played for Toronto (300+ = Wrister, a season+ = Snipe)`, byGames(all, 300, 82)];
+    return [`NHL stats API: all ${all.length} Maple Leafs players, by games played for Toronto (300+ = Wrister, a season+ = Snipe) + Wikipedia's List of ice hockey nicknames`, await (async (r) => (await hockeyNicks(all.map((p) => p.name), r.aliases), r))(byGames(all, 300, 82))];
   },
   CANADIENS_PLAYERS: franchise(1, "Canadiens"),
   OILERS_PLAYERS: franchise(25, "Oilers"),
