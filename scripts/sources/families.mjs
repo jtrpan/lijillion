@@ -84,7 +84,7 @@ const buildings = (race) => cats(SC, [`StarCraft II ${race} buildings`, `StarCra
 
 // D&D: the free rules plus every 5e book's spell table, plus the Forgotten Realms wiki (older editions).
 const WIKIDOT = "https://dnd5e.wikidot.com";
-const spellTable = async (page) => [...(await (await fetch(`${WIKIDOT}/${page}`, { headers: { "User-Agent": "MattillionGiftGame/1.0 (personal project)" } })).text())
+export const spellTable = async (page) => [...(await (await fetch(`${WIKIDOT}/${page}`, { headers: { "User-Agent": "MattillionGiftGame/1.0 (personal project)" } })).text())
   .matchAll(/<td><a href="\/spell:[^"]+">([^<]+)<\/a><\/td>\s*<td><em>([A-Za-z]+)/g)].map((m) => ({ name: noParen(m[1].replace(/&#8217;|’/g, "'").replace(/&amp;/g, "&")), school: m[2] }));
 const school = (s) => async () => {
   const srd = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.filter((x) => x.school.toLowerCase() === s.toLowerCase()).map((x) => x.name);

@@ -105,7 +105,7 @@ export interface Prompt {
 
 /** Shown on the start screen. */
 export const INTRO_MESSAGE =
-  "Matt — you got the jerseys, now prove you deserve them. 7 prompts. 25 seconds each. No Googling!! — James";
+  "Hi merry xmas :)) I vibecoded this game pls enjoy";
 
 /** "Game #1" is this date (YYYY-MM-DD). Days before it are labelled "Sneak Peek". */
 export const LAUNCH_DATE = "2026-12-25";

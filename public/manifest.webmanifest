@@ -1,7 +1,7 @@
 {
   "name": "Mattillion",
   "short_name": "Mattillion",
-  "description": "Hockey night for Matt. Name the rarest answer.",
+  "description": "Hockey night for the boys. Name the rarest answer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

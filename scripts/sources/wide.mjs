@@ -41,7 +41,7 @@ const wide = ({ cats = [], pages = [], host = W, stop, drop, lists = [], aliases
 async function redirects(titles, names, host, drop) {
   const have = new Map(names.map((n) => [key(n), n])), out = {};
   for (const [a, to] of Object.entries(await wikiRedirects(titles, host, drop ?? /$^/)))
-    if (have.has(key(to)) && !have.has(key(a)) && !isCommonWord(a) && !JUNK.test(a) && !/^Lists? of|\bstate (snack|grain|food|dish|cooking)|^State |^National .* Day$/i.test(a)) out[a] = have.get(key(to));
+    if (have.has(key(to)) && !have.has(key(a)) && !isCommonWord(a) && !JUNK.test(a) && !/^Lists? of|\bstate (snack|grain|food|dish|cooking)|^State |^National .* Day$|\((single|album|song|EP)\)|\btour\b|filmography|discography|etiquette|^@|Entertainment$|\bInc\.?$/i.test(a)) out[a] = have.get(key(to));
   return out;
 }
 const listFile = (n) => Object.values(JSON.parse(readFileSync(new URL(`../../src/data/lists/${n}.json`, import.meta.url), "utf8")).tiers).flat();
@@ -124,7 +124,8 @@ export default {
     return { source: "Infinity Blade Wiki: every article", tiers: flat("deep-cut", ok.filter((n) => !isCommonWord(n))), exact: ok.filter((n) => isCommonWord(n)) };
   },
   OTTAWA_SPORTS_TEAMS: wide({ cats: ["Sports clubs and teams in Ottawa", "Ice hockey teams in Ottawa", "Soccer clubs in Ottawa", "Defunct sports clubs and teams in Ottawa"], drop: /^Ottawa (Senators|67's|Lynx)$/ }),
-  YG_ARTISTS: wide({ cats: ["YG Entertainment artists"], drop: /discography/ }),
+  // Songs and albums that redirect to their artist aren't the artist.
+  YG_ARTISTS: wide({ cats: ["YG Entertainment artists"], drop: /discography|^(Rosario|Rain Song|Time and Fallen Leaves|My Type|Awesome Phone Song|Oddatelier|103%|You and I|Blue Rose|4:44|PSY [Ff]rom [Tt]he PSYcho World!|Final Love Song|Roses are rosie|Be with Me|Chiquita|P\.K|YG Treasure Box)$/ }),
   DND_CLASSES: async () => {
     const names = (await category("Classes", FR)).map((p) => p.name).filter((n) => !/^(Class|Subclass|List of)/.test(n));
     return { source: "forgottenrealms.fandom.com: Category:Classes (every edition, prestige classes too)", tiers: flat("deep-cut", unique(names)) };

@@ -1,6 +1,7 @@
 // The original sources (teams, rosters, LoL, F1, countries, ...). Add new ones in a new file in this folder.
 import { LABEL, byGames, redirectsOf, wikiRedirects, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
+import { spellTable } from "./families.mjs";
 import { cats, DESTINY } from "./inside.mjs";
 
 /** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
@@ -589,7 +590,9 @@ export default {
   async DND_SPELLS() {
     const d = await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500");
     const fr = await castOf(["https://forgottenrealms.fandom.com", ["Spells", "Cantrips"]])();
-    return [`D&D 5e SRD via open5e.com + ${fr.source}`, flat("deep-cut", [...d.results.map((s) => s.name), ...fr.entries.map((e) => e.name)])];
+    const all = (await spellTable("spells")).map((x) => x.name); // every 5e book: Tasha's Mind Whip, Spirit Shroud, Tsunami
+    if (all.length < 300) throw new Error("dnd5e.wikidot.com layout changed");
+    return [`D&D 5e SRD via open5e.com + dnd5e.wikidot.com spell table (every 5e book) + ${fr.source}`, flat("deep-cut", [...d.results.map((s) => s.name), ...all, ...fr.entries.map((e) => e.name)])];
   },
   async DND_MONSTERS() {
     const d = await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500");
