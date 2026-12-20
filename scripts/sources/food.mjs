@@ -159,51 +159,6 @@ export default {
     for (const [name, al] of cands) addAliases(aliases, seen, name, al);
     return { source: "Wikipedia: List of dim sum dishes", method: `Every dish in Wikipedia's List of dim sum dishes (${items.length}). Unranked: the prompt hand-tiers the head.`, tiers: { "deep-cut": items }, aliases };
   },
-  async VIETNAMESE_DISHES() {
-    const rows = wikiTables(await wikitext("List of Vietnamese dishes"));
-    const items = [], seen = new Set(), cands = [];
-    for (const c of rows) {
-      const raw = c[0].replace(/<ref[\s\S]*?<\/ref>|<ref[^>]*\/>|<!--[\s\S]*?-->/g, "");
-      const parts = raw.split(/''+/);
-      const name = stripWiki(parts[0]).replace(/\s*\([^)]*\)$/, "").trim();
-      if (!name || name.length > 55 || /^(File|Image|Category):/i.test(name) || /dishes$/i.test(name) || seen.has(key(name))) continue;
-      seen.add(key(name));
-      items.push(name);
-      const al = [];
-      for (const p of parts.slice(1)) for (const sub of p.split(/,|\bor\b/)) {
-        const a = stripWiki(sub).replace(/\s*\([^)]*\)/g, "").trim();
-        if (a && a.length <= 40) al.push(a);
-      }
-      const m = wholeLink(parts[0]);
-      if (m && !/ as food|juice$/i.test(m[1])) al.push(stripWiki(m[1]));
-      if (/\bor\b/.test(name)) for (const s of name.split(/\s+or\s+/)) al.push(s.trim());
-      cands.push([name, al]);
-    }
-    const aliases = {};
-    for (const [name, al] of cands) addAliases(aliases, seen, name, al);
-    return { source: "Wikipedia: List of Vietnamese dishes", method: `Every dish and drink in Wikipedia's List of Vietnamese dishes (${items.length}). Unranked: the prompt hand-tiers the head.`, tiers: { "deep-cut": items }, aliases };
-  },
-  async THAI_DISHES() {
-    const rows = wikiTables(await wikitext("List of Thai dishes"));
-    const items = [], seen = new Set(), cands = [];
-    for (const c of rows) {
-      const raw0 = c[0].replace(/<ref[\s\S]*?<\/ref>|<ref[^>]*\/>|<!--[\s\S]*?-->/g, "").trim();
-      const name = stripWiki(raw0).replace(/\s*\([^)]*\)$/, "").trim();
-      if (!name || name.length > 55 || /^(File|Image|Category):/i.test(name) || seen.has(key(name))) continue;
-      seen.add(key(name));
-      items.push(name);
-      const al = [];
-      const m = wholeLink(raw0);
-      if (m && !/Hainanese|Omelette|Porridge|Congee|Glutinous/i.test(m[1])) al.push(noParen(stripWiki(m[1])));
-      const engRaw = (c[2] ?? "").replace(/\[\[(?::?(?:File|Image):[^\]]*)\]\]/gi, "");
-      const eng = noParen(stripWiki(engRaw)).replace(/"/g, "").trim();
-      if (eng && eng.length >= 3 && eng.length <= 30 && !/^(File|Image|Category):/i.test(eng) && !/^(Concentrated|Foreigner|Mixed|Plain|Stuffed|Fried|Steamed|Grilled|Deep|Red roast|Egg noodles|Noodles|Thai noodle|Exploded)/i.test(eng)) al.push(eng);
-      cands.push([name, al]);
-    }
-    const aliases = {};
-    for (const [name, al] of cands) addAliases(aliases, seen, name, al);
-    return { source: "Wikipedia: List of Thai dishes", method: `Every dish and drink in Wikipedia's List of Thai dishes (${items.length}). Unranked: the prompt hand-tiers the head.`, tiers: { "deep-cut": items }, aliases };
-  },
 };
 
 const FRUIT_FIX = {

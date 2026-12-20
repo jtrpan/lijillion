@@ -650,10 +650,6 @@ export default {
     const d = firstLinks(await wikitext("List of Japanese dishes")).filter((x) => /^[A-ZŌÚÉ]/.test(x.name) && !/^(List|Japanese|Rice|Category)/.test(x.name) && !NOT_JAPANESE.has(x.name));
     return ["Wikipedia: List of Japanese dishes", await tiered(d)];
   },
-  async KOREAN_DISHES() {
-    const d = firstLinks(await wikitext("List of Korean dishes")).filter((x) => /^[A-Z]/.test(x.name) && !/^(List|Korean|Category)/.test(x.name));
-    return ["Wikipedia: List of Korean dishes", await tiered(d)];
-  },
   async KITCHEN_UTENSILS() {
     const rows = firstCells(await wikitext("List of food preparation utensils")).filter((u) => /^[A-Z]/.test(u.name) && !/px|alt=/.test(u.name));
     return ["Wikipedia: List of food preparation utensils", await tiered(rows)];

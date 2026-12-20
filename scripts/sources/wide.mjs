@@ -40,6 +40,8 @@ async function tree(root, depth = 2, host = W) {
   }
   return [...seen];
 }
+// A category tree also holds events, industries and businesses: "2007 Vietnam food scare", "Pho 75", "Calbee".
+const TREE_JUNK = /\b(scare|crisis|production|industry|culture|consumption|festivals?|marketplace|bakery|alley|group|company|brewery|distillery)\b|\b(in|of) (Japan|Korea|South Korea|North Korea|Thailand|Vietnam)$|Kitchen$|Place$|^Pho \d|^Phở (Hòa|Ta)$|^Pho Oregon$|^(Hajime Sato|Hanaya Yohei|Curry Shop Shimizu|Diane's Place|Tao Bin|Thai-Denmark|Découverte du Sushi)$/i;
 const wide = ({ cats = [], trees = [], pages = [], host = W, stop, drop, lists = [], aliases }) => async () => {
   const named = new Set(cats); // a subcategory from a tree may hold only subcategories
   for (const t of trees) cats = [...new Set([...cats, ...await tree(t, 2, host)])];
@@ -50,7 +52,7 @@ const wide = ({ cats = [], trees = [], pages = [], host = W, stop, drop, lists =
     out.push(...l.map((p) => p.name)); titles.push(...l.map((p) => p.title));
   }
   for (const p of pages) out.push(...onPage(await wikitext(p, host), stop));
-  const names = unique([...lists.flatMap(listFile), ...out].map((n) => noParen(n.replace(/&amp;/g, "&").trim())).filter((n) => n.length > 1 && n.length < 46 && !JUNK.test(n) && !drop?.test(n)));
+  const names = unique([...lists.flatMap(listFile), ...out].map((n) => noParen(n.replace(/&amp;/g, "&").trim())).filter((n) => n.length > 1 && n.length < 46 && !JUNK.test(n) && !drop?.test(n) && !(trees.length && TREE_JUNK.test(n))));
   return { source: `${host.slice(8)}: ${[...cats.map((c) => `Category:${c}`), ...pages, ...lists.map((l) => `our list ${l}`)].join(" + ")}`,
     // "Rice", "Round": everyday words only count typed exactly, for a Wrister.
     tiers: flat("deep-cut", names.filter((n) => !isCommonWord(n))), exact: names.filter((n) => isCommonWord(n)), aliases: { ...await redirects([...new Set([...titles, ...names])], names, host, drop), ...aliases?.(names) } };
@@ -117,12 +119,7 @@ export default {
   CANADIAN_FOODS: wide({ cats: ["Canadian cuisine", "Canadian desserts", "Canadian snack foods", "Cuisine of Quebec", "Cuisine of Newfoundland and Labrador", "Canadian confectionery", "Canadian drinks", "Indigenous cuisine in Canada", "Canadian cuisine stubs",
     ..."Alberta|British Columbia|Manitoba|New Brunswick|Ontario|Prince Edward Island|Saskatchewan|Nova Scotia|Yukon|Atlantic Canada|Western Canada".split("|").map((p) => `Cuisine of ${p}`),
     "Acadian cuisine", "Canadian Chinese cuisine", "First Nations cuisine in Canada", "Inuit cuisine", "Jewish Canadian cuisine", "Métis cuisine", "Canadian meat dishes", "Canadian seafood dishes", "Food made from maple"], pages: ["Canadian cuisine"], stop: /\n==+\s*(?:Food festivals|Festivals|Cultivars|Agricultur)/i, drop: /Brew|Factories|Food Guide|with the Wolfman|Oven$|grilling|^(Beauty's Luncheonette|Big 8 Beverages|Co-op Atlantic|Corby Spirit and Wine|East Coast Bakery|Eric Chong|Extra Foods|Inez Cook|Le Piment Rouge|Needs Convenience|Real Atlantic Superstore|Save-On-Foods|SaveEasy|Wok with Yan|Yukon Liquor Corporation|Cuisine of the Maritimes|Chinese restaurant|House dish|Jardin Tiki)$|^(AnnaLena|Back|Calgary|Labrador|West Coast|Brands|St\. Lawrence|La Binerie Mont-Royal|Le Riopelle|Clam garden|Liliget Feast House|Coffeehouses.*|Miscellaneous.*|Pizzerias|Condiments|Mr|Québécois dish|Doukhobour-Canadian|La Poutine Week|Reload|J\.P|hamburger|chow mein|Pancake|Donald Sutherland|Snacks|Cereal|Coffee|Bread|Toffee|Fast food|Alcohol Global.*|Non-alcoholic drinks|Pudding|Chocolate (bars|candy)|Candy\/sweets)$/ }),
-  JAPANESE_FOODS: wide({ lists: ["JAPANESE_DISHES"], cats: ["Japanese cuisine", "Ramen", "Japanese desserts and sweets"], pages: ["List of Japanese desserts and sweets", "List of Japanese condiments"], drop: /restaurant|museum|instant noodle brands/i }),
-  // Every subcategory of Korean cuisine, two levels down (soups and stews, noodles, Banchan, drinks, Bunsik, street food).
-  KOREAN_FOODS: wide({ lists: ["KOREAN_DISHES"], trees: ["Korean cuisine"], pages: ["List of Korean desserts"],
-    drop: /^(Korean|South Korean|North Korean) cuisine$|^Cuisine of|culture in|consumption in|^Food festivals|^Beer in|^Craft beer|^(Haidilao|Cafe Lily|Chi'Lantro BBQ|Dabang|Jangdokdae|Gimjang)$/ }),
-  THAI_FOODS: wide({ lists: ["THAI_DISHES"], cats: ["Thai cuisine", "Thai desserts and snacks"], pages: ["List of Thai desserts and snacks"] }),
-  VIETNAMESE_FOODS: wide({ lists: ["VIETNAMESE_DISHES"], cats: ["Vietnamese cuisine"] }),
+  JAPANESE_FOODS: wide({ lists: ["JAPANESE_DISHES"], cats: ["Japanese cuisine", "Ramen", "Japanese desserts and sweets"], trees: ["Japanese cuisine"], pages: ["List of Japanese desserts and sweets", "List of Japanese condiments"], drop: /restaurant|museum|instant noodle brands/i }),
   DIM_SUM_ALL: wide({ lists: ["DIM_SUM"], cats: ["Dim sum"] }),
   KITCHEN_TOOLS: wide({ lists: ["KITCHEN_UTENSILS"], cats: ["Kitchenware", "Cooking appliances", "Cookware and bakeware", "Food preparation utensils", "Kitchen knives", "Eating utensils", "Serving utensils"], pages: ["List of cooking appliances", "List of cooking vessels", "List of eating utensils"] }),
   SEASONINGS: wide({ lists: ["SPICES_AND_HERBS"], cats: ["Herbs", "Spices", "Herb and spice mixtures"], drop: /^Spinach dock$/i }), // a sorrel redirect: "Spinach" would match it

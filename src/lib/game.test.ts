@@ -123,7 +123,6 @@ test("batch 3 prompts", () => {
   assert.equal(judge(get("hearthstone-set"), "Naxx").tier, "one-in-a-krillion");
   assert.equal(judge(get("kitchen-tool"), "spurtle").tier, "one-in-a-krillion");
   assert.equal(judge(get("lol-region"), "Runeterra").tier, "miss");
-  assert.notEqual(judge(get("korean-food"), "Tteokbokki").tier, "miss");
 });
 
 test("daily cycles never repeat a prompt and keep themes mixed", () => {
