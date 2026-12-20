@@ -7137,6 +7137,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["Pokémon Wiki, Category:First partner Pokémon, retrieved 2026-12-17", "Pokémon Wiki first partner Pokémon (Gen 1-9 main series) + Yellow/Let's Go partners; names via PokéAPI, Dec 2026"],
     alsoValid: "POKEMON_STARTERS",
     headByHand: true,
+    listAliases: {"Bulba":"Bulbasaur"},
     answers: [
       { text: "Charmander", aliases: ["Hitokage"], tier: "plankton", points: 10 },
       { text: "Pikachu", tier: "plankton", points: 10 },
@@ -8124,7 +8125,7 @@ export const PROMPTS: Prompt[] = [
     rules: "All 1,025 species. Forms (Mega, Alolan, Gigantamax) aren't separate answers. MissingNo. is a glitch.",
     sources: ["PokéAPI database (species, types), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
     alsoValid: "POKEMON",
-    listAliases: { "Mister Mime": "Mr. Mime" },
+    listAliases: {"Mister Mime":"Mr. Mime","Female Nidoran":"Nidoran♀","Nidoran Female":"Nidoran♀","Nidoran F":"Nidoran♀","Male Nidoran":"Nidoran♂","Nidoran Male":"Nidoran♂","Nidoran M":"Nidoran♂","Bulba":"Bulbasaur"},
     answers: [
       { text: "Pikachu", tier: "plankton", points: 10 },
       { text: "Charizard", tier: "plankton", points: 10 },
@@ -8145,6 +8146,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Gen 1: Bulbasaur (#1) to Mew (#151).",
     sources: ["PokéAPI database (species, types), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
     alsoValid: "POKEMON_GEN1",
+    listAliases: {"Female Nidoran":"Nidoran♀","Nidoran Female":"Nidoran♀","Nidoran F":"Nidoran♀","Male Nidoran":"Nidoran♂","Nidoran Male":"Nidoran♂","Nidoran M":"Nidoran♂","Bulba":"Bulbasaur"},
     answers: [
       { text: "Pikachu", tier: "plankton", points: 10 },
       { text: "Charmander", tier: "plankton", points: 10 },
@@ -8204,6 +8206,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Its normal form's type counts (either of two types). Regional forms and Megas don't change it.",
     sources: ["PokéAPI database (species, types), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
     alsoValid: "POKEMON_GRASS",
+    listAliases: {"Bulba":"Bulbasaur"},
     answers: [
       { text: "Bulbasaur", tier: "plankton", points: 10 },
       { text: "Venusaur", tier: "plankton", points: 10 },
@@ -8880,6 +8883,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Its normal form's type counts (either of two types). Regional forms and Megas don't change it.",
     sources: ["PokéAPI database (species, types), Wikidata sitelinks for familiarity, retrieved 2026-12-12"],
     alsoValid: "POKEMON_POISON",
+    listAliases: {"Female Nidoran":"Nidoran♀","Nidoran Female":"Nidoran♀","Nidoran F":"Nidoran♀","Male Nidoran":"Nidoran♂","Nidoran Male":"Nidoran♂","Nidoran M":"Nidoran♂","Bulba":"Bulbasaur"},
     answers: [
       { text: "Gengar", tier: "plankton", points: 10 },
       { text: "Ekans", tier: "plankton", points: 10 },
