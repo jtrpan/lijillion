@@ -1,11 +1,13 @@
 {
  "name": "DESTINY_EXOTIC_SNIPERS",
- "source": "destinypedia.com: pages in Category:Exotic weapons and Category:Sniper Rifles",
- "retrieved": "2026-12-17",
+ "source": "destinypedia.com: pages in Category:Exotic weapons and Category:Sniper Rifles; aliases from DESTINY_EXOTICS",
+ "retrieved": "2026-12-20",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASniper+Rifles&cmlimit=500&cmnamespace=0",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+weapons&cmlimit=500&cmnamespace=0"
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+weapons&cmlimit=500&cmnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AExotic+weapons&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&titles=Black+Spindle%7CBorealis%7CCloudstrike%7CD.A.R.C.I.%7CHereafter%7CIce+Breaker%7CIzanagi%27s+Burden%7CNo+Land+Beyond%7CPatience+and+Time%7CStill+Hunt%7CWhisper+of+the+Worm%7CZen+Meteor&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -23,5 +25,9 @@
    "Zen Meteor"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Shut Up and Get Behind Me": "Patience and Time",
+  "New Land Beyond": "No Land Beyond",
+  "X-032782": "Ice Breaker"
+ }
 }

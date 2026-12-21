@@ -1,4 +1,5 @@
 // "Inside the game" lists: one game's things cut by a property (a race, a region, a weapon class, a campaign).
+import { readFileSync } from "node:fs";
 import { byQuantile, category, flat, get, isCommonWord, key, noParen, redirectsInto, redirectsOf, wikitext } from "../lib.mjs";
 import { NICKNAMES, proPicks } from "./riot.mjs";
 import { pokeRows, species } from "./pokemon.mjs";
@@ -7,6 +8,21 @@ const SC = "https://starcraft.fandom.com", COD = "https://callofduty.fandom.com"
 const DL = "https://deadlock.wiki", MC = "https://minecraft.wiki", FR = "https://forgottenrealms.fandom.com";
 /** One of each name ("Chill Touch" and "Chill touch" are the same answer). */
 const unique = (names) => [...new Map(names.map((n) => [key(n), n]).reverse()).values()].reverse();
+/** Page titles linked in Destinypedia navbox templates (catches items missing Category:Exotic weapons/armor, like Trespasser & The Sixth Coyote). */
+const DP_EXPANSION = /^(Category:|Template:|Destiny|Rise of Iron|The Taken King|The Dark Below|House of Wolves|Curse of Osiris|Warmind|Forsaken|Shadowkeep|Beyond Light|The Witch Queen|Lightfall|The Final Shape|The Edge of Fate|Renegades|Season |Episode:|Reclamation|Monument|30th|\(\(|.*\(Adept\))/;
+async function dpTemplateTitles(templates) {
+  const out = [];
+  for (const t of templates) {
+    const w = await wikitext(t, DESTINY).catch(() => "");
+    for (const m of w.matchAll(/\[\[([^\]|#]+)(?:\|[^\]]+)?\]\]/g)) {
+      const target = m[1].trim();
+      if (!DP_EXPANSION.test(target)) out.push(target);
+    }
+  }
+  return [...new Set(out)];
+}
+const dpExoticWeapons = () => dpTemplateTitles(["Template:Exotic weapons/D1", "Template:Exotic weapons/D2"]);
+const dpExoticArmor = () => dpTemplateTitles(["D1", "D2"].flatMap((g) => ["helmets", "gauntlets", "chests", "boots", "class"].map((s) => `Template:Exotic armor/${g}/${s}`)));
 /**
  * Every page of one or more wiki categories, all Bar Down (the head is hand-tiered in prompts.ts).
  * `more`: looser categories where a title that's a normal English word ("Bus", "Garden") is left out.
@@ -65,7 +81,10 @@ const owRole = (role) => async () => {
   // The Overwatch Wiki's redirects: real names (Lena Oxton), old names, short forms; not skins or abilities.
   const aliases = Object.fromEntries((await redirectsOf(heroes, "https://overwatch.fandom.com"))
     .filter(([from]) => !have.has(key(from)) && !/\/|skin|sniper|unnamed|fan the hammer|bonebreaker|space ranger/i.test(from)));
-  return { source: `OverFast API (Blizzard's hero pages): role = ${role}; Overwatch Wiki redirects as aliases`, tiers: flat("deep-cut", heroes), aliases };
+  // + infobox real names already on OVERWATCH_HEROES (Elizabeth Caledonia Ashe, Fika Lindholm, Tamuka Yeukai…).
+  const main = JSON.parse(readFileSync(new URL("../../src/data/lists/OVERWATCH_HEROES.json", import.meta.url), "utf8")).aliases ?? {};
+  for (const [a, to] of Object.entries(main)) if (have.has(key(to)) && !have.has(key(a)) && !aliases[a]) aliases[a] = to;
+  return { source: `OverFast API (Blizzard's hero pages): role = ${role}; Overwatch Wiki redirects + OVERWATCH_HEROES aliases`, tiers: flat("deep-cut", heroes), aliases };
 };
 const spells = (label, keep, ...frCats) => async () => {
   const v1 = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.map((s) => ({ ...s, level: s.level_int }));
@@ -95,7 +114,7 @@ const lastNames = (names) => Object.fromEntries(names.filter((n) => /^[A-Z][a-z]
   !isCommonWord(f) && !names.includes(f) && all.filter(([g]) => g === f).length === 1));
 const POKE = "https://pokemon.fandom.com";
 
-export { SC, COD, DESTINY, MC, FR, cats, both, wikiAliases, champs, region, items, owRole, unique };
+export { SC, COD, DESTINY, MC, FR, cats, both, wikiAliases, champs, dpExoticArmor, dpExoticWeapons, region, items, owRole, unique };
 export default {
   SC2_PROTOSS: units("Protoss"),
   SC2_TERRAN: units("Terran"),
@@ -118,10 +137,15 @@ export default {
   LEAGUE_CRIT: items("critical strike", ["CriticalStrike"]),
   OVERWATCH_TANKS: owRole("tank"),
   OVERWATCH_SUPPORTS: owRole("support"),
-  DESTINY_DESTINATIONS: cats(DESTINY, ["Destinations", "Planets", "Moons"], { more: ["Locations"], drop: /^(Destination|Location|Planet|Shooting Range)s?$/ }),
+  DESTINY_DESTINATIONS: cats(DESTINY, ["Destinations", "Planets", "Moons", "Realms"], { more: ["Locations", "Cities"], drop: /^(Destination|Location|Planet|Shooting Range)s?$/ }),
   DESTINY_STRIKES: cats(DESTINY, ["Strikes"], { drop: /^Strikes?$/ }),
   DESTINY_EXOTIC_HAND_CANNONS: both(DESTINY, "Exotic weapons", "Hand Cannons"),
-  DESTINY_EXOTIC_ARMOR: cats(DESTINY, ["Exotic armor"], { drop: /^Exotic/ }),
+  async DESTINY_EXOTIC_ARMOR() {
+    const r = await cats(DESTINY, ["Exotic armor"], { drop: /^Exotic|Shell$|^Trichromatica$/ })();
+    const extra = (await dpExoticArmor()).map(noParen).filter((n) => !/^Exotic|Shell$|^Trichromatica$/.test(n));
+    const names = unique([...r.tiers["deep-cut"], ...extra]);
+    return { ...r, source: `${r.source} + Template:Exotic armor/D1 & D2`, tiers: flat("deep-cut", names) };
+  },
   DEADLOCK_WEAPON_ITEMS: cats(DL, ["Weapon Items"], { drop: /Items$/ }),
   DEADLOCK_VITALITY_ITEMS: cats(DL, ["Vitality Items"], { drop: /Items$/ }),
   DEADLOCK_SPIRIT_ITEMS: cats(DL, ["Spirit Items"], { drop: /Items$/ }),

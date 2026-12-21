@@ -1,7 +1,7 @@
 // The other halves of "inside the game": every class, school, gun type, region and recipe, not just one of each.
 import { readFileSync } from "node:fs";
-import { category, flat, get, key, noParen, wikitext } from "../lib.mjs";
-import { COD, DESTINY, FR, MC, SC, both, cats, items, owRole, region, champs, unique } from "./inside.mjs";
+import { category, flat, get, key, noParen, wikiRedirects, wikitext } from "../lib.mjs";
+import { COD, DESTINY, FR, MC, SC, both, cats, items, owRole, region, champs, dpExoticArmor, dpExoticWeapons, unique } from "./inside.mjs";
 import { pokeRows } from "./pokemon.mjs";
 
 const LOL = "https://wiki.leagueoflegends.com/en-us", APEX = "https://apexlegends.fandom.com", SMASH = "https://www.ssbwiki.com";
@@ -70,16 +70,28 @@ const apex = (cat, k, re) => async () => {
 };
 /** Exotic armor by the class that wears it (Destinypedia infobox). Some pieces exist for two classes. */
 const exoticArmor = (cls) => async () => {
+  const seen = new Set(), pages = [];
+  for (const p of await category("Exotic armor", DESTINY)) if (!seen.has(p.title)) { seen.add(p.title); pages.push({ title: p.title, name: p.name }); }
+  for (const t of await dpExoticArmor()) if (!seen.has(t)) { seen.add(t); pages.push({ title: t, name: noParen(t) }); }
   const out = [];
-  for (const p of await category("Exotic armor", DESTINY)) {
+  for (const p of pages) {
     if (/Shell$|^Exotic|^Trichromatica$/.test(p.name)) continue;
     const w = await wikitext(p.title, DESTINY), c = field(w, "class");
     if ((/Hunter|Titan|Warlock/.test(c) ? c : w.match(/\b(Hunter|Titan|Warlock)\b/)?.[0] ?? "").includes(cls)) out.push(p.name);
   }
-  return list(`destinypedia.com: Category:Exotic armor worn by ${cls}s`, out);
+  return aliasesOf("DESTINY_EXOTIC_ARMOR", list(`destinypedia.com: Category:Exotic armor + Template:Exotic armor/D1 & D2 worn by ${cls}s`, out));
 };
-const exotic = (...types) => async () => list(`destinypedia.com: pages in Category:Exotic weapons and ${types.map((t) => `Category:${t}`).join(" or ")}`,
-  (await Promise.all(types.map((t) => both(DESTINY, "Exotic weapons", t)()))).flatMap((r) => r.tiers["deep-cut"]).map((n) => n.replace(/^\(\((.*)~\)\)$/, "$1")));
+const exotic = (...types) => async () => {
+  const tpl = new Set((await dpExoticWeapons()).map((t) => key(noParen(t))));
+  const out = [];
+  for (const t of types) {
+    const inCat = await category(t, DESTINY);
+    const inExo = (await both(DESTINY, "Exotic weapons", t)()).tiers["deep-cut"];
+    out.push(...inExo.map((n) => n.replace(/^\(\((.*)~\)\)$/, "$1")));
+    for (const p of inCat) if (tpl.has(key(p.name))) out.push(p.name);
+  }
+  return aliasesOf("DESTINY_EXOTICS", list(`destinypedia.com: pages in Category:Exotic weapons (or Template:Exotic weapons/D1 & D2) and ${types.map((t) => `Category:${t}`).join(" or ")}`, out));
+};
 const buildings = (race) => cats(SC, [`StarCraft II ${race} buildings`, `StarCraft ${race} buildings`], { drop: /^(Augustgrad gates)$/ });
 
 // D&D: the free rules plus every 5e book's spell table, plus the Forgotten Realms wiki (older editions).
@@ -109,9 +121,18 @@ const damage = (type, ...frCats) => async () => {
 };
 const monsters = (srdType, ...frCats) => async () => {
   const d = (await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500")).results;
-  const fr = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().map((p) => p.name).filter((n) => !/^List of/.test(n));
-  return list(`D&D 5e SRD monsters of type ${srdType} (open5e.com) + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}`,
-    [...(srdType ? d.filter((m) => new RegExp(srdType, "i").test(m.type + " " + (m.subtype ?? ""))).map((m) => m.name) : []), ...fr]);
+  const frPages = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().filter((p) => !/^List of/.test(p.name));
+  const fr = frPages.map((p) => p.name);
+  const redirs = await wikiRedirects([...new Set(frPages.map((p) => p.title))], FR);
+  const out = unique([...(srdType ? d.filter((m) => new RegExp(srdType, "i").test(m.type + " " + (m.subtype ?? ""))).map((m) => m.name) : []), ...fr]);
+  const have = new Set(out.map(key));
+  const aliases = {};
+  for (const [a, to] of Object.entries(redirs)) {
+    if (have.has(key(a))) continue;
+    const target = out.find((n) => key(n) === key(to));
+    if (target) { aliases[a] = target; have.add(key(a)); }
+  }
+  return { source: `D&D 5e SRD monsters of type ${srdType} (open5e.com) + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")} (+ redirects)`, tiers: flat("deep-cut", out), ...(Object.keys(aliases).length && { aliases }) };
 };
 
 /** Bulbapedia's own league tables: {{gldr|...|ldr=Brock|...}} under "===Indigo League===". */
@@ -258,10 +279,10 @@ export default {
     return list(`D&D 5e SRD (open5e.com): spells that give back hit points + ${FR.slice(8)}: Category:Healing spells`,
       [...DAMAGE.healing, ...all.filter((s) => /regains?[^.]{0,60}hit points?|restores?[^.]{0,40}hit points?/i.test(s.desc)).map((s) => s.name), ...(await category("Healing spells", FR)).map((p) => p.name)]);
   },
-  DND_DRAGONS: monsters("dragon", "Dragons"),
-  DND_UNDEAD: monsters("undead", "Undead"),
-  DND_FIENDS: monsters("fiend", "Fiends", "Demons", "Devils"),
-  DND_GIANTS: monsters("giant", "Giants"),
+  DND_DRAGONS: monsters("dragon", "Dragons", "Dragons (5e)", "Dragons (5.5)", "True dragons", "Dracoliches", "Greatwyrms", "Red dragons", "Blue dragons", "Green dragons", "Black dragons", "White dragons", "Gold dragons", "Silver dragons", "Bronze dragons", "Brass dragons", "Copper dragons", "Platinum dragons"),
+  DND_UNDEAD: monsters("undead", "Undead", "Undead (5e)", "Undead (5.5)"),
+  DND_FIENDS: monsters("fiend", "Fiends", "Fiends (5e)", "Fiends (5.5)", "Demons", "Devils", "Archfiends", "Demon lords", "Archdevils", "Lords of the Nine", "Yugoloths"),
+  DND_GIANTS: monsters("giant", "Giants", "Giants (5e)", "True giants", "Giant-kin"),
   ...Object.fromEntries(Object.entries({ KANTO: "Indigo", JOHTO: "Johto", HOENN: "Hoenn", SINNOH: "Sinnoh", UNOVA: "Unova", KALOS: "Kalos", GALAR: "Galar", PALDEA: "Paldea" }).map(([r, l]) => [`POKEMON_${r}_LEADERS`, leaders(l)])),
   POKEMON_ELITE_FOUR: cats(POKEWIKI, ["Elite Fours"], { drop: /^(Elite Four|Geeta|Hapu)$/ }),
   POKEMON_CHAMPIONS: cats(POKEWIKI, ["Pokémon Champions"], { drop: /^Pokémon Champion$/ }),

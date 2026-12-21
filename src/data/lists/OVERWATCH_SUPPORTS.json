@@ -1,7 +1,7 @@
 {
  "name": "OVERWATCH_SUPPORTS",
- "source": "OverFast API (Blizzard's hero pages): role = support; Overwatch Wiki redirects as aliases",
- "retrieved": "2026-12-18",
+ "source": "OverFast API (Blizzard's hero pages): role = support; Overwatch Wiki redirects + OVERWATCH_HEROES aliases",
+ "retrieved": "2026-12-20",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://overfast-api.tekrop.fr/heroes",
@@ -53,6 +53,8 @@
   "Juno Teo Minh": "Juno",
   "Aqua": "Wuyang",
   "Wuyang Ye": "Wuyang",
-  "Mizuki Kawano": "Mizuki"
+  "Mizuki Kawano": "Mizuki",
+  "Tamuka Yeukai": "Doctrine",
+  "Fika Lindholm": "Jetpack Cat"
  }
 }
