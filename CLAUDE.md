@@ -330,3 +330,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Music and Streamers have 2 prompts each: asked James whether to fold them back or add prompts (no answer yet).
   **Next**: D&D classes/conditions/damage types, Destiny, then other prompts; remaining Steam games (Avorion, TW:WH2,
   Monster Hunter, Borderlands, XCOM 2); paused MLB/NBA/NFL batch (untracked us-sports.mjs, don't stage).
+- **2026-12-22**: Antigravity worked on branch `antigravity/answers` (commit 23b6f55 "Antigravity mid work", pushed): Destiny
+  exotics from Destinypedia navbox templates, D&D classes (any edition) / monster types / 2024 SRD spells + FR redirects,
+  Overwatch roles, golden cases. npm test was 17/17 on it. **Next session: review that branch, merge into main, then keep
+  fixing prompts** (D&D conditions/damage types, Destiny, the rest). James works on `main` in this folder; agents should use
+  their own worktree (`git worktree add ../Mattillion-antigravity antigravity/answers`).
