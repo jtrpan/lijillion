@@ -1,12 +1,12 @@
-# 🏒 Mattillion
+# 🏮 Lijiang Tower
 
-**One in a Matthew.** It's Krillion, but only for Matt, and it's hockey night in Ottawa: every day you get one game of 7 prompts (shots) with 25 seconds each, and you're trying to name the *rarest* valid answer. Obvious answers are Empty Netters. Obscure ones go bar down, and the rarest answer on each prompt scores **The Michigan** (goal horn included).
+It's Krillion, but only for Matt and the boys, set on a night in Lijiang Tower: every day you get one match of 7 prompts (rounds) with 25 seconds each, and you're trying to name the *rarest* valid answer. Obvious answers are Body Shots. Obscure ones are Team Wipes, and the rarest answer on each prompt is the **Play of the Game** (gong and fireworks included). The old hockey-night theme lives on the `hockey-night` branch.
 
 There's no backend, no accounts and no tracking. Progress lives in `localStorage`, it installs to the home screen like an app, and after the first visit it works offline too.
 
 > **Stack:** Vite + React + TypeScript + Tailwind. It's a static single-page game with no server, so there was no reason to use Next.js.
 
-**Goal types (tiers):** 🔔 Off the Post 0 (wrong) · 🥅 Empty Netter 10 · 🌀 Spin-o-rama 15 (clever, but everyone tries it) · 🏒 Wrister 30 · 🎯 Snipe 60 · 💥 Bar Down 85 · 🚨 The Michigan 100. In the code they keep their old ocean ids (`plankton`, `too-clever`, `schooler`, `rare`, `deep-cut`, `one-in-a-krillion`), so saved games and the prompt file didn't have to change.
+**Plays (tiers):** 💨 Whiff 0 (wrong) · 🔫 Body Shot 10 · 🌀 Boop 15 (clever, but everyone tries it) · ⚔️ Final Blow 30 · 🎯 Headshot 60 · 💥 Team Wipe 85 · 🎆 Play of the Game 100. In the code they keep their old ocean ids (`plankton`, `too-clever`, `schooler`, `rare`, `deep-cut`, `one-in-a-krillion`), so saved games and the prompt file didn't have to change.
 
 ---
 
@@ -44,7 +44,7 @@ Or by hand: the only file you touch is [`src/data/prompts.ts`](src/data/prompts.
     { text: "Monaco",   tier: "plankton",   points: 10 },
     { text: "Silverstone", tier: "plankton", points: 10 },
     { text: "Circuit Gilles Villeneuve", aliases: ["Montreal", "Gilles Villeneuve"], tier: "too-clever", points: 15,
-      note: "Montreal. The Canadian answer. Spin-o-rama." },   // optional custom roast
+      note: "Montreal. The Canadian answer. Boop." },   // optional custom roast
     { text: "Suzuka",   tier: "schooler",   points: 30 },
     { text: "Interlagos", tier: "rare",     points: 60 },
     { text: "Mugello",  tier: "deep-cut",   points: 85 },
@@ -69,10 +69,10 @@ Mattillion does the same with **Wikipedia page views**. `npm run data` downloads
 
 | Rank | Tier |
 |---|---|
-| Top ~8% (at most 12) | Plankton (Empty Netter) |
-| Next ~22% | Schooler (Wrister) |
-| Next 30% | Rare (Snipe) |
-| The rest | Deep Cut (Bar Down) |
+| Top ~8% (at most 12) | Plankton (Body Shot) |
+| Next ~22% | Schooler (Final Blow) |
+| Next 30% | Rare (Headshot) |
+| The rest | Deep Cut (Team Wipe) |
 
 It also adds the short forms people type: team nicknames ("Bruins"), driver surnames ("Hamilton") and circuit names ("Monza"), but only where they're unique within a list. Hand-written answers in `prompts.ts` always win.
 
@@ -104,8 +104,7 @@ How matching works (details: [`docs/MATCHING_DESIGN.md`](docs/MATCHING_DESIGN.md
 
 - Case, accents, spaces, punctuation and a leading "The" are ignored. Plurals count ("Creepers" → Creeper).
 - Small typos are forgiven, but only when the fix is clear: same first letter, one best match, and the typed word isn't
-  a real word or a common name. Typing "Karen" never turns into Garen. A corrected answer scores at most a Snipe, unless
-  it's one letter off a long name.
+  a real word or a common name. Typing "Karen" never turns into Garen. A corrected answer scores its full tier.
 - Off-list answers are a **Miss**, like in Krillion: the lists are meant to be complete. Part of a listed name counts if
   it's at least half of it ("Bronze Dragon" → "Adult Bronze Dragon"). If a part fits two answers, the game asks
   "Which one?".
@@ -147,7 +146,7 @@ a day's game never re-deals a prompt Matt played in the last 60 days, and games 
 **Live at https://jtrpan.ca/mattillion/** (GitHub Pages). Every push to `main` rebuilds and publishes it
 (`.github/workflows/pages.yml`, about a minute). Run `npm run build` before pushing: CI only builds, the tests gate locally.
 
-On his iPhone: open the link, then **Share → Add to Home Screen**. It opens like an app (puck icon and all) and works offline after the first load.
+On his iPhone: open the link, then **Share → Add to Home Screen**. It opens like an app (tower icon and all) and works offline after the first load.
 
 ---
 
@@ -157,20 +156,20 @@ On his iPhone: open the link, then **Share → Add to Home Screen**. It opens li
 src/data/prompts.ts        ← the ONLY file to edit: prompts, fun facts, intro message, dates, roasts
 src/data/rosters.ts        GENERATED big tiered lists (npm run data); override tiers in prompts.ts
 scripts/build-data.mjs     the data pipeline: Wikipedia, Riot Data Dragon, deadlock.wiki, restcountries
-src/lib/scoring.ts         fuzzy matching, tiers (goal types), ranks, share text
-src/lib/daily.ts           date-seeded game picking, saved results, streaks, trophy-case stats
+src/lib/scoring.ts         fuzzy matching, tiers (plays), ranks, share text
+src/lib/daily.ts           date-seeded game picking, saved results, streaks, career-profile stats
 src/lib/game.test.ts       prompt-bank validator + scoring tests (npm test)
-src/lib/sound.ts           synthesized puck / post / goal-horn sounds (off by default)
-src/components/            StartScreen, GameScreen, Feedback, Recap, Arena (rink + shot tracker), Puck, Shootout, Stats…
+src/lib/sound.ts           synthesized hit / whiff / headshot ding / gong sounds (off by default)
+src/components/            StartScreen, GameScreen, Feedback, Recap, Lijiang (tower, night skyline, round tracker), FreeForAll, Stats…
 editor.html + scripts/prompt-editor.mjs   the dev-only prompt editor (npm run edit)
 public/sw.js               tiny offline cache (+ manifest and icons for Add to Home Screen)
 ```
 
 ## Modes
 
-- **Daily Game**: one per day. You can't replay it the same day, and refreshing mid-prompt counts as a Miss, so a reload isn't a pause button. Half-finished games resume where you left off. The Archive lists every past game, and unplayed ones can still be played.
+- **Daily Match**: one per day. You can't replay it the same day, and refreshing mid-prompt counts as a Miss, so a reload isn't a pause button. Half-finished games resume where you left off. The Archive lists every past game, and unplayed ones can still be played.
 - **Practice**: 7 random prompts, replayable forever. It never touches the daily streak.
-- **Shootout**: pass-and-play for 2–6 people on one device. Everyone gets the same prompt and takes turns naming a new answer in 15 seconds. Repeat an answer, give a wrong one, or run out of time and the goalie makes the save. Points are kept across rounds.
-- **Trophy Case**: lifetime stats from daily games: games, average, best, streaks, every shot by goal type, and every Michigan you've found.
+- **Free-for-All**: pass-and-play for 2–6 people on one device. Everyone gets the same prompt and takes turns naming a new answer in 15 seconds. Repeat an answer, give a wrong one, or run out of time and you're eliminated. Points are kept across rounds.
+- **Career Profile**: lifetime stats from daily matches: matches, average, best, streaks, every round by play, and every Play of the Game you've found.
 
 Deliberately not built: online multiplayer, leaderboards, accounts, any backend.

@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Archive } from "./components/Archive.tsx";
-import { Arena } from "./components/Arena.tsx";
+import { Backdrop } from "./components/Lijiang.tsx";
 import { GameScreen, type Run } from "./components/GameScreen.tsx";
-import { Shootout } from "./components/Shootout.tsx";
+import { FreeForAll } from "./components/FreeForAll.tsx";
 import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
@@ -26,7 +26,7 @@ export default function App() {
 
   const go = (v: View) => smooth(() => setView(v));
   const home = () => go({ name: "start" });
-  // Mid-game the logo asks twice, so a stray tap can't end a game. In the daily game the shot you leave on is a miss (like a reload).
+  // Mid-game the logo asks twice, so a stray tap can't end a game. In the daily game the round you leave on is a miss (like a reload).
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
     if (!leaving) return;
@@ -61,14 +61,14 @@ export default function App() {
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
   const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : view.name === "party" ? 200 : 0;
-  const badge = run ? (run.mode === "daily" ? `${run.label} · Daily` : "Practice") : view.name === "party" ? "Shootout" : undefined;
+  const badge = run ? (run.mode === "daily" ? `${run.label} · Daily` : "Practice") : view.name === "party" ? "Free-for-All" : undefined;
 
   return (
     <div className="relative isolate min-h-dvh">
-      <Arena heat={heat / MAX_POINTS} />
+      <Backdrop heat={heat / MAX_POINTS} />
       <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3">
-        <button onClick={logo} className={`font-arena text-sm tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this game" : "Lijiang Tower home"}>
-          {leaving ? (run?.mode === "daily" ? "TAP AGAIN · SHOT = MISS" : "TAP AGAIN TO LEAVE") : "LIJIANG TOWER"}
+        <button onClick={logo} className={`font-arena text-sm tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this match" : "Lijiang Tower home"}>
+          {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJIANG TOWER"}
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
         <button
@@ -105,7 +105,7 @@ export default function App() {
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}
-        {view.name === "party" && <Shootout onExit={home} />}
+        {view.name === "party" && <FreeForAll onExit={home} />}
         {view.name === "stats" && <Stats dives={dives} today={today} onBack={home} />}
       </main>
     </div>

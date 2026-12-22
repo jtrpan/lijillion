@@ -2,7 +2,7 @@ import { INTRO_MESSAGE, type Tier } from "../data/prompts.ts";
 import { useState, type CSSProperties } from "react";
 import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
-import { Puck } from "./Puck.tsx";
+import { Tower } from "./Lijiang.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, TierBadge } from "./ui.tsx";
 
@@ -11,13 +11,13 @@ const LEGEND = Object.keys(TIERS) as Tier[];
 const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK];
 const SIZE = Object.fromEntries(ALL_PACKS.map((n) => [n, PLAYABLE.filter((p) => packOf(p) === n).length]));
 
-/** Toggle chips: which categories Practice and the Shootout deal from. Saved on this device. */
+/** Toggle chips: which categories Practice and Free-for-All deal from. Saved on this device. */
 function Packs({ off, save }: { off: string[]; save: (next: string[]) => void }) {
   const n = packPool(off).length;
   return (
     <details className={`${CARD} text-left`} open={off.length > 0}>
       <summary className="cursor-pointer text-lg font-black">
-        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Shootout · {!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
+        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Free-for-All · {!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
       </summary>
       <div className="mt-3 flex flex-wrap gap-2">
         {ALL_PACKS.map((name) => {
@@ -47,8 +47,8 @@ function Packs({ off, save }: { off: string[]; save: (next: string[]) => void })
 function Ticker({ dives, today }: { dives: Dives; today: string }) {
   const s = careerStats(dives, today);
   const items = s.played
-    ? [`🏒 ${s.played} game${s.played > 1 ? "s" : ""} played`, `🏆 Best ${s.best?.points} pts`, `📊 Average ${s.average}`, `🚨 ${s.michigans.length} Michigan${s.michigans.length === 1 ? "" : "s"}`, `🔥 Streak ${s.streak}`, `⭐ Best streak ${s.bestStreak}`]
-    : ["🏒 Welcome to the rink", "7 shots a day", "Rarest answer wins", "Find The Michigan 🚨", "No Googling!!"];
+    ? [`🏮 ${s.played} match${s.played > 1 ? "es" : ""} played`, `🏆 Best ${s.best?.points} pts`, `📊 Average ${s.average}`, `🎆 ${s.michigans.length} Play${s.michigans.length === 1 ? "" : "s"} of the Game`, `🔥 Streak ${s.streak}`, `⭐ Best streak ${s.bestStreak}`]
+    : ["🏮 Welcome to Lijiang Tower", "7 rounds a day", "Rarest answer wins", "Find the Play of the Game 🎆", "No Googling!!"];
   return (
     <div className="ticker rounded-xl bg-black/60 py-2 font-arena text-sm tracking-wider text-gold ring-1 ring-white/10" aria-label={items.join(", ")}>
       <span aria-hidden>{items.join("   •   ")}</span>
@@ -56,7 +56,7 @@ function Ticker({ dives, today }: { dives: Dives; today: string }) {
   );
 }
 
-/** A little snow over the rink in December and January (it's a Christmas present). */
+/** A little snow over the town in December and January (it's a Christmas present). */
 function Snow() {
   const m = new Date().getMonth();
   if (m !== 11 && m !== 0) return null;
@@ -108,13 +108,13 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
     setOff(next);
     setOffPacks(next);
   };
-  const none = !packPool(off).length; // every category off: nothing to deal, so no Practice or Shootout
+  const none = !packPool(off).length; // every category off: nothing to deal, so no Practice or Free-for-All
 
   return (
     <div className="space-y-7 text-center">
       <Snow />
       <header className="pt-4">
-        <Puck className="mx-auto w-36 animate-bob drop-shadow-[0_0_20px_rgba(227,24,55,.5)]" />
+        <Tower className="mx-auto h-40 animate-bob drop-shadow-[0_0_22px_rgba(242,193,78,.45)]" />
         <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Lijiang Tower">
           {["LIJIANG", "TOWER"].map((w, j) => (
             <span key={w} className="block">
@@ -127,7 +127,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           ))}
         </h1>
         <p className="mt-1 bg-gradient-to-r from-sens to-gold bg-clip-text text-2xl font-black text-transparent">Merry Christmas, boys.</p>
-        <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = empty netter. Obscure = bar down.</p>
+        <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = body shot. Obscure = team wipe.</p>
       </header>
 
       <figure className={`${CARD} text-left`}>
@@ -140,7 +140,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           <p className="text-3xl font-black">{pts} pts</p>
           <p className="text-lg font-bold text-glow">{rankFor(pts).title}</p>
           <p className="text-ink/80">
-            One game a day. Next puck drop in <NextGameIn />
+            One match a day. Next match in <NextGameIn />
           </p>
           <button className={`${BTN_GHOST} w-full`} onClick={onDaily}>
             See today's results
@@ -148,13 +148,13 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
         </section>
       ) : (
         <button className={`${BTN_PRIMARY} pulse-ring w-full py-5 font-arena text-2xl font-normal`} onClick={onDaily}>
-          {record?.outcomes.length ? "Resume today's game 🏒" : "Drop the Puck 🏒"}
+          {record?.outcomes.length ? "Resume today's match 🏮" : "Queue Up 🏮"}
         </button>
       )}
 
       <Ticker dives={dives} today={today} />
 
-      {soundOff && <p className="text-sm text-ink/65">🔊 Turn the sound on (top right) for the goal horn.</p>}
+      {soundOff && <p className="text-sm text-ink/65">🔊 Turn the sound on (top right) for the gong.</p>}
       <p className="text-sm text-ink/65">
         {label} · {prettyDate(today)} · {streak > 0 ? `🔥 ${streak}-day streak` : "start a streak today"}
       </p>
@@ -167,27 +167,27 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           🗓️ Archive
         </button>
         <button className={`${BTN_GHOST} disabled:opacity-40`} disabled={none} onClick={onParty}>
-          🥅 Shootout
+          ⚔️ Free-for-All
         </button>
         <button className={BTN_GHOST} onClick={onStats}>
-          🏆 Trophy Case
+          🏆 Career Profile
         </button>
       </div>
 
-      {none && <p className="text-sm font-bold text-yellow-200">Every category is off: turn one on below for Practice and Shootout.</p>}
+      {none && <p className="text-sm font-bold text-yellow-200">Every category is off: turn one on below for Practice and Free-for-All.</p>}
       <Packs off={off} save={save} />
 
       <details className={`${CARD} text-left`}>
         <summary className="cursor-pointer text-lg font-black">How to play</summary>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/85">
-          <li>One game a day: 7 shots (prompts), 25 seconds each.</li>
+          <li>One match a day: 7 rounds (prompts), 25 seconds each.</li>
           <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>
-          <li>Rarer answer = prettier goal = more points. Perfect game: 700.</li>
-          <li>Each prompt has one secret answer that scores The Michigan. You see them all after the last shot.</li>
+          <li>Rarer answer = bigger play = more points. Perfect match: 700.</li>
+          <li>Each prompt has one secret answer that scores Play of the Game. You see them all after the last round.</li>
           <li>Practice: play forever, your streak stays safe. Pick your categories to play only the ones you want.</li>
-          <li>Shootout: pass the phone. Repeat an answer, say a wrong one or run out of time and the goalie stops you.</li>
+          <li>Free-for-All: pass the phone. Repeat an answer, say a wrong one or run out of time and you're eliminated.</li>
         </ul>
-        <p className="mt-4 font-black">The goal ladder (worst to best)</p>
+        <p className="mt-4 font-black">The kill feed (worst to best)</p>
         <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {LEGEND.map((t) => (
             <li key={t} className="text-sm">

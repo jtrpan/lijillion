@@ -9,11 +9,11 @@ import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge } from "./ui.tsx";
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
 
 /** A prompt's secret best answer and its fun fact. Never shown mid-game unless the player scored it (James's rule). */
-export function Michigan({ prompt, className = "" }: { prompt: Prompt; className?: string }) {
+export function TopAnswer({ prompt, className = "" }: { prompt: Prompt; className?: string }) {
   const top = topAnswer(prompt);
   return (
     <div className={`rounded-2xl bg-yellow-400/10 p-3 ring-1 ring-yellow-300/30 ${className}`}>
-      <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} The Michigan: {top.text}</p>
+      <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} Play of the Game: {top.text}</p>
       <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
     </div>
   );
@@ -80,11 +80,11 @@ function useSong(prompt: Prompt, outcome: Outcome) {
   return track;
 }
 
-/** Big goal call across the screen for the best shots. */
-const CALL: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "THE MICHIGAN!", "deep-cut": "BAR DOWN!", rare: "SNIPE!" };
+/** Big call across the screen for the best plays. */
+const CALL: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "PLAY OF THE GAME!", "deep-cut": "TEAM WIPE!", rare: "HEADSHOT!" };
 const SHAKE: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "shake-big", "deep-cut": "shake", rare: "shake-small" };
 
-/** After each shot: the goal type and points. The Michigan stays secret until the recap. */
+/** After each round: the play and points. The Play of the Game stays secret until the recap. */
 export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; outcome: Outcome; last: boolean; onNext: () => void }) {
   const [ready, setReady] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
@@ -109,8 +109,8 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
             {call}
           </div>
         )}
-        {outcome.tier === "one-in-a-krillion" && <Celebrate horn />}
-        {outcome.tier === "deep-cut" && <Celebrate count={28} />}
+        {outcome.tier === "one-in-a-krillion" && <Celebrate bursts={6} flash />}
+        {outcome.tier === "deep-cut" && <Celebrate bursts={3} />}
       </Overlay>
       <p className="text-sm text-ink/60">{prompt.prompt}</p>
       <div className="animate-pop">
@@ -132,9 +132,9 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
         </p>
       )}
       {outcome.tier === "one-in-a-krillion" ? (
-        <Michigan prompt={prompt} />
+        <TopAnswer prompt={prompt} />
       ) : (
-        <p className="text-sm text-ink/60">{TIERS["one-in-a-krillion"].icon} The Michigan stays secret until the final buzzer.</p>
+        <p className="text-sm text-ink/60">{TIERS["one-in-a-krillion"].icon} The Play of the Game stays secret until the match ends.</p>
       )}
       {track && (
         <a href={track.link} target="_blank" rel="noreferrer" className="now-playing flex items-center gap-3 rounded-2xl bg-white/8 px-4 py-3 text-left ring-1 ring-white/15 hover:bg-white/12">
@@ -152,7 +152,7 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
       )}
       {outcome.tier === "miss" && outcome.input && !outcome.retry && <ShouldCount prompt={prompt} input={outcome.input} />}
       <button ref={next} disabled={!ready} onClick={onNext} className={`${BTN_PRIMARY} w-full text-lg`}>
-        {last ? "Final buzzer →" : "Next shot →"}
+        {last ? "See the results →" : "Next round →"}
       </button>
     </section>
   );

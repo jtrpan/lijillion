@@ -138,12 +138,12 @@ test("daily cycles never repeat a prompt and keep themes mixed", () => {
 
 test("the James test: common names and words never get autocorrected into answers", () => {
   // Krillion's "James method": type "James" everywhere and let autocorrect turn it into Deep Cuts. Here a common word
-  // only counts when it IS a listed name ("Jordan" the country), or a famous entry's short form (Wrister at most).
+  // only counts when it IS a listed name ("Jordan" the country), or a famous entry's short form (Final Blow at most).
   const bad = PLAYABLE.flatMap(jamesFailures);
   assert.deepEqual(bad, [], `${bad.length} James-test failures:\n${bad.join("\n")}`);
   // Hand answers and their aliases are deliberate ("Michael" = Michael Scott on the Office prompt); only count words a
   // generated list accepts. Real characters called just "Gary" or "Bob" do count since 17 Dec 2026 (James: never reject a
-  // real niche answer), but typed exactly and only as a Wrister, so the cap is on hits that pay more than that.
+  // real niche answer), but typed exactly and only as a Final Blow, so the cap is on hits that pay more than that.
   // Check new hits are real before raising it. "Name a video game" lists every Steam game, and "Chair", "Banana" and
   // "Karen" really are games: exact titles there don't count.
   const everyTitle = (p: Prompt, w: string, m?: string) => p.alsoValid === "VIDEO_GAMES" && !!m && key(w) === key(m);
@@ -178,7 +178,7 @@ test("guardrails: typos need the first letter, word-by-word budgets and a unique
   assert.equal(judge(lol, "Ralph").tier, "miss"); // old engine: Malphite
   assert.equal(judge(lol, "garden").tier, "miss");
   assert.equal(judge(lol, "Heimerdinher").matched, "Heimerdinger"); // a real typo still counts
-  const corrected = judge(get("dnd-class"), "artficer"); // the Michigan, one letter off a 9-letter name: full points
+  const corrected = judge(get("dnd-class"), "artficer"); // the Play of the Game, one letter off a 9-letter name: full points
   assert.equal(corrected.tier, "one-in-a-krillion");
   assert.equal(judge(get("dnd-class"), "artficer", { canRetry: true }).retry, undefined);
   const typo = judge(get("avatar-character"), "Princess Azulla"); // a typo after a title, no cap (James, 2026-12-18)
@@ -188,13 +188,13 @@ test("guardrails: typos need the first letter, word-by-word budgets and a unique
 
 test("ranks and share text", () => {
   const bands: [number, string][] = [
-    [0, "Healthy Scratch"], [150, "Healthy Scratch"], [151, "Third Liner"], [250, "Third Liner"], [251, "Top Six"],
-    [350, "Top Six"], [351, "Hat Trick"], [449, "Hat Trick"], [450, "Lijiang Legend"], [700, "Lijiang Legend"],
+    [0, "Bronze"], [150, "Bronze"], [151, "Gold"], [250, "Gold"], [251, "Diamond"],
+    [350, "Diamond"], [351, "Top 500"], [449, "Top 500"], [450, "Lijiang Legend"], [700, "Lijiang Legend"],
   ];
   for (const [pts, title] of bands) assert.equal(rankFor(pts).title, title, String(pts));
   const p = get("dnd-class");
   const os = ["wizard", "", "artificer", "monk", "bard", "", "warlock"].map((s) => judge(p, s));
-  assert.equal(shareText("Game #12", os), "Lijiang Tower — Game #12\n🚨 260 points · Top Six\n⬜⬛🟨🟦🟩⬛🟦");
+  assert.equal(shareText("Match #12", os), "Lijiang Tower — Match #12\n🎆 260 points · Diamond\n⬜⬛🟨🟦🟩⬛🟦");
 });
 
 test("daily dives are fixed per date; streaks need same-day plays", () => {
@@ -222,7 +222,7 @@ test("daily dives are fixed per date; streaks need same-day plays", () => {
   assert.ok(!isComplete(rec("2027-01-06", 3))); // half-finished dive resumes instead of replaying
 });
 
-test("trophy case: career stats", () => {
+test("career profile: career stats", () => {
   const o = (tier: Tier, points: number, matched?: string) => ({ id: "sens-captain", input: matched ?? "x", tier, points, matched, message: "" });
   const game = (playedOn: string, outs: ReturnType<typeof o>[]) => ({ ids: Array(outs.length).fill("sens-captain"), outcomes: outs, playedOn });
   const dives: Dives = {

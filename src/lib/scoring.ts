@@ -6,15 +6,15 @@ export { distance, key, norm, validAnswers } from "./match.ts";
 export const SECONDS = 25;
 export const MAX_POINTS = 700;
 
-/** Hockey night: every answer is a shot, rarer answers are prettier goals. Tier ids are the old ocean names (saved games use them). */
+/** Lijiang Tower: every answer is a fight moment, rarer answers are bigger plays. Tier ids are the old ocean names (saved games use them). */
 export const TIERS: Record<Tier, { label: string; points: number; square: string; icon: string; means: string }> = {
-  miss: { label: "Off the Post", points: 0, square: "⬛", icon: "🔔", means: "wrong, or not on the list" },
-  plankton: { label: "Empty Netter", points: 10, square: "⬜", icon: "🥅", means: "the answer everyone gives (easy goal into an empty net)" },
-  "too-clever": { label: "Spin-o-rama", points: 15, square: "🟫", icon: "🌀", means: "the \"clever\" pick everyone thinks of (a flashy spin move)" },
-  schooler: { label: "Wrister", points: 30, square: "🟩", icon: "🏒", means: "a common answer (an ordinary wrist shot)" },
-  rare: { label: "Snipe", points: 60, square: "🟦", icon: "🎯", means: "a rare answer (a precise shot into a corner)" },
-  "deep-cut": { label: "Bar Down", points: 85, square: "🟪", icon: "💥", means: "very rare (in off the crossbar)" },
-  "one-in-a-krillion": { label: "The Michigan", points: 100, square: "🟨", icon: "🚨", means: "the one secret best answer (a lacrosse-style goal from behind the net, hockey's rarest)" },
+  miss: { label: "Whiff", points: 0, square: "⬛", icon: "💨", means: "wrong, or not on the list" },
+  plankton: { label: "Body Shot", points: 10, square: "⬜", icon: "🔫", means: "the answer everyone gives (anyone can land a body shot)" },
+  "too-clever": { label: "Boop", points: 15, square: "🟫", icon: "🌀", means: "the \"clever\" pick everyone thinks of (everyone tries to boop someone off the edge)" },
+  schooler: { label: "Final Blow", points: 30, square: "🟩", icon: "⚔️", means: "a common answer (a normal kill)" },
+  rare: { label: "Headshot", points: 60, square: "🟦", icon: "🎯", means: "a rare answer (a precise one)" },
+  "deep-cut": { label: "Team Wipe", points: 85, square: "🟪", icon: "💥", means: "very rare (the whole enemy team, gone)" },
+  "one-in-a-krillion": { label: "Play of the Game", points: 100, square: "🟨", icon: "🎆", means: "the one secret best answer (the highlight everyone watches after the match)" },
 };
 
 export interface Outcome {
@@ -61,14 +61,14 @@ export function judge(p: Prompt, raw: string, { canRetry = false } = {}): Outcom
     return retryOutcome(p, input, m.options.some((a) => key(a.text).includes(key(input))) ? "Which one? Be more specific!" : undefined);
   const k = key(input);
   if (k === "asa" || k === "enamiasa") return outcome(p, input, "miss", line(ROASTS.asa));
-  // Like Krillion: not on the list = no goal. (Gaps get fixed by growing the lists, not by trusting any input.)
+  // Like Krillion: not on the list = a whiff. (Gaps get fixed by growing the lists, not by trusting any input.)
   return outcome(p, input, "miss", line(ROASTS.wrong, input));
 }
 
 /**
  * No list holds every Twitch channel, so a miss on a `live: "twitch"` prompt asks IVR (api.ivr.fi, a public, CORS-open
  * Twitch lookup; only the typed name is sent). A real channel (500+ followers, has streamed, not banned: so squatted
- * words like "banana" don't count) is a Bar Down. Offline or down: undefined, and the miss stands.
+ * words like "banana" don't count) is a Team Wipe (deep-cut). Offline or down: undefined, and the miss stands.
  */
 export async function liveCheck(p: Prompt, raw: string): Promise<Outcome | undefined> {
   const login = raw.toLowerCase().replace(/[^a-z0-9_]/g, "");
@@ -87,14 +87,14 @@ export const total = (os: Outcome[]) => os.reduce((s, o) => s + o.points, 0);
 
 export const RANKS = [
   { min: 450, title: "Lijiang Legend", verdict: "Hall of Fame. Frame this next to the Displates. Asa would be proud." },
-  { min: 351, title: "Hat Trick", verdict: "Hats on the ice. Alex is checking for a phone under the table." },
-  { min: 251, title: "Top Six", verdict: "First-unit power play. Garrick raises a tankard." },
-  { min: 151, title: "Third Liner", verdict: "Solid minutes. Nobody's writing chants about it." },
-  { min: 0, title: "Healthy Scratch", verdict: "Watching from the press box tonight. Tomorrow's a new game." },
+  { min: 351, title: "Top 500", verdict: "Fireworks over the Night Market. Alex is checking for a phone under the table." },
+  { min: 251, title: "Diamond", verdict: "Carrying the lobby. Garrick raises a tankard." },
+  { min: 151, title: "Gold", verdict: "Solid games. Nobody's clipping it." },
+  { min: 0, title: "Bronze", verdict: "Bronze 5 tonight. Tomorrow's a new match." },
 ];
 export const rankFor = (points: number) => RANKS.find((r) => points >= r.min)!;
 
 export const shareText = (label: string, os: Outcome[]) => {
   const pts = total(os);
-  return `Lijiang Tower — ${label}\n🚨 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
+  return `Lijiang Tower — ${label}\n🎆 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
 };

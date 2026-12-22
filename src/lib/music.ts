@@ -32,7 +32,7 @@ export function stopSong() {
   audio?.pause();
   audio = undefined;
 }
-/** Plays a preview quietly, fading in; `delay` lets the goal horn (or the puck-drop organ) finish first. */
+/** Plays a preview quietly, fading in; `delay` lets the gong (or the round-start fanfare) finish first. */
 export function playSong(t: Track, delay = 0, volume = 0.4) {
   if (!soundOn()) return;
   stopSong();

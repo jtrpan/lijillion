@@ -10,7 +10,7 @@ export interface ListFile {
   query?: string;
   method?: string;
   tiers: Partial<Record<Tier, string[]>>;
-  /** Bar Down names that only count typed exactly (every small TV show, every Marvel extra). */
+  /** deep-cut (Team Wipe) names that only count typed exactly (every small TV show, every Marvel extra). */
   exact?: string[];
   aliases?: Record<string, string>;
   shortForms?: "nicknames" | "surnames" | "names";

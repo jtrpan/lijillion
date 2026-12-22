@@ -15,7 +15,7 @@ const C = 2 * Math.PI * 26;
 export function Timer({ left, total }: { left: number; total: number }) {
   const secs = Math.ceil(left / 1000);
   const danger = left < 5000;
-  // The ring drains as one CSS animation over the whole shot (smooth at 60/120 fps), started where the clock was when it mounted.
+  // The ring drains as one CSS animation over the whole round (smooth at 60/120 fps), started where the clock was when it mounted.
   const [elapsed] = useState(() => total - left);
   return (
     <div role="timer" aria-label={`${secs} seconds left`} className={`relative size-20 shrink-0 sm:size-24 ${danger ? "animate-pulse" : ""}`}>

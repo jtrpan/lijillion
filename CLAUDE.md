@@ -33,8 +33,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - `public/sw.js`: tiny network-first service worker (offline after first visit).
 
 ## Rules for prompt content
-- **Never reveal the Michigan right after a shot** (James, 2026-12-17): only in the recap (Shootout: on the final screen), unless the player
-  scored it. Hints and notes must not name it either.
+- **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Free-for-All:
+  on the final screen), unless the player scored it. Hints and notes must not name it either.
 - Matt: Ottawa; weak at English (short, simple prompts); doesn't read books; OK at geography. **No in-game cosmetics** (skins etc).
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
@@ -49,8 +49,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - Rarity (Krillion's method, reverse-engineered: it ranks by IMDb votes / Goodreads / Linguabase familiarity, then
   calibrates with player data). We use games played / IMDb votes / Wikidata sitelinks (Wikipedia page views are 429'd).
   The data never assigns Plankton; Plankton answers are hand-picked in prompts.ts.
-- **Krillion's tier sizes** (docs/KRILLION_RESEARCH.md): ~3 Plankton, 0-2 Spin-o-rama, then Wristers ≈ 3.1·n^0.26 and
-  Snipes ≈ 1.7·n^0.56 (5 and 8 when n ≤ 50), the rest Bar Down. build-data cuts every list to this (`krillionShape`).
+- **Krillion's tier sizes** (docs/KRILLION_RESEARCH.md): ~3 plankton, 0-2 too-clever, then schooler ≈ 3.1·n^0.26 and
+  rare ≈ 1.7·n^0.56 (5 and 8 when n ≤ 50), the rest deep-cut. build-data cuts every list to this (`krillionShape`).
   Where a list's own order is poor (sitelinks for common nouns, ID order, recent page hits) the prompt sets
   `headByHand: true`: the list only says what counts (all Bar Down) and every tier above is a hand answer.
   lol-champion's tiers and the friend-group prompts are James's: don't re-tier them.
@@ -339,3 +339,15 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Antigravity also committed the paused `scripts/sources/us-sports.mjs` (+ MLB/NBA/NFL/Super Bowl lists) and
   `anime.mjs`; no prompt uses the sports lists yet, so they're inert until that batch resumes. **Next**: D&D
   conditions, Destiny, the rest; Music/Streamers pack question still open.
+- **2026-12-22 (evening)**: **Lijiang Tower retheme** (James): the hockey theme is gone from main and kept on branch
+  `hockey-night`. Tiers on screen (ids unchanged): miss Whiff 💨 · plankton Body Shot 🔫 · too-clever Boop 🌀 · schooler
+  Final Blow ⚔️ · rare Headshot 🎯 · deep-cut Team Wipe 💥 · one-in-a-krillion **Play of the Game** 🎆. Ranks Bronze /
+  Gold / Diamond / Top 500 / Lijiang Legend. No mascot (James): the logo is an original pagoda tower (`Tower` in
+  src/components/Lijiang.tsx, which also has the night `Backdrop` skyline and `RoundTracker`; Arena.tsx and Puck.tsx are
+  gone). Shootout → Free-for-All (FreeForAll.tsx), Trophy Case → Career Profile, Game #N → Match #N, Drop the Puck → Queue
+  Up. Fireworks + rising sky lanterns (Celebrate), recap tower chart (lanterns hung by tier), sounds hit/whiff/ding/gong
+  + a pentatonic round-start run. Icons redrawn (tower). Every tier tag in notes/rules was swapped by script (679 fields);
+  ROASTS rewritten. hockey-slang's six "stealing off the scoreboard" traps (Michigan, Spin-o-rama, Bar down, Empty netter,
+  Sniper, Wrister) are no longer on the scoreboard: re-tiered to schooler (rare for Michigan, Spin-o-rama), James to check.
+  Internal names kept: tier ids, `michigans` in careerStats/localStorage, CSS tokens `font-arena`/`sens`/`ice`, `party` view.
+  Headless walk-through: CDP over Node's built-in WebSocket (no puppeteer), Emulation.setDeviceMetricsOverride for phone size.

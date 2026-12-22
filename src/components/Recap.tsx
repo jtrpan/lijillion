@@ -4,6 +4,7 @@ import { loadLists } from "../lib/lists-browser.ts";
 import { judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, shareText, TIERS, total, validAnswers, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { CountUp } from "./Feedback.tsx";
+import { TowerShape } from "./Lijiang.tsx";
 import type { Run } from "./GameScreen.tsx";
 import { BTN_GHOST, BTN_PRIMARY, Chip } from "./ui.tsx";
 
@@ -41,20 +42,20 @@ async function copy(text: string) {
   }
 }
 
-// ── Shot chart: the net from the front. Higher = rarer (Bar Down under the bar, the Michigan top cheese, misses off the post).
+// ── Tower chart: each round is a lantern on the tower. Higher = rarer (Play of the Game at the top, whiffs on the ground).
 const BAND: Record<Exclude<Tier, "miss">, [y: number, x0: number, x1: number]> = {
-  "one-in-a-krillion": [11, 90, 10], // top cheese, in the corners
-  "deep-cut": [24, 26, 74], // off the crossbar
+  "one-in-a-krillion": [11, 90, 10], // up by the spire, out to the sides
+  "deep-cut": [24, 26, 74],
   rare: [38, 14, 86],
   schooler: [55, 22, 78],
   "too-clever": [71, 32, 68],
   plankton: [86, 38, 62],
 };
 const LINES = Object.entries(BAND).map(([t, [y]]) => [t as Tier, y] as const);
-// The net fills x 20–280 of a 360-wide frame; the tier column (like Krillion's depth ruler) sits right of the post.
+// The chart fills x 20–280 of a 372-wide frame; the tier column (like Krillion's depth ruler) sits on the right.
 const W = 372;
-const SHORT: Partial<Record<Tier, string>> = { "one-in-a-krillion": "MICHIGAN", plankton: "EMPTY NET" };
-const left = (netX: number) => `${((20 + 2.6 * netX) / W) * 100}%`;
+const SHORT: Partial<Record<Tier, string>> = { "one-in-a-krillion": "POTG" };
+const left = (x: number) => `${((20 + 2.6 * x) / W) * 100}%`;
 const LABEL: Record<Tier, string> = { miss: "#94a3b8", plankton: "#e4e4e7", "too-clever": "#fcd34d", schooler: "#6ee7b7", rare: "#7dd3fc", "deep-cut": "#c4b5fd", "one-in-a-krillion": "#fde047" };
 
 function spots(outcomes: (Outcome | undefined)[]) {
@@ -64,7 +65,7 @@ function spots(outcomes: (Outcome | undefined)[]) {
   for (const [tier, idx] of by)
     idx.forEach((i, j) => {
       const n = idx.length;
-      if (tier === "miss") at[i] = { x: j % 2 ? 100 : 0, y: 32 + 15 * Math.floor(j / 2) }; // rang off the posts, alternating sides
+      if (tier === "miss") at[i] = { x: j % 2 ? 100 : 0, y: 92 - 9 * Math.floor(j / 2) }; // dropped on the ground, either side
       else {
         const [y, a, b] = BAND[tier];
         at[i] = { x: n === 1 ? a : a + ((b - a) * j) / (n - 1), y: y + (n > 3 ? (j % 2) * 7 : 0) };
@@ -73,23 +74,22 @@ function spots(outcomes: (Outcome | undefined)[]) {
   return at;
 }
 
-function ShotChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
+function TowerChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
   const at = spots(outcomes);
   const lit = outcomes.some((o) => o?.tier === "one-in-a-krillion");
   return (
-    <figure className="relative mx-auto aspect-[93/50] w-full max-w-lg" aria-label={`Shot chart: ${outcomes.map((o, i) => `shot ${i + 1} ${TIERS[o?.tier ?? "miss"].label}`).join(", ")}`}>
+    <figure className="relative mx-auto aspect-[93/50] w-full max-w-lg" aria-label={`Tower chart: ${outcomes.map((o, i) => `round ${i + 1} ${TIERS[o?.tier ?? "miss"].label}`).join(", ")}`}>
       <svg viewBox={`0 0 ${W} 200`} className="absolute inset-0 size-full" aria-hidden>
         <defs>
-          <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <path d="M0 0H10M0 0V10" stroke="rgb(255 255 255 / .09)" strokeWidth="1" />
-          </pattern>
-          <linearGradient id="depth" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#020409" stopOpacity=".95" />
-            <stop offset="1" stopColor="#0b1424" stopOpacity=".85" />
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#060818" stopOpacity=".95" />
+            <stop offset="1" stopColor="#2a1030" stopOpacity=".85" />
           </linearGradient>
         </defs>
-        <rect x="20" y="12" width="260" height="180" fill="url(#depth)" />
-        <rect x="20" y="12" width="260" height="180" fill="url(#mesh)" />
+        <rect x="20" y="4" width="260" height="190" rx="10" fill="url(#sky)" />
+        <g transform="translate(92.5 9) scale(1.15)" opacity=".55">
+          <TowerShape lit={lit} />
+        </g>
         {LINES.map(([t, y]) => (
           <g key={t}>
             <line x1="24" x2="296" y1={y * 2} y2={y * 2} stroke="rgb(255 255 255 / .08)" strokeDasharray="3 5" />
@@ -101,20 +101,16 @@ function ShotChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
             </text>
           </g>
         ))}
-        {/* posts and crossbar: goal-post red, with a white highlight */}
-        <path d="M20 194V12H280V194" fill="none" stroke="#e31837" strokeWidth="7" strokeLinejoin="round" />
-        <path d="M18.5 194V10.5H281.5V194" fill="none" stroke="rgb(255 255 255 / .35)" strokeWidth="1" />
-        <rect x="0" y="194" width={W} height="6" fill="rgb(220 240 255 / .5)" />
-        <circle cx="150" cy="5" r="4" fill={lit ? "#ff2a3d" : "#3a0d14"} className={lit ? "goal-lamp" : undefined} />
+        <rect x="0" y="194" width={W} height="6" fill="rgb(242 193 78 / .35)" />
       </svg>
       {outcomes.map((o, i) => {
         const tier = o?.tier ?? "miss";
         return (
           <span
             key={i}
-            className={`puck-in absolute grid size-7 place-items-center rounded-full bg-[#090b10] text-xs font-black text-white ring-2 ${RING[tier]}`}
+            className={`pin-in absolute grid size-7 place-items-center rounded-[40%] bg-gradient-to-b from-[#7a1020] to-[#3a0810] text-xs font-black text-white ring-2 ${RING[tier]}`}
             style={{ left: left(at[i].x), top: `${at[i].y}%`, "--d": `${0.35 + i * 0.22}s` } as CSSProperties}
-            title={`Shot ${i + 1}: ${TIERS[tier].label}`}
+            title={`Round ${i + 1}: ${TIERS[tier].label}`}
           >
             {i + 1}
           </span>
@@ -124,7 +120,7 @@ function ShotChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
   );
 }
 
-// ── Box score row: tap for every answer, a search that scores anything, and the Michigan.
+// ── Scoreboard row: tap for every answer, a search that scores anything, and the Play of the Game.
 function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
   const [q, setQ] = useState("");
   const [only, setOnly] = useState<Tier | "all">("all");
@@ -225,7 +221,7 @@ function BoxScore({ run, ready }: { run: Run; ready: boolean }) {
   return (
     <section aria-labelledby="boxscore">
       <h3 id="boxscore" className="mb-2 flex items-baseline gap-3 text-xs font-bold tracking-[.2em] text-ink/55 uppercase">
-        Box score <span className="font-normal tracking-wider text-ink/35 normal-case">tap a shot for every answer</span>
+        Scoreboard <span className="font-normal tracking-wider text-ink/35 normal-case">tap a round for every answer</span>
       </h3>
       <ol className="divide-y divide-white/8 rounded-2xl bg-[#0c1220]/85 ring-1 ring-white/10">
         {run.prompts.map((p, i) => {
@@ -238,7 +234,7 @@ function BoxScore({ run, ready }: { run: Run; ready: boolean }) {
                 <span className="text-xs font-bold text-ink/40 tabular-nums">{i + 1}</span>
                 <span className="min-w-0">
                   <span className="block truncate text-[11px] font-bold tracking-wider text-ink/45 uppercase">{p.prompt}</span>
-                  <span className={`block truncate text-lg font-black ${o?.input ? "" : "text-ink/40"}`}>{o?.input || "No shot"}</span>
+                  <span className={`block truncate text-lg font-black ${o?.input ? "" : "text-ink/40"}`}>{o?.input || "No answer"}</span>
                   {o?.matched && key(o.matched) !== key(o.input) && <span className="block truncate text-xs text-ink/50">as {o.matched}</span>}
                 </span>
                 <span className={`flex items-center gap-2 font-arena text-lg ${TEXT[tier]}`}>
@@ -281,7 +277,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
 
   return (
     <div className="space-y-7">
-      {pts >= 351 && <Celebrate count={pts >= 450 ? 90 : 40} hats horn={pts >= 450} />}
+      {pts >= 351 && <Celebrate bursts={pts >= 450 ? 8 : 4} lanterns flash={pts >= 450} />}
       <header className="animate-rise-in text-center">
         <p className="text-xs font-bold tracking-[.3em] text-ink/55 uppercase">{daily ? `${run.label} · Final` : "Practice · Final"}</p>
         <p className="glow-text mt-1 font-arena text-7xl tabular-nums sm:text-8xl">
@@ -289,11 +285,11 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
         </p>
         <p className="font-arena text-xl tracking-wider text-gold">{rank.title}</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-ink/70">
-          {Math.round((pts / MAX_POINTS) * 100)}% of a perfect game. {rank.verdict}
+          {Math.round((pts / MAX_POINTS) * 100)}% of a perfect match. {rank.verdict}
         </p>
       </header>
 
-      <ShotChart outcomes={run.prompts.map((_, i) => run.outcomes[i])} />
+      <TowerChart outcomes={run.prompts.map((_, i) => run.outcomes[i])} />
 
       <div className="grid grid-cols-[1fr_auto] gap-2">
         <button
@@ -311,7 +307,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
           </button>
         )}
         <button className={`${BTN_GHOST} col-span-2`} onClick={onUnlimited}>
-          {daily ? "♾️ Keep shooting: Practice" : "♾️ Play again"}
+          {daily ? "♾️ Keep playing: Practice" : "♾️ Play again"}
         </button>
       </div>
       <p className="-mt-5 text-center text-xs text-ink/45">The copied result has no answers, so no spoilers.</p>
@@ -320,7 +316,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
 
       <section aria-labelledby="ranks">
         <h3 id="ranks" className="mb-2 text-xs font-bold tracking-[.2em] text-ink/55 uppercase">
-          The standings
+          Ranks
         </h3>
         <ol className="divide-y divide-white/8 rounded-2xl bg-[#0c1220]/85 text-sm ring-1 ring-white/10">
           {RANKS.map((r, i) => {

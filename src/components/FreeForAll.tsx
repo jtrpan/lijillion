@@ -5,8 +5,8 @@ import { loadLists } from "../lib/lists-browser.ts";
 import { key, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { Michigan } from "./Feedback.tsx";
-import { goalSound, Round } from "./GameScreen.tsx";
+import { TopAnswer } from "./Feedback.tsx";
+import { playSound, Round } from "./GameScreen.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, TierBadge } from "./ui.tsx";
 
 const TURN_SECONDS = 15;
@@ -19,8 +19,8 @@ interface Said {
   k: string;
 }
 
-/** Pass-and-play: same prompt, take turns naming a NEW answer. Repeat, miss, or time out = the goalie stops you, round over. */
-export function Shootout({ onExit }: { onExit: () => void }) {
+/** Pass-and-play: same prompt, take turns naming a NEW answer. Repeat, miss, or time out = eliminated, round over. */
+export function FreeForAll({ onExit }: { onExit: () => void }) {
   const [names, setNames] = useState(["Matt", "James", "Alex"]);
   const [scores, setScores] = useState<number[]>([]);
   const [stage, setStage] = useState<Stage>("setup");
@@ -46,14 +46,14 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     setDeck(d);
     setLoadFailed(false);
     try {
-      await loadLists(d.slice(0, 40)); // ponytail: the first 40 prompts' lists; nobody plays 40 shootout rounds
+      await loadLists(d.slice(0, 40)); // ponytail: the first 40 prompts' lists; nobody plays 40 Free-for-All rounds
     } catch {
       return setLoadFailed(true); // never play without the answer lists: real answers would be called wrong
     }
     newRound(0);
   };
   const pop = (why: string, buzzer = false) => {
-    play(buzzer ? "buzzer" : "post");
+    play(buzzer ? "buzzer" : "whiff");
     setPopped(why);
     setStage("popped");
   };
@@ -64,7 +64,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
     const k = key(o.matched ?? o.input);
     const dupe = said.find((s) => s.k === k);
     if (dupe) return pop(`${name} repeated ${names[dupe.who]}'s answer: ${o.matched ?? o.input}.`);
-    goalSound(o);
+    playSound(o);
     setScores((sc) => sc.map((s, i) => (i === turn ? s + o.points : s)));
     setSaid((s) => [...s, { who: turn, text: o.matched ?? o.input, tier: o.tier, points: o.points, k }]);
     setTurn((t) => (t + 1) % names.length);
@@ -100,10 +100,10 @@ export function Shootout({ onExit }: { onExit: () => void }) {
   if (stage === "setup")
     return (
       <div className="space-y-5">
-        <h2 className="text-4xl font-black">🥅 Shootout</h2>
+        <h2 className="text-4xl font-black">⚔️ Free-for-All</h2>
         <p className="text-ink/85">
           2–6 players, one phone. Everyone gets the same prompt. Take turns naming a <b>new</b> answer in {TURN_SECONDS} seconds. Repeat an answer, say something
-          wrong, or run out of time and the goalie <b>stops you</b>. Rarer answers score more. Off-list answers count as Empty Netters, so the table can boo.
+          wrong, or run out of time and you're <b>eliminated</b>. Rarer answers score more.
         </p>
         <ul className="space-y-2">
           {names.map((n, i) => (
@@ -131,7 +131,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
             + Add player
           </button>
           <button className={`${BTN_PRIMARY} sm:col-span-2`} disabled={names.filter((n) => n.trim()).length < 2} onClick={start}>
-            Start the shootout
+            Start the match
           </button>
           {loadFailed && <p className="text-center text-sm text-ink/80 sm:col-span-2">Couldn't load the answers. Check your connection and try again.</p>}
         </div>
@@ -170,9 +170,9 @@ export function Shootout({ onExit }: { onExit: () => void }) {
       <div className="space-y-5">
         <div className="animate-pop text-center">
           <p className="text-7xl" aria-hidden>
-            🧤
+            💀
           </p>
-          <h2 className="text-5xl font-black">SAVED!</h2>
+          <h2 className="text-5xl font-black">ELIMINATED!</h2>
         </div>
         <p className="text-center text-xl">{popped}</p>
         {saidList}
@@ -182,7 +182,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
             Next round
           </button>
           <button className={BTN_GHOST} onClick={() => setStage("final")}>
-            End the shootout
+            End the match
           </button>
         </div>
       </div>
@@ -191,7 +191,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
   const best = Math.max(...scores);
   return (
     <div className="space-y-5 text-center">
-      {best > 0 && <Celebrate hats />}
+      {best > 0 && <Celebrate lanterns />}
       <h2 className="text-4xl font-black">
         👑 {names.filter((_, i) => scores[i] === best).join(" & ")} {best > 0 ? "wins!" : "...nobody scored?"}
       </h2>
@@ -200,7 +200,7 @@ export function Shootout({ onExit }: { onExit: () => void }) {
         {deck.slice(0, round + 1).map((p) => (
           <li key={p.id} className={CARD}>
             <p className="font-bold">{p.prompt}</p>
-            <Michigan prompt={p} className="mt-3" />
+            <TopAnswer prompt={p} className="mt-3" />
           </li>
         ))}
       </ol>

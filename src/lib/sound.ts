@@ -18,23 +18,25 @@ export function setSound(v: boolean) {
   } catch {
     /* fine */
   }
-  if (v) play("puck");
+  if (v) play("hit");
 }
 
 // [wave, startHz, endHz, seconds, startAfter]
-const G4 = 392, C5 = 523, E5 = 659, G5 = 784;
+const G4 = 392, A4 = 440, C5 = 523, D5 = 587, E5 = 659, G5 = 784;
 const SOUNDS = {
-  puck: [["triangle", 1300, 380, 0.09, 0]],
-  post: [["sine", 2650, 2600, 0.55, 0], ["sine", 3950, 3900, 0.4, 0]],
-  // Bar down: the puck rings off the crossbar, higher and brighter than the post.
-  ping: [["sine", 3300, 3250, 0.7, 0], ["sine", 4950, 4900, 0.5, 0], ["triangle", 1300, 380, 0.09, 0]],
+  hit: [["triangle", 900, 300, 0.08, 0]],
+  // A whiff: the shot swishes past.
+  whiff: [["sine", 700, 180, 0.35, 0]],
+  // Headshot / Team Wipe: a bright ding over the hit.
+  ding: [["sine", 2093, 2093, 0.45, 0], ["sine", 3136, 3136, 0.3, 0], ["triangle", 900, 300, 0.08, 0]],
   tick: [["square", 1000, 1000, 0.05, 0]],
   buzzer: [["sawtooth", 110, 108, 0.9, 0], ["square", 165, 163, 0.9, 0]],
-  horn: [["sawtooth", 147, 147, 1.9, 0], ["sawtooth", 185, 185, 1.9, 0], ["sawtooth", 220, 220, 1.9, 0]],
-  // The arena organ's "Charge!" (a traditional bugle call): the puck drops on every question.
-  charge: ([[G4, 0], [C5, 0.16], [E5, 0.32], [G5, 0.48], [E5, 0.86], [G5, 1.02]] as const).flatMap(([f, at], i) => [
-    ["square", f, f, i === 3 || i === 5 ? 0.42 : 0.15, at] as const,
-    ["sine", f * 2, f * 2, i === 3 || i === 5 ? 0.42 : 0.15, at] as const,
+  // Play of the Game: a big temple gong.
+  gong: [["sine", 98, 92, 3, 0], ["sine", 196, 190, 2.4, 0], ["triangle", 147, 140, 2.6, 0], ["sine", 311, 300, 1.6, 0]],
+  // Round start: a short pentatonic run up to a held note.
+  start: ([[G4, 0], [A4, 0.12], [C5, 0.24], [D5, 0.36], [E5, 0.48], [G5, 0.64]] as const).flatMap(([f, at], i) => [
+    ["square", f, f, i === 5 ? 0.5 : 0.13, at] as const,
+    ["sine", f * 2, f * 2, i === 5 ? 0.5 : 0.13, at] as const,
   ]),
 } satisfies Record<string, (readonly [OscillatorType, number, number, number, number])[]>;
 
@@ -72,7 +74,7 @@ export function play(kind: keyof typeof SOUNDS) {
   try {
     ctx ??= new AudioContext();
     const now = ctx.currentTime;
-    const peak = kind === "charge" ? 0.05 : 0.14 / SOUNDS[kind].length;
+    const peak = kind === "start" ? 0.05 : kind === "gong" ? 0.09 : 0.14 / SOUNDS[kind].length;
     for (const [wave, f0, f1, dur, after] of SOUNDS[kind]) {
       const t = now + after;
       const o = ctx.createOscillator();

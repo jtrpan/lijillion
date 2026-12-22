@@ -97,7 +97,7 @@ interface Entry {
   k: string;
   w: string[];
   how: How;
-  /** Exact-only: a Bar Down name in a huge list (every Steam game). Typo and part-of-name matching skip it. */
+  /** Exact-only: a deep-cut (Team Wipe) name in a huge list (every Steam game). Typo and part-of-name matching skip it. */
   x?: boolean;
   /** From a list's `exact` names: counts typed in full only, no title drop either ("Pikachu" isn't Gigantamax Pikachu). */
   only?: boolean;
@@ -149,11 +149,11 @@ export function index(p: Prompt): Index {
   for (const [short, full] of Object.entries(p.listAliases ?? {})) if (byName.has(key(full))) add(short, byName.get(key(full))!, "alias");
   for (const [short, full] of Object.entries(list?.aliases ?? {})) {
     const a = byName.get(key(full));
-    // A generated surname that's also a common word ("Paul", "House") only points at a famous entry (Wrister or better).
+    // A generated surname that's also a common word ("Paul", "House") only points at a famous entry (Final Blow or better).
     const generic = isCommon(key(short)) || /^\d+$/.test(key(short)); // "Six" is "6" by now
     if (a && (list?.shortForms === "nicknames" || !generic || a.points <= POINTS.schooler)) add(short, a, "listAlias");
-    // A cast's common first name ("Val" = Val Johnson) counts, but as a Wrister: typing "Gary" everywhere mustn't pay.
-    // Same for a player list's everyday-word surnames and nicknames ("Price", "Smith", "Bread"): real, but a Wrister at most.
+    // A cast's common first name ("Val" = Val Johnson) counts, but as a Final Blow: typing "Gary" everywhere mustn't pay.
+    // Same for a player list's everyday-word surnames and nicknames ("Price", "Smith", "Bread"): real, but a Final Blow at most.
     else if (a && (list?.shortForms === "names" || list?.shortForms === "surnames")) add(short, { ...a, tier: "schooler", points: POINTS.schooler }, "listAlias");
   }
   // Subtitled names: "Captain Toad: Treasure Tracker" is also "Captain Toad" and "Treasure Tracker". Existing names keep

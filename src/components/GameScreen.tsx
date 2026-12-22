@@ -6,7 +6,7 @@ import { index, key } from "../lib/match.ts";
 import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { cheer, play, soundOn } from "../lib/sound.ts";
-import { ShotTracker } from "./Arena.tsx";
+import { RoundTracker } from "./Lijiang.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
 import { BTN_PRIMARY, Chip, Overlay, smooth } from "./ui.tsx";
@@ -23,7 +23,7 @@ export interface Run {
  * One prompt: big text, countdown, one answer that scores. No pause, no skip; an empty Enter does nothing.
  * A risky correction ("did you mean…?" territory) asks "check your spelling" while the clock keeps running.
  * With `keepShooting` (the daily game), a wrong answer doesn't end the shot either, like Krillion: only the first answer
- * that scores locks in, and the clock is the only limit. Shootout leaves it off: there a miss ends your turn.
+ * that scores locks in, and the clock is the only limit. Free-for-All leaves it off: there a miss ends your turn.
  */
 export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, bgm = false }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean; bgm?: boolean }) {
   const [text, setText] = useState("");
@@ -49,9 +49,9 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
     send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
   });
   useEffect(() => {
-    play("charge"); // puck drop
+    play("start"); // round start
   }, []);
-  // A quiet theme under the question, after the organ. Never one whose title or artist would score here (no free answers).
+  // A quiet theme under the question, after the round-start fanfare. Never one whose title or artist would score here (no free answers).
   const [theme, setTheme] = useState<Track>();
   useEffect(() => {
     const m = bgm && soundOn() ? themeFor(prompt) : undefined;
@@ -70,7 +70,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
       stopSong();
     };
   }, [prompt, bgm]);
-  // Last five seconds: a clock tick each second, and the rink glows red.
+  // Last five seconds: a clock tick each second, and the edges glow red.
   const secs = Math.ceil(left / 1000);
   useEffect(() => {
     if (secs <= 5 && secs > 0) play("tick");
@@ -152,7 +152,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
           {keepShooting ? hint : `${hint} Fix it and shoot again (one try).`}
         </p>
       ) : (
-        <p className="mt-2 text-xs text-ink/50">{keepShooting ? "Enter to shoot · wrong answers just cost time · first goal counts" : "Enter to submit · small typos are OK · no take-backs"}</p>
+        <p className="mt-2 text-xs text-ink/50">{keepShooting ? "Enter to shoot · wrong answers just cost time · first hit counts" : "Enter to submit · small typos are OK · no take-backs"}</p>
       )}
       {theme && (
         <a href={theme.link} target="_blank" rel="noreferrer" tabIndex={-1} className="mt-3 flex items-center gap-2 text-xs text-ink/45 hover:text-ink/70">
@@ -171,13 +171,13 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
   );
 }
 
-/** Horn + organ for a Michigan, crossbar ping for Bar Down, the crowd for anything rare; post or buzzer for a miss. */
-export function goalSound(o: Outcome) {
-  if (o.tier === "one-in-a-krillion") (play("horn"), cheer(1));
-  else if (o.tier === "deep-cut") (play("ping"), cheer(0.7));
-  else if (o.tier === "rare") (play("puck"), cheer(0.35));
-  else if (o.points) play("puck");
-  else play(o.input ? "post" : "buzzer");
+/** A gong and the crowd for the Play of the Game, the headshot ding for a Team Wipe or Headshot, a hit for the rest; a whiff or the buzzer for a miss. */
+export function playSound(o: Outcome) {
+  if (o.tier === "one-in-a-krillion") (play("gong"), cheer(1));
+  else if (o.tier === "deep-cut") (play("ding"), cheer(0.7));
+  else if (o.tier === "rare") (play("ding"), cheer(0.3));
+  else if (o.points) play("hit");
+  else play(o.input ? "whiff" : "buzzer");
 }
 
 export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; onDone: (os: Outcome[]) => void }) {
@@ -188,7 +188,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   const [attempt, setAttempt] = useState(0);
   const i = revealing ? outcomes.length - 1 : outcomes.length;
   const prompt = run.prompts[i];
-  // No waiting for all 7 lists: this shot waits only for its own (never judged without it); the rest load behind it.
+  // No waiting for all 7 lists: this round waits only for its own (never judged without it); the rest load behind it.
   const ready = !prompt?.alsoValid || hasList(prompt.alsoValid);
   useEffect(() => void loadLists(run.prompts).then(() => run.prompts.forEach((p) => index(p)), () => undefined), [run.prompts]);
   useEffect(() => {
@@ -205,7 +205,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   }, [i, revealing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = (o: Outcome) => {
-    goalSound(o);
+    playSound(o);
     const next = [...outcomes, o];
     smooth(() => {
       setOutcomes(next);
@@ -216,7 +216,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
 
   return (
     <div className="space-y-5">
-      <ShotTracker outcomes={outcomes} shots={run.prompts.length} current={i} points={points} />
+      <RoundTracker outcomes={outcomes} rounds={run.prompts.length} current={i} points={points} />
       <div>
         {revealing ? (
           <Feedback
@@ -235,7 +235,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
               <button className={BTN_PRIMARY} onClick={() => setAttempt((a) => a + 1)}>Try again</button>
             </div>
           ) : (
-            <p className="py-16 text-center text-ink/60">Lacing up the skates…</p>
+            <p className="py-16 text-center text-ink/60">Loading into Lijiang…</p>
           )
         )}
       </div>

@@ -20,7 +20,7 @@ const utc = (k: string) => {
   return Date.UTC(y, m - 1, d);
 };
 export const diveNumber = (k: string) => Math.round((utc(k) - utc(LAUNCH_DATE)) / 864e5) + 1;
-export const diveLabel = (k: string) => (diveNumber(k) >= 1 ? `Game #${diveNumber(k)}` : "Sneak Peek");
+export const diveLabel = (k: string) => (diveNumber(k) >= 1 ? `Match #${diveNumber(k)}` : "Sneak Peek");
 export const prettyDate = (k: string) => {
   const [y, m, d] = parts(k);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
@@ -72,7 +72,7 @@ function takeDive(pool: Prompt[], first?: Prompt): Prompt[] {
   return dive;
 }
 
-/** Category packs Matt can switch off for Practice and the Shootout (the daily game is always the full mix). */
+/** Category packs Matt can switch off for Practice and Free-for-All (the daily game is always the full mix). */
 export const PACKS: [string, string[]][] = [
   ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Riot", "Caedrel", "Battlegrounds", "Hearthstone", "Blizzard",
     "Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock",
@@ -205,7 +205,7 @@ export function streak(dives: Dives, today = dateKey()): number {
   return n;
 }
 
-/** Lifetime numbers for the trophy case. Only finished daily games count; Unlimited is practice. */
+/** Lifetime numbers for the career profile. Only finished daily games count; Unlimited is practice. */
 export function careerStats(dives: Dives, today = dateKey()) {
   const done = Object.entries(dives)
     .filter(([, r]) => isComplete(r))

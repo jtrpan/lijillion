@@ -5,23 +5,23 @@ import { BTN_GHOST, CARD, TierBadge } from "./ui.tsx";
 
 const ORDER: Tier[] = ["one-in-a-krillion", "deep-cut", "rare", "schooler", "too-clever", "plankton", "miss"];
 
-/** Trophy case: lifetime numbers from finished daily games. */
+/** Career profile: lifetime numbers from finished daily matches. */
 export function Stats({ dives, today, onBack }: { dives: Dives; today: string; onBack: () => void }) {
   const s = careerStats(dives, today);
   const shots = ORDER.reduce((n, t) => n + (s.tiers[t] ?? 0), 0);
   const tiles = [
-    ["Games", s.played],
+    ["Matches", s.played],
     ["Average", s.average],
     ["Best", s.best?.points ?? "—"],
     ["Streak", s.streak],
     ["Best streak", s.bestStreak],
-    ["Michigans", s.michigans.length],
+    ["POTGs", s.michigans.length],
   ] as const;
 
   return (
     <div className="space-y-5">
-      <h2 className="text-3xl font-black">🏆 Trophy Case</h2>
-      {s.played === 0 && <p className="text-ink/80">Nothing in the case yet. Finish a daily game and your numbers show up here.</p>}
+      <h2 className="text-3xl font-black">🏆 Career Profile</h2>
+      {s.played === 0 && <p className="text-ink/80">Nothing here yet. Finish a daily match and your numbers show up here.</p>}
       <dl className="grid grid-cols-3 gap-2">
         {tiles.map(([label, value]) => (
           <div key={label} className={`${CARD} p-3 text-center`}>
@@ -32,13 +32,13 @@ export function Stats({ dives, today, onBack }: { dives: Dives; today: string; o
       </dl>
       {s.best && (
         <p className="text-sm text-ink/70">
-          Best game: {diveLabel(s.best.k)} with {s.best.points} points.
+          Best match: {diveLabel(s.best.k)} with {s.best.points} points.
         </p>
       )}
 
       {shots > 0 && (
         <section className={`${CARD} space-y-2`}>
-          <h3 className="font-black">Every shot you've taken ({shots})</h3>
+          <h3 className="font-black">Every round you've played ({shots})</h3>
           <ul className="space-y-1.5">
             {ORDER.map((t) => {
               const n = s.tiers[t] ?? 0;
@@ -58,7 +58,7 @@ export function Stats({ dives, today, onBack }: { dives: Dives; today: string; o
 
       {s.michigans.length > 0 && (
         <section className={`${CARD} space-y-2 ring-yellow-300/40`}>
-          <h3 className="font-black">{TIERS["one-in-a-krillion"].icon} Your Michigans</h3>
+          <h3 className="font-black">{TIERS["one-in-a-krillion"].icon} Your Plays of the Game</h3>
           <ul className="space-y-1.5 text-sm">
             {s.michigans.map((m) => (
               <li key={m.k + m.id}>
