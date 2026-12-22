@@ -30,9 +30,9 @@ Category: `Deadlock` (already in CATEGORY_TIERS/PACKS).
 | deadlock-place | DEADLOCK_PLACES | 58 + 2 by hand |
 
 ## Checks
-- Every item, ability and hero name linked in 126 Liquipedia patch pages was compared with the lists. It found Fathom's Hero Labs abilities,
+- Every item, ability and hero name linked in 141 Liquipedia patch pages was compared with the lists. It found Fathom's Hero Labs abilities,
   Royal Flush, Blood Bomb, Life Swap and Hook Dagger (all added). What was left is typos, plurals and non-abilities.
-- About 390 answers typed from memory through the judge; real misses were fixed as aliases.
+- About 545 answers typed from memory through the judge (12 of the 19 prompts); real misses were fixed as aliases.
 
 ## For the lead to look at
 - STOP and MOVE ability lists are a hand selection from today's in-game ability texts (the build fails if one is renamed). Close calls count.

@@ -673,7 +673,7 @@ export default [
     sources: ["Deadlock API (https://api.deadlock-api.com/v1/assets/heroes: the game's own files), retrieved 2026-12-22 (past client versions)","Liquipedia Deadlock Wiki: patch notes 2024-09-26, 2024-10-24, 2024-11-07, 2024-12-06, 2025-01-17, 2025-08-18, 2026-01-30, 2026-09-29"],
     alsoValid: "DEADLOCK_NEW_HEROES",
     headByHand: true,
-    listAliases: {"Astro":"Holliday","Holiday":"Holliday","Nano":"Calico","Viper":"Vyper","Bookworm":"Paige","Werewolf":"Silver","Necro":"Graves","Necromancer":"Graves","Harrow":"Nurse Harrow","Nurse":"Nurse Harrow","Magician":"Sinclair","The Magnificent Sinclair":"Sinclair","Priest":"Venator","Doorman":"The Doorman","Fencer":"Apollo","Familiar":"Rem","Chessmaster":"Solomon","Danny":"Deadman Danny","Punkgoat":"Billy","Goat":"Billy","Slork":"Fathom","Operative":"Raven","Vampire":"Mina","Frank":"Victor","The Rat King":"Rat King","Unicorn":"Celeste","Artist":"Violet","The Drifter":"Drifter"},
+    listAliases: {"Astro":"Holliday","Holiday":"Holliday","Nano":"Calico","Viper":"Vyper","Bookworm":"Paige","Werewolf":"Silver","Necro":"Graves","Necromancer":"Graves","Harrow":"Nurse Harrow","Nurse":"Nurse Harrow","Magician":"Sinclair","The Magnificent Sinclair":"Sinclair","Priest":"Venator","Doorman":"The Doorman","Fencer":"Apollo","Familiar":"Rem","Chessmaster":"Solomon","Danny":"Deadman Danny","Punkgoat":"Billy","Goat":"Billy","Slork":"Fathom","Operative":"Raven","Vampire":"Mina","The Rat King":"Rat King","Unicorn":"Celeste","Artist":"Violet","The Drifter":"Drifter"},
     answers: [
       { text: "Mirage", tier: "plankton", points: 10 },
       { text: "Calico", tier: "plankton", points: 10 },
@@ -718,7 +718,7 @@ export default [
     sources: ["Deadlock's English text file (https://github.com/SteamDatabase/GameTracking-Deadlock, citadel_main_english.txt), retrieved 2026-12-22","Liquipedia Deadlock Wiki: Denizen, Golden Statue, Sinner's Sacrifice, Mid Boss, Rejuvenator, Patch 2026-09-29"],
     alsoValid: "DEADLOCK_TARGETS",
     headByHand: true,
-    listAliases: {"Mushroom":"Slum Shroom","Shroom":"Slum Shroom","Mimic":"Barrel Mimic","Barrel":"Barrel Mimic","Ghoul":"Gutter Ghoul","Trash":"Gutter Ghoul","Books":"Past Dues","Library Book":"Past Dues","Lantern":"Festival Spirit","Puppet":"Stage Hand","Pigeon":"Overseer","Plant":"Crabbage Pot","Plant Pot":"Crabbage Pot","Crabbage":"Crabbage Pot"},
+    listAliases: {"Mushroom":"Slum Shroom","Shroom":"Slum Shroom","Mimic":"Barrel Mimic","Barrel":"Barrel Mimic","Ghoul":"Gutter Ghoul","Trash":"Gutter Ghoul","Books":"Past Dues","Library Book":"Past Dues","Lantern":"Festival Spirit","Puppet":"Stage Hand","Pigeon":"Overseer","Plant Pot":"Crabbage Pot","Crabbage":"Crabbage Pot"},
     answers: [
       { text: "Trooper", aliases: ["Creep", "Minion", "Lane creep", "Lane trooper", "Melee Trooper", "Soldier", "Grunt"], tier: "plankton", points: 10 },
       { text: "Guardian", aliases: ["Lane Guardian", "T1 Guardian", "T1"], tier: "plankton", points: 10 },
