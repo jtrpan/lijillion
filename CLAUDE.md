@@ -335,3 +335,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Overwatch roles, golden cases. npm test was 17/17 on it. **Next session: review that branch, merge into main, then keep
   fixing prompts** (D&D conditions/damage types, Destiny, the rest). James works on `main` in this folder; agents should use
   their own worktree (`git worktree add ../Mattillion-antigravity antigravity/answers`).
+- **2026-12-22 (later)**: Reviewed and merged `antigravity/answers` into main (595eceb): 17/17 tests, tsc clean. Note
+  Antigravity also committed the paused `scripts/sources/us-sports.mjs` (+ MLB/NBA/NFL/Super Bowl lists) and
+  `anime.mjs`; no prompt uses the sports lists yet, so they're inert until that batch resumes. **Next**: D&D
+  conditions, Destiny, the rest; Music/Streamers pack question still open.
