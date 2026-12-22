@@ -1,0 +1,61 @@
+{
+ "name": "DEADLOCK_FIRE_RATE_ITEMS",
+ "source": "Deadlock API (api.deadlock-api.com): items in today's shop that raise your fire rate; short forms from deadlock.wiki's redirects, old names from past client versions",
+ "retrieved": "2026-12-22",
+ "method": "Every matching item, most bought in the last 30 days first (the head is hand-tiered from that order in prompts.ts). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.deadlock-api.com/v1/assets/items",
+  "https://api.deadlock-api.com/v1/analytics/item-stats",
+  "https://api.deadlock-api.com/v1/analytics/item-stats?game_mode=street_brawl"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Battle Vest",
+   "Swift Striker",
+   "Rapid Rounds",
+   "Quicksilver Reload",
+   "Burst Fire",
+   "Spiritual Overflow",
+   "Surge of Power",
+   "Ricochet",
+   "Mercurial Magnum",
+   "Vampiric Burst",
+   "Capacitor",
+   "Healing Tempo",
+   "Active Reload",
+   "Kinetic Dash",
+   "Spellslinger",
+   "Glass Cannon",
+   "Heroic Aura",
+   "Frenzy",
+   "Fury Trance",
+   "Focus Lens",
+   "Blood Tribute",
+   "Infinite Rounds",
+   "Electric Slippers",
+   "Shrink Ray"
+  ]
+ },
+ "aliases": {
+  "Heroic": "Heroic Aura",
+  "Glass canon": "Glass Cannon",
+  "Glass": "Glass Cannon",
+  "Overflow": "Spiritual Overflow",
+  "Spiritual": "Spiritual Overflow",
+  "Spirit overflow": "Spiritual Overflow",
+  "Armlet of Mordiggian": "Blood Tribute",
+  "Enchanted Holsters": "Spellslinger",
+  "Infinite": "Infinite Rounds",
+  "Combat Barrier": "Battle Vest",
+  "Mask of Madness": "Fury Trance",
+  "Fury": "Fury Trance",
+  "Tempo": "Healing Tempo",
+  "Qsr": "Quicksilver Reload",
+  "Quicksilver": "Quicksilver Reload",
+  "Orchid Malevolence": "Focus Lens",
+  "Orchid": "Focus Lens",
+  "Magnum": "Mercurial Magnum",
+  "Mercurial": "Mercurial Magnum"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "name": "DEADLOCK_800_ITEMS",
+ "source": "Deadlock API (api.deadlock-api.com): items in today's shop costing 800 souls; short forms from deadlock.wiki's redirects, old names from past client versions",
+ "retrieved": "2026-12-22",
+ "method": "Every matching item, most bought in the last 30 days first (the head is hand-tiered from that order in prompts.ts). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.deadlock-api.com/v1/assets/items",
+  "https://api.deadlock-api.com/v1/analytics/item-stats",
+  "https://api.deadlock-api.com/v1/analytics/item-stats?game_mode=street_brawl"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Extra Spirit",
+   "Mystic Expansion",
+   "Mystic Burst",
+   "Extra Charge",
+   "Sprint Boots",
+   "Extra Stamina",
+   "High-Velocity Rounds",
+   "Restorative Shot",
+   "Extra Regen",
+   "Rapid Rounds",
+   "Close Quarters",
+   "Extra Health",
+   "Monster Rounds",
+   "Grit",
+   "Melee Lifesteal",
+   "Extended Magazine",
+   "Spirit Strike",
+   "Mystic Regeneration",
+   "Headshot Booster",
+   "Healing Rite",
+   "Rebuttal",
+   "Golden Goose Egg",
+   "Rusted Barrel"
+  ]
+ },
+ "aliases": {
+  "Basic Magazine": "Extended Magazine",
+  "High-Velocity Mag": "High-Velocity Rounds",
+  "Hvr": "High-Velocity Rounds",
+  "Monster": "Monster Rounds",
+  "Medic Bullets": "Restorative Shot",
+  "Healing Salve": "Healing Rite",
+  "Salve": "Healing Rite",
+  "Mystic Reach": "Mystic Expansion",
+  "Expansion": "Mystic Expansion",
+  "Withering Whip": "Rusted Barrel",
+  "Mystic Regen": "Mystic Regeneration",
+  "Egg": "Golden Goose Egg",
+  "Golden egg": "Golden Goose Egg",
+  "Goose egg": "Golden Goose Egg",
+  "GGE": "Golden Goose Egg"
+ }
+}

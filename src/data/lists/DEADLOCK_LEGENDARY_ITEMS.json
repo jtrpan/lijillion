@@ -1,0 +1,45 @@
+{
+ "name": "DEADLOCK_LEGENDARY_ITEMS",
+ "source": "Deadlock API (api.deadlock-api.com): items in today's shop of the legendary tier (Street Brawl); short forms from deadlock.wiki's redirects, old names from past client versions",
+ "retrieved": "2026-12-22",
+ "method": "Every matching item, most bought in the last 30 days first (the head is hand-tiered from that order in prompts.ts). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.deadlock-api.com/v1/assets/items",
+  "https://api.deadlock-api.com/v1/analytics/item-stats",
+  "https://api.deadlock-api.com/v1/analytics/item-stats?game_mode=street_brawl"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Frostbite Charm",
+   "Mystic Conduit",
+   "Omnicharge Signet",
+   "Eternal Gift",
+   "Haunting Shot",
+   "Infinite Rounds",
+   "Cloak of Opportunity",
+   "Seraphim Wings",
+   "Electric Slippers",
+   "Prism Blast",
+   "Shadow Strike",
+   "Celestial Blessing",
+   "Mystical Piano",
+   "Nullification Burst",
+   "Runed Gauntlets",
+   "Unstable Concoction",
+   "Shrink Ray",
+   "Ancient Shield",
+   "Haunting Scream",
+   "Apex Combat",
+   "Aerial Supremacy",
+   "Timeless Emblem",
+   "Shadow Step"
+  ]
+ },
+ "aliases": {
+  "Infinite": "Infinite Rounds",
+  "Wings": "Seraphim Wings",
+  "Piano": "Mystical Piano",
+  "Omnicharge": "Omnicharge Signet"
+ }
+}

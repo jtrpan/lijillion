@@ -1,0 +1,474 @@
+{
+ "deadlock-ability": {
+  "accept": [
+   "hook",
+   "grapple arm",
+   "black hole",
+   "bullet dance",
+   "uppercut",
+   "turret",
+   "petrify",
+   "conjure dragon",
+   "rat swarm",
+   "Baba's Brew",
+   "strix salvo",
+   "itani lo sahn",
+   "nekomata ward",
+   "reefdweller harpoon",
+   "threadsap",
+   "concusive combustion"
+  ],
+  "reject": [
+   "parry",
+   "heavy melee",
+   "warp stone",
+   "haze",
+   "unstoppable",
+   "zipline"
+  ]
+ },
+ "deadlock-ultimate": {
+  "accept": [
+   "black hole",
+   "bullet dance",
+   "hyper beam",
+   "snipe",
+   "goo ball",
+   "petrify",
+   "naptime",
+   "itani",
+   "grand finale",
+   "lurkers ambush",
+   "feed the birds",
+   "abstract landscape",
+   "werewolf"
+  ],
+  "reject": [
+   "hook",
+   "sleep dagger",
+   "sticky bomb",
+   "flame dash",
+   "echo shard",
+   "haze"
+  ]
+ },
+ "deadlock-stop-ability": {
+  "accept": [
+   "black hole",
+   "hook",
+   "sleep dagger",
+   "death slam",
+   "telekinesis",
+   "combo",
+   "rabbit hex",
+   "petrify",
+   "tail whack",
+   "rook battery",
+   "naptime",
+   "dazzling trick",
+   "feed the birds",
+   "sand blast"
+  ],
+  "reject": [
+   "frost grenade",
+   "arctic beam",
+   "bullet dance",
+   "knockdown",
+   "afterburn",
+   "napalm"
+  ]
+ },
+ "deadlock-move-ability": {
+  "accept": [
+   "grapple",
+   "flight",
+   "flame dash",
+   "slice and dice",
+   "project mind",
+   "ice path",
+   "flying cloak",
+   "tornado",
+   "jetpack",
+   "doorway",
+   "traveler",
+   "mauling leap",
+   "tag along",
+   "kingside knight"
+  ],
+  "reject": [
+   "hook",
+   "warp stone",
+   "magic carpet",
+   "singularity",
+   "guided owl",
+   "sleep dagger"
+  ]
+ },
+ "deadlock-800-item": {
+  "accept": [
+   "sprint boots",
+   "extra regen",
+   "basic magazine",
+   "headshot booster",
+   "high velocity mag",
+   "mystic reach",
+   "close quarters",
+   "rebuttal",
+   "golden goose egg",
+   "withering whip",
+   "spirit strike",
+   "grit"
+  ],
+  "reject": [
+   "enduring speed",
+   "bullet lifesteal",
+   "unstoppable",
+   "ammo scavenger",
+   "warp stone"
+  ]
+ },
+ "deadlock-1600-item": {
+  "accept": [
+   "slowing hex",
+   "qsr",
+   "backstabber",
+   "fleetfoot",
+   "titanic mag",
+   "bullet lifesteal",
+   "locket",
+   "recharging rush",
+   "spirit sap",
+   "opening rounds",
+   "improved cooldown",
+   "kinetic dash"
+  ],
+  "reject": [
+   "sprint boots",
+   "fortitude",
+   "toxic bullets",
+   "leech",
+   "combat boots"
+  ]
+ },
+ "deadlock-3200-item": {
+  "accept": [
+   "warp stone",
+   "metal skin",
+   "toxic bullets",
+   "tesla",
+   "silence glyph",
+   "debuff remover",
+   "superior stamina",
+   "alch fire",
+   "ballistic enchantment",
+   "hollow point",
+   "disarming hex",
+   "fury trance",
+   "sharpshoter"
+  ],
+  "reject": [
+   "unstoppable",
+   "slowing hex",
+   "fleetfoot",
+   "curse",
+   "extra regen"
+  ]
+ },
+ "deadlock-6400-item": {
+  "accept": [
+   "bkb",
+   "unstoppable",
+   "leech",
+   "curse",
+   "lucky shot",
+   "richochet",
+   "echo shard",
+   "witchmail",
+   "scourge",
+   "healing tempo",
+   "lightning scroll",
+   "armor piercing rounds",
+   "collosus"
+  ],
+  "reject": [
+   "metal skin",
+   "warp stone",
+   "infinite rounds",
+   "tesla bullets",
+   "healing rite"
+  ]
+ },
+ "deadlock-legendary-item": {
+  "accept": [
+   "piano",
+   "infinite rounds",
+   "wings",
+   "shrink ray",
+   "slippers",
+   "runed gauntlets",
+   "haunting shot",
+   "nullification burst",
+   "timeless emblem",
+   "celestial blessing",
+   "concoction"
+  ],
+  "reject": [
+   "glass cannon",
+   "magic carpet",
+   "golden goose egg",
+   "unstoppable",
+   "haunted armor"
+  ]
+ },
+ "deadlock-active-item": {
+  "accept": [
+   "warp stone",
+   "bkb",
+   "metal skin",
+   "refresher",
+   "carpet",
+   "return fire",
+   "cultist sacrifice",
+   "blood tribute",
+   "prism blast",
+   "guardian ward",
+   "split shot",
+   "spirit sap",
+   "ethereal shift"
+  ],
+  "reject": [
+   "cheat death",
+   "reactive barrier",
+   "active reload",
+   "leech",
+   "counterspell",
+   "sprint boots"
+  ]
+ },
+ "deadlock-fire-rate-item": {
+  "accept": [
+   "rapid rounds",
+   "swift striker",
+   "burst fire",
+   "ricochet",
+   "frenzy",
+   "capacitor",
+   "focus lens",
+   "electric slippers",
+   "healing tempo",
+   "spellslinger",
+   "infinite rounds",
+   "active reload"
+  ],
+  "reject": [
+   "juggernaut",
+   "suppressor",
+   "rusted barrel",
+   "extended magazine",
+   "hunter's aura",
+   "lucky shot"
+  ]
+ },
+ "deadlock-heal-item": {
+  "accept": [
+   "healing rite",
+   "leech",
+   "extra regen",
+   "melee lifesteal",
+   "rescue beam",
+   "health nova",
+   "siphon bullets",
+   "counterspell",
+   "mystic conduit",
+   "radiant regeneration",
+   "dispel magic",
+   "spirit rend",
+   "locket"
+  ],
+  "reject": [
+   "extra health",
+   "cheat death",
+   "inhibitor",
+   "unstoppable",
+   "warp stone"
+  ]
+ },
+ "deadlock-speed-item": {
+  "accept": [
+   "sprint boots",
+   "enduring speed",
+   "fleetfoot",
+   "jugg",
+   "trophy collector",
+   "stalker",
+   "long range",
+   "prism blast",
+   "counterspell",
+   "magic carpet",
+   "blood tribute",
+   "enduring sped"
+  ],
+  "reject": [
+   "extra stamina",
+   "warp stone",
+   "stamina mastery",
+   "unstoppable",
+   "majestic leap"
+  ]
+ },
+ "deadlock-control-item": {
+  "accept": [
+   "slowing hex",
+   "knockdown",
+   "cold front",
+   "curse",
+   "silence glyph",
+   "piano",
+   "arctic blast",
+   "haunting shot",
+   "lightning scroll",
+   "vortex web",
+   "capacitor",
+   "suppressor",
+   "crushing fists"
+  ],
+  "reject": [
+   "metal skin",
+   "unstoppable",
+   "healbane",
+   "decay",
+   "leech"
+  ]
+ },
+ "deadlock-old-item": {
+  "accept": [
+   "basic magazine",
+   "combat barrier",
+   "curse",
+   "pristine emblem",
+   "hollow point ward",
+   "ammo scavenger",
+   "medic bullets",
+   "enduring spirit",
+   "backstabber",
+   "withering whip",
+   "silence glyph",
+   "improved reach",
+   "soul rebirth"
+  ],
+  "reject": [
+   "extended magazine",
+   "echo shard",
+   "tankbuster",
+   "cursed relic",
+   "unstoppable",
+   "blink dagger"
+  ]
+ },
+ "deadlock-woman": {
+  "accept": [
+   "haze",
+   "geist",
+   "mcginnis",
+   "ivy",
+   "yamato",
+   "vindicta",
+   "viper",
+   "holliday",
+   "calico",
+   "nurse harrow",
+   "baba",
+   "violet",
+   "celeste",
+   "silver"
+  ],
+  "reject": [
+   "sinclair",
+   "drifter",
+   "rem",
+   "archmother",
+   "abrams",
+   "mercy"
+  ]
+ },
+ "deadlock-new-hero": {
+  "accept": [
+   "mirage",
+   "calico",
+   "the magnificent sinclair",
+   "doorman",
+   "rat king",
+   "danny",
+   "fathom",
+   "wrecker",
+   "raven",
+   "baba",
+   "venator",
+   "rem",
+   "vyper",
+   "solomon"
+  ],
+  "reject": [
+   "shiv",
+   "viscous",
+   "haze",
+   "lash",
+   "seven",
+   "abrams",
+   "ivy"
+  ]
+ },
+ "deadlock-target": {
+  "accept": [
+   "trooper",
+   "creeps",
+   "guardian",
+   "walkers",
+   "midboss",
+   "patron",
+   "slot machine",
+   "neutrals",
+   "golden statue",
+   "rejuv",
+   "archmother",
+   "slum shroom",
+   "past dues",
+   "stage hand",
+   "tough crate"
+  ],
+  "reject": [
+   "soul urn",
+   "mini turret",
+   "haze",
+   "baron nashor",
+   "curiosity dealer",
+   "roshan"
+  ]
+ },
+ "deadlock-place": {
+  "accept": [
+   "mid",
+   "york",
+   "broadway",
+   "greenwich",
+   "green lane",
+   "secret shop",
+   "theatre",
+   "chinatown",
+   "fish market",
+   "baroness hotel",
+   "stock exchange",
+   "sunken plaza",
+   "new york oracle",
+   "radio station",
+   "sewers"
+  ],
+  "reject": [
+   "hideout",
+   "brooklyn",
+   "long island",
+   "lijiang tower",
+   "hanamura"
+  ]
+ }
+}
