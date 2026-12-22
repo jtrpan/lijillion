@@ -1,0 +1,55 @@
+{
+ "name": "GIGANTIC_HEROES",
+ "source": "gigantic.wiki.gg: Category:Heroes (+ redirects to them as aliases) + gigantic.fandom.com: Category:Heroes (+ redirects to them as aliases)",
+ "retrieved": "2026-12-22",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AHeroes&cmlimit=500&cmnamespace=0",
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AHeroes&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&titles=Aisling%7CBeckett%7CCharnok%7CEzren+Ghal%7CGriselma%7CHeroes%7CHK-206%7CImani%7CKajir%7CLord+Knossos%7CMozu%7COru%7CPakko%7CRamsay%7CRoland%7CRutger%7CT-MAT%7CThe+Margrave%7CTripp%7CTyto+the+Swift%7CTyto+The+Swift%7CUncle+Sven%7CUnreleased+Heroes%7CVadasi%7CVoden%7CWu%7CXenobia%7CZandora&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://gigantic.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AHeroes&cmlimit=500&cmnamespace=0",
+  "https://gigantic.fandom.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AHeroes&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://gigantic.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Aisling%7CBeckett%7CCharnok%7CEzren+Ghal%7CGriselma%7CHK-206%7CImani%7CLord+Knossos%7CMozu%7COru%7CPakko%7CRamsay%7CRutger%7CT-MAT%7CThe+Margrave%7CTripp%7CTyto+the+Swift%7CUncle+Sven%7CVadasi%7CVoden%7CWu%7CXenobia%7CZandora&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Kajir",
+   "Roland",
+   "Aisling",
+   "Beckett",
+   "Charnok",
+   "Ezren Ghal",
+   "Griselma",
+   "HK-206",
+   "Imani",
+   "Lord Knossos",
+   "Mozu",
+   "Oru",
+   "Pakko",
+   "Ramsay",
+   "Rutger",
+   "T-MAT",
+   "The Margrave",
+   "Tripp",
+   "Tyto the Swift",
+   "Uncle Sven",
+   "Vadasi",
+   "Voden",
+   "Wu",
+   "Xenobia",
+   "Zandora"
+  ]
+ },
+ "aliases": {
+  "Margrave": "The Margrave",
+  "Sven": "Uncle Sven",
+  "Swift": "Tyto the Swift",
+  "Tyto": "Tyto the Swift",
+  "Granny": "Griselma",
+  "HK": "HK-206",
+  "Cow": "Lord Knossos",
+  "Knossos": "Lord Knossos",
+  "Frog": "Wu"
+ }
+}

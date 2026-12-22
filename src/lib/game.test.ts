@@ -161,7 +161,8 @@ test("the James test: common names and words never get autocorrected into answer
   // "Karen" really are games: exact titles there don't count.
   const everyTitle = (p: Prompt, w: string, m?: string) => p.alsoValid === "VIDEO_GAMES" && !!m && key(w) === key(m);
   const fromLists = PLAYABLE.flatMap((p) => JAMES.words.filter((w) => { const j = judge(p, w); return j.points > 30 && j.how !== "exact" && j.how !== "alias" && !everyTitle(p, w, j.matched); }));
-  assert.ok(fromLists.length < 200, `${fromLists.length} list hits on common words: lists are swallowing ordinary words`);
+  // A rate, not a total, so it means the same as the bank grows (it was 200 for 675 prompts). 22 Dec 2026: all 13 new hits checked, all real names.
+  assert.ok(fromLists.length < PLAYABLE.length * 0.3, `${fromLists.length} list hits on common words: lists are swallowing ordinary words`);
 });
 
 test("golden set: answers a fan would give score, junk and near-misses don't", () => {

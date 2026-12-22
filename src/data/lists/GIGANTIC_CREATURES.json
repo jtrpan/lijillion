@@ -1,0 +1,36 @@
+{
+ "name": "GIGANTIC_CREATURES",
+ "source": "gigantic.wiki.gg: Category:Creatures + Category:Guardians (+ redirects to them as aliases)",
+ "retrieved": "2026-12-22",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACreatures&cmlimit=500&cmnamespace=0",
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AGuardians&cmlimit=500&cmnamespace=0",
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3ACreatures&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AGuardians&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://gigantic.wiki.gg/api.php?format=json&formatversion=2&action=query&titles=Ancient+Obelisk%7CAutumn+Bloomer%7CCerberus+Majoris%7CCreatures%7CCrimson+Infernal%7CFire+Drake%7CMotiga+%28Creature%29%7CMountain+Cyclops%7CRiftborn+Cyclops%7CShadow+Cerberus%7CSpring+Bloomer%7CStone+Cerberus%7CStorm+Drake%7CSummer+Bloomer%7CUnreleased+Creatures%7CWinter+Bloomer%7CYeti+Cyclops%7CGrenn%7CGuardians%7CLeiran&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Ancient Obelisk",
+   "Autumn Bloomer",
+   "Cerberus Majoris",
+   "Crimson Infernal",
+   "Fire Drake",
+   "Motiga",
+   "Mountain Cyclops",
+   "Riftborn Cyclops",
+   "Shadow Cerberus",
+   "Spring Bloomer",
+   "Stone Cerberus",
+   "Storm Drake",
+   "Summer Bloomer",
+   "Winter Bloomer",
+   "Yeti Cyclops",
+   "Grenn",
+   "Leiran"
+  ]
+ },
+ "aliases": {}
+}
