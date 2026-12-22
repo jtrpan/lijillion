@@ -17,7 +17,11 @@ const ROMAN = Object.fromEntries("ii iii iv v vi vii viii ix x xi xii xiii xiv x
 /** One spelling for words people write both ways: "Dr. Strange" = "Doctor Strange", "St. Louis" = "Saint Louis". */
 const SAME: Record<string, string> = { doctor: "dr", mister: "mr", saint: "st" };
 
+/** Every word numbers() changes: most names have none, and skipping them matters on a 225k-name list. */
+const SPECIAL = new Set([...UNITS, ...Object.keys(TENS), ...Object.keys(ORDINALS), ...Object.keys(ROMAN), ...Object.keys(SAME), "v"]);
+
 function numbers(w: string[]): string[] {
+  if (!w.some((t) => SPECIAL.has(t))) return w;
   const out: string[] = [];
   for (let i = 0; i < w.length; i++) {
     const t = w[i];
@@ -37,11 +41,12 @@ function numbers(w: string[]): string[] {
 
 /** Normalised words: case, accents, punctuation, a leading "the/a/an", number words and II–XX don't matter. */
 export function norm(s: string): string {
-  const t = s
+  const plain = /^[\x00-\x7f]*$/.test(s) ? s.toLowerCase() : s
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
-    .replace(/[æœøłßđðþıħ]/g, (c) => LETTERS[c])
+    .replace(/[æœøłßđðþıħ]/g, (c) => LETTERS[c]);
+  const t = plain
     .replace(/&/g, " and ")
     .replace(/\+/g, " plus ")
     .replace(/#/g, " sharp ")
@@ -122,8 +127,8 @@ export function index(p: Prompt): Index {
   // ("Sonos" → "Sono") and scanning them all is too slow. The famous head keeps typo and partial matching.
   const huge = !!list && TIER_ORDER.reduce((n, t) => n + ((list[t] as string[] | undefined)?.length ?? 0), 0) > 10_000;
   const add = (s: string, a: Answer, how: How) => {
-    const k = key(s);
-    if (k && !exact.has(k)) exact.set(k, { a, k, w: norm(s).split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
+    const n = norm(s), k = n.replace(/ /g, "");
+    if (k && !exact.has(k)) exact.set(k, { a, k, w: n.split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
   };
   for (const a of p.answers) [a.text, ...(a.aliases ?? [])].forEach((s, i) => add(s, a, i ? "alias" : "exact"));
   const byName = new Map<string, Answer>();
@@ -158,13 +163,17 @@ export function index(p: Prompt): Index {
   }
   // Subtitled names: "Captain Toad: Treasure Tracker" is also "Captain Toad" and "Treasure Tracker". Existing names keep
   // their key, and the most popular of several "WarioWare: …" games gets the bare title (entries are in tier order).
+  // Counted once up front: rescanning every entry per title took over a minute on the 225k-game list (a frozen phone).
+  const prefixes = new Map<string, number>();
+  for (const { a: { text } } of exact.values())
+    for (let i = text.indexOf(":"); i > 0; i = text.indexOf(":", i + 1)) prefixes.set(text.slice(0, i), (prefixes.get(text.slice(0, i)) ?? 0) + 1);
   const series_: Record<string, number> = {};
   for (const e of [...exact.values()]) {
     const m = e.a.text.match(/^(.+?)\s*(?::|\s[–—-]\s)\s*(.+)$/);
     if (!m || e.how === "alias" || e.how === "listAlias") continue;
     const [main, sub] = [m[1], m[2]].map((s) => norm(s).split(" "));
     // The bare title only for a famous entry or a series ("Breaking Bad: Original Minisodes" isn't "Breaking Bad").
-    const series = (series_[key(m[1])] ??= [...exact.values()].filter((o) => o.a.text.startsWith(m[1] + ":")).length) > 1;
+    const series = (series_[key(m[1])] ??= prefixes.get(m[1]) ?? 0) > 1;
     if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1]))) add(m[1], e.a, "listAlias");
     if (sub.length > 1 && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
       add(m[2], e.a, "listAlias");

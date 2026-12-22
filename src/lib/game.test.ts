@@ -2,8 +2,13 @@
 import "./lists-node.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
+import { index } from "./match.ts";
+// @ts-ignore: plain-JS dev tool, no types needed
+import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
@@ -172,12 +177,20 @@ test("speed: judging stays well under a frame, even on the biggest lists", () =>
   const slow: string[] = [];
   for (const p of PLAYABLE) {
     judge(p, "warm up"); // builds the index once
-    const t = performance.now();
-    for (const w of ["zqxv nonsense", "a", "Wayne Gretzky", "the the the"]) judge(p, w);
-    const ms = (performance.now() - t) / 4;
+    let ms = Infinity; // best of 3: a busy machine shouldn't fail the build
+    for (let n = 0; n < 3; n++) {
+      const t = performance.now();
+      for (const w of ["zqxv nonsense", "a", "Wayne Gretzky", "the the the"]) judge(p, w);
+      ms = Math.min(ms, (performance.now() - t) / 4);
+    }
     if (ms > 2) slow.push(`${p.id}: ${ms.toFixed(2)} ms per answer`); // a phone is ~10x slower: 2 ms here ≈ 20 ms there
   }
   assert.deepEqual(slow, []);
+  // Building a prompt's index must stay linear: a rescan per title once froze "Name a video game" (225k names) for a minute.
+  const big = get("tv-show");
+  const t = performance.now();
+  index({ ...big });
+  assert.ok(performance.now() - t < 10_000, "building the TV show index took over 10 s: something in index() is quadratic");
 });
 
 test("guardrails: typos need the first letter, word-by-word budgets and a unique winner; a fixed typo keeps its full tier", () => {
@@ -193,6 +206,20 @@ test("guardrails: typos need the first letter, word-by-word budgets and a unique
   assert.equal(typo.matched, "Azula");
   assert.equal(typo.tier, judge(get("avatar-character"), "Azula").tier);
 }); 
+
+test("the prompt editor's writer keeps every field, comment and line it wasn't asked to change", () => {
+  const lines = readFileSync(new URL("../data/prompts.ts", import.meta.url), "utf8").split("\n");
+  const bad: string[] = [];
+  for (const p of PROMPTS) {
+    const [s, e] = findBlock(lines, p.id) ?? assert.fail(`no block for ${p.id}`);
+    const old = lines.slice(s, e + 1);
+    if (render(p, old, p, p.alsoValid).join("\n") !== old.join("\n")) bad.push(`${p.id}: saving without a change rewrites it`);
+    // Written from scratch (scripts/merge.mjs adding a draft), it must read back as the same prompt.
+    const back = new Function(`return [${render(p, null, null, p.alsoValid).join("\n")}][0]`)();
+    if (!isDeepStrictEqual(back, { ...p })) bad.push(`${p.id}: a field is lost when it's written from scratch`);
+  }
+  assert.deepEqual(bad, []);
+});
 
 test("ranks and share text", () => {
   const bands: [number, string][] = [
