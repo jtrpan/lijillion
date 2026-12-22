@@ -999,6 +999,8 @@
       "Song of Flame",
       "Twilight Arsenal",
       "Storm's Edge",
+      "Cayde's Retribution",
+      "Fist of Havoc",
       "Gathering Storm",
       "Stormtrace",
       "Needlestrom"
@@ -1074,6 +1076,53 @@
       "In saying that",
       "table",
       "gfhjdksl"
+    ]
+  },
+  "dnd-class": {
+    "accept": [
+      "Wizard",
+      "Fighter",
+      "Rogue",
+      "Cleric",
+      "Barbarian",
+      "Paladin",
+      "Ranger",
+      "Bard",
+      "Druid",
+      "Monk",
+      "Sorcerer",
+      "Sorceror",
+      "Warlock",
+      "Artificer",
+      "Blood Hunter",
+      "Fighting-Man",
+      "Magic-User",
+      "Thief",
+      "Priest",
+      "Psion",
+      "Runepriest",
+      "Invoker",
+      "Warblade",
+      "Swordsage",
+      "Factotum",
+      "Witch",
+      "Witch Doctor",
+      "Diviner",
+      "Abjurer",
+      "Hierophant",
+      "Artificier",
+      "Palladin"
+    ],
+    "reject": [
+      "Fire",
+      "Prone",
+      "Dragon",
+      "Goblin",
+      "Demon Hunter",
+      "Death Knight",
+      "James",
+      "table",
+      "zqxvk"
     ]
   },
   "dnd-condition": {
@@ -7875,7 +7924,12 @@
       "The Last City",
       "Vex Network",
       "Iron Temple",
-      "Torobatl"
+      "Torobatl",
+      "Black Garden",
+      "Ascendant Realm",
+      "Distributary",
+      "Unknown Space",
+      "Old Chicago"
     ],
     "reject": [
       "Reach",
@@ -8021,7 +8075,9 @@
       "ACD/0 Feedback Fence",
       "ACD Feedback Fence",
       "Feedback Fence",
-      "Don't Touch Me"
+      "Don't Touch Me",
+      "The Sixth Coyote",
+      "Sixth Coyote"
     ],
     "reject": [
       "Gjallarhorn",
@@ -12495,7 +12551,9 @@
       "Mechaneer's Tricksleeves",
       "Mechaneers",
       "Tricksleeves",
-      "Gemini Jester"
+      "Gemini Jester",
+      "The Sixth Coyote",
+      "Sixth Coyote"
     ],
     "reject": [
       "Synthoceps",
@@ -12724,7 +12782,8 @@
       "Buried Bloodline",
       "Final Warning",
       "Dreg's Promise",
-      "Forerunner"
+      "Forerunner",
+      "Trespasser"
     ],
     "reject": [
       "Ace of Spades",
@@ -15395,7 +15454,10 @@
       "Mercury Dragon",
       "Steel Dragon",
       "Faerie dragon",
-      "Fairy dragon"
+      "Fairy dragon",
+      "Lunar Dragon",
+      "Solar Dragon",
+      "Cloud Dragon"
     ],
     "reject": [
       "Beholder",
@@ -15539,7 +15601,8 @@
       "Titan",
       "Ice troll",
       "Scrag",
-      "Verbeeg"
+      "Verbeeg",
+      "Ogre Mage"
     ],
     "reject": [
       "Beholder",

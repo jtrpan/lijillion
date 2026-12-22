@@ -1,12 +1,15 @@
 {
  "name": "DESTINY_EXOTIC_FUSION_RIFLES",
- "source": "destinypedia.com: pages in Category:Exotic weapons and Category:Fusion Rifles or Category:Linear Fusion Rifles",
- "retrieved": "2026-12-17",
+ "source": "destinypedia.com: pages in Category:Exotic weapons and Category:Fusion Rifles or Category:Linear Fusion Rifles; aliases from DESTINY_EXOTICS",
+ "retrieved": "2026-12-20",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AFusion+Rifles&cmlimit=500&cmnamespace=0",
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ALinear+Fusion+Rifles&cmlimit=500&cmnamespace=0",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+weapons&cmlimit=500&cmnamespace=0"
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+weapons&cmlimit=500&cmnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AExotic+weapons&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&titles=Arbalest%7CEuphony%7CFafnir%7CFinality%27s+Auger%7CLorentz+Driver%7CQueenbreakers%27+Bow%7CSleeper+Simulant&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&titles=Bastion+%28weapon%29%7CCull%27s+Shadow%7CDelicate+Tomb%7CJ%C3%B6tunn%7CMerciless%7COne+Thousand+Voices%7CPlan+C%7CPocket+Infinity%7CQueenbreakers%27+Bow%7CSleeper+Simulant%7CTelesto%7CTessellation%7CVex+Mythoclast&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -30,5 +33,10 @@
    "Sleeper Simulant"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "The Queenbreaker": "Queenbreakers' Bow",
+  "Sleeper Stimulant": "Sleeper Simulant",
+  "1000 Voices": "One Thousand Voices",
+  "Thousand Voices": "One Thousand Voices"
+ }
 }

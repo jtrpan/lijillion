@@ -1,0 +1,73 @@
+{
+ "name": "NBA_DUNK_CONTEST",
+ "source": "Wikipedia: NBA Slam Dunk Contest (43 winners, 34 people); Wikimedia pageviews Dec 2025–Nov 2026",
+ "retrieved": "2026-12-18",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 1 (2%, max 12), Wrister to 15%, Snipe to 45%, Bar Down after. Score at the cuts: 3147100 / 630029 / 151604. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=NBA+Slam+Dunk+Contest",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Julius_Erving/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Darnell_Hillman/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Larry_Nance/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dominique_Wilkins/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Spud_Webb/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Michael_Jordan/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kenny_Walker_(basketball)/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Dee_Brown_(basketball%2C_born_1968)/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Cedric_Ceballos/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Harold_Miner/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Isaiah_Rider/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Brent_Barry/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Kobe_Bryant/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Vince_Carter/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Desmond_Mason/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jason_Richardson/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Fred_Jones_(basketball)/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Josh_Smith/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Nate_Robinson/monthly/2025120100/2026113000"
+ ],
+ "tiers": {
+  "plankton": [
+   "Michael Jordan"
+  ],
+  "schooler": [
+   "Kobe Bryant",
+   "Blake Griffin",
+   "Donovan Mitchell",
+   "Dwight Howard"
+  ],
+  "rare": [
+   "Julius Erving",
+   "Vince Carter",
+   "Mac McClung",
+   "John Wall",
+   "Anfernee Simons",
+   "Dominique Wilkins",
+   "Zach LaVine",
+   "Nate Robinson"
+  ],
+  "deep-cut": [
+   "Brent Barry",
+   "Spud Webb",
+   "Keshad Johnson",
+   "Obi Toppin",
+   "Jason Richardson",
+   "Josh Smith",
+   "Gerald Green",
+   "Cedric Ceballos",
+   "Derrick Jones Jr.",
+   "Terrence Ross",
+   "Isaiah Rider",
+   "Larry Nance",
+   "Hamidou Diallo",
+   "Dee Brown",
+   "Glenn Robinson III",
+   "Desmond Mason",
+   "Harold Miner",
+   "Kenny Walker",
+   "Jeremy Evans",
+   "Fred Jones",
+   "Darnell Hillman"
+  ]
+ },
+ "aliases": {}
+}

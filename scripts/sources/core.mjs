@@ -2,7 +2,7 @@
 import { LABEL, byGames, onlyOne, wikiNicks, redirectsOf, wikiRedirects, isCommonWord, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikidata, wikitext, withAliases } from "../lib.mjs";
 import { castOf } from "./wikis.mjs";
 import { spellTable } from "./families.mjs";
-import { cats, DESTINY } from "./inside.mjs";
+import { cats, DESTINY, dpExoticWeapons } from "./inside.mjs";
 
 /** A league's teams, all Bar Down (the prompts rank them by hand). Nicknames ("Leafs", "Stars", "Wild") are what people
  * type, so the common-word guard is off; an earlier name (and its nickname) counts as today's team. */
@@ -616,29 +616,36 @@ export default {
   // creature categories cover every edition and book. All Bar Down; the famous head is hand-tiered.
   async DND_SPELLS() {
     const d = await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500");
+    const d24 = await get("https://api.open5e.com/v2/spells/?document__key=srd-2024&limit=500");
     const fr = await castOf(["https://forgottenrealms.fandom.com", ["Spells", "Cantrips"]])();
     const all = (await spellTable("spells")).map((x) => x.name); // every 5e book: Tasha's Mind Whip, Spirit Shroud, Tsunami
     if (all.length < 300) throw new Error("dnd5e.wikidot.com layout changed");
-    return [`D&D 5e SRD via open5e.com + dnd5e.wikidot.com spell table (every 5e book) + ${fr.source}`, flat("deep-cut", [...d.results.map((s) => s.name), ...all, ...fr.entries.map((e) => e.name)])];
+    const names = [...new Map([...d.results.map((s) => s.name), ...d24.results.map((s) => s.name), ...all, ...fr.entries.map((e) => e.name)].map((n) => [key(n), n])).values()];
+    const have = new Set(names.map(key)), aliases = {};
+    for (const e of fr.entries) for (const a of e.aliases ?? []) if (!have.has(key(a))) { aliases[a] = e.name; have.add(key(a)); }
+    return [`D&D 5e SRD (2014 + 2024) via open5e.com + dnd5e.wikidot.com spell table (every 5e book) + ${fr.source} (+ redirects)`, { ...flat("deep-cut", names), ...(Object.keys(aliases).length && { aliases }) }];
   },
   async DND_MONSTERS() {
     const d = await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500");
     const fr = await castOf(["https://forgottenrealms.fandom.com", ["Creatures"], { depth: 1 }])();
     // Wikipedia's per-edition monster lists ({{D&D creature list}} Name + Variants): Juiblex, Graz'zt, Kobold Dragonshield.
     const wp = [];
-    const tidy = (s) => s.replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>|\{\{[^}]*\}\}|''+/g, "").replace(/\s*\([^)]*\)/g, "").trim();
+    const tidy = (s) => s.replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>|\{\{[^}]*\}\}|''+/g, "").replace(/\s*\([^)]*\)/g, "").replace(/^--+\s*/, "").trim();
     const flip = (n) => n.includes(", ") ? n.split(", ").reverse().join(" ") : n; // "Unicorn, Black" → "Black Unicorn"
     for (const p of ["List of Dungeons & Dragons monsters (1974–76)", "List of Dungeons & Dragons monsters (1977–94)", "List of Advanced Dungeons & Dragons 1st edition monsters",
       "List of Dungeons & Dragons 3rd edition monsters", "List of Dungeons & Dragons 3.5 edition monsters", "List of Dungeons & Dragons 4th edition monsters", "List of Dungeons & Dragons 5th edition monsters"]) {
       const w = await wikitext(p, "https://en.wikipedia.org/w");
       for (const m of w.matchAll(/\|Name=([^\n]*)(?:\n\|PageNumber=[^\n]*)?(?:\n\|OtherAppearances=[^\n]*)?(?:\n\|Variants=([^\n]*))?/g)) {
         const name = tidy(m[1]), vars = (m[2] ?? "").split(/,|;/).map(tidy);
-        if (name && !/[()–]|^(the|a|an) /i.test(name)) wp.push(flip(name));
+        if (name && !/[()–]|^(the|a|an|type [ivx]+) /i.test(name) && !(m[1].trim().startsWith("--") && isCommonWord(name))) wp.push(flip(name));
         for (const v of vars) if (v.length > 2 && v.length < 40 && /^[A-Z]/.test(v) && !isCommonWord(v) && !/[()–]|^(Described|See|Various|None)\b/.test(v)) wp.push(v);
       }
     }
     if (wp.length < 3000) throw new Error("Wikipedia D&D monster lists changed");
-    return [`D&D 5e SRD via open5e.com + ${fr.source} + Wikipedia's List of D&D monsters pages (1974-76, 1977-94, AD&D 1e, 3e, 3.5e, 4e, 5e)`, flat("deep-cut", [...d.results.map((m) => m.name), ...fr.entries.map((e) => e.name), ...wp])];
+    const names = [...new Map([...d.results.map((m) => m.name), ...fr.entries.map((e) => e.name), ...wp].map((n) => [key(n), n])).values()];
+    const have = new Set(names.map(key)), aliases = {};
+    for (const e of fr.entries) for (const a of e.aliases ?? []) if (!have.has(key(a))) { aliases[a] = e.name; have.add(key(a)); }
+    return [`D&D 5e SRD via open5e.com + ${fr.source} (+ redirects) + Wikipedia's List of D&D monsters pages (1974-76, 1977-94, AD&D 1e, 3e, 3.5e, 4e, 5e)`, { ...flat("deep-cut", names), ...(Object.keys(aliases).length && { aliases }) }];
   },
   // Destinypedia's redirects are aliases on every Destiny list (MIDA → MIDA Multi-Tool, VoG → Vault of Glass).
   // Raid-lair titles are shortened to the playable encounter name.
@@ -665,8 +672,10 @@ export default {
   DESTINY_DUNGEONS: cats(DESTINY, ["Dungeons"]),
   async DESTINY_EXOTICS() {
     const r = await cats(DESTINY, ["Exotic weapons"], { drop: /\(\(|Adept|Timelost|Harrowed/ })();
+    const extra = (await dpExoticWeapons()).map(noParen).filter((n) => !/\(\(|Adept|Timelost|Harrowed/.test(n));
     // + each infobox's othernames (Red Death: "Red Death Reformed", its Final Shape return)
-    const names = r.tiers["deep-cut"], have = new Set([...names, ...Object.keys(r.aliases)].map(key));
+    const names = [...new Map([...r.tiers["deep-cut"], ...extra].map((n) => [key(n), n])).values()];
+    const have = new Set([...names, ...Object.keys(r.aliases)].map(key));
     for (const n of names) {
       const o = (await wikitext(n, DESTINY).catch(() => "")).match(/^\|\s*othernames\s*=(.*)$/m)?.[1] ?? "";
       for (const x of o.split(/<br\s*\/?>|,|;/)) {
@@ -674,7 +683,14 @@ export default {
         if (a.length > 2 && !have.has(key(a)) && !/[{}[\]=|]/.test(a)) { r.aliases[a] = n; have.add(key(a)); }
       }
     }
-    return { ...r, source: `${r.source} + infobox othernames`, tiers: flat("rare", names) };
+    // Abaddon: standard spelling of Bungie's D1 "Abbadon" typo (edit distance 2).
+    if (names.includes("Abbadon") && !have.has(key("Abaddon"))) r.aliases["Abaddon"] = "Abbadon";
+    // norm("One Thousand Voices") is "1 1000 voices", so "1000 Voices" misses without this alias.
+    if (names.includes("One Thousand Voices") && !have.has(key("1000 Voices"))) {
+      r.aliases["1000 Voices"] = "One Thousand Voices";
+      r.aliases["Thousand Voices"] = "One Thousand Voices";
+    }
+    return { ...r, source: `${r.source} + Template:Exotic weapons/D1 & D2 + infobox othernames`, tiers: flat("rare", names) };
   },
   async HEARTHSTONE_SETS() {
     const e = await category("Expansions", "https://hearthstone.wiki.gg");

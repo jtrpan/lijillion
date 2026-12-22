@@ -1,0 +1,67 @@
+{
+ "name": "MLB_500_HR",
+ "source": "MLB Stats API (statsapi.mlb.com/api/v1/stats/leaders, homeRuns, career): all 28 players with 500+ career home runs; Wikidata P3541 → English Wikipedia (28 placed); Wikimedia pageviews Dec 2025–Nov 2026",
+ "retrieved": "2026-12-18",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 1 (2%, max 12), Wrister to 15%, Snipe to 45%, Bar Down after. Score at the cuts: 785616 / 498689 / 238521. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://statsapi.mlb.com/api/v1/stats/leaders?leaderCategories=homeRuns&statType=career&limit=200&sportId=1",
+  "https://query.wikidata.org/sparql?format=json&query=SELECT%20%3Fid%20%3Fa%20WHERE%20%7B%20VALUES%20%3Fid%20%7B%20%22111188%22%20%22110001%22%20%22121578%22%20%22405395%22%20%22121347%22%20%22118495%22%20%22115135%22%20%22123272%22%20%22122544%22%20%22121311%22%20%22118743%22%20%22117051%22%20%22120191%22%20%22116439%22%20%22120903%22%20%22121836%22%20%22120074%22%20%22118258%22%20%22114367%22%20%22118605%22%20%22123245%22%20%22124341%22%20%22110533%22%20%22118416%22%20%22408234%22%20%22120117%22%20%22122111%22%20%22119579%22%20%7D%20%3Fp%20wdt%3AP3541%20%3Fid.%20%3Fa%20schema%3Aabout%20%3Fp%3B%20schema%3AisPartOf%20%3Chttps%3A%2F%2Fen.wikipedia.org%2F%3E%20%7D",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Barry_Bonds/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Hank_Aaron/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Babe_Ruth/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Albert_Pujols/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Alex_Rodriguez/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Willie_Mays/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Ken_Griffey_Jr./monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Jim_Thome/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Sammy_Sosa/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Frank_Robinson/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mark_McGwire/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Harmon_Killebrew/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Rafael_Palmeiro/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Reggie_Jackson/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Manny_Ramirez/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mike_Schmidt/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/David_Ortiz/monthly/2025120100/2026113000",
+  "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Mickey_Mantle/monthly/2025120100/2026113000"
+ ],
+ "tiers": {
+  "plankton": [
+   "Babe Ruth"
+  ],
+  "schooler": [
+   "Alex Rodriguez",
+   "Barry Bonds",
+   "Mickey Mantle"
+  ],
+  "rare": [
+   "David Ortiz",
+   "Ted Williams",
+   "Ken Griffey Jr.",
+   "Hank Aaron",
+   "Albert Pujols",
+   "Reggie Jackson",
+   "Willie Mays",
+   "Mark McGwire"
+  ],
+  "deep-cut": [
+   "Sammy Sosa",
+   "Manny Ramirez",
+   "Miguel Cabrera",
+   "Frank Thomas",
+   "Gary Sheffield",
+   "Jim Thome",
+   "Mike Schmidt",
+   "Frank Robinson",
+   "Ernie Banks",
+   "Harmon Killebrew",
+   "Jimmie Foxx",
+   "Eddie Murray",
+   "Rafael Palmeiro",
+   "Eddie Mathews",
+   "Willie McCovey",
+   "Mel Ott"
+  ]
+ },
+ "aliases": {}
+}

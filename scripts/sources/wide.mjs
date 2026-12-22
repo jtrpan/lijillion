@@ -144,8 +144,33 @@ export default {
   // Songs and albums that redirect to their artist aren't the artist.
   YG_ARTISTS: wide({ cats: ["YG Entertainment artists"], drop: /discography|^(Rosario|Rain Song|Time and Fallen Leaves|My Type|Awesome Phone Song|Oddatelier|103%|You and I|Blue Rose|4:44|PSY [Ff]rom [Tt]he PSYcho World!|Final Love Song|Roses are rosie|Be with Me|Chiquita|P\.K|YG Treasure Box)$/ }),
   DND_CLASSES: async () => {
-    const names = (await category("Classes", FR)).map((p) => p.name).filter((n) => !/^(Class|Subclass|List of)/.test(n));
-    return { source: "forgottenrealms.fandom.com: Category:Classes (every edition, prestige classes too)", tiers: flat("deep-cut", unique(names)) };
+    const fr = (await category("Classes", FR)).filter((p) => !/^(Class|Subclass|List of|Divine domain|Kit|Spellscar)/.test(p.name));
+    // Template:Class catches Witch, Diviner, Abjurer, Hierophant, Wild mage, etc. not filed directly in Category:Classes.
+    const tplTitles = [];
+    for (let cont = {}; ; ) {
+      const j = await api(FR, { action: "query", list: "embeddedin", eititle: "Template:Class", einamespace: "0", eilimit: "500", ...cont });
+      for (const x of j.query?.embeddedin ?? []) tplTitles.push(x.title);
+      if (!j.continue) break;
+      cont = Object.fromEntries(Object.entries(j.continue).filter(([k]) => k !== "continue"));
+    }
+    const tplOk = tplTitles.filter((t) => !/\((specialty priest|kit|priest)\)$/i.test(t));
+    const tplNames = tplOk.map(noParen).filter((n) => !/^(Class|Subclass|List of|Divine domain|Kit|Spellscar|Chosen|Nemesis)$/.test(n));
+    const wpCat = (await category("Dungeons & Dragons character classes", W)).filter((p) => !/^(Character class|Psionics|Red Wizards|List of)/.test(p.name));
+    const wpR = await api(W, { action: "query", titles: "Character class (Dungeons & Dragons)", prop: "redirects", rdlimit: "max" });
+    const wpRedirs = (wpR.query.pages[0]?.redirects ?? [])
+      .map((r) => noParen(r.title))
+      .filter((n) => n && !/^(Prestige|List of|Character class|Class|Classes|D&D|Dungeon|Epic destiny|PC Expert|Shamani|Soulknives|Totemists)/i.test(n));
+    const names = unique([...fr.map((p) => p.name), ...tplNames, ...wpCat.map((p) => p.name), ...wpRedirs, "Runepriest"]);
+    const have = new Set(names.map(key));
+    const frRedirects = await wikiRedirects([...new Set([...fr.map((p) => p.title), ...tplOk])], FR);
+    const aliases = { "Fighting-Man": "Fighter" }; // OD&D (1974) Fighter name on Wikipedia's Character class (D&D) page
+    const DROP_ALIAS = /^(Domain|Character kit|Gypsy|Gypsy-bard|Wizardry|Sorcery|Sorcerous|Artifice|Artificing|Red Wizard|Red Wizards|Wizard of Thay)$/i;
+    for (const [a, target] of Object.entries(frRedirects)) {
+      if (DROP_ALIAS.test(a) || have.has(key(a))) continue;
+      aliases[a] = target;
+      have.add(key(a));
+    }
+    return { source: "forgottenrealms.fandom.com: Category:Classes + Template:Class (+ redirects) + Wikipedia Category:Dungeons & Dragons character classes, Character class (D&D) redirects/OD&D table & Player's Handbook 3 (Runepriest)", tiers: flat("deep-cut", names), aliases };
   },
   DND_SEA_MONSTERS: wide({ host: FR, cats: ["Aquatic creatures", "Creatures found in seas and oceans", "Swimming creatures"] }),
 };

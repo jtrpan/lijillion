@@ -1,0 +1,41 @@
+{
+ "name": "SUPER_BOWL_WINNERS",
+ "source": "Wikipedia: List of Super Bowl champions (60 titles, 23 teams, as named when they won)",
+ "retrieved": "2026-12-18",
+ "method": "Every Super Bowl winner, as named that season. Ranked by titles, then most recent. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+Super+Bowl+champions"
+ ],
+ "tiers": {
+  "schooler": [
+   "New England Patriots",
+   "Pittsburgh Steelers",
+   "Dallas Cowboys",
+   "San Francisco 49ers",
+   "Kansas City Chiefs"
+  ],
+  "rare": [
+   "New York Giants",
+   "Green Bay Packers",
+   "Denver Broncos",
+   "Washington Redskins",
+   "Seattle Seahawks",
+   "Philadelphia Eagles",
+   "Tampa Bay Buccaneers",
+   "Baltimore Ravens"
+  ],
+  "deep-cut": [
+   "Oakland Raiders",
+   "Miami Dolphins",
+   "Los Angeles Rams",
+   "New Orleans Saints",
+   "Indianapolis Colts",
+   "St. Louis Rams",
+   "Chicago Bears",
+   "Los Angeles Raiders",
+   "Baltimore Colts",
+   "New York Jets"
+  ]
+ },
+ "aliases": {}
+}

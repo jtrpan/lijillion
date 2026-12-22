@@ -1,10 +1,20 @@
 {
  "name": "DESTINY_HUNTER_EXOTICS",
- "source": "destinypedia.com: Category:Exotic armor worn by Hunters",
- "retrieved": "2026-12-17",
+ "source": "destinypedia.com: Category:Exotic armor + Template:Exotic armor/D1 & D2 worn by Hunters; aliases from DESTINY_EXOTIC_ARMOR",
+ "retrieved": "2026-12-21",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AExotic+armor&cmlimit=500&cmnamespace=0",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD1%2Fhelmets",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD1%2Fgauntlets",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD1%2Fchests",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD1%2Fboots",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD1%2Fclass",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD2%2Fhelmets",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD2%2Fgauntlets",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD2%2Fchests",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD2%2Fboots",
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AExotic+armor%2FD2%2Fclass",
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Abeyant+Leap",
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=ACD%2F0+Feedback+Fence",
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Achlyophage+Symbiote",
@@ -13,17 +23,7 @@
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Aeon+Soul",
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Aeon+Swift",
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Alchemist%27s+Raiment",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=An+Insurmountable+Skullfort",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Antaeus+Wards",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Apotheosis+Veil",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Arbor+Warden",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Ashen+Wake",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Assassin%27s+Cowl",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Astrocyte+Verse",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Athrys%27s+Embrace",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=ATS%2F8+ARACHNID",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=ATS%2F8+Tarantella",
-  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Balance+of+Power"
+  "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=An+Insurmountable+Skullfort"
  ],
  "tiers": {
   "deep-cut": [
@@ -84,8 +84,14 @@
    "The Dragon's Shadow",
    "Triton Vice",
    "Wormhusk Crown",
-   "Young Ahamkara's Spine"
+   "Young Ahamkara's Spine",
+   "The Sixth Coyote"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "ExoTac Angel Hunter": "Celestial Nighthawk",
+  "Ikaheka's Hooks": "Khepri's Sting",
+  "Unremarkable Bones": "Bones of Eao",
+  "Arthrys's Embrace": "Athrys's Embrace"
+ }
 }
