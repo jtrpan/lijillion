@@ -1,0 +1,48 @@
+{
+ "name": "SIEGE_SECONDARY_GADGETS",
+ "source": "Rainbow Six Wiki: Template:Weapons/Siege, Gadgets row + the generic gadgets of Category:Gadgets of Tom Clancy's Rainbow Six Siege (+ redirects as aliases)",
+ "retrieved": "2026-12-22",
+ "method": "22 gadgets any operator can be given. Unranked. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://rainbowsix.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Template%3AWeapons%2FSiege",
+  "https://rainbowsix.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AGadgets+of+Tom+Clancy%27s+Rainbow+Six+Siege&cmlimit=500&cmnamespace=0",
+  "https://rainbowsix.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Ballistic+Shield%7CBreach+Charge%2FSiege%7CKnife%7CHard+Breach+Charge%7CClaymore%7CM67%2FSiege%7CSmoke+Grenade%7CStun+Grenade%2FSiege%7CImpact+EMP+Grenade%7CGONNE-6%7CDrone%7CGrappling+Hook%7CBarbed+Wire%7CBulletproof+Camera%7CDeployable+Shield%7CKnife%7CImpact+Grenade%7CC4%7CProximity+Alarm%7CObservation+Blocker%7CBarricade%7CCCTV%7CReinforcement&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Ballistic Shield",
+   "Breach Charge",
+   "Knife",
+   "Hard Breach Charge",
+   "Claymore",
+   "Frag Grenade",
+   "Smoke Grenade",
+   "Stun Grenade",
+   "Impact EMP Grenade",
+   "GONNE-6",
+   "Drone",
+   "Grappling Hook",
+   "Barbed Wire",
+   "Bulletproof Camera",
+   "Deployable Shield",
+   "Impact Grenade",
+   "Nitro Cell",
+   "Proximity Alarm",
+   "Observation Blocker",
+   "Barricade",
+   "CCTV",
+   "Reinforcement"
+  ]
+ },
+ "aliases": {
+  "M67": "Frag Grenade",
+  "C4": "Nitro Cell",
+  "Shield": "Ballistic Shield",
+  "Barricades": "Barricade",
+  "Reinforced Wall": "Reinforcement",
+  "Reinforcement Pool": "Reinforcement",
+  "Rappel": "Grappling Hook",
+  "Surveillance Camera": "CCTV"
+ }
+}
