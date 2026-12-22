@@ -155,7 +155,7 @@ export function index(p: Prompt): Index {
   for (const [short, full] of Object.entries(list?.aliases ?? {})) {
     const a = byName.get(key(full));
     // A generated surname that's also a common word ("Paul", "House") only points at a famous entry (Final Blow or better).
-    const generic = isCommon(key(short)) || /^\d+$/.test(key(short)); // "Six" is "6" by now
+    const generic = isCommon(key(short)) || /^\d+(st|nd|rd|th)?$/.test(key(short)); // "Six" is "6" and "first" is "1st" by now
     if (a && (list?.shortForms === "nicknames" || !generic || a.points <= POINTS.schooler)) add(short, a, "listAlias");
     // A cast's common first name ("Val" = Val Johnson) counts, but as a Final Blow: typing "Gary" everywhere mustn't pay.
     // Same for a player list's everyday-word surnames and nicknames ("Price", "Smith", "Bread"): real, but a Final Blow at most.
@@ -175,7 +175,7 @@ export function index(p: Prompt): Index {
     // The bare title only for a famous entry or a series ("Breaking Bad: Original Minisodes" isn't "Breaking Bad").
     const series = (series_[key(m[1])] ??= prefixes.get(m[1]) ?? 0) > 1;
     if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1]))) add(m[1], e.a, "listAlias");
-    if (sub.length > 1 && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
+    if (sub.length > 1 && !isCommon(key(m[2])) && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
       add(m[2], e.a, "listAlias");
   }
 

@@ -65,14 +65,7 @@ Or by hand: the only file you touch is [`src/data/prompts.ts`](src/data/prompts.
 
 **How rarity works.** Krillion's own site code shows its approach. Movie answers are ranked by IMDb votes, book answers by Goodreads ratings, and words by Linguabase familiarity. On top of that, test rounds ("name as many as you can in 60 seconds") and live player counts adjust the tiers. That's why the first player of the day still gets real tiers.
 
-Mattillion does the same with **Wikipedia page views**. `npm run data` downloads each list, looks up every answer's views over the last 60 days, and ranks them:
-
-| Rank | Tier |
-|---|---|
-| Top ~8% (at most 12) | Plankton (Body Shot) |
-| Next ~22% | Schooler (Final Blow) |
-| Next 30% | Rare (Headshot) |
-| The rest | Deep Cut (Team Wipe) |
+Lijillion does the same with whatever each source knows about how famous an answer is: games played, IMDb votes, song plays, or how many Wikipedias have a page on it. `npm run data` ranks each list by that and cuts it to Krillion's own tier sizes: about 5 to 30 Final Blows (`schooler`), 8 to a few hundred Headshots (`rare`), and everything else a Team Wipe (`deep-cut`). Body Shots (`plankton`), Boops (`too-clever`) and the Play of the Game are always picked by hand. Where a source has no useful order, the prompt says `headByHand: true` and every tier above Team Wipe is picked by hand.
 
 It also adds the short forms people type: team nicknames ("Bruins"), driver surnames ("Hamilton") and circuit names ("Monza"), but only where they're unique within a list. Hand-written answers in `prompts.ts` always win.
 
@@ -95,7 +88,7 @@ loads it only when that prompt comes up (so answers aren't sitting in the page).
   many Wikipedias have a page on it. Wikipedia only where nothing better exists.
 - **Closed lists** (Bond films, coins, wonders, moon phases...) are hand-written in `prompts.ts`.
 
-A list plugs into a prompt with `list: "SENATORS_PLAYERS"`. Every name in it scores its generated tier, unless you've
+A list plugs into a prompt with `alsoValid: "SENATORS_PLAYERS"`. Every name in it scores its generated tier, unless you've
 hand-tiered it in `answers`, which always wins. When a new player or champion shows up, re-run `npm run data`.
 
 **No in-game cosmetics** (skins and the like). Matt doesn't care about them.
@@ -113,11 +106,11 @@ How matching works (details: [`docs/MATCHING_DESIGN.md`](docs/MATCHING_DESIGN.md
 
 To change a fun fact or a roast, edit the text in the same file. The generic roast lines live in `ROASTS` near the top.
 
-### ⚠️ Before you gift it: the 3 placeholders
+### Placeholders and prompts held back
 
-There are 3 prompts marked `placeholder: true`: Matt's dishes, kitchen disasters and gifts. They're kept out of every
-game until you fill them in with the real answers and delete the `placeholder: true` line. `npm test` lists any that
-are still left.
+A prompt marked `placeholder: true` stays out of every game. `npm test` lists any there are. The three old placeholders about Matt (dishes,
+kitchen disasters, gifts) are no longer in the bank: they need real answers from James first ([what's needed](docs/MATT_FACTS_NEEDED.md)).
+The ones marked now are real prompts, held back for James to check. Delete the `placeholder: true` line to turn one on.
 
 ---
 
@@ -129,11 +122,11 @@ Near the top of `prompts.ts`:
 - **`DAILY_DIVES`** holds hand-picked games by date. Each entry is 7 prompt ids:
   ```ts
   export const DAILY_DIVES = {
-    "2026-12-25": ["babymonster-member", "plateup-dish", "red-bull-driver", "dnd-class", "ottawa-landmark", "lol-yordle", "japanese-idol"],
+    "2026-12-25": ["babymonster-member", "plateup-dish", "f1-driver", "dnd-class", "ottawa-landmark", "lol-yordle", "japanese-idol"],
     "2026-12-26": [ /* …7 ids… */ ],
   };
   ```
-- Any date **not** listed gets a game from the current *cycle*: the whole bank is shuffled (seeded) and dealt out 7 at a time, so no prompt repeats until nearly every prompt has had a turn. Each game mixes topics (max 2 sports or K-pop prompts, max 3 games), and the friend-group and campaign prompts are dealt first, spread out so he never goes two days in a row without one.
+- Any date **not** listed gets a seeded match: each round draws a game tier by `TIER_SHARE`, then a category from that tier (`CATEGORY_TIERS`), so the group's main games come up most. A match never has two rounds from the same game, and each category works through all its prompts before one comes back.
 - **`INTRO_MESSAGE`** is the note from James on the start screen.
 
 Adding a prompt automatically puts it into the random rotation. That reshuffles the random picks for future days, but

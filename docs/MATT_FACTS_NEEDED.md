@@ -4,12 +4,17 @@ The rule for this game is that nothing about Matt or the group gets made up. Eve
 unconfirmed, so it's either hidden from games (placeholders) or left out. Details and leads are in the untracked
 `FRIEND_FINDS.md` (kept out of git on purpose).
 
-## 1. Three placeholder prompts (hidden from every game until real)
+## 1. Three prompts that need real answers from James
+These were placeholders with made-up answers. They're **not in the bank any more** (checked 2026-12-22: no such ids in `prompts.ts`), so
+nothing invented can reach a player. To bring one back, send:
+
 | id | prompt | what's needed |
 |---|---|---|
-| `placeholder-dish` | Name a dish Matt has tried to cook | 6+ real dishes, or kill it. The group chat has almost no Matt cooking, so the premise may be wrong. |
-| `placeholder-disaster` | Name a Matt kitchen disaster | Same: real stories, or kill it. |
-| `placeholder-gift` | Name a gift Matt has given someone in the group | Real gifts. Nothing in the chats or the vault. |
+| `placeholder-dish` | Name a dish Matt has tried to cook | 6+ real dishes, ordered from "everyone would say it" to "only you remember"; the rarest one plus the true story behind it. Any that went wrong. |
+| `placeholder-disaster` | Name a Matt kitchen disaster | 6+ real incidents, each in 1-3 typeable words ("burnt rice"), with other ways people would say it; the best story for the Play of the Game. |
+| `placeholder-gift` | Name a gift Matt has given someone in the group | 6+ real gifts, who got each one, roughly when, and whether that person is fine with it being in the game. |
+
+If there aren't 6 real ones, drop the prompt.
 
 Every prompt needs at least 6 answers in at least 4 tiers, plus one Michigan answer with a true fun fact. Edit with
 `npm run edit`, or send the answers and Claude will write them in.

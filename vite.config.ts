@@ -13,7 +13,7 @@ const VEIL = fileURLToPath(new URL("./src/lib/veil.ts", import.meta.url));
 function veilAnswers(): Plugin {
   const wrap = (json: string, exports: string) => `import { unveil } from ${JSON.stringify(VEIL)};\nconst d = JSON.parse(unveil(${JSON.stringify(unveil(json))}));\n${exports}`;
   return {
-    name: "mattillion-veil",
+    name: "lijillion-veil",
     apply: "build",
     enforce: "pre",
     // Lists become virtual modules ("\0veil:…"), so Vite's JSON plugin never sees the veiled text.
