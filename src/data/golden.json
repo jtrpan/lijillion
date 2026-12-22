@@ -16124,5 +16124,681 @@
       "table",
       "qzvxk"
     ]
+  },
+  "ow-ability": {
+    "accept": [
+      "hook",
+      "sleep dart",
+      "nade",
+      "anti",
+      "suzu",
+      "lamp",
+      "dm",
+      "bubble",
+      "halt",
+      "rising uppercut",
+      "mei wall",
+      "discord orb",
+      "orb of harmony",
+      "jump pack",
+      "grappling claw",
+      "sleepdart",
+      "rez",
+      "high line",
+      "soaring slice",
+      "steel trap",
+      "wraith form",
+      "configuration sentry",
+      "axe",
+      "fth",
+      "sigma shield",
+      "monkey bubble"
+    ],
+    "reject": [
+      "nano boost",
+      "dragonblade",
+      "stim pack",
+      "Reinhardt",
+      "earthshatter",
+      "payload",
+      "whole hog",
+      "winston",
+      "symmetra",
+      "lucio"
+    ]
+  },
+  "ow-tank-ability": {
+    "accept": [
+      "hook",
+      "shatter",
+      "grav",
+      "dva bomb",
+      "halt",
+      "fortify",
+      "primal",
+      "sigma rock",
+      "accretion",
+      "nemesis form",
+      "panopticon",
+      "plasma saber",
+      "cage fight",
+      "minefield",
+      "winston bubble",
+      "charge",
+      "spike guard",
+      "commanding shout"
+    ],
+    "reject": [
+      "dragonblade",
+      "sleep dart",
+      "rally",
+      "ice wall",
+      "reinhardt",
+      "headhunter"
+    ]
+  },
+  "ow-damage-ability": {
+    "accept": [
+      "blade",
+      "high noon",
+      "blink",
+      "recall",
+      "trap",
+      "infra-sight",
+      "molten core",
+      "scatter arrow",
+      "sentry turret",
+      "coach gun",
+      "dynamite",
+      "bob",
+      "overclock",
+      "helix rockets",
+      "joyride",
+      "duplicate",
+      "lights out",
+      "tac visor",
+      "cryo freeze"
+    ],
+    "reject": [
+      "emp",
+      "hack",
+      "hook",
+      "nano boost",
+      "tracer",
+      "stim pack"
+    ]
+  },
+  "ow-support-ability": {
+    "accept": [
+      "nano",
+      "sleep",
+      "beat",
+      "amp it up",
+      "ga",
+      "damage boost",
+      "coal",
+      "fade",
+      "window",
+      "exo boots",
+      "whip shot",
+      "tree of life",
+      "petal platform",
+      "captive sun",
+      "hyper ring",
+      "emp",
+      "translocator",
+      "kasa",
+      "purr",
+      "tidal blast",
+      "deliverance",
+      "boop"
+    ],
+    "reject": [
+      "biotic field",
+      "deadeye",
+      "dragonblade",
+      "mercy",
+      "bubble",
+      "stim pack"
+    ]
+  },
+  "ow-heal": {
+    "accept": [
+      "nade",
+      "vape",
+      "harmony",
+      "trans",
+      "suzu",
+      "biotic field",
+      "self repair",
+      "adrenaline rush",
+      "the reaping",
+      "recall",
+      "cryo-freeze",
+      "nano boost",
+      "tree of life",
+      "mediblaster",
+      "orbital ray",
+      "stim pack",
+      "meditation",
+      "restorative stream",
+      "field medicine",
+      "flash heal"
+    ],
+    "reject": [
+      "sound barrier",
+      "rally",
+      "ice wall",
+      "deadeye",
+      "mercy",
+      "barrier field"
+    ]
+  },
+  "ow-cc": {
+    "accept": [
+      "sleep",
+      "hook",
+      "shatter",
+      "boop",
+      "halt",
+      "whip shot",
+      "trap",
+      "rock",
+      "flux",
+      "emp",
+      "binding chain",
+      "jagged wall",
+      "javelin",
+      "overrun",
+      "magnetic grenade",
+      "rising uppercut",
+      "primal rage",
+      "bola",
+      "sonic repulsors",
+      "snap kick"
+    ],
+    "reject": [
+      "ice wall",
+      "deflect",
+      "nano boost",
+      "blink",
+      "defense matrix",
+      "reinhardt"
+    ]
+  },
+  "ow-mobility": {
+    "accept": [
+      "blink",
+      "dash",
+      "leap",
+      "ga",
+      "fade",
+      "tp",
+      "wall ride",
+      "translocator",
+      "grapple",
+      "rocket boots",
+      "exo boots",
+      "slide",
+      "drill dash",
+      "jet dash",
+      "stealth",
+      "hyper ring",
+      "life grip",
+      "swift step",
+      "lunge",
+      "roll"
+    ],
+    "reject": [
+      "ice wall",
+      "sleep dart",
+      "nano boost",
+      "deadeye",
+      "tracer",
+      "barrier field"
+    ]
+  },
+  "ow-perk": {
+    "accept": [
+      "headhunter",
+      "stim pack",
+      "biotic bounce",
+      "willy willy",
+      "piggy piggy",
+      "chain lightning",
+      "ctrl alt esc",
+      "x machina",
+      "pulled pork",
+      "dragons thirst",
+      "foxtrot",
+      "purrfect form",
+      "white hat",
+      "tick tock",
+      "flash heal",
+      "rolling round-up"
+    ],
+    "reject": [
+      "nano boost",
+      "sleep dart",
+      "hook",
+      "deadeye",
+      "compensator"
+    ]
+  },
+  "ow-weapon": {
+    "accept": [
+      "rocket hammer",
+      "shotguns",
+      "tracer guns",
+      "peacekeeper",
+      "the viper",
+      "widows kiss",
+      "pulse rifle",
+      "kunai",
+      "tri shot",
+      "rivet gun",
+      "scattergun",
+      "mediblaster",
+      "bonespur",
+      "xuanwu staff",
+      "kira pistols",
+      "fusion driver",
+      "orb of destruction",
+      "tesla canon"
+    ],
+    "reject": [
+      "sleep dart",
+      "hook",
+      "ak-47",
+      "nano boost",
+      "widowmaker",
+      "ice wall"
+    ]
+  },
+  "ow-new-hero": {
+    "accept": [
+      "kiriko",
+      "jq",
+      "soj",
+      "ram",
+      "mauga",
+      "LW",
+      "illari",
+      "venture",
+      "juno",
+      "hazard",
+      "freja",
+      "wuyang",
+      "vendetta",
+      "hudson",
+      "d.mon",
+      "doctrine",
+      "shion",
+      "sierra",
+      "emre",
+      "mizuki"
+    ],
+    "reject": [
+      "echo",
+      "sigma",
+      "baptiste",
+      "ashe",
+      "tracer",
+      "ana"
+    ]
+  },
+  "ow-launch-hero": {
+    "accept": [
+      "tracer",
+      "mccree",
+      "dva",
+      "lucio",
+      "soldier",
+      "torb",
+      "bastion",
+      "sym",
+      "zarya",
+      "widow",
+      "zen",
+      "hog",
+      "reinhart"
+    ],
+    "reject": [
+      "ana",
+      "sombra",
+      "doomfist",
+      "orisa",
+      "moira",
+      "brigitte",
+      "kiriko"
+    ]
+  },
+  "ow-over-40": {
+    "accept": [
+      "rein",
+      "ana",
+      "soldier 76",
+      "sigma",
+      "moira",
+      "hog",
+      "torb",
+      "doomfist",
+      "sojourn",
+      "hudson",
+      "doctrine",
+      "hanzo",
+      "reaper"
+    ],
+    "reject": [
+      "cassidy",
+      "mercy",
+      "genji",
+      "dva",
+      "baptiste",
+      "widowmaker"
+    ]
+  },
+  "ow-barrier": {
+    "accept": [
+      "rein",
+      "winston",
+      "sigma",
+      "brig",
+      "zarya",
+      "sym",
+      "orisa",
+      "ramattra",
+      "domina",
+      "demon",
+      "ball",
+      "mauga"
+    ],
+    "reject": [
+      "dva",
+      "mei",
+      "lucio",
+      "genji",
+      "ana",
+      "baptiste"
+    ]
+  },
+  "ow-map-country": {
+    "accept": [
+      "japan",
+      "usa",
+      "uk",
+      "canada",
+      "england",
+      "egypt",
+      "cuba",
+      "samoa",
+      "peru",
+      "morocco",
+      "thailand",
+      "jordan",
+      "india",
+      "portugal",
+      "sweden",
+      "antarctica",
+      "monaco",
+      "korea",
+      "switzerland"
+    ],
+    "reject": [
+      "spain",
+      "numbani",
+      "nigeria",
+      "poland",
+      "ireland",
+      "turkey",
+      "scotland"
+    ]
+  },
+  "ow-payload-map": {
+    "accept": [
+      "kings row",
+      "KR",
+      "route 66",
+      "gibraltar",
+      "hollywood",
+      "junkertown",
+      "havana",
+      "rialto",
+      "circuit royal",
+      "monaco",
+      "paraiso",
+      "midtown",
+      "shambali",
+      "neon junction",
+      "powder keg mine",
+      "eichenwald",
+      "grimsvotn"
+    ],
+    "reject": [
+      "lijiang tower",
+      "ilios",
+      "new queen street",
+      "hanamura",
+      "colosseo",
+      "suravasa"
+    ]
+  },
+  "ow-control-point": {
+    "accept": [
+      "well",
+      "ilios well",
+      "lighthouse",
+      "night market",
+      "garden",
+      "gardens",
+      "control center",
+      "meka base",
+      "downtown",
+      "sanctum",
+      "volcano",
+      "icebreaker",
+      "drilling rig",
+      "sanctuary",
+      "university",
+      "busan sanctuary"
+    ],
+    "reject": [
+      "ilios",
+      "lijiang tower",
+      "temple",
+      "kings row",
+      "point a",
+      "hanamura"
+    ]
+  },
+  "ow-achievement": {
+    "accept": [
+      "high noon",
+      "huge rez",
+      "naptime",
+      "car wash",
+      "floor is lava",
+      "hack the planet",
+      "hog wild",
+      "cratered",
+      "world traveler",
+      "roadkill",
+      "giving tree",
+      "the iris embraces you",
+      "storm earth and fire",
+      "die die die die",
+      "fika express",
+      "yeti catcher",
+      "a quiet night"
+    ],
+    "reject": [
+      "play of the game",
+      "pentakill",
+      "nano boost",
+      "tracer",
+      "ace"
+    ]
+  },
+  "ow-talon": {
+    "accept": [
+      "reaper",
+      "widow",
+      "doomfist",
+      "sombra",
+      "moira",
+      "sigma",
+      "mauga",
+      "baptiste",
+      "vendetta",
+      "domina",
+      "doctrine",
+      "emre",
+      "mizuki",
+      "nguyen",
+      "cuerva",
+      "talon trooper",
+      "vialli",
+      "ashe",
+      "korpal",
+      "akande"
+    ],
+    "reject": [
+      "ramattra",
+      "hanzo",
+      "junkrat",
+      "tracer",
+      "winston",
+      "roadhog"
+    ]
+  },
+  "ow-member": {
+    "accept": [
+      "tracer",
+      "winston",
+      "mccree",
+      "jack morrison",
+      "reaper",
+      "moira",
+      "gerard lacroix",
+      "mina liao",
+      "adawe",
+      "athena",
+      "murphy",
+      "efi",
+      "wildebeest",
+      "pharah",
+      "zarya",
+      "petras",
+      "fika",
+      "genji",
+      "opara",
+      "gabe",
+      "chase"
+    ],
+    "reject": [
+      "hanzo",
+      "widowmaker",
+      "sombra",
+      "kiriko",
+      "junkrat",
+      "ramattra",
+      "roadhog"
+    ]
+  },
+  "ow-robot": {
+    "accept": [
+      "bastion",
+      "zen",
+      "orisa",
+      "bob",
+      "echo",
+      "ramattra",
+      "mondatta",
+      "snowball",
+      "shion",
+      "hudson",
+      "zomnic",
+      "iggy",
+      "lynx",
+      "or14",
+      "titan",
+      "slicer",
+      "hal-fred",
+      "subjugator",
+      "push bot"
+    ],
+    "reject": [
+      "genji",
+      "athena",
+      "ganymede",
+      "reinhardt",
+      "dva",
+      "winston"
+    ]
+  },
+  "ow-short": {
+    "accept": [
+      "dragons",
+      "recall",
+      "alive",
+      "hero",
+      "last bastion",
+      "infiltration",
+      "rise and shine",
+      "honor and glory",
+      "shooting star",
+      "reunion",
+      "zero hour",
+      "wastelander",
+      "la lupa",
+      "genesis",
+      "the plan",
+      "a great day",
+      "cookiewatch",
+      "elemental kin",
+      "calling"
+    ],
+    "reject": [
+      "ana origin story",
+      "retribution",
+      "arcane",
+      "uprising",
+      "tracer"
+    ]
+  },
+  "ow-event": {
+    "accept": [
+      "halloween",
+      "summer games",
+      "winter wonderland",
+      "christmas",
+      "chinese new year",
+      "archives",
+      "anniversary",
+      "uprising",
+      "retribution",
+      "storm rising",
+      "one punch man",
+      "le sserafim",
+      "cowboy bebop",
+      "transformers",
+      "hello kitty",
+      "persona 5",
+      "mirrorwatch",
+      "starwatch",
+      "bcrf",
+      "april fools",
+      "street fighter",
+      "nano cola",
+      "lny",
+      "xmas"
+    ],
+    "reject": [
+      "fortnite",
+      "star wars",
+      "naruto",
+      "competitive",
+      "payload race"
+    ]
   }
 }

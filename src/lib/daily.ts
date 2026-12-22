@@ -134,6 +134,11 @@ function order(c: string, r: number): Prompt[] {
     const g = Math.floor(IN.get(c)!.length / 3), tail = new Set(done[i - 1]?.slice(-g));
     let o: Prompt[] = [];
     for (let t = 0; t < 50; t++) if (!(o = shuffle(IN.get(c)!, seeded(`rotation-${c}-${i}-${t}`))).slice(0, g).some((p) => tail.has(p))) break;
+    // Big categories rarely shuffle that way by luck (1 in 250 at 33 prompts): then move the recent ones behind the first third.
+    if (o.slice(0, g).some((p) => tail.has(p))) {
+      const fresh = o.filter((p) => !tail.has(p)), start = fresh.slice(0, g);
+      o = [...start, ...o.filter((p) => !start.includes(p))];
+    }
     done.push(o);
   }
   return done[r];
