@@ -1,10 +1,11 @@
 {
  "name": "OW_SHORTS",
- "source": "Overwatch Wiki: the Cinematic page's tables (trailers, animated shorts, GENESIS, other cinematics) + Category:Animation",
+ "source": "Overwatch Wiki: the Cinematic page's tables (trailers, animated shorts, GENESIS, other cinematics) + Category:Animation + en.wikipedia.org: Overwatch animated media (Trace & Bake, Cookiewatch)",
  "retrieved": "2026-12-22",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Cinematic",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Overwatch+animated+media",
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AAnimation&cmlimit=500&cmnamespace=0"
  ],
  "shortForms": "nicknames",
@@ -12,7 +13,6 @@
   "deep-cut": [
    "GENESIS Part One: Dawn",
    "GENESIS Part Two: Innocence",
-   "150px",
    "GENESIS Part Three: Rebirth",
    "A Great Day",
    "Alive",
@@ -42,7 +42,9 @@
    "The Wastelander",
    "Tough Call",
    "We Are Overwatch",
-   "Zero Hour"
+   "Zero Hour",
+   "Trace & Bake",
+   "Cookiewatch"
   ]
  },
  "aliases": {

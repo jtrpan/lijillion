@@ -12,9 +12,10 @@
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AEfi%27s+robots&cmlimit=500&cmnamespace=0",
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ANull+Sector+robots&cmlimit=500&cmnamespace=0",
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ANull+Sector+members&cmlimit=500&cmnamespace=0",
+  "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Training+bot%7CRocket+bot%7CSniper+bot%7CTank+bot%7COrb+Tactical+Drone%7CSurveillance+drone%7CSatellite+Drone+XR-9%7CA.+I.+Schylus%7CGwishin",
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Common+Terms",
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Acceleratron%7CArinya%7CBars%7CBolt%7CReggie+Buckworth%7CChacko%7CConstantine%7CEgwe%7CGaxx+Gator%7CClaire+Hopper%7CLady%7CLiberte%7CLizzy%7CLuna%7CNdidi%7COkorie%7COkoro%7CRevel%7CSasha+Rhymes%7CBethany+Steele%7CThespion+2.0%7CThespion+4.0%7CTurbotron%7CZombardier%7CCop+bot%7CDoR.O.T.H.y%7CLusitano%7CRemote+operated+traversal+helper%7CRobo-horse%7CSecurity+drone%7CSnowball%7CTS-1%7CChore+Bot%7CJunior+assistant%7CPenelope%7CSparky+Bot%7CFlyer%7CLanet%7CNameless%7CZera%7CAgba+Aja%7CAurora%7CB.O.B.%7CChikasa%7CHAL-Fred+Glitchbot%7CIggy%7CKace%7CLeonora+Botruvio%7CLynx+Seventeen%7CMaximilien&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
-  "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Mondatta%7CSusannah%7COmnic+Colossus%7CATW-Huntsman%7CBastion+Siege+Automaton+E54%7CR-7000+Ravager%7CMega+enforcer%7COmnic+ninja%7CSentinel%7CModel+AT301%7CModel+XRT3000%7CModel+Z550%7COR15%7CSentry+bot%7CZomnic%7CBastion+Siege+Automaton+B73%7CDetonator%7CEradicator%7COR14%7CA-7000+Wargod%7CArtillery%7CBreacher%7CC-455+Sharpshooter%7CCharger%7COrbiter%7CJumpjet%7CK-2000+Blademaster%7CNulltrooper%7COR+Unit%7CP-900+Warhead%7CR-7K+Preserver%7CS-900+Sentry%7CSearch+drone%7CSlicer%7CStalker%7CSubjugator%7CTitan%7CVulture%7CZ-3N+Destroyer%7CBombardment&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Mondatta%7CSusannah%7COmnic+Colossus%7CATW-Huntsman%7CBastion+Siege+Automaton+E54%7CR-7000+Ravager%7CMega+enforcer%7COmnic+ninja%7CSentinel%7CModel+AT301%7CModel+XRT3000%7CModel+Z550%7COR15%7CSentry+bot%7CZomnic%7CBastion+Siege+Automaton+B73%7CDetonator%7CEradicator%7COR14%7CA-7000+Wargod%7CArtillery%7CBreacher%7CC-455+Sharpshooter%7CCharger%7CJumpjet%7CK-2000+Blademaster%7CNulltrooper%7COR+Unit%7CP-900+Warhead%7CR-7K+Preserver%7CS-900+Sentry%7CSearch+drone%7CSlicer%7CStalker%7CSubjugator%7CTitan%7CVulture%7CZ-3N+Destroyer%7CBombardment%7CTraining+bot%7CRocket+bot%7CSniper+bot%7CTank+bot%7COrb+Tactical+Drone%7CSurveillance+drone%7CSatellite+Drone+XR-9%7CA.+I.+Schylus%7CGwishin&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "shortForms": "nicknames",
  "tiers": {
@@ -100,7 +101,6 @@
    "Breacher",
    "C-455 Sharpshooter",
    "Charger",
-   "Orbiter",
    "Jumpjet",
    "K-2000 Blademaster",
    "Nulltrooper",
@@ -115,7 +115,16 @@
    "Titan",
    "Vulture",
    "Z-3N Destroyer",
-   "Bombardment"
+   "Bombardment",
+   "Training bot",
+   "Rocket bot",
+   "Sniper bot",
+   "Tank bot",
+   "Orb Tactical Drone",
+   "Surveillance drone",
+   "Satellite Drone XR-9",
+   "A. I. Schylus",
+   "Gwishin"
   ]
  },
  "aliases": {
@@ -142,6 +151,7 @@
   "Lynx": "Lynx Seventeen",
   "Lynx-17": "Lynx Seventeen",
   "Deadlock Sniper": "Bars",
+  "Orbiter": "Flyer",
   "TW-1": "TS-1",
   "Junie": "Junior assistant",
   "Claire": "Claire Hopper",
@@ -149,10 +159,15 @@
   "R.O.T.H": "Remote operated traversal helper",
   "R.O.T.H.": "Remote operated traversal helper",
   "Tekhartha Mondatta": "Mondatta",
+  "Satellite drone": "Satellite Drone XR-9",
+  "Training bots": "Training bot",
+  "Training Bots": "Training bot",
   "Idina": "OR14",
   "Nullifier": "Nulltrooper",
   "E54 Bastion": "Bastion Siege Automaton E54",
   "Bastion E54": "Bastion Siege Automaton E54",
+  "Kishin": "Gwishin",
+  "Gwisin": "Gwishin",
   "Behemoth": "Charger",
   "Obliterator": "Artillery",
   "Skirmisher": "Jumpjet",
@@ -199,6 +214,8 @@
   "Sharpshooter": "C-455 Sharpshooter",
   "Blademaster": "K-2000 Blademaster",
   "Warhead": "P-900 Warhead",
-  "Preserver": "R-7K Preserver"
+  "Preserver": "R-7K Preserver",
+  "XR-9": "Satellite Drone XR-9",
+  "Schylus": "A. I. Schylus"
  }
 }
