@@ -6,7 +6,7 @@ usable popularity order; heads are Claude's picks, everything else is Team Wipe)
 | Prompt | List (names) | Source, second source |
 |---|---|---|
 | gigantic-hero | GIGANTIC_HEROES (25) | gigantic.wiki.gg (2024) + gigantic.fandom.com (2017): differ only by Kajir and Roland, added in Rampage Edition |
-| gigantic-ability | GIGANTIC_ABILITIES (865 + common words exact) | skill and upgrade boxes on the 25 hero pages of gigantic.wiki.gg (the Fandom hero pages gave nothing extra to check against) |
+| gigantic-ability | GIGANTIC_ABILITIES (865 + common words exact) | skill and upgrade boxes on the 25 hero pages of gigantic.wiki.gg. Not checked against a second source |
 | gigantic-creature | GIGANTIC_CREATURES (17) | both Gigantic wikis list the same 15 creatures; guardians from gigantic.wiki.gg |
 | smite-god | SMITE_GODS (134) | smite.fandom.com (130) + wiki.smite2.com (98) |
 | smite-greek-god / smite-norse-god | SMITE_GREEK (25) / SMITE_NORSE (16) | pantheon categories of both wikis |
@@ -26,7 +26,7 @@ usable popularity order; heads are Claude's picks, everything else is Team Wipe)
 | bg3-location | BG3_LOCATIONS (231) | bg3.wiki categories + named sections (list `SUBS`). ONE site only |
 | bg3-legendary / bg3-illithid-power / bg3-trader / bg3-subclass | 28 / 36 / 96 / 57 | bg3.wiki categories. ONE site only |
 
-Coverage check: ~1,100 answers typed from memory through the judge; the misses that were real answers were fixed. Left as misses on
+Coverage check: ~860 answers typed from memory through the judge; the misses that were real answers were fixed. Left as misses on
 purpose: vague ones ("Dragon", "Training Area") and wrong ones (Icewind Dale, Oath of Conquest).
 
 ## Dropped
@@ -35,6 +35,6 @@ purpose: vague ones ("Dragon", "Training Area") and wrong ones (Icewind Dale, Oa
 - **Gigantic maps**: 6 real maps, too small. Smite hunters/assassins/game modes and BG3 conditions/spells: not built (overlap or messy lists).
 
 ## For the lead
-- fextralife.com is a blocked source (robots.txt forbids scraping): not used. Liquipedia's Smite wiki has no god category; Wikidata was 429.
+- fextralife.com is a blocked source (robots.txt forbids scraping): not used. Liquipedia's Smite god category holds one page; Wikidata was 429.
 - Short forms in `listAliases` ("Bagel", "Pickle", "Nerg", "Jorm") are community nicknames typed by hand, not sourced.
 - wiki.smite2.com is a fan wiki with some spam pages; only its god and item categories are read.
