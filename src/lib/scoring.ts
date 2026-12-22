@@ -6,7 +6,7 @@ export { distance, key, norm, validAnswers } from "./match.ts";
 export const SECONDS = 25;
 export const MAX_POINTS = 700;
 
-/** Lijiang Tower: every answer is a fight moment, rarer answers are bigger plays. Tier ids are the old ocean names (saved games use them). */
+/** Lijillion, set in Lijiang Tower: every answer is a fight moment, rarer answers are bigger plays. Tier ids are the old ocean names (saved games use them). */
 export const TIERS: Record<Tier, { label: string; points: number; square: string; icon: string; means: string }> = {
   miss: { label: "Whiff", points: 0, square: "⬛", icon: "💨", means: "wrong, or not on the list" },
   plankton: { label: "Body Shot", points: 10, square: "⬜", icon: "🔫", means: "the answer everyone gives (anyone can land a body shot)" },
@@ -96,5 +96,5 @@ export const rankFor = (points: number) => RANKS.find((r) => points >= r.min)!;
 
 export const shareText = (label: string, os: Outcome[]) => {
   const pts = total(os);
-  return `Lijiang Tower — ${label}\n🎆 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
+  return `Lijillion — ${label}\n🎆 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
 };

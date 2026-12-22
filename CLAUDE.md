@@ -315,8 +315,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   (not on Wikipedia), Hearthstone hero names on hearthstone-class, Grim Reaper/Death Machine on bo1-killstreak.
 - **2026-12-20**: James renamed the game **Lijiang Tower** (logo, tab, manifest, share text, top rank "Lijiang Legend",
   tagline "Merry Christmas, boys."; URL path and localStorage keys stay `mattillion`). New intro text is James's.
-  Cut korean-food / thai-food / vietnamese-food (James: no Matt hook); japanese-food stays. **Every prompt needs a Matt or
-  group hook** before effort goes into it. `wide()` can walk a category tree (`trees:`). D&D spells + dnd5e.wikidot table;
+  Cut korean-food / thai-food / vietnamese-food (James: no Matt hook); japanese-food stays. **Every prompt needs a group hook**
+  (since 2026-12-22: anyone in the group, not just Matt) before effort goes into it. `wide()` can walk a category tree (`trees:`). D&D spells + dnd5e.wikidot table;
   D&D monsters + Wikipedia's per-edition monster lists. HSBG: a made-up word only one minion has is its name (Tethys, Blanchy).
   NHL: shared surnames go to the best-known player (byFame) / most games (byGames: it gave them to the fewest), Wikipedia's
   List of ice hockey nicknames on every NHL player list, `shortForms: "surnames"` (everyday-word surname = Wrister, no stems).
@@ -351,3 +351,17 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Sniper, Wrister) are no longer on the scoreboard: re-tiered to schooler (rare for Michigan, Spin-o-rama), James to check.
   Internal names kept: tier ids, `michigans` in careerStats/localStorage, CSS tokens `font-arena`/`sens`/`ice`, `party` view.
   Headless walk-through: CDP over Node's built-in WebSocket (no puppeteer), Emulation.setDeviceMetricsOverride for phone size.
+- **2026-12-22 (night)**: **Group-wide** (James): the game is for everybody now, not just Matt. Daily match = weighted
+  random by game tier (`CATEGORY_TIERS` + `TIER_SHARE` in prompts.ts; `pickCategories` in daily.ts): tier 1 Overwatch,
+  Deadlock, F1 · tier 2 Destiny 2, Siege, League (+esports), Apex · tier 3 Gigantic, Smite, MH World/Rise, BG3, CoD,
+  Valorant, Halo, Smash, Mario Kart, Hearthstone/BG, Pokémon, D&D + group, Root, Catan · everything else misc (Matt's stuff
+  stays). 7 different games per match (`gameOf` folds LoL+esports, HS+BG, NHL+Sens, D&D+campaign...); each category
+  rotates its prompts (a pass's first third never repeats the last pass's end); the 60-day swap prefers the same category,
+  else a weighted pick. Cycles/THEME/GROUP-first dealing are gone. Over a year: ~2.2 tier-1 rounds a match, but Deadlock
+  has 4 prompts, OW 11, F1 10: **tier 1 needs dozens more prompts each** (then tier-3 games with none yet: Gigantic,
+  Smite, MH, BG3 1, Root, Catan; then new interests: military history, metal/rock, country, Islam, memes, more K-pop;
+  every D&D PC, not just Garrick). Interests per person: memory group-focus.md. Notes that said "You" (= Matt) now say
+  "Matt" (34). Landscape/short screens: `short:` variant (max-height 500px) compacts the round screen.
+  Renamed **Lijillion** (James picked it over Bastillion/Squadillion/Aegillion); the setting stays Lijiang Tower, and
+  "Lijiang Tower" in prompts.ts sources/hints is the Discord server. Repo, URL path and localStorage keys stay `mattillion`.
+

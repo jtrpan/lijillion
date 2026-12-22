@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones in landscape (and other short screens): the round screen tightens up so the answer box stays in view. */
+@custom-variant short (@media (max-height: 500px));
+
 /* Bungee (SIL Open Font License, src/assets/Bungee-OFL.txt): neon-sign lettering for titles and big-play calls. */
 @font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.ttf") format("truetype"); font-display: swap; }
 

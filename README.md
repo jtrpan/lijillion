@@ -1,6 +1,6 @@
-# 🏮 Lijiang Tower
+# 🏮 Lijillion
 
-It's Krillion, but only for Matt and the boys, set on a night in Lijiang Tower: every day you get one match of 7 prompts (rounds) with 25 seconds each, and you're trying to name the *rarest* valid answer. Obvious answers are Body Shots. Obscure ones are Team Wipes, and the rarest answer on each prompt is the **Play of the Game** (gong and fireworks included). The old hockey-night theme lives on the `hockey-night` branch.
+It's Krillion for the whole group, set on a night in Lijiang Tower: every day you get one match of 7 prompts (rounds) with 25 seconds each, and you're trying to name the *rarest* valid answer. Obvious answers are Body Shots. Obscure ones are Team Wipes, and the rarest answer on each prompt is the **Play of the Game** (gong and fireworks included). The old hockey-night theme lives on the `hockey-night` branch.
 
 There's no backend, no accounts and no tracking. Progress lives in `localStorage`, it installs to the home screen like an app, and after the first visit it works offline too.
 

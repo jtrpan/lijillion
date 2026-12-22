@@ -1,7 +1,7 @@
 import type { Music } from "../lib/music.ts";
 
 /* =============================================================================
- *  LIJIANG TOWER: THE PROMPT BANK
+ *  LIJILLION: THE PROMPT BANK
  *  This is the ONLY file you need to edit to add prompts, answers or fun facts
  *  (or use `npm run edit`). `npm test` (also run by `npm run build`) checks
  *  everything below and fails with a plain-English message if something's off.
@@ -126,6 +126,23 @@ export const DAILY_DIVES: Record<string, string[]> = {
     "merry-christmas", // the closer: the boys' own Christmas greetings
   ],
 };
+
+/**
+ * How often each category comes up in the daily match (and Practice). Each round first draws a tier by TIER_SHARE,
+ * then a category in that tier at random; a match never has two rounds from the same game. Unlisted = "misc" (0).
+ */
+export const CATEGORY_TIERS: Record<string, 1 | 2 | 3> = {
+  // Tier 1: the group's main games, and F1
+  Overwatch: 1, Deadlock: 1, F1: 1,
+  // Tier 2
+  "Destiny 2": 2, "Rainbow Six Siege": 2, "League of Legends": 2, "LoL Esports": 2, "Apex Legends": 2,
+  // Tier 3: group games, games everybody has played, the campaign and the group
+  Gigantic: 3, Smite: 3, "Monster Hunter World": 3, "Monster Hunter Rise": 3, "Baldur's Gate 3": 3,
+  "Black Ops": 3, Valorant: 3, "Halo Reach": 3, "Smash Bros": 3, "Mario Kart": 3, Hearthstone: 3, Battlegrounds: 3, "Pokémon": 3,
+  "D&D": 3, "Our Campaign": 3, "Friend Group": 3, Root: 3, Catan: 3,
+};
+/** Share of rounds per tier (0 = misc: everything else, Matt's niches included). A tier with nothing left to deal is skipped. */
+export const TIER_SHARE: Record<0 | 1 | 2 | 3, number> = { 1: 0.35, 2: 0.22, 3: 0.23, 0: 0.2 };
 
 /** Feedback lines. {a} becomes whatever Matt typed. One is picked at random. */
 export const ROASTS = {
@@ -1085,7 +1102,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Poster", tier: "plankton", points: 10 },
       { text: "Painting", aliases: ["Canvas", "Print", "Art"], tier: "plankton", points: 10 },
       { text: "Photo", aliases: ["Frame", "Picture", "Picture frame", "Photos", "Photograph"], tier: "plankton", points: 10 },
-      { text: "Displate", tier: "too-clever", points: 15, note: "Displate. Of course. You're contractually obligated. Boop." },
+      { text: "Displate", tier: "too-clever", points: 15, note: "Displate. Of course. Matt's contractually obligated. Boop." },
       { text: "Mirror", tier: "schooler", points: 30 },
       { text: "Clock", tier: "schooler", points: 30 },
       { text: "TV", aliases: ["Television"], tier: "schooler", points: 30 },
@@ -1653,7 +1670,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Toronto Maple Leafs", aliases: ["Leafs", "Maple Leafs", "Toronto"], tier: "plankton", points: 10, note: "Alex, 2022: \"I knew the Leafs were frauds but I didnt think it was THIS bad\"." },
       { text: "Montreal Canadiens", aliases: ["Habs", "Canadiens", "Montreal", "Canadians"], tier: "plankton", points: 10 },
       { text: "Ottawa Senators", aliases: ["Senators", "Sens", "Ottawa"], tier: "too-clever", points: 15,
-        note: "The Sens. Your team. Loyal, predictable, Boop." },
+        note: "The Sens. Matt's team. Loyal, predictable, Boop." },
       { text: "Vancouver Canucks", aliases: ["Canucks"], tier: "schooler", points: 30 },
       { text: "Edmonton Oilers", aliases: ["Oilers"], tier: "schooler", points: 30 },
       { text: "Calgary Flames", aliases: ["Flames"], tier: "rare", points: 60 },
@@ -1755,7 +1772,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Los Angeles Dodgers", aliases: ["Dodgers"], tier: "plankton", points: 10 },
       { text: "Boston Red Sox", aliases: ["Red Sox"], tier: "plankton", points: 10 },
       { text: "Toronto Blue Jays", aliases: ["Blue Jays", "Jays", "Toronto"], tier: "too-clever", points: 15,
-        note: "The Jays. Your team. Boop." },
+        note: "The Jays. Matt's team. Boop." },
       { text: "Athletics", aliases: ["Oakland Athletics", "Oakland A's", "A's"], tier: "rare", points: 60 },
       { text: "Washington Nationals", aliases: ["Nationals", "Nats", "Montreal Expos", "Expos"], tier: "one-in-a-krillion", points: 100,
         funFact: "The Washington Nationals began life as the Montreal Expos in 1969, and moved to Washington in 2005. Canada used to have two MLB teams." },
@@ -1829,7 +1846,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Circuit Gilles Villeneuve", aliases: ["Montreal", "Gilles Villeneuve"], tier: "schooler", points: 30,
         note: "Montreal! The home race. Final Blow." },
       { text: "Red Bull Ring", aliases: ["Spielberg"], tier: "rare", points: 60,
-        note: "The Red Bull Ring. Your team's own track. Final Blow." },
+        note: "The Red Bull Ring. Red Bull's own track. Final Blow." },
       { text: "Circuit Zandvoort", aliases: ["Circuit Park Zandvoort", "Zandvoort"], tier: "rare", points: 60,
         note: "Zandvoort: Max's home race. Final Blow." },
       { text: "Mugello", aliases: ["Autodromo Internazionale del Mugello", "Tuscany", "Tuscan Grand Prix"], tier: "one-in-a-krillion", points: 100,
@@ -3146,7 +3163,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Jori", tier: "deep-cut", points: 85 },
       { text: "Vault of Tears", tier: "deep-cut", points: 85 },
       { text: "Brandon Sanderson", aliases: ["Sanderson"], tier: "deep-cut", points: 85,
-        note: "Brandon Sanderson wrote two Infinity Blade novellas. You haven't read them. You won't. Team Wipe anyway." },
+        note: "Brandon Sanderson wrote two Infinity Blade novellas. Matt hasn't read them. Never will. Team Wipe anyway." },
       { text: "QIP", aliases: ["Quantum Identity Pattern"], tier: "one-in-a-krillion", points: 100,
         funFact: "QIP (Quantum Identity Pattern) is how the Deathless keep coming back. The Infinity Blade can break it, which is why everyone wants the sword. Your whole campaign, explained." },
     ],
@@ -3466,7 +3483,7 @@ export const PROMPTS: Prompt[] = [
       { text: "BerkeChamp", aliases: ["Berke champ"], tier: "deep-cut", points: 85 },
       { text: "femBerke", aliases: ["Fem Berke"], tier: "deep-cut", points: 85 },
       { text: "INCENSE", tier: "deep-cut", points: 85 },
-      { text: "catJam", aliases: ["Cat jam"], tier: "deep-cut", points: 85, note: "Yours! Alex, Dec 2020: \"thank you matt for this glorious emote\"." },
+      { text: "catJam", aliases: ["Cat jam"], tier: "deep-cut", points: 85, note: "Matt's! Alex, Dec 2020: \"thank you matt for this glorious emote\"." },
       { text: "ROASTED", tier: "deep-cut", points: 85 },
       { text: "FREETHINKERS", aliases: ["Free thinkers emote"], tier: "deep-cut", points: 85 },
       { text: "mattChamp", aliases: ["Matt champ"], tier: "deep-cut", points: 85 },
@@ -3488,7 +3505,7 @@ export const PROMPTS: Prompt[] = [
     id: "fantasy-baseball-team",
     category: "Friend Group",
     prompt: "Name a team from our 2023 fantasy baseball league",
-    hint: "8 teams. You posted the power rankings.",
+    hint: "8 teams. Matt posted the power rankings.",
     sources: ["all 8, from Matt's own power rankings (2023-03/04)"],
     answers: [
       { text: "The Charizards", aliases: ["Charizards", "Charizard"], tier: "plankton", points: 10 },
@@ -3500,7 +3517,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Gashouse Gorillas", aliases: ["Gas House Gorillas"], tier: "rare", points: 60 },
       { text: "Walk'n and Balk'n", aliases: ["Walkin and Balkin", "Walk n Balk n", "Walking and Balking"], tier: "deep-cut", points: 85 },
       { text: "Turks on Balls", tier: "one-in-a-krillion", points: 100,
-        funFact: "You put Turks on Balls dead last in all three of your power rankings. Alex, May 2023: \"MATT SCARED OF TURKS ON BALLS\". He also predicted the final would be Charizards vs Turks on Balls, with you having \"overrated his teams for the 9th time in a row\"." },
+        funFact: "Matt put Turks on Balls dead last in all three power rankings. Alex, May 2023: \"MATT SCARED OF TURKS ON BALLS\". He also predicted the final would be Charizards vs Turks on Balls, with you having \"overrated his teams for the 9th time in a row\"." },
     ],
   },
   {
@@ -3512,7 +3529,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Soldier: 76", aliases: ["Soldier 76", "Soldier", "76", "Crutch 76"], tier: "plankton", points: 10,
         note: "Alex, 2024: \"for all you Crutch 76 enjoyers\"." },
       { text: "Winston", aliases: ["Monkey"], tier: "plankton", points: 10,
-        note: "You, on 6v6: \"this will be me on monkey and you on the fist 😈\". Alex's role sheet: \"Tanks: Matt & Alex\"." },
+        note: "Matt, on 6v6: \"this will be me on monkey and you on the fist 😈\". Alex's role sheet: \"Tanks: Matt & Alex\"." },
       { text: "Blitzcrank", aliases: ["Blitz"], tier: "plankton", points: 10 },
       { text: "Garrick", aliases: ["Garrick Ironhand"], tier: "schooler", points: 30 },
       { text: "Rampart", tier: "schooler", points: 30, note: "Alex, 2021: \"MATT MAINS = NERF\". Josh: \"matt main rampart\"." },
@@ -3827,7 +3844,7 @@ export const PROMPTS: Prompt[] = [
       { text: "TALIBANtonelli", aliases: ["Talibantonelli", "Kimikaze Talibantonelli", "Kimikaze"], tier: "deep-cut", points: 85,
         note: "James, Sept 2025. Then a month later: \"Kimikaze Talibantonelli takes out Lando\"." },
       { text: "The One Man Wolf Pack", aliases: ["One Man Wolf Pack", "One Man Wolfpack", "Wolf Pack", "Wolfpack"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Your own words, Nov 2025: \"THE ONE MAN WOLF PACK 🐺\" / \"THE LION DOES NOT REST 🦁\". Alex took it from there: \"immediate back to 1st place, The One Man Wolf Pack\"." },
+        funFact: "Matt's own words, Nov 2025: \"THE ONE MAN WOLF PACK 🐺\" / \"THE LION DOES NOT REST 🦁\". Alex took it from there: \"immediate back to 1st place, The One Man Wolf Pack\"." },
     ],
   },
 
@@ -4698,7 +4715,7 @@ export const PROMPTS: Prompt[] = [
     id: "matt-meme-shop",
     category: "Our Campaign",
     prompt: "Name an item from your Halloween D&D shop",
-    hint: "Oct 2021. The Haunted Retirement House. You were the DM.",
+    hint: "Oct 2021. The Haunted Retirement House. Matt was the DM.",
     sources: ["Matt's own item posts in #dungeons-and-weebs, 2021-10-30 03:08 to 06:15 (complete list)"],
     answers: [
       // 2021-10-30 05:50: "I'll be on in 20 minutes: ... On failure the target subtract -20 from their initiative." Line said in chat since 2017 (10 msgs).
@@ -4710,7 +4727,7 @@ export const PROMPTS: Prompt[] = [
         note: "\"A stock you can get excited about.\" Boop." },
       // 2020-09-30 Matt: "paolo doesnt want people knowing he is a tier 3 pokimane sub..."
       { text: "Tier 3 Sub to Pokimane", aliases: ["Pokimane", "Sub to Pokimane", "Pokimane sub", "Tier 3 Pokimane", "T3 Pokimane"], tier: "schooler", points: 30,
-        note: "You, a year earlier: \"paolo doesnt want people knowing he is a tier 3 pokimane sub\". Final Blow." },
+        note: "Matt, a year earlier: \"paolo doesnt want people knowing he is a tier 3 pokimane sub\". Final Blow." },
       // 2021-10-30 03:12 Braedan's first message after the list: "Tier 3 Sub to Amouranth"
       { text: "Tier 3 Sub to Amouranth", aliases: ["Amouranth", "Sub to Amouranth", "Amouranth sub", "Tier 3 Amouranth", "T3 Amouranth"], tier: "schooler", points: 30,
         note: "Braedan bought it four minutes after the shop opened. Final Blow." },
@@ -4720,7 +4737,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Wraith Kunai", aliases: ["Kunai", "Wraith kunai heirloom", "Heirloom"], tier: "schooler", points: 30 },
       // 2021-10-30 03:12 half&half: "Under the Bridge Vaccine"; Alex posted "under the bridge vaccine" 2021-08-28
       { text: "Under the Bridge Vaccine", aliases: ["Under the bridge", "Bridge vaccine", "Vaccine"], tier: "rare", points: 60,
-        note: "Alex was already posting it in August. Your shop made it canon. Headshot." },
+        note: "Alex was already posting it in August. Matt's shop made it canon. Headshot." },
       // 2021-05-07 Alex: "Matt, just because you CAN jump-pad in..."; shop item "I'm jump padding in"
       { text: "I'm jump padding in", aliases: ["Jump padding in", "Jump pad", "Jump padding", "Im jumpading in", "Jumping in"], tier: "rare", points: 60,
         note: "Alex roasted you for jump-padding in that whole year. So you sold it. Headshot." },
@@ -4737,7 +4754,7 @@ export const PROMPTS: Prompt[] = [
       { text: "The Big Gay", aliases: ["Big Gay"], tier: "deep-cut", points: 85 },
       // 2021-10-30 06:15, Matt's item text (quoted)
       { text: "Movie Pass for the Group", aliases: ["Movie Pass", "Movie pass for the boys", "Group movie pass"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Your item text: \"You intended to invite one person to go to the movie but instead you invited everyone. Roll 1d4, every ally within a 10 foot radius gains that hp while you take the damage.\"" },
+        funFact: "Matt's item text: \"You intended to invite one person to go to the movie but instead you invited everyone. Roll 1d4, every ally within a 10 foot radius gains that hp while you take the damage.\"" },
     ],
   },
   {
@@ -4756,18 +4773,18 @@ export const PROMPTS: Prompt[] = [
       { text: "Ale, mead or cider", aliases: ["Ale", "Mead", "Cider", "Beer", "Gin", "Rum", "Whisky", "Whiskey", "Brandy", "Perry", "Stout", "Bitter", "Apple cider", "Pear cider", "Tankard of ale", "Glass of gin"], tier: "plankton", points: 10 },
       // 2020-07-08: Matt and Berke both pasted the whole line incl. "(The Groovy Trumpet is not liable for any brainfreezes)"
       { text: "Big Semih's ribs", aliases: ["Big Semih's smokin hot ribs", "Smokin hot ribs", "Ribs", "Big Semih", "Big Semihs ribs"], tier: "too-clever", points: 15,
-        note: "You and Berke both pasted the full order, \"(The Groovy Trumpet is not liable for any brainfreezes)\" included. Boop." },
+        note: "Matt and Berke both pasted the full order, \"(The Groovy Trumpet is not liable for any brainfreezes)\" included. Boop." },
       // 2020-06-24 Berke ordered it
       { text: "Chicken Shish Kabobs", aliases: ["Shish kabobs", "Shish kabob", "Kabobs", "Shish kebab", "Kebab", "Big Semih's Chicken Shish Kabobs"], tier: "schooler", points: 30 },
       // 2020-07-22 Matt: "Big Semih's Jumbo Hot Dog, Murloc Spit (5 gp)"
       { text: "Jumbo Hot Dog", aliases: ["Hot dog", "Big Semih's Jumbo Hot Dog"], tier: "schooler", points: 30,
-        note: "Your order, with a side of Murloc Spit. 5 gp. Final Blow." },
+        note: "Matt's order, with a side of Murloc Spit. 5 gp. Final Blow." },
       { text: "Guard's Special Lemonade", aliases: ["Special lemonade", "Lemonade", "Guards lemonade"], tier: "schooler", points: 30 },
       { text: "Milk curds", aliases: ["Curds"], tier: "schooler", points: 30 },
       { text: "Bob's Famous Funnel Cakes", aliases: ["Funnel cake", "Funnel cakes", "Bob's funnel cake"], tier: "schooler", points: 30 },
       // 2020-06-24 Matt: "Roasted Boar and Artichoke, Glass of Gin"; Braedan: "Same as Matt"
       { text: "Roasted Boar and Artichoke", aliases: ["Roasted boar", "Boar", "Artichoke"], tier: "schooler", points: 30,
-        note: "Your order. Braedan: \"Same as Matt\". Final Blow." },
+        note: "Matt's order. Braedan: \"Same as Matt\". Final Blow." },
       { text: "Steamed Dragon", aliases: ["Dragon", "Steamed Dragon and Onion", "Steamed Dragon and Dried Grapefruit"], tier: "schooler", points: 30 },
       { text: "Boiled Eggs", aliases: ["Eggs", "Poached eggs", "Boiled eggs and rye bread"], tier: "schooler", points: 30 },
       { text: "Murloc Spit", aliases: ["Murloc"], tier: "rare", points: 60 },
@@ -4802,7 +4819,7 @@ export const PROMPTS: Prompt[] = [
       // 2020-06-17, first menu: Roasted Maggot / Last week's Fresh catch of fish / Milk curds / Questionable Pork...
       // Matt 2020-06-17 02:45: "Last week's Fresh catch of fish + water???????????"
       { text: "Last week's fresh catch of fish", aliases: ["Last week's fish", "Last weeks fresh catch", "Fresh catch of fish", "Fresh catch", "Last week's catch"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Alex's very first menu, June 2020. Your order: \"Last week's Fresh catch of fish + water???????????\"" },
+        funFact: "Alex's very first menu, June 2020. Matt's order: \"Last week's Fresh catch of fish + water???????????\"" },
     ],
   },
   {
@@ -4889,10 +4906,10 @@ export const PROMPTS: Prompt[] = [
       { text: "Stu", aliases: ["Stutz", "Timmy", "Timy"], tier: "plankton", points: 10 },
       // ~34 msgs; Matt 2023-03-04: "the storm is back" / "if we lose brannstorm is never playing again"; Alex 2023-09-28: "Send away the storm"
       { text: "The Storm", aliases: ["Storm", "Brannstorm", "Branstorm", "Branny"], tier: "plankton", points: 10,
-        note: "Erik Brännström. Your guy: \"the storm is back\". Alex's fix for the cap problem: \"Send away the storm\". Body Shot." },
+        note: "Erik Brännström. Matt's guy: \"the storm is back\". Alex's fix for the cap problem: \"Send away the storm\". Body Shot." },
       // ~20 msgs; Matt 2023-03-31: "it was all kassy"
       { text: "Kasty", aliases: ["Big Kasty", "Kassy"], tier: "too-clever", points: 15,
-        note: "Mark Kastelic. You, after a fight: \"it was all kassy\". Boop." },
+        note: "Mark Kastelic. Matt, after a fight: \"it was all kassy\". Boop." },
       // ~20 msgs; Alex 2022-10-28 "Free JBD"
       { text: "JBD", tier: "schooler", points: 30, note: "Jacob Bernard-Docker. Alex: \"Free JBD\". Final Blow." },
       // ~15 msgs; Alex 2023-06-27 "DCat trade soon 😈😈😈"
@@ -4905,7 +4922,7 @@ export const PROMPTS: Prompt[] = [
       // 4 msgs; Matt 2023-03-03: "imo craziest stat of the night is chabby played less than 20 mins"
       { text: "Chabby", tier: "rare", points: 60, note: "Thomas Chabot. Headshot." },
       // Matt 2026-06-23: "trade yak for pick 2 and get stenberg"
-      { text: "Yak", tier: "rare", points: 60, note: "Carter Yakemchuk. You wanted to trade him for pick 2. Headshot." },
+      { text: "Yak", tier: "rare", points: 60, note: "Carter Yakemchuk. Matt wanted to trade him for pick 2. Headshot." },
       // 1 msg; Alex 2024-01-11 "It's the Greiger tonight 😎"
       { text: "The Greiger", aliases: ["Greiger"], tier: "deep-cut", points: 85, note: "Ridly Greig. Team Wipe." },
       // Alex 2024-10-19 "SCORRIS NORRIS"; Matt 2023-09-28 "we trade norris 🙂"
@@ -11834,7 +11851,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Alan", tier: "deep-cut", points: 85,
         note: "Only on the 2020 list (B tier). Team Wipe." },
       { text: "Cam", tier: "one-in-a-krillion", points: 100,
-        funFact: "The only one in D tier both times. You were B both times, and Alex put himself alone in S both times." },
+        funFact: "The only one in D tier both times. Matt was B both times, and Alex put himself alone in S both times." },
     ],
   },
 
@@ -11861,7 +11878,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Charlottetown Downtown Day", aliases: ["Charlottetown"], tier: "rare", points: 60 },
       { text: "Halifax Cook-Off", aliases: ["Cook-Off", "Cook off"], tier: "rare", points: 60 },
       { text: "Squad Building", tier: "rare", points: 60,
-        note: "Your game show." },
+        note: "Matt's game show." },
       { text: "PEI Campfire", aliases: ["Campfire"], tier: "rare", points: 60 },
       { text: "Alex's Alcohol Concoctions", aliases: ["Alcohol Concoctions", "Alex's Concoctions", "Concoctions"], tier: "rare", points: 60 },
       { text: "Turkuaz", tier: "deep-cut", points: 85,
@@ -11879,7 +11896,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Merchant Man", tier: "deep-cut", points: 85 },
       { text: "Sushi-Jet", aliases: ["Sushi Jet"], tier: "deep-cut", points: 85 },
       { text: "Matt the Mower", aliases: ["The Mower", "Mower", "Lawn mower", "Lawnmower"], tier: "one-in-a-krillion", points: 100,
-        funFact: "You made the tier list. The Hot Take Inferno later called you \"the lawn-mower himself\"." },
+        funFact: "Matt made the tier list. The Hot Take Inferno later called Matt \"the lawn-mower himself\"." },
     ],
   },
 
@@ -11892,14 +11909,14 @@ export const PROMPTS: Prompt[] = [
     sources: ["the D&D vault (party notes, Tower of Zephyros 2024, Forsaken Five flashback) and Lijiang Tower chat (Ritoru, the turtle)"],
     answers: [
       { text: "Garrick", tier: "plankton", points: 10,
-        note: "Yours. Body Shot." },
+        note: "Matt's. Body Shot." },
       { text: "Aurelin", tier: "plankton", points: 10 },
       { text: "Ren", tier: "schooler", points: 30 },
       { text: "Spaceius", tier: "schooler", points: 30 },
       { text: "Phillipa", tier: "schooler", points: 30 },
       { text: "DiaJosh", tier: "schooler", points: 30 },
       { text: "Gnomeo", tier: "rare", points: 60,
-        note: "Yours, in the Forsaken Five." },
+        note: "Matt's, in the Forsaken Five." },
       { text: "Corrin Quickfoot", aliases: ["Corrin"], tier: "rare", points: 60 },
       { text: "The Arbitrator", aliases: ["Arbitrator"], tier: "rare", points: 60 },
       { text: "TBD", aliases: ["T.B.D."], tier: "rare", points: 60,
@@ -11930,7 +11947,7 @@ export const PROMPTS: Prompt[] = [
       { text: "SwolePtrl", aliases: ["Swole Ptrl", "SwolePatrol", "Swole Patrol"], tier: "plankton", points: 10,
         note: "Alex. 87,049 messages. Body Shot." },
       { text: "The Person", tier: "plankton", points: 10,
-        note: "You." },
+        note: "Matt." },
       { text: "Trissin", tier: "plankton", points: 10 },
       { text: "Vintagetanker", aliases: ["Vintage tanker", "Vintage"], tier: "schooler", points: 30 },
       { text: "ProfPancakess", aliases: ["ProfPancakes", "Prof Pancakes"], tier: "schooler", points: 30 },
@@ -11955,7 +11972,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Yuki", tier: "deep-cut", points: 85 },
       { text: "Trissin Bot", tier: "deep-cut", points: 85 },
       { text: "COPIUM", tier: "deep-cut", points: 85,
-        note: "Yours, on the game-show decks. Team Wipe." },
+        note: "Matt's, on the game-show decks. Team Wipe." },
       { text: "chaewon husband", tier: "deep-cut", points: 85 },
       { text: "T.B.D.", aliases: ["TBD"], tier: "deep-cut", points: 85 },
       { text: "Baker", tier: "deep-cut", points: 85 },
@@ -11973,7 +11990,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["James's \"bingo\" doc (Google Drive, Jan 2025); David + Salvation's Edge: Lijiang Tower 2025-04-07"],
     answers: [
       { text: "Matt learns to ski and enjoys it", aliases: ["Matt learns to ski", "Learns to ski", "Ski", "Skiing", "Matt skis"], tier: "plankton", points: 10,
-        note: "Your square. Body Shot." },
+        note: "Matt's square. Body Shot." },
       { text: "Matt reaches Plat in a core group game", aliases: ["Matt reaches Plat", "Plat", "Platinum", "Matt to Plat", "Reach Plat"], tier: "plankton", points: 10 },
       { text: "Someone buys a 5070", aliases: ["5070", "RTX 5070", "Buys a 5070"], tier: "schooler", points: 30 },
       { text: "Group attempts Salvation's Edge", aliases: ["Salvation's Edge", "Salvations Edge", "Attempt Salvation's Edge"], tier: "schooler", points: 30 },
@@ -12020,7 +12037,7 @@ export const PROMPTS: Prompt[] = [
       { text: "music-room", aliases: ["Music room"], tier: "schooler", points: 30 },
       { text: "stonks", aliases: ["Stonks channel"], tier: "schooler", points: 30 },
       { text: "Rolls", aliases: ["Rolls thread", "Rolls channel"], tier: "rare", points: 60,
-        note: "Your D&D rolls thread: 3,176 messages in eight months." },
+        note: "Matt's D&D rolls thread: 3,176 messages in eight months." },
       { text: "The B Site", aliases: ["B Site", "B-Site"], tier: "rare", points: 60 },
       { text: "The Dice Rolling Room", aliases: ["Dice Rolling Room", "Dice room"], tier: "rare", points: 60 },
       { text: "Berke's Nappy-Time Room", aliases: ["Nappy-Time Room", "Nappy Time Room", "Nappy time"], tier: "rare", points: 60 },
@@ -12193,7 +12210,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Brann and Elise", aliases: ["League of Explorers", "Brann", "Elise"], tier: "rare", points: 60 },
       { text: "House Aldren", aliases: ["Aldren"], tier: "deep-cut", points: 85 },
       { text: "Searazion Council", aliases: ["Searazion"], tier: "one-in-a-krillion", points: 100,
-        funFact: "They put Project Aegis on trial for delays, going over budget and casualties. You played the Project Director at the hearing. Verdict: Aegis goes on, pending an audit." },
+        funFact: "They put Project Aegis on trial for delays, going over budget and casualties. Matt played the Project Director at the hearing. Verdict: Aegis goes on, pending an audit." },
     ],
   },
 
@@ -12385,7 +12402,7 @@ export const PROMPTS: Prompt[] = [
     category: "Music",
     prompt: "Name a Tate McRae song",
     music: { artist: "Tate McRae", song: true },
-    hint: "Any song she put out: albums, EPs, singles. Your #1 artist of 2024.",
+    hint: "Any song she put out: albums, EPs, singles. Matt's #1 artist of 2024.",
     sources: ["Deezer API: every Tate McRae album, EP and single, ranked by plays; birthplace and birthday from Wikidata"],
     alsoValid: "TATE_MCRAE_SONGS",
     answers: [
@@ -13469,7 +13486,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Presage", tier: "miss", points: 0,
         note: "An exotic mission, not a dungeon. Whiff." },
       { text: "Vault of Glass", aliases: ["VoG"], tier: "miss", points: 0,
-        note: "A raid. Your favourite one, but a raid. Whiff." },
+        note: "A raid. Matt's favourite one, but a raid. Whiff." },
     ],
   },
 
@@ -13977,7 +13994,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Sebastian Vettel", aliases: ["Vettel"], tier: "rare", points: 60,
         note: "Canada and Japan, 2019." },
       { text: "Isack Hadjar", aliases: ["Hadjar"], tier: "rare", points: 60,
-        note: "Abu Dhabi 2026. You, earlier that year: \"what lap does hadjar car blow up?\"" },
+        note: "Abu Dhabi 2026. Matt, earlier that year: \"what lap does hadjar car blow up?\"" },
       { text: "Pierre Gasly", aliases: ["Gasly"], tier: "deep-cut", points: 85,
         note: "Monza 2026." },
       { text: "Kevin Magnussen", aliases: ["Magnussen", "K-Mag", "KMag"], tier: "one-in-a-krillion", points: 100,

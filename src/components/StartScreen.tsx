@@ -48,7 +48,7 @@ function Ticker({ dives, today }: { dives: Dives; today: string }) {
   const s = careerStats(dives, today);
   const items = s.played
     ? [`🏮 ${s.played} match${s.played > 1 ? "es" : ""} played`, `🏆 Best ${s.best?.points} pts`, `📊 Average ${s.average}`, `🎆 ${s.michigans.length} Play${s.michigans.length === 1 ? "" : "s"} of the Game`, `🔥 Streak ${s.streak}`, `⭐ Best streak ${s.bestStreak}`]
-    : ["🏮 Welcome to Lijiang Tower", "7 rounds a day", "Rarest answer wins", "Find the Play of the Game 🎆", "No Googling!!"];
+    : ["🏮 Welcome to Lijillion", "7 rounds a day", "Rarest answer wins", "Find the Play of the Game 🎆", "No Googling!!"];
   return (
     <div className="ticker rounded-xl bg-black/60 py-2 font-arena text-sm tracking-wider text-gold ring-1 ring-white/10" aria-label={items.join(", ")}>
       <span aria-hidden>{items.join("   •   ")}</span>
@@ -115,8 +115,8 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
       <Snow />
       <header className="pt-4">
         <Tower className="mx-auto h-40 animate-bob drop-shadow-[0_0_22px_rgba(242,193,78,.45)]" />
-        <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Lijiang Tower">
-          {["LIJIANG", "TOWER"].map((w, j) => (
+        <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Lijillion">
+          {["LIJILLION"].map((w, j) => (
             <span key={w} className="block">
               {[...w].map((c, i) => (
                 <span key={i} aria-hidden className="drop-letter" style={{ animationDelay: `${(j * 7 + i) * 0.07}s` }}>

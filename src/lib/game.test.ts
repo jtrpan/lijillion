@@ -7,7 +7,7 @@ import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
-import { addDays, careerStats, cycleDives, GROUP, PLAYABLE, diveFor, freshDive, isComplete, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isComplete, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -125,15 +125,23 @@ test("batch 3 prompts", () => {
   assert.equal(judge(get("lol-region"), "Runeterra").tier, "miss");
 });
 
-test("daily cycles never repeat a prompt and keep themes mixed", () => {
-  for (const c of [0, 1, 2042]) {
-    const dives = cycleDives(c);
-    const ids = dives.flat().map((p) => p.id);
-    assert.equal(new Set(ids).size, ids.length, `cycle ${c} repeats a prompt`);
-    for (const d of dives) assert.equal(d.length, 7);
-    const sporty = dives.filter((d) => d.filter((p) => ["F1", "Senators", "Blue Jays", "NHL", "NBA", "NFL", "MLB"].includes(p.category)).length > 2);
-    assert.ok(sporty.length <= 1, `cycle ${c}: ${sporty.length} dives with 3+ sports prompts`);
+test("daily matches: 7 different games, tier 1 most often, rotations don't repeat early", () => {
+  const per = { 0: 0, 1: 0, 2: 0, 3: 0 }, last = new Map<string, string>();
+  let k = "2026-12-26";
+  for (let i = 0; i < 300; i++, k = addDays(k, 1)) {
+    const d = diveFor(k);
+    assert.equal(d.length, 7, k);
+    assert.equal(new Set(d.map((p) => gameOf(p.category))).size, 7, `${k}: two rounds from one game`);
+    for (const p of d) {
+      per[tierOf(p.category)]++;
+      // a prompt comes back only after the rest of its category has had a turn
+      const n = PLAYABLE.filter((q) => q.category === p.category).length;
+      if (n >= 6 && last.has(p.id)) assert.ok(addDays(last.get(p.id)!, 3) <= k, `${p.id} repeats too soon (${last.get(p.id)} → ${k})`);
+      last.set(p.id, k);
+    }
   }
+  assert.ok(per[1] / 300 > 1.5, `tier 1 averages ${(per[1] / 300).toFixed(2)} rounds a match`);
+  assert.ok(per[1] > per[2] && per[2] > 0 && per[3] > 0 && per[0] > 0, JSON.stringify(per));
 });
 
 test("the James test: common names and words never get autocorrected into answers", () => {
@@ -194,7 +202,7 @@ test("ranks and share text", () => {
   for (const [pts, title] of bands) assert.equal(rankFor(pts).title, title, String(pts));
   const p = get("dnd-class");
   const os = ["wizard", "", "artificer", "monk", "bard", "", "warlock"].map((s) => judge(p, s));
-  assert.equal(shareText("Match #12", os), "Lijiang Tower — Match #12\n🎆 260 points · Diamond\n⬜⬛🟨🟦🟩⬛🟦");
+  assert.equal(shareText("Match #12", os), "Lijillion — Match #12\n🎆 260 points · Diamond\n⬜⬛🟨🟦🟩⬛🟦");
 });
 
 test("daily dives are fixed per date; streaks need same-day plays", () => {
@@ -209,9 +217,6 @@ test("daily dives are fixed per date; streaks need same-day plays", () => {
   assert.ok(onlyGames.length > 7 && onlyGames.every((p) => PACKS[0][1].includes(p.category)));
   assert.equal(new Set(pickSeven(Math.random, onlyGames).map((p) => p.id)).size, 7);
   assert.equal(packPool([...PACKS.map(([n]) => n), OTHER_PACK]).length, 0);
-  const joke = (k: string) => diveFor(k).some((p) => GROUP.has(p.category));
-  for (let k = "2026-12-26", i = 0; i < 400; i++, k = addDays(k, 1)) // never two days in a row without an inside joke
-    assert.ok(joke(k) || joke(addDays(k, 1)), `${k} and the day after have no group prompt`);
 
   const rec = (playedOn: string, n = 7) => ({ ids: Array(7).fill("x"), outcomes: Array(n).fill({}), playedOn });
   const dives: Dives = { "2027-01-03": rec("2027-01-03"), "2027-01-02": rec("2027-01-02"), "2027-01-01": rec("2027-01-05") };

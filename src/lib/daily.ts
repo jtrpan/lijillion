@@ -1,4 +1,4 @@
-import { DAILY_DIVES, LAUNCH_DATE, PROMPTS, type Prompt } from "../data/prompts.ts";
+import { CATEGORY_TIERS, DAILY_DIVES, LAUNCH_DATE, PROMPTS, TIER_SHARE, type Prompt } from "../data/prompts.ts";
 import type { Outcome } from "./scoring.ts";
 
 export const DIVE_LENGTH = 7;
@@ -47,29 +47,26 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
   return a;
 }
 
-/** Broad themes, so a dive isn't five sports prompts. Categories not listed here are their own theme. */
-const THEME: Record<string, string> = {
-  F1: "sports", Senators: "sports", Swimming: "sports", Golf: "sports", Food: "food", Cooking: "food", "Asian Food": "food", "Blue Jays": "sports", NHL: "sports", NBA: "sports", NFL: "sports", MLB: "sports",
-  BABYMONSTER: "kpop", aespa: "kpop", "K-pop": "kpop",
-  "League of Legends": "games", "LoL Esports": "esports", Caedrel: "esports", "Black Ops": "games", "Halo Reach": "games", "Smash Bros": "games", "Mario Kart": "games", "Pokémon": "games", "Rainbow Six Siege": "games", "Apex Legends": "games", Valorant: "games", Deadlock: "games", Avorion: "games", "PlateUp!": "games", "Civilization V": "games", "Marvel Snap": "games", "Bloons TD 6": "games", "Risk of Rain 2": "games", "Slay the Spire": "games", "Baldur's Gate 3": "games", "Humankind": "games", "Helldivers 2": "games", "Brawlhalla": "games", TFT: "games", Battlegrounds: "games",
-  Hearthstone: "games", Overwatch: "games", "Destiny 2": "games", "StarCraft II": "games", Blizzard: "games", Riot: "games", Streamers: "esports",
-  Cybersecurity: "tech", Code: "tech", AI: "tech", Ottawa: "places", Geography: "places", Canada: "places", "D&D": "dnd", "Our Campaign": "dnd",
-  Movies: "screen", TV: "screen", Science: "science", Christmas: "holiday",
+export const tierOf = (category: string) => CATEGORY_TIERS[category] ?? 0;
+/** Categories that are the same game: a match has at most one of each. */
+const GAME: Record<string, string> = {
+  "LoL Esports": "League of Legends", Riot: "League of Legends", Caedrel: "League of Legends", Battlegrounds: "Hearthstone", Senators: "NHL",
+  "Our Campaign": "D&D", BABYMONSTER: "K-pop", aespa: "K-pop", "Monster Hunter Rise": "Monster Hunter World",
 };
-const CAP: Record<string, number> = { games: 3 }; // games are his biggest interest; every other theme max 2 per dive
-export const GROUP = new Set(["Friend Group", "Our Campaign"]);
-const themeOf = (p: Prompt) => THEME[p.category] ?? p.category;
+export const gameOf = (category: string) => GAME[category] ?? category;
 
-/** Fill one dive from `pool` (mutated): new category with theme under its cap first, then anything left. */
-function takeDive(pool: Prompt[], first?: Prompt): Prompt[] {
-  const dive: Prompt[] = first ? [first] : [];
-  const fits = (p: Prompt) =>
-    !dive.some((d) => d.category === p.category) && dive.filter((d) => themeOf(d) === themeOf(p)).length < (CAP[themeOf(p)] ?? 2);
-  for (const strict of [true, false])
-    for (let i = 0; i < pool.length && dive.length < DIVE_LENGTH; )
-      if (!strict || fits(pool[i])) dive.push(...pool.splice(i, 1));
-      else i++;
-  return dive;
+/** Up to 7 categories, each a different game: every pick draws a tier by TIER_SHARE, then a category in it at random. */
+function pickCategories(categories: string[], rand: () => number): string[] {
+  const left = [...new Set(categories)].sort(), out: string[] = [];
+  while (out.length < DIVE_LENGTH && left.length) {
+    const tiers = ([1, 2, 3, 0] as (0 | 1 | 2 | 3)[]).filter((t) => left.some((c) => tierOf(c) === t));
+    let r = rand() * tiers.reduce<number>((n, t) => n + TIER_SHARE[t], 0), tier = tiers[tiers.length - 1];
+    for (const t of tiers) if ((r -= TIER_SHARE[t]) < 0) { tier = t; break; }
+    const inTier = left.filter((c) => tierOf(c) === tier), c = inTier[Math.floor(rand() * inTier.length)];
+    out.push(c);
+    for (let i = left.length - 1; i >= 0; i--) if (gameOf(left[i]) === gameOf(c)) left.splice(i, 1);
+  }
+  return out;
 }
 
 /** Category packs Matt can switch off for Practice and Free-for-All (the daily game is always the full mix). */
@@ -77,7 +74,7 @@ export const PACKS: [string, string[]][] = [
   ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Riot", "Caedrel", "Battlegrounds", "Hearthstone", "Blizzard",
     "Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock",
     "Halo Reach", "Mario Kart", "PlateUp!", "Avorion", "Civilization V", "Marvel Snap", "Bloons TD 6", "Risk of Rain 2", "Slay the Spire",
-    "Baldur's Gate 3", "Humankind", "Helldivers 2", "Brawlhalla"]],
+    "Baldur's Gate 3", "Humankind", "Helldivers 2", "Brawlhalla", "Gigantic", "Smite", "Monster Hunter World", "Monster Hunter Rise", "Root", "Catan"]],
   ["🏒 Sports", ["NHL", "Senators", "NBA", "Blue Jays", "NFL", "MLB", "F1", "Swimming", "Sports", "Golf"]],
   ["🎤 K-pop", ["K-pop", "BABYMONSTER", "aespa"]],
   ["🎵 Music", ["Music"]],
@@ -108,50 +105,52 @@ export function packPool(off = offPacks()): Prompt[] {
   return PLAYABLE.filter((p) => !off.includes(packOf(p))); // empty when every pack is off: the start screen greys out Practice
 }
 
-/** 7 random prompts with a good mix (Practice), from the packs that are on. */
-export const pickSeven = (rand: () => number, pool = packPool()): Prompt[] => takeDive(shuffle(pool, rand));
+/** 7 random prompts for Practice, from the packs that are on: weighted by tier, a different game each round when there are enough. */
+export function pickSeven(rand: () => number, pool = packPool()): Prompt[] {
+  const dive = pickCategories(pool.map((p) => p.category), rand).map((c) => {
+    const ps = pool.filter((p) => p.category === c);
+    return ps[Math.floor(rand() * ps.length)];
+  });
+  for (const p of shuffle(pool, rand)) if (dive.length < DIVE_LENGTH && !dive.includes(p)) dive.push(p); // small packs: fill from what's on
+  return dive;
+}
 
-/**
- * Daily dives come in cycles: each cycle shuffles the whole bank (seeded) and deals it out 7 at a time,
- * so no prompt repeats until nearly every other prompt has had a turn.
- */
-const cycles = new Map<number, Prompt[][]>();
-/** One category's most prompts per cycle (Pokémon has 115): the rest sit out and get their chance in a later cycle. */
-const PER_CATEGORY = 35;
-const capped = (pool: Prompt[]) => {
-  const seen = new Map<string, number>();
-  return pool.filter((p) => GROUP.has(p.category) || (seen.set(p.category, (seen.get(p.category) ?? 0) + 1), seen.get(p.category)! <= PER_CATEGORY));
-};
-export function cycleDives(c: number): Prompt[][] {
-  let dives = cycles.get(c);
-  if (!dives) {
-    const pool = capped(shuffle(PLAYABLE, seeded(`cycle-${c}`)));
-    const n = Math.floor(pool.length / DIVE_LENGTH);
-    // Inside jokes first (James: "we LOVE group prompts"), spread evenly: never two days in a row without one.
-    const group = pool.filter((p) => GROUP.has(p.category)).slice(0, n);
-    // Spread each category evenly through the cycle (the k-th of a category's n prompts sits near k/n of the way), so the last
-    // dives aren't whatever was left over: with ~100 sports prompts, greedy dealing piled them into the final days.
-    const rand = seeded(`spread-${c}`), seen = new Map<string, number>(), size = new Map<string, number>();
-    for (const p of pool) size.set(p.category, (size.get(p.category) ?? 0) + 1);
-    const at = new Map(pool.map((p) => { const t = p.category, k = seen.get(t) ?? 0; seen.set(t, k + 1); return [p, (k + rand()) / size.get(t)!]; }));
-    const rest = pool.filter((p) => !group.includes(p)).sort((a, b) => at.get(a)! - at.get(b)!);
-    const g = (d: number) => Math.floor((d * group.length) / n);
-    dives = [];
-    for (let d = 0; d < n; d++) dives.push(takeDive(rest, g(d + 1) > g(d) ? group[g(d)] : undefined));
-    cycles.set(c, dives);
+// ── the daily match ─────────────────────────────────────────────────────────
+// Dealt day by day from EPOCH, so each category's prompts rotate (a shuffled order per pass) and don't repeat until the
+// category has run through. The same date always gives the same match, for everyone.
+const EPOCH = addDays(LAUNCH_DATE, -60);
+const CATEGORIES = [...new Set(PLAYABLE.map((p) => p.category))].sort();
+const IN = new Map(CATEGORIES.map((c) => [c, PLAYABLE.filter((p) => p.category === c)]));
+const dealt = new Map<string, Prompt[]>(), picks = new Map<string, number>(), orders = new Map<string, Prompt[][]>();
+let next = EPOCH;
+/** Pass r through category c: a seeded shuffle whose first third holds nothing from the end of pass r - 1 (no back-to-back repeats). */
+function order(c: string, r: number): Prompt[] {
+  const done = orders.get(c) ?? [];
+  orders.set(c, done);
+  for (let i = done.length; i <= r; i++) {
+    const g = Math.floor(IN.get(c)!.length / 3), tail = new Set(done[i - 1]?.slice(-g));
+    let o: Prompt[] = [];
+    for (let t = 0; t < 50; t++) if (!(o = shuffle(IN.get(c)!, seeded(`rotation-${c}-${i}-${t}`))).slice(0, g).some((p) => tail.has(p))) break;
+    done.push(o);
   }
-  return dives;
+  return done[r];
+}
+function rotate(c: string): Prompt {
+  const n = picks.get(c) ?? 0, len = IN.get(c)!.length;
+  picks.set(c, n + 1);
+  return order(c, Math.floor(n / len))[n % len];
 }
 export const diveFor = (k: string): Prompt[] => {
   if (DAILY_DIVES[k]) return DAILY_DIVES[k].flatMap((id) => byId.get(id) ?? []);
-  const perCycle = Math.floor(capped(PLAYABLE).length / DIVE_LENGTH);
-  const day = Math.round(utc(k) / 864e5);
-  return cycleDives(Math.floor(day / perCycle))[day % perCycle];
+  if (k < EPOCH) return pickCategories(CATEGORIES, seeded(`day-${k}`)).map((c) => shuffle(IN.get(c)!, seeded(`old-${k}`))[0]);
+  for (; next <= k; next = addDays(next, 1)) if (!DAILY_DIVES[next]) dealt.set(next, pickCategories(CATEGORIES, seeded(`day-${next}`)).map(rotate));
+  return dealt.get(k)!;
 };
 
 /**
- * The dive for date k, minus anything he played in the last 60 days. Adding prompts reshuffles every cycle, so
- * without this a bank change after launch would deal him repeats. Swaps come from a seeded shuffle, so the same
+ * The dive for date k, minus anything played in the last 60 days. Adding prompts changes every rotation, so
+ * without this a bank change after launch would deal repeats. A repeat is swapped for a fresh prompt from the same category
+ * when there is one, else from another game. Swaps come from a seeded shuffle, so the same
  * history always gives the same dive. Pinned dives (DAILY_DIVES) are left alone.
  */
 export function freshDive(k: string, dives: Dives, today = dateKey()): Prompt[] {
@@ -162,7 +161,11 @@ export function freshDive(k: string, dives: Dives, today = dateKey()): Prompt[] 
   const spare = shuffle(PLAYABLE, seeded(`fresh-${k}`)).filter((p) => !recent.has(p.id) && !dive.includes(p));
   return dive.map((p, i) => {
     if (!recent.has(p.id) || !spare.length) return p;
-    const j = Math.max(0, spare.findIndex((q) => !dive.some((d, n) => n !== i && d.category === q.category)));
+    const other = (q: Prompt) => !dive.some((d, n) => n !== i && gameOf(d.category) === gameOf(q.category));
+    const same = spare.findIndex((q) => q.category === p.category && other(q));
+    // nothing fresh left in this category: a weighted pick from the other games
+    const [c] = same >= 0 ? [] : pickCategories(spare.filter(other).map((q) => q.category), seeded(`swap-${k}-${i}`));
+    const j = same >= 0 ? same : Math.max(0, spare.findIndex((q) => q.category === c));
     return (dive[i] = spare.splice(j, 1)[0]);
   });
 }

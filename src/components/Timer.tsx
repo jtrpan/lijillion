@@ -18,7 +18,7 @@ export function Timer({ left, total }: { left: number; total: number }) {
   // The ring drains as one CSS animation over the whole round (smooth at 60/120 fps), started where the clock was when it mounted.
   const [elapsed] = useState(() => total - left);
   return (
-    <div role="timer" aria-label={`${secs} seconds left`} className={`relative size-20 shrink-0 sm:size-24 ${danger ? "animate-pulse" : ""}`}>
+    <div role="timer" aria-label={`${secs} seconds left`} className={`relative size-20 shrink-0 sm:size-24 short:size-14 ${danger ? "animate-pulse" : ""}`}>
       <svg viewBox="0 0 60 60" className="size-full -rotate-90" aria-hidden>
         <circle cx="30" cy="30" r="26" fill="none" stroke="#ffffff1a" strokeWidth="5" />
         <circle
@@ -37,8 +37,8 @@ export function Timer({ left, total }: { left: number; total: number }) {
       </svg>
       <span aria-hidden className={`absolute inset-0 grid place-items-center leading-none ${danger ? "text-red-300" : ""}`}>
         <span className="text-center">
-          <span className="block text-3xl font-black tabular-nums">{secs}</span>
-          <span className="text-[10px] font-bold tracking-widest uppercase opacity-70">sec</span>
+          <span className="block text-3xl font-black tabular-nums short:text-2xl">{secs}</span>
+          <span className="text-[10px] font-bold tracking-widest uppercase opacity-70 short:hidden">sec</span>
         </span>
       </span>
     </div>

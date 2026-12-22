@@ -61,14 +61,14 @@ export default function App() {
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
   const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : view.name === "party" ? 200 : 0;
-  const badge = run ? (run.mode === "daily" ? `${run.label} · Daily` : "Practice") : view.name === "party" ? "Free-for-All" : undefined;
+  const badge = run ? (run.mode === "daily" ? run.label : "Practice") : view.name === "party" ? "Free-for-All" : undefined;
 
   return (
     <div className="relative isolate min-h-dvh">
       <Backdrop heat={heat / MAX_POINTS} />
-      <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3">
-        <button onClick={logo} className={`font-arena text-sm tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this match" : "Lijiang Tower home"}>
-          {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJIANG TOWER"}
+      <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3 short:py-1.5">
+        <button onClick={logo} className={`font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this match" : "Lijillion home"}>
+          {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJILLION"}
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
         <button

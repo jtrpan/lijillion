@@ -118,14 +118,14 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
           <div aria-hidden className="danger-vignette" />
         </Overlay>
       )}
-      <div className="jumbo mt-3 rounded-3xl bg-black/55 px-5 py-6 ring-1 ring-white/15">
-        <h2 className="jumbo-text text-3xl leading-tight font-black text-balance sm:text-4xl">{prompt.prompt}</h2>
+      <div className="jumbo mt-3 rounded-3xl bg-black/55 px-5 py-6 ring-1 ring-white/15 short:mt-2 short:py-3">
+        <h2 className="jumbo-text text-3xl leading-tight font-black text-balance sm:text-4xl short:text-2xl">{prompt.prompt}</h2>
         {prompt.hint && <p className="mt-2 text-ink/65">{prompt.hint}</p>}
       </div>
       <label htmlFor="answer" className="sr-only">
         Your answer
       </label>
-      <div className="mt-6 flex gap-2">
+      <div className="mt-6 flex gap-2 short:mt-3">
         <input
           id="answer"
           autoFocus
@@ -139,7 +139,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
           enterKeyHint="go"
           maxLength={80}
           placeholder="Type your answer…"
-          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-4 text-2xl font-bold ring-1 ring-white/20 placeholder:text-ink/30 focus:bg-white/15"
+          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-4 text-2xl font-bold short:py-2 short:text-xl ring-1 ring-white/20 placeholder:text-ink/30 focus:bg-white/15"
         />
         <button className={BTN_PRIMARY} disabled={!text.trim() || checkingUi}>
           {checkingUi ? "…" : "Shoot"}
@@ -215,7 +215,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 short:space-y-2">
       <RoundTracker outcomes={outcomes} rounds={run.prompts.length} current={i} points={points} />
       <div>
         {revealing ? (

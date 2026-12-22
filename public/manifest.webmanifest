@@ -1,7 +1,7 @@
 {
-  "name": "Lijiang Tower",
-  "short_name": "Lijiang",
-  "description": "Lijiang Tower: a daily trivia match for the boys. Name the rarest answer.",
+  "name": "Lijillion",
+  "short_name": "Lijillion",
+  "description": "Lijillion: a daily trivia match for the boys. Name the rarest answer.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
