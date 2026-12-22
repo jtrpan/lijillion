@@ -1,0 +1,32 @@
+{
+ "name": "MHR_LOCALES",
+ "source": "monsterhunter.fandom.com: MHRS: Locations",
+ "retrieved": "2026-12-22",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://monsterhunter.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=MHRS%3A+Locations",
+  "https://monsterhunter.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Shrine+Ruins%7CFlooded+Forest+%28MHRise%29%7CFrost+Islands%7CSandy+Plains+%28MHRise%29%7CLava+Caverns%7CJungle+%28MHRS%29%7CCitadel%7CRed+Stronghold%7CCoral+Palace%7CInfernal+Springs%7CArena+%28MHRise%29%7CYawning+Abyss%7CForlorn+Arena+%28MHRS%29%7CKamura+Village%7CElgado+Outpost&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Shrine Ruins",
+   "Flooded Forest",
+   "Frost Islands",
+   "Sandy Plains",
+   "Lava Caverns",
+   "Jungle",
+   "Citadel",
+   "Red Stronghold",
+   "Coral Palace",
+   "Infernal Springs",
+   "Arena",
+   "Yawning Abyss",
+   "Forlorn Arena",
+   "Kamura Village",
+   "Elgado Outpost"
+  ]
+ },
+ "aliases": {
+  "Stronghold": "Red Stronghold"
+ }
+}
