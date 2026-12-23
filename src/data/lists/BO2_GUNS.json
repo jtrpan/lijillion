@@ -1,8 +1,8 @@
 {
  "name": "BO2_GUNS",
- "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops II Assault Rifles, Category:Call of Duty: Black Ops II Submachine Guns, Category:Call of Duty: Black Ops II Light Machine Guns, Category:Call of Duty: Black Ops II Sniper Rifles, Category:Call of Duty: Black Ops II Shotguns, Category:Call of Duty: Black Ops II Handguns, Category:Call of Duty: Black Ops II Launchers, Category:Call of Duty: Black Ops II Specials, Category:Call of Duty: Black Ops II Zombies Wonder Weapons (+ redirects)",
- "retrieved": "2026-12-18",
- "method": "Every Black Ops 2 gun: every page in those categories (77). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "source": "Call of Duty Wiki: Category:Call of Duty: Black Ops II Assault Rifles, Category:Call of Duty: Black Ops II Submachine Guns, Category:Call of Duty: Black Ops II Light Machine Guns, Category:Call of Duty: Black Ops II Sniper Rifles, Category:Call of Duty: Black Ops II Shotguns, Category:Call of Duty: Black Ops II Handguns, Category:Call of Duty: Black Ops II Launchers, Category:Call of Duty: Black Ops II Specials, Category:Call of Duty: Black Ops II Zombies Wonder Weapons, Category:Call of Duty: Black Ops II Zombies Weapons (+ redirects)",
+ "retrieved": "2026-12-23",
+ "method": "Every Black Ops 2 gun: every page in those categories (85). Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Assault+Rifles&cmlimit=500&cmnamespace=0",
   "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Submachine+Guns&cmlimit=500&cmnamespace=0",
@@ -13,8 +13,9 @@
   "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Launchers&cmlimit=500&cmnamespace=0",
   "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Specials&cmlimit=500&cmnamespace=0",
   "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Zombies+Wonder+Weapons&cmlimit=500&cmnamespace=0",
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACall+of+Duty%3A+Black+Ops+II+Zombies+Weapons&cmlimit=500&cmnamespace=0",
   "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&titles=AK-47%7CAN-94%7CFAL%7CFAL+OSW%7CGalil%7CM14%7CM16A1%7CM27%7CM8A1%7CMTAR%7CSCAR-H%7CSMR%7CSTG-44%7CSWAT-556%7CType+25%7CAK-74u%7CChicom+CQB%7CMP40%7CMP5%7CMP7%7CMSMC%7CPDW-57%7CPeacekeeper%7CSkorpion+EVO%7CUzi%7CVector%7CHAMR%7CLSAT%7CM60%7CMk+48%7CQBB+LSW%7CRPD%7CBallista%7CBarrett+.50cal%7CDragunov%7CDSR+50%7CSVU%7CXPR-50%7CKSG%7CM1216%7COlympia%7CRemington+870+MCS%7CS12%7CSPAS-12%7CB23R%7CBrowning+HP%7CExecutioner%7CFive-seven%7CKAP-40%7CM1911%2FBlack+Ops&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
-  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Makarov+%28weapon%29%7CPython%7CTac-45%7CFHJ-18+AA%7CFIM-92+Stinger%7CRPG%7CRPG-7%7CSMAW%7CAssault+Shield%7CBallistic+Knife%7CCombat+Knife%7CCrossbow%7CDeath+Machine+%28Weapon%29%7CManual+Crossbow%7CMinigun%7CMM1+Grenade+Launcher%7CSpring+Knife%7CStorm+PSR%7CTitus-6%7CValkyrie+Rockets%7CWar+Machine%7CBlundergat%7CParalyzer%7CRay+Gun%7CRay+Gun+Mark+II%7CSliquifier%7CThrustodyne+Aeronautics+Model+23&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://callofduty.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Makarov+%28weapon%29%7CPython%7CTac-45%7CFHJ-18+AA%7CFIM-92+Stinger%7CRPG%7CRPG-7%7CSMAW%7CAssault+Shield%7CBallistic+Knife%7CCombat+Knife%7CCrossbow%7CDeath+Machine+%28Weapon%29%7CManual+Crossbow%7CMinigun%7CMM1+Grenade+Launcher%7CSpring+Knife%7CStorm+PSR%7CTitus-6%7CValkyrie+Rockets%7CWar+Machine%7CBlundergat%7CElemental+Staffs%2FStaff+of+Fire%7CElemental+Staffs%2FStaff+of+Ice%7CElemental+Staffs%2FStaff+of+Lightning%7CElemental+Staffs%2FStaff+of+Wind%7CParalyzer%7CRay+Gun%7CRay+Gun+Mark+II%7CSliquifier%7CThrustodyne+Aeronautics+Model+23%7CM1927%7CMauser+C96%7CMG08%2F15%7CRemington+New+Model+Army&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
@@ -49,9 +50,11 @@
    "M14",
    "M16A1",
    "M1911",
+   "M1927",
    "M27",
    "M60",
    "M8A1",
+   "MG08",
    "MM1 Grenade Launcher",
    "MP40",
    "MP5",
@@ -60,6 +63,7 @@
    "MTAR",
    "Makarov",
    "Manual Crossbow",
+   "Mauser C96",
    "Minigun",
    "Mk 48",
    "Olympia",
@@ -74,6 +78,7 @@
    "Ray Gun",
    "Ray Gun Mark II",
    "Remington 870 MCS",
+   "Remington New Model Army",
    "S12",
    "SCAR-H",
    "SMAW",
@@ -85,6 +90,10 @@
    "Skorpion EVO",
    "Sliquifier",
    "Spring Knife",
+   "Staff of Fire",
+   "Staff of Ice",
+   "Staff of Lightning",
+   "Staff of Wind",
    "Storm PSR",
    "Tac-45",
    "Thrustodyne Aeronautics Model 23",
@@ -177,8 +186,23 @@
   "Milkor MGL": "War Machine",
   "FNP-45": "Tac-45",
   "Jet Gun": "Thrustodyne Aeronautics Model 23",
+  "Thompson M1927": "M1927",
   "Ray Gun Mk. II": "Ray Gun Mark II",
   "Ray Gun Mark 2": "Ray Gun Mark II",
-  "Petrifier": "Paralyzer"
+  "Petrifier": "Paralyzer",
+  "Mauser": "Mauser C96",
+  "Boomhilda": "Mauser C96",
+  "C96": "Mauser C96",
+  "MG 08": "MG08",
+  "Magna Collider": "MG08",
+  "Air Staff": "Staff of Wind",
+  "Staff of Air": "Staff of Wind",
+  "Wind Staff": "Staff of Wind",
+  "Ice Staff": "Staff of Ice",
+  "Water Staff": "Staff of Ice",
+  "Staff of Water": "Staff of Ice",
+  "Fire Staff": "Staff of Fire",
+  "Lightning Staff": "Staff of Lightning",
+  "Lighting staff": "Staff of Lightning"
  }
 }

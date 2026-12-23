@@ -49,7 +49,7 @@ export default {
   STS_RELICS: cats(STS, ["Relics (StS1)", "Relics (StS2)"], { drop: JUNK }),
   STS_CARDS: cats(STS, ["Cards (StS1)", "Cards (StS2)"], { drop: JUNK }),
   BG3_COMPANIONS: nick(cats(BG3, ["Companions"], { drop: JUNK })),
-  HUMANKIND_CULTURES: cats(HK, ["Cultures"], { drop: JUNK }),
+  HUMANKIND_CULTURES: cats(HK, ["Cultures"], { drop: new RegExp(`${JUNK.source}|^(Culture|Legacy Trait|Independent People)$`, JUNK.flags) }),
   HD2_STRATAGEMS: cats(HD, ["Stratagems"], { drop: /^(Stratagems|Equipment Traits)$|^April Fools/, fix: uncode }), // codes have slashes: no JUNK
   BRAWLHALLA_LEGENDS: nick(cats(BH, ["Legends"], { drop: JUNK })),
 };

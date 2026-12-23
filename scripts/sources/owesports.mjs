@@ -141,9 +141,16 @@ export default {
     const e = rows.filter((r) => r.League !== "Riot Games").map((r) => ({ name: r.League, aliases: [r["League Short"]], score: count.get(r.League) ?? 0 }));
     const have = new Set(e.map((x) => key(x.name)));
     // Some small events are filed under their organiser ("AMD", "ASUS"): keep only names that say they're a competition.
-    const EVENT = /league|liga|ligue|cup|copa|coupe|championship|campeonato|series|masters|circuit|tour|games|invitational|challenge|nations|cl[ae]sh|arena|open|qualifier|festival|playoffs|rivals|queue|changers|conference|showdown|trophy|brawl|gamergy|\b(esl|mlg|ogn|lan|lol)\b/i;
+    const EVENT = /league|liga|ligue|cup|copa|coupe|championship|campeonato|series|masters|circuit|tour|games|invitational|challenge|nations|cl[ae]sh|arena|open|qualifier|festival|playoffs|rivals|queue|changers|conference|showdown|trophy|brawl|gamergy|champions|red bull|all-?stars?|go4|lega |legends|divisi|trials|proving|scouting|factions|crown|gamers assembly|regional|showmatch|summit|gauntlet|\b(esl|mlg|ogn|lan|lol)\b/i;
     for (const [raw] of count) { const n = raw.replace(/^=+/, "").trim(); if (EVENT.test(n) && !have.has(key(n)) && have.add(key(n))) e.push({ name: n, aliases: [] }); }
-    return { source: `Leaguepedia Cargo: all ${rows.length} rows of Leagues (with their initials) + every other Tournaments.League named like a competition`, ...plain(e) };
+    // Split names people use on their own, filed under a bigger league: LCK Cup, LEC Versus, LCS Lock-In, IEM Katowice.
+    const add = (n, aliases = []) => { if (!have.has(key(n)) && have.add(key(n))) e.push({ name: n, aliases }); };
+    for (const { Name } of await cargo({ tables: "Tournaments", fields: "Name", where: 'League IN ("Intel Extreme Masters","LoL Champions Korea","LoL EMEA Championship","League of Legends Championship Series")' })) {
+      const city = Name.match(/^IEM (?:Season )?\d+ (?!.*Qualifier)(.+?)(?: Amateur)?$/)?.[1], part = Name.match(/^(LCK|LEC|LCS) (?:\d{4} )?(Cup|Versus|Lock[- ]In|Mid-Season Showdown|Championship)\b/);
+      if (city) add(`IEM ${city}`, [`Intel Extreme Masters ${city}`]);
+      if (part) add(`${part[1]} ${part[2].replace("Lock In", "Lock-In")}`);
+    }
+    return { source: `Leaguepedia Cargo: all ${rows.length} rows of Leagues (with their initials) + every other Tournaments.League named like a competition + named parts of the LCK, LEC, LCS and IEM (LCK Cup, IEM Katowice)`, ...plain(e) };
   },
   LOL_LCS_TEAMS: () => leagueTeams("LCS (NA LCS, LCS and LTA North)", ["North America League Championship Series", "League of Legends Championship Series", "League of Legends Championship of The Americas North"]),
   LOL_LEC_TEAMS: () => leagueTeams("LEC and EU LCS", ["Europe League Championship Series", "LoL EMEA Championship"]),
@@ -189,7 +196,7 @@ export default {
     const cat = (await category("StarCraft II maps", SC)).map((m) => m.name);
     const names = [...new Map([...pool, ...cat].map((n) => [key(n), n.replace(/^'+|'+$/g, "").trim()])).values()].filter((n) => n && !missions.has(key(n)) && !/^(List|File|Category|Ladder|Map)\b/i.test(n));
     const red = await redirectsInto("StarCraft II maps", SC);
-    const e = names.map((name) => ({ name, aliases: [name.replace(/\s+(LE|SE|TE|CE)$/, ""), ...red.filter(([, to]) => key(noParen(to)) === key(name)).map(([a]) => noParen(a))] }));
+    const e = names.map((name) => ({ name, aliases: [name.replace(/\s+(LE|SE|TE|CE)$/, ""), `${name.replace(/\s+(LE|SE|TE|CE)$/, "")} LE`, ...red.filter(([, to]) => key(noParen(to)) === key(name)).map(([a]) => noParen(a))] }));
     return { source: `StarCraft Wiki: map pools of every ladder season (${new Set(pool.map(key)).size}) + Category:StarCraft II maps (${cat.length})`, ...plain(e) };
   },
   async TFT_TRAITS() {

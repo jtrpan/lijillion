@@ -5,7 +5,8 @@ import { category, noParen, wikiRedirects } from "../lib.mjs";
 const H = "https://callofduty.fandom.com";
 const BO = { 1: "Call of Duty: Black Ops", 2: "Call of Duty: Black Ops II", 3: "Call of Duty: Black Ops III", 4: "Call of Duty: Black Ops 4", cw: "Call of Duty: Black Ops Cold War", 6: "Call of Duty: Black Ops 6", 7: "Call of Duty: Black Ops 7" };
 // "M1911/Black Ops" → "M1911", "Thompson (weapon)" → "Thompson", "Nuketown (map)" → "Nuketown", '"Five"' → "Five"
-const clean = (t) => noParen(t.replace(/\/.*$/, "")).replace(/^"(.*)"$/, "$1").trim();
+// but "Elemental Staffs/Staff of Fire" is the staff itself.
+const clean = (t) => noParen(t.replace(/^Elemental Staffs\//, "").replace(/\/.*$/, "")).replace(/^"(.*)"$/, "$1").trim();
 
 const cats = (label, names, { drop, fragments } = {}) => async () => {
   const out = new Set(), titles = [];
@@ -22,7 +23,7 @@ const allBO = (what) => Object.values(BO).map((g) => `${g} Zombies ${what}`);
 export default {
   // "multiplayer, campaign or Zombies": the Zombies Wonder Weapons that are guns too (not the QED, a grenade).
   BO1_GUNS: cats("Every Black Ops 1 gun", [...GUNS.map((g) => `${BO[1]} ${g}`), `${BO[1]} Zombies Wonder Weapons`], { drop: /^Quantum Entanglement/ }),
-  BO2_GUNS: cats("Every Black Ops 2 gun", [...GUNS.map((g) => `${BO[2]} ${g}`), `${BO[2]} Zombies Wonder Weapons`], { drop: /^(Galvaknuckles|One Inch Punch|Golden Spork|G-Strike|Time Bomb|Elemental Staffs)$/ }),
+  BO2_GUNS: cats("Every Black Ops 2 gun", [...GUNS.map((g) => `${BO[2]} ${g}`), `${BO[2]} Zombies Wonder Weapons`, `${BO[2]} Zombies Weapons`], { drop: /^(Galvaknuckles|One Inch Punch|Golden Spork|G-Strike|Time Bomb|Elemental Staffs)$/ }),
   BO1_PERKS: cats("Every Black Ops 1 multiplayer perk", ["Tier 1 Perks", "Tier 2 Perks", "Tier 3 Perks"].map((t) => `${BO[1]} ${t}`)),
   BO1_KILLSTREAKS: cats("Every Black Ops 1 killstreak", [`${BO[1]} Killstreaks`]),
   BO2_SCORESTREAKS: cats("Every Black Ops 2 scorestreak", [`${BO[2]} Scorestreaks`], { drop: /^Scorestreak$/ }),
