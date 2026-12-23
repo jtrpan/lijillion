@@ -1,8 +1,8 @@
 {
  "name": "DESTINY_VENDORS",
  "source": "Destinypedia: Category:Vendors + the lists on the Vendor page (+ redirects as aliases) + Bungie.net Destiny 2 manifest (vendors that are characters)",
- "retrieved": "2026-12-22",
- "method": "91 vendors. Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "retrieved": "2026-12-23",
+ "method": "97 vendors. Unranked: the prompt hand-tiers the head. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Vendor",
   "https://www.destinypedia.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AVendors&cmlimit=500&cmnamespace=0",
@@ -109,7 +109,13 @@
    "Aunor Mahal",
    "Zephyrus, Autonomous Mind",
    "Lodi",
-   "Enforcer Rao"
+   "Enforcer Rao",
+   "Cache of the Crypt",
+   "Cache of Kabr",
+   "Dreadnaught's Riches",
+   "Throne World's Riches",
+   "Inevitability",
+   "Simulant Ansible"
   ]
  },
  "aliases": {
@@ -217,6 +223,9 @@
   "Mahal": "Aunor Mahal",
   "Enforcer": "Enforcer Rao",
   "Rao": "Enforcer Rao",
+  "Dreadnaught's": "Dreadnaught's Riches",
+  "Simulant": "Simulant Ansible",
+  "Ansible": "Simulant Ansible",
   "Ada": "Ada-1",
   "Banshee": "Banshee-44",
   "Benedict": "Benedict 99-40",

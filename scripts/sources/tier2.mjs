@@ -302,7 +302,8 @@ export default {
   },
   async DESTINY_VENDORS() {
     const bare = (n) => key(n.replace(/^the /i, ""));
-    const page = [...(await wikitext("Vendor", DP)).matchAll(/^\*+'*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/gm)].map((m) => ({ title: m[1], name: noParen(m[2] ?? m[1]) }));
+    const vendor = await wikitext("Vendor", DP);
+    const page = [...vendor.matchAll(/^\*+'*\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/gm)].map((m) => ({ title: m[1], name: noParen(m[2] ?? m[1]) }));
     const cat = (await category("Vendors", DP)).map((p) => p.title).filter((n) => !/^(Vendor|Xûr\/.*)$/.test(n));
     // Every name once, under the wiki's own page title: "Speaker" and "The Speaker", "The Crow" and Uldren are one page.
     const target = async (titles) => {
@@ -316,6 +317,8 @@ export default {
     const titles = [...new Set([...cat, ...page.map((p) => to.get(p.title)), ...game])];
     const seen = new Map(), al = [];
     for (const t of titles) { const n = noParen(t); if (!seen.has(bare(n))) seen.set(bare(n), n); }
+    // The raid caches ("Cache of the Crypt") have no page of their own: bold, not linked.
+    for (const [, n] of vendor.matchAll(/^\*+'''([^[\]]+?)'''/gm)) if (!seen.has(bare(n))) seen.set(bare(n), n);
     const list = [...seen.values()];
     for (const p of page) al.push([p.name, seen.get(bare(noParen(to.get(p.title))))]);
     for (const [from, t] of Object.entries(await wikiRedirects(titles, DP))) al.push([from, seen.get(bare(t))]);
