@@ -29714,7 +29714,11 @@
       "Tortoise",
       "M103",
       "M22 Locust",
-      "MBT-70"
+      "MBT-70",
+      "Skeleton tank",
+      "Fiat M13",
+      "Light Tank Mk III",
+      "Steam Wheel Tank"
     ],
     "reject": [
       "Reinhardt",
@@ -29723,7 +29727,10 @@
       "Spitfire",
       "Siege Tank",
       "Orisa",
-      "Jeep"
+      "Jeep",
+      "suspension",
+      "army",
+      "Tanks Break Through!"
     ]
   },
   "ww2-plane": {

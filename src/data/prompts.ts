@@ -36456,6 +36456,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Real tank models of any country and era, prototypes and planned ones included. Armoured cars, troop carriers and self-propelled guns don't count unless the sources file them as tanks.",
     sources: ["Military Wiki: Tanks by country, retrieved 2026-12-23 (list)","DBpedia: Tanks by country, retrieved 2026-12-23","Military Wiki: Bob Semple tank, retrieved 2026-12-23 (fun fact)"],
     alsoValid: "TANKS",
+    listAliases: {"Fiat M11": "M11/39 tank", "Fiat M13": "M13/40 tank", "Fiat M14": "M14/41 tank", "Fiat M15": "M15/42 tank", "Fiat L6": "L6/40 tank", "Ansaldo L3": "L3/35", "Steam Wheel Tank": "Three-wheeled steam tank", "Oriol": "Black Eagle", "Oryol": "Black Eagle", "Type 95 Ha Go": "Type 95 Ha-Go light tank", "Tank TH 301": "Tanque Argentino Mediano"},
     answers: [
       { text: "Tiger I", aliases: ["Tiger", "Tiger tank"], tier: "plankton", points: 10 },
       { text: "M4 Sherman", aliases: ["Sherman"], tier: "plankton", points: 10 },
@@ -36509,6 +36510,7 @@ export const PROMPTS: Prompt[] = [
         note: "That just means tank. Which one?" },
       { text: "Siege Tank", tier: "miss", points: 0,
         note: "That's StarCraft." },
+      { text: "Vickers Light Tank", aliases: ["Light Tank Mk I", "Light Tank Mk II", "Light Tank Mk III", "Light Tank Mk IV", "Light Tank Mk V", "Light Tank Mark II", "Light Tank Mark III", "Vickers Commercial Light Tank"], tier: "deep-cut", points: 85 },
     ],
   },
 

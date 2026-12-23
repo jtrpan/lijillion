@@ -8,7 +8,7 @@ from **DBpedia** (English Wikipedia's categories, redirects and language counts 
 |---|---|---|
 | military-rank | MILITARY_RANKS (192) | Military Wiki: rank tables and categories (Canada, US, UK). ONE site only |
 | castle-part | CASTLE_PARTS (197) | Castles on the Web glossary, DBpedia and Military Wiki categories, two castle layout pages |
-| tank-model | TANKS (539) | DBpedia + Military Wiki category trees |
+| tank-model | TANKS (504) | DBpedia + Military Wiki category trees |
 | ww2-plane | WW2_PLANES (1,169) | Military Wiki list + DBpedia + Allied reporting names |
 | fighter-jet | JET_FIGHTERS (275) | DBpedia. ONE source only |
 | battleship-name | BATTLESHIPS (289) | DBpedia + Military Wiki; 8 more by hand, each with a page on the Military Wiki (Potemkin, the Kongō class...) |
@@ -29,10 +29,9 @@ The lane's agent was cut off by a usage limit; the lead finished it. Check: 680 
 - **Memes**: no complete public list that can be read (Know Your Meme blocks bots). **Prophets**: not built.
 
 ## Doubts
-- TANKS was built before the last filters went into `interests.mjs` (DBpedia then answered 502) and still needs
-  `node scripts/build-data.mjs --write TANKS`. A few oddities only show in the recap's full list ("Steam tank").
-- WW2_GUNS, JET_FIGHTERS and GOLDEN_AGE_SCHOLARS were rebuilt later on 2026-12-23. Every old name and alias was replayed: grenades, a
+- TANKS, WW2_GUNS, JET_FIGHTERS and GOLDEN_AGE_SCHOLARS were rebuilt later on 2026-12-23. Every old name and alias was replayed: grenades, a
   mortar and junk ("sword", "Forces", "AN") now miss; F-117, Tornado and F-111 were gained; real names the source's aliases lost (Colt New
   Service Revolver, Mosin-Nagant M91, Beretta 38...) are hand `listAliases`. "Lancer" alone stays a miss on jets (the B-1 is a bomber).
+  Tanks lost parts, factories and a person; the Skeleton tank, Light Tanks Mk I-V and the Fiat names were put back.
 - Tiers: number of Wikipedia languages, heads by hand.
 - golden-age-scholar misses Yaqut al-Hamawi and Mariam al-Asturlabi: probably real, but no source answered to confirm them.
