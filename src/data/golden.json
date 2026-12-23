@@ -850,7 +850,12 @@
       "CoreJJ",
       "WildTurtle",
       "Lemon",
-      "Bunny"
+      "Bunny",
+      "Jojo",
+      "Liquorice",
+      "Perks",
+      "An Le",
+      "Hai Lam"
     ],
     "reject": [
       "Reapered",
@@ -1466,7 +1471,32 @@
       "Conficer",
       "petya",
       "Twitter bitcoin hack",
-      "Rockstar GTA 6 leak"
+      "Rockstar GTA 6 leak",
+      "Salt Typhoon",
+      "JBS",
+      "DAO hack",
+      "TJX",
+      "Dyn",
+      "Jeep hack",
+      "Nimda",
+      "Blaster",
+      "Flame",
+      "Chernobyl virus",
+      "Neopets",
+      "Internet Archive",
+      "M&S",
+      "Nova Scotia Power",
+      "KRACK",
+      "shell shock",
+      "Print Nightmare",
+      "blue keep",
+      "Anna Kornikova virus",
+      "MGM casino hack",
+      "Moonlight Maze",
+      "Neopet",
+      "Vault7",
+      "SHEIN",
+      "under armor"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -1482,7 +1512,8 @@
       "Hacker",
       "James",
       "table",
-      "qzxvkj"
+      "qzxvkj",
+      "Watergate"
     ]
   },
   "fantasy-baseball-team": {
@@ -2945,7 +2976,17 @@
       "Speckless",
       "Rudolph the Red Nosed Reindeer",
       "Clarice",
-      "Fireball"
+      "Fireball",
+      "Leroy",
+      "Chet",
+      "Frost",
+      "Lightning",
+      "Mitzi",
+      "Oona",
+      "Old Jingle",
+      "Olive",
+      "Goldie",
+      "Fred"
     ],
     "reject": [
       "Sven",
@@ -2955,7 +2996,6 @@
       "Grinch",
       "Frosty",
       "Thunder",
-      "Lightning",
       "Elf",
       "Reindeer",
       "Moose",
@@ -3875,7 +3915,21 @@
       "miss marvel",
       "doc oc",
       "cloak and dagger",
-      "moon girl"
+      "moon girl",
+      "Kate Bishop",
+      "Coulson",
+      "Phil Colson",
+      "Zemo",
+      "White Vision",
+      "Sam Alexander",
+      "Rhodey",
+      "Kid Loki",
+      "Baby Groot",
+      "Wenwu",
+      "Sylvie",
+      "Alligator Loki",
+      "Kate Bishp",
+      "Dugan"
     ],
     "reject": [
       "Batman",
@@ -6730,7 +6784,13 @@
     "accept": [
       "Pearson",
       "Clark",
-      "Dief"
+      "Dief",
+      "Laurier",
+      "Borden",
+      "King",
+      "WLMK",
+      "Steven Harper",
+      "Marc Carney"
     ],
     "reject": [
       "Pierre Poilievre",
@@ -7325,7 +7385,8 @@
       "chuck howley",
       "desmond howard",
       "kenneth walker",
-      "von miller"
+      "von miller",
+      "Lynn Swan"
     ],
     "reject": [
       "Travis Kelce",
@@ -10723,7 +10784,19 @@
       "Sapping Sting",
       "Encode Thoughts",
       "Resistance",
-      "Belch"
+      "Belch",
+      "Daze",
+      "Detect Magic",
+      "Read Magic",
+      "Virtue",
+      "Create Water",
+      "Cure Minor Wounds",
+      "Touch of Fatigue",
+      "Know Direction",
+      "Inflict Minor Wounds",
+      "Caltrops",
+      "Purify Food and Drink",
+      "Detect poison"
     ],
     "reject": [
       "Fireball",
@@ -10732,7 +10805,8 @@
       "Counterspell",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Shield"
     ]
   },
   "dnd-fire-spell": {
@@ -14008,7 +14082,19 @@
       "Fimbulwinter",
       "Actualizer",
       "Whispering Circlet",
-      "Luden's Companion"
+      "Luden's Companion",
+      "Dorans Ring",
+      "Essence Reaver",
+      "Moonstone",
+      "Redemption",
+      "Faerie Charm",
+      "Shurelya's",
+      "Mandate",
+      "Ardent Censer",
+      "Bloodsong",
+      "Ludens Tempest",
+      "Seraph",
+      "Forbidden Idol"
     ],
     "reject": [
       "Infinity Edge",
@@ -14016,7 +14102,10 @@
       "Thornmail",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Zhonya's Hourglass",
+      "Lich Bane",
+      "Sheen"
     ]
   },
   "lol-health-item": {
@@ -15645,7 +15734,8 @@
       "ACD",
       "Feedback fence",
       "Hazardous",
-      "Eternal"
+      "Eternal",
+      "Peregrines"
     ],
     "reject": [
       "Celestial Nighthawk",
@@ -19582,7 +19672,11 @@
       "Great Wall",
       "CN Tower",
       "Prora",
-      "Moorehead Circle"
+      "Moorehead Circle",
+      "Mausoleum",
+      "LHC",
+      "Pyramid",
+      "Suez"
     ],
     "reject": [
       "Burj Khalifa",
@@ -20086,13 +20180,33 @@
       "M80",
       "SK Telecom",
       "DK",
-      "OverActive Media"
+      "OverActive Media",
+      "Schalke",
+      "LA Thieves",
+      "Boston Breach",
+      "Dallas Empire",
+      "Huntsmen",
+      "Dig",
+      "TNC",
+      "Soniqs",
+      "Panda",
+      "Kinguin",
+      "NYXL",
+      "LA Valiant",
+      "Rise Nation",
+      "Mortality",
+      "9z",
+      "Chiefs",
+      "iBuyPower",
+      "Team Aster",
+      "Flipsid3"
     ],
     "reject": [
       "McDonald's",
       "James",
       "table",
-      "qzvxk"
+      "qzvxk",
+      "Riot Games"
     ]
   },
   "ottawa-landmark": {
@@ -21289,14 +21403,18 @@
       "vortex web",
       "capacitor",
       "suppressor",
-      "crushing fists"
+      "crushing fists",
+      "Web",
+      "Rusty Barrel",
+      "Rusted Barrel"
     ],
     "reject": [
       "metal skin",
       "unstoppable",
       "healbane",
       "decay",
-      "leech"
+      "leech",
+      "Glass Cannon"
     ]
   },
   "deadlock-old-item": {
@@ -22122,7 +22240,8 @@
       "Alfira",
       "Astarion",
       "Raphael",
-      "Scratch"
+      "Scratch",
+      "Halsin"
     ]
   },
   "bg3-subclass": {
@@ -22225,7 +22344,10 @@
       "Talon-8 Shield",
       "Heartbeat",
       "Iana hologram",
-      "Talon 8"
+      "Talon 8",
+      "Radar",
+      "Alibi Clones",
+      "Poison Mines"
     ],
     "reject": [
       "C4",
@@ -22555,7 +22677,9 @@
       "Traps",
       "Tail",
       "Void walk",
-      "Castle shield"
+      "Castle shield",
+      "Valk Rockets",
+      "Gibraltar Bubble"
     ],
     "reject": [
       "launch pad",
@@ -23087,7 +23211,9 @@
       "Saboteurs",
       "Silver-Tongue",
       "Coffin Makers",
-      "Corvid Planners"
+      "Corvid Planners",
+      "Favor of Mice",
+      "Favour of Foxes"
     ],
     "reject": [
       "Marquise de Cat",
@@ -26832,7 +26958,9 @@
       "urakali",
       "hewlett packard",
       "oracel",
-      "mastercad"
+      "mastercad",
+      "Stake.com",
+      "Aramco Cognizant"
     ],
     "reject": [
       "red bull",
@@ -27438,12 +27566,18 @@
       "backup plan",
       "sheriff you want to",
       "beer can",
-      "Can I Get an Outlaw"
+      "Can I Get an Outlaw",
+      "Guy for that",
+      "Missin you like this",
+      "Seminole Wind",
+      "Tennessee Whiskey",
+      "How I learned to pray"
     ],
     "reject": [
       "Whiskey Glasses",
       "Last Night",
-      "Jolene"
+      "Jolene",
+      "Chicken Fried"
     ]
   },
   "shania-twain-song": {
@@ -29745,7 +29879,9 @@
   },
   "t1-player": {
     "accept": [
-      "Pooh"
+      "Pooh",
+      "Rekless",
+      "Moon Hyeon-joon"
     ],
     "reject": [
       "Caps"
