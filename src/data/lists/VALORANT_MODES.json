@@ -1,0 +1,52 @@
+{
+ "name": "VALORANT_MODES",
+ "source": "valorant.fandom.com: Category:Game Modes + https://valorant-api.com/v1/gamemodes",
+ "retrieved": "2026-12-23",
+ "method": "Every mode either source lists, limited-time ones included. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://valorant.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AGame+Modes&cmlimit=500&cmnamespace=0",
+  "https://valorant-api.com/v1/gamemodes"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Competitive",
+   "Premier",
+   "Ascension",
+   "Unrated",
+   "All Random One Site",
+   "All Random One Site: Replication",
+   "Gauntlet: Glitched",
+   "Deathmatch",
+   "Knockout",
+   "Bot Match",
+   "Retake",
+   "Escalation",
+   "Team Deathmatch",
+   "Replication",
+   "Spike Rush",
+   "The Range",
+   "Skirmish",
+   "Skirmish: Ascension",
+   "Snowball Fight",
+   "Swiftplay"
+  ]
+ },
+ "aliases": {
+  "TDM": "Team Deathmatch",
+  "DM": "Deathmatch",
+  "Comp": "Competitive",
+  "Ranked": "Competitive",
+  "Standard": "Unrated",
+  "Normal": "Unrated",
+  "Casual": "Unrated",
+  "Snowball": "Snowball Fight",
+  "Spike": "Spike Rush",
+  "AROS": "All Random One Site",
+  "Bots": "Bot Match",
+  "Gun Game": "Escalation",
+  "Gauntlet": "Gauntlet: Glitched",
+  "Free For All": "Deathmatch",
+  "2v2": "Skirmish"
+ }
+}
