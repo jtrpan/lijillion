@@ -148,7 +148,7 @@ export default {
   // Heals, regen or lifesteal for you or an ally, out-of-combat regen included. "Incoming healing" cuts and thresholds are negative or not heals.
   DEADLOCK_HEAL_ITEMS: itemsWhere(has(/Lifesteal|Lifestrike|HealthRegen|HealPer|HealFrom|HealOn|HealAmp(Cast|Regen)Percent|HealLife|HealingPer|ParrySuccessHeal|^Regeneration$|HealthSteal|HealAmount|HealPercent|MinHeal$|^LifestealHeal/i, /NonHero/i), "that heal, regenerate or give lifesteal"),
   DEADLOCK_SPEED_ITEMS: itemsWhere(has(/^(Active)?Bonus(Move|Sprint)Speed$|FervorMovespeed|InvisMoveSpeedMod|FlyMoveSpeed|BuffMoveSpeedBonus|FloatMoveSpeed/), "that give move speed or sprint speed"),
-  DEADLOCK_CONTROL_ITEMS: itemsWhere((i) => i.name !== "Enduring Speed" && (has(/Slow|Stun|Silence|Freeze|Tether/i, /Resist|MoveWhile/i)(i) || says(/(Silences?|Disarms?|Curses?) (an |them|enem)|targets? to Silence|Disarm\b(?!\.? Cannot)/i, i)) && !["Unstoppable", "Fleetfoot", "Cloak of Opportunity", "Reactive Barrier", "Dispel Magic"].includes(i.name), "that slow, stun, silence or disarm enemies"),
+  DEADLOCK_CONTROL_ITEMS: itemsWhere((i) => i.name !== "Enduring Speed" && (has(/Slow|Stun|Silence|Freeze|Tether/i, /Resist|MoveWhile/i)(i) || says(/(Silences?|Disarms?|Curses?) (an |them|enem)|targets? to Silence|Disarm\b(?!\.? Cannot)/i, i)) && !["Unstoppable", "Fleetfoot", "Cloak of Opportunity", "Reactive Barrier", "Dispel Magic", "Glass Cannon"].includes(i.name), "that slow, stun, silence or disarm enemies"),
   async DEADLOCK_OLD_ITEM_NAMES() {
     const now = new Set((await items()).filter((i) => i.type === "upgrade" && i.shopable).map((i) => key(i.name))), seen = new Set(), last = new Map();
     for (const s of await history()) for (const i of s.items) {

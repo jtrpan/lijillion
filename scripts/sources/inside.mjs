@@ -161,7 +161,11 @@ export default {
   MINECRAFT_NETHER_MOBS: cats(MC, ["Nether mobs"]),
   MINECRAFT_ENCHANTMENTS: cats(MC, ["Enchantments"], { drop: /^(Enchant|Potatofication)/ }),
   MINECRAFT_FOOD: cats(MC, ["Food"], { drop: /^(Food|3D|Cheese|Pizza|Hash Browns|Hot potato|Potato Fruit|Poisonous Potato .+|.*Golden Poisonous Potato)$/ }),
-  DND_CANTRIPS: spells("level 0", (s) => s.level === 0, "Cantrips"),
+  // Third edition's 0-level spells are cantrips too, filed by class on the wiki (Create or Destroy Water is a level 1 spell since 5e).
+  DND_CANTRIPS: async () => {
+    const r = await spells("level 0", (s) => s.level === 0, "Cantrips", ...["wizard", "sorcerer", "bard", "cleric", "druid"].map((c) => `0th-level ${c} spells (3e)`))();
+    return { ...r, tiers: flat("deep-cut", r.tiers["deep-cut"].filter((n) => !/^Create or destroy water$/i.test(n))) };
+  },
   // + the Inner/Outer Planes categories (Frostfell, the Para-Elemental Plane of Ice, wasn't under Planes of existence),
   // and "Plane of Ice" for each para-elemental plane the wiki names that way.
   DND_PLANES: async () => {

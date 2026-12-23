@@ -46,12 +46,12 @@ const species = (what, keep) => async () => {
 const ITEM_NICKS = { Zhonyas: "Zhonya's Hourglass", Zhonya: "Zhonya's Hourglass", Codex: "Fiendish Codex", Warhammer: "Caulfield's Warhammer", Navori: "Navori Flickerblade", FoN: "Force of Nature", Kaenic: "Kaenic Rookern", Rookern: "Kaenic Rookern",
   Locket: "Locket of the Iron Solari", Mikaels: "Mikael's Blessing", Zekes: "Zeke's Convergence", Maw: "Maw of Malmortius", Steraks: "Sterak's Gage", Triforce: "Trinity Force", Shojin: "Spear of Shojin", Bloodmail: "Overlord's Bloodmail",
   Alternator: "Hextech Alternator", Protobelt: "Hextech Rocketbelt", Catalyst: "Catalyst of Aeons", Stoneplate: "Gargoyle Stoneplate", Youmuus: "Youmuu's Ghostblade", Serpents: "Serpent's Fang", Cyclosword: "Voltaic Cyclosword", Hexplate: "Experimental Hexplate" };
-/** Summoner's Rift shop items whose stat block has the stat (Riot's tags miss some and add joke items). */
-const stat = (label, re) => async () => {
+/** Summoner's Rift shop items whose stat block has the stat (Riot's tags miss some and add joke items), or whose text matches `text`. */
+const stat = (label, re, text = /$^/) => async () => {
   const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
   const all = Object.values((await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/item.json`)).data);
   return list(`Riot Data Dragon v${v}: Summoner's Rift shop items with ${label} in their stats`,
-    all.filter((i) => i.maps?.["11"] && i.gold?.purchasable && re.test((i.description.match(/<stats>([\s\S]*?)<\/stats>/)?.[1] ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "))).map((i) => i.name), ITEM_NICKS);
+    all.filter((i) => i.maps?.["11"] && i.gold?.purchasable && (text.test(i.description.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")) || re.test((i.description.match(/<stats>([\s\S]*?)<\/stats>/)?.[1] ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")))).map((i) => i.name), ITEM_NICKS);
 };
 
 // Valorant agents by role, from the game files.
@@ -218,7 +218,7 @@ export default {
   LEAGUE_AD_ITEMS: stat("attack damage", /\d Attack Damage/),
   LEAGUE_ARMOR_ITEMS: stat("armor", /\d Armor(?! Pen)/),
   LEAGUE_MR_ITEMS: stat("magic resist", /\d Magic Resist/),
-  LEAGUE_MANA_ITEMS: stat("mana", /\d Mana/),
+  LEAGUE_MANA_ITEMS: stat("mana or mana regen", /\d Mana|Mana Regen/, /Restores? \d+ Mana|grants Mana/),
   LEAGUE_HEALTH_ITEMS: stat("health", /\d Health/),
   LEAGUE_ATTACK_SPEED_ITEMS: stat("attack speed", /% Attack Speed/),
   LEAGUE_HASTE_ITEMS: stat("ability haste", /\d Ability Haste/),
