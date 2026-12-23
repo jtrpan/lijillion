@@ -27,7 +27,8 @@
       "Armagedon",
       "Supernove",
       "Salty",
-      "Licorish"
+      "Licorish",
+      "lifes 2 short"
     ],
     "reject": [
       "Psycho",
@@ -1195,7 +1196,8 @@
       "Wiz",
       "Sorc",
       "Lock",
-      "Rouge"
+      "Rouge",
+      "shadow monk"
     ],
     "reject": [
       "Fire",
@@ -3200,7 +3202,8 @@
       "Sword of the Divine",
       "Bloodthister",
       "Infinty Edge",
-      "Divine"
+      "Divine",
+      "edge of the night"
     ],
     "reject": [
       "Rabadon's Deathcap",
@@ -6591,7 +6594,9 @@
   "f1-circuit": {
     "accept": [
       "Budapest",
-      "Madrid"
+      "Madrid",
+      "austria",
+      "turkey"
     ],
     "reject": []
   },
@@ -7612,7 +7617,8 @@
       "Eternal",
       "Atlanta",
       "Washington",
-      "Vegas"
+      "Vegas",
+      "ny excelsior"
     ],
     "reject": [
       "Toronto Ultra",
@@ -15571,7 +15577,8 @@
       "Juju",
       "Revision",
       "Collective",
-      "No Time"
+      "No Time",
+      "no time 2 explain"
     ],
     "reject": [
       "Ace of Spades",
@@ -18085,7 +18092,9 @@
       "Elemental Bane",
       "Ball lightning",
       "Summon Draconic Spirit",
-      "Witch Bolt"
+      "Witch Bolt",
+      "sorcerous burst",
+      "conjure minor elementals"
     ],
     "reject": [
       "Beholder",
@@ -20041,7 +20050,16 @@
       "Clone",
       "Tracer Blink",
       "Roll",
-      "Soldier Ult"
+      "Soldier Ult",
+      "tank mode",
+      "tracer ult",
+      "genji ult",
+      "mccree ult",
+      "junkrat tire",
+      "mei ult",
+      "reaper ult",
+      "pharah ult",
+      "hanzo ult"
     ],
     "reject": [
       "emp",
@@ -20323,7 +20341,11 @@
       "hudson",
       "doctrine",
       "hanzo",
-      "reaper"
+      "reaper",
+      "siebren",
+      "akande",
+      "mako",
+      "captain amari"
     ],
     "reject": [
       "cassidy",
@@ -20574,7 +20596,12 @@
       "hal-fred",
       "subjugator",
       "push bot",
-      "Max"
+      "Max",
+      "siege automaton",
+      "null sector trooper",
+      "OR14-NS",
+      "B73-NS",
+      "practice bot"
     ],
     "reject": [
       "genji",
@@ -21526,7 +21553,11 @@
       "Scavantula",
       "dung beetle",
       "Emperor Hopper",
-      "flash fly"
+      "flash fly",
+      "butterfly",
+      "parexus",
+      "bunny",
+      "gecko"
     ],
     "reject": [
       "Aptonoth",
@@ -22207,7 +22238,10 @@
       "BotH",
       "Hunt",
       "Hound ult",
-      "Alter ult"
+      "Alter ult",
+      "octane jump pad",
+      "wraith ult",
+      "rampart ult"
     ],
     "reject": [
       "grapple",
@@ -22557,7 +22591,10 @@
       "Rufus",
       "Acasia's",
       "Midha's",
-      "Koraxis"
+      "Koraxis",
+      "fatebringer timelost",
+      "zaouli",
+      "smite"
     ],
     "reject": [
       "gjallarhorn",
@@ -23862,7 +23899,8 @@
       "Funky",
       "Wuhu",
       "Lunar",
-      "big doughnut"
+      "big doughnut",
+      "wuhu island"
     ],
     "reject": [
       "rainbow road",
@@ -24588,7 +24626,9 @@
       "Whales",
       "Giga",
       "Marines",
-      "Kaos"
+      "Kaos",
+      "Damwon Kia",
+      "KOI"
     ],
     "reject": [
       "OpTic Gaming",
@@ -25821,7 +25861,11 @@
       "ickx",
       "brabham",
       "hulme",
-      "revson"
+      "revson",
+      "denis hulme",
+      "kimi",
+      "jackie stuart",
+      "mika hakinnen"
     ],
     "reject": [
       "leclerc",
@@ -29237,12 +29281,23 @@
   "frosty-flavour": {
     "accept": [
       "Girl Scout Thin Mints",
-      "Krabby patty"
+      "Krabby patty",
+      "cookies and cream",
+      "classic chocolate",
+      "choc",
+      "white chocolate",
+      "coffee",
+      "strawberry pop tarts",
+      "pumpkin spice frosty",
+      "cookie dough",
+      "snickerdoodle"
     ],
     "reject": [
       "Bubblegum",
       "Pistachio",
-      "Durian"
+      "Durian",
+      "Mango",
+      "Parfait"
     ]
   },
   "tv-show": {
