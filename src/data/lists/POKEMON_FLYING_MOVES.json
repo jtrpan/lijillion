@@ -1,12 +1,11 @@
 {
  "name": "POKEMON_FLYING_MOVES",
  "source": "PokéAPI database (moves.csv, pokemon_moves.csv): 30 flying-type moves; familiarity = Pokémon that learn it ÷ generation",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-23",
  "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 18%, Snipe to 45%, Bar Down after. Score at the cuts: 147 / 67 / 27.333333333333332. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_moves.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/moves.csv"
  ],
  "tiers": {

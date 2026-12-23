@@ -1,8 +1,8 @@
 {
  "name": "POKEMON_BUG",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 92 species with a bug-type form (every form counts: regional, Mega, Gigantamax, Primal...); familiarity = Wikidata sitelinks",
- "retrieved": "2026-12-18",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 20.09 / 10.09 / 5.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 92 species with a bug-type form (every form counts: regional, Mega, Gigantamax, Primal...); familiarity = Wikidata sitelinks (their order as saved in POKEMON.json, 2026-12-18)",
+ "retrieved": "2026-12-23",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 1983.09 / 1849.09 / 1533.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
@@ -10,8 +10,7 @@
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_forms.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_form_names.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
  ],
  "tiers": {
   "schooler": [
@@ -116,20 +115,11 @@
   ]
  },
  "aliases": {
-  "Arseus": "Arceus",
-  "Arcus": "Arceus",
-  "Arkeus": "Arceus",
-  "Arcius": "Arceus",
-  "Arkius": "Arceus",
-  "The Original One": "Arceus",
-  "Original One": "Arceus",
-  "Shiruvadi": "Silvally",
-  "Silvadi": "Silvally",
-  "Silvady": "Silvally",
   "Gigantamax Butterfree": "Butterfree",
   "Butterfree Gigantamax": "Butterfree",
   "Gigantamax Form Butterfree": "Butterfree",
   "Butterfree Gigantamax Form": "Butterfree",
+  "Gmax Butterfree": "Butterfree",
   "Mega Beedrill": "Beedrill",
   "Beedrill Mega": "Beedrill",
   "Mega Pinsir": "Pinsir",
@@ -158,6 +148,7 @@
   "Centiskorch Gigantamax": "Centiskorch",
   "Gigantamax Form Centiskorch": "Centiskorch",
   "Centiskorch Gigantamax Form": "Centiskorch",
+  "Gmax Centiskorch": "Centiskorch",
   "Plant Wormadam": "Wormadam",
   "Wormadam Plant": "Wormadam",
   "Plant Cloak Wormadam": "Wormadam",
@@ -174,6 +165,7 @@
   "Orbeetle Gigantamax": "Orbeetle",
   "Gigantamax Form Orbeetle": "Orbeetle",
   "Orbeetle Gigantamax Form": "Orbeetle",
+  "Gmax Orbeetle": "Orbeetle",
   "Plant Burmy": "Burmy",
   "Burmy Plant": "Burmy",
   "Plant Cloak Burmy": "Burmy",
@@ -275,6 +267,16 @@
   "Totem Vikavolt": "Vikavolt",
   "Vikavolt Totem": "Vikavolt",
   "Mega Golisopod": "Golisopod",
-  "Golisopod Mega": "Golisopod"
+  "Golisopod Mega": "Golisopod",
+  "Arseus": "Arceus",
+  "Arcus": "Arceus",
+  "Arkeus": "Arceus",
+  "Arcius": "Arceus",
+  "Arkius": "Arceus",
+  "The Original One": "Arceus",
+  "Original One": "Arceus",
+  "Shiruvadi": "Silvally",
+  "Silvadi": "Silvally",
+  "Silvady": "Silvally"
  }
 }

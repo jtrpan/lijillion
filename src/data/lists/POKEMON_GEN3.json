@@ -1,8 +1,8 @@
 {
  "name": "POKEMON_GEN3",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 135 Generation III species (Hoenn, #252-386); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
- "retrieved": "2026-12-18",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 23.07 / 11.07 / 6.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 135 Generation III species (Hoenn, #252-386); familiarity = Wikidata sitelinks (their order as saved in POKEMON.json, 2026-12-18) (P1685 Pokémon index items)",
+ "retrieved": "2026-12-23",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 1985.07 / 1860.07 / 1620.07. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
@@ -10,8 +10,7 @@
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_forms.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_form_names.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
  ],
  "tiers": {
   "schooler": [
@@ -207,6 +206,8 @@
   "Zigzagoon Galarian": "Zigzagoon",
   "Galarian Form Zigzagoon": "Zigzagoon",
   "Zigzagoon Galarian Form": "Zigzagoon",
+  "Galar Zigzagoon": "Zigzagoon",
+  "Zigzagoon Galar": "Zigzagoon",
   "Mega Sableye": "Sableye",
   "Sableye Mega": "Sableye",
   "Mega Chimecho": "Chimecho",
@@ -247,6 +248,8 @@
   "Linoone Galarian": "Linoone",
   "Galarian Form Linoone": "Linoone",
   "Linoone Galarian Form": "Linoone",
+  "Galar Linoone": "Linoone",
+  "Linoone Galar": "Linoone",
   "Mega Aggron": "Aggron",
   "Aggron Mega": "Aggron"
  }

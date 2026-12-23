@@ -3739,7 +3739,9 @@
     ],
     "reject": [
       "Pikachu",
-      "Charmander"
+      "Charmander",
+      "Galarian Mr. Mime",
+      "Mr. Mime Galarian"
     ]
   },
   "pokemon-steel": {
@@ -3751,7 +3753,9 @@
     ],
     "reject": [
       "Onix",
-      "Pikachu"
+      "Pikachu",
+      "Alolan Meowth",
+      "Meowth Alolan"
     ]
   },
   "pokemon-ice": {
@@ -3759,11 +3763,30 @@
       "Articuno",
       "Lapras",
       "Delibird",
-      "Glaceon"
+      "Glaceon",
+      "cloyster",
+      "galarian darmanitan",
+      "frosmoth",
+      "arctovish",
+      "bergmite",
+      "walrien",
+      "baxcalibur",
+      "regice",
+      "vanilluxe",
+      "alolan sandslash",
+      "chien pao",
+      "iron bundle",
+      "glastrier"
     ],
     "reject": [
       "Squirtle",
-      "Pikachu"
+      "Pikachu",
+      "galarian articuno",
+      "wooper",
+      "ditto",
+      "Articuno Galarian",
+      "Hisuian Sneasel",
+      "Sneasel Hisuian"
     ]
   },
   "pokemon-rock": {
@@ -3775,7 +3798,10 @@
     ],
     "reject": [
       "Steelix",
-      "Pikachu"
+      "Pikachu",
+      "Cursola",
+      "Galarian Corsola",
+      "Corsola Galarian"
     ]
   },
   "pokemon-ground": {
@@ -3788,7 +3814,19 @@
     ],
     "reject": [
       "Wiglett",
-      "Pikachu"
+      "Pikachu",
+      "alolan sandshrew",
+      "Sandshrew Alolan",
+      "Alolan Sandslash",
+      "Sandslash Alolan",
+      "Alolan Geodude",
+      "Geodude Alolan",
+      "Alolan Graveler",
+      "Graveler Alolan",
+      "Alolan Golem",
+      "Golem Alolan",
+      "Alolan Marowak",
+      "Marowak Alolan"
     ]
   },
   "pokemon-fighting": {
@@ -3801,7 +3839,8 @@
       "Galarian Farfetch'd"
     ],
     "reject": [
-      "Pikachu"
+      "Pikachu",
+      "Pawmi"
     ]
   },
   "pokemon-poison": {
@@ -3828,11 +3867,33 @@
       "Hoopa",
       "Hisuian Samurott",
       "Kingambit",
-      "Mabosstiff"
+      "Mabosstiff",
+      "morgrem",
+      "thievul",
+      "obstagoon",
+      "yveltal",
+      "sandile",
+      "cacturne",
+      "inkay",
+      "galarian zigzagoon",
+      "hisuian samurot",
+      "houndom"
     ],
     "reject": [
       "Espeon",
-      "Pikachu"
+      "Pikachu",
+      "hisuian zoroark",
+      "eevee",
+      "gastly",
+      "abra",
+      "snorlax",
+      "Galarian Meowth",
+      "Meowth Galarian",
+      "Hisuian Sneasel",
+      "Sneasel Hisuian",
+      "Hisuian Zorua",
+      "Zorua Hisuian",
+      "Zoroark Hisuian"
     ]
   },
   "pokemon-normal": {
@@ -3844,7 +3905,20 @@
     ],
     "reject": [
       "Pikachu",
-      "Gengar"
+      "Gengar",
+      "Seaking",
+      "Alolan Meowth",
+      "Meowth Alolan",
+      "Galarian Meowth",
+      "Meowth Galarian",
+      "Alolan Persian",
+      "Persian Alolan",
+      "Galarian Farfetch’d",
+      "Galarian Farfetch'd",
+      "Paldean Tauros",
+      "Tauros Paldean",
+      "Hisuian Braviary",
+      "Braviary Hisuian"
     ]
   },
   "pokemon-flying": {
@@ -3857,7 +3931,9 @@
     ],
     "reject": [
       "Pikachu",
-      "Bulbasaur"
+      "Bulbasaur",
+      "Galarian Farfetch’d",
+      "Galarian Farfetch'd"
     ]
   },
   "hsbg-elemental": {
@@ -3936,7 +4012,8 @@
       "Quads",
       "Royal flush",
       "Straight",
-      "dead man's hand"
+      "dead man's hand",
+      "royal"
     ],
     "reject": [
       "Blackjack",
@@ -3952,12 +4029,14 @@
       "Cluedo",
       "Scrabble",
       "Risk",
-      "Ticket to Ride"
+      "Ticket to Ride",
+      "betrayal"
     ],
     "reject": [
       "Jenga",
       "Uno",
-      "Poker"
+      "Poker",
+      "fortnite"
     ]
   },
   "game-console": {
@@ -4139,7 +4218,10 @@
     ],
     "reject": [
       "Pikachu",
-      "Mudkip"
+      "Mudkip",
+      "Azurill",
+      "Cursola",
+      "Dudunsparce"
     ]
   },
   "pokemon-gen3": {
@@ -4152,7 +4234,9 @@
     ],
     "reject": [
       "Pikachu",
-      "Lugia"
+      "Lugia",
+      "Electrode",
+      "Seaking"
     ]
   },
   "pokemon-gen4": {
@@ -4165,7 +4249,9 @@
     ],
     "reject": [
       "Pikachu",
-      "Mudkip"
+      "Mudkip",
+      "Magneton",
+      "Porygon"
     ]
   },
   "pokemon-move": {
@@ -4374,7 +4460,9 @@
       "Smash",
       "Animal Crossing",
       "Mother 3",
-      "EarthBound"
+      "EarthBound",
+      "kirby",
+      "chibi robo"
     ],
     "reject": [
       "Halo",
@@ -4392,7 +4480,11 @@
       "TF2",
       "Dota 2",
       "Deadlock",
-      "Ricochet"
+      "Ricochet",
+      "dota",
+      "opposing force",
+      "blue shift",
+      "deathmatch classic"
     ],
     "reject": [
       "Steam",
@@ -4422,7 +4514,11 @@
       "Elden Ring",
       "Helldivers 2",
       "PlateUp!",
-      "Avorion"
+      "Avorion",
+      "gta",
+      "madden",
+      "r6",
+      "red dead"
     ],
     "reject": [
       "Netflix"
@@ -4440,7 +4536,12 @@
       "World at War",
       "Call of Duty",
       "CoD 1",
-      "Call of Duty: Black Ops II"
+      "Call of Duty: Black Ops II",
+      "cod ww2",
+      "cod zombies",
+      "modern warfare 2019",
+      "mobilized",
+      "online"
     ],
     "reject": [
       "Battlefield",
@@ -4576,7 +4677,8 @@
       "Elm",
       "Kukui",
       "Ivy",
-      "Willow"
+      "Willow",
+      "aurea juniper"
     ],
     "reject": [
       "Ash",
@@ -4748,7 +4850,9 @@
     "reject": [
       "Pikachu",
       "Mewtwo",
-      "Charizard"
+      "Charizard",
+      "Corsola",
+      "Poltchageist"
     ]
   },
   "pokemon-gen9": {
@@ -4762,7 +4866,10 @@
     "reject": [
       "Pikachu",
       "Diglett",
-      "Mewtwo"
+      "Mewtwo",
+      "Dunsparce",
+      "Sinistea",
+      "Polteageist"
     ]
   },
   "simpsons-character": {
@@ -4791,7 +4898,8 @@
       "Wind Waker",
       "Minish Cap",
       "Faces of Evil",
-      "Link's Crossbow Training"
+      "Link's Crossbow Training",
+      "mm"
     ],
     "reject": [
       "Smash",
@@ -4824,7 +4932,11 @@
       "Let's Go Pikachu",
       "Legends Arceus",
       "Black 2",
-      "Pokemon Green"
+      "Pokemon Green",
+      "oras",
+      "pokemon x and y",
+      "b2w2",
+      "hgss"
     ],
     "reject": [
       "Pokemon Go",
@@ -5011,7 +5123,10 @@
       "Killer Bunny",
       "Plaguewhale Slab",
       "Batato",
-      "Illager"
+      "Illager",
+      "charged creeper",
+      "baby zombie",
+      "mushroom cow"
     ],
     "reject": [
       "Steve",
@@ -5168,7 +5283,10 @@
       "Arno's Chronicles",
       "Ezio Collection",
       "Assassin's Creed III Remastered",
-      "Rogue Remastered"
+      "Rogue Remastered",
+      "rebellion",
+      "ac black flag",
+      "oddysey"
     ],
     "reject": [
       "Prince of Persia",
@@ -5190,7 +5308,9 @@
       "The Elder Scrolls VI: Sentinel",
       "The Elder Scrolls Travels: Oblivion",
       "Skyrim Legendary Edition",
-      "Skyrim Very Special Edition"
+      "Skyrim Very Special Edition",
+      "skyrim se",
+      "tesv"
     ],
     "reject": [
       "Fallout",
@@ -5859,7 +5979,15 @@
       "alekhine",
       "Traxler Counterattack",
       "Hippopotamus Defense",
-      "Fool's Mate"
+      "Fool's Mate",
+      "reti",
+      "philidor",
+      "polish",
+      "orangutan",
+      "sokolsky",
+      "four knights",
+      "budapest",
+      "ponziani"
     ],
     "reject": [
       "Scholar's Mate",
@@ -7289,7 +7417,8 @@
       "oracle",
       "phantom",
       "eternus",
-      "copper"
+      "copper",
+      "champ"
     ],
     "reject": [
       "Unranked",
@@ -8894,7 +9023,8 @@
       "Chicken Jockey",
       "Happy Ghast",
       "Piglin Brute",
-      "Brute"
+      "Brute",
+      "ghastling"
     ],
     "reject": [
       "Creeper",
@@ -9017,7 +9147,8 @@
       "Beef",
       "Suspicious Stew",
       "Sus Stew",
-      "Pizza"
+      "Pizza",
+      "kelp"
     ],
     "reject": [
       "Diamond",
@@ -9255,7 +9386,8 @@
       "Grusha",
       "Crasher Wake",
       "Wake",
-      "James"
+      "James",
+      "liutenant surge"
     ],
     "reject": [
       "Ash",
@@ -9305,7 +9437,8 @@
       "Earthquake",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Overdrive"
     ]
   },
   "pokemon-healing-item": {
@@ -9350,7 +9483,31 @@
       "Lum",
       "Lefties",
       "Milk",
-      "Soda"
+      "Soda",
+      "enigma berry",
+      "berry",
+      "paralysis heal",
+      "jubilife muffin",
+      "remedy",
+      "fine remedy",
+      "superb remedy",
+      "blue flute",
+      "cheri",
+      "persim",
+      "lumiose galette",
+      "full restores",
+      "leppa",
+      "max reviv",
+      "super potions",
+      "oran berries",
+      "moomoo",
+      "rawst berry",
+      "energypowder",
+      "revives",
+      "burn heals",
+      "Canari Bread",
+      "Mental Herb",
+      "Poke Flute"
     ],
     "reject": [
       "Poké Ball",
@@ -9359,7 +9516,13 @@
       "Repel",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "tm",
+      "rare candies",
+      "quick claw",
+      "lucky egg",
+      "Pokeblock",
+      "Razz Berry"
     ]
   },
   "pokemon-stone-evolution": {
@@ -9406,7 +9569,9 @@
       "Umbreon",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Magneton",
+      "Electrike"
     ]
   },
   "hsbg-deathrattle": {
@@ -9495,7 +9660,22 @@
       "Charizard",
       "Pidgey",
       "Butterfree",
-      "Mothim"
+      "Mothim",
+      "mega pinsir",
+      "staravia",
+      "xatu",
+      "wingull",
+      "oricorio",
+      "vullaby",
+      "mega charizard y",
+      "hydregon",
+      "unfezant",
+      "noctowl",
+      "swoobat",
+      "mantine",
+      "vikavolt",
+      "beautifly",
+      "spritzee"
     ],
     "reject": [
       "Pikachu",
@@ -9504,7 +9684,12 @@
       "Snorlax",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "wooper",
+      "bidoof",
+      "onix",
+      "magnemite",
+      "ditto"
     ]
   },
   "pokemon-tail": {
@@ -9512,7 +9697,26 @@
       "Pikachu",
       "Charmander",
       "Squirtle",
-      "Skitty"
+      "Skitty",
+      "litten",
+      "raboot",
+      "lycanroc",
+      "dratini",
+      "heliolisk",
+      "zangoose",
+      "chikorita",
+      "manectric",
+      "cubone",
+      "seviper",
+      "drampa",
+      "cinderace",
+      "purrloin",
+      "tepig",
+      "palkia",
+      "sandslash",
+      "houndoom",
+      "wartortle",
+      "arcenine"
     ],
     "reject": [
       "Voltorb",
@@ -9521,7 +9725,14 @@
       "Machamp",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "electrode",
+      "trubbish",
+      "claydol",
+      "bronzor",
+      "mr mime",
+      "Magneton",
+      "Slaking"
     ]
   },
   "pokemon-arms": {
@@ -9529,7 +9740,30 @@
       "Machamp",
       "Pikachu",
       "Charizard",
-      "Cofagrigus"
+      "Cofagrigus",
+      "meowth",
+      "croagunk",
+      "abomasnow",
+      "throh",
+      "hitmontop",
+      "togetic",
+      "drilbur",
+      "cacturne",
+      "magmar",
+      "kecleon",
+      "scrafty",
+      "incineroar",
+      "falinks",
+      "sirfetchd",
+      "gothitelle",
+      "porygon z",
+      "froslass",
+      "muk",
+      "volbeat",
+      "ludicolo",
+      "ursaring",
+      "mime jr",
+      "deoxys"
     ],
     "reject": [
       "Ekans",
@@ -9538,7 +9772,20 @@
       "Pidgey",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "milotic",
+      "koffing",
+      "luvdisc",
+      "ponyta",
+      "lapras",
+      "metapod",
+      "Seaking",
+      "Porygon",
+      "Azurill",
+      "Vanillish",
+      "Sinistea",
+      "Pawmi",
+      "Poltchageist"
     ]
   },
   "pokemon-no-limbs": {
@@ -9546,7 +9793,34 @@
       "Magikarp",
       "Ekans",
       "Voltorb",
-      "Luvdisc"
+      "Luvdisc",
+      "kakuna",
+      "rotom",
+      "zubat",
+      "alomomola",
+      "tatsugiri",
+      "duskull",
+      "sandygast",
+      "kingdra",
+      "bronzor",
+      "klefki",
+      "pumpkaboo",
+      "cascoon",
+      "glalie",
+      "electrod",
+      "gyrados",
+      "wormadam",
+      "qwilfish",
+      "solosis",
+      "shuppet",
+      "lumineon",
+      "cresselia",
+      "shelmet",
+      "dipplin",
+      "cloyster",
+      "swadloon",
+      "spiritomb",
+      "unown"
     ],
     "reject": [
       "Pikachu",
@@ -9555,7 +9829,15 @@
       "Bulbasaur",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "charmander",
+      "lopunny",
+      "mankey",
+      "kangaskhan",
+      "grookey",
+      "Slaking",
+      "Electrike",
+      "Vanilluxe"
     ]
   },
   "pokemon-four-legs": {
@@ -9563,7 +9845,23 @@
       "Bulbasaur",
       "Eevee",
       "Growlithe",
-      "Numel"
+      "Numel",
+      "dubwool",
+      "bayleef",
+      "ninetails",
+      "houndour",
+      "nidorino",
+      "glameow",
+      "stunky",
+      "pawmi",
+      "delcatty",
+      "zorua",
+      "vulpix",
+      "chewtle",
+      "farigiraf",
+      "manectric",
+      "cufant",
+      "quilava"
     ],
     "reject": [
       "Charizard",
@@ -9572,7 +9870,15 @@
       "Pidgey",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "hitmonlee",
+      "ditto",
+      "diglett",
+      "abra",
+      "magnemite",
+      "Electrode",
+      "Cursola",
+      "Pawmo"
     ]
   },
   "pokemon-horns": {
@@ -9580,7 +9886,24 @@
       "Nidoking",
       "Rapidash",
       "Rhydon",
-      "Stantler"
+      "Stantler",
+      "nidoran male",
+      "onix",
+      "mega absol",
+      "skiddo",
+      "cranidos",
+      "shuppet",
+      "tapu bulu",
+      "nidoqueen",
+      "kirlia",
+      "landorus",
+      "thundurus",
+      "seaking",
+      "drednaw",
+      "archaludon",
+      "ting-lu",
+      "charmeleon",
+      "bouffalent"
     ],
     "reject": [
       "Pikachu",
@@ -9589,7 +9912,13 @@
       "Ditto",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "wooper",
+      "voltorb",
+      "psyduck",
+      "mudkip",
+      "Nidorina",
+      "Slaking"
     ]
   },
   "pokemon-beak": {
@@ -9597,7 +9926,22 @@
       "Pidgey",
       "Psyduck",
       "Piplup",
-      "Spritzee"
+      "Spritzee",
+      "dracozolt",
+      "arctozolt",
+      "staravia",
+      "xatu",
+      "decidueye",
+      "mandibuzz",
+      "lugia",
+      "swellow",
+      "dodrio",
+      "pidove",
+      "iron bundle",
+      "trumbeak",
+      "farfetched",
+      "flamigo",
+      "kilowattrel"
     ],
     "reject": [
       "Pikachu",
@@ -9606,7 +9950,12 @@
       "Butterfree",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mudkip",
+      "onix",
+      "snorlax",
+      "ditto",
+      "lucario"
     ]
   },
   "pokemon-shell": {
@@ -9614,7 +9963,20 @@
       "Squirtle",
       "Blastoise",
       "Torterra",
-      "Clamperl"
+      "Clamperl",
+      "slowking",
+      "binacle",
+      "tapu fini",
+      "kabuto",
+      "shelgon",
+      "dwebble",
+      "wartortle",
+      "terapagos",
+      "pupitar",
+      "omastar",
+      "mega blastoise",
+      "chesnaught",
+      "tirtoga"
     ],
     "reject": [
       "Pikachu",
@@ -9623,7 +9985,12 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "pidgey",
+      "lucario",
+      "ponyta",
+      "jynx",
+      "gastly"
     ]
   },
   "pokemon-flower": {
@@ -9631,7 +9998,21 @@
       "Venusaur",
       "Vileplume",
       "Bellossom",
-      "Comfey"
+      "Comfey",
+      "victreebel",
+      "weepinbell",
+      "bellsprout",
+      "gossifleur",
+      "lurantis",
+      "cradily",
+      "steenee",
+      "mega venusaur",
+      "glimmora",
+      "cherrim",
+      "floragato",
+      "maractus",
+      "shaymin sky",
+      "lilligant"
     ],
     "reject": [
       "Pikachu",
@@ -9640,7 +10021,11 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "onix",
+      "mew",
+      "pidgey",
+      "lucario"
     ]
   },
   "pokemon-tusks": {
@@ -9648,7 +10033,19 @@
       "Mamoswine",
       "Donphan",
       "Walrein",
-      "Sealeo"
+      "Sealeo",
+      "hippowdon",
+      "cufant",
+      "granbull",
+      "seviper",
+      "spheal",
+      "emboar",
+      "fraxure",
+      "copperajah",
+      "piloswine",
+      "greedent",
+      "axew",
+      "raikou"
     ],
     "reject": [
       "Pikachu",
@@ -9657,14 +10054,37 @@
       "Eevee",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "ditto",
+      "mew",
+      "ponyta",
+      "abra",
+      "koffing"
     ]
   },
   "pokemon-mustache": {
     "accept": [
       "Alakazam",
       "Kadabra",
-      "Probopass"
+      "Probopass",
+      "barboach",
+      "delibird",
+      "magikarp",
+      "shiftry",
+      "gogoat",
+      "garganacl",
+      "swalot",
+      "wo-chien",
+      "grimmsnarl",
+      "greavard",
+      "houndstone",
+      "walrein",
+      "drampa",
+      "landorus",
+      "wyrdeer",
+      "mr rime",
+      "whiscash",
+      "stoutland"
     ],
     "reject": [
       "Pikachu",
@@ -9673,7 +10093,10 @@
       "Ditto",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "ekans",
+      "gastly"
     ]
   },
   "pokemon-antennae": {
@@ -9681,7 +10104,26 @@
       "Butterfree",
       "Dragonite",
       "Beedrill",
-      "Surskit"
+      "Surskit",
+      "venomoth",
+      "vespiquen",
+      "volcarona",
+      "whirlipede",
+      "slither wing",
+      "iron moth",
+      "venipede",
+      "cutiefly",
+      "masquerain",
+      "ledian",
+      "kricketot",
+      "goodra",
+      "electivire",
+      "manaphy",
+      "mothim",
+      "magnezone",
+      "pheromosa",
+      "durant",
+      "mega heracross"
     ],
     "reject": [
       "Pikachu",
@@ -9690,7 +10132,11 @@
       "Ditto",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "snorlax",
+      "ponyta",
+      "onix",
+      "Porygon"
     ]
   },
   "pokemon-on-fire": {
@@ -9698,7 +10144,17 @@
       "Charmander",
       "Charizard",
       "Ponyta",
-      "Litwick"
+      "Litwick",
+      "mega charizard",
+      "infernape",
+      "magcargo",
+      "hisuian typhlosion",
+      "lampent",
+      "blacephalon",
+      "sizzlipede",
+      "chi-yu",
+      "talonflame",
+      "heatmor"
     ],
     "reject": [
       "Vulpix",
@@ -9707,7 +10163,11 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "vaporeon",
+      "onix",
+      "wooper",
+      "machop"
     ]
   },
   "pokemon-holds": {
@@ -9716,7 +10176,31 @@
       "Farfetch’d",
       "Farfetch'd",
       "Alakazam",
-      "Gurdurr"
+      "Gurdurr",
+      "falinks",
+      "escavalier",
+      "sableye",
+      "mega sableye",
+      "comfey",
+      "gimmighoul",
+      "zacian",
+      "zamazenta",
+      "okidogi",
+      "cramorant",
+      "bombirdier",
+      "greedent",
+      "skwovet",
+      "timburr",
+      "yamask",
+      "conkeldurr",
+      "delibird",
+      "rillaboom",
+      "klefki",
+      "farfetched",
+      "chansey",
+      "flabebe",
+      "roserade",
+      "tinkaton"
     ],
     "reject": [
       "Pikachu",
@@ -9725,7 +10209,11 @@
       "Ditto",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "ekans",
+      "onix",
+      "magikarp",
+      "Polteageist"
     ]
   },
   "pokemon-heads": {
@@ -9733,7 +10221,18 @@
       "Dodrio",
       "Doduo",
       "Dugtrio",
-      "Girafarig"
+      "Girafarig",
+      "mega kangaskhan",
+      "wugtrio",
+      "exeggutor alola",
+      "klang",
+      "vanilluxe",
+      "falinks",
+      "zweilous",
+      "binacle",
+      "weezing galar",
+      "combee",
+      "farigiraf"
     ],
     "reject": [
       "Pikachu",
@@ -9742,7 +10241,12 @@
       "Onix",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "ditto",
+      "snorlax",
+      "abra",
+      "Vanillite"
     ]
   },
   "pokemon-one-eye": {
@@ -9750,7 +10254,16 @@
       "Magnemite",
       "Unown",
       "Dusclops",
-      "Sigilyph"
+      "Sigilyph",
+      "trevenant",
+      "sandy shocks",
+      "beldum",
+      "melmetal",
+      "runerigus",
+      "honedge",
+      "rolycoly",
+      "duskull",
+      "litwick"
     ],
     "reject": [
       "Pikachu",
@@ -9759,7 +10272,11 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "ditto",
+      "abra",
+      "ponyta"
     ]
   },
   "pokemon-cat": {
@@ -9767,7 +10284,18 @@
       "Meowth",
       "Persian",
       "Litten",
-      "Purugly"
+      "Purugly",
+      "delcatty",
+      "pyroar",
+      "zeraora",
+      "mewtwo",
+      "shinx",
+      "perserker",
+      "meowstic",
+      "sprigatito",
+      "alolan persian",
+      "liepard",
+      "solgaleo"
     ],
     "reject": [
       "Pikachu",
@@ -9776,7 +10304,11 @@
       "Psyduck",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "onix",
+      "ditto",
+      "wooper",
+      "lapras"
     ]
   },
   "pokemon-dog": {
@@ -9784,7 +10316,18 @@
       "Growlithe",
       "Arcanine",
       "Vulpix",
-      "Snubbull"
+      "Snubbull",
+      "zorua",
+      "houndstone",
+      "furfrou",
+      "yamper",
+      "granbull",
+      "suicune",
+      "lycanroc midnight",
+      "poochyena",
+      "thievul",
+      "fidough",
+      "riolu"
     ],
     "reject": [
       "Meowth",
@@ -9793,7 +10336,12 @@
       "Psyduck",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "ditto",
+      "mew",
+      "lapras",
+      "onix",
+      "Electrode"
     ]
   },
   "pokemon-bird": {
@@ -9801,7 +10349,19 @@
       "Pidgey",
       "Psyduck",
       "Pidgeot",
-      "Cramorant"
+      "Cramorant",
+      "pelipper",
+      "xatu",
+      "corvisquire",
+      "quaxwell",
+      "unfezant",
+      "galarian moltres",
+      "honchkrow",
+      "oricorio",
+      "decidueye",
+      "espathra",
+      "swanna",
+      "staraptor"
     ],
     "reject": [
       "Pikachu",
@@ -9810,7 +10370,11 @@
       "Butterfree",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "ditto",
+      "mew",
+      "lapras",
+      "onix"
     ]
   },
   "pokemon-fish": {
@@ -9818,7 +10382,20 @@
       "Magikarp",
       "Goldeen",
       "Sharpedo",
-      "Veluza"
+      "Veluza",
+      "cetoddle",
+      "cetitan",
+      "lumineon",
+      "luvdisc",
+      "mantyke",
+      "overqwil",
+      "palafin",
+      "remoraid",
+      "stunfisk",
+      "lanturn",
+      "wishiwashi",
+      "kyogre",
+      "dracovish"
     ],
     "reject": [
       "Pikachu",
@@ -9827,7 +10404,12 @@
       "Psyduck",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "ditto",
+      "mew",
+      "bulbasaur",
+      "abra",
+      "Slaking"
     ]
   },
   "pokemon-rodent": {
@@ -9835,7 +10417,19 @@
       "Pikachu",
       "Rattata",
       "Raichu",
-      "Togedemaru"
+      "Togedemaru",
+      "shaymin",
+      "sandslash",
+      "excadrill",
+      "watchog",
+      "pawmo",
+      "marill",
+      "dedenne",
+      "chespin",
+      "greedent",
+      "skwovet",
+      "plusle",
+      "raticate"
     ],
     "reject": [
       "Magikarp",
@@ -9844,7 +10438,10 @@
       "Machamp",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "onix",
+      "lapras",
+      "gastly"
     ]
   },
   "pokemon-monkey": {
@@ -9852,7 +10449,16 @@
       "Mankey",
       "Primeape",
       "Chimchar",
-      "Passimian"
+      "Passimian",
+      "gmax rillaboom",
+      "simipour",
+      "vigoroth",
+      "zarude",
+      "thwackey",
+      "infernape",
+      "darmanitan",
+      "pansear",
+      "annihilape"
     ],
     "reject": [
       "Pikachu",
@@ -9861,7 +10467,12 @@
       "Psyduck",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "ditto",
+      "onix",
+      "lapras",
+      "abra",
+      "Seaking"
     ]
   },
   "pokemon-bear": {
@@ -9869,7 +10480,19 @@
       "Snorlax",
       "Teddiursa",
       "Ursaring",
-      "Stufful"
+      "Stufful",
+      "bloodmoon ursaluna",
+      "ursaluna bloodmoon",
+      "urshifu rapid strike",
+      "urshifu single strike",
+      "urshifu",
+      "cubchoo",
+      "pangoro",
+      "bewear",
+      "munchlax",
+      "kubfu",
+      "spinda",
+      "ursaluna"
     ],
     "reject": [
       "Pikachu",
@@ -9878,7 +10501,11 @@
       "Psyduck",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "onix",
+      "lapras",
+      "abra"
     ]
   },
   "pokemon-rabbit": {
@@ -9886,7 +10513,15 @@
       "Scorbunny",
       "Buneary",
       "Cinderace",
-      "Diggersby"
+      "Diggersby",
+      "nidoran female",
+      "raboot",
+      "azumarill",
+      "mega lopunny",
+      "audino",
+      "whismur",
+      "plusle",
+      "nidorina"
     ],
     "reject": [
       "Squirtle",
@@ -9895,7 +10530,11 @@
       "Meowth",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "onix",
+      "lapras",
+      "gastly",
+      "Azurill"
     ]
   },
   "pokemon-snake": {
@@ -9903,7 +10542,21 @@
       "Ekans",
       "Arbok",
       "Onix",
-      "Silicobra"
+      "Silicobra",
+      "tynamo",
+      "eternatus",
+      "origin giratina",
+      "wugtrio",
+      "wiglett",
+      "servine",
+      "seviper",
+      "sandaconda",
+      "dudunsparce",
+      "gorebyss",
+      "eelektross",
+      "giratina origin",
+      "mega rayquaza",
+      "dratini"
     ],
     "reject": [
       "Pikachu",
@@ -9912,7 +10565,11 @@
       "Psyduck",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "abra",
+      "machop",
+      "pidgey"
     ]
   },
   "pokemon-turtle": {
@@ -9920,7 +10577,16 @@
       "Squirtle",
       "Blastoise",
       "Turtwig",
-      "Carracosta"
+      "Carracosta",
+      "chesnaught",
+      "avalugg",
+      "tirtouga",
+      "drednaw",
+      "terapagos",
+      "shuckle",
+      "torterra",
+      "mega blastoise",
+      "turtonator"
     ],
     "reject": [
       "Pikachu",
@@ -9929,14 +10595,29 @@
       "Charizard",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "abra",
+      "machop",
+      "pidgey"
     ]
   },
   "pokemon-horse": {
     "accept": [
       "Ponyta",
       "Rapidash",
-      "Mudbray"
+      "Mudbray",
+      "calyrex shadow rider",
+      "ice rider calyrex",
+      "rapidash galar",
+      "resolute keldeo",
+      "zebstrika",
+      "mudsdale",
+      "spectrier",
+      "keldeo",
+      "arceus",
+      "seadra",
+      "galarian ponyta"
     ],
     "reject": [
       "Pikachu",
@@ -9945,7 +10626,11 @@
       "Charizard",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "abra",
+      "machop",
+      "pidgey"
     ]
   },
   "pokemon-farm": {
@@ -9953,7 +10638,19 @@
       "Miltank",
       "Mareep",
       "Torchic",
-      "Oinkologne"
+      "Oinkologne",
+      "glastrier",
+      "spectrier",
+      "lechonk",
+      "skiddo",
+      "ducklett",
+      "tepig",
+      "flaaffy",
+      "grumpig",
+      "mudbray",
+      "tauros",
+      "dubwool",
+      "bouffalant"
     ],
     "reject": [
       "Pikachu",
@@ -9962,7 +10659,11 @@
       "Squirtle",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "abra",
+      "onix",
+      "gastly"
     ]
   },
   "pokemon-dinosaur": {
@@ -9970,7 +10671,19 @@
       "Charizard",
       "Tyranitar",
       "Aerodactyl",
-      "Bastiodon"
+      "Bastiodon",
+      "treecko",
+      "rampardos",
+      "cranidos",
+      "tropius",
+      "aurorus",
+      "baxcalibur",
+      "haxorus",
+      "larvitar",
+      "duraludon",
+      "axew",
+      "iron thorns",
+      "dracozolt"
     ],
     "reject": [
       "Pikachu",
@@ -9979,7 +10692,11 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "abra",
+      "gastly",
+      "pidgey"
     ]
   },
   "pokemon-frog": {
@@ -9987,7 +10704,18 @@
       "Greninja",
       "Froakie",
       "Bulbasaur",
-      "Bellibolt"
+      "Bellibolt",
+      "salandit",
+      "salazzle",
+      "charmander",
+      "ash greninja",
+      "toxicroak",
+      "palpitoad",
+      "quagsire",
+      "frogadier",
+      "politoed",
+      "ivysaur",
+      "clodsire"
     ],
     "reject": [
       "Pikachu",
@@ -9996,7 +10724,11 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "abra",
+      "gastly",
+      "pidgey"
     ]
   },
   "pokemon-food": {
@@ -10004,7 +10736,19 @@
       "Vanillite",
       "Exeggcute",
       "Applin",
-      "Slurpuff"
+      "Slurpuff",
+      "seedot",
+      "sunkern",
+      "alcremie",
+      "tsareena",
+      "polteageist",
+      "cherrim",
+      "vanillish",
+      "appletun",
+      "arboliva",
+      "pumpkaboo",
+      "happiny",
+      "sinistcha"
     ],
     "reject": [
       "Pikachu",
@@ -10013,7 +10757,11 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "abra",
+      "gastly",
+      "pidgey"
     ]
   },
   "pokemon-object": {
@@ -10021,7 +10769,27 @@
       "Voltorb",
       "Magnemite",
       "Klefki",
-      "Trubbish"
+      "Trubbish",
+      "rotom wash",
+      "iron thorns",
+      "pawniard",
+      "bisharp",
+      "necrozma",
+      "miraidon",
+      "genesect",
+      "glimmora",
+      "glimmet",
+      "bronzong",
+      "gholdengo",
+      "aegislash",
+      "carbink",
+      "revavroom",
+      "polteageist",
+      "lampent",
+      "stakataka",
+      "golett",
+      "minior",
+      "chandelure"
     ],
     "reject": [
       "Pikachu",
@@ -10030,7 +10798,12 @@
       "Squirtle",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "mew",
+      "eevee",
+      "pidgey",
+      "arcanine",
+      "Electrike"
     ]
   },
   "pokemon-color-red": {
@@ -10038,7 +10811,17 @@
       "Charizard",
       "Charmeleon",
       "Magikarp",
-      "Crawdaunt"
+      "Crawdaunt",
+      "scovillain",
+      "shuckle",
+      "scizor",
+      "kricketune",
+      "latias",
+      "groudon",
+      "octillery",
+      "darumaka",
+      "pansear",
+      "fuecoco"
     ],
     "reject": [
       "Squirtle",
@@ -10047,7 +10830,13 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "lapras",
+      "pikachu",
+      "Porygon",
+      "Slaking",
+      "Electrike",
+      "Latios"
     ]
   },
   "pokemon-color-blue": {
@@ -10055,7 +10844,21 @@
       "Squirtle",
       "Blastoise",
       "Totodile",
-      "Quagsire"
+      "Quagsire",
+      "nidoran female",
+      "mantine",
+      "tapu fini",
+      "golbat",
+      "chewtle",
+      "swampert",
+      "popplio",
+      "azurill",
+      "gible",
+      "croagunk",
+      "mega lucario",
+      "phione",
+      "tangrowth",
+      "seismitoad"
     ],
     "reject": [
       "Charmander",
@@ -10064,7 +10867,11 @@
       "Jigglypuff",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "pikachu",
+      "Nidorino",
+      "Magneton",
+      "Latias"
     ]
   },
   "pokemon-color-yellow": {
@@ -10072,7 +10879,19 @@
       "Pikachu",
       "Psyduck",
       "Jolteon",
-      "Chingling"
+      "Chingling",
+      "gmax pikachu",
+      "electabuzz",
+      "boltund",
+      "combee",
+      "shuckle",
+      "pichu",
+      "heliolisk",
+      "sunflora",
+      "makuhita",
+      "drowzee",
+      "galvantula",
+      "dedenne"
     ],
     "reject": [
       "Squirtle",
@@ -10081,7 +10900,9 @@
       "Mewtwo",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "lapras",
+      "mudkip"
     ]
   },
   "pokemon-color-green": {
@@ -10089,7 +10910,19 @@
       "Bulbasaur",
       "Caterpie",
       "Scyther",
-      "Cacnea"
+      "Cacnea",
+      "drampa",
+      "chespin",
+      "rillaboom",
+      "sewaddle",
+      "tropius",
+      "gulpin",
+      "breloom",
+      "snivy",
+      "spinarak",
+      "dustox",
+      "sceptile",
+      "flygon"
     ],
     "reject": [
       "Pikachu",
@@ -10098,7 +10931,13 @@
       "Squirtle",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "gengar",
+      "lapras",
+      "mudkip",
+      "Electrode",
+      "Sinistea",
+      "Polteageist"
     ]
   },
   "pokemon-color-pink": {
@@ -10106,7 +10945,25 @@
       "Jigglypuff",
       "Clefairy",
       "Mew",
-      "Munna"
+      "Munna",
+      "jellicent",
+      "swirlix",
+      "bounsweet",
+      "steenee",
+      "tsareena",
+      "comfey",
+      "frillish",
+      "musharna",
+      "happiny",
+      "miltank",
+      "skitty",
+      "tinkaton",
+      "snubbull",
+      "lickitung",
+      "corsola",
+      "cherubi",
+      "hoppip",
+      "wigglytuff"
     ],
     "reject": [
       "Pikachu",
@@ -10115,7 +10972,9 @@
       "Charizard",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "arcanine",
+      "Cursola"
     ]
   },
   "pokemon-color-purple": {
@@ -10123,7 +10982,23 @@
       "Gengar",
       "Mewtwo",
       "Ekans",
-      "Swalot"
+      "Swalot",
+      "whirlipede",
+      "scolipede",
+      "mareanie",
+      "sneasler",
+      "glimmora",
+      "shuppet",
+      "scolopede",
+      "crobat",
+      "skuntank",
+      "gligar",
+      "drifblim",
+      "toxtricity",
+      "goomy",
+      "nidoking",
+      "noivern",
+      "muk"
     ],
     "reject": [
       "Pikachu",
@@ -10132,7 +11007,10 @@
       "Charizard",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "arcanine",
+      "Nidorina",
+      "Poltchageist"
     ]
   },
   "pokemon-color-orange": {
@@ -10140,7 +11018,20 @@
       "Charmander",
       "Charizard",
       "Dragonite",
-      "Buizel"
+      "Buizel",
+      "castform",
+      "lycanroc dusk",
+      "sizzlipede",
+      "klawf",
+      "arcanine",
+      "floatzel",
+      "combusken",
+      "rapidash",
+      "krabby",
+      "tepig",
+      "crustle",
+      "magmortar",
+      "pumpkaboo"
     ],
     "reject": [
       "Squirtle",
@@ -10149,7 +11040,10 @@
       "Jigglypuff",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "lapras",
+      "Slaking",
+      "Electrike"
     ]
   },
   "pokemon-color-brown": {
@@ -10157,7 +11051,19 @@
       "Eevee",
       "Geodude",
       "Diglett",
-      "Bibarel"
+      "Bibarel",
+      "linoone",
+      "evee",
+      "bidoof",
+      "ursaring",
+      "stantler",
+      "nuzleaf",
+      "kangaskhan",
+      "mamoswine",
+      "sandile",
+      "teddiursa",
+      "mudbray",
+      "pidgeot"
     ],
     "reject": [
       "Pikachu",
@@ -10166,7 +11072,12 @@
       "Gengar",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "blastoise",
+      "bulbasaur",
+      "lapras",
+      "Seaking",
+      "Electrike"
     ]
   },
   "pokemon-color-white": {
@@ -10174,7 +11085,23 @@
       "Togepi",
       "Mewtwo",
       "Seel",
-      "Swanna"
+      "Swanna",
+      "hisuian braviary",
+      "nacli",
+      "jirachi",
+      "white kyurem",
+      "indeedee",
+      "absol",
+      "dewgong",
+      "cubchoo",
+      "gardevoir",
+      "reshiram",
+      "alcremie",
+      "castform",
+      "dubwool",
+      "alolan vulpix",
+      "wingull",
+      "togekiss"
     ],
     "reject": [
       "Pikachu",
@@ -10183,7 +11110,11 @@
       "Squirtle",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Slaking",
+      "Electrike",
+      "Latios",
+      "Polteageist"
     ]
   },
   "pokemon-color-black": {
@@ -10191,7 +11122,33 @@
       "Umbreon",
       "Snorlax",
       "Houndoom",
-      "Murkrow"
+      "Murkrow",
+      "hydreigon",
+      "deino",
+      "pangoro",
+      "pancham",
+      "grimmsnarl",
+      "alolan marowak",
+      "mandibuzz",
+      "ceruledge",
+      "oinkologne",
+      "lechonk",
+      "volbeat",
+      "black kyurem",
+      "runerigus",
+      "houndour",
+      "banette",
+      "guzzlord",
+      "spectrier",
+      "zoroark",
+      "necrozma",
+      "mega charizard x",
+      "bisharp",
+      "krookodile",
+      "honchkrow",
+      "varoom",
+      "yveltal",
+      "zebstrika"
     ],
     "reject": [
       "Pikachu",
@@ -10200,7 +11157,10 @@
       "Jigglypuff",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "squirtle",
+      "chansey",
+      "Gothita"
     ]
   },
   "pokemon-color-gray": {
@@ -10208,7 +11168,21 @@
       "Onix",
       "Machamp",
       "Geodude",
-      "Klinklang"
+      "Klinklang",
+      "giratina",
+      "honedge",
+      "lycanroc",
+      "donphan",
+      "aggron",
+      "graveler",
+      "magneton",
+      "mightyena",
+      "skarmory",
+      "aerodactyl",
+      "minccino",
+      "duraludon",
+      "steelix",
+      "pidove"
     ],
     "reject": [
       "Pikachu",
@@ -10217,7 +11191,9 @@
       "Jigglypuff",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "squirtle",
+      "Seaking"
     ]
   },
   "pokemon-tiny": {
@@ -10225,7 +11201,9 @@
       "Eevee",
       "Caterpie",
       "Diglett",
-      "Joltik"
+      "Joltik",
+      "gimmighoul roaming",
+      "pumpkaboo small"
     ],
     "reject": [
       "Charizard",
@@ -10234,7 +11212,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Pawmo"
     ]
   },
   "pokemon-giant": {
@@ -10242,7 +11221,11 @@
       "Onix",
       "Gyarados",
       "Wailord",
-      "Xurkitree"
+      "Xurkitree",
+      "ultra necrozma",
+      "dudunsparce three segment",
+      "eternamax eternatus",
+      "hoopa unbound"
     ],
     "reject": [
       "Pikachu",
@@ -10251,7 +11234,8 @@
       "Squirtle",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Dunsparce"
     ]
   },
   "pokemon-light": {
@@ -10268,7 +11252,8 @@
       "Geodude",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Poltchageist"
     ]
   },
   "pokemon-heavy": {
@@ -10276,7 +11261,12 @@
       "Groudon",
       "Metagross",
       "Giratina",
-      "Mudsdale"
+      "Mudsdale",
+      "zygarde complete",
+      "hoopa unbound",
+      "calyrex ice rider",
+      "crowned zamazenta",
+      "crowned shield zamazenta"
     ],
     "reject": [
       "Pikachu",
@@ -10319,7 +11309,8 @@
       "Snorlax",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Porygon"
     ]
   },
   "pokemon-no-evolution": {
@@ -10399,7 +11390,11 @@
       "Buzzwole",
       "Nihilego",
       "Kartana",
-      "Blacephalon"
+      "Blacephalon",
+      "ub-01",
+      "ub-01 symbiont",
+      "ub adhesive",
+      "ub burst"
     ],
     "reject": [
       "Charizard",
@@ -10442,7 +11437,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Spore"
     ]
   },
   "pokemon-fighting-move": {
@@ -10476,7 +11472,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "supersonic"
     ]
   },
   "pokemon-poison-move": {
@@ -10494,7 +11491,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Barrage"
     ]
   },
   "pokemon-ground-move": {
@@ -10545,7 +11543,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Spin Out"
     ]
   },
   "pokemon-ghost-move": {
@@ -10563,7 +11562,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Barrage"
     ]
   },
   "pokemon-steel-move": {
@@ -10614,7 +11614,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Snore"
     ]
   },
   "pokemon-electric-move": {
@@ -10648,7 +11649,8 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Headbutt"
     ]
   },
   "pokemon-ice-move": {
@@ -13736,7 +14738,8 @@
       "Garen",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "villager"
     ]
   },
   "minecraft-friendly-mob": {
@@ -13781,7 +14784,8 @@
       "Mule",
       "Tadpole",
       "Happy Ghast",
-      "Mooshroom"
+      "Mooshroom",
+      "ghastling"
     ],
     "reject": [
       "Creeper",
@@ -13789,7 +14793,8 @@
       "Garen",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "ghast"
     ]
   },
   "minecraft-undead-mob": {
@@ -13810,7 +14815,8 @@
       "Bogged",
       "Zombie Nautilus",
       "Parched",
-      "Zoglin"
+      "Zoglin",
+      "baby zombie"
     ],
     "reject": [
       "Creeper",
@@ -13839,7 +14845,20 @@
       "Elder Guardian",
       "Nautilus",
       "Zombie Nautilus",
-      "Tadpole"
+      "Tadpole",
+      "sea turtle",
+      "clownfish",
+      "dolfin",
+      "squids",
+      "elder guardians",
+      "axolotol",
+      "puffer",
+      "tadpoles",
+      "frogs",
+      "fishes",
+      "dolphins",
+      "glow squids",
+      "guardians"
     ],
     "reject": [
       "Creeper",
@@ -13847,7 +14866,12 @@
       "Garen",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "pig",
+      "villager",
+      "spider",
+      "ghast",
+      "bat"
     ]
   },
   "minecraft-structure": {
@@ -13891,7 +14915,13 @@
       "Amethyst Geode",
       "Geode",
       "Trail Ruins",
-      "Trail Ruin"
+      "Trail Ruin",
+      "abandoned mineshaft",
+      "underwater ruins",
+      "ocean temple",
+      "guardian temple",
+      "temple",
+      "spawner"
     ],
     "reject": [
       "Creeper",
@@ -13929,7 +14959,8 @@
       "Ancient Debris",
       "Netherite",
       "Nether Gold Ore",
-      "Nether Gold"
+      "Nether Gold",
+      "debris"
     ],
     "reject": [
       "Creeper",
@@ -13982,7 +15013,10 @@
       "Weaving",
       "Wind Charged",
       "Raid Omen",
-      "Dolphin's Grace"
+      "Dolphin's Grace",
+      "unluck",
+      "invis",
+      "leaping"
     ],
     "reject": [
       "Creeper",
@@ -14038,7 +15072,12 @@
       "Potion of Weaving",
       "Potion of Wind Charging",
       "Potion of the Turtle Master",
-      "Turtle Master"
+      "Turtle Master",
+      "water bottle",
+      "decay",
+      "weaving",
+      "infested",
+      "invis"
     ],
     "reject": [
       "Creeper",
@@ -14069,7 +15108,8 @@
       "Leatherworker",
       "Mason",
       "Stone Mason",
-      "Nitwit"
+      "Nitwit",
+      "unemployed"
     ],
     "reject": [
       "Creeper",
@@ -14117,7 +15157,8 @@
       "Jasmine",
       "Bugsy",
       "Chuck",
-      "Pryce"
+      "Pryce",
+      "price"
     ],
     "reject": [
       "Pikachu",
@@ -14140,7 +15181,8 @@
       "Tate",
       "Liza",
       "Juan",
-      "Wattson"
+      "Wattson",
+      "watson"
     ],
     "reject": [
       "Pikachu",
@@ -14299,7 +15341,9 @@
       "Lacey",
       "Crispin",
       "Amarys",
-      "Grimsley"
+      "Grimsley",
+      "marshall",
+      "prima"
     ],
     "reject": [
       "Pikachu",
@@ -14335,7 +15379,8 @@
       "Elio",
       "Drake",
       "Peony",
-      "Mustard"
+      "Mustard",
+      "gary oak"
     ],
     "reject": [
       "Pikachu",
@@ -14367,7 +15412,17 @@
       "Doc",
       "King K. Rool",
       "K Rool",
-      "Piranha Plant"
+      "Piranha Plant",
+      "koopalings",
+      "larry",
+      "ludwig",
+      "iggy",
+      "lemmy",
+      "wendy",
+      "roy",
+      "morton",
+      "luma",
+      "plant"
     ],
     "reject": [
       "Link",
@@ -14393,7 +15448,9 @@
       "Pokémon Trainer",
       "Pokemon Trainer",
       "PT",
-      "Ivysaur"
+      "Ivysaur",
+      "trainer",
+      "zard"
     ],
     "reject": [
       "Mario",
@@ -14412,7 +15469,16 @@
       "Ganon",
       "Sheik",
       "Toon Link",
-      "Young Link"
+      "Young Link",
+      "tink",
+      "yink",
+      "yl",
+      "tl",
+      "ylink",
+      "gannon",
+      "shiek",
+      "ganandorf",
+      "younglink"
     ],
     "reject": [
       "Mario",
@@ -14420,7 +15486,10 @@
       "Garen",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "epona",
+      "tingle",
+      "midna"
     ]
   },
   "smash-fire-emblem-fighter": {
@@ -14467,7 +15536,16 @@
       "Simon",
       "Richter",
       "Hero",
-      "Terry"
+      "Terry",
+      "solid snake",
+      "simon belmont",
+      "banjo kazooie",
+      "alex",
+      "erdrick",
+      "cloud strife",
+      "eight",
+      "enderman",
+      "ken masters"
     ],
     "reject": [
       "Mario",
@@ -14494,7 +15572,8 @@
       "Falcon",
       "Jigglypuff",
       "Puff",
-      "Ness"
+      "Ness",
+      "fox mccloud"
     ],
     "reject": [
       "Bowser",
@@ -14502,7 +15581,8 @@
       "Garen",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "falco"
     ]
   },
   "smash-melee-fighter": {
@@ -16053,7 +17133,36 @@
   "smash-fighter": {
     "accept": [
       "Fox McCloud",
-      "Samus Aran"
+      "Samus Aran",
+      "duck hunt dog",
+      "tink",
+      "ganon",
+      "iceys",
+      "luma",
+      "mk",
+      "mii fighter",
+      "zombie",
+      "wendy",
+      "ludwig",
+      "game & watch",
+      "sheik",
+      "captain olimar",
+      "dr mario",
+      "k. rool",
+      "dark pit",
+      "plant",
+      "villager",
+      "pyra and mythra",
+      "megaman",
+      "wii fit trainer",
+      "jiggly",
+      "pika"
+    ],
+    "reject": [
+      "toad",
+      "waluigi",
+      "tetra",
+      "geno"
     ]
   },
   "cyberattack-type": {
@@ -16089,7 +17198,8 @@
   },
   "mk-item": {
     "accept": [
-      "Gold Shell"
+      "Gold Shell",
+      "egg"
     ]
   },
   "swim-bag": {
@@ -16572,7 +17682,9 @@
       "DK's Jungle Parkway",
       "Block Plaza",
       "Cookie Land",
-      "Chain Chomp Roulette"
+      "Chain Chomp Roulette",
+      "mario circuit gcn",
+      "galaxy colosseum"
     ],
     "reject": [
       "Baby Park",
@@ -20542,7 +21654,8 @@
       "Double Decker",
       "Funky",
       "Wuhu",
-      "Lunar"
+      "Lunar",
+      "big doughnut"
     ],
     "reject": [
       "rainbow road",
@@ -24142,6 +25255,128 @@
       "Taylor Swift",
       "Spotify",
       "Karen"
+    ]
+  },
+  "smash-item": {
+    "accept": [
+      "starman"
+    ],
+    "reject": []
+  },
+  "smash-assist-trophy": {
+    "accept": [
+      "ghost",
+      "wright"
+    ],
+    "reject": []
+  },
+  "mk8-driver": {
+    "accept": [
+      "koopalings",
+      "link botw"
+    ],
+    "reject": []
+  },
+  "pokemon-type": {
+    "accept": [
+      "physic",
+      "electricity",
+      "lightning"
+    ],
+    "reject": []
+  },
+  "pokemon-legendary": {
+    "accept": [
+      "shadow lugia"
+    ],
+    "reject": []
+  },
+  "pokemon-any": {
+    "accept": [
+      "zard"
+    ],
+    "reject": []
+  },
+  "pokemon-dragon": {
+    "accept": [
+      "mega charizard x"
+    ],
+    "reject": []
+  },
+  "pokemon-fire": {
+    "accept": [],
+    "reject": [
+      "galarian ponyta",
+      "alolan ninetales",
+      "Alolan Vulpix",
+      "Vulpix Alolan",
+      "Ninetales Alolan",
+      "Ponyta Galarian",
+      "Galarian Rapidash",
+      "Rapidash Galarian",
+      "Galarian Moltres",
+      "Moltres Galarian",
+      "Galarian Darumaka",
+      "Darumaka Galarian"
+    ]
+  },
+  "pokemon-gen1": {
+    "accept": [],
+    "reject": [
+      "Slaking",
+      "Electrike",
+      "Porygon-Z"
+    ]
+  },
+  "pokemon-water": {
+    "accept": [],
+    "reject": [
+      "Slaking",
+      "Azurill",
+      "Cursola",
+      "Galarian Slowpoke",
+      "Slowpoke Galarian",
+      "Galarian Slowbro",
+      "Slowbro Galarian",
+      "Paldean Wooper",
+      "Wooper Paldean",
+      "Galarian Slowking",
+      "Slowking Galarian",
+      "Hisuian Qwilfish",
+      "Qwilfish Hisuian",
+      "Galarian Corsola",
+      "Corsola Galarian"
+    ]
+  },
+  "pokemon-grass": {
+    "accept": [],
+    "reject": [
+      "Electrike",
+      "Sinistea",
+      "Polteageist"
+    ]
+  },
+  "pokemon-ghost": {
+    "accept": [],
+    "reject": [
+      "Hisuian Decidueye",
+      "Decidueye Hisuian"
+    ]
+  },
+  "pokemon-electric": {
+    "accept": [],
+    "reject": [
+      "Galarian Zapdos",
+      "Zapdos Galarian",
+      "Galarian Stunfisk",
+      "Stunfisk Galarian"
+    ]
+  },
+  "pokemon-psychic": {
+    "accept": [],
+    "reject": [
+      "Alolan Exeggutor",
+      "Exeggutor Alolan"
     ]
   }
 }

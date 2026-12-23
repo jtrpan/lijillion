@@ -3,17 +3,21 @@
 // regional form's artwork count too. Borderline ones are IN: a wrong "no" is worse than a kind "yes".
 import { readFileSync } from "node:fs";
 import { byQuantile, category, key } from "../lib.mjs";
-import { pokeRows, species } from "./pokemon.mjs";
+import { RANKED, oneNidoran, pokeRows, species } from "./pokemon.mjs";
 
 const LOOKS = JSON.parse(readFileSync(`${import.meta.dirname}/pokemon-looks.json`, "utf8"));
 const ART = "Official artwork (PokéAPI sprites) + Bulbapedia Biology sections";
 const FORM = { alola: "Alolan", galar: "Galarian", hisui: "Hisuian", paldea: "Paldean", mega: "Mega", gmax: "Gigantamax", primal: "Primal" };
-const ranked = async (source, entries) => {
+const ANY = () => true;
+const ranked = async (source, all, forms1 = ANY) => {
+  const entries = oneNidoran(all);
   if (entries.length < 6) throw new Error(`Only ${entries.length}: ${source}`);
   // "Alolan Marowak" and "Mega Audino" are the species too.
   const forms = Map.groupBy(await pokeRows("pokemon.csv"), (r) => Number(r.species_id));
-  const also = (s) => [...new Set(forms.get(s.id).map((r) => FORM[r.identifier.split("-").find((w) => FORM[w])]).filter(Boolean))].map((f) => `${f} ${s.name}`);
-  return { source: `${source}: ${entries.length} Pokémon; familiarity = Wikidata sitelinks`,
+  // Every form's own name too ("Origin Giratina", "Wash Rotom"), unless only some forms fit (`forms1`: sizes).
+  const also = (s) => [...s.typed, ...s.forms.filter((f) => forms1(f.pokemon)).flatMap((f) => f.names), ...(forms1 !== ANY ? [] : regional(s))];
+  const regional = (s) => [...new Set(forms.get(s.id).map((r) => FORM[r.identifier.split("-").find((w) => FORM[w])]).filter(Boolean))].map((f) => `${f} ${s.name}`);
+  return { source: `${source}: ${all.length} Pokémon; ${RANKED.by}`,
     ...byQuantile(entries.map((s) => ({ name: s.name, aliases: also(s), score: s.score })), { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
 };
 const pick = (source, keep) => async () => ranked(source, (await species()).filter(keep));
@@ -21,14 +25,16 @@ const look = (tag) => pick(`${ART}: ${tag}`, (s) => LOOKS[tag].includes(s.id));
 /** Every form's height (dm) and weight (hg). Gigantamax sizes are unknown in the games. */
 // Gigantamax / Eternamax heights are in the games ("28.0+ m"), their weights aren't. They count typed in full only
 // (`exact`): "Pikachu" alone isn't 3 m.
-const size = (label, keep) => async () => {
+const size = (label, keep, bigger = false) => async () => {
   const all = await pokeRows("pokemon.csv"), sp = await species(), huge = (r) => /-gmax|-eternamax/.test(r.identifier);
   const forms = Map.groupBy(all.filter((r) => !huge(r) && !/-totem|-starter/.test(r.identifier)), (r) => Number(r.species_id));
   const big = all.filter((r) => huge(r) && keep(Number(r.height), NaN)).flatMap((r) => {
     const s = sp.find((x) => x.id === Number(r.species_id));
     return s && !forms.get(s.id).some((f) => keep(Number(f.height), Number(f.weight))) ? [`${/eternamax/.test(r.identifier) ? "Eternamax" : "Gigantamax"} ${s.name}`] : [];
   });
-  const out = await ranked(`PokéAPI database (pokemon.csv): ${label}`, sp.filter((s) => forms.get(s.id).some((f) => keep(Number(f.height), Number(f.weight)))));
+  const out = await ranked(`PokéAPI database (pokemon.csv): ${label}`, sp.filter((s) => forms.get(s.id).some((f) => keep(Number(f.height), Number(f.weight)))),
+    // A species that's big enough stays big enough as a Gigantamax.
+    (id) => all.some((r) => r.id === id && (huge(r) ? bigger : keep(Number(r.height), Number(r.weight)))));
   return big.length ? { ...out, exact: big } : out;
 };
 /** A Bulbapedia category of species pages, "Pikachu (Pokémon)". */
@@ -63,9 +69,9 @@ export default {
   ...Object.fromEntries(Object.keys(LOOKS).map((t) => [`POKEMON_LOOK_${t.toUpperCase().replace("-", "_")}`, look(t)])),
   ...Object.fromEntries(TYPES.map((t) => [`POKEMON_${t.toUpperCase()}_MOVES`, moves(t)])),
   POKEMON_TINY: size("under 0.4 m", (h) => h < 4),
-  POKEMON_GIANT: size("3 m or more", (h) => h >= 30),
+  POKEMON_GIANT: size("3 m or more", (h) => h >= 30, true),
   POKEMON_LIGHT: size("1 kg or less", (_, w) => w <= 10),
-  POKEMON_HEAVY: size("over 460 kg", (_, w) => w > 4600),
+  POKEMON_HEAVY: size("over 460 kg", (_, w) => w > 4600, true),
   POKEMON_MEGA: async () => {
     const ids = new Set((await pokeRows("pokemon.csv")).filter((r) => /-mega(-|$)/.test(r.identifier)).map((r) => Number(r.species_id)));
     return ranked("PokéAPI database (pokemon.csv): species with a Mega Evolution (X/Y to Legends: Z-A)", (await species()).filter((s) => ids.has(s.id)));
