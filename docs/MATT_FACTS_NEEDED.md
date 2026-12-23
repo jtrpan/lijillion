@@ -18,8 +18,8 @@ Every prompt needs at least 6 answers in at least 4 tiers, plus one Michigan ans
 - The game-show decks lost their strikethrough (which marked wrong answers) when they were read as text, so only
   answers the slides state outright were used. A few ambiguous ones are listed under "Check before using" in
   `FRIEND_FINDS.md`.
-- Handle questions from the Discord read: who "Matthais" / "Feedersen" is (not Matt, per a 2017 list), who "[name]"
-  is, and whether "Spiky_Dude" is David and "easternwhitepine" is Brandon.
+- Handle questions from the Discord read: who "Matthais" / "Feedersen" is (not Matt, per a 2017 list),
+  and whether "Spiky_Dude" is David and "easternwhitepine" is Brandon.
 
 ## 3. Matt-specific lists that would make great prompts (only if you want them)
 Each would be a small closed list that only you can fill in. Skip any you'd rather keep out of the game.
