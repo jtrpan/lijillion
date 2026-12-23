@@ -1333,7 +1333,55 @@
       "Tea egg",
       "Air fried",
       "Poaching",
-      "Scrambeld"
+      "Scrambeld",
+      "Hard",
+      "Benny",
+      "Poach",
+      "Boil",
+      "Fry",
+      "Bake",
+      "Grill",
+      "Smoked",
+      "Custard",
+      "Soft scramble",
+      "Runny",
+      "French omelette",
+      "soft-boil",
+      "western sandwich",
+      "egg white",
+      "scrambled with cheese",
+      "baked in avocado",
+      "quiche lorraine",
+      "oven baked",
+      "instant pot",
+      "pressure cooked",
+      "pan fried",
+      "stir fried",
+      "crepe",
+      "boil it",
+      "frying",
+      "tortilla",
+      "egg bites",
+      "benedict",
+      "egg mcmuffin",
+      "eggs and soldiers",
+      "bbq",
+      "slow cooked",
+      "hard fried",
+      "steam",
+      "kwek kwek",
+      "egg curry",
+      "egg burger",
+      "dutch baby",
+      "sunny",
+      "egg salad sandwich",
+      "in a pan",
+      "roasted",
+      "smoke",
+      "water bath",
+      "eggs benny",
+      "wrap",
+      "folded"
     ],
     "reject": [
       "Raw",
@@ -1382,7 +1430,9 @@
       "CryptoLocker",
       "Colonial Pipline",
       "Conficer",
-      "petya"
+      "petya",
+      "Twitter bitcoin hack",
+      "Rockstar GTA 6 leak"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -1781,7 +1831,8 @@
       "Cavan Biggio",
       "Jose Bautsita",
       "Roy Haladay",
-      "A. J. Burnett"
+      "A. J. Burnett",
+      "Edwin"
     ],
     "reject": [
       "Dante Bichette",
@@ -2340,7 +2391,10 @@
       "Panthers",
       "Stars",
       "Wild",
-      "Kings"
+      "Kings",
+      "Bs",
+      "Jersey",
+      "LA"
     ],
     "reject": [
       "Belleville Senators",
@@ -3050,7 +3104,33 @@
       "Black pepper",
       "Cayenne",
       "Tumeric",
-      "Corriander"
+      "Corriander",
+      "Cajun",
+      "Everything seasoning",
+      "Weed",
+      "celery seed",
+      "coriander seeds",
+      "fresh basil",
+      "green onion",
+      "scallion",
+      "shallot",
+      "bouillon",
+      "nutritional yeast",
+      "rose hip",
+      "dried parsley",
+      "tony chachere",
+      "ranch seasoning",
+      "bbq rub",
+      "ginger powder",
+      "cocoa",
+      "lemon zest",
+      "tea",
+      "hibiscus",
+      "italian herbs",
+      "mixed herbs",
+      "curry",
+      "masala",
+      "dry mustard"
     ],
     "reject": [
       "Salt",
@@ -3192,7 +3272,8 @@
       "Felix Lengyel",
       "Fanum",
       "Pokimaine",
-      "Asmongol"
+      "Asmongol",
+      "Moistcritikal"
     ],
     "reject": [
       "Tyler2",
@@ -3392,7 +3473,87 @@
       "Crucifix",
       "Photograph",
       "Paintings",
-      "Posters"
+      "Posters",
+      "Lights",
+      "Christmas lights",
+      "Stockings",
+      "Wallpaper",
+      "Lamp",
+      "Light",
+      "Mask",
+      "Album",
+      "Family photos",
+      "Trophy",
+      "Phone",
+      "Keys",
+      "Kids drawings",
+      "Fan",
+      "Thermostat",
+      "Horseshoe",
+      "Cuckoo clock",
+      "art print",
+      "oil painting",
+      "framed photo",
+      "wedding photo",
+      "picture of dog",
+      "sports jersey",
+      "signed jersey",
+      "hockey jersey",
+      "band poster",
+      "anime poster",
+      "pokemon cards",
+      "tapestry rug",
+      "wall art",
+      "tv mount",
+      "projector",
+      "christmas wreath",
+      "stocking",
+      "ivy",
+      "vines",
+      "pots and pans",
+      "stop sign",
+      "coat",
+      "cowboy hat",
+      "towels",
+      "toilet paper",
+      "spice rack",
+      "surfboard",
+      "samurai sword",
+      "bow",
+      "bow and arrow",
+      "target",
+      "crest",
+      "coat of arms",
+      "name plate",
+      "letters",
+      "world map",
+      "pride flag",
+      "bell",
+      "wind chime",
+      "memo board",
+      "planner",
+      "to do list",
+      "key hooks",
+      "african mask",
+      "bird",
+      "deer",
+      "fishing rod",
+      "cds",
+      "wall lamp",
+      "canvas print",
+      "butterfly",
+      "clock radio",
+      "fire alarm",
+      "wall sticker",
+      "curtain rod",
+      "cabinet",
+      "hammock",
+      "tool rack",
+      "menu",
+      "sculpture",
+      "carpet",
+      "family tree",
+      "stained glass"
     ],
     "reject": [
       "Sofa",
@@ -3603,13 +3764,22 @@
       "Wolverine",
       "Miles Morales",
       "Squirrel Girl",
-      "Agent 33"
+      "Agent 33",
+      "Doom",
+      "Ego",
+      "miss marvel",
+      "doc oc",
+      "cloak and dagger",
+      "moon girl"
     ],
     "reject": [
       "Batman",
       "Superman",
       "Joker",
-      "Wonder Woman"
+      "Wonder Woman",
+      "Goku",
+      "Homelander",
+      "pikachu"
     ]
   },
   "dc-character": {
@@ -3644,13 +3814,38 @@
       "Kevin Durant",
       "Steve Nash",
       "Shai Gilgeous-Alexander",
-      "Manute Bol"
+      "Manute Bol",
+      "KD",
+      "Kawhi",
+      "Hakeem",
+      "Kareem",
+      "Wilt",
+      "AI",
+      "Dirk",
+      "Boban",
+      "Westbrook",
+      "Ant",
+      "Pippen",
+      "Zion",
+      "Klay",
+      "Melo",
+      "Kyrie",
+      "Cade",
+      "Darko",
+      "Lauri",
+      "Sabonis",
+      "Chet",
+      "Jrue"
     ],
     "reject": [
       "Tom Brady",
       "Wayne Gretzky",
       "Drake",
-      "Messi"
+      "Messi",
+      "Air Bud",
+      "Serena Williams",
+      "Lionel Messi",
+      "Ricky Bobby"
     ]
   },
   "raptors-player": {
@@ -3663,13 +3858,23 @@
       "VanVleet",
       "Scottie Barnes",
       "OG Anunoby",
-      "Stoudamire"
+      "Stoudamire",
+      "DeMar",
+      "Jonas",
+      "Tracy",
+      "Sandro",
+      "Bebe"
     ],
     "reject": [
       "Drake",
       "LeBron James",
       "Michael Jordan",
-      "Masai Ujiri"
+      "Masai Ujiri",
+      "Kobe Bryant",
+      "Steph Curry",
+      "Nick Nurse",
+      "Giannis",
+      "Zach LaVine"
     ]
   },
   "leafs-player": {
@@ -3683,13 +3888,22 @@
       "Gilmour",
       "Sundin",
       "Barilko",
-      "Phaneuf"
+      "Phaneuf",
+      "JT",
+      "Mo",
+      "Soup"
     ],
     "reject": [
       "Gretzky",
       "Daniel Alfredsson",
       "Brady Tkachuk",
-      "Crosby"
+      "Crosby",
+      "Wayne Gretzky",
+      "Sidney Crosby",
+      "Drake",
+      "David Ayres",
+      "Lars Eller",
+      "Shea Weber"
     ]
   },
   "nhl-goalie": {
@@ -3703,13 +3917,20 @@
       "Lalime",
       "Hammond",
       "Sawchuk",
-      "Vasilevskiy"
+      "Vasilevskiy",
+      "Igor",
+      "Ozzy",
+      "Freddie Andersen"
     ],
     "reject": [
       "Gretzky",
       "Crosby",
       "Ovechkin",
-      "Erik Karlsson"
+      "Erik Karlsson",
+      "Wayne Gretzky",
+      "Connor McDavid",
+      "Sidney Crosby",
+      "Gordon Bombay"
     ]
   },
   "nfl-qb": {
@@ -3721,13 +3942,25 @@
       "Burrow",
       "Rodgers",
       "Tebow",
-      "Flutie"
+      "Flutie",
+      "Vick",
+      "Dak",
+      "Baker",
+      "Tua",
+      "Big Dick Nick",
+      "Matty Ice",
+      "Jimmy G"
     ],
     "reject": [
       "Travis Kelce",
       "Kelce",
       "Jerry Rice",
-      "Gretzky"
+      "Gretzky",
+      "Rob Gronkowski",
+      "Michael Jordan",
+      "Randy Moss",
+      "Saquon Barkley",
+      "Air Bud"
     ]
   },
   "pokemon-fairy": {
@@ -3904,12 +4137,18 @@
       "Arrested Development",
       "Letterkenny",
       "Corner Gas",
-      "B99"
+      "B99",
+      "Parks and Rec",
+      "SNL",
+      "Curb",
+      "Monty Python"
     ],
     "reject": [
       "Breaking Bad",
       "Game of Thrones",
-      "The Wire"
+      "The Wire",
+      "Chernobyl",
+      "Shrek"
     ]
   },
   "tv-anime": {
@@ -3921,12 +4160,22 @@
       "JoJo",
       "Doraemon",
       "Pokemon",
-      "Haikyu"
+      "Haikyu",
+      "OPM",
+      "SAO",
+      "NGE",
+      "Mob Psycho",
+      "Cyberpunk Edgerunners",
+      "Edgerunners",
+      "Shield Hero",
+      "Kuroko",
+      "Gundam"
     ],
     "reject": [
       "Spirited Away",
       "Avatar: The Last Airbender",
-      "SpongeBob"
+      "SpongeBob",
+      "Friends"
     ]
   },
   "poker-hand": {
@@ -3985,14 +4234,24 @@
       "Athena",
       "Hestia",
       "Hercules",
-      "Ares"
+      "Ares",
+      "zues",
+      "aries",
+      "the fates",
+      "muse",
+      "calliope"
     ],
     "reject": [
       "Thor",
       "Odin",
       "Jupiter",
       "Achilles",
-      "Medusa"
+      "Medusa",
+      "loki",
+      "mars",
+      "venus",
+      "horus",
+      "minotaur"
     ]
   },
   "norse-god": {
@@ -4023,12 +4282,49 @@
       "Edge",
       "IE",
       "Netscape",
-      "Opera"
+      "Opera",
+      "Mozilla",
+      "Dia",
+      "Kiwi",
+      "Min",
+      "AOL",
+      "Wii Internet Channel",
+      "chrom",
+      "explorer",
+      "ddg",
+      "opera touch",
+      "safari mobile",
+      "nyxt",
+      "servo",
+      "sidekick",
+      "shift",
+      "wavebox",
+      "ghost browser",
+      "perplexity comet",
+      "duckduckgo browser",
+      "avg browser",
+      "epic privacy browser",
+      "torch",
+      "sogou",
+      "rockmelt",
+      "icab",
+      "hotjava",
+      "viola",
+      "gx",
+      "samsung",
+      "ms explorer"
     ],
     "reject": [
       "Google",
       "Windows",
-      "Bing"
+      "Bing",
+      "Gmail",
+      "Photoshop",
+      "Minecraft",
+      "Facebook",
+      "netflix",
+      "spotify",
+      "reddit"
     ]
   },
   "social-app": {
@@ -4090,12 +4386,54 @@
       "Feta",
       "Gouda",
       "Casu marzu",
-      "Oka"
+      "Oka",
+      "Mozza",
+      "Parm",
+      "Goat",
+      "Marble",
+      "American",
+      "Queso",
+      "Old cheddar",
+      "White cheddar",
+      "Philadelphia",
+      "Nacho cheese",
+      "Smoked gouda",
+      "Cheese whiz",
+      "Vegan cheese",
+      "Cheestrings",
+      "extra old cheddar",
+      "parmasean",
+      "provolone cheese",
+      "jack",
+      "kraft",
+      "tex mex",
+      "mexican blend",
+      "cheese slices",
+      "double cream brie",
+      "cottage",
+      "panir",
+      "blue stilton",
+      "irish cheddar",
+      "bufala",
+      "buffalo mozzarella",
+      "labneh",
+      "smoked cheddar",
+      "cream",
+      "nacho",
+      "smoked",
+      "sharp cheddar"
     ],
     "reject": [
       "Milk",
       "Butter",
-      "Yogurt"
+      "Yogurt",
+      "Tofu",
+      "Ham",
+      "cracker",
+      "jam",
+      "bacon",
+      "beer",
+      "margarine"
     ]
   },
   "cocktail": {
@@ -4105,12 +4443,21 @@
       "Caesar",
       "Old Fashioned",
       "Pina Colada",
-      "Corpse Reviver"
+      "Corpse Reviver",
+      "Vodka cran",
+      "Eggnog",
+      "Lychee martini",
+      "Vodka water",
+      "Tequila soda",
+      "Trash can"
     ],
     "reject": [
       "Beer",
       "Wine",
-      "Coke"
+      "Coke",
+      "Milk",
+      "Heineken",
+      "Ketchup"
     ]
   },
   "bread": {
@@ -4121,12 +4468,74 @@
       "Bagel",
       "Bannock",
       "Pita",
-      "Croissant"
+      "Croissant",
+      "Wheat",
+      "Montreal bagel",
+      "Kaiser",
+      "Cinnamon raisin",
+      "Marble rye",
+      "12 grain",
+      "Pizza",
+      "Sub",
+      "Hoagie",
+      "Submarine bun",
+      "Dempster's",
+      "Gluten free",
+      "Italian",
+      "Italian bread",
+      "Portuguese bun",
+      "Sliced",
+      "Batard",
+      "Oat",
+      "Flax",
+      "Hawaiian",
+      "brown",
+      "whole grain bread",
+      "whole grain",
+      "wrap",
+      "wraps",
+      "garlic toast",
+      "cheddar bread",
+      "jalapeno bread",
+      "ciabatta bun",
+      "brioche bun",
+      "pretzel bun",
+      "challa",
+      "banana loaf",
+      "lemon loaf",
+      "cranberry bread",
+      "raisin toast",
+      "rye toast",
+      "light rye",
+      "dark rye",
+      "sprouted grain",
+      "keto bread",
+      "pizza dough",
+      "bao bun",
+      "peasant bread",
+      "artisan bread",
+      "country loaf",
+      "loaf",
+      "tea biscuit",
+      "pan au chocolat",
+      "challah bread",
+      "french",
+      "white wonder bread",
+      "honey oat",
+      "oatmeal",
+      "potato"
     ],
     "reject": [
       "Butter",
       "Cake",
-      "Cookie"
+      "Cookie",
+      "Rice",
+      "Pasta",
+      "Cheese",
+      "Steak",
+      "soup",
+      "noodle",
+      "milk"
     ]
   },
   "pokemon-gen2": {
@@ -4263,12 +4672,18 @@
       "Brady Tkachuk",
       "Bobby Orr",
       "Billy Smith",
-      "Matthews"
+      "Matthews",
+      "Teemu",
+      "Leon",
+      "Willy Nylander",
+      "JT"
     ],
     "reject": [
       "LeBron James",
       "Tom Brady",
-      "Messi"
+      "Messi",
+      "Happy Gilmore",
+      "Gordon Bombay"
     ]
   },
   "canadiens-player": {
@@ -4280,12 +4695,17 @@
       "Koivu",
       "Patrick Roy",
       "Dryden",
-      "Vezina"
+      "Vezina",
+      "Slaf"
     ],
     "reject": [
       "Gretzky",
       "Alfredsson",
-      "Crosby"
+      "Crosby",
+      "Mario Lemieux",
+      "Mats Sundin",
+      "Wayne Gretzky",
+      "Auston Matthews"
     ]
   },
   "oilers-player": {
@@ -4295,12 +4715,18 @@
       "Draisaitl",
       "Messier",
       "Taylor Hall",
-      "Semenko"
+      "Semenko",
+      "Drai",
+      "Hallsy"
     ],
     "reject": [
       "Crosby",
       "Ovechkin",
-      "Alfredsson"
+      "Alfredsson",
+      "Sidney Crosby",
+      "Auston Matthews",
+      "Jarome Iginla",
+      "Daniel Sedin"
     ]
   },
   "canucks-player": {
@@ -4317,7 +4743,10 @@
     "reject": [
       "Gretzky",
       "Crosby",
-      "Alfredsson"
+      "Alfredsson",
+      "Connor McDavid",
+      "Sidney Crosby",
+      "Jarome Iginla"
     ]
   },
   "flames-player": {
@@ -4331,7 +4760,10 @@
     "reject": [
       "Gretzky",
       "Crosby",
-      "Alfredsson"
+      "Alfredsson",
+      "Connor McDavid",
+      "Wayne Gretzky",
+      "Ovechkin"
     ]
   },
   "tv-netflix": {
@@ -4342,12 +4774,19 @@
       "The Witcher",
       "Lilyhammer",
       "Drive to Survive",
-      "Arcane"
+      "Arcane",
+      "OITNB",
+      "Bojack",
+      "Blue Eye Samurai",
+      "Dahmer"
     ],
     "reject": [
       "Breaking Bad",
       "The Office",
-      "Friends"
+      "Friends",
+      "Game of Thrones",
+      "The Boys",
+      "Ted Lasso"
     ]
   },
   "tv-hbo": {
@@ -4358,12 +4797,21 @@
       "The Last of Us",
       "Euphoria",
       "Oz",
-      "Succession"
+      "Succession",
+      "TLOU",
+      "Curb",
+      "SATC",
+      "HOTD",
+      "John Oliver",
+      "Mr Show"
     ],
     "reject": [
       "Breaking Bad",
       "Stranger Things",
-      "Friends"
+      "Friends",
+      "The Office",
+      "Dexter",
+      "Mad Men"
     ]
   },
   "nintendo-game": {
@@ -4460,7 +4908,12 @@
     "reject": [
       "Gretzky",
       "Crosby",
-      "Alfredsson"
+      "Alfredsson",
+      "Carey Price",
+      "Sidney Crosby",
+      "Auston Matthews",
+      "Mats Sundin",
+      "Kovalev"
     ]
   },
   "penguins-player": {
@@ -4470,12 +4923,22 @@
       "Malkin",
       "Fleury",
       "Kessel",
-      "Syl Apps"
+      "Syl Apps",
+      "Mario",
+      "m.a. fleury",
+      "ulf"
     ],
     "reject": [
       "Gretzky",
       "Ovechkin",
-      "Alfredsson"
+      "Alfredsson",
+      "Claude Giroux",
+      "Wayne Gretzky",
+      "Patrick Kane",
+      "lundqvist",
+      "toews",
+      "giroux",
+      "mcdavid"
     ]
   },
   "rangers-player": {
@@ -4489,7 +4952,12 @@
     "reject": [
       "Crosby",
       "Alfredsson",
-      "Brady"
+      "Brady",
+      "Mario Lemieux",
+      "John Tavares",
+      "Martin Brodeur",
+      "Marty Turco",
+      "Ovechkin"
     ]
   },
   "blackhawks-player": {
@@ -4503,7 +4971,10 @@
     "reject": [
       "Crosby",
       "Alfredsson",
-      "Michael Jordan"
+      "Michael Jordan",
+      "Steve Yzerman",
+      "Sidney Crosby",
+      "Brett Hull"
     ]
   },
   "red-wings-player": {
@@ -4513,12 +4984,16 @@
       "Lidstrom",
       "Datsyuk",
       "Ted Lindsay",
-      "Alfredsson"
+      "Alfredsson",
+      "Ozzy"
     ],
     "reject": [
       "Crosby",
       "Eminem",
-      "Gretzky"
+      "Gretzky",
+      "Patrick Roy",
+      "Joe Sakic",
+      "Mario Lemieux"
     ]
   },
   "office-character": {
@@ -4529,11 +5004,22 @@
       "Mose",
       "Holly",
       "Toby",
-      "Rachel"
+      "Rachel",
+      "Carol",
+      "Cathy",
+      "Penny",
+      "Ryan the temp"
     ],
     "reject": [
       "Ross",
-      "Sheldon"
+      "Sheldon",
+      "Leslie Knope",
+      "Ross Geller",
+      "Homer Simpson",
+      "Ron Swanson",
+      "Leslie",
+      "Chandler",
+      "Batman"
     ]
   },
   "friends-character": {
@@ -4546,12 +5032,27 @@
       "Phoebe",
       "Gary",
       "Doug",
-      "Joanna"
+      "Joanna",
+      "Amy",
+      "Jill",
+      "Elizabeth",
+      "Will",
+      "Chip",
+      "Holden McGroin",
+      "Dr Ramoray",
+      "Ross's monkey",
+      "Phoebe's brother",
+      "Bing"
     ],
     "reject": [
       "Dwight",
       "Michael Scott",
-      "Sheldon"
+      "Sheldon",
+      "Seinfeld",
+      "Kramer",
+      "Barney",
+      "Homer",
+      "Newman"
     ]
   },
   "spongebob-character": {
@@ -4561,12 +5062,22 @@
       "Squidward",
       "Plankton",
       "Gary",
-      "DoodleBob"
+      "DoodleBob",
+      "My leg guy",
+      "Grandma SpongeBob",
+      "Fish head",
+      "Handsome Squidward",
+      "Mr Krabs mom",
+      "snail"
     ],
     "reject": [
       "Nemo",
       "Dory",
-      "Mickey Mouse"
+      "Mickey Mouse",
+      "Homer Simpson",
+      "Timmy Turner",
+      "Ariel",
+      "Moana"
     ]
   },
   "pokemon-professor": {
@@ -4611,12 +5122,18 @@
       "Kovalchuk",
       "Byfuglien",
       "Laine",
-      "Patrik Stefan"
+      "Patrik Stefan",
+      "Gabe Vilardi",
+      "Slava Kozlov"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Connor McDavid",
+      "Curtis Joseph Smith",
+      "Kaprizov"
     ]
   },
   "capitals-player": {
@@ -4626,12 +5143,16 @@
       "Backstrom",
       "Oshie",
       "Holtby",
-      "Rod Langway"
+      "Rod Langway",
+      "The Great 8"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Wayne Gretzky",
+      "Mark Messier"
     ]
   },
   "flyers-player": {
@@ -4641,12 +5162,16 @@
       "Giroux",
       "Hextall",
       "The Hammer",
-      "Dave Schultz"
+      "Dave Schultz",
+      "Simmer"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Mario Lemieux",
+      "Martin Brodeur"
     ]
   },
   "avalanche-player": {
@@ -4656,12 +5181,16 @@
       "Makar",
       "Forsberg",
       "Patrick Roy",
-      "Peter Stastny"
+      "Peter Stastny",
+      "Nate"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Steve Yzerman",
+      "Wayne Gretzky",
+      "Eric Lindros"
     ]
   },
   "lightning-player": {
@@ -4672,12 +5201,17 @@
       "Hedman",
       "Lecavalier",
       "St. Louis",
-      "Chris Kontos"
+      "Chris Kontos",
+      "Pointer",
+      "Vinny Lecavalier"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Alex Ovechkin",
+      "Pavel Bure"
     ]
   },
   "golden-knights-player": {
@@ -4686,13 +5220,19 @@
       "Eichel",
       "Mark Stone",
       "Marchessault",
-      "Engelland"
+      "Engelland",
+      "Marchy",
+      "Petro"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
       "McDavid",
-      "Gretzky"
+      "Gretzky",
+      "Sidney Crosby",
+      "Joe Pavelski",
+      "Patrick Kane",
+      "Wayne Gretzky"
     ]
   },
   "pokemon-gen5": {
@@ -4775,12 +5315,22 @@
       "Moe",
       "Apu",
       "Krusty",
-      "Grimey"
+      "Grimey",
+      "Seymour",
+      "Mr Plow",
+      "Herb",
+      "Grandpa",
+      "Rod and Todd",
+      "Kang and Kodos",
+      "Ralphie",
+      "Barts teacher"
     ],
     "reject": [
       "Peter Griffin",
       "Stewie",
-      "SpongeBob"
+      "SpongeBob",
+      "Fry",
+      "Shrek"
     ]
   },
   "zelda-game": {
@@ -4843,12 +5393,17 @@
       "Rene Robert",
       "Danny Briere",
       "Miller",
-      "UPL"
+      "UPL",
+      "Tage",
+      "Marty Biron"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "Taro Tsujimoto"
+      "Taro Tsujimoto",
+      "Daniel Alfredsson",
+      "Sidney Crosby",
+      "Mats Sundin"
     ]
   },
   "kings-player": {
@@ -4858,12 +5413,20 @@
       "Quick",
       "Doughty",
       "Dionne",
-      "Bernie Nicholls"
+      "Bernie Nicholls",
+      "gabe vilardi"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "LeBron James"
+      "LeBron James",
+      "Sidney Crosby",
+      "Ryan Getzlaf",
+      "Mario Lemieux",
+      "Joe Thornton",
+      "getzlaf",
+      "mcdavid",
+      "brodeur"
     ]
   },
   "islanders-player": {
@@ -4873,12 +5436,16 @@
       "Potvin",
       "Tavares",
       "Barzal",
-      "Nystrom"
+      "Nystrom",
+      "DP"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "Lundqvist"
+      "Lundqvist",
+      "Henrik Lundqvist",
+      "Sidney Crosby",
+      "Mark Messier"
     ]
   },
   "devils-player": {
@@ -4889,12 +5456,17 @@
       "Hischier",
       "Scott Stevens",
       "Daneyko",
-      "Lanny McDonald"
+      "Lanny McDonald",
+      "Nico"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Quinn Hughes",
+      "Mike Richter",
+      "Eric Lindros"
     ]
   },
   "hurricanes-player": {
@@ -4904,12 +5476,18 @@
       "Aho",
       "Ron Francis",
       "Gordie Howe",
-      "Svechnikov"
+      "Svechnikov",
+      "Svech",
+      "Brindy",
+      "Freddie"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Wayne Gretzky",
+      "Alex Ovechkin"
     ]
   },
   "stars-player": {
@@ -4919,12 +5497,20 @@
       "Seguin",
       "Brett Hull",
       "Neal Broten",
-      "Dino Ciccarelli"
+      "Dino Ciccarelli",
+      "kris barch"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "Dak Prescott"
+      "Dak Prescott",
+      "Sidney Crosby",
+      "Wayne Gretzky",
+      "Marian Gaborik",
+      "Zach Parise",
+      "mcdavid",
+      "makar",
+      "auston matthews"
     ]
   },
   "blues-player": {
@@ -4934,12 +5520,18 @@
       "Binnington",
       "Pietrangelo",
       "Red Berenson",
-      "Pronger"
+      "Pronger",
+      "Hullie",
+      "Vladdy"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Patrick Kane",
+      "Bobby Hull",
+      "Mario Lemieux"
     ]
   },
   "panthers-player": {
@@ -4950,12 +5542,19 @@
       "Luongo",
       "Bure",
       "Mellanby",
-      "Brady Tkachuk"
+      "Brady Tkachuk",
+      "Chucky",
+      "Reino",
+      "Swaggy",
+      "Joker"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "Chabot"
+      "Chabot",
+      "Sidney Crosby",
+      "Steven Stamkos",
+      "Wayne Gretzky"
     ]
   },
   "got-character": {
@@ -4969,12 +5568,23 @@
       "Ned",
       "Hodor",
       "The Hound",
-      "Hot Pie"
+      "Hot Pie",
+      "Cat",
+      "Lancel",
+      "Hizdahr",
+      "Dickon",
+      "john snow",
+      "bran the broken",
+      "faceless man"
     ],
     "reject": [
       "Frodo",
       "Gandalf",
-      "Geralt"
+      "Geralt",
+      "Aragorn",
+      "Legolas",
+      "Merlin",
+      "Shrek"
     ]
   },
   "canadian-musician": {
@@ -5034,7 +5644,9 @@
     "reject": [
       "Tony Soprano",
       "Dexter",
-      "Kim Wexler"
+      "Kim Wexler",
+      "Dexter Morgan",
+      "Chuck McGill"
     ]
   },
   "canadian-food": {
@@ -5045,13 +5657,70 @@
       "Nanaimo bar",
       "KD",
       "Ketchup chips",
-      "Hawaiian pizza"
+      "Hawaiian pizza",
+      "Bagels",
+      "Salmon",
+      "Alberta beef",
+      "Moosehead",
+      "Donuts",
+      "Oh Henry",
+      "Swiss Chalet",
+      "PEI potatoes",
+      "PEI mussels",
+      "Nova Scotia blueberry grunt",
+      "Seal",
+      "Moose",
+      "Bison burger",
+      "Vachon cakes",
+      "Digby scallops",
+      "Oka",
+      "Maple bacon",
+      "Maple cookies",
+      "Rye",
+      "Arctic char",
+      "Molson",
+      "Labatt Blue",
+      "maple fudge",
+      "maple syrup candy",
+      "syrup",
+      "pancakes with maple syrup",
+      "lays ketchup",
+      "wunderbar",
+      "bagel",
+      "smoked meat sandwich",
+      "montreal smoked meat sandwich",
+      "schwartzs",
+      "peameal bacon sandwich",
+      "bacon",
+      "elk",
+      "venison",
+      "sockeye salmon",
+      "cod",
+      "blueberry pie",
+      "rhubarb pie",
+      "caesar drink",
+      "beer",
+      "milk bags",
+      "passion flakie",
+      "shawarma",
+      "ottawa shawarma",
+      "bison",
+      "maple ice cream",
+      "maple donut",
+      "pickerel",
+      "steak"
     ],
     "reject": [
       "Tim Hortons",
       "Pancakes",
       "Hamburger",
-      "Sushi"
+      "Sushi",
+      "Tacos",
+      "Haggis",
+      "Pierogi of Mars",
+      "Croque monsieur",
+      "burrito",
+      "paella"
     ]
   },
   "sharks-player": {
@@ -5067,7 +5736,10 @@
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Patrick Kane",
+      "Ryan Getzlaf"
     ]
   },
   "ducks-player": {
@@ -5077,12 +5749,20 @@
       "Selanne",
       "Kariya",
       "Giguere",
-      "Guy Hebert"
+      "Guy Hebert",
+      "Teemu"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Charlie Conway",
+      "Gordon Bombay",
+      "Goldberg",
+      "Drew Doughty",
+      "Rick Nash",
+      "Mike Richter"
     ]
   },
   "predators-player": {
@@ -5097,7 +5777,11 @@
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Erik Karlsson",
+      "Wayne Gretzky",
+      "Brett Hull"
     ]
   },
   "wild-player": {
@@ -5106,12 +5790,20 @@
       "Parise",
       "Mikko Koivu",
       "Suter",
-      "Gaborik"
+      "Gaborik",
+      "Boogeyman",
+      "Zuccy"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Mike Modano",
+      "Zach Hyman",
+      "Patrick Kane",
+      "Mike Bossy",
+      "Jordan Staal"
     ]
   },
   "kraken-player": {
@@ -5125,7 +5817,12 @@
     "reject": [
       "Crosby",
       "Alfredsson",
-      "McDavid"
+      "McDavid",
+      "Sidney Crosby",
+      "Brent Burns",
+      "Patrick Marleau",
+      "Marshawn Lynch",
+      "Tie Domi"
     ]
   },
   "halo-game": {
@@ -5212,12 +5909,26 @@
       "Eddie",
       "Vecna",
       "Demogorgon",
-      "Alexei"
+      "Alexei",
+      "Troy",
+      "Dipshit Derek",
+      "dustins mom",
+      "Mr Wheeler",
+      "Jim",
+      "number one",
+      "Will's mom"
     ],
     "reject": [
       "Spock",
       "Wednesday",
-      "Hodor"
+      "Hodor",
+      "Harry Potter",
+      "Sheldon Cooper",
+      "Freddy Krueger",
+      "Pennywise",
+      "Harry",
+      "Buffy",
+      "Dexter"
     ]
   },
   "avatar-character": {
@@ -5229,12 +5940,17 @@
       "Toph",
       "Iroh",
       "Appa",
-      "Cabbage Merchant"
+      "Cabbage Merchant",
+      "My cabbages",
+      "Poppy"
     ],
     "reject": [
       "Korra",
       "Neytiri",
-      "Jake Sully"
+      "Jake Sully",
+      "Naruto",
+      "Asami",
+      "Tenzin"
     ]
   },
   "pizza-topping": {
@@ -5246,12 +5962,81 @@
       "Olives",
       "Bacon",
       "Anchovies",
-      "Corn"
+      "Corn",
+      "Tomato sauce",
+      "Donair",
+      "Philly steak",
+      "Truffle oil",
+      "Nutella",
+      "Caramelized onions",
+      "Smoked salmon",
+      "Balsamic glaze",
+      "Calabrian chili",
+      "Mac and cheese",
+      "Fries",
+      "Lettuce",
+      "Kebab",
+      "Mayo",
+      "Curry",
+      "Salt",
+      "Vegan cheese",
+      "Peperoncini",
+      "Ghost peppers",
+      "Asparagus",
+      "Beans",
+      "Lobster",
+      "Crab",
+      "Cilantro",
+      "Gyro",
+      "more cheese",
+      "double cheese",
+      "shrooms",
+      "bacon crumble",
+      "cherry tomatoes",
+      "tomato slices",
+      "fresh basil",
+      "roasted garlic",
+      "bbq sauce",
+      "chicken bacon ranch",
+      "hamburger",
+      "parm",
+      "roasted vegetables",
+      "veggies",
+      "vegetables",
+      "cauliflower",
+      "peas",
+      "fried egg",
+      "seafood",
+      "duck",
+      "philly cheesesteak",
+      "cheese steak",
+      "donair meat",
+      "perogies",
+      "spam",
+      "tofu",
+      "kimchi",
+      "nuts",
+      "walnuts",
+      "marshmallow",
+      "doritos",
+      "chips",
+      "stuffed crust",
+      "crust",
+      "mozzarella cheese",
+      "meat",
+      "italian meat"
     ],
     "reject": [
       "Pizza",
       "Hawaiian",
-      "Ice cream"
+      "Ice cream",
+      "Margherita",
+      "Meat lovers",
+      "Soap",
+      "Rocks",
+      "cardboard",
+      "toothpaste",
+      "glass"
     ]
   },
   "south-park-character": {
@@ -5264,11 +6049,25 @@
       "Randy",
       "Mr. Garrison",
       "Towelie",
-      "Peter Griffin"
+      "Peter Griffin",
+      "Cartman's mom",
+      "Mayor",
+      "Grandpa",
+      "Tegridy",
+      "Kyle's mom",
+      "kyles mom",
+      "cartmans mom",
+      "stan's dad",
+      "stan's sister"
     ],
     "reject": [
       "Homer",
-      "Bart"
+      "Bart",
+      "Homer Simpson",
+      "Rick Sanchez",
+      "SpongeBob",
+      "Bender",
+      "Marge"
     ]
   },
   "family-guy-character": {
@@ -5279,43 +6078,242 @@
       "Lois",
       "Meg",
       "Quagmire",
-      "Giant Chicken"
+      "Giant Chicken",
+      "Asian Reporter",
+      "The chicken",
+      "Old man Herbert",
+      "Stewie's teddy",
+      "chicken",
+      "mayor",
+      "the maid",
+      "brians girlfriend"
     ],
     "reject": [
       "Homer",
       "Cartman",
-      "Bart"
+      "Bart",
+      "Bender",
+      "Marge"
     ]
   },
   "burger-chain": {
     "accept": [
       "The Works",
       "Burger Priest",
-      "Mcdonald"
+      "Mcdonald",
+      "McDicks",
+      "South Street",
+      "Freddy's",
+      "Max",
+      "Byron"
+    ],
+    "reject": [
+      "Pizza Hut",
+      "Subway",
+      "Taco Bell",
+      "Domino's"
     ]
   },
   "hockey-slang": {
     "accept": [
       "Celly",
       "Bender",
-      "Tilly"
+      "Tilly",
+      "Top cheddar",
+      "Hatty",
+      "Clap bomb",
+      "Dirty",
+      "Backdoor",
+      "Breezers",
+      "Cookie",
+      "Tarp off",
+      "Buckle",
+      "Jesus save",
+      "Riding the pine",
+      "Wheel snipe celly",
+      "Hoser",
+      "Bardownski",
+      "Yard sale",
+      "Turnstile",
+      "Screen",
+      "dangle snipe celly",
+      "sniping",
+      "buds",
+      "boys",
+      "bud",
+      "wheelin",
+      "for the boys",
+      "mullet",
+      "one-t",
+      "one tee",
+      "rip",
+      "snipe show",
+      "sandpaper",
+      "dust up",
+      "tilt",
+      "chuck knuckles",
+      "drop em",
+      "fisticuffs",
+      "suicides",
+      "pond",
+      "puck hog",
+      "puck luck",
+      "natty hatty",
+      "pipe",
+      "crossbar",
+      "iron",
+      "ping",
+      "post and in",
+      "upper 90",
+      "roof",
+      "roof daddy",
+      "roofed it",
+      "changeup",
+      "wobbler",
+      "paddle down",
+      "stand on his head",
+      "blue paint",
+      "dirty areas",
+      "pp",
+      "the bin",
+      "zebra",
+      "zebras",
+      "stripes",
+      "hosers",
+      "sweater",
+      "tape job",
+      "tilt the ice",
+      "call up",
+      "wagon",
+      "rocket",
+      "zam",
+      "cookies",
+      "chel",
+      "keepaway",
+      "giver",
+      "give'r",
+      "donkey",
+      "donkeys",
+      "the show",
+      "bottom six",
+      "fourth liner",
+      "tarps off"
     ],
     "reject": [
       "tripping",
       "slashing",
       "game misconduct",
-      "cross-checking"
+      "cross-checking",
+      "Touchdown",
+      "Home run",
+      "Dribble",
+      "slam dunk",
+      "strike",
+      "corner kick"
     ]
   },
   "wendys-menu": {
     "accept": [
       "Nuggets",
-      "JBC"
+      "JBC",
+      "Poutine",
+      "Asiago chicken club",
+      "Asiago ranch",
+      "Pretzel burger",
+      "Mushroom melt",
+      "Salad",
+      "Burger",
+      "Coke",
+      "Coffee",
+      "Iced coffee",
+      "Chicken strips",
+      "Tendies",
+      "Potato wedges",
+      "Croissant",
+      "Classic Triple",
+      "Cookie",
+      "Plant based burger",
+      "Water",
+      "Bacon portabella melt"
+    ],
+    "reject": [
+      "Big Mac",
+      "Whopper",
+      "McNuggets",
+      "Zinger"
     ]
   },
   "bbq-meat": {
+    "accept": [
+      "Steak",
+      "Burgers",
+      "Drumsticks",
+      "Turkey leg",
+      "Pulled chicken",
+      "Salmon",
+      "Lamb shoulder",
+      "Hot dogs",
+      "Bacon",
+      "Pig",
+      "Pork",
+      "Beef",
+      "Kebabs",
+      "Duck",
+      "Country style ribs",
+      "Galbi",
+      "Korean BBQ",
+      "Brat",
+      "Dino ribs",
+      "Shrimp",
+      "Tongue",
+      "Venison",
+      "Half chicken",
+      "Brisket point",
+      "Flat",
+      "Meatballs",
+      "pulled beef",
+      "smoked wings",
+      "plate ribs",
+      "jalapeno poppers",
+      "chicken leg",
+      "jerk chicken",
+      "kabobs",
+      "burger",
+      "burnt end",
+      "corned beef",
+      "roast beef",
+      "beef jerky",
+      "smoked ham",
+      "trout",
+      "chuck",
+      "flank",
+      "skirt",
+      "london broil",
+      "filet",
+      "pork collar",
+      "pork cheek",
+      "pulled turkey",
+      "turkey breast",
+      "spam",
+      "gator",
+      "rabbit",
+      "quail",
+      "pork belly burnt ends",
+      "smash burger",
+      "bison",
+      "hotdogs"
+    ],
     "reject": [
-      "Steak"
+      "Coleslaw",
+      "Cornbread",
+      "Tofu",
+      "Baked beans",
+      "Mac and cheese",
+      "potato salad",
+      "beer",
+      "corn",
+      "ketchup",
+      "watermelon"
     ]
   },
   "mlb-team": {
@@ -5324,17 +6322,39 @@
       "Tigers",
       "Royals",
       "Cleveland Indians",
-      "Expos"
+      "Expos",
+      "Yanks",
+      "Cubbies",
+      "Stros",
+      "Ms",
+      "Oakland",
+      "Cleveland",
+      "Os",
+      "Brew Crew",
+      "Cards"
     ],
-    "reject": []
+    "reject": [
+      "Raptors",
+      "Leafs"
+    ]
   },
   "nba-team": {
     "accept": [
       "Sixers",
       "Cavs",
-      "Seattle SuperSonics"
+      "Seattle SuperSonics",
+      "Raps",
+      "LA Lakers",
+      "GSW",
+      "Philly",
+      "Pels",
+      "Grizz",
+      "Miami"
     ],
-    "reject": []
+    "reject": [
+      "Blue Jays",
+      "Yankees"
+    ]
   },
   "nfl-team": {
     "accept": [
@@ -5392,9 +6412,15 @@
   "canada-pm": {
     "accept": [
       "Pearson",
-      "Clark"
+      "Clark",
+      "Dief"
     ],
-    "reject": []
+    "reject": [
+      "Pierre Poilievre",
+      "Jagmeet Singh",
+      "Doug Ford",
+      "Barack Obama"
+    ]
   },
   "hsbg-hero": {
     "accept": [
@@ -5662,7 +6688,10 @@
       "Carey Price",
       "Patrick Roy",
       "Brady Tkachuk",
-      "Jason Spezza"
+      "Jason Spezza",
+      "Henrik Lundqvist",
+      "Alfredsson",
+      "Martin Brodeur"
     ]
   },
   "siege-operator": {
@@ -5767,13 +6796,43 @@
       "waffles",
       "steak",
       "shark",
-      "lobster"
+      "lobster",
+      "Beer",
+      "Beer cans",
+      "Eggo",
+      "Bottles",
+      "Garbage",
+      "Pop",
+      "Cups",
+      "Popcorn",
+      "Underwear",
+      "Food",
+      "Debris",
+      "ball cap",
+      "teddy",
+      "plastic rat",
+      "beers",
+      "pop cans",
+      "trash",
+      "panties",
+      "duck",
+      "plush",
+      "glow sticks",
+      "bracelets",
+      "wristbands",
+      "cans"
     ],
     "reject": [
       "Gloves",
       "Pucks",
       "Tomatoes",
-      "Confetti"
+      "Confetti",
+      "Car",
+      "Zamboni",
+      "Couch",
+      "Elephant",
+      "truck",
+      "piano"
     ]
   },
   "stanley-cup-winner": {
@@ -5789,14 +6848,19 @@
       "kenora thistles",
       "silver seven",
       "montreal wanderers",
-      "seattle metropolitans"
+      "seattle metropolitans",
+      "Toronto St Pats"
     ],
     "reject": [
       "Canucks",
       "Sabres",
       "Nordiques",
       "Columbus Blue Jackets",
-      "Utah Mammoth"
+      "Utah Mammoth",
+      "Sharks",
+      "Jets",
+      "Predators",
+      "Kraken"
     ]
   },
   "ow-map": {
@@ -5841,7 +6905,10 @@
       "Dorion",
       "Yzerman",
       "Lou Lamoriello",
-      "Brian Burke"
+      "Brian Burke",
+      "Wayne Gretzky",
+      "Pierre Dorion",
+      "Gary Bettman"
     ]
   },
   "chess-opening": {
@@ -5887,7 +6954,12 @@
       "Redden",
       "Alfredsson",
       "Chris Neil",
-      "Drake Batherson"
+      "Drake Batherson",
+      "Daniel Alfredsson",
+      "Mark Stone",
+      "Sidney Crosby",
+      "Shane Pinto",
+      "Mike Fisher"
     ]
   },
   "super-bowl-mvp": {
@@ -5909,7 +6981,9 @@
       "Travis Kelce",
       "Rob Gronkowski",
       "Josh Allen",
-      "Lamar Jackson"
+      "Lamar Jackson",
+      "Dan Marino",
+      "Brett Favre"
     ]
   },
   "nba-mvp": {
@@ -5956,7 +7030,8 @@
       "derek roy",
       "marc savard",
       "calvin de haan",
-      "bruce cassidy"
+      "bruce cassidy",
+      "Borocop"
     ],
     "reject": [
       "Steve Yzerman",
@@ -5964,7 +7039,10 @@
       "Brady Tkachuk",
       "Tim Stutzle",
       "Daniel Alfredsson",
-      "Connor McDavid"
+      "Connor McDavid",
+      "Sidney Crosby",
+      "Wayne Gretzky",
+      "Erik Karlsson"
     ]
   },
   "lol-game-mode": {
@@ -6023,7 +7101,8 @@
       "Wayne Gretzky",
       "Tim Stutzle",
       "Brady Tkachuk",
-      "Macklin Celebrini"
+      "Macklin Celebrini",
+      "Joe Thornton"
     ]
   },
   "norris-winner": {
@@ -6051,7 +7130,11 @@
       "Thomas Chabot",
       "Jake Sanderson",
       "Moritz Seider",
-      "Rasmus Dahlin"
+      "Rasmus Dahlin",
+      "Shea Weber",
+      "Scott Stevens",
+      "Phil Housley",
+      "Kris Letang"
     ]
   },
   "nhl-500-goals": {
@@ -6071,7 +7154,17 @@
       "lanny mcdonald",
       "maurice richard",
       "teemu selanne",
-      "joe mullen"
+      "joe mullen",
+      "Hull",
+      "Iggy",
+      "Rocket Richard",
+      "Rocket",
+      "Shanny",
+      "The Golden Jet",
+      "richard",
+      "francis",
+      "mcdonald",
+      "bucyk"
     ],
     "reject": [
       "Daniel Alfredsson",
@@ -6079,7 +7172,11 @@
       "Connor McDavid",
       "Leon Draisaitl",
       "Brady Tkachuk",
-      "Auston Matthews"
+      "Auston Matthews",
+      "Pavel Bure",
+      "Henrik Zetterberg",
+      "Bobby Orr",
+      "Rick Nash"
     ]
   },
   "siege-season": {
@@ -6164,7 +7261,12 @@
       "Georges Vezina",
       "Matt Murray",
       "Ben Bishop",
-      "Robin Lehner"
+      "Robin Lehner",
+      "Roberto Luongo",
+      "Curtis Joseph",
+      "Jonathan Quick",
+      "Felix Potvin",
+      "Mike Vernon"
     ]
   },
   "destiny-dungeon": {
@@ -6207,7 +7309,8 @@
       "michel plasse",
       "lafreniere",
       "schaefer",
-      "jack hughes"
+      "jack hughes",
+      "Slaf"
     ],
     "reject": [
       "Jason Spezza",
@@ -6216,7 +7319,10 @@
       "Chris Pronger",
       "Wayne Gretzky",
       "Paul Kariya",
-      "Quinton Byfield"
+      "Quinton Byfield",
+      "Jack Eichel",
+      "Patrik Laine",
+      "Evgeni Malkin"
     ]
   },
   "worlds-anthem": {
@@ -6322,7 +7428,10 @@
       "Patrick Roy",
       "Carey Price",
       "Dominik Hasek",
-      "Matt Murray"
+      "Matt Murray",
+      "Henrik Lundqvist",
+      "Wayne Gretzky",
+      "Jonathan Quick"
     ]
   },
   "nhl-1000-points": {
@@ -6348,7 +7457,9 @@
       "rod brind'amour",
       "henrik sedin",
       "brett hull",
-      "bobby hull"
+      "bobby hull",
+      "Sedin",
+      "Elias"
     ],
     "reject": [
       "Jason Spezza",
@@ -6359,7 +7470,8 @@
       "Artemi Panarin",
       "Brady Tkachuk",
       "Chris Phillips",
-      "David Pastrnak"
+      "David Pastrnak",
+      "Bobby Orr"
     ]
   },
   "nhl-arena": {
@@ -6395,7 +7507,16 @@
       "amalie arena",
       "wells fargo center",
       "keyarena",
-      "nassau coliseum"
+      "nassau coliseum",
+      "CTC",
+      "The Pond",
+      "crypto",
+      "staples",
+      "nassau",
+      "ubs",
+      "nationwide",
+      "xcel",
+      "pnc"
     ],
     "reject": [
       "Scotia Place",
@@ -6404,7 +7525,10 @@
       "SkyDome",
       "Fenway Park",
       "Wrigley Field",
-      "BMO Field"
+      "BMO Field",
+      "Wembley",
+      "Yankee Stadium",
+      "camp nou"
     ]
   },
   "f1-pole": {
@@ -6473,7 +7597,10 @@
       "New Jersey Devils",
       "Carolina Hurricanes",
       "Minnesota Wild",
-      "Seattle Kraken"
+      "Seattle Kraken",
+      "Leafs",
+      "Kings",
+      "Islanders"
     ]
   },
   "conn-smythe": {
@@ -6506,7 +7633,10 @@
       "Matthew Tkachuk",
       "Leon Draisaitl",
       "Brad Marchand",
-      "Eric Staal"
+      "Eric Staal",
+      "Pavel Datsyuk",
+      "Martin Brodeur",
+      "Auston Matthews"
     ]
   },
   "world-series-mvp": {
@@ -6533,7 +7663,8 @@
       "don larsen",
       "bobby richardson",
       "strasburg",
-      "william contreras"
+      "william contreras",
+      "Panda"
     ],
     "reject": [
       "Joe Carter",
@@ -6542,7 +7673,10 @@
       "Babe Ruth",
       "Bo Bichette",
       "Roberto Alomar",
-      "Jose Bautista"
+      "Jose Bautista",
+      "Barry Bonds",
+      "Aaron Judge",
+      "Mike Trout"
     ]
   },
   "cy-young": {
@@ -6570,7 +7704,20 @@
       "king felix",
       "cliff lee",
       "chris sale",
-      "blake snell"
+      "blake snell",
+      "Rocket",
+      "Mad Dog",
+      "JV",
+      "Cole",
+      "Sale",
+      "CC",
+      "Klubot",
+      "Tom Terrific",
+      "Lefty",
+      "Eck",
+      "price",
+      "hunter",
+      "webb"
     ],
     "reject": [
       "Kevin Gausman",
@@ -6579,7 +7726,10 @@
       "Cy Young",
       "Jose Berrios",
       "Mariano Rivera",
-      "Nolan Ryan"
+      "Nolan Ryan",
+      "Dave Stieb",
+      "Babe Ruth",
+      "Curt Schilling"
     ]
   },
   "nba-finals-mvp": {
@@ -6604,7 +7754,25 @@
       "jerry west",
       "cedric maxwell",
       "jalen brunson",
-      "jaylen brown"
+      "jaylen brown",
+      "Greek Freak",
+      "Joker",
+      "The Truth",
+      "The Dream",
+      "Zeke",
+      "Big Game James",
+      "Moses",
+      "DJ",
+      "The Logo",
+      "The Klaw",
+      "Black Mamba",
+      "Slim Reaper",
+      "Big Fundamental",
+      "thomas",
+      "malone",
+      "white",
+      "barry",
+      "reed"
     ],
     "reject": [
       "Pascal Siakam",
@@ -6613,7 +7781,10 @@
       "Steve Nash",
       "Charles Barkley",
       "Allen Iverson",
-      "Scottie Pippen"
+      "Scottie Pippen",
+      "Kyrie Irving",
+      "Klay Thompson",
+      "James Harden"
     ]
   },
   "hart-winner": {
@@ -6639,7 +7810,8 @@
       "nighbor",
       "taylor hall",
       "brett hull",
-      "bobby hull"
+      "bobby hull",
+      "Price"
     ],
     "reject": [
       "Daniel Alfredsson",
@@ -6648,7 +7820,10 @@
       "Jason Spezza",
       "Brady Tkachuk",
       "Patrick Roy",
-      "Martin Brodeur"
+      "Martin Brodeur",
+      "Jarome Iginla",
+      "Daniel Sedin",
+      "Steven Stamkos"
     ]
   },
   "ea-nhl-cover": {
@@ -6690,7 +7865,9 @@
       "Karlsson",
       "Mats Sundin",
       "Patrick Roy",
-      "Jake Sanderson"
+      "Jake Sanderson",
+      "Phil Kessel",
+      "Pavel Datsyuk"
     ]
   },
   "team-colour": {
@@ -6714,7 +7891,8 @@
       "browns",
       "blue bombers",
       "arizona cardinals",
-      "st louis cardinals"
+      "st louis cardinals",
+      "Cardinals"
     ],
     "reject": [
       "Tennessee Titans",
@@ -6746,7 +7924,9 @@
       "okc",
       "mammoth",
       "utah mammoth",
-      "white sox"
+      "white sox",
+      "Tampa",
+      "Orlando"
     ],
     "reject": [
       "Maple Leafs",
@@ -6756,7 +7936,9 @@
       "Raptors",
       "Senators",
       "Blue Jays",
-      "Golden Knights"
+      "Golden Knights",
+      "Leafs",
+      "Packers"
     ]
   },
   "f1-grand-prix": {
@@ -6869,7 +8051,10 @@
       "Zibanejad",
       "Bobby Ryan",
       "Chris Neil",
-      "Jake Sanderson"
+      "Jake Sanderson",
+      "Zdeno Chara",
+      "Mika Zibanejad",
+      "Kyle Turris"
     ]
   },
   "ow-hero-country": {
@@ -7086,7 +8271,10 @@
       "Kazakhstan",
       "Italy",
       "Japan",
-      "Slovenia"
+      "Slovenia",
+      "Mexico",
+      "Egypt",
+      "China"
     ]
   },
   "nhl-moved-team": {
@@ -7121,7 +8309,11 @@
       "Kraken",
       "Golden Knights",
       "Toronto Maple Leafs",
-      "Boston Bruins"
+      "Boston Bruins",
+      "Leafs",
+      "Canucks",
+      "Bruins",
+      "Montreal Expos"
     ]
   },
   "jays-30-homers": {
@@ -7154,7 +8346,8 @@
       "smoak",
       "grichuk",
       "okamoto",
-      "mayberry"
+      "mayberry",
+      "EE"
     ],
     "reject": [
       "Bo Bichette",
@@ -7162,7 +8355,11 @@
       "Roberto Alomar",
       "Alejandro Kirk",
       "Paul Molitor",
-      "Dave Winfield"
+      "Dave Winfield",
+      "John Olerud",
+      "Roy Halladay",
+      "David Ortiz",
+      "Lyle Overbay"
     ]
   },
   "nhl-50-goals": {
@@ -7212,7 +8409,10 @@
       "Patrick Kane",
       "Mats Sundin",
       "Jason Spezza",
-      "Tkachuk"
+      "Tkachuk",
+      "Bobby Orr",
+      "John Tavares",
+      "Rick Nash"
     ]
   },
   "ow-real-name": {
@@ -7331,7 +8531,9 @@
       "bill wennington",
       "hank biasatti",
       "biasatti",
-      "gino sovran"
+      "gino sovran",
+      "RJ",
+      "Sauce Castillo"
     ],
     "reject": [
       "Kyle Lowry",
@@ -7339,7 +8541,10 @@
       "Pascal Siakam",
       "Jay Triano",
       "Fred VanVleet",
-      "Scottie Barnes"
+      "Scottie Barnes",
+      "Kawhi Leonard",
+      "LeBron James",
+      "Drake"
     ]
   },
   "f1-team-principal": {
@@ -7422,7 +8627,9 @@
       "Sidney Crosby",
       "Connor McDavid",
       "Brady Tkachuk",
-      "Phil Kessel"
+      "Phil Kessel",
+      "Wayne Gretzky",
+      "Peter Forsberg"
     ]
   },
   "babymonster-member": {
@@ -16048,6 +17255,11 @@
       "Nepean Raiders",
       "Ottawa Jr Senators",
       "Gee-Gees"
+    ],
+    "reject": [
+      "Raptors",
+      "Argonauts",
+      "Blue Jays"
     ]
   },
   "smash-fighter": {
@@ -16079,7 +17291,16 @@
   "nhl-gone-team": {
     "accept": [
       "Toronto St Pats",
-      "Mighty Ducks of Anaheim"
+      "Mighty Ducks of Anaheim",
+      "Quebec",
+      "Jets",
+      "Minnesota"
+    ],
+    "reject": [
+      "Leafs",
+      "Seattle Supersonics",
+      "Expos",
+      "Halifax Mooseheads"
     ]
   },
   "twice-single": {
@@ -16103,13 +17324,97 @@
       "kick board",
       "tech suit",
       "flip flops",
-      "parka"
+      "parka",
+      "Deck coat",
+      "Phone",
+      "Keys",
+      "Wallet",
+      "Headphones",
+      "Stopwatch",
+      "Razor",
+      "Resistance bands",
+      "Foam roller",
+      "Medal",
+      "Socks",
+      "Workout sheet",
+      "Book",
+      "Band-aids",
+      "Wet bag",
+      "Plastic bag",
+      "Garmin",
+      "Lip balm",
+      "Money",
+      "Sunglasses",
+      "Ziploc",
+      "Hat",
+      "Toque",
+      "Chlorine remover",
+      "Swim pass",
+      "Membership card",
+      "Tylenol",
+      "Inhaler",
+      "Tampon",
+      "Playing cards",
+      "Chocolate milk",
+      "two towels",
+      "dry clothes",
+      "clean clothes",
+      "clean underwear",
+      "jacket",
+      "shower gel",
+      "face wash",
+      "hair conditioner",
+      "hair bands",
+      "bobby pins",
+      "hair gel",
+      "energy drink",
+      "protein shake",
+      "energy bar",
+      "apple",
+      "crackers",
+      "trail mix",
+      "quarters",
+      "coins",
+      "speaker",
+      "lap counter",
+      "whistle",
+      "baby powder",
+      "after sun",
+      "vaseline",
+      "contact lenses",
+      "contacts",
+      "glasses",
+      "contact solution",
+      "prescription goggles",
+      "swim skirt",
+      "diving mask",
+      "laundry bag",
+      "garbage bag",
+      "swim team shirt",
+      "heat sheets",
+      "pencil",
+      "blanket",
+      "mat",
+      "yoga mat",
+      "wet swimsuit",
+      "spare cap",
+      "training plan",
+      "diapers",
+      "tape",
+      "shirt",
+      "pants"
     ],
     "reject": [
       "Laptop",
       "Hockey stick",
       "Skates",
-      "Diving board"
+      "Diving board",
+      "Couch",
+      "Fridge",
+      "Lawnmower",
+      "skateboard",
+      "frying pan",
+      "oven"
     ]
   },
   "pool-thing": {
@@ -16129,13 +17434,229 @@
       "aquafit",
       "pool deck",
       "pool lift",
-      "diving well"
+      "diving well",
+      "Flutter board",
+      "Flutterboard",
+      "Benches",
+      "Bench",
+      "Diving blocks",
+      "Life jacket",
+      "Lifejacket",
+      "PFD",
+      "Poop",
+      "Beach ball",
+      "Ball",
+      "Basketball net",
+      "Tarzan rope",
+      "Chlorine tablets",
+      "Chairs",
+      "Cannonball",
+      "No running sign",
+      "Signs",
+      "Wet floor sign",
+      "Caution sign",
+      "Mop",
+      "Babies",
+      "Ice cream",
+      "Railing",
+      "Ramp",
+      "Wheelchair lift",
+      "Toilet",
+      "Washroom",
+      "Bathroom",
+      "Sink",
+      "Mirror",
+      "Leaves",
+      "Bugs",
+      "Dead bugs",
+      "Bees",
+      "Windows",
+      "Inflatable flamingo",
+      "Flamingo",
+      "Unicorn",
+      "Donut",
+      "Diving rings",
+      "Toys",
+      "Water guns",
+      "Super soaker",
+      "Scuba divers",
+      "Divers",
+      "Rubber duck",
+      "Shoes",
+      "Bags",
+      "Baby",
+      "Concrete",
+      "Lap swimmers",
+      "Triathletes",
+      "Teenagers",
+      "Teens",
+      "Dad bods",
+      "People",
+      "Pool",
+      "Splash",
+      "Marco polo",
+      "Hose",
+      "Net",
+      "Pool net",
+      "Security camera",
+      "Water fountain",
+      "Garbage can",
+      "Birthday party",
+      "Plants",
+      "Palm trees",
+      "Stopwatch",
+      "Megaphone",
+      "Radio",
+      "Speakers",
+      "Music",
+      "Fire alarm",
+      "Fire extinguisher",
+      "Door",
+      "Walls",
+      "Belly flop",
+      "Synchronized swimmers",
+      "Volleyball net",
+      "Sun",
+      "Hand rail",
+      "Sunburn",
+      "Wrinkly fingers",
+      "Germs",
+      "Athlete's foot",
+      "Foot fungus",
+      "Warts",
+      "Dirt",
+      "Bubbles",
+      "Jets",
+      "Duck",
+      "dive board",
+      "high diving board",
+      "people swimming",
+      "kids playing",
+      "crying kid",
+      "kid crying",
+      "screaming kids",
+      "old man",
+      "old lady",
+      "old men",
+      "fat guy",
+      "hot lifeguard",
+      "hairy guy",
+      "arm floats",
+      "cement",
+      "diving",
+      "swimming pool",
+      "tables",
+      "table",
+      "picnic table",
+      "cabana",
+      "tiki bar",
+      "bar",
+      "towel rack",
+      "towel hut",
+      "wet hair",
+      "hair ties",
+      "bandage",
+      "smell of chlorine",
+      "blue water",
+      "waterfall",
+      "water jet",
+      "toddler pool",
+      "wade pool",
+      "floating rope",
+      "lap pool",
+      "olympic pool",
+      "swim lanes",
+      "swim meet",
+      "medals",
+      "timekeeper",
+      "judge",
+      "referee",
+      "starter gun",
+      "big clock",
+      "analog clock",
+      "wristwatch",
+      "stopwatches",
+      "sign",
+      "lost sock",
+      "sweat",
+      "spit",
+      "snot",
+      "kid peeing",
+      "pool ball",
+      "frisbee",
+      "swim shirt",
+      "two piece",
+      "thong",
+      "hats",
+      "stalls",
+      "hooks",
+      "hand dryer",
+      "scale",
+      "exit sign",
+      "emergency phone",
+      "phone",
+      "cooler",
+      "chips",
+      "drinks",
+      "beer",
+      "pina colada",
+      "waterproof speaker",
+      "tattoo",
+      "tattoos",
+      "muscles",
+      "abs",
+      "body hair",
+      "feet",
+      "bare feet",
+      "tan",
+      "salt",
+      "ph strips",
+      "tester",
+      "hook",
+      "algae",
+      "frog",
+      "dead mouse",
+      "squirrel",
+      "ducks",
+      "grass",
+      "trees",
+      "shade",
+      "shadow",
+      "rain",
+      "rescue ring",
+      "life saver ring",
+      "lifebelt",
+      "oxygen tank",
+      "life jackets",
+      "toilets",
+      "flutter boards",
+      "cannon ball",
+      "lifeguard whistle",
+      "old guy in speedo",
+      "bouncy castle",
+      "zipline",
+      "pump room",
+      "urinals",
+      "wedgie",
+      "jump",
+      "teacher",
+      "pool party",
+      "pregnant woman",
+      "couple",
+      "hot girls",
+      "volleyball"
     ],
     "reject": [
       "Ice",
       "Zamboni",
       "Hockey stick",
-      "Laptop"
+      "Laptop",
+      "Volcano",
+      "Spaceship",
+      "Tractor",
+      "bowling ball",
+      "toaster",
+      "hockey net"
     ]
   },
   "lifeguard-gear": {
@@ -16147,13 +17668,84 @@
       "emily",
       "jet ski",
       "CPR mask",
-      "shepherds crook"
+      "shepherds crook",
+      "Life jacket",
+      "Neck collar",
+      "Swimsuit",
+      "Shirt",
+      "Shorts",
+      "Water bottle",
+      "Bandages",
+      "Band-aid",
+      "Ice pack",
+      "Hoodie",
+      "Stretcher",
+      "Seizure pad",
+      "Towel",
+      "Phone",
+      "Goggles",
+      "Manikin",
+      "Dummy",
+      "Watch",
+      "Eye wash",
+      "Tongue depressor",
+      "Triangular bandage",
+      "Spare whistle",
+      "Log book",
+      "Stopwatch",
+      "Paddle",
+      "Keys",
+      "Red shirt",
+      "Rake",
+      "Tablet",
+      "Pinnie",
+      "flotation device",
+      "floatation device",
+      "red tube",
+      "float",
+      "floatie",
+      "lifejackets",
+      "life vest",
+      "bandaids",
+      "aed machine",
+      "high chair",
+      "elevated chair",
+      "swim suit",
+      "goggle",
+      "rescue hook",
+      "pool hook",
+      "long pole",
+      "throw line",
+      "dinghy",
+      "canoe",
+      "kayak",
+      "water",
+      "clock",
+      "stop watch",
+      "gauze",
+      "oxygen mask",
+      "ice",
+      "wet floor sign",
+      "rule sign",
+      "fire extinguisher",
+      "net",
+      "skimmer",
+      "test strips",
+      "chlorine",
+      "mop",
+      "hose"
     ],
     "reject": [
       "Bikini",
       "Zamboni",
       "Hockey stick",
-      "Kickboard"
+      "Kickboard",
+      "Hammer",
+      "Toaster",
+      "Laptop charger",
+      "snowboard",
+      "pizza",
+      "guitar"
     ]
   },
   "lifesaving-award": {
@@ -16167,13 +17759,25 @@
       "IFA",
       "NL Waterfront",
       "Assistant Instructor",
-      "Award of Merit"
+      "Award of Merit",
+      "Swim for Life",
+      "Lifesaving Fitness",
+      "Bronze Fitness",
+      "Silver Fitness",
+      "Gold Fitness",
+      "Boat operator",
+      "BOAT",
+      "PCOC"
     ],
     "reject": [
       "Gold Medallion",
       "Silver Cross",
       "Red Cross",
-      "Black belt"
+      "Black belt",
+      "Stanley Cup",
+      "Nobel Prize",
+      "Red Cross Junior Hockey",
+      "Oscar"
     ]
   },
   "first-aid-kit": {
@@ -16185,13 +17789,96 @@
       "polysporin",
       "space blanket",
       "petrolatum gauze",
-      "epi pen"
+      "epi pen",
+      "Pen",
+      "Notepad",
+      "Abdominal pad",
+      "Roller gauze",
+      "Afterbite",
+      "Tongue depressor",
+      "Naloxone",
+      "Narcan",
+      "Gravol",
+      "Pepto",
+      "Stethoscope",
+      "Sutures",
+      "Needle",
+      "Tampons",
+      "Splinter remover",
+      "Razor",
+      "Knife",
+      "Juice box",
+      "Water",
+      "Kleenex",
+      "List of contents",
+      "Candy",
+      "Insect repellent",
+      "Sunscreen",
+      "Heat pack",
+      "Hot pack",
+      "Pads",
+      "gauze roll",
+      "medical gauze",
+      "bandage wrap",
+      "elastic wrap",
+      "compression wrap",
+      "ace wrap",
+      "medical scissors",
+      "medical gloves",
+      "rubber gloves",
+      "disinfectant",
+      "antibiotic",
+      "iodine wipes",
+      "burn ointment",
+      "pain meds",
+      "medication",
+      "instant ice pack",
+      "cpr shield",
+      "eye drops",
+      "cotton",
+      "swabs",
+      "stitches",
+      "super glue",
+      "duct tape",
+      "first aid tape",
+      "tensor wrap",
+      "first aid book",
+      "pamphlet",
+      "paper",
+      "checklist",
+      "ziploc bag",
+      "wet wipes",
+      "baby wipes",
+      "towelette",
+      "bee sting kit",
+      "sting relief",
+      "pressure bandage",
+      "trauma pad",
+      "cough drops",
+      "throat lozenges",
+      "vitamins",
+      "salt",
+      "electrolyte packets",
+      "matches",
+      "candle",
+      "compass",
+      "multitool",
+      "swiss army knife",
+      "cast",
+      "knee brace",
+      "wound cleaner"
     ],
     "reject": [
       "Chainsaw",
       "Hockey stick",
       "Defibrillator",
-      "Pizza"
+      "Pizza",
+      "Laptop",
+      "Hammer",
+      "basketball",
+      "toaster",
+      "sofa",
+      "steak knife set"
     ]
   },
   "civ5-civ": {
@@ -16474,13 +18161,19 @@
       "arm tow",
       "whip kick",
       "trudgen",
-      "sidestroke"
+      "sidestroke",
+      "Frog",
+      "Frog kick",
+      "Head up front crawl"
     ],
     "reject": [
       "Penalty kill",
       "Slapshot",
       "Cannonball",
-      "Bellyflop"
+      "Bellyflop",
+      "Diving",
+      "Running",
+      "Water polo"
     ]
   },
   "swim-event": {
@@ -16492,13 +18185,16 @@
       "50 fly",
       "1 mile freestyle",
       "200m obstacle event",
-      "Mile"
+      "Mile",
+      "4x100 relay",
+      "marathon"
     ],
     "reject": [
       "Water polo",
       "Diving",
       "Plunge for distance",
-      "1650 free"
+      "1650 free",
+      "100m sprint"
     ]
   },
   "hockey-penalty": {
@@ -16510,14 +18206,70 @@
       "major",
       "high sticking",
       "goalie interference",
-      "delay of game"
+      "delay of game",
+      "Puck over glass",
+      "Playing with a broken stick",
+      "Closing hand on the puck",
+      "Sucker punch",
+      "Face wash",
+      "Hit to the head",
+      "Spitting",
+      "Leaving the bench",
+      "butt end",
+      "butt-end",
+      "blindside",
+      "blindside hit",
+      "10 minute misconduct",
+      "ejection",
+      "match",
+      "5 minute major",
+      "two minute minor",
+      "no helmet",
+      "playing without a helmet",
+      "losing helmet",
+      "handling puck",
+      "falling on the puck",
+      "puck over the boards",
+      "leaving penalty box",
+      "trapezoid",
+      "goalie trapezoid",
+      "goalie playing puck outside trapezoid",
+      "swearing",
+      "swearing at the ref",
+      "arguing",
+      "arguing with the ref",
+      "hitting the ref",
+      "eye gouge",
+      "punching",
+      "pulling hair",
+      "pulling jersey",
+      "stalling",
+      "failed challenge",
+      "failed coach's challenge",
+      "coaches challenge",
+      "late hit",
+      "low hit",
+      "obstruction",
+      "holding stick",
+      "hold",
+      "shoving",
+      "pushing",
+      "punch",
+      "puck over the glass",
+      "charging the goalie",
+      "slashing the goalie"
     ],
     "reject": [
       "icing",
       "offside",
       "hand pass",
       "celly",
-      "five-hole"
+      "five-hole",
+      "Red card",
+      "Travelling",
+      "offsides",
+      "foul",
+      "yellow card"
     ]
   },
   "hockey-gear": {
@@ -16530,13 +18282,86 @@
       "trapper",
       "jock",
       "suspenders",
-      "neck guard"
+      "neck guard",
+      "Skate laces",
+      "Bag",
+      "Water bottle",
+      "Net",
+      "Shinnies",
+      "Wax",
+      "Bubble",
+      "Base layer",
+      "Under armour",
+      "Practice jersey",
+      "Pinnie",
+      "Blades",
+      "Stick wax",
+      "Dangler",
+      "Compression shorts",
+      "Shoulder",
+      "Elbows",
+      "Shins",
+      "Undershirt",
+      "Towel",
+      "Skate sharpener",
+      "Sock tape",
+      "Clear tape",
+      "Girdle",
+      "Chesty",
+      "Shell",
+      "Goal",
+      "Whistle",
+      "Chin strap",
+      "Wrist guards",
+      "Ankle guards",
+      "goalie equipment",
+      "gumshield",
+      "nut cup",
+      "protective cup",
+      "under armor",
+      "underarmour",
+      "black tape",
+      "white tape",
+      "skate lace",
+      "waxed laces",
+      "helmet cage",
+      "goalie cage",
+      "goalie blocker",
+      "goalie catcher",
+      "goalie chest protector",
+      "blade",
+      "composite stick",
+      "wooden stick",
+      "street hockey ball",
+      "ball",
+      "roller blades",
+      "velcro straps",
+      "velcro",
+      "sports bra",
+      "gatorade",
+      "mouthwash",
+      "hockey tape remover",
+      "sweat towel",
+      "dryer rack",
+      "stick rack",
+      "puck bag",
+      "extra stick",
+      "ankle brace",
+      "knee brace",
+      "stickhandling ball",
+      "shooting pad"
     ],
     "reject": [
       "Zamboni",
       "Puck bunny",
       "Celly",
-      "Toque"
+      "Toque",
+      "Baseball bat",
+      "Football",
+      "Skis",
+      "tennis racket",
+      "baseball glove",
+      "basketball"
     ]
   },
   "nhl-award": {
@@ -16553,13 +18378,17 @@
       "Ted Lindsay",
       "Jack Adams",
       "Masterton",
-      "Jennings"
+      "Jennings",
+      "William Jennings",
+      "Foundation Award"
     ],
     "reject": [
       "Grey Cup",
       "Heisman",
       "Ballon d'Or",
-      "Celly"
+      "Celly",
+      "Super Bowl",
+      "Cy Young"
     ]
   },
   "mkwii-track": {
@@ -16610,14 +18439,63 @@
       "Art Gallery",
       "Spider statue",
       "Big Spider",
-      "Eternal Flame"
+      "Eternal Flame",
+      "Petrie Island",
+      "Ottawa sign",
+      "Nepean Point",
+      "Britannia Beach",
+      "Airport",
+      "td place stadium",
+      "governor generals house",
+      "prime ministers house",
+      "fairmont chateau laurier",
+      "rcgt park",
+      "ottawa baseball stadium",
+      "tangers",
+      "tanger outlets",
+      "ikea",
+      "casino",
+      "hard rock casino",
+      "casino ottawa",
+      "elgin street diner",
+      "zaks",
+      "shawarma palace",
+      "tulips",
+      "the falls",
+      "strathcona park",
+      "garden of the provinces",
+      "plaza bridge",
+      "sparks",
+      "elgin",
+      "embassy",
+      "american embassy",
+      "us embassy",
+      "oscar peterson statue",
+      "chaudiere falls",
+      "zibi",
+      "cumberland museum",
+      "cumberland heritage village",
+      "rideau hall skating rink",
+      "skating rink",
+      "arts centre",
+      "stony swamp",
+      "mcdonalds on rideau",
+      "rideau mcdonalds",
+      "carleton u",
+      "hill",
+      "sens arena"
     ],
     "reject": [
       "CN Tower",
       "Eiffel Tower",
       "James",
       "table",
-      "qzvxk"
+      "qzvxk",
+      "Niagara Falls",
+      "Louvre",
+      "Canadas Wonderland",
+      "Big Ben",
+      "Statue of Liberty"
     ]
   },
   "ow-ability": {
@@ -24142,6 +26020,410 @@
       "Taylor Swift",
       "Spotify",
       "Karen"
+    ]
+  },
+  "linux-distro": {
+    "accept": [
+      "Puppy",
+      "Rocky"
+    ],
+    "reject": [
+      "Windows",
+      "macOS",
+      "TempleOS",
+      "FreeBSD"
+    ]
+  },
+  "pasta-shape": {
+    "accept": [
+      "Mac",
+      "Alphabet",
+      "Stars",
+      "Mostaccioli"
+    ],
+    "reject": [
+      "Ramen",
+      "Rice",
+      "Pizza",
+      "Marinara"
+    ]
+  },
+  "blizzard-game": {
+    "accept": [
+      "Classic"
+    ],
+    "reject": [
+      "Halo",
+      "Call of Duty",
+      "Destiny",
+      "League of Legends"
+    ]
+  },
+  "japanese-food": {
+    "accept": [
+      "Seaweed",
+      "Highball",
+      "Souffle pancakes",
+      "Kit Kat",
+      "Spicy tuna roll"
+    ],
+    "reject": [
+      "Kimchi",
+      "Pad thai",
+      "Pho",
+      "Tacos"
+    ]
+  },
+  "kitchen-tool": {
+    "accept": [
+      "Potato peeler",
+      "Turkey baster",
+      "Kitchen scissors",
+      "Dishwasher",
+      "Sink",
+      "Fridge",
+      "Apron",
+      "Dish towel",
+      "Cup",
+      "Mug",
+      "Strainer spoon",
+      "Lid",
+      "Paper towel",
+      "Sponge",
+      "Tupperware",
+      "knives",
+      "non-stick pan",
+      "frypan",
+      "rice paddle",
+      "pineapple corer",
+      "grill",
+      "bbq",
+      "turner",
+      "whisker",
+      "tbsp",
+      "bread box",
+      "coffee press",
+      "keurig",
+      "sous vide machine",
+      "vacuum sealer",
+      "pasta maker",
+      "pasta roller",
+      "salad bowl",
+      "salad tongs",
+      "serving bowl",
+      "pie plate",
+      "cake stand",
+      "icing spatula",
+      "muffin pan",
+      "cupcake pan",
+      "garlic mincer",
+      "onion chopper",
+      "slap chop",
+      "vegetable chopper",
+      "ziploc bag",
+      "cutting mat",
+      "bbq fork",
+      "oyster knife",
+      "corn holder",
+      "lobster cracker",
+      "egg cracker",
+      "egg cup",
+      "oven thermometer",
+      "hot pad",
+      "dishcloth",
+      "broom",
+      "cast iron pan",
+      "ice cube tray",
+      "shot glass",
+      "wine glass",
+      "beer mug",
+      "ice cream scooper",
+      "sushi mat",
+      "bamboo mat",
+      "dish",
+      "bbq brush",
+      "pestle",
+      "mortar",
+      "soda stream"
+    ],
+    "reject": [
+      "Couch",
+      "Hammer",
+      "Bicycle",
+      "sofa",
+      "hockey stick",
+      "shampoo",
+      "pillow",
+      "car",
+      "bed",
+      "tv remote"
+    ]
+  },
+  "ottawa-neighbourhood": {
+    "accept": [
+      "Lees",
+      "kanata north",
+      "kanata south",
+      "westborough",
+      "britannia bay",
+      "st claire gardens",
+      "hog's back",
+      "riverside",
+      "beaconhill north",
+      "civic",
+      "chapman mills",
+      "arcadia",
+      "jackson trails",
+      "fernbank",
+      "st laurent"
+    ],
+    "reject": [
+      "Gatineau",
+      "Hull",
+      "Scarborough",
+      "Aylmer",
+      "Montreal",
+      "Toronto",
+      "Laval",
+      "Etobicoke",
+      "Chelsea",
+      "Brockville"
+    ]
+  },
+  "sens-captain": {
+    "reject": [
+      "Chris Phillips",
+      "Mark Stone",
+      "Chara",
+      "Sidney Crosby",
+      "Stutzle",
+      "giroux",
+      "stone",
+      "pageau",
+      "phillips",
+      "methot"
+    ]
+  },
+  "sens-coach-gm": {
+    "reject": [
+      "Eugene Melnyk",
+      "Mike Babcock",
+      "Michael Andlauer",
+      "Alfredsson"
+    ]
+  },
+  "offlinetv-member": {
+    "accept": [
+      "Chris",
+      "Sean"
+    ],
+    "reject": [
+      "Sykkuno",
+      "Valkyrae",
+      "Ludwig",
+      "Corpse Husband",
+      "xQc"
+    ]
+  },
+  "dim-sum": {
+    "accept": [
+      "Dumplings",
+      "Steamed ribs",
+      "Egg custard bun",
+      "Bean curd roll",
+      "Salted egg yolk bun",
+      "Calamari",
+      "Malay cake",
+      "Steamed bun",
+      "Bao",
+      "Tea",
+      "Mochi",
+      "Sweet tofu",
+      "Crispy squid",
+      "Shrimp rice roll",
+      "Scallion pancake",
+      "Pan fried bun",
+      "Beancurd skin roll",
+      "Red bean bun",
+      "Fried rice",
+      "char siu bun",
+      "steamed pork bun",
+      "baked pork bun",
+      "egg custard tart",
+      "custard tart",
+      "shrimp noodle roll",
+      "egg roll",
+      "wonton soup",
+      "pork ribs",
+      "short ribs",
+      "beef short ribs",
+      "tofu",
+      "stuffed tofu",
+      "stuffed eggplant",
+      "stuffed peppers",
+      "shrimp balls",
+      "fish balls",
+      "bean curd skin",
+      "lotus leaf wrap",
+      "egg yolk bun",
+      "steamed sponge cake",
+      "roast duck",
+      "bbq pork",
+      "peking duck",
+      "chow mein",
+      "gai lan",
+      "chinese broccoli",
+      "egg waffle",
+      "coconut jelly",
+      "jello",
+      "red bean soup",
+      "shrimp rolls",
+      "crystal dumpling",
+      "pan fried dumplings"
+    ],
+    "reject": [
+      "Sushi",
+      "Pad thai",
+      "Tacos",
+      "Pizza",
+      "hamburger",
+      "pho",
+      "poutine",
+      "nachos"
+    ]
+  },
+  "nhl-mascot": {
+    "accept": [
+      "Hunter the Lynx",
+      "viktor"
+    ],
+    "reject": [
+      "The Raptor",
+      "Ace",
+      "Phillie Phanatic",
+      "Benny the Bull",
+      "mickey mouse",
+      "raptor",
+      "tony the tiger"
+    ]
+  },
+  "sens-playoff-foe": {
+    "reject": [
+      "Red Wings",
+      "Senators",
+      "Oilers",
+      "Blackhawks",
+      "Panthers"
+    ]
+  },
+  "o-train-station": {
+    "reject": [
+      "Union",
+      "Kanata",
+      "Berri-UQAM",
+      "Bloor",
+      "spadina",
+      "yonge",
+      "kanata lakes"
+    ]
+  },
+  "beavertails-flavour": {
+    "accept": [
+      "Banana Chocolate",
+      "Reeses Pieces",
+      "Apple cinnamon",
+      "Skor",
+      "Oreo vanilla"
+    ],
+    "reject": [
+      "Glazed",
+      "Pepperoni",
+      "Boston cream"
+    ]
+  },
+  "jays-playoff-foe": {
+    "reject": [
+      "Red Sox",
+      "Astros",
+      "Mets",
+      "Expos"
+    ]
+  },
+  "frosty-flavour": {
+    "accept": [
+      "Girl Scout Thin Mints",
+      "Krabby patty"
+    ],
+    "reject": [
+      "Bubblegum",
+      "Pistachio",
+      "Durian"
+    ]
+  },
+  "tv-show": {
+    "accept": [
+      "HIMYM",
+      "TBBT",
+      "B99",
+      "Parks and Rec",
+      "SNL",
+      "TWD"
+    ],
+    "reject": [
+      "The Godfather",
+      "Shrek",
+      "asdlkj"
+    ]
+  },
+  "tv-cartoon": {
+    "accept": [
+      "DBZ",
+      "JJK",
+      "MHA",
+      "Bojack",
+      "Garfield",
+      "HxH",
+      "TMNT",
+      "Ninja Turtles",
+      "Thomas the Tank Engine",
+      "Foster's Home",
+      "yogi bear",
+      "looney toons",
+      "bugs bunny",
+      "road runner",
+      "he-man",
+      "dexter's lab",
+      "courage",
+      "billy and mandy",
+      "flapjack",
+      "gumball",
+      "sonic",
+      "digimon",
+      "fooly cooly"
+    ],
+    "reject": [
+      "Breaking Bad",
+      "Shrek",
+      "Frozen",
+      "The Office",
+      "Drake and Josh",
+      "friends",
+      "the wiggles",
+      "sesame street live action",
+      "toy story 5",
+      "icarly"
+    ]
+  },
+  "tv-reality": {
+    "accept": [
+      "Drag Race",
+      "Bake Off"
+    ],
+    "reject": [
+      "Breaking Bad",
+      "Friends",
+      "SpongeBob",
+      "Seinfeld"
     ]
   }
 }
