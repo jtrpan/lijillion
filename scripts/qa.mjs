@@ -497,7 +497,7 @@ try {
     check("answer lists stand alone", !linked.length, linked.slice(0, 5).join(", "));
     // Answers in the built files: a spread of hand answers and fun facts, long enough not to turn up by chance.
     const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => f.endsWith(".js") && !f.startsWith("common-")).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
-    const open = ["daily.ts", "music.ts"].map((f) => readFileSync(join(ROOT, "src/lib", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") are no secret
+    const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("Merry Christmas, boys.") and rank messages are no secret
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
     const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));
     const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/answers"), 60)])];
