@@ -369,3 +369,5 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle
   started a second copy of the game mid-match). Prompts are for the whole group: write "Matt", not "you". Held back with
   `placeholder: true` for James: paolo-nickname, josh-nickname, bingo-2025, quran-surah (combat tier names next to surahs).
+  Later: matches of Jan 8-21 tested again (`docs/lanes/january.md`): ~3% of blind answers were wrongly missed, fixed. All-type Battlegrounds minions count on
+  type prompts. match.ts: aliases of a list's `exact` names count, typed in full only. `hearthstone.mjs` needs /usr/share/dict/words (it stops without it).

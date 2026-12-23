@@ -194,6 +194,13 @@ export function index(p: Prompt): Index {
     if (d && key(rest).length >= 3 && !/^(\d+|of|the|and|who|what|in|on|at|to|for)( |$)/.test(rest) && !isCommon(key(rest))) add(rest, e.a, "listAlias"); // "Robot" isn't Mr. Robot
   }
 
+  // Other names of the exact-only entries ("Steven Rogers" for an obscure Rogers): typed in full only, and last, so they never take another answer's key.
+  if (list?.exact?.length)
+    for (const [short, full] of Object.entries(list.aliases ?? {})) {
+      const e = byName.has(key(full)) ? undefined : exact.get(key(full)), n = norm(short), k = n.replace(/ /g, "");
+      if (e?.only && k.length >= 3 && !exact.has(k) && !isCommon(k) && !/^\d+(st|nd|rd|th)?$/.test(k)) exact.set(k, { ...e, k, w: n.split(" "), how: "listAlias" });
+    }
+
   const loose = [...exact.values()].filter((e) => !e.x);
   const byFirst = new Map<string, Entry[]>(), byWord = new Map<string, Entry[]>();
   for (const e of loose) {
