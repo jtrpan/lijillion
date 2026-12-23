@@ -352,5 +352,9 @@ export function match(p: Prompt, input: string, extra = true): Match {
   return pa.kind === "none" && iw.length === 2 ? partial(ix, k, [k]) : pa;
 }
 
-/** Every valid (non-trap) answer, for the recap. */
-export const validAnswers = (p: Prompt) => index(p).answers.filter((a) => a.tier !== "miss");
+/** Every valid (non-trap) answer once, for the recap. A capped short form ("Price" pays a Final Blow) is a cheaper copy of its answer: left out. */
+export function validAnswers(p: Prompt): Answer[] {
+  const best = new Map<string, Answer>();
+  for (const a of index(p).answers) if (a.tier !== "miss" && a.points > (best.get(a.text)?.points ?? -1)) best.set(a.text, a);
+  return [...best.values()];
+}

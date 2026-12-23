@@ -110,6 +110,10 @@ test("short forms map to the full answer and stay out of the answer list", () =>
   assert.equal(judge(get("nhl-team"), "Bruins").matched, "Boston Bruins");
   assert.equal(judge(get("f1-winner"), "Leclerc").matched, "Charles Leclerc");
   assert.ok(!validAnswers(get("nhl-team")).some((a) => a.text === "Bruins"), "aliases shouldn't show up in the recap list");
+  for (const id of ["jays-player", "nhl-goalie", "tv-reality"]) { // a capped short form isn't a second answer
+    const names = validAnswers(get(id)).map((a) => a.text);
+    assert.equal(names.length, new Set(names).size, `${id} lists an answer twice`);
+  }
   assert.ok(!validAnswers(get("mlb-team")).some((a) => /^Bay /.test(a.text)), "no invented 'Bay Rays'");
 });
 
