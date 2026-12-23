@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_TANKS",
  "source": "Riot Data Dragon v16.24.1: 46 champions tagged Tank (first or second tag)",
- "retrieved": "2026-12-20",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -84,6 +84,9 @@
   "Jarvan Lightshield": "Jarvan IV",
   "Nunu": "Nunu & Willump",
   "Mao": "Maokai",
+  "Renek": "Renekton",
+  "Cho": "Cho'Gath",
+  "Heca": "Hecarim",
   "Doctor Mundo": "Dr. Mundo",
   "Garen Crownguard": "Garen",
   "Jarvan Lightshield IV": "Jarvan IV",

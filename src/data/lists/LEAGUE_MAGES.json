@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_MAGES",
  "source": "Riot Data Dragon v16.24.1: 75 champions tagged Mage (first or second tag)",
- "retrieved": "2026-12-20",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -115,6 +115,12 @@
   "Eve": "Evelynn",
   "Nunu": "Nunu & Willump",
   "Renata": "Renata Glasc",
+  "LB": "LeBlanc",
+  "Morde": "Mordekaiser",
+  "Cho": "Cho'Gath",
+  "Sera": "Seraphine",
+  "Malz": "Malzahar",
+  "Grag": "Gragas",
   "Annie Hastur": "Annie",
   "Omah Azir": "Azir",
   "Kegan Rodhe": "Brand",

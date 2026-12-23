@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_FIGHTERS",
  "source": "Riot Data Dragon v16.24.1: 60 champions tagged Fighter (first or second tag)",
- "retrieved": "2026-12-20",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia ScoreboardPlayers, COUNT per champion). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://ddragon.leagueoflegends.com/api/versions.json",
@@ -95,6 +95,13 @@
   "Hec": "Hecarim",
   "Monkey King": "Wukong",
   "Jarvan Lightshield": "Jarvan IV",
+  "Morde": "Mordekaiser",
+  "Renek": "Renekton",
+  "Heca": "Hecarim",
+  "Irel": "Irelia",
+  "Cam": "Camille",
+  "Grag": "Gragas",
+  "Rhaast": "Kayn",
   "Ambessa Medarda": "Ambessa",
   "Camille Ferros": "Camille",
   "Doctor Mundo": "Dr. Mundo",

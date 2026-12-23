@@ -11,7 +11,7 @@ const URL = "https://api.hearthstonejson.com/v1/latest/enUS/cards.json";
 const SOURCE = "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json)";
 const PLAYS = "https://static.zerotoheroes.com/api/bgs/card-stats/mmr-100/all-time/overview-from-hourly.gz.json"; // Firestone, all ranks
 // Today's file has lost some old minions (Red Whelp) and old keywords: every past version (node scripts/bg-retired.mjs).
-const PAST = Object.entries(JSON.parse(readFileSync(`${import.meta.dirname}/bg-retired.json`, "utf8"))).map(([name, c]) => ({ name, ...c, text: c.text.join(" ") }));
+const PAST = Object.entries(JSON.parse(readFileSync(`${import.meta.dirname}/bg-retired.json`, "utf8"))).map(([name, c]) => ({ name, ...c, text: c.text.join(" "), texts: c.text }));
 const MONTHS = JSON.parse(readFileSync(`${import.meta.dirname}/bg-pool-months.json`, "utf8"));
 
 /**
@@ -19,12 +19,14 @@ const MONTHS = JSON.parse(readFileSync(`${import.meta.dirname}/bg-pool-months.js
  * so a shared short name goes to the oldest card (names come oldest first). Common words ("King", "Old") never.
  */
 const DICT = new Set(existsSync("/usr/share/dict/words") ? readFileSync("/usr/share/dict/words", "utf8").split("\n").filter((w) => w === w.toLowerCase()) : []);
+// Warcraft places, races and unit words the dictionary may not have: not one minion's name.
+const GENERIC = new Set("hearthstone stormwind outland golem reaver defiler tauren worgen darkmoon tidehunter lich devourer".split(" "));
 function shortNames(names, firstWord = true, pool = names) {
   const full = new Set(names.map(key)), out = {}, poolKeys = new Set(pool.map(key));
   // A word only one Battlegrounds minion has is that minion's name: "Tethys" = Fleet Admiral Tethys, "Blanchy", "Ur'zul".
   // "Timewarped Peggy" = Peggy.
   // Only made-up words: an English word ("Defiant", "Parrot", "Gambler") isn't a name. Dictionary: macOS /usr/share/dict/words.
-  const words = (n) => n.replace(/^Timewarped /, "").split(/[ ,]+/).filter((w) => /^[A-Z]/.test(w) && w.length > 3 && !isCommonWord(w) && !w.toLowerCase().split(/[-']/).every((p) => p.length < 2 || DICT.has(p)));
+  const words = (n) => n.replace(/^Timewarped /, "").split(/[ ,]+/).filter((w) => /^[A-Z]/.test(w) && w.length > 3 && !isCommonWord(w) && !GENERIC.has(w.toLowerCase()) && !w.toLowerCase().split(/[-']/).every((p) => p.length < 2 || DICT.has(p)));
   // Shared only by cards on this list ("Eliza", "Peggy": two Pirates each): the first, most played, owns it.
   const count = new Map(), mine = new Set(names);
   for (const n of new Set(pool)) if (!mine.has(n)) for (const w of words(n)) count.set(key(w), 2);
@@ -52,7 +54,10 @@ const tribe = (race, label, keep = (c) => (c.races ?? []).includes(race)) => asy
     tiers: { schooler: order }, aliases: shortNames(order, false, [...all.filter((c) => c.type === "MINION" && c.techLevel).map((c) => c.name), ...PAST.map((c) => c.name)]) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
 };
 
-const withKeyword = (label, ...mechanics) => tribe(null, label, (c) => mechanics.some((m) => c.mechanics?.includes(m)));
+const plain = (t) => (t ?? "").replace(/<[^>]*>|\[x\]/g, "").replace(/\s+/g, " ").trim();
+// A few cards lack the mechanic in the file and only have the words: "Battlecry : Give your other Pirates..." (Bloodsail Cannoneer).
+const WORDS = { BATTLECRY: /^Battlecry ?:/, TAUNT: /^Taunt\b/, DIVINE_SHIELD: /^Divine Shield\b/, WINDFURY: /^Windfury\b/, BACON_RALLY: /^Rally ?:/, BACON_SPELLCRAFT_ID: /^Spellcraft ?:/, CHOOSE_ONE: /^(Spellcraft: )?Choose One\b/ };
+const withKeyword = (label, ...mechanics) => tribe(null, label, (c) => mechanics.some((m) => c.mechanics?.includes(m) || (c.texts ?? [c.text]).some((t) => WORDS[m]?.test(plain(t)))));
 /** Keywords HearthstoneJSON has no mechanic for: the words on the card. */
 const withText = (label, re) => tribe(null, label, (c) => re.test((c.text ?? "").replace(/<[^>]*>|\[x\]/g, "").replace(/\s+/g, " ")));
 
@@ -72,7 +77,7 @@ export default {
   HSBG_STEALTH: withKeyword("Stealth minions", "STEALTH"),
   HSBG_CHOOSE_ONE: withKeyword("Choose One minions", "CHOOSE_ONE"),
   HSBG_END_OF_TURN: withText("minions that do something at the end of your turn", /at the end of (your|every) turn/i),
-  HSBG_SELL: withText("minions that do something when you sell them", /when you sell (this|me)/i),
+  HSBG_SELL: withText("minions that do something when you sell them", /when you sell (this|me)|this minion sells for|^sells for/i),
   HSBG_BLOOD_GEMS: withText("minions about Blood Gems", /Blood Gem/),
   HSBG_REFRESH: withText("minions about refreshing the tavern", /refresh/i),
   async HS_CLASSES() {
@@ -113,8 +118,10 @@ export default {
     const heroes = (await get(URL)).filter((c) => c.battlegroundsHero && c.type === "HERO").sort((a, b) => a.dbfId - b.dbfId);
     const names = [...new Set(heroes.map((c) => c.name))];
     const cut = (f) => Math.round(names.length * f);
-    return { source: `${SOURCE}: ${names.length} Battlegrounds heroes`, method: "Release order (card id): first 30% → Wrister, to 65% → Snipe, newest → Bar Down.",
-      tiers: { schooler: names.slice(0, cut(0.3)), rare: names.slice(cut(0.3), cut(0.65)), "deep-cut": names.slice(cut(0.65)) }, aliases: shortNames(names) };
+    // Heroes from the first months that lost their battlegroundsHero flag when they left (hearthstone.wiki.gg: Battlegrounds/Patch changes).
+    const gone = ["Nefarian", "Bartendotron", "Giantfin", "Tirion Fordring"].filter((n) => !names.includes(n));
+    return { source: `${SOURCE}: ${names.length} Battlegrounds heroes + ${gone.length} removed ones (hearthstone.wiki.gg)`, method: "Release order (card id): first 30% → Wrister, to 65% → Snipe, newest → Bar Down.",
+      tiers: { schooler: names.slice(0, cut(0.3)), rare: names.slice(cut(0.3), cut(0.65)), "deep-cut": [...names.slice(cut(0.65)), ...gone] }, aliases: shortNames([...names, ...gone]) };
   },
   async HS_LEGENDARIES() {
     // Collectible legendary minions, oldest first: Classic/Legacy → Wrister, then release order (first half → Snipe).

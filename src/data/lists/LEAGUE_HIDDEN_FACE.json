@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_HIDDEN_FACE",
  "source": "Riot Data Dragon default splash art and champion kits: champions with a covered face (scripts/sources/league-looks.json)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
@@ -12,25 +12,29 @@
    "Nautilus",
    "Lee Sin",
    "Azir",
-   "Ornn",
-   "Thresh"
+   "Sejuani",
+   "Jarvan IV"
   ],
   "rare": [
+   "Ornn",
+   "Thresh",
    "Corki",
    "Viktor",
    "Akali",
    "Sion",
    "Jhin",
-   "Jax",
-   "Kalista",
-   "Yone"
+   "Jax"
   ],
   "deep-cut": [
+   "Olaf",
+   "Kalista",
+   "Yone",
    "Pantheon",
    "Renata Glasc",
    "Bard",
    "Hecarim",
    "Kennen",
+   "Ziggs",
    "Lissandra",
    "Kindred",
    "Mordekaiser",
@@ -45,6 +49,7 @@
    "Kassadin",
    "Zed",
    "Heimerdinger",
+   "Tryndamere",
    "Xerath",
    "Kayle",
    "Nasus",
@@ -53,23 +58,46 @@
    "Malzahar",
    "Singed",
    "Shaco",
-   "Master Yi"
+   "Master Yi",
+   "Rammus"
   ]
  },
  "aliases": {
   "Panth": "Pantheon",
   "Mumu": "Amumu",
+  "Sej": "Sejuani",
   "Mord": "Mordekaiser",
+  "J4": "Jarvan IV",
+  "Jarvan": "Jarvan IV",
   "Heimer": "Heimerdinger",
   "Donger": "Heimerdinger",
   "Fiddle": "Fiddlesticks",
+  "Trynd": "Tryndamere",
   "Naut": "Nautilus",
   "Kass": "Kassadin",
   "Liss": "Lissandra",
   "Yi": "Master Yi",
   "Lee": "Lee Sin",
   "Hec": "Hecarim",
+  "Jarvan Lightshield": "Jarvan IV",
   "Renata": "Renata Glasc",
-  "Malz": "Malzahar"
+  "Morde": "Mordekaiser",
+  "Malz": "Malzahar",
+  "Heca": "Hecarim",
+  "Akali Jhomen Tethi": "Akali",
+  "Omah Azir": "Azir",
+  "Cecil B. Heimerdinger": "Heimerdinger",
+  "Jarvan Lightshield IV": "Jarvan IV",
+  "Saijax Cail-Rynx Kohari Icath’un": "Jax",
+  "Khada Jhin": "Jhin",
+  "Kalista vol Kalah Heigaari": "Kalista",
+  "Lamb and Wolf": "Kindred",
+  "Sahn-Uzal": "Mordekaiser",
+  "Atreus": "Pantheon",
+  "Corin Reveck": "Singed",
+  "Talon Du Couteau": "Talon",
+  "Erlok Grael": "Thresh",
+  "Yorick Mori": "Yorick",
+  "Zigmund": "Ziggs"
  }
 }

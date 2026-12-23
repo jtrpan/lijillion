@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_IONIA",
  "source": "Riot Universe champion index (universe.leagueoflegends.com): 23 champions from Ionia",
- "retrieved": "2026-12-20",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
@@ -42,6 +42,8 @@
   "Yi": "Master Yi",
   "Lee": "Lee Sin",
   "Monkey King": "Wukong",
+  "Irel": "Irelia",
+  "Rhaast": "Kayn",
   "Akali Jhomen Tethi": "Akali",
   "Xan Irelia": "Irelia",
   "Ivern Bramblefoot": "Ivern",

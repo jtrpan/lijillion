@@ -1,7 +1,7 @@
 {
  "name": "HSBG_SELL",
- "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 38 minions that do something when you sell them that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
- "retrieved": "2026-12-20",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 42 minions that do something when you sell them that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
+ "retrieved": "2026-12-23",
  "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
@@ -10,25 +10,28 @@
  "tiers": {
   "schooler": [
    "Sellemental",
+   "Tortollan Blue Shell",
    "Tad",
-   "Patient Scout",
-   "Sun-Bacon Relaxer",
-   "King Varian"
+   "Freedealing Gambler",
+   "Patient Scout"
   ],
   "rare": [
+   "Sun-Bacon Relaxer",
+   "King Varian",
    "Dune Dweller",
    "Steward of Time",
    "Shoalfin Mystic",
+   "Corpse Refiner",
    "Fire Baller",
-   "Snow Baller",
-   "Tardy Traveler",
-   "River Skipper",
-   "Zoatroid"
+   "Snow Baller"
   ],
   "deep-cut": [
+   "Tardy Traveler",
+   "River Skipper",
+   "Zoatroid",
    "Wandering Willbreaker",
-   "Ruthless Pursuer",
    "Windfall Tornado",
+   "Ruthless Pursuer",
    "Ball of Minions",
    "Coast Guard",
    "Heedless Hoarder",
@@ -38,6 +41,7 @@
    "Snarky Shark",
    "Thunder Knight",
    "Friend of a Friend",
+   "Corpse Recycler",
    "Air Baller",
    "Gathering Stormer",
    "Broken Horn",
@@ -54,11 +58,11 @@
   ]
  },
  "aliases": {
+  "Freedealing": "Freedealing Gambler",
   "Varian": "King Varian",
   "Shoalfin": "Shoalfin Mystic",
-  "Minted": "Minted Corsair",
-  "Smoldering": "Smoldering Gardener",
-  "Snarky": "Snarky Shark",
+  "Baller": "Fire Baller",
+  "Stormer": "Gathering Stormer",
   "Recyclebot": "Timewarped Recyclebot",
   "Sr. Scout": "Timewarped Sr. Scout"
  }

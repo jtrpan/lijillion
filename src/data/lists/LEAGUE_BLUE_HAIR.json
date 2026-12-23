@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_BLUE_HAIR",
  "source": "Riot Data Dragon default splash art and champion kits: champions with blue or purple hair (scripts/sources/league-looks.json)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
@@ -18,14 +18,16 @@
   "rare": [
    "Ryze",
    "Rumble",
+   "Akali",
    "Gwen",
    "Lulu",
    "LeBlanc",
    "Neeko",
-   "Caitlyn",
-   "Lillia"
+   "Caitlyn"
   ],
   "deep-cut": [
+   "Zoe",
+   "Lillia",
    "Irelia",
    "Udyr",
    "Hwei",
@@ -37,6 +39,7 @@
    "Bel'Veth",
    "Kayn",
    "Sona",
+   "Evelynn",
    "Quinn"
   ]
  },
@@ -44,6 +47,19 @@
   "Morg": "Morgana",
   "Zil": "Zilean",
   "Cait": "Caitlyn",
-  "Aph": "Aphelios"
+  "Aph": "Aphelios",
+  "Eve": "Evelynn",
+  "LB": "LeBlanc",
+  "Irel": "Irelia",
+  "Rhaast": "Kayn",
+  "Akali Jhomen Tethi": "Akali",
+  "Caitlyn Kiramman": "Caitlyn",
+  "Xan Irelia": "Irelia",
+  "Powder": "Jinx",
+  "Shieda Kayn": "Kayn",
+  "Emilia LeBlanc": "LeBlanc",
+  "Quinn and Valor": "Quinn",
+  "Sona Buvelle": "Sona",
+  "Shauna Vayne": "Vayne"
  }
 }
