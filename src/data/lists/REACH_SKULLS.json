@@ -1,0 +1,45 @@
+{
+ "name": "REACH_SKULLS",
+ "source": "Halopedia: Skulls (Halo: Reach)",
+ "retrieved": "2026-12-23",
+ "method": "Every skull in the campaign scoring table. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://www.halopedia.org/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Reach%3ASkulls"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Iron",
+   "Black Eye",
+   "Tough Luck",
+   "Catch",
+   "Cloud",
+   "Famine",
+   "Thunderstorm",
+   "Tilt",
+   "Mythic",
+   "Blind",
+   "Grunt Birthday Party",
+   "Cowbell",
+   "IWHBYD"
+  ]
+ },
+ "aliases": {
+  "Iron Skull": "Iron",
+  "Black Eye Skull": "Black Eye",
+  "Tough Luck Skull": "Tough Luck",
+  "Catch Skull": "Catch",
+  "Cloud Skull": "Cloud",
+  "Famine Skull": "Famine",
+  "Thunderstorm Skull": "Thunderstorm",
+  "Tilt Skull": "Tilt",
+  "Mythic Skull": "Mythic",
+  "Blind Skull": "Blind",
+  "Grunt Birthday Party Skull": "Grunt Birthday Party",
+  "Cowbell Skull": "Cowbell",
+  "IWHBYD Skull": "IWHBYD",
+  "I Would Have Been Your Daddy": "IWHBYD",
+  "Birthday Party": "Grunt Birthday Party",
+  "Grunt Birthday": "Grunt Birthday Party"
+ }
+}

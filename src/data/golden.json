@@ -19332,5 +19332,575 @@
       "Niagara Falls",
       "Leaning Tower of Pisa"
     ]
+  },
+  "reach-medal": {
+    "accept": [
+      "double kill",
+      "tripple kill",
+      "killtacular",
+      "bulltrue",
+      "broseidon",
+      "mmmm brains",
+      "steaktacular",
+      "hells jerome",
+      "pull",
+      "second gunman",
+      "splatter spree",
+      "killionaire"
+    ],
+    "reject": [
+      "quadra kill",
+      "penta kill",
+      "no scope",
+      "recon",
+      "collateral",
+      "ace",
+      "victory"
+    ]
+  },
+  "reach-rank": {
+    "accept": [
+      "captain",
+      "sargeant",
+      "general grade 4",
+      "nova",
+      "Lieutenant Colonel",
+      "warrant officer 3",
+      "mythic",
+      "recruit",
+      "field marshal",
+      "inheritor",
+      "forerunner",
+      "lt colonel grade 2"
+    ],
+    "reject": [
+      "lieutenant",
+      "gold",
+      "onyx",
+      "admiral",
+      "spartan",
+      "major grade 7",
+      "diamond"
+    ]
+  },
+  "reach-enemy": {
+    "accept": [
+      "grunt",
+      "elites",
+      "guta",
+      "skirmisher",
+      "elite zealot",
+      "unggoy",
+      "hunters",
+      "drone",
+      "grunt ultra",
+      "ultra elite",
+      "jackal sniper",
+      "brute chieftan"
+    ],
+    "reject": [
+      "flood",
+      "moa",
+      "prometheans",
+      "spartan",
+      "banshee",
+      "marine",
+      "scarab"
+    ]
+  },
+  "reach-skull": {
+    "accept": [
+      "grunt birthday party",
+      "birthday party",
+      "iron",
+      "iron skull",
+      "black eye",
+      "famine",
+      "mythic",
+      "tilt",
+      "cowbell",
+      "catch",
+      "thunderstorm",
+      "tough luck",
+      "i would have been your daddy"
+    ],
+    "reject": [
+      "fog",
+      "envy",
+      "sputnik",
+      "bandana",
+      "recession",
+      "boom",
+      "anger"
+    ]
+  },
+  "reach-gametype": {
+    "accept": [
+      "slayer",
+      "swat",
+      "ctf",
+      "infection",
+      "zombies",
+      "odd ball",
+      "griffball",
+      "btb",
+      "invasion",
+      "firefight",
+      "living dead",
+      "rocket race",
+      "king of the hill"
+    ],
+    "reject": [
+      "vip",
+      "forge",
+      "warzone",
+      "battle royale",
+      "regicide",
+      "breakout",
+      "search and destroy"
+    ]
+  },
+  "mk-game": {
+    "accept": [
+      "mario kart wii",
+      "mk8",
+      "double dash",
+      "mario kart ds",
+      "mario kart world",
+      "super circuit",
+      "mario kart 64",
+      "mario kart 7",
+      "home circuit",
+      "mario kart arcade gp dx",
+      "mario kart snes",
+      "tour"
+    ],
+    "reject": [
+      "diddy kong racing",
+      "mario party",
+      "mario kart 6",
+      "mario kart",
+      "crash team racing",
+      "sonic racing",
+      "mario kart 10",
+      "super mario 64"
+    ]
+  },
+  "mk8-track": {
+    "accept": [
+      "rainbow road",
+      "coconut mall",
+      "baby park",
+      "mt wario",
+      "moo moo meadows",
+      "sunset wilds",
+      "tokyo blur",
+      "paris",
+      "waluigi pinball",
+      "toad harbour",
+      "excitebike",
+      "gba boo lake",
+      "urchin underpass",
+      "mute city"
+    ],
+    "reject": [
+      "delfino square",
+      "toads factory",
+      "dry bones burnout",
+      "luigi raceway",
+      "crown city",
+      "princess peach",
+      "choco island"
+    ]
+  },
+  "mk64-track": {
+    "accept": [
+      "rainbow road",
+      "moo moo farm",
+      "royal raceway",
+      "yoshi valley",
+      "dk jungle parkway",
+      "toads turnpike",
+      "block fort",
+      "kalimari desert",
+      "sherbert land",
+      "frappe snowland",
+      "bowser castle",
+      "skyscraper"
+    ],
+    "reject": [
+      "moo moo meadows",
+      "baby park",
+      "coconut mall",
+      "peach gardens",
+      "cheep cheep beach",
+      "peach's castle",
+      "maple treeway"
+    ]
+  },
+  "mkds-track": {
+    "accept": [
+      "waluigi pinball",
+      "luigis mansion",
+      "rainbow road",
+      "figure 8 circuit",
+      "tick tock clock",
+      "airship fortress",
+      "baby park",
+      "delfino square",
+      "moo moo farm",
+      "twilight house",
+      "shroom ridge",
+      "dk pass",
+      "bowsers castle"
+    ],
+    "reject": [
+      "coconut mall",
+      "moo moo meadows",
+      "maple treeway",
+      "mount wario",
+      "grumble volcano",
+      "toad harbor",
+      "koopa cape"
+    ]
+  },
+  "mkworld-track": {
+    "accept": [
+      "rainbow road",
+      "crown city",
+      "boo cinema",
+      "dk spaceport",
+      "moo moo meadows",
+      "airship fortress",
+      "great question block ruins",
+      "toads factory",
+      "dry bones burnout",
+      "sky high sundae",
+      "wario shipyard",
+      "ghost valley 2",
+      "big donut"
+    ],
+    "reject": [
+      "coconut mall",
+      "baby park",
+      "waluigi pinball",
+      "yoshi valley",
+      "mount wario",
+      "maple treeway",
+      "luigi raceway"
+    ]
+  },
+  "mkworld-driver": {
+    "accept": [
+      "mario",
+      "cow",
+      "princess peach",
+      "dk",
+      "shy guy",
+      "king boo",
+      "goomba",
+      "dolphin",
+      "peepa",
+      "bowser jr",
+      "rocky wrench",
+      "para biddybud",
+      "chargin chuck",
+      "conkdor"
+    ],
+    "reject": [
+      "diddy kong",
+      "funky kong",
+      "dry bowser",
+      "boo",
+      "link",
+      "king k rool",
+      "petey piranha"
+    ]
+  },
+  "mkwii-vehicle": {
+    "accept": [
+      "mach bike",
+      "flame runner",
+      "bowser bike",
+      "spear",
+      "blue falcon",
+      "wario bike",
+      "bullet bike",
+      "standard kart",
+      "tiny titan",
+      "sugarscoot",
+      "phantom",
+      "mini beast",
+      "honeycoupe",
+      "torpedo"
+    ],
+    "reject": [
+      "biddybuggy",
+      "pipe frame",
+      "master cycle",
+      "mr scooty",
+      "badwagon",
+      "egg 1",
+      "cloud 9"
+    ]
+  },
+  "mk-battle-course": {
+    "accept": [
+      "block fort",
+      "big donut",
+      "double deck",
+      "skyscraper",
+      "pipe plaza",
+      "luigis mansion",
+      "cookie land",
+      "chain chomp roulette",
+      "battle stadium",
+      "twilight house",
+      "tilt a kart",
+      "wuhu town",
+      "funky stadium"
+    ],
+    "reject": [
+      "rainbow road",
+      "coconut mall",
+      "baby park",
+      "royal raceway",
+      "final destination",
+      "nuketown",
+      "peach gardens"
+    ]
+  },
+  "hs-keyword": {
+    "accept": [
+      "taunt",
+      "battle cry",
+      "deathrattle",
+      "divine shield",
+      "life steal",
+      "wind fury",
+      "discover",
+      "spellburst",
+      "overheal",
+      "choose one",
+      "mega windfury",
+      "start of combat",
+      "corrupt"
+    ],
+    "reject": [
+      "haste",
+      "trample",
+      "flying",
+      "deathtouch",
+      "draw",
+      "mulligan",
+      "legendary"
+    ]
+  },
+  "hs-weapon": {
+    "accept": [
+      "fiery war axe",
+      "fwa",
+      "truesilver champion",
+      "doomhammer",
+      "gorehowl",
+      "arcanite reaper",
+      "frostmourne",
+      "kingsbane",
+      "eaglehorn bow",
+      "aluneth",
+      "deaths bite",
+      "spirit claws",
+      "warglaives of azzinoth"
+    ],
+    "reject": [
+      "wicked knife",
+      "fireball",
+      "excalibur",
+      "thunderfury",
+      "shield block",
+      "master sword",
+      "leeroy jenkins"
+    ]
+  },
+  "hs-secret": {
+    "accept": [
+      "ice block",
+      "explosive trap",
+      "counterspell",
+      "mirror entity",
+      "snake trap",
+      "freezing trap",
+      "noble sac",
+      "oh my yogg",
+      "rat trap",
+      "avenge",
+      "eye for an eye",
+      "ambush"
+    ],
+    "reject": [
+      "mirror image",
+      "ice lance",
+      "fireball",
+      "secretkeeper",
+      "mysterious challenger",
+      "trap card",
+      "flamestrike"
+    ]
+  },
+  "hs-zero-mana": {
+    "accept": [
+      "backstab",
+      "the coin",
+      "coin",
+      "innervate",
+      "wisp",
+      "moonfire",
+      "prep",
+      "target dummy",
+      "shadowstep",
+      "hunters mark",
+      "circle of healing",
+      "desk imp",
+      "snowflipper penguin"
+    ],
+    "reject": [
+      "fireball",
+      "sea giant",
+      "molten giant",
+      "leper gnome",
+      "arcane missiles",
+      "leeroy jenkins",
+      "patches the pirate"
+    ]
+  },
+  "hs-charge": {
+    "accept": [
+      "leeroy",
+      "leeroy jenkins",
+      "king krush",
+      "stonetusk boar",
+      "grom",
+      "wolfrider",
+      "al'akir",
+      "doomguard",
+      "mr smite",
+      "bluegill warrior",
+      "icehowl",
+      "reckless rocketeer"
+    ],
+    "reject": [
+      "ragnaros",
+      "zilliax",
+      "ysera",
+      "deathwing",
+      "chillwind yeti",
+      "sylvanas",
+      "charge"
+    ]
+  },
+  "hs-spell": {
+    "accept": [
+      "fireball",
+      "frost bolt",
+      "polymorph",
+      "pyroblast",
+      "the coin",
+      "hex",
+      "flame strike",
+      "shadow word pain",
+      "anyfin can happen",
+      "call of the wild",
+      "twisting nether",
+      "ultimate infestation",
+      "brawl"
+    ],
+    "reject": [
+      "leeroy jenkins",
+      "fiery war axe",
+      "magic missile",
+      "expelliarmus",
+      "wisp",
+      "thunderbolt",
+      "ragnaros"
+    ]
+  },
+  "valorant-ability": {
+    "accept": [
+      "healing orb",
+      "sage wall",
+      "recon bolt",
+      "jett dash",
+      "updraft",
+      "owl drone",
+      "spy cam",
+      "boombot",
+      "zero point",
+      "snakebite",
+      "turret",
+      "shrouded step",
+      "cascade",
+      "trapwire"
+    ],
+    "reject": [
+      "blade storm",
+      "showstopper",
+      "lockdown",
+      "fireball",
+      "vandal",
+      "jett",
+      "tactical visor"
+    ]
+  },
+  "valorant-duelist-ability": {
+    "accept": [
+      "tailwind",
+      "jett dash",
+      "dash",
+      "blade storm",
+      "showstopper",
+      "updraft",
+      "satchel",
+      "boom bot",
+      "run it back",
+      "leer",
+      "dimensional drift",
+      "kill contract",
+      "inner fire"
+    ],
+    "reject": [
+      "healing orb",
+      "recon bolt",
+      "spycam",
+      "nanoswarm",
+      "dragonblade",
+      "paranoia",
+      "turret"
+    ]
+  },
+  "valorant-mode": {
+    "accept": [
+      "competitive",
+      "ranked",
+      "unrated",
+      "deathmatch",
+      "tdm",
+      "spike rush",
+      "swift play",
+      "escalation",
+      "replication",
+      "snowball fight",
+      "premier",
+      "skirmish",
+      "knockout"
+    ],
+    "reject": [
+      "battle royale",
+      "search and destroy",
+      "capture the flag",
+      "ascent",
+      "iron",
+      "payload",
+      "gun mayhem"
+    ]
   }
 }
