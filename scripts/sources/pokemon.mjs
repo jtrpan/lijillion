@@ -1,7 +1,8 @@
 // Pokémon, from PokéAPI's own database files (github.com/PokeAPI/pokeapi, data/v2/csv): 6 static CSVs, not 1,000 API calls.
 // Familiarity = Wikidata sitelinks (how many language Wikipedias have an article): Pikachu 84, Bulbasaur 48, Iron Hands 2.
 // Ties go to the older generation. (Word frequency didn't work: "Iron Hands" is two common words.)
-import { byQuantile, get, key, noParen, sparql } from "../lib.mjs";
+import { readFileSync } from "node:fs";
+import { byQuantile, fetched, get, key, noParen, sparql } from "../lib.mjs";
 
 const CSV = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/";
 const SOURCE = "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types)";
@@ -11,10 +12,23 @@ const rows = async (file) => {
   return lines.map((l) => Object.fromEntries(l.split(",").map((v, i) => [cols[i], v])));
 };
 
-let ALL;
+/** What people type (by hand): the matcher never fixes a word under 5 letters, and ♀/♂ can't be typed. */
+const TYPED = {
+  "Nidoran♀": ["Female Nidoran", "Nidoran Female", "Nidoran F", "Nidoran Girl"], "Nidoran♂": ["Male Nidoran", "Nidoran Male", "Nidoran M", "Nidoran Boy"],
+  Eevee: ["Evee", "Eeve"], Charizard: ["Zard"], Tyranitar: ["TTar"], Greninja: ["Ash Greninja"], Lugia: ["Shadow Lugia"], Porygon2: ["Porygon 2"],
+};
+/** Both Nidorans have the same letters, so byQuantile would drop one: they become one answer that both names reach. */
+const oneNidoran = (list) => {
+  const [a, b] = list.filter((s) => s.name.startsWith("Nidoran") && s.name.length === 8);
+  return b ? list.filter((s) => s !== b).map((s) => (s === a ? { ...a, typed: [...a.typed, ...b.typed] } : s)) : list;
+};
+
+let ALL, URLS;
+const RANKED = { by: "familiarity = Wikidata sitelinks" };
 /** Every species: { id, name, gen, legendary, mythical, types: ["fire", "flying"] } (types of its default form). */
 async function species() {
-  if (ALL) return ALL;
+  if (ALL) { fetched.push(...URLS); return ALL; }
+  const before = fetched.length;
   const names = new Map((await rows("pokemon_species_names.csv")).filter((r) => r.local_language_id === "9").map((r) => [r.pokemon_species_id, r.name]));
   const typeName = new Map((await rows("types.csv")).map((r) => [r.id, r.identifier]));
   // Every form counts (James): Alolan Rattata and Mega Gyarados are both Dark. types = the default form's; anyTypes = any form's.
@@ -40,21 +54,31 @@ async function species() {
     if (r.local_language_id !== "9" || !sp || !n || key(n) === key(sp)) continue;
     const rest = n.replace(sp, "").replace(/\s+/g, " ").trim(), out = [n, ...(rest && n.includes(sp) ? [`${sp} ${rest}`] : [])];
     if (full && !full.includes(sp) && !n.includes(full)) out.push(`${full} ${sp}`, `${sp} ${full}`); // "Dusk Mane Necrozma" (named "Dusk Necrozma")
-    forms.set(sid, [...(forms.get(sid) ?? []), { names: out, types: formTypes.get(pid) ?? [] }]);
+    // "Three-Segment Dudunsparce", "Rapidash Galar" (Showdown's names), "Gmax Pikachu".
+    for (const x of out.filter((x) => !/^Gigantamax Form|Gigantamax Form$|(?:lolan|alarian|isuian|aldean) Form/.test(x))) {
+      const short = x.replace(/ (?:Forme?|Style|Size)\b/, "");
+      const region = x.replace("Alolan", "Alola").replace("Galarian", "Galar").replace("Hisuian", "Hisui").replace("Paldean", "Paldea");
+      for (const y of [short, region, ...(x.startsWith("Gigantamax ") ? [x.replace("Gigantamax", "Gmax"), x.replace("Gigantamax", "G-Max")] : []), x.replace(/^(Mega .*) [XY]$/, "$1")]) if (key(y) !== key(sp) && !out.some((o) => key(o) === key(y))) out.push(y);
+    }
+    forms.set(sid, [...(forms.get(sid) ?? []), { names: out, types: formTypes.get(pid) ?? [], pokemon: pid }]);
   }
   ALL = (await rows("pokemon_species.csv")).map((r) => ({ id: Number(r.id), name: names.get(r.id), gen: Number(r.generation_id),
     legendary: r.is_legendary === "1", mythical: r.is_mythical === "1", types: types.get(r.id) ?? [], anyTypes: [...(anyTypes.get(r.id) ?? [])],
-    regional: regional.get(r.id) ?? {}, forms: forms.get(r.id) ?? [] })).filter((s) => s.name);
-  const links = new Map((await sparql(`SELECT DISTINCT ?l ?n WHERE { ?p wdt:P1685 []; wikibase:sitelinks ?n; rdfs:label ?l FILTER(lang(?l)="en") }`))
+    regional: regional.get(r.id) ?? {}, forms: forms.get(r.id) ?? [], typed: TYPED[names.get(r.id)] ?? [] })).filter((s) => s.name);
+  // RANK=saved: Wikidata is blocked (403) on some machines; POKEMON.json keeps its order, best known first, so reuse that.
+  const saved = process.env.RANK === "saved" && Object.values(JSON.parse(readFileSync(new URL("../../src/data/lists/POKEMON.json", import.meta.url), "utf8")).tiers).flat();
+  const links = new Map(saved ? saved.map((n, i) => [key(n), 2000 - i]) : (await sparql(`SELECT DISTINCT ?l ?n WHERE { ?p wdt:P1685 []; wikibase:sitelinks ?n; rdfs:label ?l FILTER(lang(?l)="en") }`))
     .map((r) => [key(r.l), Number(r.n)]));
   for (const s of ALL) s.score = (links.get(key(s.name)) ?? 0) + (10 - s.gen) / 100;
+  URLS = fetched.slice(before);
+  if (saved) RANKED.by += " (their order as saved in POKEMON.json, 2026-12-18)";
   return ALL;
 }
 
-export { rows as pokeRows, species, CSV };
+export { RANKED, rows as pokeRows, species, oneNidoran, CSV };
 const list = (what, keep, cuts = { plankton: 0, schooler: 0.1, rare: 0.35 }, alias = () => []) => async () => {
-  const entries = (await species()).filter(keep).map((s) => ({ name: s.name, aliases: [...alias(s), ...s.forms.flatMap((f) => f.names)], score: s.score }));
-  return { source: `${SOURCE}: ${entries.length} ${what}; familiarity = Wikidata sitelinks (P1685 Pokémon index items)`, ...byQuantile(entries, { cuts }) };
+  const entries = oneNidoran((await species()).filter(keep)).map((s) => ({ name: s.name, aliases: [...alias(s), ...s.typed, ...s.forms.flatMap((f) => f.names)], score: s.score }));
+  return { source: `${SOURCE}: ${entries.length} ${what}; ${RANKED.by} (P1685 Pokémon index items)`, ...byQuantile(entries, { cuts }) };
 };
 /** Moves or abilities (a PokéAPI table + its English names), older generation = more familiar. */
 const byGen = (what, table, idCol, keep, cuts) => async () => {
@@ -66,9 +90,9 @@ const byGen = (what, table, idCol, keep, cuts) => async () => {
 // A form's name counts only where that form has the type: "Wash Rotom" is Water, "Heat Rotom" isn't.
 const type = (t) => async () => {
   const keep = (s) => s.anyTypes.includes(t);
-  const entries = (await species()).filter(keep).map((s) => ({ name: s.name, score: s.score,
-    aliases: [...(s.regional[t] && !s.types.includes(t) ? [`${s.regional[t]} ${s.name}`] : []), ...s.forms.filter((f) => f.types.includes(t)).flatMap((f) => f.names)] }));
-  return { source: `${SOURCE}: ${entries.length} species with a ${t}-type form (every form counts: regional, Mega, Gigantamax, Primal...); familiarity = Wikidata sitelinks`,
+  const entries = oneNidoran((await species()).filter(keep)).map((s) => ({ name: s.name, score: s.score,
+    aliases: [...s.typed.filter((t) => !/^(?:Ash|Shadow) /.test(t)), ...(s.regional[t] && !s.types.includes(t) ? [`${s.regional[t]} ${s.name}`] : []), ...s.forms.filter((f) => f.types.includes(t)).flatMap((f) => f.names)] }));
+  return { source: `${SOURCE}: ${entries.length} species with a ${t}-type form (every form counts: regional, Mega, Gigantamax, Primal...); ${RANKED.by}`,
     ...byQuantile(entries, { cuts: { plankton: 0, schooler: 0.1, rare: 0.35 } }) };
 };
 

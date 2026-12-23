@@ -1,15 +1,16 @@
 {
  "name": "POKEMON_LOOK_MONKEY",
- "source": "Official artwork (PokéAPI sprites) + Bulbapedia Biology sections: monkey: 28 Pokémon; familiarity = Wikidata sitelinks",
- "retrieved": "2026-12-17",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 12.06 / 9.06 / 6.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "source": "Official artwork (PokéAPI sprites) + Bulbapedia Biology sections: monkey: 28 Pokémon; familiarity = Wikidata sitelinks (their order as saved in POKEMON.json, 2026-12-18)",
+ "retrieved": "2026-12-23",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 1885.06 / 1790.06 / 1575.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_forms.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_form_names.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
  ],
  "tiers": {
   "schooler": [
@@ -48,8 +49,37 @@
   ]
  },
  "aliases": {
+  "Standard Darmanitan": "Darmanitan",
+  "Darmanitan Standard": "Darmanitan",
+  "Standard Mode Darmanitan": "Darmanitan",
+  "Darmanitan Standard Mode": "Darmanitan",
+  "Zen Darmanitan": "Darmanitan",
+  "Darmanitan Zen": "Darmanitan",
+  "Zen Mode Darmanitan": "Darmanitan",
+  "Darmanitan Zen Mode": "Darmanitan",
+  "Standard Galarian Darmanitan": "Darmanitan",
+  "Darmanitan Standard Galarian": "Darmanitan",
+  "Galarian Form Darmanitan": "Darmanitan",
+  "Darmanitan Galarian Form": "Darmanitan",
+  "Standard Galar Darmanitan": "Darmanitan",
+  "Darmanitan Standard Galar": "Darmanitan",
+  "Zen Galarian Darmanitan": "Darmanitan",
+  "Darmanitan Zen Galarian": "Darmanitan",
+  "Zen Galar Darmanitan": "Darmanitan",
+  "Darmanitan Zen Galar": "Darmanitan",
   "Galarian Darmanitan": "Darmanitan",
   "Galarian Darumaka": "Darumaka",
-  "Gigantamax Rillaboom": "Rillaboom"
+  "Darumaka Galarian": "Darumaka",
+  "Galarian Form Darumaka": "Darumaka",
+  "Darumaka Galarian Form": "Darumaka",
+  "Galar Darumaka": "Darumaka",
+  "Darumaka Galar": "Darumaka",
+  "Gigantamax Rillaboom": "Rillaboom",
+  "Rillaboom Gigantamax": "Rillaboom",
+  "Gigantamax Form Rillaboom": "Rillaboom",
+  "Rillaboom Gigantamax Form": "Rillaboom",
+  "Gmax Rillaboom": "Rillaboom",
+  "Dada Zarude": "Zarude",
+  "Zarude Dada": "Zarude"
  }
 }
