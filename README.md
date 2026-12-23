@@ -81,6 +81,7 @@ loads it only when that prompt comes up (so answers aren't sitting in the page).
 
 - **Sports:** the NHL stats API (every player for all 34 teams that have a prompt, every NHL player and goalie, ranked
   by games played), the MLB Stats API (Blue Jays), Jolpica (F1 drivers and circuits since 2019), Leaguepedia (LoL pros).
+- **F1:** also [f1db](https://github.com/f1db/f1db) (CC BY 4.0), every race since 1950, cross-checked with Jolpica.
 - **Games:** Riot Data Dragon (League), PokéAPI's database (every Pokémon, move, ability and ball), HearthstoneJSON
   (every card), open5e.com (D&D), Liquipedia, Destinypedia, deadlock.wiki.
 - **Movies and TV:** IMDb's free datasets (votes = how well known) joined to Wikidata (genre, studio, director, network).
