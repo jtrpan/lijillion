@@ -124,6 +124,8 @@ export default {
       names.push(main, ...own);
       for (const a of [...rest, ...(GADGET_WORDS[op] ?? [])]) al.push([a, main]);
       if (op === "Dokkaebi") for (const a of ["Phone Hack", "Phone Call", "Phone", "Logic Bombs"]) al.push([a, "Logic Bomb"]);
+      // "Thatcher EMP", "Lesion mines": the operator in front of any word for it.
+      for (const a of [main, ...(GADGET_WORDS[op] ?? [])]) if (!key(a).includes(key(op))) for (const x of [a, a.split(" ").at(-1)]) if (!/^(I+|\d+)$/i.test(x)) al.push([`${op} ${x}`, main]);
       al.push([`${op} ${main.split(" ").at(-1)}`, main], [`${op}'s ${main}`, main], [`${op} Gadget`, main]);
     }
     const list = unique(names);
@@ -151,11 +153,11 @@ export default {
       if (!real || /undefined|unknown/i.test(real)) continue;
       names.push(real);
       const more = [real, ...[field(liq.get(key(op)) ?? "", "realname")].filter((n) => n && !/undefined|releasedate/.test(n))];
-      for (const n of more) { const p = n.split(" "); al.push([n, real]); if (p.length > 1) al.push([p.at(-1), real], [`${p[0]} ${p.at(-1)}`, real]); if (p.length > 2) al.push([p.slice(1).join(" "), real]); }
+      for (const n of more) { const p = n.split(" "); al.push([n, real]); if (p.length > 1) al.push([p.at(-1), real], [`${p[0]} ${p.at(-1)}`, real]); if (p.length > 1 && !isCommonWord(p[0])) al.push([p[0], real]); if (p.length > 2) al.push([p.slice(1).join(" "), real]); }
       for (const m of w.matchAll(/'''([^'\n]+)''',? codenamed/g)) al.push([m[1], real]);
     }
     const list = unique(names);
-    return { source: "Rainbow Six Wiki (rainbowsix.fandom.com): realname in every operator's infobox + Liquipedia's spelling", method: `Every operator's real name (${list.length}); a surname alone counts. Unranked.`,
+    return { source: "Rainbow Six Wiki (rainbowsix.fandom.com): realname in every operator's infobox + Liquipedia's spelling", method: `Every operator's real name (${list.length}); a surname or an unusual first name alone counts. Unranked.`,
       tiers: flat("deep-cut", list), aliases: tidy(al, list), shortForms: "surnames" };
   },
 
@@ -216,9 +218,10 @@ export default {
       names.push(real);
       al.push([p.join(" "), real]);
       if (p.length > 1) al.push([p.at(-1), real], [`${p[0]} ${p.at(-1)}`, real]);
+      if (p.length > 1 && !isCommonWord(p[0])) al.push([p[0], real]); // "Xiomara", "Kairi"
     }
     const list = unique(names.filter((n) => !/^(MRVN|Blóðhundr)$/.test(n))); // Pathfinder is a model, Bloodhound's is the same word
-    return { source: "Apex Legends Wiki (apexlegends.wiki.gg): realName in every Legend's infobox, Apex Legends Mobile included", method: `${list.length} real names; a surname alone counts. Unranked.`, tiers: flat("deep-cut", list), aliases: tidy(al, list), shortForms: "surnames" };
+    return { source: "Apex Legends Wiki (apexlegends.wiki.gg): realName in every Legend's infobox, Apex Legends Mobile included", method: `${list.length} real names; a surname or an unusual first name alone counts. Unranked.`, tiers: flat("deep-cut", list), aliases: tidy(al, list), shortForms: "surnames" };
   },
   APEX_KINGS_CANYON: () => poi(["Template:Nav-KC"], "Kings Canyon"),
   APEX_WORLDS_EDGE: () => poi(["Template:Nav-WE"], "World's Edge"),
