@@ -1,0 +1,60 @@
+{
+ "name": "DND_FAMILIARS",
+ "source": "forgottenrealms.fandom.com: Find familiar (the forms it lists, all books) + open5e.com: every Beast of challenge rating 0 in the 2014 and 2024 rules",
+ "retrieved": "2026-12-23",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=Find+familiar",
+  "https://api.open5e.com/v2/creatures/?limit=1000&document__key__in=srd-2014,srd-2024"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Snake",
+   "Fish",
+   "Imp",
+   "Pseudodragon",
+   "Quasit",
+   "Sprite",
+   "Almiraj",
+   "Flying monkey",
+   "Tressym",
+   "Cranium rat",
+   "Crawling claw",
+   "Gazer",
+   "Skeleton",
+   "Slaad tadpole",
+   "Sphinx of wonder",
+   "Venomous snake",
+   "Giant Fly",
+   "Piranha",
+   "Baboon",
+   "Badger",
+   "Bat",
+   "Cat",
+   "Crab",
+   "Deer",
+   "Donkey",
+   "Eagle",
+   "Frog",
+   "Giant Fire Beetle",
+   "Goat",
+   "Hawk",
+   "Hyena",
+   "Jackal",
+   "Lizard",
+   "Octopus",
+   "Owl",
+   "Quipper",
+   "Rat",
+   "Raven",
+   "Scorpion",
+   "Sea horse",
+   "Spider",
+   "Vulture",
+   "Weasel"
+  ]
+ },
+ "aliases": {
+  "octopi": "Octopus"
+ }
+}

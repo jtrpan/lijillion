@@ -1111,18 +1111,29 @@
       "Abjurer",
       "Hierophant",
       "Artificier",
-      "Palladin"
+      "Palladin",
+      "Battle Smith",
+      "Twilight Cleric",
+      "School of Evocation",
+      "Order of Scribes",
+      "Echo Knight",
+      "Gunslinger",
+      "Drakewarden",
+      "Warlord",
+      "Demon Hunter"
     ],
     "reject": [
       "Fire",
       "Prone",
       "Dragon",
       "Goblin",
-      "Demon Hunter",
       "Death Knight",
       "James",
       "table",
-      "zqxvk"
+      "zqxvk",
+      "Tiefling",
+      "Human",
+      "Fireball"
     ]
   },
   "dnd-condition": {
@@ -1148,7 +1159,19 @@
       "Incapacitated",
       "Incapacitaded",
       "Unconcious",
-      "Paralized"
+      "Paralized",
+      "poison",
+      "stun",
+      "charm",
+      "invisibility",
+      "blindness",
+      "asleep",
+      "turned to stone",
+      "knocked prone",
+      "deafness",
+      "tired",
+      "grapple",
+      "KO"
     ],
     "reject": [
       "Bloodied",
@@ -1163,7 +1186,13 @@
       "Necrotic",
       "James",
       "table",
-      "zqxvk"
+      "zqxvk",
+      "bloodied",
+      "concentration",
+      "burning",
+      "cursed",
+      "raging",
+      "dead"
     ]
   },
   "dnd-damage-type": {
@@ -1183,7 +1212,18 @@
       "Force",
       "Bludgeonning",
       "Lightening",
-      "Necortic"
+      "Necortic",
+      "shock",
+      "blunt",
+      "stab",
+      "ice",
+      "bludgeon",
+      "mental",
+      "toxic",
+      "burning",
+      "force",
+      "thunder",
+      "frost"
     ],
     "reject": [
       "Water",
@@ -1198,7 +1238,13 @@
       "Light",
       "James",
       "table",
-      "qzkxv"
+      "qzkxv",
+      "magic",
+      "holy",
+      "physical",
+      "water",
+      "wind",
+      "fireball"
     ]
   },
   "egg-cook": {
@@ -8873,7 +8919,19 @@
       "Domains of Dread",
       "Ravenloft",
       "Barovia",
-      "Mechanus"
+      "Mechanus",
+      "Dal Quor",
+      "Xoriat",
+      "Mabar",
+      "plane of fire",
+      "water",
+      "mirror plane",
+      "positive plane",
+      "olympus",
+      "border ethereal",
+      "seven heavens",
+      "plane of ash",
+      "sigil"
     ],
     "reject": [
       "Waterdeep",
@@ -8882,7 +8940,13 @@
       "Goblin",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "neverwinter",
+      "waterdeep",
+      "forgotten realms",
+      "underdark",
+      "stygia",
+      "dis"
     ]
   },
   "pokemon-gym-leader": {
@@ -15457,7 +15521,19 @@
       "Fairy dragon",
       "Lunar Dragon",
       "Solar Dragon",
-      "Cloud Dragon"
+      "Cloud Dragon",
+      "topaz",
+      "emerald",
+      "crystal",
+      "sardior",
+      "cyan bloodbane",
+      "skie",
+      "aberrant drake",
+      "young green dragon",
+      "moonstone dragon",
+      "wyvern",
+      "song dragon",
+      "klauth"
     ],
     "reject": [
       "Beholder",
@@ -15465,7 +15541,13 @@
       "Charizard",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "smaug",
+      "dragonborn",
+      "hydra",
+      "wizard",
+      "charizard",
+      "goblin"
     ]
   },
   "dnd-undead": {
@@ -15504,7 +15586,19 @@
       "Strahd",
       "Vecna",
       "Acererak",
-      "Crawling claw"
+      "Crawling claw",
+      "lord soth",
+      "szass tam",
+      "larloch",
+      "gulthias",
+      "skull lord",
+      "allip",
+      "ghost dragon",
+      "sword wraith",
+      "zombie",
+      "heucuva",
+      "atropal",
+      "vampire spawn"
     ],
     "reject": [
       "Beholder",
@@ -15512,7 +15606,13 @@
       "Goblin",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "flesh golem",
+      "goblin",
+      "wizard",
+      "scarecrow",
+      "frankenstein",
+      "dragon"
     ]
   },
   "dnd-fiend": {
@@ -15562,7 +15662,19 @@
       "Lolth",
       "Bel",
       "Spined Devil",
-      "Abyssal chicken"
+      "Abyssal chicken",
+      "haarlep",
+      "imp",
+      "osyluth",
+      "mezzoloth",
+      "graz'zt",
+      "abishai",
+      "vrock",
+      "raphael",
+      "titivilus",
+      "hell hound",
+      "babau",
+      "orthon"
     ],
     "reject": [
       "Beholder",
@@ -15570,7 +15682,13 @@
       "Goblin",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "goblin",
+      "balrog",
+      "zombie",
+      "death slaad",
+      "tiefling",
+      "dragon"
     ]
   },
   "dnd-giant": {
@@ -15602,7 +15720,19 @@
       "Ice troll",
       "Scrag",
       "Verbeeg",
-      "Ogre Mage"
+      "Ogre Mage",
+      "king hekaton",
+      "duke zalto",
+      "storvald",
+      "dire troll",
+      "harshnag",
+      "chief guh",
+      "countess sansuri",
+      "verbeeg",
+      "half-ogre",
+      "fog giant",
+      "ettin",
+      "scrag"
     ],
     "reject": [
       "Beholder",
@@ -15610,7 +15740,13 @@
       "Goblin",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "minotaur",
+      "giant spider",
+      "dragon",
+      "godzilla",
+      "elf",
+      "giant rat"
     ]
   },
   "ottawa-sports-team": {
@@ -20609,6 +20745,407 @@
       "Spatula",
       "Flash",
       "Guinsoo's Rageblade"
+    ]
+  },
+  "dnd-subclass": {
+    "accept": [
+      "Champion",
+      "moon druid",
+      "Forge Cleric",
+      "Purple Dragon Knight",
+      "Oath of the Crown",
+      "Kensei",
+      "Way of the Astral Self",
+      "Evoker",
+      "Warrior of Shadow",
+      "Path of the World Tree",
+      "Gunslinger",
+      "Hexblade Patron",
+      "Circle of the Sea",
+      "Cartographer"
+    ],
+    "reject": [
+      "Barbarian",
+      "Wizard",
+      "Sorcerer",
+      "Warlord",
+      "Elf",
+      "Fireball",
+      "Dungeon Master"
+    ]
+  },
+  "dnd-feat": {
+    "accept": [
+      "GWM",
+      "war caster",
+      "keen mind",
+      "Boon of Fate",
+      "two weapon fighting",
+      "Gift of the Gem Dragon",
+      "Orcish Fury",
+      "Mark of Making",
+      "ASI",
+      "Crafter",
+      "squat nimbleness",
+      "Medium Armor Master",
+      "Svirfneblin Magic"
+    ],
+    "reject": [
+      "Power Attack",
+      "Cleave",
+      "Sneak Attack",
+      "Fireball",
+      "Strength",
+      "Rage",
+      "Stealth"
+    ]
+  },
+  "dnd-race": {
+    "accept": [
+      "elf",
+      "drow",
+      "svirfneblin",
+      "sun elf",
+      "half-orc",
+      "stout halfling",
+      "fire genasi",
+      "thri-kreen",
+      "Giff",
+      "warforged",
+      "red dragonborn",
+      "winged tiefling",
+      "pandaren",
+      "khoravar",
+      "custom lineage"
+    ],
+    "reject": [
+      "wizard",
+      "dragon",
+      "klingon",
+      "angel",
+      "werewolf",
+      "skeleton",
+      "beholder"
+    ]
+  },
+  "dnd-skill": {
+    "accept": [
+      "stealth",
+      "sneak",
+      "sleight of hand",
+      "animal handling",
+      "handle animal",
+      "intimidate",
+      "arcana",
+      "medicine",
+      "religion",
+      "performance",
+      "perseption",
+      "acrobatics",
+      "survival"
+    ],
+    "reject": [
+      "strength",
+      "dexterity",
+      "initiative",
+      "lockpicking",
+      "spellcraft",
+      "cooking",
+      "bluff"
+    ]
+  },
+  "dnd-background": {
+    "accept": [
+      "folk hero",
+      "haunted one",
+      "orphan",
+      "guild merchant",
+      "Shipwright",
+      "Izzet Engineer",
+      "wildspacer",
+      "House Agent",
+      "wayfarer",
+      "rune carver",
+      "Mist Wanderer",
+      "city watch",
+      "Feylost"
+    ],
+    "reject": [
+      "wizard",
+      "king",
+      "elf",
+      "doctor",
+      "half-orc",
+      "blacksmith",
+      "lawful good"
+    ]
+  },
+  "dnd-weapon": {
+    "accept": [
+      "sword",
+      "longsword",
+      "hand crossbow",
+      "shuriken",
+      "trebuchet",
+      "cannon",
+      "Sword of Kas",
+      "Blackrazor",
+      "yklwa",
+      "+1 sword",
+      "laser rifle",
+      "dragonlance",
+      "bagh nakh",
+      "bolas"
+    ],
+    "reject": [
+      "eldritch blast",
+      "lightsaber",
+      "shield",
+      "fireball",
+      "plate armor",
+      "potion",
+      "wizard"
+    ]
+  },
+  "dnd-armor": {
+    "accept": [
+      "plate",
+      "full plate",
+      "studded leather",
+      "leather armour",
+      "ring mail",
+      "banded mail",
+      "mithril armor",
+      "+1 shield",
+      "armor of vulnerability",
+      "buckler",
+      "elven chain",
+      "half-plate",
+      "spiked armor",
+      "field plate"
+    ],
+    "reject": [
+      "mage armor",
+      "light armor",
+      "heavy armor",
+      "sword",
+      "natural armor",
+      "longbow",
+      "unarmored defense"
+    ]
+  },
+  "dnd-magic-item": {
+    "accept": [
+      "bag of holding",
+      "health potion",
+      "handy haversack",
+      "luckstone",
+      "wand of orcus",
+      "heward's handy spice pouch",
+      "sovereign glue",
+      "+1 sword",
+      "robe of stars",
+      "instant fortress",
+      "apparatus of kwalish",
+      "tentacle rod",
+      "crown of karsus",
+      "sword of kas"
+    ],
+    "reject": [
+      "fireball",
+      "lightsaber",
+      "rope",
+      "torch",
+      "wizard",
+      "horse",
+      "dragon"
+    ]
+  },
+  "dnd-language": {
+    "accept": [
+      "elvish",
+      "elven",
+      "orcish",
+      "thieves cant",
+      "aquan",
+      "drow sign",
+      "quori",
+      "vedalken",
+      "dethek",
+      "netherese",
+      "riedran",
+      "sylvan",
+      "gith",
+      "kender taunt"
+    ],
+    "reject": [
+      "english",
+      "french",
+      "latin",
+      "klingon",
+      "telepathy",
+      "dungeon",
+      "wizard"
+    ]
+  },
+  "dnd-god": {
+    "accept": [
+      "tiamat",
+      "selune",
+      "st cuthbert",
+      "raven queen",
+      "garl",
+      "dol dorn",
+      "zeus",
+      "thor",
+      "ra",
+      "the everlight",
+      "luxon",
+      "wee jas",
+      "istishia",
+      "the traveler",
+      "chemosh"
+    ],
+    "reject": [
+      "jesus",
+      "god",
+      "gary gygax",
+      "kratos",
+      "wizard",
+      "raistlin",
+      "goku"
+    ]
+  },
+  "dnd-adventure": {
+    "accept": [
+      "curse of strahd",
+      "lost mines of phandelver",
+      "dragon heist",
+      "rime of the frostmaiden",
+      "B2",
+      "tomb of horrors",
+      "light of xaryxis",
+      "isle of dread",
+      "die vecna die",
+      "sunless citadel",
+      "dead in thay",
+      "stranger things",
+      "red hand of doom",
+      "turn of fortune's wheel"
+    ],
+    "reject": [
+      "player's handbook",
+      "baldur's gate 3",
+      "skyrim",
+      "monster manual",
+      "world of warcraft",
+      "fireball",
+      "my campaign"
+    ]
+  },
+  "dnd-class-feature": {
+    "accept": [
+      "sneak attack",
+      "smite",
+      "action surge",
+      "lay on hands",
+      "subtle spell",
+      "twinned spell",
+      "devil's sight",
+      "portent",
+      "bladesong",
+      "purity of body",
+      "signature spells",
+      "tides of chaos",
+      "colossus slayer",
+      "trip attack",
+      "tactical mind"
+    ],
+    "reject": [
+      "fireball",
+      "eldritch blast",
+      "hunter's mark",
+      "lucky",
+      "longsword",
+      "elf",
+      "strength"
+    ]
+  },
+  "dnd-action": {
+    "accept": [
+      "attack",
+      "dash",
+      "dodge",
+      "disengage",
+      "hold action",
+      "use an item",
+      "utilize",
+      "opportunity attack",
+      "study",
+      "tumble",
+      "stand up",
+      "grab",
+      "trip",
+      "run away"
+    ],
+    "reject": [
+      "rage",
+      "fireball",
+      "sneak attack",
+      "smite",
+      "sleep",
+      "longsword",
+      "wild shape"
+    ]
+  },
+  "dnd-familiar": {
+    "accept": [
+      "cat",
+      "owl",
+      "crow",
+      "toad",
+      "seahorse",
+      "pseudodragon",
+      "crawling claw",
+      "slaad tadpole",
+      "venomous snake",
+      "jackal",
+      "flying monkey",
+      "cranium rat",
+      "quipper"
+    ],
+    "reject": [
+      "dog",
+      "wolf",
+      "horse",
+      "beholder",
+      "bear",
+      "unicorn",
+      "wizard"
+    ]
+  },
+  "dnd-sea-monster": {
+    "accept": [
+      "giant frog",
+      "lizardfolk",
+      "turtle",
+      "sea turtle",
+      "trout",
+      "orca",
+      "triton",
+      "giant toad",
+      "naiad",
+      "eel",
+      "hippocampus",
+      "water weird"
+    ],
+    "reject": [
+      "goblin",
+      "beholder",
+      "fire giant",
+      "owlbear",
+      "wizard",
+      "camel"
     ]
   }
 }
