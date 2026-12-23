@@ -119,12 +119,25 @@ const damage = (type, ...frCats) => async () => {
   return list(`D&D 5e spells that deal ${type} damage (dnd5e.wikidot.com spell pages, SRD 2024 on open5e.com)${frCats.length ? ` + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}` : ""}`,
     [...DAMAGE[type], ...v2.filter((s) => new RegExp(`\\dd\\d+ (extra )?${type} damage`, "i").test(s.desc)).map((s) => s.name), ...fr]);
 };
-const monsters = (srdType, ...frCats) => async () => {
+/** Wikipedia's list of every 5e monster book, by creature type ("Description=Type: Undead. ..."). */
+let wpMonsters;
+const wp5e = async (type) => {
+  wpMonsters ??= [...(await wikitext("List of Dungeons & Dragons 5th edition monsters")).matchAll(/\|Name=([^\n]+)\n[\s\S]*?\|Description=([^\n]*)/g)]
+    .map((m) => ({ name: noParen(m[1].replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, "").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^}]*\}\}|'{2,3}/g, "").trim()), type: m[2].match(/^\s*Types?: *([^.<]+)/)?.[1] ?? "" }));
+  if (wpMonsters.length < 700) throw new Error(`Wikipedia's 5e monsters: ${wpMonsters.length}`);
+  return wpMonsters.filter((m) => new RegExp(`\\b${type}s?\\b`, "i").test(m.type)).map((m) => m.name.replace(/^(Dragon|Giant), (\w+)$/, "$2 $1").replace(/, (Giant|Dragon)$/, " $1"));
+};
+/** `people`: wiki categories of individuals (liches, storm giants): their names count typed in full only. */
+const monsters = (srdType, frCats, people = []) => async () => {
   const d = (await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500")).results;
+  const d24 = (await get("https://api.open5e.com/v2/creatures/?limit=1000&document__key=srd-2024")).results.filter((m) => m.type.key === srdType).map((m) => m.name);
   const frPages = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().filter((p) => !/^List of/.test(p.name));
   const fr = frPages.map((p) => p.name);
+  const single = new Set([...d.map((m) => m.name), ...d24, ...fr].map(key));
+  const one = (n) => [n.replace(/ies$/, "y"), n.replace(/s$/, "")].some((x) => x !== n && single.has(key(x))); // "Skeletons" when Skeleton is there
+  const wp = (await wp5e(srdType)).filter((n) => !one(n) && n.length < 40 && !/^(Variant|Aspects?|Dragons?|Demons?|Devils?|Giants?|Yugoloths?)$/.test(n));
   const redirs = await wikiRedirects([...new Set(frPages.map((p) => p.title))], FR);
-  const out = unique([...(srdType ? d.filter((m) => new RegExp(srdType, "i").test(m.type + " " + (m.subtype ?? ""))).map((m) => m.name) : []), ...fr]);
+  const out = unique([...d.filter((m) => new RegExp(srdType, "i").test(m.type + " " + (m.subtype ?? ""))).map((m) => m.name), ...d24, ...wp, ...fr]);
   const have = new Set(out.map(key));
   const aliases = {};
   for (const [a, to] of Object.entries(redirs)) {
@@ -132,7 +145,8 @@ const monsters = (srdType, ...frCats) => async () => {
     const target = out.find((n) => key(n) === key(to));
     if (target) { aliases[a] = target; have.add(key(a)); }
   }
-  return { source: `D&D 5e SRD monsters of type ${srdType} (open5e.com) + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")} (+ redirects)`, tiers: flat("deep-cut", out), ...(Object.keys(aliases).length && { aliases }) };
+  const exact = unique((await Promise.all(people.map((c) => category(c, FR)))).flat().map((p) => p.name)).filter((n) => !have.has(key(n)));
+  return { source: `D&D 5e SRD monsters of type ${srdType}, 2014 and 2024 (open5e.com) + Wikipedia: List of Dungeons & Dragons 5th edition monsters (type ${srdType}) + ${FR.slice(8)}: ${[...frCats, ...people].map((c) => `Category:${c}`).join(" + ")} (+ redirects)`, tiers: flat("deep-cut", out), ...(exact.length && { exact }), ...(Object.keys(aliases).length && { aliases }) };
 };
 
 /** Bulbapedia's own league tables: {{gldr|...|ldr=Brock|...}} under "===Indigo League===". */
@@ -279,10 +293,10 @@ export default {
     return list(`D&D 5e SRD (open5e.com): spells that give back hit points + ${FR.slice(8)}: Category:Healing spells`,
       [...DAMAGE.healing, ...all.filter((s) => /regains?[^.]{0,60}hit points?|restores?[^.]{0,40}hit points?/i.test(s.desc)).map((s) => s.name), ...(await category("Healing spells", FR)).map((p) => p.name)]);
   },
-  DND_DRAGONS: monsters("dragon", "Dragons", "Dragons (5e)", "Dragons (5.5)", "True dragons", "Dracoliches", "Greatwyrms", "Red dragons", "Blue dragons", "Green dragons", "Black dragons", "White dragons", "Gold dragons", "Silver dragons", "Bronze dragons", "Brass dragons", "Copper dragons", "Platinum dragons"),
-  DND_UNDEAD: monsters("undead", "Undead", "Undead (5e)", "Undead (5.5)"),
-  DND_FIENDS: monsters("fiend", "Fiends", "Fiends (5e)", "Fiends (5.5)", "Demons", "Devils", "Archfiends", "Demon lords", "Archdevils", "Lords of the Nine", "Yugoloths"),
-  DND_GIANTS: monsters("giant", "Giants", "Giants (5e)", "True giants", "Giant-kin"),
+  DND_DRAGONS: monsters("dragon", ["Dragons", "Dragons (5e)", "Dragons (5.5)", "True dragons", "Dracoliches", "Greatwyrms", "Red dragons", "Blue dragons", "Green dragons", "Black dragons", "White dragons", "Gold dragons", "Silver dragons", "Bronze dragons", "Brass dragons", "Copper dragons", "Platinum dragons", "Dragons (3e)", "Dragons (4e)", "Drakes"]),
+  DND_UNDEAD: monsters("undead", ["Undead", "Undead (5e)", "Undead (5.5)", "Undead (3e)", "Undead (4e)"], ["Liches", "Vampires", "Death knights"]),
+  DND_FIENDS: monsters("fiend", ["Fiends", "Fiends (5e)", "Fiends (5.5)", "Demons", "Devils", "Archfiends", "Demon lords", "Archdevils", "Lords of the Nine", "Yugoloths"]),
+  DND_GIANTS: monsters("giant", ["Giants", "Giants (5e)", "True giants", "Giant-kin", "Giants (3e)", "Giants (4e)"], ["Hill giants", "Stone giants", "Frost giants", "Fire giants", "Cloud giants", "Storm giants"]),
   ...Object.fromEntries(Object.entries({ KANTO: "Indigo", JOHTO: "Johto", HOENN: "Hoenn", SINNOH: "Sinnoh", UNOVA: "Unova", KALOS: "Kalos", GALAR: "Galar", PALDEA: "Paldea" }).map(([r, l]) => [`POKEMON_${r}_LEADERS`, leaders(l)])),
   POKEMON_ELITE_FOUR: cats(POKEWIKI, ["Elite Fours"], { drop: /^(Elite Four|Geeta|Hapu)$/ }),
   POKEMON_CHAMPIONS: cats(POKEWIKI, ["Pokémon Champions"], { drop: /^Pokémon Champion$/ }),

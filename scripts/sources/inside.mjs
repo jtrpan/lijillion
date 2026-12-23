@@ -167,6 +167,10 @@ export default {
   DND_PLANES: async () => {
     const r = await cats(FR, ["Planes of existence", "Inner Planes", "Outer Planes"])();
     for (const [a, to] of Object.entries(r.aliases)) { const m = a.match(/^Para-?elemental Plane of (\w+)$/i); if (m) r.aliases[`Plane of ${m[1]}`] ??= to; }
+    // Eberron's own planes (Dal Quor, Xoriat, Mabar) aren't on the Realms wiki.
+    const have = new Set(r.tiers["deep-cut"].map(key)), eb = (await category("Planes", "https://eberron.fandom.com")).map((p) => p.name).filter((n) => !/^(Cosmology|Manifest zone|Vale of the Inner Sun|Baator|Shadow Plane|Material Plane)$/.test(n) && !have.has(key(n)));
+    r.tiers["deep-cut"].push(...eb);
+    r.source += " + eberron.fandom.com: Category:Planes";
     return r;
   },
   POKEMON_GYM_LEADERS: cats(POKE, ["Gym Leaders"], { drop: /^(Gym Leaders?|Orange Islands)$/ }),

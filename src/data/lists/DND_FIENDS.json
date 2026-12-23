@@ -1,10 +1,11 @@
 {
  "name": "DND_FIENDS",
- "source": "D&D 5e SRD monsters of type fiend (open5e.com) + forgottenrealms.fandom.com: Category:Fiends + Category:Fiends (5e) + Category:Fiends (5.5) + Category:Demons + Category:Devils + Category:Archfiends + Category:Demon lords + Category:Archdevils + Category:Lords of the Nine + Category:Yugoloths (+ redirects)",
- "retrieved": "2026-12-21",
+ "source": "D&D 5e SRD monsters of type fiend, 2014 and 2024 (open5e.com) + Wikipedia: List of Dungeons & Dragons 5th edition monsters (type fiend) + forgottenrealms.fandom.com: Category:Fiends + Category:Fiends (5e) + Category:Fiends (5.5) + Category:Demons + Category:Devils + Category:Archfiends + Category:Demon lords + Category:Archdevils + Category:Lords of the Nine + Category:Yugoloths (+ redirects)",
+ "retrieved": "2026-12-23",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500",
+  "https://api.open5e.com/v2/creatures/?limit=1000&document__key=srd-2024",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AFiends&cmlimit=500&cmnamespace=0",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AFiends+%285e%29&cmlimit=500&cmnamespace=0",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AFiends+%285.5%29&cmlimit=500&cmnamespace=0",
@@ -22,16 +23,18 @@
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Vorr%7CVrock%7CWar+devil%7CWastrilith%7CSkarn+Webfather%7CWhisper+demon%7CXalgrath+Painforged%7CXerfilstyx%7CYagnoloth%7CYargulbuzul%7CYeth+hound%7CYochlol%7CYugoloth%7CZovvut%7CCrokek%27toeck%7CArgrisdfzak%7CBaazuled%7CBloodseep+demon%7CBonegouge+assassin%7CClockwork+horror%7CDeamiel%7CDemogorgon%7CDemon+ray%7CDemon+spawn%7CDemoriel%7CDire+whiner%7CDread+%28demon%29%7CEn%27Sel%27Dinen%7CFerrolith%7CGnaw+demon%7CHaures%7CHuntress%7CImmolith%7CIxitxachitl%7CJarrlak%7CKalaka%7CLurker+in+the+Middle%7CMahataa%7CMalgodemon%7CMorthak%7CNeldrazu%7CPlague+demon%7CQuarrak%7CRageborn%7CRuin+demon%7CRunespiral+demon%7CRupture+demon%7CSpinner+of+Shadows%7CThe+Victorious+Slayer+of+Compassion%7CTomb+demon&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Voidharrow%7CVoracalith%7CWendigo+%28demon%29%7CXei+Win+Toh%7CZythar%7CAndromalius%7CAndromalius+%28Acheron%29%7CAssassin+imp%7CBelhifet%7CBurning+devil%7CDuergar%7CGarvlin%7CIlzabet%7CInfernal+armor+animus%7CKlaskornus%7CKocrachon%7CKulaga%7CKurgaloth%7CMagros%7CMisfortune+devil%7CMorothec%7CQuiono%7CRoquern%7CShepherd+of+the+Damned%7CShocktroop+devil%7CSoulrider+devil%7CSteeder%7CTacherani%7CTar+devil%7CVizier+devil%7CYsdar%7CAltraloth%7CBaphomet%7CCopper+Demon+of+Tros%7CEblis+%28demon+lord%29%7CEltab%7CFraz-Urb%27luu%7CGraz%27zt%7CMalkizid%7CMiska%7CMydianchlarus%7CPazuzu%7CTiamat%7CZariel%7CAbraxas%7CAdimarchus%7CAhazu%7CAhrimanes%7CAldinach%7CAlrunes&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Alvarez%7CAlzrius%7CAnarazel%7CAnsitif%7CArdat%7CArendagrost%7CArlgolcheir%7CArzial%7CAseroth%7CAstaroth%7CAzael%7CAzazel+%28demon+lord%29%7CAzuvidexus%7CBalor+%28individual%29%7CBaltazo%7CBarbu%7CBayemon%7CCharun%7CChernovog%7CCodricuhn%7CCormanda%7CCynshyra%7CDagon%7CDwiergus%7CEbulon%7CEldanoth%7CEreshkigal+%28demon+lord%29%7CEschar%7CFelex%27ja%7CGorion+%28demon+lord%29%7CGresil%7CHaagenti%7CIlsidahur%7CIxinix%7CJ%27zzalshrak%7CJuiblex%7CKardum%7CKerzit%7CKostchtchie%7CLamashtu%7CLaraie%7CLascer%7CLazbral%27thull%7CLindyrm%7CLissa%27aere%7CLupercio%7CLynkhab%7CMaelfesh%7CMalcanthet%7CMalgarius&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
-  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Malphagor%7CMastiphal%7CMu-Tahn+Laa%7CMunkir%7CNekir%7CNergel%7CNocticula%7CNql%7CObox-ob%7COrcus%7COublivae%7CPale+Night%7CQij-na%7CQueen+Abiding%7CQueen+of+Chaos%7CRajzak%7CRhindor%27zt%7CRhyxali%7CRimmon+%28demon+lord%29%7CRr%27ikin%27aka%7CSalis+Thik%7CSch%27theraqpasstt%7CSess%27innek%7CShaktari%7CShami-Amourae%7CSifkhu%7CSiragle%7CSocothbenoth%7CSoneillon%7CTantagaras%7CTharzax%7CThralhavoc%7CTuraglas%7CUgoreth%7CUgudenk%7CUngulex%7CVerin%7CVolisupula%7CVoroxid%7CVucarik%7CWejindhastala%7CXazivort%7CXinivrae%7CYeenoghu%7CYibyiru%7CYrsillar%7CZanassu%7CZivorgian%7CZuggtmoy%7CZuregurex&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
-  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Zzyczesiya%7CAbigor%7CAgares%7CAlocer%7CAmduscias%7CAmon+%28archdevil%29%7CArioch%7CArmaros%7CAsmodeus%7CAzazel%7CBaalzebul%7CBael%7CBaelzra%7CBaftis%7CBalan%7CBarbatos%7CBathym%7CBatna%7CBeherit%7CBel%7CBelial%7CBensozia%7CBiffant%7CBileth%7CBist%7CBitru%7CCaarcrinolaas%7CCahor%7CCaim%7CChamo%7CCozbi%7CDispater%7CDuskur%7CFierna%7CFocalor%7CGargauth%7CGaziel%7CGeryon%7CGlasya%7CGlwa%7CGorson%7CHarhoring%7CHerodias%7CHulgaz%7CHutijin%7CJaqon%7CKochbiel%7CLevistus%7CLilis%7CLilith+%28archdevil%29&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Malphagor%7CMastiphal%7CMu-Tahn+Laa%7CMunkir%7CNekir%7CNergel%7CNocticula%7CNql%7CObox-ob%7COrcus%7COublivae%7CPale+Night%7CQij-na%7CQueen+Abiding%7CQueen+of+Chaos%7CRajzak%7CRhindor%27zt%7CRhyxali%7CRimmon+%28demon+lord%29%7CRr%27ikin%27aka%7CSalis+Thik%7CSch%27theraqpasstt%7CSess%27innek%7CShaktari%7CShami-Amourae%7CSifkhu%7CSiragle%7CSocothbenoth%7CSoneillon%7CTantagaras%7CTharzax%7CThralhavoc%7CTuraglas%7CUgoreth%7CUgudenk%7CUngulex%7CVerin%7CVolisupula%7CVoroxid%7CVucarik%7CWejindhastala%7CXazivort%7CXinivrae%7CYeenoghu%7CYibyiru%7CYrsillar%7CZanassu%7CZivorgian%7CZuggtmoy%7CZuregurex&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
  ],
  "tiers": {
   "deep-cut": [
    "Barbed Devil",
    "Bearded Devil",
    "Bone Devil",
+   "Gnoll Warrior",
    "Horned Devil",
    "Ice Devil",
+   "Oni",
+   "Sahuagin Warrior",
    "Succubus/Incubus",
    "Achaierai",
    "Blood fiend",
@@ -92,7 +95,7 @@
    "Lamia",
    "Oni mage",
    "Sahuagin",
-   "Spirit naga",
+   "Spirit Naga",
    "Demon",
    "Abyssal chicken",
    "Abyssal drake",

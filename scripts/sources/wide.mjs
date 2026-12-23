@@ -170,7 +170,22 @@ export default {
       aliases[a] = target;
       have.add(key(a));
     }
-    return { source: "forgottenrealms.fandom.com: Category:Classes + Template:Class (+ redirects) + Wikipedia Category:Dungeons & Dragons character classes, Character class (D&D) redirects/OD&D table & Player's Handbook 3 (Runepriest)", tiers: flat("deep-cut", names), aliases };
+    // Every subclass counts here too: our DND_SUBCLASSES list and its short forms ("Twilight Cleric", "School of Evocation").
+    const sub = JSON.parse(readFileSync(new URL("../../src/data/lists/DND_SUBCLASSES.json", import.meta.url), "utf8")), owner = new Map(names.map((n) => [key(n), n]));
+    for (const n of sub.tiers["deep-cut"]) if (!have.has(key(n))) { names.push(n); have.add(key(n)); owner.set(key(n), n); }
+    for (const k of Object.keys(aliases)) have.add(key(k));
+    for (const [a, n] of Object.entries(sub.aliases)) if (!have.has(key(a)) && owner.has(key(n))) { aliases[a] = owner.get(key(n)); have.add(key(a)); }
+    return { source: "our list DND_SUBCLASSES (dnd5e.wikidot.com, dnd2024.wikidot.com) + forgottenrealms.fandom.com: Category:Classes + Template:Class (+ redirects) + Wikipedia Category:Dungeons & Dragons character classes, Character class (D&D) redirects/OD&D table & Player's Handbook 3 (Runepriest)", tiers: flat("deep-cut", names), aliases };
   },
-  DND_SEA_MONSTERS: wide({ host: FR, cats: ["Aquatic creatures", "Creatures found in seas and oceans", "Swimming creatures"] }),
+  // + rivers, lakes and fish, and everything with a swim speed in the free rules (giant frogs, lizardfolk, giant toads).
+  DND_SEA_MONSTERS: async () => {
+    const r = await wide({ host: FR, cats: ["Aquatic creatures", "Creatures found in seas and oceans", "Swimming creatures", "Creatures found in freshwater lakes", "Creatures found in rivers", "Fish"], drop: /^(Fish|Snowy owlbear)$/ })();
+    const swim = (await get("https://api.open5e.com/v2/creatures/?limit=1000&document__key__in=srd-2014,srd-2024")).results.filter((m) => m.speed.swim).map((m) => m.name).filter((n) => !/(Gold|Green|White) Dragon|Bear$|^Flying/.test(n)); // these can swim but live on land
+    if (swim.length < 60) throw new Error(`swimmers: ${swim.length}`);
+    const have = new Set([...r.tiers["deep-cut"], ...r.exact].map(key)), fresh = [...new Set(swim)].filter((n) => !have.has(key(n)));
+    r.tiers["deep-cut"].push(...fresh.filter((n) => !isCommonWord(n)));
+    r.exact.push(...fresh.filter((n) => isCommonWord(n)));
+    for (const n of swim) delete r.aliases[n];
+    return { ...r, source: `${r.source} + open5e.com: SRD monsters with a swim speed (2014 and 2024)` };
+  },
 };
