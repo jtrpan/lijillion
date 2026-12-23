@@ -1,5 +1,5 @@
 // Service worker: fresh when online, cached when offline (or when the connection hangs), and never half of a new build.
-const CACHE = "mattillion-v3";
+const CACHE = "mattillion-v4"; // v3 holds lists that start an old copy of the game (see veilAnswers in vite.config.ts)
 const here = (f) => new URL(f, self.registration.scope).href;
 const ANY = { ignoreVary: true }; // a script asked for by the page and by this worker is the same file, whatever "Vary: Origin" says
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -8,17 +8,17 @@ const HASHED = /\/assets\/[^/]+-[\w-]{8}\.\w+$/; // the content is in the name: 
 /** A real copy of the file: a host's "not found" page must never be stored as a script. */
 const good = (res, url) => res.ok && !(url.includes("/assets/") && /text\/html/.test(res.headers.get("content-type")));
 
-async function save(cache, url) {
-  const res = await fetch(url);
+async function save(cache, url, v) {
+  const res = await fetch(url, v ? { cache: "no-cache" } : {});
   if (!good(res, url)) throw new Error(`${res.status} ${url}`);
-  await cache.put(url, res);
+  await cache.put(url, v ? new Response(await res.blob(), { headers: { "content-type": res.headers.get("content-type"), "x-v": v } }) : res);
 }
 
 /** Store the page, but only once every script it needs is stored: going offline mid-update keeps the old build whole. */
 async function saveShell(html) {
   const cache = await caches.open(CACHE);
   const manifest = await chunks();
-  const need = [...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map((m) => here(m[1])).concat(manifest.filter((f) => !f.includes("/lists/")));
+  const need = [...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map((m) => here(m[1])).concat(manifest.map(([u]) => u).filter((u) => !u.includes("/answers/")));
   for (const url of new Set(need)) if (!(HASHED.test(url) && (await cache.match(url, ANY)))) await save(cache, url);
   await cache.put(here("./"), new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }));
   // Scripts of older builds stay for a while (a tab opened before a deploy still wants them), then go, oldest first.
@@ -26,19 +26,25 @@ async function saveShell(html) {
   await Promise.all(old.slice(0, -8).map((u) => cache.delete(u)));
 }
 
-/** Every built script, from the build's own list. */
+/** Every built script as [url, version], from the build's own list. Only answer lists have a version: their names never change. */
 async function chunks() {
   const manifest = await fetch(here("asset-manifest.json"), { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
-  return [...new Set(Object.values(manifest).flatMap((f) => [f.file, ...(f.css ?? []), ...(f.assets ?? [])]))].map(here);
+  return [...new Map(Object.values(manifest).flatMap((f) => [[f.file, f.v], ...[...(f.css ?? []), ...(f.assets ?? [])].map((x) => [x])]))].map(([f, v]) => [here(f), v]);
 }
 
-/** The answer lists this phone doesn't have yet, two at a time so they never crowd out a game. Stops when offline; the next visit goes on. */
+/** The answer lists this phone doesn't have yet or has from an older build, two at a time so they never crowd out a game. Stops when offline; the next visit goes on. */
 let saving;
 async function saveLists() {
   const cache = await caches.open(CACHE);
-  const have = new Set((await cache.keys()).map((r) => r.url));
-  const todo = (await chunks()).filter((u) => !have.has(u));
-  const worker = async () => { for (let u; (u = todo.pop()); ) await save(cache, u).catch(() => undefined); };
+  const all = await chunks(), names = new Set(all.map(([u]) => u));
+  if (!all.length) return;
+  for (const r of await cache.keys()) if (r.url.includes("/assets/answers/") && !names.has(r.url)) await cache.delete(r);
+  const worker = async () => {
+    for (let x; (x = all.pop()); ) {
+      const [url, v] = x, had = await cache.match(url, ANY);
+      if (!had || (v && had.headers.get("x-v") !== v)) await save(cache, url, v).catch(() => undefined);
+    }
+  };
   await Promise.all([worker(), worker()]);
 }
 
@@ -57,7 +63,7 @@ self.addEventListener("message", (e) => {
 });
 
 self.addEventListener("fetch", (e) => {
-  const { request } = e, page = request.mode === "navigate";
+  const { request } = e, page = request.mode === "navigate" && /\/(index\.html)?$/.test(new URL(request.url).pathname); // not the manifest or an icon opened by itself
   if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
   e.respondWith(
     (async () => {
