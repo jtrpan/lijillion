@@ -2827,7 +2827,8 @@
       "Installation 04",
       "Hemorhage",
       "Powerhose",
-      "Breakpiont"
+      "Breakpiont",
+      "Installation 4"
     ],
     "reject": [
       "Blood Gulch",
@@ -8391,7 +8392,20 @@
       "Red Bull Ring",
       "Marina Bay",
       "USA GP",
-      "US"
+      "US",
+      "Albert Park",
+      "Austin GP",
+      "Baku GP",
+      "Gilles Villeneuve",
+      "Great Britain",
+      "Imola GP",
+      "Melbourne GP",
+      "Monza GP",
+      "Portimao GP",
+      "Shanghai GP",
+      "Spa Francorchamps",
+      "Suzuka GP",
+      "Zandvoort GP"
     ],
     "reject": [
       "Malaysian Grand Prix",
@@ -9763,7 +9777,12 @@
       "Mauga",
       "Hazard",
       "D.Mon",
-      "Domina"
+      "Domina",
+      "Akande",
+      "Queen",
+      "Hampster",
+      "Hamster",
+      "Siebren"
     ],
     "reject": [
       "Tracer",
@@ -14751,7 +14770,11 @@
       "Cursed Blade",
       "Sword Breaker",
       "Zephyr",
-      "Spark"
+      "Spark",
+      "Adaptive Helmet",
+      "Kraken",
+      "Quick silver sash",
+      "Quicksilver Sash"
     ],
     "reject": [
       "Teemo",
@@ -14866,7 +14889,12 @@
       "Vendetta",
       "Anran",
       "Emre",
-      "Venture"
+      "Venture",
+      "Farah",
+      "Rat",
+      "S76",
+      "Soj",
+      "Satya"
     ],
     "reject": [
       "Mercy",
@@ -14875,7 +14903,8 @@
       "D.Va",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Sombra"
     ]
   },
   "valorant-duelist": {
@@ -14955,7 +14984,12 @@
       "Kayo",
       "Fade",
       "Gekko",
-      "Tejo"
+      "Tejo",
+      "Geko",
+      "Hazal",
+      "Mateo",
+      "Skie",
+      "Sky"
     ],
     "reject": [
       "Sage",
@@ -16979,7 +17013,11 @@
       "Liza",
       "Juan",
       "Wattson",
-      "watson"
+      "watson",
+      "Liza and Tate",
+      "Tate & Lisa",
+      "Liza & Tate",
+      "Tate and Lisa"
     ],
     "reject": [
       "Pikachu",
@@ -17247,7 +17285,17 @@
       "PT",
       "Ivysaur",
       "trainer",
-      "zard"
+      "zard",
+      "Gren",
+      "Incin",
+      "Ivy",
+      "Jiggly",
+      "Mew two",
+      "Mew2",
+      "Pika",
+      "Jiggs",
+      "M2",
+      "Mew 2"
     ],
     "reject": [
       "Mario",
@@ -17379,7 +17427,16 @@
       "Jigglypuff",
       "Puff",
       "Ness",
-      "fox mccloud"
+      "fox mccloud",
+      "C Falcon",
+      "Douglas Jay Falcon",
+      "Jiggs",
+      "Pika",
+      "Purin",
+      "Samus Aran",
+      "C. Falcon",
+      "Cpt Falcon",
+      "Jiggly"
     ],
     "reject": [
       "Bowser",
@@ -18605,7 +18662,16 @@
       "Reality Break",
       "Etherealness",
       "Kinetic Jaunt",
-      "Jim's Magic Missile"
+      "Jim's Magic Missile",
+      "Animate Objects",
+      "Conjure Barrage",
+      "Conjure Volley",
+      "EB",
+      "Summon Fey",
+      "Backlash",
+      "Bigby",
+      "Holy Star of Mystra",
+      "Mordenkainens Faithful Hound"
     ],
     "reject": [
       "Beholder",
@@ -18613,7 +18679,18 @@
       "Pikachu",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Forcecage",
+      "Otiluke's Resilient Sphere",
+      "Wall of Force",
+      "Force cage",
+      "Leomund's Tiny Hut",
+      "Mage Armor",
+      "Maze",
+      "Resilient Sphere",
+      "Shield",
+      "Tenser's Floating Disk",
+      "Metamorphosis"
     ]
   },
   "dnd-healing-spell": {
@@ -19729,12 +19806,25 @@
       "Tsar Bomba",
       "Heart of Oak",
       "Absolute Zero",
-      "XXXL Trap"
+      "XXXL Trap",
+      "Neva-Miss",
+      "TSG",
+      "Triple Darts",
+      "LOTN",
+      "Neva Miss",
+      "SMFC",
+      "Sun god",
+      "Temple"
     ],
     "reject": [
       "Dart Monkey",
       "Quincy",
-      "MOAB"
+      "MOAB",
+      "Buccaneer",
+      "Monkey Ace",
+      "Monkey Buccaneer",
+      "Monkey Sub",
+      "Super Monkey"
     ]
   },
   "ror2-item": {
@@ -20550,7 +20640,12 @@
       "kira pistols",
       "fusion driver",
       "orb of destruction",
-      "tesla canon"
+      "tesla canon",
+      "Fusion Canon",
+      "Six shooter",
+      "Bow and arrow",
+      "Ice gun",
+      "Torb Hammer"
     ],
     "reject": [
       "sleep dart",
@@ -21043,7 +21138,12 @@
       "feed the birds",
       "abstract landscape",
       "werewolf",
-      "Kelvin Dome"
+      "Kelvin Dome",
+      "Combustion",
+      "Beam",
+      "Bola",
+      "Slam",
+      "Soul Swap"
     ],
     "reject": [
       "hook",
@@ -22035,7 +22135,10 @@
       "Apex Diablos",
       "Aurora Somnacanth",
       "palamute",
-      "Lunagaron"
+      "Lunagaron",
+      "Risen Valstrax",
+      "Scorned Mag",
+      "Violet Mizu"
     ],
     "reject": [
       "Espinas",
@@ -22043,7 +22146,8 @@
       "Khezu",
       "Mizutsune",
       "Shagaru Magala",
-      "Nergigante"
+      "Nergigante",
+      "Flaming Espinas"
     ]
   },
   "mhr-endemic-life": {
@@ -22942,7 +23046,11 @@
       "thread of hope",
       "golden gun",
       "knockout",
-      "hope"
+      "hope",
+      "Empyrean",
+      "Torches",
+      "Transmutation",
+      "Undermining"
     ]
   },
   "destiny-raid-weapon": {
@@ -23130,7 +23238,16 @@
       "ana bray",
       "Zur",
       "Ana",
-      "Iron Banner"
+      "Iron Banner",
+      "Cache of Kabr",
+      "Cache of the Crypt",
+      "Dreadnaught's Riches",
+      "Eververse Trading Company",
+      "Inevitability",
+      "Rahul",
+      "Shacks",
+      "Simulant Ansible",
+      "Throne World's Riches"
     ],
     "reject": [
       "sagira",
@@ -23349,7 +23466,10 @@
       "Fishermen of Catan",
       "Zarahemla",
       "Console Edition",
-      "Struggle for Rome"
+      "Struggle for Rome",
+      "Dice",
+      "GoT",
+      "Kids"
     ],
     "reject": [
       "Ticket to Ride",
@@ -23392,7 +23512,11 @@
       "Robot",
       "Mop bot",
       "Buffer",
-      "Coffee"
+      "Coffee",
+      "Copier",
+      "Display",
+      "Dry rack",
+      "Drying rack"
     ],
     "reject": [
       "Steak",
@@ -24064,7 +24188,16 @@
       "mario kart snes",
       "tour",
       "MKT",
-      "MKSC"
+      "MKSC",
+      "7",
+      "8",
+      "Mario cart wii",
+      "N64",
+      "SNES",
+      "GameCube",
+      "Mario Cart 64",
+      "Mario Cart 8",
+      "Mario Cart Double Dash"
     ],
     "reject": [
       "diddy kong racing",
@@ -24695,7 +24828,8 @@
       "Felix",
       "Zach",
       "Chips",
-      "Mickey"
+      "Mickey",
+      "Coco"
     ],
     "reject": [
       "super",
@@ -30909,7 +31043,14 @@
       "Dhul Hijjah",
       "Zulhijjah",
       "Zil Hajj",
-      "Dhu al-Hijja"
+      "Dhu al-Hijja",
+      "Rabi 1",
+      "Zulkaidah",
+      "Jumada 1",
+      "Rabi awal",
+      "Rabi ul Thani",
+      "Recep",
+      "Şevval"
     ],
     "reject": [
       "January",
@@ -30917,7 +31058,9 @@
       "Ashura",
       "Hajj",
       "Nisan",
-      "Tishrei"
+      "Tishrei",
+      "Jumada",
+      "Rabi"
     ]
   },
   "golden-age-scholar": {

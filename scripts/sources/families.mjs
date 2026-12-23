@@ -111,12 +111,12 @@ const classSpells = (c) => async () => {
   const srd = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.filter((x) => (x.dnd_class ?? "").toLowerCase().split(", ").includes(c)).map((x) => x.name);
   return list(`D&D 5e: the ${c} spell list (dnd5e.wikidot.com, open5e.com)`, [...all, ...srd]);
 };
-/** Spells whose 5e text deals this damage (dnd-damage.json: names only, from all 574 spell pages of dnd5e.wikidot.com), the 2024 free rules, and the wiki's category for older editions. */
+/** Spells whose 5e text deals this damage (dnd-damage.json: names only, from all 574 spell pages of dnd5e.wikidot.com; force also from the 541 of dnd2024.wikidot.com), the 2024 free rules, and the wiki's category for older editions. */
 const DAMAGE = JSON.parse(readFileSync(new URL("./dnd-damage.json", import.meta.url), "utf8"));
 const damage = (type, ...frCats) => async () => {
   const v2 = (await get("https://api.open5e.com/v2/spells/?document__key=srd-2024&limit=500")).results;
   const fr = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().map((p) => p.name);
-  return list(`D&D 5e spells that deal ${type} damage (dnd5e.wikidot.com spell pages, SRD 2024 on open5e.com)${frCats.length ? ` + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}` : ""}`,
+  return list(`D&D 5e spells that deal ${type} damage (dnd5e.wikidot.com${type === "force" ? " and dnd2024.wikidot.com" : ""} spell pages, SRD 2024 on open5e.com)${frCats.length ? ` + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}` : ""}`,
     [...DAMAGE[type], ...v2.filter((s) => new RegExp(`\\dd\\d+ (extra )?${type} damage`, "i").test(s.desc)).map((s) => s.name), ...fr]);
 };
 /** Wikipedia's list of every 5e monster book, by creature type ("Description=Type: Undead. ..."). */
