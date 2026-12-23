@@ -113,6 +113,8 @@ interface Index {
   byFirst: Map<string, Entry[]>;
   /** Entries that typo, part-of-name and nickname matching look at (everything but the exact-only ones). */
   loose: Entry[];
+  /** Loose entries by each word in them: part-of-a-name checks only look at names that hold the word. */
+  byWord: Map<string, Entry[]>;
   answers: Answer[];
 }
 
@@ -190,8 +192,13 @@ export function index(p: Prompt): Index {
   }
 
   const loose = [...exact.values()].filter((e) => !e.x);
-  const byFirst = new Map<string, Entry[]>();
+  const byFirst = new Map<string, Entry[]>(), byWord = new Map<string, Entry[]>();
   for (const e of loose) {
+    for (const w of new Set(e.w)) {
+      const l = byWord.get(w);
+      if (l) l.push(e);
+      else byWord.set(w, [e]);
+    }
     const b = byFirst.get(e.k[0]);
     if (b) b.push(e);
     else byFirst.set(e.k[0], [e]);
@@ -203,7 +210,7 @@ export function index(p: Prompt): Index {
     stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
   }
   const answers = [...new Set([...exact.values()].map((e) => e.a))];
-  const ix = { exact, stems, byFirst, loose, answers };
+  const ix = { exact, stems, byFirst, loose, byWord, answers };
   built.set(p, { list, ix });
   return ix;
 }
@@ -258,7 +265,7 @@ function partial(ix: Index, ik: string, iw: string[]): Match {
   if (ik.length < 4 || (iw.length === 1 && (ik.length < 5 || isCommon(ik)))) return { kind: "none" };
   const found = new Map<Answer, Entry>();
   const all = new Set<Answer>(); // every answer containing the phrase, even ones it's too short to pick
-  for (const e of ix.loose) {
+  for (const e of ix.byWord.get(iw[0]) ?? []) {
     if (e.w.length <= iw.length) continue;
     const at = e.w.findIndex((_, i) => iw.every((x, j) => e.w[i + j] === x));
     if (at < 0) continue;
@@ -288,7 +295,7 @@ const sameFirst = (a: string, b: string) => {
 function nick(ix: Index, iw: string[]): Match {
   if (iw.length < 2) return { kind: "none" };
   const found = new Set<Answer>();
-  for (const e of ix.loose)
+  for (const e of ix.byWord.get(iw[1]) ?? [])
     if (e.w.length === iw.length && iw.every((x, i) => (i ? x === e.w[i] : sameFirst(x, e.w[0])))) found.add(e.a);
   if (found.size > 1) return { kind: "ambiguous", options: [...found] };
   return found.size ? { kind: "hit", a: [...found][0], how: "nick" } : { kind: "none" };
