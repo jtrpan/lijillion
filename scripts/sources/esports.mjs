@@ -16,7 +16,7 @@ export async function cargo(p) {
 }
 const q = (s) => `'${s.replace(/'/g, "\\'")}'`;
 const inList = (field, xs) => `${field} IN (${xs.map(q).join(",")})`;
-const chunks = (xs, n) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
+export const chunks = (xs, n) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 
 /** "H0R0" → "HORO", "Incarnati0n" → "Incarnation": fans type letters for leetspeak digits. */
 const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t" };
@@ -27,7 +27,7 @@ const unleet = (s) => (/[a-z]/i.test(s) && /[013457]/.test(s) ? s.replace(/[0134
  * name = current handle (Players.ID), aliases = every other handle they played under, the leet-free spelling and
  * their real name ("Lee Sang-hyeok"). `score` adds up per link.
  */
-async function people(scores) {
+export async function people(scores) {
   const links = [...scores.keys()];
   const canon = new Map();
   for (const c of chunks(links, 60)) {

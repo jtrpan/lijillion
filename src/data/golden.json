@@ -20064,5 +20064,551 @@
       "payload",
       "gun mayhem"
     ]
+  },
+  "owl-player": {
+    "accept": [
+      "xQc",
+      "xqcow",
+      "Super",
+      "sinatra",
+      "JJoNak",
+      "Fleta",
+      "birdring",
+      "Carpe",
+      "choihyobin",
+      "Geguri",
+      "violet",
+      "Mangachu",
+      "LIP",
+      "kevster",
+      "Wya",
+      "Happy",
+      "profit"
+    ],
+    "reject": [
+      "Faker",
+      "Tracer",
+      "s1mple",
+      "Emongg",
+      "Scump",
+      "Serral",
+      "Dallas Fuel"
+    ]
+  },
+  "owl-fuel-player": {
+    "accept": [
+      "xQc",
+      "Seagull",
+      "Taimou",
+      "Mickie",
+      "Effect",
+      "sparkle",
+      "Sp9rk1e",
+      "Fearless",
+      "Hanbin",
+      "ChiYo",
+      "Edison",
+      "Unkoe",
+      "Trill",
+      "NotE",
+      "Crimzo",
+      "Decay"
+    ],
+    "reject": [
+      "super",
+      "Profit",
+      "Carpe",
+      "sinatraa",
+      "JJonak",
+      "Geguri"
+    ]
+  },
+  "owl-shock-player": {
+    "accept": [
+      "super",
+      "sinatraa",
+      "sinatra",
+      "moth",
+      "choihyobin",
+      "Striker",
+      "Violet",
+      "Viol2t",
+      "Rascal",
+      "Architect",
+      "smurf",
+      "Proper",
+      "Kilo",
+      "s9mm",
+      "Taiyo",
+      "FDGod",
+      "Coluge"
+    ],
+    "reject": [
+      "xQc",
+      "Profit",
+      "Carpe",
+      "Fleta",
+      "Geguri",
+      "Hydron"
+    ]
+  },
+  "owl-defiant-player": {
+    "accept": [
+      "Agilities",
+      "Surefour",
+      "Mangachu",
+      "Logix",
+      "KariV",
+      "Heesu",
+      "Beast",
+      "Nevix",
+      "Ivy",
+      "Neko",
+      "Twilight",
+      "Kruise",
+      "numlocked",
+      "Aspire",
+      "Chorong",
+      "Yakpung"
+    ],
+    "reject": [
+      "xQc",
+      "super",
+      "Fearless",
+      "Profit",
+      "Geguri",
+      "Sugarfree"
+    ]
+  },
+  "owl-champion-player": {
+    "accept": [
+      "Super",
+      "sinatraa",
+      "Profit",
+      "birdring",
+      "Gesture",
+      "Fury",
+      "Bdosin",
+      "NUS",
+      "Fleta",
+      "LIP",
+      "Izayaki",
+      "Void",
+      "Fearless",
+      "Hanbin",
+      "Someone",
+      "Merit",
+      "Checkmate",
+      "Ans"
+    ],
+    "reject": [
+      "xQc",
+      "Carpe",
+      "JJonak",
+      "Geguri",
+      "Seagull",
+      "Surefour",
+      "Haksal"
+    ]
+  },
+  "ow-world-cup-country": {
+    "accept": [
+      "USA",
+      "Korea",
+      "UK",
+      "Canada",
+      "china",
+      "Saudi Arabia",
+      "Finland",
+      "Taiwan",
+      "Hong Kong",
+      "Holland",
+      "Czechia",
+      "Turkey",
+      "New Zealand",
+      "Pakistan",
+      "Puerto Rico",
+      "Iceland",
+      "Belarus"
+    ],
+    "reject": [
+      "Egypt",
+      "Nigeria",
+      "Jamaica",
+      "North Korea",
+      "Kenya",
+      "Cuba",
+      "Europe"
+    ]
+  },
+  "owcs-team": {
+    "accept": [
+      "Crazy Raccoon",
+      "Falcons",
+      "Twisted Minds",
+      "T1",
+      "Liquid",
+      "Toronto Defiant",
+      "SSG",
+      "Virtus Pro",
+      "NTMR",
+      "ENCE",
+      "NRG",
+      "Al Qadsiah",
+      "Zeta Division",
+      "GenG",
+      "Varrel",
+      "Team Peps",
+      "Honeypot"
+    ],
+    "reject": [
+      "London Spitfire",
+      "Fnatic",
+      "Boston Uprising",
+      "Cloud9",
+      "Seoul Dynasty",
+      "OpTic Gaming"
+    ]
+  },
+  "lol-league": {
+    "accept": [
+      "LCK",
+      "LPL",
+      "LEC",
+      "LCS",
+      "Worlds",
+      "MSI",
+      "EU LCS",
+      "NA LCS",
+      "CBLOL",
+      "PCS",
+      "VCS",
+      "LMS",
+      "LFL",
+      "Prime League",
+      "EMEA Masters",
+      "Demacia Cup",
+      "KeSPA Cup",
+      "IEM",
+      "LTA",
+      "OGN",
+      "NACL"
+    ],
+    "reject": [
+      "Overwatch League",
+      "The International",
+      "Faker",
+      "VCT Americas",
+      "Super Bowl",
+      "NHL"
+    ]
+  },
+  "lcs-team": {
+    "accept": [
+      "C9",
+      "Cloud 9",
+      "TSM",
+      "TL",
+      "CLG",
+      "100T",
+      "Dig",
+      "FlyQuest",
+      "EG",
+      "GG",
+      "Echo Fox",
+      "Immortals",
+      "Curse",
+      "Optic",
+      "Phoenix1",
+      "Vulcun",
+      "Winterfox",
+      "Complexity"
+    ],
+    "reject": [
+      "T1",
+      "Fnatic",
+      "G2",
+      "Gen.G",
+      "FaZe Clan",
+      "KOI"
+    ]
+  },
+  "lec-team": {
+    "accept": [
+      "G2",
+      "Fnatic",
+      "KC",
+      "Mad Lions",
+      "Vitality",
+      "Rogue",
+      "SK Gaming",
+      "Misfits",
+      "Origen",
+      "Splyce",
+      "Schalke",
+      "UOL",
+      "H2K",
+      "BDS",
+      "Excel",
+      "KOI",
+      "Roccat",
+      "Alliance",
+      "Gambit",
+      "Movistar KOI"
+    ],
+    "reject": [
+      "T1",
+      "TSM",
+      "Cloud9",
+      "Gen.G",
+      "LOUD",
+      "Barcelona"
+    ]
+  },
+  "worlds-team": {
+    "accept": [
+      "T1",
+      "SKT",
+      "Fnatic",
+      "G2",
+      "C9",
+      "Gen.G",
+      "TSM",
+      "BLG",
+      "RNG",
+      "EDG",
+      "iG",
+      "DRX",
+      "Damwon",
+      "FPX",
+      "KT Rolster",
+      "Moscow Five",
+      "M5",
+      "Flash Wolves",
+      "Suning",
+      "paiN",
+      "Kabum",
+      "Azubu Frost",
+      "DFM"
+    ],
+    "reject": [
+      "OpTic Gaming",
+      "NAVI",
+      "Echo Fox",
+      "Golden Guardians",
+      "FaZe",
+      "Toronto Ultra"
+    ]
+  },
+  "worlds-final-champ": {
+    "accept": [
+      "Lee Sin",
+      "J4",
+      "Azir",
+      "Orianna",
+      "Jhin",
+      "Ryze",
+      "Kai'Sa",
+      "Kaisa",
+      "Rek'Sai",
+      "Tahm Kench",
+      "Nunu",
+      "Mundo",
+      "Renata",
+      "Kled",
+      "Singed",
+      "Yorick",
+      "Mel",
+      "Xin Zhao"
+    ],
+    "reject": [
+      "Teemo",
+      "Garen",
+      "Yuumi",
+      "Master Yi",
+      "Vex",
+      "Faker"
+    ]
+  },
+  "worlds-champion-player": {
+    "accept": [
+      "Faker",
+      "Lee Sang-hyeok",
+      "Keria",
+      "Guma",
+      "Gumayusi",
+      "Oner",
+      "Zeus",
+      "Doran",
+      "Bang",
+      "Bengi",
+      "Deft",
+      "BeryL",
+      "TheShy",
+      "Showmaker",
+      "Nuguri",
+      "Doinb",
+      "Toyz",
+      "Shushei",
+      "Ning"
+    ],
+    "reject": [
+      "Uzi",
+      "Chovy",
+      "Caps",
+      "Doublelift",
+      "Bjergsen",
+      "Rekkles",
+      "Perkz"
+    ]
+  },
+  "sc2-finalist": {
+    "accept": [
+      "Serral",
+      "Maru",
+      "Reynor",
+      "Dark",
+      "Rogue",
+      "Clem",
+      "MVP",
+      "Nestea",
+      "MMA",
+      "hero",
+      "Stats",
+      "Innovation",
+      "Life",
+      "DRG",
+      "Polt",
+      "Oliveira",
+      "Solar",
+      "Leenock"
+    ],
+    "reject": [
+      "Scarlett",
+      "Neeb",
+      "Faker",
+      "HuK",
+      "Flash",
+      "Artosis",
+      "Stephano"
+    ]
+  },
+  "sc2-map": {
+    "accept": [
+      "Lost Temple",
+      "Metalopolis",
+      "Steppes of War",
+      "Xel Naga Caverns",
+      "Shakuras Plateau",
+      "Cloud Kingdom",
+      "Daybreak",
+      "Ohana",
+      "Antiga Shipyard",
+      "Acropolis",
+      "Disco Bloodbath",
+      "Turbo Cruise",
+      "Neo Seoul",
+      "Golden Wall",
+      "Blackburn",
+      "2000 Atmospheres"
+    ],
+    "reject": [
+      "Big Game Hunters",
+      "Summoner's Rift",
+      "Hanamura",
+      "The Great Train Robbery",
+      "Nuketown",
+      "Zealot"
+    ]
+  },
+  "tft-trait": {
+    "accept": [
+      "Assassins",
+      "Sorcerer",
+      "Yordles",
+      "Void",
+      "Demacia",
+      "Star Guardian",
+      "KDA",
+      "K/DA",
+      "Space Pirates",
+      "Dark Star",
+      "Chrono",
+      "Cybernetic",
+      "Mech Pilot",
+      "Exalted",
+      "Street Demon",
+      "Honeymancy",
+      "Black Rose",
+      "Anima Squad",
+      "Shapeshifter"
+    ],
+    "reject": [
+      "Faker",
+      "Runeterra",
+      "Teemo",
+      "B.F. Sword",
+      "Tank",
+      "Healer"
+    ]
+  },
+  "tft-five-cost": {
+    "accept": [
+      "Aurelion Sol",
+      "Asol",
+      "Yasuo",
+      "Jinx",
+      "Kayle",
+      "Swain",
+      "MF",
+      "Heimerdinger",
+      "Kaisa",
+      "Silco",
+      "Baron",
+      "Zeri",
+      "Kindred",
+      "Viktor",
+      "Sett",
+      "Yone",
+      "Nunu",
+      "Sevika",
+      "Pantheon"
+    ],
+    "reject": [
+      "Warwick",
+      "Nidalee",
+      "Poppy",
+      "Tristana",
+      "Choncc",
+      "Faker"
+    ]
+  },
+  "tft-augment": {
+    "accept": [
+      "Pandoras Items",
+      "Rich Get Richer",
+      "Cybernetic Implants",
+      "Portable Forge",
+      "First Aid Kit",
+      "Thrill of the Hunt II",
+      "featherweights",
+      "Hedge Fund",
+      "Prismatic Ticket",
+      "Jeweled Lotus",
+      "Level Up",
+      "Built Different",
+      "Tiny Titans",
+      "Phony Frontline",
+      "Young and Wild and Free",
+      "Birthday Present"
+    ],
+    "reject": [
+      "B.F. Sword",
+      "Faker",
+      "Assassin",
+      "Spatula",
+      "Flash",
+      "Guinsoo's Rageblade"
+    ]
   }
 }
