@@ -784,7 +784,19 @@
       "A10",
       "Care pkg",
       "Care Pkg",
-      "Hunter"
+      "Hunter",
+      "loadstar",
+      "hk",
+      "stealth heli",
+      "stealth helicopter",
+      "dog",
+      "orbital",
+      "escort",
+      "hellstorm rocket",
+      "drone swarm",
+      "microwave turret",
+      "minigun",
+      "grenade launcher"
     ],
     "reject": [
       "Spy Plane",
@@ -2482,7 +2494,15 @@
       "Angela Ziegler",
       "Hana Song",
       "Widowmakr",
-      "Reinhart"
+      "Reinhart",
+      "weaver",
+      "monkey",
+      "monke",
+      "queen",
+      "ram",
+      "soj",
+      "rat",
+      "demon"
     ],
     "reject": [
       "Jett",
@@ -3454,7 +3474,14 @@
       "Laser",
       "Orbital",
       "Null command",
-      "Astra wall"
+      "Astra wall",
+      "vipers pitt",
+      "rezz",
+      "kj lockdown",
+      "blades",
+      "rocket launcher",
+      "revive",
+      "sage rez"
     ],
     "reject": [
       "Jett",
@@ -4069,7 +4096,15 @@
       "alolan sandslash",
       "chien pao",
       "iron bundle",
-      "glastrier"
+      "glastrier",
+      "ice rotom",
+      "ice castform",
+      "fridge rotom",
+      "freezer rotom",
+      "arceus ice",
+      "ice arceus",
+      "silvally ice",
+      "ice silvally"
     ],
     "reject": [
       "Squirtle",
@@ -4840,7 +4875,20 @@
       "Logan",
       "HAM",
       "VER",
-      "LEC"
+      "LEC",
+      "carlos sainz jr",
+      "kevin mag",
+      "nico hulk",
+      "gio",
+      "hulky",
+      "valterri bottas",
+      "leclair",
+      "de vires",
+      "danny ricardo",
+      "danny r",
+      "checo perez",
+      "yuki tsunado",
+      "isaac hadjar"
     ],
     "reject": [
       "Michael Schumacher",
@@ -5630,7 +5678,8 @@
       "Doughty",
       "Dionne",
       "Bernie Nicholls",
-      "gabe vilardi"
+      "gabe vilardi",
+      "brownie"
     ],
     "reject": [
       "Crosby",
@@ -6568,7 +6617,34 @@
       "Philly",
       "Pels",
       "Grizz",
-      "Miami"
+      "Miami",
+      "la clips",
+      "minny",
+      "ny knicks",
+      "philly sixers",
+      "gs warriors",
+      "sa spurs",
+      "nola",
+      "nola pelicans",
+      "cleveland cavs",
+      "dallas mavs",
+      "portland blazers",
+      "okc thunder",
+      "philadelphia sixers",
+      "philly 76ers",
+      "minnesota wolves",
+      "minnesota t wolves",
+      "ny",
+      "la",
+      "phx suns",
+      "phx",
+      "memphis grizz",
+      "bk nets",
+      "golden state dubs",
+      "indy",
+      "indy pacers",
+      "tor",
+      "denver nuggs"
     ],
     "reject": [
       "Blue Jays",
@@ -7449,7 +7525,14 @@
       "operation health",
       "siege x",
       "vital signal",
-      "neon dawn"
+      "neon dawn",
+      "op chimera",
+      "y5s1",
+      "heavy metal",
+      "op health",
+      "black ice season",
+      "y2s3",
+      "siege 10"
     ],
     "reject": [
       "Outbreak",
@@ -9134,7 +9217,9 @@
       "Brutalisk",
       "Leviathan",
       "Infested turkey",
-      "Cocoon"
+      "Cocoon",
+      "egg",
+      "cracklings"
     ],
     "reject": [
       "Marine",
@@ -9144,7 +9229,10 @@
       "Spawning Pool",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Spine crawler",
+      "Spore crawler",
+      "Nydus network"
     ]
   },
   "sc-planet": {
@@ -9286,7 +9374,11 @@
       "Kayle",
       "Sona",
       "Locke",
-      "Quinn"
+      "Quinn",
+      "luxanna",
+      "the might of demacia",
+      "jarvan the fourth",
+      "xin zao"
     ],
     "reject": [
       "Darius",
@@ -9768,7 +9860,8 @@
       "Thaviks",
       "Saber",
       "In Ananh",
-      "Ignovun"
+      "Ignovun",
+      "the inverted spire strike"
     ],
     "reject": [
       "Vault of Glass",
@@ -14706,7 +14799,9 @@
       "Waylay",
       "Hush",
       "Iso",
-      "Jet"
+      "Jet",
+      "yoroo",
+      "fenix"
     ],
     "reject": [
       "Sage",
@@ -15244,11 +15339,20 @@
       "Spitfire",
       "G7 Scout",
       "G7",
-      "RE-45 Auto",
-      "RE45",
-      "RE-45",
       "Alt",
-      "P20"
+      "P20",
+      "99",
+      "scout",
+      "spitfire lmg",
+      "p2020 pistol",
+      "akimbo p2020",
+      "car gun",
+      "double p2020",
+      "scout rifle",
+      "g7 rifle",
+      "spitfire machine gun",
+      "r301 rifle",
+      "alternator gun"
     ],
     "reject": [
       "Wingman",
@@ -15257,7 +15361,11 @@
       "Volt",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "RE-45 Auto",
+      "RE45",
+      "RE-45",
+      "RE-45 Burst"
     ]
   },
   "apex-heavy-gun": {
@@ -15787,7 +15895,9 @@
       "Izzy",
       "NLB",
       "Whisper of the Wurm",
-      "Zen"
+      "Zen",
+      "whisper of worm",
+      "izi"
     ],
     "reject": [
       "Ace of Spades",
@@ -21232,7 +21342,33 @@
       "slum shroom",
       "past dues",
       "stage hand",
-      "tough crate"
+      "tough crate",
+      "neutral camp",
+      "vending machine",
+      "mid",
+      "patron core",
+      "big creep",
+      "super minions",
+      "wooden box",
+      "lane minions",
+      "melee creep",
+      "melee minion",
+      "big creeps",
+      "small creep",
+      "small creeps",
+      "medium creep",
+      "jungle",
+      "neutral camps",
+      "t2 walker",
+      "healer trooper",
+      "healer",
+      "healing trooper",
+      "enemy patron",
+      "slots",
+      "golden idols",
+      "rejuv crystal",
+      "rejuvenator crystal",
+      "trooper wave"
     ],
     "reject": [
       "soul urn",
@@ -22241,7 +22377,29 @@
       "Barb",
       "BP cam",
       "Prox",
-      "Observation"
+      "Observation",
+      "secondary hard breacher",
+      "default cam",
+      "c4s",
+      "stun nades",
+      "smoke nades",
+      "wall reinforcement",
+      "frag nade",
+      "emp nade",
+      "emp nades",
+      "smoke nade",
+      "stun nade",
+      "flash nade",
+      "c4 nitro cell",
+      "secondary breach charge",
+      "wood barricade",
+      "door barricade",
+      "walls",
+      "melee",
+      "soft breach charge",
+      "gonne 6 pistol",
+      "bp camera",
+      "frag nades"
     ],
     "reject": [
       "shock drone",
@@ -22366,7 +22524,10 @@
       "Alexander",
       "Elliott",
       "Elliot",
-      "Jackson"
+      "Jackson",
+      "margaret",
+      "mara",
+      "hyeon kim"
     ],
     "reject": [
       "pathfinder",
@@ -25721,7 +25882,8 @@
       "liuzzi",
       "tonio liuzzi",
       "speed",
-      "scott speed"
+      "scott speed",
+      "tsunoda yuki"
     ],
     "reject": [
       "perez",
@@ -27509,7 +27671,9 @@
       "hand clap",
       "melodeon",
       "orchestra",
-      "Octobass"
+      "Octobass",
+      "baby grand piano",
+      "lap steel"
     ],
     "reject": [
       "Spotify",
