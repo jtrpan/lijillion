@@ -1399,7 +1399,9 @@
       "water bath",
       "eggs benny",
       "wrap",
-      "folded"
+      "folded",
+      "souffle omelette",
+      "egg muffins"
     ],
     "reject": [
       "Raw",
@@ -4347,13 +4349,25 @@
       "Scrabble",
       "Risk",
       "Ticket to Ride",
-      "betrayal"
+      "betrayal",
+      "Settlers",
+      "TI4",
+      "Jumanji",
+      "Ticket 2 Ride",
+      "Clank",
+      "Kemet",
+      "Heat",
+      "Pandemic Legacy",
+      "Slay the Spire"
     ],
     "reject": [
       "Jenga",
       "Uno",
       "Poker",
-      "fortnite"
+      "fortnite",
+      "Rubik's Cube",
+      "Exploding Kittens",
+      "Yahtzee"
     ]
   },
   "game-console": {
@@ -4410,7 +4424,15 @@
       "Bragi",
       "Heimdall",
       "Oden",
-      "Hod"
+      "Hod",
+      "Nott",
+      "Allfather",
+      "Iddun",
+      "Thor Odinson",
+      "Tyrr",
+      "Thrud",
+      "Tiw",
+      "Dag"
     ],
     "reject": [
       "Zeus",
@@ -4418,7 +4440,11 @@
       "Ra",
       "Ymir",
       "Fenrir",
-      "Jormungandr"
+      "Jormungandr",
+      "Vanaheim",
+      "Aesir",
+      "Vanir",
+      "Jarl"
     ]
   },
   "web-browser": {
@@ -4459,7 +4485,11 @@
       "viola",
       "gx",
       "samsung",
-      "ms explorer"
+      "ms explorer",
+      "Nintendo 3DS browser",
+      "MSN Explorer",
+      "Netscape Communicator",
+      "QQ"
     ],
     "reject": [
       "Google",
@@ -4471,7 +4501,10 @@
       "Facebook",
       "netflix",
       "spotify",
-      "reddit"
+      "reddit",
+      "Browsing history",
+      "Bookmark",
+      "NPAPI"
     ]
   },
   "social-app": {
@@ -8870,7 +8903,15 @@
       "Haram",
       "Shin Haram",
       "Chiqiuta",
-      "Jung Ah-hyeon"
+      "Jung Ah-hyeon",
+      "Ruka Kawai",
+      "Farita",
+      "Dain",
+      "Rorah",
+      "Riracha",
+      "Ruuka",
+      "Rora Lee",
+      "chiquitita"
     ],
     "reject": [
       "Asa",
@@ -13205,7 +13246,10 @@
       "Annie",
       "Alistar",
       "Shaco",
-      "Tahm Kench"
+      "Tahm Kench",
+      "evelyn",
+      "Rhyze",
+      "Jaxx"
     ],
     "reject": [
       "Garen",
@@ -13567,7 +13611,11 @@
       "Evelynn",
       "Shaco",
       "Twitch",
-      "Aurora"
+      "Aurora",
+      "evelyn",
+      "rengo",
+      "K6",
+      "Vane"
     ],
     "reject": [
       "Garen",
@@ -15098,7 +15146,16 @@
       "Masterkey shotgun",
       "Foregrip",
       "Fore grip",
-      "Masterkey Shotgun"
+      "Masterkey Shotgun",
+      "RDS",
+      "variable zoom scope",
+      "Upgraded sights",
+      "Under barrel shotgun",
+      "underbarrel grenade launcher",
+      "GL",
+      "red dot scope",
+      "dragon's breath rounds",
+      "Extended clips"
     ],
     "reject": [
       "FAMAS",
@@ -15106,7 +15163,9 @@
       "Ray Gun",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Heartbeat sensor",
+      "FMJ"
     ]
   },
   "bo2-attachment": {
@@ -17007,7 +17066,15 @@
       "gannon",
       "shiek",
       "ganandorf",
-      "younglink"
+      "younglink",
+      "Kid Link",
+      "Tlink",
+      "Wind Waker Link",
+      "link (botw)",
+      "Botw Link",
+      "Adult Link",
+      "dorf",
+      "Ocarina Link"
     ],
     "reject": [
       "Mario",
@@ -17018,7 +17085,8 @@
       "zqxjv",
       "epona",
       "tingle",
-      "midna"
+      "midna",
+      "Impa"
     ]
   },
   "smash-fire-emblem-fighter": {
@@ -18690,13 +18758,21 @@
       "megaman",
       "wii fit trainer",
       "jiggly",
-      "pika"
+      "pika",
+      "Bayo",
+      "Seph",
+      "Wii Fit Girl",
+      "Belmont Richter",
+      "Nana and Popo",
+      "King Koopa",
+      "Erdrick"
     ],
     "reject": [
       "toad",
       "waluigi",
       "tetra",
-      "geno"
+      "geno",
+      "Sans"
     ]
   },
   "cyberattack-type": {
@@ -19577,7 +19653,8 @@
       "Orion",
       "Xull",
       "Hattori",
-      "Rayman"
+      "Rayman",
+      "Barazza"
     ],
     "reject": [
       "Mario",
@@ -20915,7 +20992,9 @@
       "nullification burst",
       "timeless emblem",
       "celestial blessing",
-      "concoction"
+      "concoction",
+      "Signet",
+      "celestial"
     ],
     "reject": [
       "glass cannon",
@@ -21096,7 +21175,9 @@
       "McGuinness",
       "Vind",
       "Ginnis",
-      "Yama"
+      "Yama",
+      "Yam",
+      "Ivey"
     ],
     "reject": [
       "sinclair",
@@ -23072,7 +23153,10 @@
       "Str",
       "Dex",
       "Juice",
-      "Capacity"
+      "Capacity",
+      "Regeneration",
+      "Dupe potion",
+      "Fairy bottle"
     ],
     "reject": [
       "Health Potion",
@@ -24388,7 +24472,10 @@
       "SK",
       "KOR",
       "HK",
-      "Columbia"
+      "Columbia",
+      "the States",
+      "Czech",
+      "Republic of China"
     ],
     "reject": [
       "Egypt",
@@ -24643,7 +24730,8 @@
       "Kenn",
       "Reks",
       "Nauti",
-      "Leo"
+      "Leo",
+      "Raka"
     ],
     "reject": [
       "Teemo",
@@ -26841,7 +26929,10 @@
       "that's the way i wanna rock n roll",
       "carry me home",
       "fling thing",
-      "Fling Thing"
+      "Fling Thing",
+      "Back n Black",
+      "You Shook Me All Nite Long",
+      "Highway to Hel"
     ],
     "reject": [
       "Paradise City",
@@ -29087,6 +29178,11 @@
       "pageau",
       "phillips",
       "methot"
+    ],
+    "accept": [
+      "Eric Karlson",
+      "J Spezza",
+      "Mark Lam"
     ]
   },
   "sens-coach-gm": {
@@ -29210,6 +29306,11 @@
       "spadina",
       "yonge",
       "kanata lakes"
+    ],
+    "accept": [
+      "Ottawa U",
+      "Moodie Drive",
+      "Confederation"
     ]
   },
   "beavertails-flavour": {
@@ -29416,9 +29517,16 @@
       "DK",
       "Damwon Kia",
       "SK Telecom",
-      "Damwon KIA"
+      "Damwon KIA",
+      "Royal",
+      "DRX",
+      "Gen.G Esports",
+      "JDG Gaming"
     ],
-    "reject": []
+    "reject": [
+      "Fnatic",
+      "Cloud9"
+    ]
   },
   "lol-support": {
     "accept": [
@@ -30439,6 +30547,18 @@
       "Saladin",
       "Suleiman the Magnificent",
       "Newton"
+    ]
+  },
+  "lol-assassin": {
+    "accept": [
+      "kata",
+      "evelyn",
+      "Rengo",
+      "K6",
+      "Echo",
+      "Yas",
+      "Khaz",
+      "Quiyanna"
     ]
   }
 }
