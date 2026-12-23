@@ -46,9 +46,7 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
   const start = async () => {
     const players = names.map((n) => n.trim()).filter(Boolean);
     setNames(players);
-    setScores(players.map(() => 0));
     const d = shuffle(packPool());
-    setDeck(d);
     setLoadFailed(false);
     setLoading(true);
     try {
@@ -58,6 +56,9 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
     } finally {
       setLoading(false);
     }
+    // Only now: on "Play again" the final screen is still up while it loads, and it lists its deck's Plays of the Game.
+    setScores(players.map(() => 0));
+    setDeck(d);
     newRound(0);
   };
   const pop = (why: string, buzzer = false) => {
@@ -219,6 +220,7 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
         <button className={BTN_GHOST} onClick={onExit}>
           Home
         </button>
+        {loadFailed && <p className="text-sm text-ink/80 sm:col-span-2">Couldn't load the answers. Check your connection and try again.</p>}
       </div>
     </div>
   );

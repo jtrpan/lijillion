@@ -1,7 +1,7 @@
 // Answer matching: normalization, the per-prompt index, and typo/partial matching with anti-exploit guardrails.
 // Every rule and threshold is explained in docs/MATCHING_DESIGN.md; game.test.ts holds the James test and golden set.
 import type { Answer, Prompt, Tier, Tiered } from "../data/prompts.ts";
-import { getList, isCommon } from "./lists.ts";
+import { getList, hasCommon, isCommon } from "./lists.ts";
 
 export const POINTS: Record<Tier, number> = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
 const TIER_ORDER: Tier[] = ["plankton", "too-clever", "schooler", "rare", "deep-cut", "one-in-a-krillion", "miss"];
@@ -26,14 +26,14 @@ function numbers(w: string[]): string[] {
   for (let i = 0; i < w.length; i++) {
     const t = w[i];
     const unit = UNITS.indexOf(t);
-    if (t in TENS) {
+    if (Object.hasOwn(TENS, t)) { // not `in`: every object has a "constructor"
       const next = UNITS.indexOf(w[i + 1] ?? "");
       out.push(String(TENS[t] + (next > 0 && next < 10 ? (i++, next) : 0)));
     } else if (unit >= 0) out.push(String(unit));
-    else if (t in ORDINALS) out.push(ORDINALS[t]);
-    else if (i > 0 && t in ROMAN) out.push(ROMAN[t]);
+    else if (Object.hasOwn(ORDINALS, t)) out.push(ORDINALS[t]);
+    else if (i > 0 && Object.hasOwn(ROMAN, t)) out.push(ROMAN[t]);
     else if (i > 0 && t === "v" && i === w.length - 1) out.push("5");
-    else if (t in SAME) out.push(SAME[t]); // "GTA V", "Civilization V" (X stays: "Malcolm X")
+    else if (Object.hasOwn(SAME, t)) out.push(SAME[t]); // "GTA V", "Civilization V" (X stays: "Malcolm X")
     else out.push(t);
   }
   return out;
@@ -122,12 +122,12 @@ interface Index {
   answers: Answer[];
 }
 
-const built = new Map<Prompt, { list?: Tiered; ix: Index }>();
+const built = new Map<Prompt, { list?: Tiered; common: boolean; ix: Index }>();
 
 export function index(p: Prompt): Index {
   const list = getList(p.alsoValid);
   const hit = built.get(p);
-  if (hit && hit.list === list) return hit.ix;
+  if (hit && hit.list === list && hit.common === hasCommon()) return hit.ix; // built before its list or the common words came in: build again
   const exact = new Map<string, Entry>();
   // ponytail: past 10k names (225k games, 17k swimmers) an obscure name only matches exactly; typo-fixing would always find *some* game
   // ("Sonos" → "Sono") and scanning them all is too slow. The famous head keeps typo and partial matching.
@@ -214,7 +214,7 @@ export function index(p: Prompt): Index {
   }
   const answers = [...new Set([...exact.values()].map((e) => e.a))];
   const ix = { exact, stems, byFirst, loose, byWord, answers };
-  built.set(p, { list, ix });
+  built.set(p, { list, common: hasCommon(), ix });
   return ix;
 }
 

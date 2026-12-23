@@ -89,10 +89,12 @@ export const PACKS: [string, string[]][] = [
 export const OTHER_PACK = "🎲 Everything else";
 export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.category))?.[0] ?? OTHER_PACK;
 const PACK_STORE = "mattillion:off-packs";
+/** Packs renamed or split since 22 Dec 2026: a pack switched off under its old name stays off. */
+const OLD_PACKS: Record<string, string[]> = { "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"] };
 export function offPacks(): string[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");
-    return Array.isArray(saved) ? saved : [];
+    return Array.isArray(saved) ? [...new Set(saved.flatMap((n) => OLD_PACKS[n] ?? n))] : [];
   } catch {
     return [];
   }

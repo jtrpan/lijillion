@@ -13,7 +13,7 @@ import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
-import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isComplete, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isComplete, offPacks, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -243,6 +243,22 @@ test("the prompt editor's writer keeps every field, comment and line it wasn't a
     if (!isDeepStrictEqual(back, { ...p })) bad.push(`${p.id}: a field is lost when it's written from scratch`);
   }
   assert.deepEqual(bad, []);
+});
+
+test("words every JavaScript object knows are just words", () => {
+  assert.equal(judge(get("hsbg-mech"), "Super Constructor").matched, "Super Constructor");
+  assert.equal(key("the second constructor"), "2ndconstructor"); // was "2ndfunctionobject…"
+});
+
+test("a pack switched off under its old name stays off", () => {
+  const store: Record<string, string> = { "mattillion:off-packs": JSON.stringify(["🏒 Sports", "🎵 Music", "🎤 K-pop"]) };
+  Object.assign(globalThis, { localStorage: { getItem: (k: string) => store[k] ?? null } });
+  try {
+    assert.deepEqual(offPacks(), ["🏆 Sports", "🏎️ F1", "🎸 Music", "🎤 K-pop"]);
+    assert.ok(offPacks().every((n) => PACKS.some(([p]) => p === n)));
+  } finally {
+    Reflect.deleteProperty(globalThis, "localStorage");
+  }
 });
 
 test("ranks and share text", () => {
