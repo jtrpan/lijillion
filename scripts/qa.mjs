@@ -1,4 +1,4 @@
-// Browser QA of the production build: node scripts/qa.mjs [--shots <dir>] [--only <text>] [--dist <dir>] [--heavy]   (after `npx vite build`; ~75 s)
+// Browser QA of the production build: node scripts/qa.mjs [--shots <dir>] [--only <text>] [--dist <dir>] [--port <n>] [--heavy]   (after `npx vite build`; ~75 s)
 // --heavy adds the slow-phone check of the 225k-game list (+30 s). Needs Playwright with Chromium installed globally (not a dependency of the game): NODE_PATH="$(npm root -g)" node scripts/qa.mjs
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -13,7 +13,7 @@ import { judge, validAnswers } from "../src/lib/scoring.ts";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = resolve(import.meta.dirname, "..");
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
-const DIST = resolve(arg("--dist") ?? join(ROOT, "dist")), SHOTS = arg("--shots"), ONLY = arg("--only"), PORT = 4391;
+const DIST = resolve(arg("--dist") ?? join(ROOT, "dist")), SHOTS = arg("--shots"), ONLY = arg("--only"), PORT = Number(arg("--port") ?? 4391);
 const BASE = `http://localhost:${PORT}/`;
 const SIZES = { se: [375, 667], iphone15: [393, 852], landscape: [852, 393], desktop: [1280, 800] };
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -496,7 +496,7 @@ try {
     const linked = readdirSync(join(DIST, "assets/answers")).filter((f) => /\bimport\b[^;`]{0,80}["'`]\.\.?\//.test(readFileSync(join(DIST, "assets/answers", f), "utf8").slice(0, 300)));
     check("answer lists stand alone", !linked.length, linked.slice(0, 5).join(", "));
     // Answers in the built files: a spread of hand answers and fun facts, long enough not to turn up by chance.
-    const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => f.endsWith(".js") && !f.startsWith("common-")).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n");
+    const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => f.endsWith(".js") && !f.startsWith("common-")).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
     const open = ["daily.ts", "music.ts"].map((f) => readFileSync(join(ROOT, "src/lib", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") are no secret
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
     const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));

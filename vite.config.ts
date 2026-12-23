@@ -47,7 +47,9 @@ function veilAnswers(): Plugin {
       const file = id.split("?")[0];
       if (!file.endsWith("/src/data/prompts.ts")) return;
       const m = await import(pathToFileURL(file).href + "?veil=" + Date.now());
-      return wrap(JSON.stringify(m), Object.keys(m).map((n) => `export const ${n} = d.${n};`).join("\n"));
+      // Held-back prompts (placeholder: true) are never dealt, so their text doesn't ship either.
+      const bank = { ...m, PROMPTS: m.PROMPTS.filter((p: { placeholder?: boolean }) => !p.placeholder) };
+      return wrap(JSON.stringify(bank), Object.keys(m).map((n) => `export const ${n} = d.${n};`).join("\n"));
     },
   };
 }
