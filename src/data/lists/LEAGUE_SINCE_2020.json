@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_SINCE_2020",
  "source": "League of Legends Wiki: Category:2020 release to 2026 release",
- "retrieved": "2026-12-20",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://wiki.leagueoflegends.com/en-us/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3A2020+release&cmlimit=500&cmnamespace=0",
@@ -50,6 +50,7 @@
  },
  "aliases": {
   "Renata": "Renata Glasc",
+  "Sera": "Seraphine",
   "Ambessa Medarda": "Ambessa",
   "Corvin Locke": "Locke",
   "Mel Medarda": "Mel",

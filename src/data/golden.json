@@ -393,7 +393,15 @@
       "Die Maschine",
       "Shadows of Evil",
       "Tag der Toten",
-      "The Giant"
+      "The Giant",
+      "Outbreak",
+      "Ruka",
+      "Golova",
+      "Alpine",
+      "Sanatorium",
+      "Duga",
+      "Collateral",
+      "Armada"
     ],
     "reject": [
       "Zombies in Spaceland",
@@ -772,7 +780,11 @@
       "Guardian",
       "Stealth Choper",
       "Hellstrom Missile",
-      "Lightening Strike"
+      "Lightening Strike",
+      "A10",
+      "Care pkg",
+      "Care Pkg",
+      "Hunter"
     ],
     "reject": [
       "Spy Plane",
@@ -823,7 +835,9 @@
       "Svenskern",
       "Bunny Fufu",
       "CoreJJ",
-      "WildTurtle"
+      "WildTurtle",
+      "Lemon",
+      "Bunny"
     ],
     "reject": [
       "Reapered",
@@ -947,7 +961,11 @@
       "Spire of Stars",
       "Scourge of the Past",
       "Garden of Salvaton",
-      "Vault of Glas"
+      "Vault of Glas",
+      "Last wish raid",
+      "Garden",
+      "Last Wish Raid",
+      "Desert"
     ],
     "reject": [
       "Shattered Throne",
@@ -1700,7 +1718,9 @@
       "Tinkmaster Overspark",
       "Alexstraza",
       "Grommash Hellscrem",
-      "Tinkmaster Overpark"
+      "Tinkmaster Overpark",
+      "Alex",
+      "TBK"
     ],
     "reject": [
       "Brightwing",
@@ -1959,7 +1979,8 @@
       "Atakhan",
       "elder drake",
       "Voidgrbs",
-      "Rift Herlad"
+      "Rift Herlad",
+      "Grub"
     ],
     "reject": [
       "Vilemaw",
@@ -2134,7 +2155,9 @@
       "Gnar",
       "TEEMO",
       "Tristanna",
-      "Heimerdiner"
+      "Heimerdiner",
+      "Trist",
+      "Tris"
     ],
     "reject": [
       "Yuumi",
@@ -2786,7 +2809,10 @@
       "Tractor",
       "Spade",
       "Mongose",
-      "Revenent"
+      "Revenent",
+      "Truck",
+      "Civilian truck",
+      "Civilian Truck"
     ],
     "reject": [
       "Hornet",
@@ -2842,7 +2868,8 @@
       "7 Wood",
       "Consussion Rifle",
       "Gravity Hamer",
-      "Needel Rifle"
+      "Needel Rifle",
+      "Minigun"
     ],
     "reject": [
       "Battle Rifle",
@@ -2936,7 +2963,8 @@
       "MULE",
       "Battlecruser",
       "Hydralysk",
-      "Mothersip"
+      "Mothersip",
+      "Colossi"
     ],
     "reject": [
       "Firebat",
@@ -3171,7 +3199,8 @@
       "Zeke's Herald",
       "Sword of the Divine",
       "Bloodthister",
-      "Infinty Edge"
+      "Infinty Edge",
+      "Divine"
     ],
     "reject": [
       "Rabadon's Deathcap",
@@ -3223,7 +3252,8 @@
       "Return to the Stars",
       "Set 3.5",
       "Runeterra Refroged",
-      "Dragonlans"
+      "Dragonlans",
+      "Faction Wars"
     ],
     "reject": [
       "Set 20",
@@ -3654,7 +3684,14 @@
       "Ragnarok DG-4",
       "Wrath of the Ancients",
       "CRBR-S",
-      "D.I.E. Machine"
+      "D.I.E. Machine",
+      "GKZ-45",
+      "Spoon",
+      "Mk2",
+      "Skull",
+      "CRBR",
+      "RAI K",
+      "Swords"
     ],
     "reject": [
       "Mustang & Sally",
@@ -3692,7 +3729,11 @@
       "Samsung",
       "Taipei Assassins",
       "TPA",
-      "Invictus Gamng"
+      "Invictus Gamng",
+      "SK Telecom",
+      "DK",
+      "Samsung Galaxy White",
+      "Damwon KIA"
     ],
     "reject": [
       "Cloud9",
@@ -3738,7 +3779,24 @@
       "Dying Wish",
       "Elemental Pop",
       "Victorious Tortoise",
-      "Widow's Wine"
+      "Widow's Wine",
+      "Tuff 'Nuff",
+      "Up N Atoms",
+      "Bang Bangs",
+      "Dtap",
+      "Melee mac",
+      "Up n atoms",
+      "Racin stripes",
+      "Wisp",
+      "Up 'N Atoms",
+      "Tuff Nuff",
+      "Racin' Stripes",
+      "Racing Stripes",
+      "Slappy Taffy",
+      "Bombstoppers",
+      "Blue Bolts",
+      "Mule Munchies",
+      "Melee Mac"
     ],
     "reject": [
       "Pack-a-Punch",
@@ -4174,7 +4232,15 @@
       "Sellemental",
       "Wildfire Elemental",
       "Lieutenant Garr",
-      "Ragnaros"
+      "Ragnaros",
+      "Little Rag",
+      "Ascendant",
+      "Party ele",
+      "Cyclone",
+      "Tempest",
+      "Wildfire",
+      "Anomaly",
+      "Party Ele"
     ],
     "reject": [
       "Roadboar"
@@ -4186,7 +4252,9 @@
       "Blue Whelp",
       "Vaelastrasz",
       "Kalecgos",
-      "Razorgore"
+      "Razorgore",
+      "Poet",
+      "Kalec"
     ],
     "reject": [
       "Sellemental",
@@ -5206,7 +5274,10 @@
       "Mechathun",
       "Zilliax",
       "Brann",
-      "Elise"
+      "Elise",
+      "Finley",
+      "Alex",
+      "TBK"
     ],
     "reject": [
       "Fireball",
@@ -6540,7 +6611,28 @@
   "hsbg-hero": {
     "accept": [
       "Illidan",
-      "Sylvanas"
+      "Sylvanas",
+      "Yogg",
+      "George",
+      "Deryl",
+      "Brann",
+      "Bartendotron",
+      "Gallywix",
+      "Nefarian",
+      "Toki",
+      "Cho'gall",
+      "Omu",
+      "E.T.C.",
+      "Flurgl",
+      "Tirion",
+      "ETC",
+      "Kragg",
+      "Holmes",
+      "Faelin",
+      "Blackthorn",
+      "Togwaggle",
+      "Voone",
+      "Mechano"
     ],
     "reject": []
   },
@@ -6867,7 +6959,11 @@
       "ir yut",
       "golgoroth",
       "nezarec",
-      "templar"
+      "templar",
+      "Gatekeeper",
+      "Gatekeepers",
+      "Explicator",
+      "The Gatekeepers"
     ],
     "reject": [
       "Ghaul",
@@ -7187,7 +7283,8 @@
       "poro king",
       "definitely not dominion",
       "doom bots",
-      "arurf"
+      "arurf",
+      "1v1"
     ],
     "reject": [
       "Mundo dodgeball",
@@ -7462,7 +7559,10 @@
       "take over",
       "worlds collide",
       "know my name",
-      "sacrifice"
+      "sacrifice",
+      "Legend Never Dies",
+      "Burn it down",
+      "Burn it Down"
     ],
     "reject": [
       "Pop/Stars",
@@ -8892,7 +8992,10 @@
       "Scout",
       "Dark Archon",
       "Mothership Core",
-      "Interceptor"
+      "Interceptor",
+      "Scarab",
+      "Goon",
+      "Goons"
     ],
     "reject": [
       "Marine",
@@ -8938,7 +9041,8 @@
       "Valkyrie",
       "Diamondback",
       "MULE",
-      "Mobile utility lunar excavator"
+      "Mobile utility lunar excavator",
+      "Auto-Turret"
     ],
     "reject": [
       "Zealot",
@@ -8988,7 +9092,8 @@
       "Infested Terran",
       "Brutalisk",
       "Leviathan",
-      "Infested turkey"
+      "Infested turkey",
+      "Cocoon"
     ],
     "reject": [
       "Marine",
@@ -9029,7 +9134,12 @@
       "Moria",
       "New Folsom",
       "Planet Christmas",
-      "Christmas"
+      "Christmas",
+      "Ulnar",
+      "Deadman's Port",
+      "Mar sarah",
+      "Dead Man's Port",
+      "Mar Sarah"
     ],
     "reject": [
       "Marine",
@@ -9280,7 +9390,8 @@
       "Kalista",
       "Gwen",
       "Vex",
-      "Yorick"
+      "Yorick",
+      "Heca"
     ],
     "reject": [
       "Garen",
@@ -9533,7 +9644,9 @@
       "Ascendant Realm",
       "Distributary",
       "Unknown Space",
-      "Old Chicago"
+      "Old Chicago",
+      "The Derelict",
+      "Derelict"
     ],
     "reject": [
       "Reach",
@@ -9583,7 +9696,38 @@
       "Winter's Run",
       "Cerberus Vae III",
       "Cerberus Vae",
-      "Valus Ta'aurc"
+      "Valus Ta'aurc",
+      "Sepiks",
+      "Omnigul",
+      "Phogoth",
+      "Archon Priest",
+      "Malok",
+      "Taniks the scarred",
+      "Taniks",
+      "Psion Flayers",
+      "Restorative Mind",
+      "Bracus Zahn",
+      "Nokris",
+      "Xol",
+      "Sedia",
+      "Sabre",
+      "Shield Bros",
+      "Insight",
+      "Songs of Savathun",
+      "Sepiks Prime",
+      "Taniks the Scarred",
+      "Alak-Hul",
+      "Hashladun",
+      "Fikrul",
+      "Protheon",
+      "Belmon",
+      "Brakion",
+      "Navota",
+      "Sekrion",
+      "Thaviks",
+      "Saber",
+      "In Ananh",
+      "Ignovun"
     ],
     "reject": [
       "Vault of Glass",
@@ -9683,7 +9827,16 @@
       "Feedback Fence",
       "Don't Touch Me",
       "The Sixth Coyote",
-      "Sixth Coyote"
+      "Sixth Coyote",
+      "Ophidians",
+      "Lunas",
+      "YAS",
+      "Frost-EE5",
+      "Tarantella",
+      "Gravitons",
+      "Arachnid",
+      "Geomags",
+      "Getaways"
     ],
     "reject": [
       "Gjallarhorn",
@@ -9867,7 +10020,9 @@
       "Revelations",
       "Crash Site",
       "Project Nova",
-      "U.S.D.D."
+      "U.S.D.D.",
+      "Nova",
+      "Revelation"
     ],
     "reject": [
       "Nuketown",
@@ -9893,7 +10048,13 @@
       "Time and Fate",
       "Achilles' Veil",
       "Strike Force",
-      "Pyrrhic Victory"
+      "Pyrrhic Victory",
+      "Shipwreck",
+      "Dispatch",
+      "FOB Spectre",
+      "I.E.D.",
+      "IED",
+      "Second Chance"
     ],
     "reject": [
       "Nuketown",
@@ -9928,7 +10089,8 @@
       "M14",
       "STG-44",
       "STG",
-      "SMR"
+      "SMR",
+      "MTAR-21"
     ],
     "reject": [
       "MP7",
@@ -10131,7 +10293,10 @@
       "Torman Hoskel",
       "Bolbok",
       "Irius Bolbok",
-      "Imagine Dragons"
+      "Imagine Dragons",
+      "Nolen",
+      "Kiramman",
+      "Medarda"
     ],
     "reject": [
       "Garen",
@@ -10809,7 +10974,9 @@
       "Fiendish Servant",
       "Eternal Summoner",
       "Sneed's Old Shredder",
-      "Sneeds"
+      "Sneeds",
+      "Menace",
+      "Shredder"
     ],
     "reject": [
       "Brann Bronzebeard",
@@ -10818,7 +10985,8 @@
       "Annoy-o-Tron",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Brann"
     ]
   },
   "hsbg-divine-shield": {
@@ -10845,7 +11013,9 @@
       "Cord Puller",
       "Pupbot",
       "Persistent Poet",
-      "Psych-o-Tron"
+      "Psych-o-Tron",
+      "Holy Mecherel",
+      "Poet"
     ],
     "reject": [
       "Brann Bronzebeard",
@@ -12928,7 +13098,8 @@
       "Azir",
       "Nasus",
       "Renekton",
-      "Xerath"
+      "Xerath",
+      "Renek"
     ],
     "reject": [
       "Garen",
@@ -12996,7 +13167,8 @@
       "Cho'Gath",
       "Kha'Zix",
       "Kai'Sa",
-      "Rek'Sai"
+      "Rek'Sai",
+      "Cho"
     ],
     "reject": [
       "Garen",
@@ -13101,7 +13273,14 @@
       "Jhin",
       "Zed",
       "Shen",
-      "Kennen"
+      "Kennen",
+      "Rammus",
+      "Sejuani",
+      "Olaf",
+      "Morde",
+      "Trynd",
+      "J4",
+      "Ziggs"
     ],
     "reject": [
       "Garen",
@@ -13118,7 +13297,9 @@
       "Braum",
       "Gragas",
       "Gangplank",
-      "Lucian"
+      "Lucian",
+      "Akshan",
+      "Rengar"
     ],
     "reject": [
       "Ahri",
@@ -13152,7 +13333,9 @@
       "Garen",
       "Yasuo",
       "Riven",
-      "Kassadin"
+      "Kassadin",
+      "Rengar",
+      "Shaco"
     ],
     "reject": [
       "Ahri",
@@ -13169,7 +13352,8 @@
       "Nidalee",
       "Pantheon",
       "Lux",
-      "Karthus"
+      "Karthus",
+      "Nasus"
     ],
     "reject": [
       "Garen",
@@ -13186,7 +13370,8 @@
       "Darius",
       "Draven",
       "Olaf",
-      "Sion"
+      "Sion",
+      "Hecarim"
     ],
     "reject": [
       "Ahri",
@@ -13203,7 +13388,10 @@
       "Ashe",
       "Riven",
       "Diana",
-      "Camille"
+      "Camille",
+      "Zilean",
+      "Rell",
+      "Gangplank"
     ],
     "reject": [
       "Garen",
@@ -13220,7 +13408,11 @@
       "Katarina",
       "Miss Fortune",
       "Vi",
-      "Zyra"
+      "Zyra",
+      "Neeko",
+      "Lillia",
+      "Heimerdinger",
+      "Ornn"
     ],
     "reject": [
       "Garen",
@@ -13237,7 +13429,10 @@
       "Jinx",
       "Sona",
       "Gwen",
-      "Vex"
+      "Vex",
+      "Akali",
+      "Zoe",
+      "Evelynn"
     ],
     "reject": [
       "Garen",
@@ -13254,7 +13449,8 @@
       "Rammus",
       "Nasus",
       "Warwick",
-      "Cassiopeia"
+      "Cassiopeia",
+      "Bel'Veth"
     ],
     "reject": [
       "Garen",
@@ -13271,7 +13467,10 @@
       "Teemo",
       "Ahri",
       "Cho'Gath",
-      "Orianna"
+      "Orianna",
+      "Lissandra",
+      "Rhaast",
+      "Camille"
     ],
     "reject": [
       "Garen",
@@ -13305,7 +13504,11 @@
       "Leona",
       "Annie",
       "Nautilus",
-      "Elise"
+      "Elise",
+      "Vi",
+      "Tristana",
+      "Briar",
+      "Taliyah"
     ],
     "reject": [
       "Garen",
@@ -13322,7 +13525,9 @@
       "Malphite",
       "Yasuo",
       "Alistar",
-      "Cho'Gath"
+      "Cho'Gath",
+      "Darius",
+      "Cho"
     ],
     "reject": [
       "Garen",
@@ -13339,7 +13544,13 @@
       "Blitzcrank",
       "Thresh",
       "Nautilus",
-      "Singed"
+      "Singed",
+      "Tahm Kench",
+      "Aurelion Sol",
+      "Morde",
+      "ASol",
+      "Gnar",
+      "TK"
     ],
     "reject": [
       "Garen",
@@ -13373,7 +13584,8 @@
       "Annie",
       "Yorick",
       "Heimerdinger",
-      "Illaoi"
+      "Illaoi",
+      "Rell"
     ],
     "reject": [
       "Garen",
@@ -13432,7 +13644,16 @@
       "Rocketbelt",
       "Cryptbloom",
       "Blackfire Torch",
-      "Actualizer"
+      "Actualizer",
+      "Luden's Companion",
+      "Seraph's Embrace",
+      "Shurelya's",
+      "Seraphs",
+      "Shurelyas",
+      "Luden's Tempest",
+      "Guinsoos",
+      "Helia",
+      "Shiv"
     ],
     "reject": [
       "Infinity Edge",
@@ -13492,7 +13713,12 @@
       "Sundered Sky",
       "Profane Hydra",
       "Hubris",
-      "Voltaic Cyclosword"
+      "Voltaic Cyclosword",
+      "Muramana",
+      "Guinsoo's",
+      "Yun Tal",
+      "Guinsoos",
+      "Shiv"
     ],
     "reject": [
       "Zhonya's Hourglass",
@@ -13537,7 +13763,8 @@
       "Jak'Sho, The Protean",
       "Jak'Sho",
       "Glacial Buckler",
-      "Dead Man's Plate"
+      "Dead Man's Plate",
+      "Deadmans"
     ],
     "reject": [
       "Infinity Edge",
@@ -13614,7 +13841,8 @@
       "Winter's Approach",
       "Fimbulwinter",
       "Actualizer",
-      "Whispering Circlet"
+      "Whispering Circlet",
+      "Luden's Companion"
     ],
     "reject": [
       "Infinity Edge",
@@ -13663,7 +13891,11 @@
       "Winter's Approach",
       "Guardian's Horn",
       "Winged Moonplate",
-      "Protoplasm Harness"
+      "Protoplasm Harness",
+      "Fimbulwinter",
+      "Jak'Sho",
+      "Deadmans",
+      "Morello"
     ],
     "reject": [
       "Infinity Edge",
@@ -13769,7 +14001,15 @@
       "Echoes of Helia",
       "Knight's Vow",
       "Fiendish Codex",
-      "Glowing Mote"
+      "Glowing Mote",
+      "Lucidity",
+      "Seraph's",
+      "Muramana",
+      "Seraph's Embrace",
+      "Seraphs",
+      "Fimbulwinter",
+      "Luden's Companion",
+      "Helia"
     ],
     "reject": [
       "Infinity Edge",
@@ -13809,7 +14049,14 @@
       "Spellslinger's Shoes",
       "Immortal Path",
       "Gluttonous Greaves",
-      "Swiftmarch"
+      "Swiftmarch",
+      "CDR boots",
+      "Boots of Speed",
+      "Slightly Magical Footwear",
+      "Magical Boots",
+      "Magical footwear",
+      "CDR Boots",
+      "Magical Footwear"
     ],
     "reject": [
       "Infinity Edge",
@@ -13825,7 +14072,8 @@
       "Alleycat",
       "Rockpool Hunter",
       "Murozond",
-      "Nightmare Par-tea Guest"
+      "Nightmare Par-tea Guest",
+      "Bloodsail Cannoneer"
     ],
     "reject": [
       "Deathwing",
@@ -13849,7 +14097,8 @@
       "Teemo",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Brann"
     ]
   },
   "hsbg-reborn": {
@@ -13857,7 +14106,8 @@
       "Micro Mummy",
       "Bronze Warden",
       "Risen Rider",
-      "Sinrunner Blanchy"
+      "Sinrunner Blanchy",
+      "Mummy"
     ],
     "reject": [
       "Alleycat",
@@ -13892,7 +14142,9 @@
       "Deadly Spore",
       "Mannoroth",
       "Tide Oracle Morgl",
-      "Morgl"
+      "Morgl",
+      "Belcher",
+      "Spore"
     ],
     "reject": [
       "Alleycat",
@@ -13958,7 +14210,10 @@
       "Deep-Sea Angler",
       "Reef Riffer",
       "Glowscale",
-      "Surf n' Surf"
+      "Surf n' Surf",
+      "Shoal Commander",
+      "Eelbound Archer",
+      "Surf and Surf"
     ],
     "reject": [
       "Alleycat",
@@ -13974,7 +14229,9 @@
       "Annoy-o-Module",
       "Replicating Menace",
       "Accord-o-Tron",
-      "Lullabot"
+      "Lullabot",
+      "Menace",
+      "Module"
     ],
     "reject": [
       "Alleycat",
@@ -14007,7 +14264,8 @@
       "Sprightly Scarab",
       "Fearless Foodie",
       "Intrepid Botanist",
-      "Disco Shuffler"
+      "Disco Shuffler",
+      "Scarab"
     ],
     "reject": [
       "Alleycat",
@@ -14041,7 +14299,10 @@
       "Sellemental",
       "Tad",
       "Patient Scout",
-      "Sun-Bacon Relaxer"
+      "Sun-Bacon Relaxer",
+      "Freedealing Gambler",
+      "Gambler",
+      "Relaxer"
     ],
     "reject": [
       "Alleycat",
@@ -14147,7 +14408,9 @@
       "Locket",
       "Luden's Echo",
       "Ludens",
-      "Crownguard"
+      "Crownguard",
+      "Spark",
+      "AA"
     ],
     "reject": [
       "Teemo",
@@ -14181,7 +14444,10 @@
       "Luden's Echo",
       "Ludens",
       "Void Staff",
-      "Hush"
+      "Hush",
+      "AA",
+      "Helm",
+      "Vow"
     ],
     "reject": [
       "Teemo",
@@ -14219,7 +14485,8 @@
       "Iceborn Gauntlet",
       "Iceborn",
       "Shroud of Stillness",
-      "Shroud"
+      "Shroud",
+      "Vow"
     ],
     "reject": [
       "Teemo",
@@ -14252,7 +14519,8 @@
       "Hush",
       "Cursed Blade",
       "Sword Breaker",
-      "Zephyr"
+      "Zephyr",
+      "Spark"
     ],
     "reject": [
       "Teemo",
@@ -14288,7 +14556,8 @@
       "Titanic Hydra",
       "Striker's Flail",
       "Zz'Rot Portal",
-      "Zzrot"
+      "Zzrot",
+      "Flail"
     ],
     "reject": [
       "Teemo",
@@ -14321,7 +14590,9 @@
       "Trap Claw",
       "Iceborn Gauntlet",
       "Iceborn",
-      "Banshee's Claw"
+      "Banshee's Claw",
+      "Thieves Gloves",
+      "Gauntlet"
     ],
     "reject": [
       "Teemo",
@@ -14482,7 +14753,8 @@
       "M1 Garand",
       "Garand",
       "M1 Carbine",
-      "Enfield"
+      "Enfield",
+      "Kalashnikov"
     ],
     "reject": [
       "MP5K",
@@ -14563,7 +14835,8 @@
       "Mosin",
       "Arisaka",
       "WA2000",
-      "WA 2000"
+      "WA 2000",
+      "Drag"
     ],
     "reject": [
       "FAMAS",
@@ -14617,7 +14890,9 @@
       "Tokarev",
       "Walther P38",
       "P38",
-      "ASP"
+      "ASP",
+      "Colt 45",
+      ".357"
     ],
     "reject": [
       "FAMAS",
@@ -14651,7 +14926,8 @@
       "Thompson",
       "Tommy Gun",
       "Chicom CQB",
-      "Chicom"
+      "Chicom",
+      "Skorpion EVO III"
     ],
     "reject": [
       "AN-94",
@@ -14699,7 +14975,13 @@
       "XPR",
       "Dragunov",
       "SVU",
-      "SVU-AS"
+      "SVU-AS",
+      "Barrett M82A1",
+      "Storm PSR",
+      "M82",
+      "Drag",
+      "M82A1",
+      "Metal Storm"
     ],
     "reject": [
       "AN-94",
@@ -14726,7 +15008,10 @@
       "Acidgat",
       "SPAS-12",
       "SPAS",
-      "M1216"
+      "M1216",
+      "870 MCS",
+      "Saiga-12",
+      "Saiga"
     ],
     "reject": [
       "AN-94",
@@ -14758,7 +15043,10 @@
       "Remington New Model Army",
       "Remington",
       "KAP-40",
-      "KAP40"
+      "KAP40",
+      "Beretta 23R",
+      "Colt 45",
+      ".357"
     ],
     "reject": [
       "AN-94",
@@ -14805,7 +15093,12 @@
       "Speed Reloader",
       "Dragon's Breath",
       "Full-Auto Upgrade",
-      "Tishina"
+      "Tishina",
+      "ACOG Sight",
+      "Masterkey shotgun",
+      "Foregrip",
+      "Fore grip",
+      "Masterkey Shotgun"
     ],
     "reject": [
       "FAMAS",
@@ -14860,7 +15153,11 @@
       "Variable Zoom",
       "Iron Sight",
       "Millimeter Scanner",
-      "MMS"
+      "MMS",
+      "Red Dot Sight",
+      "EOTech Sight",
+      "Zoom",
+      "ACOG Sight"
     ],
     "reject": [
       "AN-94",
@@ -15090,7 +15387,12 @@
       "Tricksleeves",
       "Gemini Jester",
       "The Sixth Coyote",
-      "Sixth Coyote"
+      "Sixth Coyote",
+      "YAS",
+      "Frost-EE5",
+      "Gravitons",
+      "Tarantella",
+      "Arachnid"
     ],
     "reject": [
       "Synthoceps",
@@ -15206,7 +15508,9 @@
       "Heart of the Praxic Fire",
       "Claws of Ahamkara",
       "THE STAG",
-      "Stag"
+      "Stag",
+      "Lunas",
+      "Getaways"
     ],
     "reject": [
       "Celestial Nighthawk",
@@ -15237,7 +15541,8 @@
       "Tommy's Matchbook",
       "Abyss Defiant",
       "Choir of One",
-      "Fabian Strategy"
+      "Fabian Strategy",
+      "Tommys"
     ],
     "reject": [
       "Ace of Spades",
@@ -15262,7 +15567,11 @@
       "Revision Zero",
       "New Malpais",
       "Oversoul Edict",
-      "Vigilance Wing"
+      "Vigilance Wing",
+      "Juju",
+      "Revision",
+      "Collective",
+      "No Time"
     ],
     "reject": [
       "Ace of Spades",
@@ -15385,7 +15694,8 @@
       "Invective",
       "Universal Remote",
       "Slayer's Fang",
-      "Lord of Wolves"
+      "Lord of Wolves",
+      "Conditional"
     ],
     "reject": [
       "Ace of Spades",
@@ -15414,7 +15724,11 @@
       "Zen Meteor",
       "Hereafter",
       "D.A.R.C.I.",
-      "DARCI"
+      "DARCI",
+      "Izzy",
+      "NLB",
+      "Whisper of the Wurm",
+      "Zen"
     ],
     "reject": [
       "Ace of Spades",
@@ -15522,7 +15836,8 @@
       "Dragon's Breath",
       "Whirling Ovation",
       "Two-Tailed Fox",
-      "Two Tailed Fox"
+      "Two Tailed Fox",
+      "EoT"
     ],
     "reject": [
       "Ace of Spades",
@@ -15544,7 +15859,10 @@
       "Abbadon",
       "Nemesis Star",
       "Service of Luzaku",
-      "Super Good Advice"
+      "Super Good Advice",
+      "Xeno",
+      "SGA",
+      "Heir"
     ],
     "reject": [
       "Ace of Spades",
@@ -15619,7 +15937,9 @@
       "Retribution",
       "Equinox",
       "Convergence",
-      "Legion's Gulch"
+      "Legion's Gulch",
+      "Exodus",
+      "Cathedral"
     ],
     "reject": [
       "Garen",
@@ -15741,7 +16061,8 @@
       "Auto-turret",
       "ComSat station",
       "ComSat",
-      "Com Sat"
+      "Com Sat",
+      "Gas"
     ],
     "reject": [
       "Pylon",
@@ -15780,7 +16101,9 @@
       "Arbiter tribunal",
       "Stasis ward",
       "Tesseract cannon",
-      "Citadel of Adun"
+      "Citadel of Adun",
+      "Gate",
+      "Gas"
     ],
     "reject": [
       "Barracks",
@@ -15829,7 +16152,10 @@
       "Queen's nest",
       "Nydus canal",
       "Nydus worm",
-      "Infested command center"
+      "Infested command center",
+      "Impaler Den",
+      "Gas",
+      "Impaler den"
     ],
     "reject": [
       "Barracks",
@@ -15871,7 +16197,8 @@
       "Horner",
       "Mira Han",
       "Egon Stetmann",
-      "Stetmann"
+      "Stetmann",
+      "Horner and Han"
     ],
     "reject": [
       "Zergling",
@@ -19528,7 +19855,12 @@
       "Cloud9",
       "Fnatic",
       "Complexity Gaming",
-      "Toronto Defiant"
+      "Toronto Defiant",
+      "Overactive Media",
+      "M80",
+      "SK Telecom",
+      "DK",
+      "OverActive Media"
     ],
     "reject": [
       "McDonald's",
@@ -28978,5 +29310,154 @@
       "SpongeBob",
       "Seinfeld"
     ]
+  },
+  "riot-game": {
+    "accept": [
+      "Riftbound",
+      "Mechs vs Minions",
+      "Tellstones",
+      "Valorant Mobile",
+      "LoL Wild Rift",
+      "Riftbound: League of Legends Trading Card Game",
+      "Mechs vs. Minions",
+      "Tellstones: King's Gambit"
+    ],
+    "reject": []
+  },
+  "hearthstone-class": {
+    "accept": [
+      "Pally",
+      "Lock"
+    ],
+    "reject": [
+      "Monk"
+    ]
+  },
+  "destiny-exotic": {
+    "accept": [
+      "Gally",
+      "Tractor",
+      "Gjally",
+      "Ghorn",
+      "G-Horn",
+      "Izzy",
+      "NTTE",
+      "DMT",
+      "NLB",
+      "SGA",
+      "Xeno",
+      "Heir",
+      "EoT",
+      "Acrius",
+      "Tommys",
+      "1K Voices",
+      "Agers",
+      "Mini Tool"
+    ],
+    "reject": []
+  },
+  "hearthstone-set": {
+    "accept": [
+      "Un'Goro Lost City",
+      "Timeways"
+    ],
+    "reject": []
+  },
+  "t1-player": {
+    "accept": [
+      "Pooh"
+    ],
+    "reject": [
+      "Caps"
+    ]
+  },
+  "lck-team": {
+    "accept": [
+      "OK BRION",
+      "SBENU",
+      "SK Telecom"
+    ],
+    "reject": []
+  },
+  "t1-support": {
+    "accept": [
+      "Pooh",
+      "Hoit",
+      "Rekkles"
+    ],
+    "reject": [
+      "Caps"
+    ]
+  },
+  "tsm-player": {
+    "accept": [
+      "Hauntz"
+    ],
+    "reject": []
+  },
+  "beat-t1-worlds": {
+    "accept": [
+      "DK",
+      "Damwon KIA"
+    ],
+    "reject": []
+  },
+  "worlds-final-loser": {
+    "accept": [
+      "DK",
+      "Star Horn",
+      "SK Telecom",
+      "Damwon KIA"
+    ],
+    "reject": []
+  },
+  "msi-finalist": {
+    "accept": [
+      "DK",
+      "Damwon Kia",
+      "SK Telecom",
+      "Damwon KIA"
+    ],
+    "reject": []
+  },
+  "lol-support": {
+    "accept": [
+      "Sera"
+    ],
+    "reject": []
+  },
+  "lol-mage": {
+    "accept": [
+      "Malz"
+    ],
+    "reject": []
+  },
+  "lol-fighter": {
+    "accept": [
+      "Renek",
+      "Morde"
+    ],
+    "reject": []
+  },
+  "hsbg-beast": {
+    "accept": [
+      "Macaw"
+    ],
+    "reject": []
+  },
+  "hsbg-mech": {
+    "accept": [
+      "Foe Reaper",
+      "Menace",
+      "Electron",
+      "Module",
+      "Deflecto",
+      "Rover",
+      "Shredder",
+      "Egg",
+      "Leaper",
+      "Golem"
+    ],
+    "reject": []
   }
 }

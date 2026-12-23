@@ -1,7 +1,7 @@
 {
  "name": "HSBG_WINDFURY",
- "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 19 Windfury minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
- "retrieved": "2026-12-20",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 20 Windfury minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
+ "retrieved": "2026-12-23",
  "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
@@ -19,13 +19,14 @@
    "The Boommobile",
    "Bonker",
    "Earthsong Shaman",
+   "Seabreaker Goliath",
    "Whirling Lass-o-Matic",
    "Frantic Alarm-o-Bot",
    "Crimson Vindicator",
-   "Neon Agent",
-   "Zilliax: Whirring Module"
+   "Neon Agent"
   ],
   "deep-cut": [
+   "Zilliax: Whirring Module",
    "Worgen Vigilante",
    "Hydralisk",
    "Rusted Reggie",
@@ -40,7 +41,8 @@
   "Sin'dorei": "Sin'dorei Straight Shot",
   "Boommobile": "The Boommobile",
   "Earthsong": "Earthsong Shaman",
-  "Lass-o-Matic": "Whirling Lass-o-Matic",
-  "Rusted": "Rusted Reggie"
+  "Seabreaker": "Seabreaker Goliath",
+  "Goliath": "Seabreaker Goliath",
+  "Lass-o-Matic": "Whirling Lass-o-Matic"
  }
 }
