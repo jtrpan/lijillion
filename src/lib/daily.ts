@@ -91,7 +91,8 @@ export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.ca
 const PACK_STORE = "mattillion:off-packs";
 export function offPacks(): string[] {
   try {
-    return JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");
+    const saved: unknown = JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");
+    return Array.isArray(saved) ? saved : [];
   } catch {
     return [];
   }
@@ -190,7 +191,8 @@ export type Dives = Record<string, DiveRecord>;
 const STORE = "mattillion:dives";
 export function loadDives(): Dives {
   try {
-    return JSON.parse(localStorage.getItem(STORE) ?? "{}");
+    const saved: unknown = JSON.parse(localStorage.getItem(STORE) ?? "{}");
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? (saved as Dives) : {};
   } catch {
     return {};
   }

@@ -96,7 +96,7 @@ function TowerChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
             <text x="298" y={y * 2 + 2.5} fontSize="7.5" fontWeight="700" letterSpacing=".4" fill={LABEL[t]} fillOpacity=".8">
               {SHORT[t] ?? TIERS[t].label.toUpperCase()}
             </text>
-            <text x="298" y={y * 2 + 10.5} fontSize="6.5" fill="rgb(242 246 252 / .4)">
+            <text x="298" y={y * 2 + 10.5} fontSize="6.5" fill="rgb(242 246 252 / .65)">
               {TIERS[t].points} pts
             </text>
           </g>
@@ -121,7 +121,7 @@ function TowerChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
 }
 
 // ── Scoreboard row: tap for every answer, a search that scores anything, and the Play of the Game.
-function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
+function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; failed: boolean }) {
   const [q, setQ] = useState("");
   const [only, setOnly] = useState<Tier | "all">("all");
   const [shown, setShown] = useState(100);
@@ -130,7 +130,7 @@ function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
     [prompt, ready],
   );
   const counts = useMemo(() => Object.fromEntries(ORDER.map((t) => [t, all.filter((a) => a.tier === t).length])), [all]);
-  const verdict = useMemo(() => (key(q).length >= 2 ? judge(prompt, q) : undefined), [prompt, q, ready]);
+  const verdict = useMemo(() => (ready && key(q).length >= 2 ? judge(prompt, q) : undefined), [prompt, q, ready]);
   // A Twitch miss gets the same live check as in the game.
   const [live, setLive] = useState<Outcome | "checking">();
   useEffect(() => {
@@ -144,7 +144,9 @@ function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
   }, [prompt, q, verdict]);
   const v = live && live !== "checking" ? live : verdict;
   const k = key(q);
-  const list = all.filter((a) => (only === "all" || a.tier === only) && (!k || key(a.text).includes(k)));
+  const searching = k !== "";
+  const keys = useMemo(() => (searching ? all.map((a) => key(a.text)) : []), [all, searching]); // once, not per letter: 225k games
+  const list = all.filter((a, i) => (only === "all" || a.tier === only) && (!searching || keys[i].includes(k)));
 
   return (
     <div className="space-y-3 pt-3">
@@ -159,8 +161,9 @@ function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
-        className="w-full rounded-xl bg-black/40 px-4 py-3 font-bold ring-1 ring-white/15 placeholder:text-ink/35 focus:ring-gold/60"
+        className="w-full rounded-xl bg-black/40 px-4 py-3 font-bold ring-1 ring-white/15 placeholder:text-ink/60 focus:ring-gold/60"
       />
+      {!ready && <p className="text-sm text-ink/70">{failed ? "Couldn't load every answer. Check your connection." : "Loading every answer…"}</p>}
       {v && (
         <p role="status" className={`rounded-xl bg-white/5 px-4 py-2.5 text-sm ring-1 ring-white/10 ${TEXT[v.tier]}`}>
           <b>
@@ -171,7 +174,7 @@ function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
           </span>
         </p>
       )}
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Show tier">
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Show tier">
         {(["all", ...ORDER] as const).map((t) => {
           const n = t === "all" ? all.length : counts[t];
           if (!n) return null;
@@ -183,9 +186,9 @@ function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
                 setOnly(t);
                 setShown(100);
               }}
-              className={`rounded-lg px-2.5 py-1 text-xs font-bold ring-1 transition ${only === t ? "bg-white/15 ring-white/40" : "ring-white/10 hover:bg-white/5"} ${t === "all" ? "text-ink" : TEXT[t]}`}
+              className={`relative min-h-9 rounded-lg px-2.5 text-xs after:absolute after:-inset-1 font-bold ring-1 transition ${only === t ? "bg-white/15 ring-white/40" : "ring-white/10 hover:bg-white/5"} ${t === "all" ? "text-ink" : TEXT[t]}`}
             >
-              {t === "all" ? "All" : `${TIERS[t].icon} ${TIERS[t].label}`} <span className="opacity-60 tabular-nums">{n.toLocaleString("en")}</span>
+              {t === "all" ? "All" : `${TIERS[t].icon} ${TIERS[t].label}`} <span className="opacity-80 tabular-nums">{n.toLocaleString("en")}</span>
             </button>
           );
         })}
@@ -205,10 +208,10 @@ function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
             {a.funFact && <p className="mt-1 text-xs text-ink/70">{a.funFact}</p>}
           </li>
         ))}
-        {!list.length && <li className="px-3 py-3 text-sm text-ink/50">No answers like that.</li>}
+        {!list.length && <li className="px-3 py-3 text-sm text-ink/65">No answers like that.</li>}
       </ul>
       {list.length > shown && (
-        <button className="w-full text-center text-xs font-bold text-ink/60 hover:text-ink" onClick={() => setShown(shown + 300)}>
+        <button className="w-full text-center min-h-11 text-xs font-bold text-ink/60 hover:text-ink" onClick={() => setShown(shown + 300)}>
           Showing {shown.toLocaleString("en")} of {list.length.toLocaleString("en")} · show more
         </button>
       )}
@@ -216,12 +219,12 @@ function Explorer({ prompt, ready }: { prompt: Prompt; ready: boolean }) {
   );
 }
 
-function BoxScore({ run, ready }: { run: Run; ready: boolean }) {
+function BoxScore({ run, ready, failed }: { run: Run; ready: boolean; failed: boolean }) {
   const [open, setOpen] = useState<number>();
   return (
     <section aria-labelledby="boxscore">
       <h3 id="boxscore" className="mb-2 flex items-baseline gap-3 text-xs font-bold tracking-[.2em] text-ink/55 uppercase">
-        Scoreboard <span className="font-normal tracking-wider text-ink/35 normal-case">tap a round for every answer</span>
+        Scoreboard <span className="font-normal tracking-wider text-ink/65 normal-case">tap a round for every answer</span>
       </h3>
       <ol className="divide-y divide-white/8 rounded-2xl bg-[#0c1220]/85 ring-1 ring-white/10">
         {run.prompts.map((p, i) => {
@@ -231,18 +234,18 @@ function BoxScore({ run, ready }: { run: Run; ready: boolean }) {
           return (
             <li key={p.id} className="px-4">
               <button className="grid w-full grid-cols-[1.25rem_1fr_auto] items-center gap-3 py-3 text-left" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? undefined : i)}>
-                <span className="text-xs font-bold text-ink/40 tabular-nums">{i + 1}</span>
+                <span className="text-xs font-bold text-ink/65 tabular-nums">{i + 1}</span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[11px] font-bold tracking-wider text-ink/45 uppercase">{p.prompt}</span>
-                  <span className={`block truncate text-lg font-black ${o?.input ? "" : "text-ink/40"}`}>{o?.input || "No answer"}</span>
-                  {o?.matched && key(o.matched) !== key(o.input) && <span className="block truncate text-xs text-ink/50">as {o.matched}</span>}
+                  <span className="block truncate text-[11px] font-bold tracking-wider text-ink/65 uppercase">{p.prompt}</span>
+                  <span className={`block truncate text-lg font-black ${o?.input ? "" : "text-ink/65"}`}>{o?.input || "No answer"}</span>
+                  {o?.matched && key(o.matched) !== key(o.input) && <span className="block truncate text-xs text-ink/65">as {o.matched}</span>}
                 </span>
                 <span className={`flex items-center gap-2 font-arena text-lg ${TEXT[tier]}`}>
                   <span aria-hidden className="font-sans text-base">
                     {TIERS[tier].icon}
                   </span>
                   {o?.points ?? 0}
-                  <span aria-hidden className={`font-sans text-xs text-ink/40 transition ${isOpen ? "rotate-45" : ""}`}>
+                  <span aria-hidden className={`font-sans text-xs text-ink/65 transition ${isOpen ? "rotate-45" : ""}`}>
                     ＋
                   </span>
                 </span>
@@ -254,7 +257,7 @@ function BoxScore({ run, ready }: { run: Run; ready: boolean }) {
                     <span className={`font-bold ${TEXT[tier]}`}>{TIERS[tier].label}</span>
                   </div>
                   {o?.message && <p className="mt-2 text-sm text-ink/75">{o.message}</p>}
-                  <Explorer prompt={p} ready={ready} />
+                  <Explorer prompt={p} ready={ready} failed={failed} />
                 </div>
               )}
             </li>
@@ -271,8 +274,9 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
   const share = shareText(run.label, run.outcomes);
   const [copied, setCopied] = useState(false);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
   // Reopening a finished game skips GameScreen, so the big answer lists may not be loaded yet.
-  useEffect(() => void loadLists(run.prompts).then(() => setReady(true), () => undefined), [run.prompts]);
+  useEffect(() => void loadLists(run.prompts).then(() => setReady(true), () => setFailed(true)), [run.prompts]);
   const daily = run.mode === "daily";
 
   return (
@@ -293,7 +297,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
 
       <div className="grid grid-cols-[1fr_auto] gap-2">
         <button
-          className={BTN_PRIMARY}
+          className={`${BTN_PRIMARY} ${"share" in navigator ? "" : "col-span-2"}`}
           onClick={async () => {
             await copy(share);
             setCopied(true);
@@ -310,9 +314,9 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
           {daily ? "♾️ Keep playing: Practice" : "♾️ Play again"}
         </button>
       </div>
-      <p className="-mt-5 text-center text-xs text-ink/45">The copied result has no answers, so no spoilers.</p>
+      <p className="-mt-5 text-center text-xs text-ink/65">The copied result has no answers, so no spoilers.</p>
 
-      <BoxScore run={run} ready={ready} />
+      <BoxScore run={run} ready={ready} failed={failed} />
 
       <section aria-labelledby="ranks">
         <h3 id="ranks" className="mb-2 text-xs font-bold tracking-[.2em] text-ink/55 uppercase">
@@ -323,7 +327,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
             const me = r === rank;
             const top = i ? RANKS[i - 1].min - 1 : undefined;
             return (
-              <li key={r.title} className={`flex items-baseline gap-3 px-4 py-2.5 ${me ? "bg-gold/10" : "text-ink/50"}`}>
+              <li key={r.title} className={`flex items-baseline gap-3 px-4 py-2.5 ${me ? "bg-gold/10" : "text-ink/65"}`}>
                 <span className="w-16 shrink-0 text-xs tabular-nums">{top === undefined ? `${r.min}+` : `${r.min}–${top}`}</span>
                 <span className={me ? "font-black text-gold" : ""}>{r.title}</span>
                 {me && <span className="ml-auto text-xs font-bold text-gold">◀ YOU</span>}

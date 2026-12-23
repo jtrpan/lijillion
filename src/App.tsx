@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Archive } from "./components/Archive.tsx";
 import { Backdrop } from "./components/Lijiang.tsx";
 import { GameScreen, type Run } from "./components/GameScreen.tsx";
@@ -8,6 +8,7 @@ import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
 import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, saveDive, streak } from "./lib/daily.ts";
 import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
+import { stopSong } from "./lib/music.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
 import { smooth } from "./components/ui.tsx";
 
@@ -18,7 +19,28 @@ export default function App() {
   const [dives, setDives] = useState(loadDives);
   const [sound, setSoundState] = useState(soundOn);
   const [livePoints, setLivePoints] = useState(0);
-  const today = dateKey();
+  // Checked every second: a home-screen app stays open for days, and must offer the new match after midnight.
+  const [today, setToday] = useState(() => dateKey());
+  useEffect(() => {
+    const t = setInterval(() => setToday(dateKey()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  // A phone keyboard on iOS covers the page without resizing it: `data-short` turns on the compact round (`short:` in index.css).
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const fit = () => {
+      const short = vv.height * vv.scale < 520;
+      if (short === document.documentElement.hasAttribute("data-short")) return;
+      document.documentElement.toggleAttribute("data-short", short);
+      // Undo the scroll iOS did to reach the box, if the compact round fits above the keyboard.
+      const box = document.activeElement;
+      if (short && box?.id === "answer" && box.getBoundingClientRect().bottom + window.scrollY <= vv.height) window.scrollTo({ top: 0 });
+    };
+    fit();
+    vv.addEventListener("resize", fit);
+    return () => vv.removeEventListener("resize", fit);
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -38,14 +60,19 @@ export default function App() {
     setLeaving(true);
   };
 
+  const openedOn = useRef(today); // the day this match was opened: starting at 23:59 still counts for that day
   const openDaily = (k: string) => {
+    openedOn.current = today;
     const rec = dives[k];
     // Saved dives replay their own prompts (even if the bank changed since); unplayed days get the dive for that date, minus recent repeats.
     const prompts = rec ? rec.ids.flatMap((id) => promptById(id) ?? []) : freshDive(k, dives);
     const outcomes = rec ? rec.outcomes.filter((o) => promptById(o.id)) : [];
     const run: Run = { mode: "daily", key: k, label: diveLabel(k), prompts, outcomes };
     setLivePoints(total(outcomes));
-    go(isComplete(rec) ? { name: "recap", run } : { name: "play", run });
+    // A half-played match can be finished already if its last prompts have since left the bank.
+    const over = isComplete(rec) || (outcomes.length > 0 && outcomes.length >= prompts.length);
+    if (over && !isComplete(rec)) setDives(saveDive(k, { ...rec!, ids: prompts.map((p) => p.id), outcomes }));
+    go(over ? { name: "recap", run } : { name: "play", run });
   };
 
   const playUnlimited = () => {
@@ -56,7 +83,7 @@ export default function App() {
   const progress = (run: Run) => (outcomes: Outcome[]) => {
     setLivePoints(total(outcomes));
     if (run.mode === "daily")
-      setDives(saveDive(run.key, { ids: run.prompts.map((p) => p.id), outcomes, playedOn: loadDives()[run.key]?.playedOn ?? today }));
+      setDives(saveDive(run.key, { ids: run.prompts.map((p) => p.id), outcomes, playedOn: loadDives()[run.key]?.playedOn ?? openedOn.current }));
   };
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
@@ -67,18 +94,19 @@ export default function App() {
     <div className="relative isolate min-h-dvh">
       <Backdrop heat={heat / MAX_POINTS} />
       <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3 short:py-1.5">
-        <button onClick={logo} className={`font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this match" : "Lijillion home"}>
+        <button onClick={logo} className={`min-h-11 font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this match" : "Lijillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJILLION"}
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
         <button
           onClick={() => {
             setSound(!sound);
+            if (sound) stopSong();
             setSoundState(!sound);
           }}
           aria-pressed={sound}
           aria-label={sound ? "Sound on. Tap to mute" : "Sound off. Tap to turn on"}
-          className="grid size-10 place-items-center rounded-full bg-white/10 text-lg ring-1 ring-white/15 hover:bg-white/20"
+          className="grid size-11 place-items-center rounded-full bg-white/10 text-lg ring-1 ring-white/15 hover:bg-white/20"
         >
           {sound ? "🔊" : "🔇"}
         </button>
