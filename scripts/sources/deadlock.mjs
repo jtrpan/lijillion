@@ -131,7 +131,7 @@ export default {
     "Air Drop", "Willpower", "Flying Slash", "Shadow Transformation", "Ground Strike", "Grapple", "The Cube", "Puddle Punch", "Goo Ball", "Barrage", "Flying Cloak", "Dust Devil", "Traveler", "Slither",
     "Spectral Assistant", "Sanguine Retreat", "Stalker's Mark", "Bloodscent", "Eternal Night", "Ira Domini", "Jumpstart", "Doorway", "Blasted", "Rising Ram", "Disengaging Sigil", "Riposte",
     "Flawless Advance", "Chimera Mk1", "Jettison Fuel", "Close The Deal", "Tag Along", "Lil Helpers", "Lycan Curse", "Mauling Leap", "Crushing Leap", "Rule, Ratannia!", "Kingside Knight", "Flow State",
-    "Still Life", "Wretched Vapors", "Granny Long Legs"], "the ones whose text (or upgrades) moves you: dash, leap, fly, teleport, slide or a move speed bonus"),
+    "Still Life", "Wretched Vapors", "Granny Long Legs", "Bullet Dance"], "the ones whose text (or upgrades) moves you: dash, leap, fly, teleport, slide or a move speed bonus"),
 
   DEADLOCK_800_ITEMS: tier(1),
   DEADLOCK_1600_ITEMS: tier(2),

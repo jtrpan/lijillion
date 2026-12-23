@@ -595,7 +595,9 @@
       "hardened pro",
       "Lightwieght",
       "Scavanger",
-      "Slight of Hand"
+      "Slight of Hand",
+      "Flack Jacket",
+      "Harden"
     ],
     "reject": [
       "Stopping Power",
@@ -978,7 +980,13 @@
       "Last wish raid",
       "Garden",
       "Last Wish Raid",
-      "Desert"
+      "Desert",
+      "Crown",
+      "Wrath",
+      "Eater",
+      "Spire",
+      "Root",
+      "Epic Desert Perpetual"
     ],
     "reject": [
       "Shattered Throne",
@@ -8845,7 +8853,13 @@
       "siebren de kuiper",
       "vivian chase",
       "fika lindholm",
-      "fika"
+      "fika",
+      "Lena",
+      "Hana",
+      "Angela",
+      "Satya",
+      "Reyes",
+      "Morrison"
     ],
     "reject": [
       "Hanzo",
@@ -13462,7 +13476,13 @@
       "Alistar",
       "Ornn",
       "Aatrox",
-      "Soraka"
+      "Soraka",
+      "Evelynn",
+      "Ivern",
+      "Bard",
+      "Lissandra",
+      "Nunu",
+      "Willump"
     ],
     "reject": [
       "Garen",
@@ -15049,7 +15069,11 @@
       "Arisaka",
       "WA2000",
       "WA 2000",
-      "Drag"
+      "Drag",
+      "SVD",
+      "L115 Isolator",
+      "D115 Disassembler",
+      "Walther WA2000"
     ],
     "reject": [
       "FAMAS",
@@ -16078,7 +16102,10 @@
       "Whirling Ovation",
       "Two-Tailed Fox",
       "Two Tailed Fox",
-      "EoT"
+      "EoT",
+      "Gallahorn",
+      "Eyes of Tommorow",
+      "Two tail fox"
     ],
     "reject": [
       "Ace of Spades",
@@ -19656,7 +19683,9 @@
       "Asgard",
       "Murderworld",
       "Sakaar",
-      "Xandar"
+      "Xandar",
+      "Lamentis",
+      "Sanctum"
     ],
     "reject": [
       "Gotham",
@@ -20697,7 +20726,8 @@
       "Circuit",
       "66",
       "WP Gibraltar",
-      "Monastery"
+      "Monastery",
+      "Rt 66"
     ],
     "reject": [
       "lijiang tower",
@@ -21052,7 +21082,10 @@
       "Abrams charge",
       "Abrams ult",
       "Seismic",
-      "Doorman hotel"
+      "Doorman hotel",
+      "Haze sleep",
+      "Warden root",
+      "Wraith lift"
     ],
     "reject": [
       "frost grenade",
@@ -21084,7 +21117,11 @@
       "Lash grapple",
       "Fly",
       "Vindicta fly",
-      "Mo krill burrow"
+      "Mo krill burrow",
+      "Bullet Dance",
+      "Haze ult",
+      "Slice n dice",
+      "Wraith teleport"
     ],
     "reject": [
       "hook",
@@ -22414,7 +22451,9 @@
       "hibana",
       "capitao",
       "iq",
-      "mav"
+      "mav",
+      "Doki",
+      "Fisher"
     ],
     "reject": [
       "montagne",
@@ -23046,7 +23085,10 @@
       "undying",
       "taken spring",
       "TWQ",
-      "TFS"
+      "TFS",
+      "RoI",
+      "CoO",
+      "30th"
     ],
     "reject": [
       "vault of glass",
@@ -24448,7 +24490,8 @@
       "WG",
       "Conse",
       "Hexx",
-      "Prep"
+      "Prep",
+      "Hounds"
     ],
     "reject": [
       "leeroy jenkins",
@@ -24581,7 +24624,8 @@
       "Swift",
       "Shooting Range",
       "Replicate",
-      "Unranked"
+      "Unranked",
+      "2v2 skirmish"
     ],
     "reject": [
       "battle royale",
@@ -24710,7 +24754,9 @@
       "numlocked",
       "Aspire",
       "Chorong",
-      "Yakpung"
+      "Yakpung",
+      "Beasthalo",
+      "Sure4"
     ],
     "reject": [
       "xQc",
@@ -24718,7 +24764,8 @@
       "Fearless",
       "Profit",
       "Geguri",
-      "Sugarfree"
+      "Sugarfree",
+      "Jjonak"
     ]
   },
   "owl-champion-player": {
@@ -29544,7 +29591,10 @@
   "offlinetv-member": {
     "accept": [
       "Chris",
-      "Sean"
+      "Sean",
+      "Michael",
+      "Jade",
+      "Sydney Parker"
     ],
     "reject": [
       "Sykkuno",
@@ -29751,7 +29801,13 @@
       "gumball",
       "sonic",
       "digimon",
-      "fooly cooly"
+      "fooly cooly",
+      "JoJo",
+      "KND",
+      "Aqua Teen",
+      "Re:Zero",
+      "MLP",
+      "Mob Psycho"
     ],
     "reject": [
       "Breaking Bad",
@@ -30943,5 +30999,36 @@
       "weaver"
     ],
     "reject": []
+  },
+  "smash-pokeball": {
+    "accept": [
+      "Snorlax",
+      "Latias",
+      "Pyukumuku",
+      "Alolan Vulpix"
+    ],
+    "reject": [
+      "Pikachu",
+      "Charizard",
+      "Celebi",
+      "Jirachi"
+    ]
+  },
+  "worlds-multi-champ": {
+    "accept": [
+      "Faker",
+      "Guma",
+      "Duke",
+      "Bae Seong-woong",
+      "Moon Hyeon-joon",
+      "Viper"
+    ],
+    "reject": [
+      "Doran",
+      "Canyon",
+      "Rookie",
+      "Easyhoon",
+      "kkOma"
+    ]
   }
 }
