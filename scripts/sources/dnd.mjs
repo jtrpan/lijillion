@@ -2,7 +2,7 @@
 // gods, adventures, class features, combat actions, familiars. 5e names, 2014 rules (dnd5e.wikidot.com, SRD 5.1) and 2024
 // rules (dnd2024.wikidot.com, SRD 5.2), test material and Critical Role included; the Forgotten Realms Wiki adds older editions.
 // Everything is Team Wipe here (deep-cut); the heads are hand-tiered in prompts.ts.
-import { category, flat, get, isCommonWord, key, noParen, wikiRedirects, wikitext, WP } from "../lib.mjs";
+import { api, category, flat, get, isCommonWord, key, noParen, wikiRedirects, wikitext, WP } from "../lib.mjs";
 import { FR, unique } from "./inside.mjs";
 
 const D14 = "https://dnd5e.wikidot.com", D24 = "https://dnd2024.wikidot.com", V2 = "https://api.open5e.com/v2";
@@ -127,7 +127,7 @@ export default {
   async DND_BACKGROUNDS() {
     const a = links(await home(D14), /^background$/).map((l) => noParen(l.name)), b = links(await page(D24, "background:all"), /^background$/).map((l) => noParen(l.name));
     if (a.length < 70 || b.length < 50) throw new Error("backgrounds: layout changed");
-    return out(`${srcs}: every background + open5e.com (SRD)`, [...a, ...b, ...(await v2("backgrounds")).map((x) => x.name)].filter((n) => !/^(Optional Features|Wildemount|Sword Coast|All .*)$/.test(n)));
+    return out(`${srcs}: every background + open5e.com (SRD)`, [...a, ...b, ...(await v2("backgrounds")).map((x) => x.name), ...WILDEMOUNT].filter((n) => !/^(Optional Features|Wildemount|Sword Coast|All .*)$/.test(n)));
   },
 
   async DND_WEAPONS() {
@@ -136,9 +136,9 @@ export default {
       for (const r of rows(await page(h, p))) if (r.length > 2 && !/^(Name|Type|Weapon|.*\bItem|Cost|.*Weapons?|Ammunition|Quick|Pack|\(d.*)$/.test(r[0]) && !/\(\d+\)|^\W*$/.test(r[0])) names.push(r[0]);
     for (const [n] of rows(await page(D14, "siege-equipment"))) if (n && !/Equipment/.test(n)) names.push(n.replace(/-/g, " "));
     const magic = (await itemRows()).filter((r) => /weapon|staff/i.test(r.type)).map((r) => r.name);
-    const [f, fp] = await fr(["Weapons", "Simple weapons", "Martial weapons", "Exotic weapons"], /^(Arc welder|Archaic device|Adobe)$/);
+    const [f, fp] = await fr(["Weapons", "Simple weapons", "Martial weapons", "Exotic weapons", "Slashing weapons", "Piercing weapons", "Bludgeoning weapons"], /^(Arc welder|Archaic device|Adobe)$/);
     const fix = (n) => noParen(n.replace(/\s*\*.*$/, "")).replace(/^(.+), (\w+)$/, (_, a, b) => `${b[0].toUpperCase()}${b.slice(1)} ${a.toLowerCase()}`);
-    return wordsExact(out(`${srcs}: weapon, firearm, explosive and siege tables + magic weapons + forgottenrealms.fandom.com: Category:Weapons (+ redirects) + open5e.com (SRD)`,
+    return wordsExact(out(`${srcs}: weapon, firearm, explosive and siege tables + magic weapons + forgottenrealms.fandom.com: Category:Weapons and its proficiency and damage-type categories (+ redirects) + open5e.com (SRD)`,
       [...names.map(fix), ...(await v2("weapons")).map((w) => fix(w.name)), ...magic, ...f], fp.filter(([, n]) => n !== "Gloomwrought weapons")));
   },
 
@@ -161,7 +161,7 @@ export default {
     const [f, fp] = await fr(["Magic items"], /^(A Guide to Magic by Elminster)$/);
     const srd = (await get("https://api.open5e.com/v1/magicitems/?document__slug=wotc-srd&limit=500")).results.map((x) => x.name);
     const l = [...(await itemRows()).map((r) => r.name), ...srd.map((n) => n.replace(/, \+1, \+2, or \+3$| \(.*\)$/, "")), ...f];
-    return wordsExact(out(`${srcs}: every magic item table + open5e.com (SRD) + forgottenrealms.fandom.com: Category:Magic items (+ redirects)`, l, fp));
+    return wordsExact(out(`${srcs}: every magic item table + open5e.com (SRD) + forgottenrealms.fandom.com: Category:Magic items (+ redirects)`, l, [...l.flatMap(turned), ...fp]));
   },
 
   async DND_LANGUAGES() {
@@ -200,6 +200,10 @@ export default {
     const cr = (await Promise.all(["Prime Deities", "Betrayer Gods"].map((c) => category(c, "https://criticalrole.fandom.com")))).flat().map((p) => p.name).filter((n) => !/Deities$|Gods$|predecessor|Athenaeum/.test(n));
     const eb = await fan("eberron", "Deities", /^(Dark Six|Sovereign Host|Draconic Prophecy|Path of .*|Cults of .*|The Duality|The Overthrown|Spirits of the Past|Three Faces of War)$/);
     names.push(...old, ...cr, ...eb, "Luxon");
+    // Theros (Mythic Odysseys of Theros) is an official 5e world too.
+    const theros = (await category("Theros gods", "https://mtg.fandom.com")).map((p) => p.name).filter((n) => !/^Theros/.test(n));
+    if (theros.length < 15) throw new Error(`Theros: ${theros.length}`);
+    names.push(...theros);
     if (names.length < 250) throw new Error(`gods: ${names.length}`);
     const [f, fp] = await fr(["Deities", "Greater deities"], /^(Deity|Proxy|Aspect|Avatar|Exarch|Portfolio|Demigod|Overgod|Null|Celestial Empire|Place spirit|Luminous being|God of the warren|Sq?uelaiche|.*(deity|pantheon|gods?|gods of .*))$/i);
     const good = [...f, ...names].map((n) => n.replace(/^(\S[^:,]+)[:,] .*$/, "$1")).filter((n) => !/\[\[|others$|^(Old Faith|The Beast)$/.test(n));
@@ -208,7 +212,7 @@ export default {
     for (const n of unique(good)) if (/ /.test(n.replace(/^The /, "")) && count.get(first(n)) === 1 && first(n).length > 3 && !/^(Great|Mother|Celestial|Earth|Water|Place|Queen|Red|Sea|World|Saint)$/.test(first(n))) fp.push([first(n), n]);
     const last = (n) => n.split(" ").at(-1);
     for (const n of unique(good)) if (/^\S+ \S+$/.test(n) && good.filter((x) => last(x) === last(n)).length < 3 && !isCommonWord(last(n))) fp.push([last(n), n]);
-    return wordsExact(out("Wikipedia: List of Dungeons & Dragons deities, List of Greyhawk deities + open5e.com: SRD fantasy-historical pantheons + criticalrole.fandom.com: Prime Deities, Betrayer Gods + eberron.fandom.com: Category:Deities + forgottenrealms.fandom.com: Category:Deities (+ redirects)", good, [...pairs, ...fp]));
+    return wordsExact(out("Wikipedia: List of Dungeons & Dragons deities, List of Greyhawk deities + open5e.com: SRD fantasy-historical pantheons + criticalrole.fandom.com: Prime Deities, Betrayer Gods + eberron.fandom.com: Category:Deities + mtg.fandom.com: Category:Theros gods + forgottenrealms.fandom.com: Category:Deities (+ redirects)", good, [...pairs, ...fp]));
   },
 
   async DND_ADVENTURES() {
@@ -218,21 +222,26 @@ export default {
     for (const m of `${w}\n${old}`.matchAll(/^\|[^\n]*?\|\|\s*('{2,3}[^\n]*)$/gm)) names.push(un(m[1].split("||")[0]));
     if (names.length < 250) throw new Error(`adventures: ${names.length}`);
     const cat = await category("Dungeons & Dragons modules", WP);
+    // The adventures inside each anthology: "* ''Salted Legacy'' (level 1) by ..." on the book's own page.
+    const inside = [];
+    for (const book of ANTHOLOGIES) for (const m of (await wikitext(book, WP)).matchAll(/^\*\s*(''.+)$/gm)) { const n = un(m[1].match(/^''.*?''(?!')/)?.[0] ?? "").replace(/''/g, "").trim(); if (n && n !== book) inside.push(n); }
+    if (inside.length < 70) throw new Error(`anthologies: ${inside.length}`);
     const eds = ["1st", "2nd", "3rd", "3.x", "4th", "5th"].map((e) => `${e} edition adventures`), f = [];
     for (const c of eds) f.push(...(await category(c, FR)));
     const inBook = (t) => noParen(t.split("/").at(-1)); // "Candlekeep Mysteries/Book of the Raven"
     const re = Object.entries(await wikiRedirects([...new Set(f.map((p) => p.title))], FR, /\//)).map(([a, n]) => [a, inBook(n)]);
     const codes = [...old.matchAll(/^\|\s*([A-Z]{1,4}\d+(?:[–-]\d+)?)\s*\n\|[^\n]*?\|\|\s*('{2,3}[^\n|]*(?:\|[^\n|]+\]\])?[^\n|]*)/gm)].map((m) => [m[1], un(m[2])]);
     const drop = /Record Sheets|Screen$|Creature Catalogue|^(Adventure|Adventurers League|The Sundering|Map Pack|Explorer's Guide to Wildemount|Dungeon Crawl Classics|The Official RPGA Tournament Handbook|Classics Vol.*|Adventurer's Guild modules)$|module series|Character Sheets|^List of/i;
-    return wordsExact(out("Wikipedia: List of Dungeons & Dragons adventures, List of Dungeons & Dragons modules, Category:Dungeons & Dragons modules + forgottenrealms.fandom.com: Category:1st to 5th edition adventures (+ redirects)",
-      [...names, ...cat.map((p) => p.name), ...f.map((p) => inBook(p.title))].map((n) => n.replace(/ \((?:module|adventure|sourcebook)\)$/, "").replace(/^(The )?Sundering Adventure [IV]+: /, "").replace(/^Dreams of the Red Wizards: /, "").replace(/^(.+) – (?=[A-Z])/, "$1: ")).filter((n) => n.length > 2 && n.length < 70 && !drop.test(n)), [...codes, ...re]));
+    return wordsExact(out("Wikipedia: List of Dungeons & Dragons adventures, List of Dungeons & Dragons modules, Category:Dungeons & Dragons modules, the pages of the 5e anthologies (each adventure inside) + forgottenrealms.fandom.com: Category:1st to 5th edition adventures (+ redirects)",
+      [...names, ...inside, ...cat.map((p) => p.name), ...f.map((p) => inBook(p.title))].map((n) => n.replace(/ \((?:module|adventure|sourcebook)\)$/, "").replace(/^(The )?Sundering Adventure [IV]+: /, "").replace(/^Dreams of the Red Wizards: /, "").replace(/^(.+) – (?=[A-Z])/, "$1: ")).filter((n) => n.length > 2 && n.length < 70 && !drop.test(n)), [...codes, ...re]));
   },
 
   async DND_CLASS_FEATURES() {
     const seen = new Set(), names = [];
     const take = (hs) => { for (const h of hs) { const n = noParen(h.replace(/^\(Variant Feature\) /, "").replace(/^Level \d+:?\s*/i, "").replace(/^Channel Divinity: /, "").replace(/\s*\((Optional|UA.*|\d.*)\)\s*$/i, "")); if (n && n.length < 45 && !adjunct.test(n) && !/[.?]$/.test(n)) names.push(n); } };
     // "Twinned Spell.", "Archery (PHB).": options in bold inside a feature.
-    const bold = (html) => take([...html.matchAll(/<strong>([^<]{3,40})<\/strong>/g)].map((m) => text(m[1])).filter((n) => /\.$/.test(n)).map((n) => noParen(n.replace(/\.$/, ""))));
+    // Not a paladin oath's tenets ("Honesty."), the warlock patrons under Pact of the Tome or the notes on a wizard's book.
+    const bold = (html) => take([...html.replace(/<h[2-6][^>]*><span>(?:Tenets of|Your Spellbook)[\s\S]*?(?=<h[1-6])/g, "").matchAll(/<strong>(?:<em>)?([^<]{3,40})(?:<\/em>)?<\/strong>/g)].map((m) => text(m[1])).filter((n) => /\.$/.test(n) && !/^(The |(Copying|Replacing) )|^Darkvision/.test(n)).map((n) => noParen(n.replace(/\.$/, ""))));
     const base14 = ["artificer", "barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "blood-hunter"];
     for (const c of base14) { const t = await page(D14, c); take(headings(t, "2-6")); bold(t); }
     for (const c of base14.slice(0, 13)) take(headings(await page(D24, `${c}:main`), "2-6"));
@@ -250,13 +259,28 @@ export default {
     for (const m of w.slice(at, end).replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, "").matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) { const n = noParen(m[1]).replace(/^sphinxes/, "sphinx").replace(/^House cat$/i, "Cat"); if (/pact of/i.test(n)) continue; names.push(n); if (m[2]) pairs.push([m[2], n]); }
     const cr0 = (await v2("creatures")).filter((c) => c.type.key === "beast" && Number(c.challenge_rating ?? c.challenge_rating_decimal) === 0).map((c) => c.name);
     if (cr0.length < 20) throw new Error(`cr0: ${cr0.length}`);
-    return out("forgottenrealms.fandom.com: Find familiar (the forms it lists, all books) + open5e.com: every Beast of challenge rating 0 in the 2014 and 2024 rules", [...names.map((n) => n[0].toUpperCase() + n.slice(1)), ...cr0], pairs);
+    // The free rules leave out the CR 0 Beasts of the adventure books (Icewind Dale's fox and hare): the wiki's stat boxes have them.
+    const beasts = (await Promise.all(["Beasts", "Animals"].map((c) => category(c, FR)))).flat().map((p) => p.title), more = [];
+    for (let i = 0; i < beasts.length; i += 50) {
+      const d = await api(FR, { action: "query", prop: "revisions", rvprop: "content", rvslots: "main", titles: beasts.slice(i, i + 50).join("|") });
+      for (const p of d.query.pages) { const t = p.revisions?.[0]?.slots?.main?.content ?? ""; if (/\|\s*challenge5e\s*=\s*0\s*(\n|<|\|)/.test(t) && /\|\s*type5e\s*=\s*(\[\[)?Beast/i.test(t)) more.push(noParen(p.title)); }
+    }
+    if (more.length < 30) throw new Error(`FR beasts of CR 0: ${more.length}`);
+    pairs.push(["Rabbit", "Hare"], ["Bunny", "Hare"], ["Seagull", "Sea gull"]);
+    return out("forgottenrealms.fandom.com: Find familiar (the forms it lists, all books) and every Beast page with 5e challenge rating 0 + open5e.com: every Beast of challenge rating 0 in the 2014 and 2024 rules", [...names.map((n) => n[0].toUpperCase() + n.slice(1)), ...cr0, ...more.filter((n) => n !== "House cat")], pairs);
   },
 };
 
 const BOOKISH = /Histor|Origins|Hungers|Hags?$|Memories|Quirk|Adjustments|Revised|Rising|Tinker's|Guide|Handbook|Mordenkainen|Volo|Plane Shift|Unearthed|Eberron:|Spelljammer|Ravnica|Theros|Tasha|Features?$|Ravenloft|community wiki|Navigation|Create a Page|Traits|Names?$|Variants?$|Campaign|Companion|Acquisitions|Fizban|Dragonlance|Exploring|Multiverse|Tortle Package|One Grung|Table of|Witchlight|Strixhaven|Bonus|Option|^Source|^Custom|Extra Life|Player|Adventure|Subrace|^Draconic Ancestry|Monsters|:|\d/i;
 
+/** Explorer's Guide to Wildemount, "Adapting Backgrounds" (criticalrole.fandom.com has the table of contents). */
+const WILDEMOUNT = ["Luxonborn", "Myriad Operative", "Revelry Pirate", "Cobalt Scholar", "Augen Trust Spy"];
+
+const ANTHOLOGIES = ["Tales from the Yawning Portal", "Ghosts of Saltmarsh", "Candlekeep Mysteries", "Journeys through the Radiant Citadel", "Keys from the Golden Vault", "Quests from the Infinite Staircase", "Dragon Delves"];
+
 let items;
+/** "Potion of Invisibility" is an "Invisibility Potion" to everybody. */
+const turned = (n) => { const m = n.match(/^(\w+) of (?:the )?(.+)$/); return m ? [[`${m[2]} ${m[1]}`, n]] : []; };
 /** Every row of both magic item tables: { name, type }. */
 async function itemRows() {
   if (items) return items;

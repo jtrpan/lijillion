@@ -25,7 +25,9 @@
       "Tornado",
       "Ketchup and Lemonade",
       "Armagedon",
-      "Supernove"
+      "Supernove",
+      "Salty",
+      "Licorish"
     ],
     "reject": [
       "Psycho",
@@ -81,7 +83,26 @@
       "latent space",
       "Backpropogation",
       "Hallucinaton",
-      "Prompt"
+      "Prompt",
+      "K-means",
+      "NN",
+      "SGD",
+      "Overfit",
+      "Bias",
+      "Batch size",
+      "Agentic",
+      "Classifier",
+      "Regression",
+      "Linear regression",
+      "Logistic regression",
+      "Clustering",
+      "KNN",
+      "VAE",
+      "Synthetic data",
+      "Ground truth",
+      "Precision",
+      "Recall",
+      "Black box"
     ],
     "reject": [
       "Blockchain",
@@ -183,7 +204,15 @@
       "EPG-1",
       "Devo",
       "Peacekeper",
-      "Alternater"
+      "Alternater",
+      "301",
+      "99",
+      "Bocek bow",
+      "P20",
+      "Alt",
+      "Charge",
+      "Nemesis AR",
+      "M600"
     ],
     "reject": [
       "Sheila",
@@ -619,7 +648,29 @@
       "Peacekeepr",
       "Death Machine",
       "Ray Gun Mark II",
-      "Blundergat"
+      "Blundergat",
+      "Remington New Model Army",
+      "M16",
+      "Wind Staff",
+      "MG08",
+      "Skorp",
+      "MTAR-X",
+      "B23",
+      "Exec",
+      "Mark 2",
+      "1911",
+      "Barrett",
+      "Barret",
+      "Thrustodyne",
+      "Vitriolic Withering",
+      "Acidgat",
+      "Staff of Fire",
+      "Ice staff",
+      "Fire staff",
+      "Lightning staff",
+      "Boomhilda",
+      "C96",
+      "Mauser"
     ],
     "reject": [
       "Kuda",
@@ -1120,7 +1171,13 @@
       "Gunslinger",
       "Drakewarden",
       "Warlord",
-      "Demon Hunter"
+      "Demon Hunter",
+      "Barb",
+      "Pally",
+      "Wiz",
+      "Sorc",
+      "Lock",
+      "Rouge"
     ],
     "reject": [
       "Fire",
@@ -2465,7 +2522,13 @@
       "Turkey",
       "Pies",
       "Fish",
-      "Spagetti"
+      "Spagetti",
+      "Coffee",
+      "Cakes",
+      "Pie",
+      "Spag",
+      "Pasta",
+      "Cake"
     ],
     "reject": [
       "Onion Rings",
@@ -3266,7 +3329,19 @@
       "Suspension",
       "Not Dead Yet",
       "Showstoper",
-      "Resurection"
+      "Resurection",
+      "Astral Form",
+      "Knives",
+      "Jett knives",
+      "Sage res",
+      "Rocket",
+      "Raze rocket",
+      "Pit",
+      "Brim laser",
+      "Laser",
+      "Orbital",
+      "Null command",
+      "Astra wall"
     ],
     "reject": [
       "Jett",
@@ -3546,7 +3621,10 @@
       "Green Lantern",
       "Nightwing",
       "Robin",
-      "Matter-Eater Lad"
+      "Matter-Eater Lad",
+      "Supes",
+      "Lex",
+      "Freeze"
     ],
     "reject": [
       "Spider-Man",
@@ -3924,12 +4002,17 @@
       "Loki",
       "Freya",
       "Bragi",
-      "Heimdall"
+      "Heimdall",
+      "Oden",
+      "Hod"
     ],
     "reject": [
       "Zeus",
       "Hercules",
-      "Ra"
+      "Ra",
+      "Ymir",
+      "Fenrir",
+      "Jormungandr"
     ]
   },
   "web-browser": {
@@ -3957,7 +4040,41 @@
       "Snapchat",
       "Discord",
       "Vine",
-      "Reddit"
+      "Reddit",
+      "DeviantArt",
+      "FB",
+      "IG",
+      "Musical.ly",
+      "Reditt",
+      "FB Messenger",
+      "Hinge",
+      "Periscope",
+      "Omegle",
+      "Chatroulette",
+      "QQ",
+      "Kakao",
+      "Zoom",
+      "Teams",
+      "Patreon",
+      "OnlyFans",
+      "Rumble",
+      "Kick",
+      "Substack",
+      "Path",
+      "Formspring",
+      "AIM",
+      "MSN",
+      "Digg",
+      "Stumbleupon",
+      "4chan",
+      "Imgur",
+      "Vimeo",
+      "Wattpad",
+      "Gas",
+      "Secret",
+      "Sarahah",
+      "Teamspeak",
+      "Ventrilo"
     ],
     "reject": [
       "Google",
@@ -4100,7 +4217,34 @@
       "Mick Schumacher",
       "Alex Albon",
       "Ollie Bearman",
-      "Kimi Antonelli"
+      "Kimi Antonelli",
+      "Lewis",
+      "Danny Ric",
+      "Yuki",
+      "Seb",
+      "Kmag",
+      "K-Mag",
+      "Carlos",
+      "Oscar",
+      "George",
+      "Franco",
+      "Ollie",
+      "Mick",
+      "Goatifi",
+      "Lance",
+      "Pierre",
+      "Fernando",
+      "Nando",
+      "Isack",
+      "Liam",
+      "Gabi",
+      "Gabriel",
+      "Charles",
+      "Nyck",
+      "Logan",
+      "HAM",
+      "VER",
+      "LEC"
     ],
     "reject": [
       "Michael Schumacher",
@@ -5195,7 +5339,30 @@
   "nfl-team": {
     "accept": [
       "Niners",
-      "Oakland Raiders"
+      "Oakland Raiders",
+      "Hawks",
+      "Skins",
+      "Pack",
+      "Dallas",
+      "KC",
+      "Philly",
+      "Birds",
+      "G-Men",
+      "Fins",
+      "Phins",
+      "Cards",
+      "Vikes",
+      "Commies",
+      "Washington",
+      "LAC",
+      "LA Rams",
+      "Bolts",
+      "Cincy",
+      "Buffalo",
+      "Cleveland",
+      "Detroit",
+      "Tampa",
+      "Tampa Bay"
     ],
     "reject": []
   },
@@ -5514,7 +5681,28 @@
       "Thunderbird",
       "Sam Fisher",
       "Seamus Cowden",
-      "Eliza Cohen"
+      "Eliza Cohen",
+      "Cap",
+      "BB",
+      "Dok",
+      "Doki",
+      "Thunder",
+      "Tbird",
+      "Therm",
+      "Thatch",
+      "Fuse",
+      "Kap",
+      "Monte",
+      "Mav",
+      "Grid",
+      "Wam",
+      "Mel",
+      "Flo",
+      "Tuba",
+      "Skop",
+      "Snake",
+      "Hib",
+      "Zofa"
     ],
     "reject": [
       "Ghost",
@@ -5737,7 +5925,12 @@
       "giannis",
       "kareem",
       "mcadoo",
-      "dr j"
+      "dr j",
+      "Malone",
+      "Moses",
+      "Oscar",
+      "Russell",
+      "Reed"
     ],
     "reject": [
       "Kawhi Leonard",
@@ -6069,7 +6262,28 @@
       "seoul infernal",
       "chengdu hunters",
       "atlanta reign",
-      "washington justice"
+      "washington justice",
+      "Glads",
+      "Dallas",
+      "London",
+      "New York",
+      "Seoul",
+      "Shanghai",
+      "Florida",
+      "LAV",
+      "LAG",
+      "LA Glads",
+      "Boston",
+      "Houston",
+      "Philly",
+      "Philly Fusion",
+      "Toronto",
+      "Vancouver",
+      "Paris",
+      "Eternal",
+      "Atlanta",
+      "Washington",
+      "Vegas"
     ],
     "reject": [
       "Toronto Ultra",
@@ -6211,7 +6425,13 @@
       "hadjar",
       "gasly",
       "magnussen",
-      "k-mag"
+      "k-mag",
+      "Charles",
+      "Seb",
+      "George",
+      "Oscar",
+      "Kimi",
+      "Carlos"
     ],
     "reject": [
       "Daniel Ricciardo",
@@ -6574,7 +6794,13 @@
       "sakhir",
       "barcelona",
       "eifel",
-      "eifel grand prix"
+      "eifel grand prix",
+      "LV",
+      "Interlagos",
+      "Red Bull Ring",
+      "Marina Bay",
+      "USA GP",
+      "US"
     ],
     "reject": [
       "Malaysian Grand Prix",
@@ -6816,7 +7042,8 @@
       "brazil",
       "new zealand",
       "argentina",
-      "poland"
+      "poland",
+      "NZ"
     ],
     "reject": [
       "Austria",
@@ -8057,7 +8284,9 @@
       "First Curse",
       "Graviton Spike",
       "Turncoat",
-      "Sturm"
+      "Sturm",
+      "AoS",
+      "Mal"
     ],
     "reject": [
       "Gjallarhorn",
@@ -8164,7 +8393,10 @@
       "Melee Charge",
       "Crippling Headshot",
       "Infinite Rounds",
-      "Cultist Sacrifice"
+      "Cultist Sacrifice",
+      "CQC",
+      "HSB",
+      "Express"
     ],
     "reject": [
       "Echo Shard",
@@ -8207,7 +8439,19 @@
       "Divine Barrier",
       "Battle Vest",
       "Counterspell",
-      "Trophy Collector"
+      "Trophy Collector",
+      "Boots",
+      "Sprint",
+      "Stam",
+      "Extra stam",
+      "Stamina",
+      "Rite",
+      "Warp",
+      "Coloss",
+      "Jugg",
+      "Fort",
+      "Trophy",
+      "Vamp"
     ],
     "reject": [
       "Echo Shard",
@@ -8250,7 +8494,17 @@
       "Shrink Ray",
       "Mystical Piano",
       "Golden Goose Egg",
-      "Goose Egg"
+      "Goose Egg",
+      "EE",
+      "Echo",
+      "Silence",
+      "Superior CD",
+      "Surge",
+      "Burn",
+      "Snatch",
+      "Arctic",
+      "Carpet",
+      "Disarm"
     ],
     "reject": [
       "Extra Health",
@@ -9092,7 +9346,11 @@
       "Rage Candy Bar",
       "RageCandyBar",
       "Casteliacone",
-      "Berry Juice"
+      "Berry Juice",
+      "Lum",
+      "Lefties",
+      "Milk",
+      "Soda"
     ],
     "reject": [
       "Poké Ball",
@@ -11252,7 +11510,12 @@
       "Experimental Hexplate",
       "Hearthbound Axe",
       "Zephyr",
-      "Wit's End"
+      "Wit's End",
+      "Phantom",
+      "Zerks",
+      "Greaves",
+      "Stattik",
+      "Trinity"
     ],
     "reject": [
       "Infinity Edge",
@@ -11441,7 +11704,8 @@
       "Bird Buddy",
       "Mechano-Tank",
       "Palescale Crocolisk",
-      "Impatient Doomsayer"
+      "Impatient Doomsayer",
+      "Tony"
     ],
     "reject": [
       "Alleycat",
@@ -11918,7 +12182,8 @@
       "Neon",
       "Waylay",
       "Hush",
-      "Iso"
+      "Iso",
+      "Jet"
     ],
     "reject": [
       "Sage",
@@ -12421,7 +12686,9 @@
       "G7",
       "RE-45 Auto",
       "RE45",
-      "RE-45"
+      "RE-45",
+      "Alt",
+      "P20"
     ],
     "reject": [
       "Wingman",
@@ -12558,7 +12825,9 @@
       "Valk",
       "Crypto",
       "Sparrow",
-      "Vantage"
+      "Vantage",
+      "BH",
+      "Hound"
     ],
     "reject": [
       "Bangalore",
@@ -12665,7 +12934,20 @@
       "Wormgod Caress",
       "Lion Rampant",
       "The Taikonaut",
-      "Actium War Rig"
+      "Actium War Rig",
+      "Saint 14 Helm",
+      "Falling star",
+      "Quiet one",
+      "Mk 44",
+      "MK44",
+      "Citans",
+      "Citan",
+      "Khepri",
+      "Cadmus",
+      "ACD",
+      "Feedback fence",
+      "Hazardous",
+      "Eternal"
     ],
     "reject": [
       "Celestial Nighthawk",
@@ -12961,7 +13243,8 @@
       "Pocket Infinity",
       "Tessellation",
       "Euphony",
-      "Delicate Tomb"
+      "Delicate Tomb",
+      "1K"
     ],
     "reject": [
       "Ace of Spades",
@@ -14259,7 +14542,18 @@
       "Game & Watch",
       "Game and Watch",
       "GnW",
-      "G&W"
+      "G&W",
+      "C Falcon",
+      "Jiggs",
+      "Jiggly",
+      "Icies",
+      "Popo",
+      "Nana",
+      "YL",
+      "Y Link",
+      "M2",
+      "Pika",
+      "Mew2"
     ],
     "reject": [
       "Sonic",
@@ -15765,7 +16059,21 @@
   "cyberattack-type": {
     "accept": [
       "golden ticket",
-      "web skimming"
+      "web skimming",
+      "SQL",
+      "Viruses",
+      "Spoofing",
+      "LFI",
+      "Supply chain",
+      "USB drop",
+      "MFA fatigue",
+      "MFA bombing",
+      "Clickjack"
+    ],
+    "reject": [
+      "Antivirus",
+      "WannaCry",
+      "Password manager"
     ]
   },
   "nhl-gone-team": {
@@ -15906,7 +16214,17 @@
       "george washington",
       "Dandolo",
       "Pocatello",
-      "Wu Zetian"
+      "Wu Zetian",
+      "Ghandi",
+      "Ghengis",
+      "Alex",
+      "Monte",
+      "Oda",
+      "Wu",
+      "Bluetooth",
+      "Haile",
+      "Nebby",
+      "Montezuma II"
     ],
     "reject": [
       "Lincoln",
@@ -16074,12 +16392,48 @@
       "Egyptians",
       "Garamantes",
       "Olmecs",
-      "Harappans"
+      "Harappans",
+      "Nubia",
+      "Persia",
+      "Persian",
+      "Celtic",
+      "Hun",
+      "Gothic",
+      "Carthage",
+      "Maurya",
+      "Aksum",
+      "Frank",
+      "Ghana",
+      "Venice",
+      "Holland",
+      "Spain",
+      "Ottoman",
+      "China",
+      "Poland",
+      "Polish",
+      "Germany",
+      "France",
+      "Russia",
+      "Zulus",
+      "Siam",
+      "Italy",
+      "Mexico",
+      "Austria-Hungary",
+      "USA",
+      "USSR",
+      "Soviet Union",
+      "Sweden",
+      "Turkey",
+      "India",
+      "Brazil",
+      "Australia"
     ],
     "reject": [
       "Canadians",
       "Atlanteans",
-      "Elves"
+      "Elves",
+      "Culture",
+      "Legacy Trait"
     ]
   },
   "hd2-stratagem": {
@@ -16251,7 +16605,12 @@
       "Rideau Canal",
       "ByWard Market",
       "Diefenbunker",
-      "CFS Carp"
+      "CFS Carp",
+      "Rideau Locks",
+      "Art Gallery",
+      "Spider statue",
+      "Big Spider",
+      "Eternal Flame"
     ],
     "reject": [
       "CN Tower",
@@ -16397,7 +16756,17 @@
       "purr",
       "tidal blast",
       "deliverance",
-      "boop"
+      "boop",
+      "Zen ult",
+      "Immort",
+      "Immo",
+      "Suck orb",
+      "Purple orb",
+      "Brig ult",
+      "Kiri ult",
+      "Solar",
+      "Illari ult",
+      "Juno ult"
     ],
     "reject": [
       "biotic field",
@@ -16721,7 +17090,10 @@
       "powder keg mine",
       "eichenwald",
       "grimsvotn",
-      "Circuit"
+      "Circuit",
+      "66",
+      "WP Gibraltar",
+      "Monastery"
     ],
     "reject": [
       "lijiang tower",
@@ -16749,7 +17121,10 @@
       "drilling rig",
       "sanctuary",
       "university",
-      "busan sanctuary"
+      "busan sanctuary",
+      "Control",
+      "Uni",
+      "Mecha base"
     ],
     "reject": [
       "ilios",
@@ -16980,7 +17355,26 @@
       "Wall",
       "Paradox Wall",
       "Storm",
-      "Goo Cube"
+      "Goo Cube",
+      "Abrams charge",
+      "Leap",
+      "Drain",
+      "Lash slam",
+      "Slam",
+      "Lash ult",
+      "Haze ult",
+      "Dynamo ult",
+      "Wraith ult",
+      "Infernus ult",
+      "Bebop bomb",
+      "Vindicta ult",
+      "Pocket ult",
+      "Ivy ult",
+      "Paradox ult",
+      "Viscous ball",
+      "Frozen",
+      "Ice nade",
+      "Kelvin nade"
     ],
     "reject": [
       "parry",
@@ -17034,7 +17428,18 @@
       "feed the birds",
       "sand blast",
       "Bola",
-      "Wall"
+      "Wall",
+      "Bebop uppercut",
+      "Lash slam",
+      "Lash ult",
+      "Dynamo ult",
+      "Mo krill combo",
+      "Seven stun",
+      "Wraith ult",
+      "Abrams charge",
+      "Abrams ult",
+      "Seismic",
+      "Doorman hotel"
     ],
     "reject": [
       "frost grenade",
@@ -17060,7 +17465,13 @@
       "traveler",
       "mauling leap",
       "tag along",
-      "kingside knight"
+      "kingside knight",
+      "Charge",
+      "Abrams charge",
+      "Lash grapple",
+      "Fly",
+      "Vindicta fly",
+      "Mo krill burrow"
     ],
     "reject": [
       "hook",
@@ -17109,7 +17520,10 @@
       "opening rounds",
       "improved cooldown",
       "kinetic dash",
-      "Hex"
+      "Hex",
+      "Lifesteal",
+      "Bullet Resist Shred",
+      "Mystic Vuln"
     ],
     "reject": [
       "sprint boots",
@@ -17208,7 +17622,8 @@
       "spirit sap",
       "ethereal shift",
       "Hex",
-      "Silence"
+      "Silence",
+      "Rite"
     ],
     "reject": [
       "cheat death",
@@ -17257,7 +17672,11 @@
       "radiant regeneration",
       "dispel magic",
       "spirit rend",
-      "locket"
+      "locket",
+      "Rite",
+      "Regen",
+      "Lifesteal",
+      "Healing Boost"
     ],
     "reject": [
       "extra health",
@@ -17356,7 +17775,9 @@
       "celeste",
       "silver",
       "McGuinness",
-      "Vind"
+      "Vind",
+      "Ginnis",
+      "Yama"
     ],
     "reject": [
       "sinclair",
@@ -17382,7 +17803,8 @@
       "venator",
       "rem",
       "vyper",
-      "solomon"
+      "solomon",
+      "Frank"
     ],
     "reject": [
       "shiv",
@@ -17437,7 +17859,11 @@
       "sunken plaza",
       "new york oracle",
       "radio station",
-      "sewers"
+      "sewers",
+      "York Avenue",
+      "Purple Lane",
+      "Park Avenue",
+      "Purple"
     ],
     "reject": [
       "hideout",
@@ -17599,7 +18025,8 @@
       "Tyr",
       "Ymir",
       "Fafnir",
-      "jormungander"
+      "jormungander",
+      "Hela"
     ],
     "reject": [
       "Baldur",
@@ -17658,7 +18085,14 @@
       "Jotunns Wrath",
       "Blink",
       "Multi Potion",
-      "Gluttonous Grimoire"
+      "Gluttonous Grimoire",
+      "Rod",
+      "Deso",
+      "Hide of Urchin",
+      "Urchin",
+      "Obsidian",
+      "Poly",
+      "Gem of Iso"
     ],
     "reject": [
       "Infinity Edge",
@@ -17859,7 +18293,26 @@
       "Furious Rajang",
       "Magna",
       "Gore",
-      "Bish"
+      "Bish",
+      "Bisha",
+      "Tetra",
+      "Somna",
+      "Lago",
+      "Volvi",
+      "Jyura",
+      "Anja",
+      "Bagelgoose",
+      "Raj",
+      "Kush",
+      "CGV",
+      "Malz",
+      "Primal Malzeno",
+      "Luna",
+      "Garan",
+      "Gais",
+      "Silver Rath",
+      "Gold Rath",
+      "Barrioth"
     ],
     "reject": [
       "Nergigante",
@@ -17945,7 +18398,8 @@
       "Frost",
       "Lava",
       "Flooded",
-      "Sandy"
+      "Sandy",
+      "Coral"
     ],
     "reject": [
       "Ancient Forest",
@@ -18161,7 +18615,11 @@
       "Azami Kiba",
       "Flores Drone",
       "Zofia Launcher",
-      "Caveira Pistol"
+      "Caveira Pistol",
+      "Talon-8 Shield",
+      "Heartbeat",
+      "Iana hologram",
+      "Talon 8"
     ],
     "reject": [
       "C4",
@@ -18200,7 +18658,12 @@
       "usp",
       "bosg",
       "d50",
-      "T5"
+      "T5",
+      "C1",
+      "Shotgun Super 90",
+      "Commando",
+      "LFP",
+      "C7"
     ],
     "reject": [
       "AK-47",
@@ -18311,7 +18774,14 @@
       "dokk",
       "zofia",
       "solis",
-      "Dok"
+      "Dok",
+      "Doki",
+      "Hib",
+      "Tbird",
+      "T-Bird",
+      "Thunder",
+      "Mel",
+      "Grid"
     ],
     "reject": [
       "sledge",
@@ -18367,7 +18837,11 @@
       "gonne 6",
       "observation blocker",
       "deployable shield",
-      "knife"
+      "knife",
+      "Barb",
+      "BP cam",
+      "Prox",
+      "Observation"
     ],
     "reject": [
       "shock drone",
@@ -18399,7 +18873,22 @@
       "void nexus",
       "kickstart",
       "rolling thunder",
-      "cloak"
+      "cloak",
+      "Emplaced Minigun",
+      "Breach",
+      "Package",
+      "Pathfinder zip",
+      "Caustic ult",
+      "Pad",
+      "Wattson ult",
+      "Mad Maggie ball",
+      "Horizon ult",
+      "Mirage ult",
+      "Boutique",
+      "BotH",
+      "Hunt",
+      "Hound ult",
+      "Alter ult"
     ],
     "reject": [
       "grapple",
@@ -18430,7 +18919,12 @@
       "mobile shield",
       "gas trap",
       "burglars best friend",
-      "focus of attention"
+      "focus of attention",
+      "Holograms",
+      "Traps",
+      "Tail",
+      "Void walk",
+      "Castle shield"
     ],
     "reject": [
       "launch pad",
@@ -18773,7 +19267,11 @@
       "sepulcher",
       "extraction",
       "terminus east",
-      "empty tank"
+      "empty tank",
+      "K1 Rev",
+      "Bunker",
+      "Metamorph",
+      "Cargo Bay"
     ],
     "reject": [
       "shattered throne",
@@ -18889,7 +19387,10 @@
       "crow",
       "nimbus",
       "shaw han",
-      "ana bray"
+      "ana bray",
+      "Zur",
+      "Ana",
+      "Iron Banner"
     ],
     "reject": [
       "sagira",
@@ -19042,7 +19543,8 @@
       "Robber Attacks",
       "Wedding",
       "Army",
-      "Plenty"
+      "Plenty",
+      "Biggest army"
     ],
     "reject": [
       "Settlement",
@@ -19140,7 +19642,17 @@
       "Extra Life",
       "Buffet",
       "Combiner",
-      "Research"
+      "Research",
+      "Fridge",
+      "Gas Safety Override",
+      "Cooker",
+      "Blueprint",
+      "Discount",
+      "Prep",
+      "Robot",
+      "Mop bot",
+      "Buffer",
+      "Coffee"
     ],
     "reject": [
       "Steak",
@@ -19357,7 +19869,8 @@
       "Ambry",
       "Sulphur Pools",
       "Aphelian",
-      "Sanctuary"
+      "Sanctuary",
+      "Gold Coast"
     ],
     "reject": [
       "Petrichor V",
@@ -19470,7 +19983,13 @@
       "Gatekeeper",
       "Fleshmob",
       "Zerker",
-      "Jet Trooper"
+      "Jet Trooper",
+      "BT",
+      "Scorcher Hulk",
+      "Strider",
+      "Rocket dev",
+      "Heavy dev",
+      "Dragon"
     ],
     "reject": [
       "Terminids",
@@ -19584,7 +20103,9 @@
       "King Solomon's Mines",
       "Lake Titicaca",
       "Barringer Crater",
-      "Mount Olympus"
+      "Mount Olympus",
+      "Reef",
+      "Mesa"
     ],
     "reject": [
       "Grand Canyon",
@@ -19621,7 +20142,12 @@
       "Machu",
       "Liberty",
       "Mount Mulu",
-      "Mulu"
+      "Mulu",
+      "Zeus Statue",
+      "Artemis Temple",
+      "Christ Redeemer",
+      "Cristo Redentor",
+      "Roman Colosseum"
     ],
     "reject": [
       "Great Wall of China",
@@ -19644,7 +20170,10 @@
       "pull",
       "second gunman",
       "splatter spree",
-      "killionaire"
+      "killionaire",
+      "Killtac",
+      "Sticky",
+      "Melee"
     ],
     "reject": [
       "quadra kill",
@@ -19669,7 +20198,15 @@
       "field marshal",
       "inheritor",
       "forerunner",
-      "lt colonel grade 2"
+      "lt colonel grade 2",
+      "Sarge",
+      "Capt",
+      "Col",
+      "Maj",
+      "Gen",
+      "WO",
+      "Ltc",
+      "Lt Col Grade 1"
     ],
     "reject": [
       "lieutenant",
@@ -19694,7 +20231,11 @@
       "grunt ultra",
       "ultra elite",
       "jackal sniper",
-      "brute chieftan"
+      "brute chieftan",
+      "Lekgolo",
+      "Murmillo",
+      "Brute Chief",
+      "Skirms"
     ],
     "reject": [
       "flood",
@@ -19746,7 +20287,10 @@
       "firefight",
       "living dead",
       "rocket race",
-      "king of the hill"
+      "king of the hill",
+      "Pro",
+      "Juggs",
+      "Zombie"
     ],
     "reject": [
       "vip",
@@ -19771,7 +20315,9 @@
       "home circuit",
       "mario kart arcade gp dx",
       "mario kart snes",
-      "tour"
+      "tour",
+      "MKT",
+      "MKSC"
     ],
     "reject": [
       "diddy kong racing",
@@ -19799,7 +20345,11 @@
       "excitebike",
       "gba boo lake",
       "urchin underpass",
-      "mute city"
+      "mute city",
+      "Coconut",
+      "Hyrule",
+      "Neo Koopa City",
+      "Moo Moo"
     ],
     "reject": [
       "delfino square",
@@ -19824,7 +20374,13 @@
       "sherbert land",
       "frappe snowland",
       "bowser castle",
-      "skyscraper"
+      "skyscraper",
+      "Banshee",
+      "Moo Moo",
+      "Frappe",
+      "Choco",
+      "Big Doughnut",
+      "Jungle"
     ],
     "reject": [
       "moo moo meadows",
@@ -19850,7 +20406,9 @@
       "twilight house",
       "shroom ridge",
       "dk pass",
-      "bowsers castle"
+      "bowsers castle",
+      "Airship",
+      "DKs Pass"
     ],
     "reject": [
       "coconut mall",
@@ -19876,7 +20434,16 @@
       "sky high sundae",
       "wario shipyard",
       "ghost valley 2",
-      "big donut"
+      "big donut",
+      "MBC",
+      "Moo Moo",
+      "Airship",
+      "Choco",
+      "Acorn",
+      "Sundae",
+      "DK's Pass",
+      "Burnout",
+      "Question mark ruins"
     ],
     "reject": [
       "coconut mall",
@@ -19903,7 +20470,12 @@
       "rocky wrench",
       "para biddybud",
       "chargin chuck",
-      "conkdor"
+      "conkdor",
+      "Jr",
+      "Swooper",
+      "Rosa",
+      "Bone",
+      "Baby Rosa"
     ],
     "reject": [
       "diddy kong",
@@ -19930,7 +20502,16 @@
       "phantom",
       "mini beast",
       "honeycoupe",
-      "torpedo"
+      "torpedo",
+      "Mach",
+      "Bullet",
+      "Spear Bike",
+      "Dolphin",
+      "Classic",
+      "Standard",
+      "Falcon",
+      "Star",
+      "Bubble"
     ],
     "reject": [
       "biddybuggy",
@@ -19956,7 +20537,12 @@
       "twilight house",
       "tilt a kart",
       "wuhu town",
-      "funky stadium"
+      "funky stadium",
+      "Donut",
+      "Double Decker",
+      "Funky",
+      "Wuhu",
+      "Lunar"
     ],
     "reject": [
       "rainbow road",
@@ -19982,7 +20568,8 @@
       "choose one",
       "mega windfury",
       "start of combat",
-      "corrupt"
+      "corrupt",
+      "DR"
     ],
     "reject": [
       "haste",
@@ -20008,7 +20595,12 @@
       "aluneth",
       "deaths bite",
       "spirit claws",
-      "warglaives of azzinoth"
+      "warglaives of azzinoth",
+      "Fiery Axe",
+      "Reaper",
+      "Glaives",
+      "Bulwark",
+      "Fiery win axe"
     ],
     "reject": [
       "wicked knife",
@@ -20033,7 +20625,21 @@
       "rat trap",
       "avenge",
       "eye for an eye",
-      "ambush"
+      "ambush",
+      "Block",
+      "Mirror",
+      "Counter",
+      "Explosive",
+      "Freezing",
+      "Snake",
+      "Noble",
+      "Misdirect",
+      "Eye for eye",
+      "Yogg",
+      "Bear",
+      "Dart",
+      "Rat",
+      "Cat"
     ],
     "reject": [
       "mirror image",
@@ -20042,7 +20648,8 @@
       "secretkeeper",
       "mysterious challenger",
       "trap card",
-      "flamestrike"
+      "flamestrike",
+      "Polymorph"
     ]
   },
   "hs-zero-mana": {
@@ -20059,7 +20666,10 @@
       "hunters mark",
       "circle of healing",
       "desk imp",
-      "snowflipper penguin"
+      "snowflipper penguin",
+      "Circle",
+      "Dummy",
+      "Bloom"
     ],
     "reject": [
       "fireball",
@@ -20084,7 +20694,13 @@
       "mr smite",
       "bluegill warrior",
       "icehowl",
-      "reckless rocketeer"
+      "reckless rocketeer",
+      "DotC",
+      "Warsong",
+      "Argent",
+      "Captain Kragg",
+      "Kragg",
+      "Reckless"
     ],
     "reject": [
       "ragnaros",
@@ -20110,7 +20726,22 @@
       "call of the wild",
       "twisting nether",
       "ultimate infestation",
-      "brawl"
+      "brawl",
+      "SWP",
+      "SWD",
+      "PWS",
+      "Concecrate",
+      "Consecrate",
+      "UTH",
+      "Kings",
+      "BoK",
+      "Fan",
+      "UI",
+      "MC",
+      "WG",
+      "Conse",
+      "Hexx",
+      "Prep"
     ],
     "reject": [
       "leeroy jenkins",
@@ -20137,7 +20768,44 @@
       "turret",
       "shrouded step",
       "cascade",
-      "trapwire"
+      "trapwire",
+      "Dart",
+      "Nade",
+      "Raze Bot",
+      "Roomba",
+      "Cypher Cage",
+      "KJ turret",
+      "Omen blind",
+      "Omen TP",
+      "Reyna eye",
+      "Dog",
+      "Mosh",
+      "Chamber trap",
+      "Harbor wall",
+      "Deadlock net",
+      "Vyse wall",
+      "Viper Smoke",
+      "Tejo drone",
+      "Jett Updraft",
+      "Sage orb",
+      "Jett fly",
+      "Jett updraft",
+      "Cypher trap",
+      "Cypher wire",
+      "Raze boombot",
+      "Sova arrow",
+      "Breach aftershock",
+      "Chamber headhunter",
+      "Omen step",
+      "Skye wolf",
+      "Viper pool",
+      "Gekko wingman",
+      "Kayo suppress",
+      "Fade prowler",
+      "Harbor bubble",
+      "Vyse trap",
+      "Astra pull",
+      "Iso undercut"
     ],
     "reject": [
       "blade storm",
@@ -20163,7 +20831,20 @@
       "leer",
       "dimensional drift",
       "kill contract",
-      "inner fire"
+      "inner fire",
+      "Nade",
+      "Grenade",
+      "Reyna eye",
+      "Eye",
+      "Slide",
+      "Relay",
+      "Shield",
+      "Iso Wall",
+      "Iso ult",
+      "Waylay dash",
+      "Waylay Ult",
+      "Rocket launcher",
+      "Soul Harvest"
     ],
     "reject": [
       "healing orb",
@@ -20189,7 +20870,11 @@
       "snowball fight",
       "premier",
       "skirmish",
-      "knockout"
+      "knockout",
+      "Swift",
+      "Shooting Range",
+      "Replicate",
+      "Unranked"
     ],
     "reject": [
       "battle royale",
@@ -20219,7 +20904,12 @@
       "kevster",
       "Wya",
       "Happy",
-      "profit"
+      "profit",
+      "Felix",
+      "SBB",
+      "Choi",
+      "Fl0wer",
+      "Astro"
     ],
     "reject": [
       "Faker",
@@ -20248,7 +20938,13 @@
       "Trill",
       "NotE",
       "Crimzo",
-      "Decay"
+      "Decay",
+      "Sp9rkle",
+      "Chip",
+      "Felix",
+      "Zach",
+      "Chips",
+      "Mickey"
     ],
     "reject": [
       "super",
@@ -20277,7 +20973,9 @@
       "s9mm",
       "Taiyo",
       "FDGod",
-      "Coluge"
+      "Coluge",
+      "Choi",
+      "Archi"
     ],
     "reject": [
       "xQc",
@@ -20335,7 +21033,8 @@
       "Someone",
       "Merit",
       "Checkmate",
-      "Ans"
+      "Ans",
+      "Choi"
     ],
     "reject": [
       "xQc",
@@ -20365,7 +21064,11 @@
       "Pakistan",
       "Puerto Rico",
       "Iceland",
-      "Belarus"
+      "Belarus",
+      "SK",
+      "KOR",
+      "HK",
+      "Columbia"
     ],
     "reject": [
       "Egypt",
@@ -20395,7 +21098,19 @@
       "GenG",
       "Varrel",
       "Team Peps",
-      "Honeypot"
+      "Honeypot",
+      "Toronto Ultra",
+      "TL",
+      "WBG",
+      "CC",
+      "QAD",
+      "OA",
+      "FTG",
+      "Falcon",
+      "ExO",
+      "SotG",
+      "Lumi",
+      "Gatos"
     ],
     "reject": [
       "London Spitfire",
@@ -20428,7 +21143,25 @@
       "IEM",
       "LTA",
       "OGN",
-      "NACL"
+      "NACL",
+      "IEM Katowice",
+      "Academy",
+      "CLOL",
+      "NA Challenger Series",
+      "LCK Cup",
+      "Forge of Champions",
+      "LTA North",
+      "LTA South",
+      "Red Bull Solo Q",
+      "Korea Champions",
+      "LCS Lock In",
+      "Demacia",
+      "CBLOL Academy",
+      "College LoL",
+      "EM",
+      "EUM",
+      "IEM Cologne",
+      "Versus"
     ],
     "reject": [
       "Overwatch League",
@@ -20436,7 +21169,8 @@
       "Faker",
       "VCT Americas",
       "Super Bowl",
-      "NHL"
+      "NHL",
+      "Premier League"
     ]
   },
   "lcs-team": {
@@ -20458,7 +21192,8 @@
       "Phoenix1",
       "Vulcun",
       "Winterfox",
-      "Complexity"
+      "Complexity",
+      "Thieves"
     ],
     "reject": [
       "T1",
@@ -20490,7 +21225,8 @@
       "Roccat",
       "Alliance",
       "Gambit",
-      "Movistar KOI"
+      "Movistar KOI",
+      "Wolves"
     ],
     "reject": [
       "T1",
@@ -20525,7 +21261,14 @@
       "paiN",
       "Kabum",
       "Azubu Frost",
-      "DFM"
+      "DFM",
+      "GMB",
+      "Lowkey",
+      "Legacy",
+      "Whales",
+      "Giga",
+      "Marines",
+      "Kaos"
     ],
     "reject": [
       "OpTic Gaming",
@@ -20555,7 +21298,32 @@
       "Singed",
       "Yorick",
       "Mel",
-      "Xin Zhao"
+      "Xin Zhao",
+      "Lee",
+      "Ori",
+      "Kha",
+      "Cho",
+      "GP",
+      "Ali",
+      "Nida",
+      "Ez",
+      "Cait",
+      "Naut",
+      "Xin",
+      "Tahm",
+      "Trist",
+      "Liss",
+      "Rene",
+      "Lb",
+      "LB",
+      "Cork",
+      "Kali",
+      "Sej",
+      "Grag",
+      "Kenn",
+      "Reks",
+      "Nauti",
+      "Leo"
     ],
     "reject": [
       "Teemo",
@@ -20586,7 +21354,9 @@
       "Doinb",
       "Toyz",
       "Shushei",
-      "Ning"
+      "Ning",
+      "JKL",
+      "The Shy"
     ],
     "reject": [
       "Uzi",
@@ -20646,7 +21416,21 @@
       "Neo Seoul",
       "Golden Wall",
       "Blackburn",
-      "2000 Atmospheres"
+      "2000 Atmospheres",
+      "XNC",
+      "Shattered",
+      "Condemned",
+      "Metal",
+      "Disco",
+      "Akilon",
+      "Dusk",
+      "Orbital",
+      "LT",
+      "Whirlwind LE",
+      "Overgrowth LE",
+      "Abyssal Reef LE",
+      "Triton LE",
+      "Ever Dream LE"
     ],
     "reject": [
       "Big Game Hunters",
@@ -20677,7 +21461,15 @@
       "Honeymancy",
       "Black Rose",
       "Anima Squad",
-      "Shapeshifter"
+      "Shapeshifter",
+      "Sorc",
+      "Sins",
+      "Cyber",
+      "Mech",
+      "Bilge",
+      "Cybers",
+      "Whisperers",
+      "Mercs"
     ],
     "reject": [
       "Faker",
@@ -20708,7 +21500,10 @@
       "Yone",
       "Nunu",
       "Sevika",
-      "Pantheon"
+      "Pantheon",
+      "Tahm",
+      "Fid",
+      "Lee"
     ],
     "reject": [
       "Warwick",
@@ -20736,7 +21531,14 @@
       "Tiny Titans",
       "Phony Frontline",
       "Young and Wild and Free",
-      "Birthday Present"
+      "Birthday Present",
+      "RGR",
+      "Implants",
+      "Celestial",
+      "Thrill",
+      "Forge",
+      "Built Diff",
+      "Ascend"
     ],
     "reject": [
       "B.F. Sword",
@@ -20762,7 +21564,19 @@
       "Gunslinger",
       "Hexblade Patron",
       "Circle of the Sea",
-      "Cartographer"
+      "Cartographer",
+      "EK",
+      "Swash",
+      "War Wizard",
+      "Chronomancer",
+      "Bear barbarian",
+      "Zealot barb",
+      "Berserker Barb",
+      "Drunken monk",
+      "Bladesong",
+      "Necro",
+      "Echo",
+      "Astral Monk"
     ],
     "reject": [
       "Barbarian",
@@ -20788,7 +21602,15 @@
       "Crafter",
       "squat nimbleness",
       "Medium Armor Master",
-      "Svirfneblin Magic"
+      "Svirfneblin Magic",
+      "SS",
+      "Inspired leader",
+      "Duel Wielder",
+      "Lucky feat",
+      "Fey Touch",
+      "Shadow Touch",
+      "Tavern brawl",
+      "Dual wield"
     ],
     "reject": [
       "Power Attack",
@@ -20816,7 +21638,16 @@
       "winged tiefling",
       "pandaren",
       "khoravar",
-      "custom lineage"
+      "custom lineage",
+      "Tief",
+      "Bunny",
+      "Rabbit",
+      "Turtle",
+      "Variant Human",
+      "Feral tiefling",
+      "Frost Goliath",
+      "Stone Giant Goliath",
+      "Hare folk"
     ],
     "reject": [
       "wizard",
@@ -20842,7 +21673,10 @@
       "performance",
       "perseption",
       "acrobatics",
-      "survival"
+      "survival",
+      "SoH",
+      "Athletic",
+      "Survive"
     ],
     "reject": [
       "strength",
@@ -20868,7 +21702,12 @@
       "rune carver",
       "Mist Wanderer",
       "city watch",
-      "Feylost"
+      "Feylost",
+      "Nobel",
+      "Con man",
+      "Thief",
+      "Criminal/Spy",
+      "Revelry Pirate"
     ],
     "reject": [
       "wizard",
@@ -20895,7 +21734,22 @@
       "laser rifle",
       "dragonlance",
       "bagh nakh",
-      "bolas"
+      "bolas",
+      "Stick",
+      "Ball and chain",
+      "Rifle",
+      "Hand xbow",
+      "Xbow",
+      "Bardiche",
+      "Spetum",
+      "Bec de corbin",
+      "Bo",
+      "Heavy xbow",
+      "Light xbow",
+      "Cat o nine tails",
+      "Bullwhip",
+      "Cestus",
+      "Dwarven urgrosh"
     ],
     "reject": [
       "eldritch blast",
@@ -20949,7 +21803,23 @@
       "apparatus of kwalish",
       "tentacle rod",
       "crown of karsus",
-      "sword of kas"
+      "sword of kas",
+      "BoH",
+      "Superior Healing Potion",
+      "Greater Healing Potion",
+      "Broomstick",
+      "Invisibility potion",
+      "Wand of war mage",
+      "Speed potion",
+      "Flying potion",
+      "Fire Resistance potion",
+      "Invisibility ring",
+      "Wish ring",
+      "Fireball wand",
+      "Magic missile wand",
+      "Lightning wand",
+      "Speed boots",
+      "Spider climbing slippers"
     ],
     "reject": [
       "fireball",
@@ -20976,7 +21846,9 @@
       "riedran",
       "sylvan",
       "gith",
-      "kender taunt"
+      "kender taunt",
+      "Fae",
+      "Sign"
     ],
     "reject": [
       "english",
@@ -21004,7 +21876,17 @@
       "wee jas",
       "istishia",
       "the traveler",
-      "chemosh"
+      "chemosh",
+      "Midnight",
+      "Heliod",
+      "Thassa",
+      "Purphoros",
+      "Erebos",
+      "Nylea",
+      "Zariel",
+      "Bhal",
+      "Ullr",
+      "Gond Wonderbringer"
     ],
     "reject": [
       "jesus",
@@ -21031,7 +21913,41 @@
       "dead in thay",
       "stranger things",
       "red hand of doom",
-      "turn of fortune's wheel"
+      "turn of fortune's wheel",
+      "PotA",
+      "SKT",
+      "OotA",
+      "HotDQ",
+      "RoT",
+      "W:DH",
+      "WDH",
+      "Mad mage",
+      "DotMM",
+      "Rime",
+      "RotF",
+      "GoS",
+      "TftYP",
+      "WBtW",
+      "Candlekeep",
+      "Icespire",
+      "Starter Set",
+      "Borderlands",
+      "Elemental Evil",
+      "Tamoachan",
+      "Slave Lords",
+      "Ruins of Undermountain",
+      "Hommlet",
+      "Frozen Sick",
+      "Uni and the Hunt for the Lost Horn",
+      "The Styes",
+      "Salvage Operation",
+      "Isle of the Abbey",
+      "Tammeraut's Fate",
+      "The Vidorant Vault",
+      "Heart of Ashes",
+      "Salted Legacy",
+      "Written in Blood",
+      "Wages of Vice"
     ],
     "reject": [
       "player's handbook",
@@ -21059,7 +21975,21 @@
       "tides of chaos",
       "colossus slayer",
       "trip attack",
-      "tactical mind"
+      "tactical mind",
+      "Raging",
+      "LoH",
+      "Flurry",
+      "Superiority Die",
+      "Abjure Enemy",
+      "Sneak",
+      "Reckless",
+      "Bardic",
+      "Smiting",
+      "Monk ki",
+      "Subtle",
+      "Dreadful Aspect",
+      "Turn the Faithless",
+      "Turn the Unholy"
     ],
     "reject": [
       "fireball",
@@ -21068,7 +21998,9 @@
       "lucky",
       "longsword",
       "elf",
-      "strength"
+      "strength",
+      "Darkvision",
+      "Honesty"
     ]
   },
   "dnd-action": {
@@ -21086,7 +22018,18 @@
       "stand up",
       "grab",
       "trip",
-      "run away"
+      "run away",
+      "Sneak",
+      "Block",
+      "Defend",
+      "Throw",
+      "AoO",
+      "Look",
+      "Perception",
+      "Fly",
+      "Stand",
+      "Equip",
+      "Interact"
     ],
     "reject": [
       "rage",
@@ -21112,7 +22055,18 @@
       "jackal",
       "flying monkey",
       "cranium rat",
-      "quipper"
+      "quipper",
+      "Devil",
+      "Rabbit",
+      "Fox",
+      "Pig",
+      "Kitten",
+      "Seagull",
+      "Bunny",
+      "Sheep",
+      "Slaad",
+      "Arctic Fox",
+      "Trout"
     ],
     "reject": [
       "dog",
@@ -21121,7 +22075,8 @@
       "beholder",
       "bear",
       "unicorn",
-      "wizard"
+      "wizard",
+      "Dragon"
     ]
   },
   "dnd-sea-monster": {
@@ -22384,5 +23339,84 @@
       "albon",
       "tsunoda"
     ]
+  },
+  "f1-flag": {
+    "accept": [
+      "Yellow and red stripes",
+      "Black orange",
+      "Orange and black",
+      "Yellow red stripes",
+      "Slippery",
+      "Black white",
+      "Unsportsmanlike flag",
+      "Finish flag",
+      "Finish"
+    ],
+    "reject": []
+  },
+  "f1-tyre": {
+    "accept": [
+      "Red",
+      "Yellow",
+      "White",
+      "Reds",
+      "Whites",
+      "Yellows",
+      "Green",
+      "Blue",
+      "Ultras",
+      "Hypers",
+      "Soft tires",
+      "Rain",
+      "Rain tire"
+    ],
+    "reject": []
+  },
+  "f1-winner": {
+    "accept": [
+      "Lewis",
+      "Lando",
+      "Checo",
+      "Danny Ric",
+      "Seb",
+      "Charles",
+      "George",
+      "Oscar",
+      "Carlos",
+      "Pierre",
+      "Kimi"
+    ],
+    "reject": []
+  },
+  "worlds-final-city": {
+    "accept": [
+      "San Fran"
+    ],
+    "reject": []
+  },
+  "f1-team": {
+    "accept": [
+      "RBR",
+      "Merc",
+      "Mercs",
+      "SF",
+      "Aston",
+      "AMR",
+      "Alfa",
+      "Torro Rosso",
+      "STR",
+      "Kick",
+      "Stake F1",
+      "Caddy"
+    ],
+    "reject": []
+  },
+  "lol-region": {
+    "accept": [
+      "Mt Targon",
+      "Bilge",
+      "Piltover and Zaun"
+    ],
+    "reject": []
   }
 }
