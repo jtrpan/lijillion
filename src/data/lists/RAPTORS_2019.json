@@ -1,0 +1,81 @@
+{
+ "name": "RAPTORS_2019",
+ "source": "Wikipedia: 2018–19 Toronto Raptors season, player statistics tables (regular season + playoffs): all 22 players",
+ "retrieved": "2026-12-23",
+ "method": "Everyone who played for Toronto in 2018-19, playoffs or not. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=2018%E2%80%9319+Toronto+Raptors+season",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+nicknames+in+basketball"
+ ],
+ "shortForms": "surnames",
+ "tiers": {
+  "schooler": [
+   "Danny Green",
+   "Pascal Siakam",
+   "Serge Ibaka",
+   "Kyle Lowry",
+   "Fred VanVleet"
+  ],
+  "rare": [
+   "Kawhi Leonard",
+   "Norman Powell",
+   "Chris Boucher",
+   "Marc Gasol",
+   "Patrick McCaw",
+   "Jeremy Lin",
+   "Malcolm Miller",
+   "Jodie Meeks"
+  ],
+  "deep-cut": [
+   "Eric Moreland",
+   "OG Anunoby",
+   "Delon Wright",
+   "C. J. Miles",
+   "Greg Monroe",
+   "Jonas Valančiūnas",
+   "Lorenzo Brown",
+   "Malachi Richardson",
+   "Jordan Loyd"
+  ]
+ },
+ "aliases": {
+  "Green": "Danny Green",
+  "Siakam": "Pascal Siakam",
+  "Ibaka": "Serge Ibaka",
+  "Lowry": "Kyle Lowry",
+  "VanVleet": "Fred VanVleet",
+  "Leonard": "Kawhi Leonard",
+  "Powell": "Norman Powell",
+  "Boucher": "Chris Boucher",
+  "Gasol": "Marc Gasol",
+  "McCaw": "Patrick McCaw",
+  "Lin": "Jeremy Lin",
+  "Miller": "Malcolm Miller",
+  "Meeks": "Jodie Meeks",
+  "Moreland": "Eric Moreland",
+  "Anunoby": "OG Anunoby",
+  "Wright": "Delon Wright",
+  "Miles": "C. J. Miles",
+  "Monroe": "Greg Monroe",
+  "Valančiūnas": "Jonas Valančiūnas",
+  "Brown": "Lorenzo Brown",
+  "Richardson": "Malachi Richardson",
+  "Loyd": "Jordan Loyd",
+  "OG": "OG Anunoby",
+  "Slimm Duck": "Chris Boucher",
+  "Big Spain": "Marc Gasol",
+  "The Big Burrito": "Marc Gasol",
+  "I-block-a": "Serge Ibaka",
+  "Serge Protector": "Serge Ibaka",
+  "Air Congo": "Serge Ibaka",
+  "The Claw": "Kawhi Leonard",
+  "Sugar K": "Kawhi Leonard",
+  "Linsanity": "Jeremy Lin",
+  "Linsanity Lin": "Jeremy Lin",
+  "Moose": "Greg Monroe",
+  "Moose Monroe": "Greg Monroe",
+  "Spicy P": "Pascal Siakam",
+  "JV": "Jonas Valančiūnas",
+  "Lithuanian Lightning": "Jonas Valančiūnas"
+ }
+}

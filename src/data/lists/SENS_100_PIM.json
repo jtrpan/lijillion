@@ -1,0 +1,75 @@
+{
+ "name": "SENS_100_PIM",
+ "source": "NHL stats API (skater summary, franchiseId 30): all 27 Senators with 100 penalty minutes in a season",
+ "retrieved": "2026-12-23",
+ "method": "Every one of the Senators with 100 penalty minutes in a season, most first. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22penaltyMinutes%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+ice+hockey+nicknames"
+ ],
+ "shortForms": "surnames",
+ "tiers": {
+  "schooler": [
+   "Chris Neil",
+   "Brady Tkachuk",
+   "Zdeno Chara",
+   "Andre Roy",
+   "Mark Borowiecki"
+  ],
+  "rare": [
+   "Dennis Vial",
+   "Denny Lambert",
+   "Matt Carkner",
+   "Troy Mallette",
+   "Jarkko Ruutu",
+   "Brian McGrattan",
+   "Zack Smith",
+   "Mike Peluso"
+  ],
+  "deep-cut": [
+   "Zenon Konopka",
+   "Bill Huard",
+   "Darcy Loewen",
+   "Randy Cunneyworth",
+   "Shane Hnidy",
+   "Nick Foligno",
+   "Austin Watson",
+   "Darren Rumble",
+   "Ken Hammond",
+   "Sylvain Turgeon",
+   "Andrej Meszaros",
+   "Mark Kastelic",
+   "Laurie Boschman",
+   "Dion Phaneuf"
+  ]
+ },
+ "aliases": {
+  "Neil": "Chris Neil",
+  "Tkachuk": "Brady Tkachuk",
+  "Chara": "Zdeno Chara",
+  "Roy": "Andre Roy",
+  "Borowiecki": "Mark Borowiecki",
+  "Vial": "Dennis Vial",
+  "Lambert": "Denny Lambert",
+  "Carkner": "Matt Carkner",
+  "Mallette": "Troy Mallette",
+  "Ruutu": "Jarkko Ruutu",
+  "McGrattan": "Brian McGrattan",
+  "Smith": "Zack Smith",
+  "Peluso": "Mike Peluso",
+  "Konopka": "Zenon Konopka",
+  "Huard": "Bill Huard",
+  "Loewen": "Darcy Loewen",
+  "Cunneyworth": "Randy Cunneyworth",
+  "Hnidy": "Shane Hnidy",
+  "Foligno": "Nick Foligno",
+  "Watson": "Austin Watson",
+  "Rumble": "Darren Rumble",
+  "Hammond": "Ken Hammond",
+  "Turgeon": "Sylvain Turgeon",
+  "Meszaros": "Andrej Meszaros",
+  "Kastelic": "Mark Kastelic",
+  "Boschman": "Laurie Boschman",
+  "Phaneuf": "Dion Phaneuf"
+ }
+}
