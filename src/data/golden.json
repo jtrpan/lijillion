@@ -2515,7 +2515,14 @@
       "lijiang tower",
       "Lijang Tower",
       "Antartic Peninsula",
-      "wuxing"
+      "wuxing",
+      "Antarctic",
+      "Ilos",
+      "Ilios Well",
+      "Busan Sanctuary",
+      "Nepal Sanctum",
+      "Lijiang Garden",
+      "Lijiang Tower Control Center"
     ],
     "reject": [
       "Hanamura",
@@ -2534,7 +2541,10 @@
       "zxqvb",
       "Night Market",
       "Lighthouse",
-      "Sanctum"
+      "Sanctum",
+      "MEKA Base",
+      "City Center",
+      "Control Center"
     ]
   },
   "ow-game-mode": {
@@ -2605,7 +2615,11 @@
       "Pie",
       "Spag",
       "Pasta",
-      "Cake"
+      "Cake",
+      "Hamburgers",
+      "Hamburger",
+      "Roast Turkey",
+      "Ice Cream Sundae"
     ],
     "reject": [
       "Onion Rings",
@@ -3086,7 +3100,8 @@
       "Doktor's Castle",
       "Stadium Bravo",
       "Skyscrapper",
-      "Clubhose"
+      "Clubhose",
+      "Cafe Dostoyevsky"
     ],
     "reject": [
       "Nuketown",
@@ -5681,7 +5696,9 @@
       "Brett Hull",
       "Neal Broten",
       "Dino Ciccarelli",
-      "kris barch"
+      "kris barch",
+      "Miro",
+      "Eddie Belfour"
     ],
     "reject": [
       "Crosby",
@@ -9988,7 +10005,8 @@
       "Snatch",
       "Arctic",
       "Carpet",
-      "Disarm"
+      "Disarm",
+      "Refresh"
     ],
     "reject": [
       "Extra Health",
@@ -13432,7 +13450,8 @@
       "Vex",
       "Akali",
       "Zoe",
-      "Evelynn"
+      "Evelynn",
+      "Jinks"
     ],
     "reject": [
       "Garen",
@@ -18436,7 +18455,11 @@
       "moonstone dragon",
       "wyvern",
       "song dragon",
-      "klauth"
+      "klauth",
+      "Takhisis",
+      "Paladine",
+      "Raulothim",
+      "Shimmergloom"
     ],
     "reject": [
       "Beholder",
@@ -19415,7 +19438,9 @@
       "Churchill",
       "Rosalia",
       "Silas",
-      "Adora"
+      "Adora",
+      "Obin",
+      "Benny"
     ],
     "reject": [
       "Dart Monkey",
@@ -20605,7 +20630,8 @@
       "a great day",
       "cookiewatch",
       "elemental kin",
-      "calling"
+      "calling",
+      "Overwatch Cinematic Trailer"
     ],
     "reject": [
       "ana origin story",
@@ -21801,7 +21827,15 @@
       "Awakened",
       "Psionic Backlash",
       "Mind Sanctuary",
-      "Cull"
+      "Cull",
+      "Extract Brain",
+      "Tentacle Whip",
+      "Levitate",
+      "Cull Weak",
+      "Luck of Far Realms",
+      "Psionic Domination",
+      "Absorb Intelligence",
+      "Shield Thralls"
     ],
     "reject": [
       "Detect Thoughts",
@@ -22348,7 +22382,8 @@
       "drill site",
       "fuel depot",
       "landslide",
-      "monument"
+      "monument",
+      "Capital"
     ],
     "reject": [
       "skull town",
@@ -23466,7 +23501,8 @@
       "Artemis Temple",
       "Christ Redeemer",
       "Cristo Redentor",
-      "Roman Colosseum"
+      "Roman Colosseum",
+      "Estadio Maracana"
     ],
     "reject": [
       "Great Wall of China",
@@ -25904,7 +25940,8 @@
       "beltoise",
       "brambilla",
       "siffert",
-      "ginther"
+      "ginther",
+      "Jose Carlos Pace"
     ],
     "reject": [
       "hamilton",
@@ -26321,7 +26358,8 @@
       "switzerland",
       "morocco",
       "united states",
-      "the netherlands"
+      "the netherlands",
+      "Hungry"
     ],
     "reject": [
       "san marino",
@@ -27060,7 +27098,9 @@
       "little rain",
       "whiskey friends",
       "the dealer",
-      "Spin You Around"
+      "Spin You Around",
+      "Thinking About Me",
+      "Last Nite"
     ],
     "reject": [
       "Fast Car",
@@ -27346,7 +27386,10 @@
       "beautiful restriction",
       "be who you are",
       "pit stop",
-      "Beautiful Restriction"
+      "Beautiful Restriction",
+      "Oh My God",
+      "Be Who You Are Real Magic",
+      "Gods Worlds"
     ],
     "reject": [
       "LOVE DIVE",
@@ -28910,13 +28953,25 @@
   "linux-distro": {
     "accept": [
       "Puppy",
-      "Rocky"
+      "Rocky",
+      "Hannah Montana Linux",
+      "LFS",
+      "Amazon Linux",
+      "CoreOS",
+      "Silverblue",
+      "LMDE",
+      "DSL",
+      "Pop",
+      "ChimeraOS",
+      "Tumbleweed"
     ],
     "reject": [
       "Windows",
       "macOS",
       "TempleOS",
-      "FreeBSD"
+      "FreeBSD",
+      "GNOME",
+      "KDE"
     ]
   },
   "pasta-shape": {
@@ -30062,7 +30117,14 @@
       "Baden",
       "Schleswig-Holstein",
       "Haruna",
-      "battleship potemkin"
+      "battleship potemkin",
+      "Montana",
+      "USS Montana",
+      "IJN Yamato",
+      "IJN Musashi",
+      "HMS Lion",
+      "Clemenceau",
+      "Sovetsky Soyuz"
     ],
     "reject": [
       "Titanic",
