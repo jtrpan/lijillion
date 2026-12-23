@@ -5,7 +5,7 @@
 ## Measured
 | Blind batch A (one per prompt) | cases | real errors | rate |
 |---|---:|---:|---:|
-| Accept: Pokémon "looks" and colours (44 prompts) | 2541 | **144 false rejects** | **5.7%** |
+| Accept: Pokémon "looks" and colours (43 prompts) | 2541 | **144 false rejects** | **5.7%** |
 | Accept: other Pokémon | 3958 | **40** | **1.0%** |
 | Accept: Games, Mario Kart, Smash | 2431 | **104** (mostly short forms) | **4.3%** |
 | Reject, all | 1143 | **11 false accepts** | **1.0%** |
@@ -13,7 +13,7 @@
 173 more accept misses and 24 reject hits were left as they are: nearly all my own wrong cases (Zael isn't an Ultimate trophy, Gulpin is green), a few typos two letters off.
 "Real" = I decided to accept it, so on the looks prompts the rate is partly taste. Another 1,677 cases were marked "unsure" beforehand and are not in the rates.
 Batch B (`53d661b8…`, 564 accept / 206 reject on the looks and launch prompts) was written **after** reading the tags, so it is not held out:
-8 misses (none on a looks prompt), 1 false accept, which led to the scan below. All fixed cases are golden (the golden set grew by about 1,400 lines).
+8 misses (none on a looks prompt), 1 false accept, which led to the scan below. All fixed cases are golden (+824 accept, +339 reject).
 
 ## Pokémon looks (`pokemon-looks.json`, checked against Bulbapedia's Biology text for all 1,025 species + artwork sheets for ~150)
 - 464 tags added, 21 removed. Rule used: in if the Biology text or the artwork supports it, or the hint invites it ("Big teeth that stick out": Bidoof).
@@ -36,7 +36,7 @@ Batch B (`53d661b8…`, 564 accept / 206 reject on the looks and launch prompts)
 - smash-assist-trophy (59) and smash-pokeball (55) match SmashWiki's Ultimate columns exactly.
 
 ## Facts
-- Pokémon: ~65 fun facts of the looks, colour, size and evolution prompts checked against Bulbapedia: all supported. Minecraft: 13 checked on minecraft.wiki; Smash: 6 on SmashWiki. None needed rewording.
+- Pokémon: ~65 fun facts of the looks, colour, size and evolution prompts checked against Bulbapedia: all supported. Minecraft: 14 checked on minecraft.wiki; Smash: 5 on SmashWiki. None needed rewording.
 - **Not checked**: fun facts of the move-type, gym-leader, Elite Four, board/video-game, Zelda/GTA/Halo/CoD/AC/Elder Scrolls and Mario Kart prompts; friend quotes in notes.
 - The type prompts' `rules` said regional forms and Megas don't count; the lists count them. Rules reworded to match.
 
@@ -50,4 +50,4 @@ Wikidata answers 403 here. `RANK=saved node scripts/build-data.mjs --write POKEM
 - pokemon-gym-leader accepts James and Jessie (Bulbapedia's category). pokemon-champion accepts Hop and Bede for the same reason.
 - "Fire", "Thunder", "Freezer" score on pokemon-legendary: they are the real Japanese names of Moltres, Zapdos and Articuno.
 - chess-opening misses "Cow Opening" (not in Lichess's list); game-console misses Stadia.
-- Repetitive: 17 types, 18 move types, 11 colours and 8 single-region gym leader prompts read alike. Thin: smash-zelda-fighter (6 answers), pokemon-eeveelution (8), eight-leader regions.
+- Repetitive: 18 types, 18 move types, 11 colours and 8 single-region gym leader prompts read alike. Thin: smash-zelda-fighter (6 answers), pokemon-eeveelution (8), eight-leader regions.
