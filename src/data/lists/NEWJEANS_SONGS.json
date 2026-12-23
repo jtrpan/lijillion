@@ -1,0 +1,74 @@
+{
+ "name": "NEWJEANS_SONGS",
+ "source": "Deezer API (13 NewJeans albums, EPs and singles)  + newjeans.fandom.com (Songs): 34 songs",
+ "retrieved": "2026-12-23",
+ "method": "Remixes, live takes, demos and other versions fold into one song. Most played first (Deezer rank); songs only the other sources have come last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.deezer.com/artist/178008437/albums?limit=100",
+  "https://api.deezer.com/album/524058312/tracks?limit=200",
+  "https://api.deezer.com/album/466106885/tracks?limit=200",
+  "https://api.deezer.com/album/340450917/tracks?limit=200",
+  "https://api.deezer.com/album/603668362/tracks?limit=200",
+  "https://api.deezer.com/album/590448302/tracks?limit=200",
+  "https://api.deezer.com/album/1016864381/tracks?limit=200",
+  "https://api.deezer.com/album/800956561/tracks?limit=200",
+  "https://api.deezer.com/album/481975715/tracks?limit=200",
+  "https://api.deezer.com/album/460978815/tracks?limit=200",
+  "https://api.deezer.com/album/454355315/tracks?limit=200",
+  "https://api.deezer.com/album/423678757/tracks?limit=200",
+  "https://api.deezer.com/album/391299827/tracks?limit=200",
+  "https://api.deezer.com/album/386961317/tracks?limit=200",
+  "https://api.deezer.com/artist/178008437/top?limit=100",
+  "https://api.deezer.com/search?limit=300&q=NewJeans",
+  "https://api.deezer.com/search?limit=300&q=feat.%20NewJeans",
+  "https://api.deezer.com/search?limit=300&q=with%20NewJeans",
+  "https://newjeans.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASongs&cmlimit=500&cmnamespace=0",
+  "https://newjeans.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACovered+Songs&cmlimit=500&cmnamespace=0"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "schooler": [
+   "Super Shy",
+   "GODS",
+   "Ditto",
+   "New Jeans",
+   "OMG"
+  ],
+  "rare": [
+   "Supernatural",
+   "ETA",
+   "How Sweet",
+   "Attention",
+   "Hype Boy",
+   "Cool With You",
+   "Cookie",
+   "ASAP"
+  ],
+  "deep-cut": [
+   "Right Now",
+   "Bubble Gum",
+   "Hurt",
+   "Get Up",
+   "Zero",
+   "Our Night is more beautiful than your Day",
+   "Beautiful Restriction",
+   "Bad Friend",
+   "Be Who You Are",
+   "Biri Biri",
+   "Butterflies",
+   "Darling darling",
+   "Fly High",
+   "Hold It Down",
+   "I FEEL COKE",
+   "Interstellar",
+   "Pit Stop",
+   "Shh..",
+   "Stay",
+   "Untitled Demo",
+   "Weightless"
+  ]
+ },
+ "aliases": {
+  "Demo 3": "Fly High"
+ }
+}
