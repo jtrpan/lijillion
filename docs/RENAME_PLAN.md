@@ -11,7 +11,7 @@ later. **Nothing outside this repo has been renamed. Don't do it before the 25th
 | `src/lib/daily.ts` `STORE = "mattillion:dives"` | every saved match, streak, career profile | saved-data key | **keep** |
 | `src/lib/daily.ts` `PACK_STORE = "mattillion:off-packs"` | category-pack toggles | saved-data key | **keep** |
 | `src/lib/sound.ts` `STORE = "mattillion:sound"` | sound on/off | saved-data key | **keep** |
-| `public/sw.js` `CACHE = "mattillion-v3"` | offline cache name | saved-data key | **keep** (a new name re-downloads ~7.5 MB of lists for nothing) |
+| `public/sw.js` `CACHE = "mattillion-v4"` | offline cache name | saved-data key | **keep** (a new name re-downloads ~7.5 MB of lists for nothing) |
 | `src/data/prompts.ts`, ottawa-landmark, "Mer Bleue" note: "Very Mattillion." | a joke in a note | player-visible | **James decides** (it's his joke; "Very Matt." also works) |
 | `package.json`, `package-lock.json` `name` | npm package name, never published | internal | left alone as asked; safe to change with the repo rename |
 | `README.md`, `CLAUDE.md`: `https://jtrpan.ca/mattillion/`, `github.com/jtrpan/mattillion.git` | live link, remote | deployment / URL | change only in step 4 below |

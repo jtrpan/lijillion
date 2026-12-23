@@ -130,8 +130,8 @@ Near the top of `prompts.ts`:
 - Any date **not** listed gets a seeded match: each round draws a game tier by `TIER_SHARE`, then a category from that tier (`CATEGORY_TIERS`), so the group's main games come up most. A match never has two rounds from the same game, and each category works through all its prompts before one comes back.
 - **`INTRO_MESSAGE`** is the note from James on the start screen.
 
-Adding a prompt automatically puts it into the random rotation. That reshuffles the random picks for future days, but
-a day's game never re-deals a prompt Matt played in the last 60 days, and games already played keep their own prompts.
+Adding a prompt automatically puts it into the random rotation. Nothing is dealt twice within 60 days, so a small category waits its
+turn. A new prompt changes a few of the future matches (about 1 round in 15); matches already played keep their own prompts.
 
 ---
 
