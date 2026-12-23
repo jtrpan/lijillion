@@ -206,6 +206,14 @@ test("guardrails: typos need the first letter, word-by-word budgets and a unique
   const typo = judge(get("avatar-character"), "Princess Azulla"); // a typo after a title, no cap (James, 2026-12-18)
   assert.equal(typo.matched, "Azula");
   assert.equal(typo.tier, judge(get("avatar-character"), "Azula").tier);
+  // One everyday word that is a real bare title ("The Order: 1886") counts, but never pays more than a Final Blow.
+  assert.equal(judge(get("video-game"), "order").points, 30);
+  // One word typed as two follows the same rules as the whole word: a unique name counts, one in two names asks "Which one?".
+  const split: Prompt = { ...get("lol-champion"), alsoValid: undefined, listAliases: undefined,
+    answers: [{ text: "Watchtower North", tier: "rare", points: 60 }, { text: "Stoneforge East", tier: "rare", points: 60 }] };
+  assert.equal(judge(split, "Watch Tower").matched, "Watchtower North");
+  const two: Prompt = { ...split, answers: [...split.answers, { text: "Watchtower South", tier: "rare", points: 60 }] };
+  assert.equal(judge(two, "Watch Tower", { canRetry: true }).retry, true);
 }); 
 
 test("the prompt editor's writer keeps every field, comment and line it wasn't asked to change", () => {

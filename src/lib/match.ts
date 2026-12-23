@@ -174,7 +174,9 @@ export function index(p: Prompt): Index {
     const [main, sub] = [m[1], m[2]].map((s) => norm(s).split(" "));
     // The bare title only for a famous entry or a series ("Breaking Bad: Original Minisodes" isn't "Breaking Bad").
     const series = (series_[key(m[1])] ??= prefixes.get(m[1]) ?? 0) > 1;
-    if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1]))) add(m[1], e.a, "listAlias");
+    if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1])))
+      // One everyday word ("Order", "Cities") is a real bare title, but pays a Final Blow at most, like a cast's common first names.
+      add(m[1], isCommon(key(m[1])) && e.a.points > POINTS.schooler ? { ...e.a, tier: "schooler", points: POINTS.schooler } : e.a, "listAlias");
     if (sub.length > 1 && !isCommon(key(m[2])) && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
       add(m[2], e.a, "listAlias");
   }
@@ -334,7 +336,10 @@ export function match(p: Prompt, input: string, extra = true): Match {
   const f = fuzzy(ix, k, iw);
   if (f.kind !== "none") return f;
   // Last resort, after a typo fix of the whole thing failed: extra words + a typo ("Princess Azulla").
-  return (extra && lead(p, input, false)) || pa;
+  const l2 = extra && lead(p, input, false);
+  if (l2) return l2;
+  // One word typed as two ("Watch Tower" for Watchtower North/South) is still that word: same rules as typing it whole.
+  return pa.kind === "none" && iw.length === 2 ? partial(ix, k, [k]) : pa;
 }
 
 /** Every valid (non-trap) answer, for the recap. */
