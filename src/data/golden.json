@@ -29953,7 +29953,11 @@
       "Goblin",
       "He 162",
       "Harrier",
-      "Sea Harrier"
+      "Sea Harrier",
+      "F-4EJ Phantom II",
+      "Xiaolong",
+      "F-117 Nighthawk",
+      "KF-X"
     ],
     "reject": [
       "B-2",
@@ -29962,7 +29966,10 @@
       "Boeing 747",
       "B-52",
       "Winnipeg Jets",
-      "Concorde"
+      "Concorde",
+      "Forces",
+      "Sky",
+      "B-1 Lancer"
     ]
   },
   "battleship-name": {
@@ -30159,7 +30166,12 @@
       "MP 18",
       "MP 34",
       "Bergmann",
-      "Liberator"
+      "Liberator",
+      "Colt New Service Revolver",
+      "Mosin-Nagant M91",
+      "TT",
+      "PPD",
+      "Schwarzlose M1907"
     ],
     "reject": [
       "AK-47",
@@ -30168,7 +30180,9 @@
       "Glock",
       "Grenade",
       "Katana",
-      "Nerf gun"
+      "Nerf gun",
+      "sword",
+      "RPG-43"
     ]
   },
   "quran-surah": {

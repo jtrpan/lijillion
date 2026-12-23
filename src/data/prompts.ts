@@ -36577,6 +36577,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Jet fighters of any country, prototypes included. The number, the nickname or both count (\"F-16\", \"Falcon\"). Bombers, drones and propeller planes don't count.",
     sources: ["DBpedia: Jet fighters category tree, retrieved 2026-12-23 (list)","Military Wiki: McDonnell XF-85 Goblin, retrieved 2026-12-23 (fun fact)"],
     alsoValid: "JET_FIGHTERS",
+    listAliases: {"F-4EJ Phantom II": "McDonnell Douglas F-4 Phantom II", "F-15DJ Eagle": "McDonnell Douglas F-15 Eagle", "Xiaolong": "CAC/PAC JF-17 Thunder", "Meteor NF.11": "Gloster Meteor", "35A Draken": "Saab 35 Draken", "Mirage IIIO": "Dassault Mirage III", "Tornado ADV F3": "Panavia Tornado ADV", "Flatpack": "Mikoyan Project 1.44", "KF-X": "KAI KF-21 Boramae", "BI": "Bereznyak-Isayev BI-1"},
     answers: [
       { text: "General Dynamics F-16 Fighting Falcon", tier: "plankton", points: 10 },
       { text: "Lockheed Martin F-22 Raptor", tier: "plankton", points: 10 },
@@ -36696,6 +36697,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Infantry guns any country used in World War II, machine guns and shoulder-fired anti-tank weapons included. Grenades, mortars, mines, blades and cannons don't count.",
     sources: ["Military Wiki: List of World War II infantry weapons, retrieved 2026-12-23 (list)","DBpedia: World War II infantry weapons, retrieved 2026-12-23","Military Wiki: FP-45 Liberator, retrieved 2026-12-23 (fun fact)"],
     alsoValid: "WW2_GUNS",
+    listAliases: {"Colt New Service Revolver": "Colt New Service", "New Service Revolver": "Colt New Service", "Mosin-Nagant Model 1891": "Mosin–Nagant", "Mosin-Nagant M91": "Mosin–Nagant", "Mosin Nagant 91": "Mosin–Nagant", "Mosin Nugget": "Mosin–Nagant", "Webley Mk VI .455 Service Revolver": "Webley Revolver", "Webley Mk IV .38": "Webley Revolver", "TT": "TT pistol", "TT30": "TT pistol", "Schwarzlose M1907": "Schwarzlose machine gun", "Schwarzlose MG M.07": "Schwarzlose machine gun", "Beretta 38": "Beretta Model 38", "PPD": "PPD-40", "FN Model 10": "FN Model 1910", "8 mm Nambu Pistol": "Nambu pistol", "SKS M59": "SKS", "Chatellerault M1924": "FM 24/29 light machine gun", "MAC 24": "FM 24/29 light machine gun", "Husqvarna M40": "Lahti L-35", "M2 Browning AN": "M2 Browning", "ANM2": "M1919 Browning machine gun", "Marlin Rockwell M1917": "M1895 Colt–Browning machine gun"},
     answers: [
       { text: "Thompson submachine gun", aliases: ["Tommy gun"], tier: "plankton", points: 10 },
       { text: "M1 Garand", tier: "plankton", points: 10 },

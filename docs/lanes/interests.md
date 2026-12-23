@@ -10,11 +10,11 @@ from **DBpedia** (English Wikipedia's categories, redirects and language counts 
 | castle-part | CASTLE_PARTS (197) | Castles on the Web glossary, DBpedia and Military Wiki categories, two castle layout pages |
 | tank-model | TANKS (539) | DBpedia + Military Wiki category trees |
 | ww2-plane | WW2_PLANES (1,169) | Military Wiki list + DBpedia + Allied reporting names |
-| fighter-jet | JET_FIGHTERS (270) | DBpedia. ONE source only |
+| fighter-jet | JET_FIGHTERS (275) | DBpedia. ONE source only |
 | battleship-name | BATTLESHIPS (289) | DBpedia + Military Wiki; 8 more by hand, each with a page on the Military Wiki (Potemkin, the Kongō class...) |
-| ww2-gun | WW2_GUNS (437) | Military Wiki list + DBpedia; 8 more by hand, each with a page there |
+| ww2-gun | WW2_GUNS (430) | Military Wiki list + DBpedia; 8 more by hand, each with a page there |
 | islamic-month | ISLAMIC_MONTHS (12) | aladhan.com's calendar API + Wikipedia redirects for spellings |
-| golden-age-scholar | GOLDEN_AGE_SCHOLARS (372) | Wikipedia's lists of scientists + DBpedia categories |
+| golden-age-scholar | GOLDEN_AGE_SCHOLARS (371) | Wikipedia's lists of scientists + DBpedia categories |
 | quran-surah (HELD BACK) | SURAHS (114) | Quran.com API = AlQuran.cloud API |
 
 The lane's agent was cut off by a usage limit; the lead finished it. Check: 680 answers typed from memory, real misses fixed.
@@ -29,8 +29,10 @@ The lane's agent was cut off by a usage limit; the lead finished it. Check: 680 
 - **Memes**: no complete public list that can be read (Know Your Meme blocks bots). **Prophets**: not built.
 
 ## Doubts
-- TANKS, WW2_GUNS, JET_FIGHTERS and GOLDEN_AGE_SCHOLARS were built before the last filters went into `interests.mjs`: DBpedia then answered
-  502. A few oddities only show in the recap's full list (rifle grenades and "Captured US firearms..." under guns, "Steam tank").
-  Rebuild with `node scripts/build-data.mjs --write WW2_GUNS` and so on when it's back.
+- TANKS was built before the last filters went into `interests.mjs` (DBpedia then answered 502) and still needs
+  `node scripts/build-data.mjs --write TANKS`. A few oddities only show in the recap's full list ("Steam tank").
+- WW2_GUNS, JET_FIGHTERS and GOLDEN_AGE_SCHOLARS were rebuilt later on 2026-12-23. Every old name and alias was replayed: grenades, a
+  mortar and junk ("sword", "Forces", "AN") now miss; F-117, Tornado and F-111 were gained; real names the source's aliases lost (Colt New
+  Service Revolver, Mosin-Nagant M91, Beretta 38...) are hand `listAliases`. "Lancer" alone stays a miss on jets (the B-1 is a bomber).
 - Tiers: number of Wikipedia languages, heads by hand.
 - golden-age-scholar misses Yaqut al-Hamawi and Mariam al-Asturlabi: probably real, but no source answered to confirm them.
