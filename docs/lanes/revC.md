@@ -37,7 +37,7 @@ fixes, so "after" proves nothing). A case left missing is either my mistake or a
 - The other ~115 fun facts were read, not re-opened: CLAUDE.md says they were checked on Dec 18. nhl-gm could not be checked (no reachable source newer than the list).
 
 ## Decisions I reversed: please look
-- **bbq-meat: Steak, Burgers and Hot dogs were Whiffs** ("low and slow"). They now score as Final Blows. "Steak" was a golden reject case; I changed it.
+- **bbq-meat**: this lane scored Steak, Burgers and Hot dogs; put back to Whiffs at the merge (the hint says low and slow).
 - Hand answers on the noun prompts are common sense, not sourced (toilet, beach ball, wedgie...). Same for nicknames.
 
 ## Flags
