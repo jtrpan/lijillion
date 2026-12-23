@@ -352,10 +352,14 @@ try {
     const { page, ctx, outside, close } = await player({ save: { "mattillion:sound": "on" }, init: () => {
       window.playing = new Set();
       HTMLMediaElement.prototype.play = function () { playing.add(this); return Promise.resolve(); };
+      window.woken = 0; // an iPhone's audio: asleep until a tap resumes it
+      Object.defineProperty(AudioContext.prototype, "state", { get: () => (woken ? "running" : "suspended") });
+      AudioContext.prototype.resume = () => (woken++, Promise.resolve());
       HTMLMediaElement.prototype.pause = function () { playing.delete(this); };
     } });
     await ctx.route("https://itunes.apple.com/**", (r) => { const t = new URL(r.request().url()).searchParams.get("term"); return r.fulfill({ json: { results: [{ artistName: "Brian Tyler", trackName: "Formula 1 Theme", previewUrl: "https://x.invalid/a.m4a", trackViewUrl: "https://x.invalid", t }] }, headers: { "access-control-allow-origin": "*" } }); });
     await queue(page);
+    check("the first tap wakes sleeping audio", (await page.evaluate(() => woken)) > 0);
     for (let i = 0; i < 3; i++) { const p = await current(page); if (p.id === "f1-driver") break; await say(page, good(p)); await next(page); }
     await page.getByText("Formula 1 Theme").waitFor();
     await page.clock.runFor(2000);
@@ -424,9 +428,9 @@ try {
   test("offline", async () => {
     const { page, ctx, errors, close } = await player({ sw: true, at: undefined });
     await page.evaluate(() => navigator.serviceWorker.ready);
-    const lists = readdirSync(join(site, "assets/lists")).length;
+    const lists = readdirSync(join(site, "assets/answers")).length;
     const t0 = Date.now();
-    const count = () => page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/lists/")).length; return n; });
+    const count = () => page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/answers/")).length; return n; });
     while ((await count()) < lists && Date.now() - t0 < 40_000) await page.waitForTimeout(500);
     check("every answer list is cached for offline", (await count()) >= lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s`);
     await ctx.setOffline(true);
@@ -460,15 +464,21 @@ try {
     server.kill("SIGCONT"); await ctx.setOffline(false);
     // The rest of the deploy lands, with one new list.
     writeFileSync(file(fresh), "window.build = 2;\n" + text.replaceAll(common, "common-NEWBUILD.js"));
-    writeFileSync(file("lists/BRAND_NEW.json.js"), "export default {}");
+    writeFileSync(file("answers/BRAND_NEW.json.js"), "export default {}");
     const mf = JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8").replaceAll(main, fresh).replaceAll(common, "common-NEWBUILD.js"));
-    writeFileSync(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/lists/BRAND_NEW.json.js" } }));
+    const changed = Object.values(mf).find((f) => f.file.endsWith("/F1_DRIVERS.json.js")); // same name, new content
+    writeFileSync(join(site, changed.file), readFileSync(join(site, changed.file), "utf8") + "\n//build 2");
+    changed.v = "build002";
+    writeFileSync(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js" } }));
     await page.reload();
     await page.getByRole("button", { name: "Practice" }).waitFor();
     check("an installed player gets the new build on the next open", await page.evaluate(() => window.build === 2));
-    const has = () => page.evaluate(async () => !!(await caches.match("./assets/lists/BRAND_NEW.json.js")));
+    const has = () => page.evaluate(async () => !!(await caches.match("./assets/answers/BRAND_NEW.json.js")));
     for (let i = 0; i < 50 && !(await has()); i++) await page.waitForTimeout(500);
     check("...and its new lists offline too", await has());
+    const renewed = () => page.evaluate(async (f) => (await (await caches.match("./" + f)).text()).includes("//build 2"), changed.file);
+    for (let i = 0; i < 40 && !(await renewed()); i++) await page.waitForTimeout(500);
+    check("...and a list that changed under the same name", await renewed());
     server.kill("SIGSTOP"); await ctx.setOffline(true);
     await page.reload();
     await page.getByRole("button", { name: "Queue Up" }).or(page.getByRole("button", { name: "See today" })).waitFor();
@@ -482,12 +492,15 @@ try {
     const m = JSON.parse(readFileSync(join(DIST, "manifest.webmanifest"), "utf8")), png = (f) => { const b = readFileSync(join(DIST, f)); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
     check("manifest: name, start_url, standalone, 192 and 512 icons of the right size", !!m.name && m.start_url === "./" && m.display === "standalone" && ["192x192", "512x512"].every((s) => m.icons.some((i) => i.sizes === s)) && m.icons.every((i) => png(i.src) === i.sizes));
     check("apple-touch-icon is 180x180 and linked", png("apple-touch-icon.png") === "180x180" && readFileSync(join(DIST, "index.html"), "utf8").includes('rel="apple-touch-icon"'));
+    // A list that imports the main bundle would start another build's whole game on top of this one after a deploy.
+    const linked = readdirSync(join(DIST, "assets/answers")).filter((f) => /\bimport\b[^;`]{0,80}["'`]\.\.?\//.test(readFileSync(join(DIST, "assets/answers", f), "utf8").slice(0, 300)));
+    check("answer lists stand alone", !linked.length, linked.slice(0, 5).join(", "));
     // Answers in the built files: a spread of hand answers and fun facts, long enough not to turn up by chance.
     const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => f.endsWith(".js") && !f.startsWith("common-")).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n");
     const open = ["daily.ts", "music.ts"].map((f) => readFileSync(join(ROOT, "src/lib", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") are no secret
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
     const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));
-    const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/lists"), 60)])];
+    const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/answers"), 60)])];
     check("no answer or fun fact in plain text in dist", !found.length, found.slice(0, 12).join(", "));
   });
 

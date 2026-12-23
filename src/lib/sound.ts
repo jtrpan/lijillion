@@ -10,6 +10,18 @@ let on = (() => {
 let ctx: AudioContext | undefined;
 let noise: AudioBuffer | undefined;
 
+/** iPhones start (and, after a call or a trip to another app, leave) the audio asleep until a tap wakes it. */
+function wake() {
+  if (!on) return;
+  try {
+    ctx ??= new AudioContext();
+    if (ctx.state !== "running") void ctx.resume().catch(() => undefined);
+  } catch {
+    /* no audio, no problem */
+  }
+}
+if (typeof document !== "undefined") for (const e of ["touchend", "click", "keydown"]) document.addEventListener(e, wake, { capture: true, passive: true });
+
 export const soundOn = () => on;
 export function setSound(v: boolean) {
   on = v;
@@ -18,6 +30,7 @@ export function setSound(v: boolean) {
   } catch {
     /* fine */
   }
+  wake();
   if (v) play("hit");
 }
 

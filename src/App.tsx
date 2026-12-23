@@ -93,7 +93,7 @@ export default function App() {
   return (
     <div className="relative isolate min-h-dvh">
       <Backdrop heat={heat / MAX_POINTS} />
-      <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 px-4 py-3 short:py-1.5">
+      <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 py-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] short:py-1.5">
         <button onClick={logo} className={`min-h-11 font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this match" : "Lijillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJILLION"}
         </button>

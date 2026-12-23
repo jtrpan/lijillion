@@ -89,10 +89,12 @@ export const PACKS: [string, string[]][] = [
 export const OTHER_PACK = "🎲 Everything else";
 export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.category))?.[0] ?? OTHER_PACK;
 const PACK_STORE = "mattillion:off-packs";
+/** Packs renamed or split since 22 Dec 2026: a pack switched off under its old name stays off. */
+const OLD_PACKS: Record<string, string[]> = { "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"] };
 export function offPacks(): string[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");
-    return Array.isArray(saved) ? saved : [];
+    return Array.isArray(saved) ? [...new Set(saved.flatMap((n) => OLD_PACKS[n] ?? n))] : [];
   } catch {
     return [];
   }
@@ -120,53 +122,53 @@ export function pickSeven(rand: () => number, pool = packPool()): Prompt[] {
 }
 
 // ── the daily match ─────────────────────────────────────────────────────────
-// Dealt day by day from EPOCH, so each category's prompts rotate (a shuffled order per pass) and don't repeat until the
-// category has run through. The same date always gives the same match, for everyone.
-const EPOCH = addDays(LAUNCH_DATE, -60);
+// Dealt day by day from EPOCH, the same for everyone. Nothing comes back within REST days, pinned days (DAILY_DIVES)
+// included, and a small category waits its turn (F1's 10 prompts: one every 6 days or more) instead of repeating or
+// using everything up in two weeks.
+const REST = 60;
+const EPOCH = addDays(LAUNCH_DATE, -REST);
 const CATEGORIES = [...new Set(PLAYABLE.map((p) => p.category))].sort();
-const IN = new Map(CATEGORIES.map((c) => [c, PLAYABLE.filter((p) => p.category === c)]));
-const dealt = new Map<string, Prompt[]>(), picks = new Map<string, number>(), orders = new Map<string, Prompt[][]>();
+/** Each category's prompts, next one first. Ordered by a hash of the id, so adding a prompt barely moves the others. */
+const QUEUE = new Map(CATEGORIES.map((c) => {
+  const at = new Map(PLAYABLE.filter((p) => p.category === c).map((p) => [p, seeded(`rotation-${p.id}`)()]));
+  return [c, [...at.keys()].sort((a, b) => at.get(a)! - at.get(b)!)];
+}));
+const PINS = Object.entries(DAILY_DIVES);
+const daysApart = (a: string, b: string) => Math.abs(diveNumber(a) - diveNumber(b));
+const pinnedNear = (k: string) => new Set(PINS.flatMap(([d, ids]) => (daysApart(d, k) <= REST ? ids : [])));
+const dealt = new Map<string, Prompt[]>(), lastDealt = new Map<string, string>(); // prompt id or category → the last day it was dealt
 let next = EPOCH;
-/** Pass r through category c: a seeded shuffle whose first third holds nothing from the end of pass r - 1 (no back-to-back repeats). */
-function order(c: string, r: number): Prompt[] {
-  const done = orders.get(c) ?? [];
-  orders.set(c, done);
-  for (let i = done.length; i <= r; i++) {
-    const g = Math.floor(IN.get(c)!.length / 3), tail = new Set(done[i - 1]?.slice(-g));
-    let o: Prompt[] = [];
-    for (let t = 0; t < 50; t++) if (!(o = shuffle(IN.get(c)!, seeded(`rotation-${c}-${i}-${t}`))).slice(0, g).some((p) => tail.has(p))) break;
-    // Big categories rarely shuffle that way by luck (1 in 250 at 33 prompts): then move the recent ones behind the first third.
-    if (o.slice(0, g).some((p) => tail.has(p))) {
-      const fresh = o.filter((p) => !tail.has(p)), start = fresh.slice(0, g);
-      o = [...start, ...o.filter((p) => !start.includes(p))];
-    }
-    done.push(o);
-  }
-  return done[r];
-}
-function rotate(c: string): Prompt {
-  const n = picks.get(c) ?? 0, len = IN.get(c)!.length;
-  picks.set(c, n + 1);
-  return order(c, Math.floor(n / len))[n % len];
+function deal(k: string): Prompt[] {
+  const pinned = pinnedNear(k), since = (x: string) => (lastDealt.has(x) ? daysApart(lastDealt.get(x)!, k) : Infinity);
+  const fresh = (c: string) => QUEUE.get(c)!.find((p) => !pinned.has(p.id) && since(p.id) > REST);
+  const ready = CATEGORIES.filter((c) => fresh(c) && since(c) >= Math.floor((REST + 1) / QUEUE.get(c)!.length));
+  const cats = pickCategories(ready, seeded(`day-${k}`));
+  // Too few games ready (only a tiny bank gets here): fill up with the rest.
+  if (cats.length < DIVE_LENGTH) cats.push(...pickCategories(CATEGORIES.filter((c) => !cats.some((x) => gameOf(x) === gameOf(c))), seeded(`fill-${k}`)).slice(0, DIVE_LENGTH - cats.length));
+  return cats.map((c) => {
+    const q = QUEUE.get(c)!, p = fresh(c) ?? q[0];
+    q.push(q.splice(q.indexOf(p), 1)[0]); // to the back: it returns after the rest of its category
+    lastDealt.set(c, k).set(p.id, k);
+    return p;
+  });
 }
 export const diveFor = (k: string): Prompt[] => {
   if (DAILY_DIVES[k]) return DAILY_DIVES[k].flatMap((id) => byId.get(id) ?? []);
-  if (k < EPOCH) return pickCategories(CATEGORIES, seeded(`day-${k}`)).map((c) => shuffle(IN.get(c)!, seeded(`old-${k}`))[0]);
-  for (; next <= k; next = addDays(next, 1)) if (!DAILY_DIVES[next]) dealt.set(next, pickCategories(CATEGORIES, seeded(`day-${next}`)).map(rotate));
-  return dealt.get(k)!;
+  if (k < EPOCH) return pickCategories(CATEGORIES, seeded(`day-${k}`)).map((c) => shuffle(PLAYABLE.filter((p) => p.category === c), seeded(`old-${k}`))[0]);
+  for (; next <= k; next = addDays(next, 1)) if (!DAILY_DIVES[next]) dealt.set(next, deal(next));
+  return [...dealt.get(k)!];
 };
 
 /**
- * The dive for date k, minus anything played in the last 60 days. Adding prompts changes every rotation, so
- * without this a bank change after launch would deal repeats. A repeat is swapped for a fresh prompt from the same category
- * when there is one, else from another game. Swaps come from a seeded shuffle, so the same
- * history always gives the same dive. Pinned dives (DAILY_DIVES) are left alone.
+ * The dive for date k, minus anything in a match this player has within 60 days of it. diveFor() never deals such a
+ * repeat itself, so while the bank stays the same everyone gets the same match, whatever days they skipped or caught up on.
+ * Adding prompts reshuffles the deal, and only then is a repeat swapped: for a fresh prompt from the same category when
+ * there is one, else from another game. The same history always gives the same dive. Pinned dives are left alone.
  */
-export function freshDive(k: string, dives: Dives, today = dateKey()): Prompt[] {
+export function freshDive(k: string, dives: Dives): Prompt[] {
   const dive = diveFor(k);
   if (DAILY_DIVES[k]) return dive;
-  const since = addDays(today, -60);
-  const recent = new Set(Object.entries(dives).flatMap(([d, r]) => (d !== k && r.playedOn >= since ? r.ids : [])));
+  const recent = new Set(Object.entries(dives).flatMap(([d, r]) => (d !== k && daysApart(d, k) <= REST ? r.ids : [])));
   const spare = shuffle(PLAYABLE, seeded(`fresh-${k}`)).filter((p) => !recent.has(p.id) && !dive.includes(p));
   return dive.map((p, i) => {
     if (!recent.has(p.id) || !spare.length) return p;
