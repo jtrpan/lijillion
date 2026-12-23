@@ -44,6 +44,7 @@ function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
 export function CountUp({ to, ms = 700 }: { to: number; ms?: number }) {
   const el = useRef<HTMLSpanElement>(null);
   useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return void (el.current!.textContent = String(to));
     const t0 = performance.now();
     let raf = 0;
     const step = (t: number) => {

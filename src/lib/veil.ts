@@ -1,9 +1,11 @@
 // Answers ship veiled (rot13 letters, rot5 digits) so a peek at the bundle or devtools doesn't spoil them.
 // Not security: it only stops accidental spoilers. Same function both ways; gzip compresses it as well as plain text.
-export const unveil = (s: string) =>
-  s.replace(/[a-zA-Z0-9]/g, (c) => {
-    const n = c.charCodeAt(0);
-    if (n <= 57) return String((n - 48 + 5) % 10);
-    const base = n <= 90 ? 65 : 97;
-    return String.fromCharCode(base + ((n - base + 13) % 26));
-  });
+// Byte by byte through a table: it runs on the whole prompt bank before the first screen, so it has to be quick on a phone.
+const FLIP = new Uint8Array(256).map((_, n) =>
+  n >= 48 && n <= 57 ? 48 + ((n - 48 + 5) % 10) : n >= 65 && n <= 90 ? 65 + ((n - 65 + 13) % 26) : n >= 97 && n <= 122 ? 97 + ((n - 97 + 13) % 26) : n,
+);
+export const unveil = (s: string) => {
+  const b = new TextEncoder().encode(s); // accents and emoji are bytes ≥ 128 in UTF-8: left alone
+  for (let i = 0; i < b.length; i++) b[i] = FLIP[b[i]];
+  return new TextDecoder("utf-8", { ignoreBOM: true }).decode(b);
+};

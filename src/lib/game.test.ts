@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index } from "./match.ts";
+import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
@@ -285,3 +286,15 @@ test("a dive never repeats a prompt he played in the last 60 days, even after th
   assert.deepEqual(freshDive(k, {}, k), diveFor(k));
 });
 
+
+test("the veil hides letters and digits, and comes off exactly", () => {
+  const s = JSON.stringify(PROMPTS);
+  assert.equal(unveil(unveil(s)), s);
+  assert.equal(unveil("Max 33 é 🏮"), "Znk 88 é 🏮");
+});
+
+test("a save from the live version (Dec 2026) still reads: streak and career", () => {
+  const dives: Dives = JSON.parse(JSON.parse(readFileSync(new URL("../../scripts/qa-save.json", import.meta.url), "utf8"))["mattillion:dives"]);
+  assert.equal(streak(dives, "2026-12-23"), 2);
+  assert.equal(careerStats(dives, "2026-12-23").played, 2);
+});
