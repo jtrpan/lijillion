@@ -131,23 +131,37 @@ test("batch 3 prompts", () => {
   assert.equal(judge(get("lol-region"), "Runeterra").tier, "miss");
 });
 
-test("daily matches: 7 different games, tier 1 most often, rotations don't repeat early", () => {
-  const per = { 0: 0, 1: 0, 2: 0, 3: 0 }, last = new Map<string, string>();
-  let k = "2026-12-26";
-  for (let i = 0; i < 300; i++, k = addDays(k, 1)) {
+test("daily matches: 7 different games, tier 1 most often, nothing dealt twice within 60 days, pinned days included", () => {
+  const per = { 0: 0, 1: 0, 2: 0, 3: 0 }, cats: Record<string, number> = {}, last = new Map<string, number>(), again: string[] = [];
+  let k = "2026-10-26"; // the first dealt day
+  for (let i = 0; i < 425; i++, k = addDays(k, 1)) {
     const d = diveFor(k);
     assert.equal(d.length, 7, k);
-    assert.equal(new Set(d.map((p) => gameOf(p.category))).size, 7, `${k}: two rounds from one game`);
+    assert.ok(d.every((p) => !p.placeholder), `${k}: a placeholder`);
+    if (!DAILY_DIVES[k]) assert.equal(new Set(d.map((p) => gameOf(p.category))).size, 7, `${k}: two rounds from one game`);
     for (const p of d) {
       per[tierOf(p.category)]++;
-      // a prompt comes back only after the rest of its category has had a turn
-      const n = PLAYABLE.filter((q) => q.category === p.category).length;
-      if (n >= 6 && last.has(p.id)) assert.ok(addDays(last.get(p.id)!, 3) <= k, `${p.id} repeats too soon (${last.get(p.id)} → ${k})`);
-      last.set(p.id, k);
+      cats[p.category] = (cats[p.category] ?? 0) + 1;
+      if (i - (last.get(p.id) ?? -99) <= 60) again.push(`${p.id} on ${k}, ${i - last.get(p.id)!} days after the last time`);
+      last.set(p.id, i);
     }
   }
-  assert.ok(per[1] / 300 > 1.5, `tier 1 averages ${(per[1] / 300).toFixed(2)} rounds a match`);
-  assert.ok(per[1] > per[2] && per[2] > 0 && per[3] > 0 && per[0] > 0, JSON.stringify(per));
+  assert.deepEqual(again, []);
+  const byCat = (t: number) => { const cs = Object.keys(cats).filter((c) => tierOf(c) === t); return cs.reduce((n, c) => n + cats[c], 0) / cs.length; };
+  assert.ok(byCat(1) > byCat(2) && byCat(2) > byCat(3) && byCat(3) > byCat(0), `rounds per category by tier: ${[1, 2, 3, 0].map(byCat)}`);
+  assert.ok(per[1] / 425 > 1, `tier 1 averages ${(per[1] / 425).toFixed(2)} rounds a match`);
+});
+
+test("everyone gets the same match while the bank stays the same, whatever days they skipped or caught up on", () => {
+  const every: Dives = {}, now: Dives = {};
+  let k = "2026-12-25";
+  for (let i = 0; i < 120; i++, k = addDays(k, 1)) {
+    const ids = diveFor(k).map((p) => p.id);
+    assert.deepEqual(freshDive(k, every).map((p) => p.id), ids, k);
+    assert.deepEqual(freshDive(k, now).map((p) => p.id), ids, k);
+    every[k] = { ids, outcomes: [], playedOn: k };
+    if (i % 3) now[k] = { ids, outcomes: [], playedOn: addDays(k, i % 5) }; // skips days, plays others late
+  }
 });
 
 test("the James test: common names and words never get autocorrected into answers", () => {
@@ -284,14 +298,14 @@ test("career profile: career stats", () => {
 
 test("a dive never repeats a prompt he played in the last 60 days, even after the bank changes", () => {
   const k = "2027-01-20";
-  const played = diveFor(k).slice(0, 4).map((p) => p.id); // as if a reshuffle had dealt these to him last week
+  const before = diveFor(k).map((p) => p.id), played = before.slice(0, 4); // as if a reshuffle had dealt these to him last week
   const dives: Dives = { "2027-01-13": { ids: played, outcomes: [], playedOn: "2027-01-13" } };
-  const fresh = freshDive(k, dives, k).map((p) => p.id);
+  const fresh = freshDive(k, dives).map((p) => p.id);
   assert.equal(new Set(fresh).size, 7);
   assert.deepEqual(fresh.filter((id) => played.includes(id)), []);
   assert.deepEqual(fresh.slice(4), diveFor(k).slice(4).map((p) => p.id)); // only the repeats change
-  assert.deepEqual(fresh, freshDive(k, dives, k).map((p) => p.id)); // same history, same dive
-  assert.deepEqual(freshDive(k, {}, k), diveFor(k));
+  assert.deepEqual(fresh, freshDive(k, dives).map((p) => p.id)); // same history, same dive
+  assert.deepEqual(freshDive(k, {}).map((p) => p.id), before); // a swap for one player never leaks into the deal
 });
 
 
