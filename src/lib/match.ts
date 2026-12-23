@@ -39,6 +39,7 @@ function numbers(w: string[]): string[] {
   return out;
 }
 
+const PLAIN = /^[a-z0-9]+(?: [a-z0-9]+)*$/;
 /** Normalised words: case, accents, punctuation, a leading "the/a/an", number words and II–XX don't matter. */
 export function norm(s: string): string {
   const plain = /^[\x00-\x7f]*$/.test(s) ? s.toLowerCase() : s
@@ -46,7 +47,8 @@ export function norm(s: string): string {
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/[æœøłßđðþıħ]/g, (c) => LETTERS[c]);
-  const t = plain
+  // Most names are plain words already: skipping the clean-up halves the index build on the 225k-game list.
+  const t = PLAIN.test(plain) ? plain : plain
     .replace(/&/g, " and ")
     .replace(/\+/g, " plus ")
     .replace(/#/g, " sharp ")
@@ -69,6 +71,8 @@ export const key = (s: string) => norm(s).replace(/ /g, "");
 const stem = (w: string) =>
   w.length < 4 ? w : /ies$/.test(w) ? w.slice(0, -3) + "y" : /(ss|sh|ch|x|z|o)es$/.test(w) ? w.slice(0, -2) : /[^su]s$/.test(w) ? w.slice(0, -1) : w;
 const stemKey = (s: string) => norm(s).split(" ").map(stem).join("");
+/** stemKey() of words that are normalised already; only a leading article or a number word would change on a second pass. */
+const stemWords = (w: string[]) => (/^(the|a|an)$/.test(w[0]) || w.some((t) => SPECIAL.has(t)) ? stemKey(w.join(" ")) : w.map(stem).join(""));
 const NOT_PLURAL = new Set(["frances"]);
 
 /** Damerau-Levenshtein distance (optimal string alignment): a swap of two neighbouring letters is one typo. Stops early past `max`. */
@@ -128,8 +132,7 @@ export function index(p: Prompt): Index {
   // ponytail: past 10k names (225k games, 17k swimmers) an obscure name only matches exactly; typo-fixing would always find *some* game
   // ("Sonos" → "Sono") and scanning them all is too slow. The famous head keeps typo and partial matching.
   const huge = !!list && TIER_ORDER.reduce((n, t) => n + ((list[t] as string[] | undefined)?.length ?? 0), 0) > 10_000;
-  const add = (s: string, a: Answer, how: How) => {
-    const n = norm(s), k = n.replace(/ /g, "");
+  const add = (s: string, a: Answer, how: How, n = norm(s), k = n.replace(/ /g, "")) => {
     if (k && !exact.has(k)) exact.set(k, { a, k, w: n.split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
   };
   for (const a of p.answers) [a.text, ...(a.aliases ?? [])].forEach((s, i) => add(s, a, i ? "alias" : "exact"));
@@ -138,18 +141,18 @@ export function index(p: Prompt): Index {
   if (list) {
     for (const t of TIER_ORDER)
       for (const text of (list[t] ?? []) as string[]) {
-        const k = key(text);
+        const n = norm(text), k = n.replace(/ /g, "");
         if (k && !byName.has(k)) {
           const tier = p.headByHand ? "deep-cut" : t;
           const a = { text, tier, points: POINTS[tier] };
           byName.set(k, a);
-          add(text, a, "list");
+          add(text, a, "list", n, k);
         }
       }
     for (const text of list.exact ?? []) {
-      const k = key(text);
+      const n = norm(text), k = n.replace(/ /g, "");
       const tier = isCommon(k) ? "schooler" : "deep-cut"; // a show called "Bob" is real, but no brag
-      if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: norm(text).split(" "), how: "list", x: true, only: true });
+      if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: n.split(" "), how: "list", x: true, only: true });
     }
   }
   // Short forms → full names. Hand-written ones first, so they beat generated ones.
@@ -205,7 +208,7 @@ export function index(p: Prompt): Index {
   }
   const stems = new Map<string, Entry | null>();
   for (const e of exact.values()) {
-    const s = stemKey(e.w.join(" "));
+    const s = stemWords(e.w);
     const other = stems.get(s);
     stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
   }
