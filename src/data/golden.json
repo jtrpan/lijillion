@@ -16152,7 +16152,8 @@
       "axe",
       "fth",
       "sigma shield",
-      "monkey bubble"
+      "monkey bubble",
+      "Hog Hook"
     ],
     "reject": [
       "nano boost",
@@ -16186,7 +16187,12 @@
       "winston bubble",
       "charge",
       "spike guard",
-      "commanding shout"
+      "commanding shout",
+      "Hog Hook",
+      "Monkey Ult",
+      "Monkey Leap",
+      "Doom Punch",
+      "Orisa Spin"
     ],
     "reject": [
       "dragonblade",
@@ -16217,7 +16223,11 @@
       "duplicate",
       "lights out",
       "tac visor",
-      "cryo freeze"
+      "cryo freeze",
+      "Clone",
+      "Tracer Blink",
+      "Roll",
+      "Soldier Ult"
     ],
     "reject": [
       "emp",
@@ -16347,7 +16357,9 @@
       "life grip",
       "swift step",
       "lunge",
-      "roll"
+      "roll",
+      "Mech Boost",
+      "Ball Roll"
     ],
     "reject": [
       "ice wall",
@@ -16572,7 +16584,8 @@
       "neon junction",
       "powder keg mine",
       "eichenwald",
-      "grimsvotn"
+      "grimsvotn",
+      "Circuit"
     ],
     "reject": [
       "lijiang tower",
@@ -16629,7 +16642,12 @@
       "die die die die",
       "fika express",
       "yeti catcher",
-      "a quiet night"
+      "a quiet night",
+      "Halt State",
+      "Overclocked",
+      "Whoa There!",
+      "Charge!",
+      "Air Strike"
     ],
     "reject": [
       "play of the game",
@@ -16725,7 +16743,8 @@
       "slicer",
       "hal-fred",
       "subjugator",
-      "push bot"
+      "push bot",
+      "Max"
     ],
     "reject": [
       "genji",
@@ -16791,7 +16810,9 @@
       "street fighter",
       "nano cola",
       "lny",
-      "xmas"
+      "xmas",
+      "Christmas Event",
+      "Christmas"
     ],
     "reject": [
       "fortnite",
@@ -16818,7 +16839,12 @@
       "nekomata ward",
       "reefdweller harpoon",
       "threadsap",
-      "concusive combustion"
+      "concusive combustion",
+      "Bola",
+      "Wall",
+      "Paradox Wall",
+      "Storm",
+      "Goo Cube"
     ],
     "reject": [
       "parry",
@@ -16843,7 +16869,8 @@
       "lurkers ambush",
       "feed the birds",
       "abstract landscape",
-      "werewolf"
+      "werewolf",
+      "Kelvin Dome"
     ],
     "reject": [
       "hook",
@@ -16869,7 +16896,9 @@
       "naptime",
       "dazzling trick",
       "feed the birds",
-      "sand blast"
+      "sand blast",
+      "Bola",
+      "Wall"
     ],
     "reject": [
       "frost grenade",
@@ -16919,7 +16948,8 @@
       "golden goose egg",
       "withering whip",
       "spirit strike",
-      "grit"
+      "grit",
+      "Extra Stam"
     ],
     "reject": [
       "enduring speed",
@@ -16942,7 +16972,8 @@
       "spirit sap",
       "opening rounds",
       "improved cooldown",
-      "kinetic dash"
+      "kinetic dash",
+      "Hex"
     ],
     "reject": [
       "sprint boots",
@@ -16966,7 +16997,9 @@
       "hollow point",
       "disarming hex",
       "fury trance",
-      "sharpshoter"
+      "sharpshoter",
+      "Fort",
+      "Surge"
     ],
     "reject": [
       "unstoppable",
@@ -16990,7 +17023,8 @@
       "healing tempo",
       "lightning scroll",
       "armor piercing rounds",
-      "collosus"
+      "collosus",
+      "Inhib"
     ],
     "reject": [
       "metal skin",
@@ -17036,7 +17070,9 @@
       "guardian ward",
       "split shot",
       "spirit sap",
-      "ethereal shift"
+      "ethereal shift",
+      "Hex",
+      "Silence"
     ],
     "reject": [
       "cheat death",
@@ -17182,7 +17218,9 @@
       "baba",
       "violet",
       "celeste",
-      "silver"
+      "silver",
+      "McGuinness",
+      "Vind"
     ],
     "reject": [
       "sinclair",
@@ -17397,7 +17435,8 @@
       "thana",
       "Charon",
       "persephonie",
-      "Medusa"
+      "Medusa",
+      "Than"
     ],
     "reject": [
       "Hercules",
@@ -17540,7 +17579,10 @@
       "Savage Deviljho",
       "Ebony Odogaron",
       "Tzitzi Ya Ku",
-      "velkana"
+      "velkana",
+      "Bagel Goose",
+      "Velk",
+      "Kush"
     ],
     "reject": [
       "Magnamalo",
@@ -17566,7 +17608,9 @@
       "Zorah Magdaros",
       "blackveil",
       "Fatalis",
-      "Shara Ishvalda"
+      "Shara Ishvalda",
+      "Velk",
+      "Kush"
     ],
     "reject": [
       "Rathalos",
@@ -17642,7 +17686,10 @@
       "Secluded Valley",
       "Confluence of Fates",
       "coral highlands",
-      "Origin Isle"
+      "Origin Isle",
+      "Coral",
+      "Elders",
+      "Guiding"
     ],
     "reject": [
       "Shrine Ruins",
@@ -17673,7 +17720,10 @@
       "Espinas",
       "Lagombi",
       "seregios",
-      "Furious Rajang"
+      "Furious Rajang",
+      "Magna",
+      "Gore",
+      "Bish"
     ],
     "reject": [
       "Nergigante",
@@ -17754,7 +17804,12 @@
       "Infernal Springs",
       "Forlorn Arena",
       "jungle",
-      "Flooded Forest"
+      "Flooded Forest",
+      "Shrine",
+      "Frost",
+      "Lava",
+      "Flooded",
+      "Sandy"
     ],
     "reject": [
       "Ancient Forest",
@@ -17783,10 +17838,10 @@
       "Self-Same Trial",
       "counting house",
       "Candlekeep",
-      "Underdark",
       "Avernus",
       "wyrms crossing",
-      "Sussur Tree"
+      "Sussur Tree",
+      "Hell"
     ],
     "reject": [
       "Act 3",
@@ -17836,7 +17891,8 @@
       "Ability Drain",
       "Awakened",
       "Psionic Backlash",
-      "Mind Sanctuary"
+      "Mind Sanctuary",
+      "Cull"
     ],
     "reject": [
       "Detect Thoughts",
@@ -17893,7 +17949,9 @@
       "Way of Shadow",
       "Death Domain",
       "Wild Magic Sorcerer",
-      "open hand"
+      "open hand",
+      "AT",
+      "Storm Sorc"
     ],
     "reject": [
       "Barbarian",
@@ -17958,7 +18016,16 @@
       "phone hack",
       "welcom mat",
       "airjab",
-      "lifeline"
+      "lifeline",
+      "Thatcher EMP",
+      "Pulse Scanner",
+      "Hibana Pellets",
+      "Kaid Claw",
+      "Lesion Mines",
+      "Azami Kiba",
+      "Flores Drone",
+      "Zofia Launcher",
+      "Caveira Pistol"
     ],
     "reject": [
       "C4",
@@ -17996,7 +18063,8 @@
       "tcsg12",
       "usp",
       "bosg",
-      "d50"
+      "d50",
+      "T5"
     ],
     "reject": [
       "AK-47",
@@ -18023,7 +18091,9 @@
       "mina sky",
       "craig jenson",
       "Mark Chandar",
-      "ngugi furaha"
+      "ngugi furaha",
+      "Ryad",
+      "Yumiko"
     ],
     "reject": [
       "ash",
@@ -18104,7 +18174,8 @@
       "kali",
       "dokk",
       "zofia",
-      "solis"
+      "solis",
+      "Dok"
     ],
     "reject": [
       "sledge",
@@ -18130,7 +18201,8 @@
       "striker",
       "deimos",
       "solid snake",
-      "grim"
+      "grim",
+      "Tbird"
     ],
     "reject": [
       "kali",
@@ -18251,7 +18323,20 @@
       "margaret kohere",
       "jackson williams",
       "isa wegner",
-      "enea guarino"
+      "enea guarino",
+      "Ajay",
+      "Kairi",
+      "Ramya",
+      "Obi",
+      "Xiomara",
+      "Natalie",
+      "Anita",
+      "Mary",
+      "Walter",
+      "Alexander",
+      "Elliott",
+      "Elliot",
+      "Jackson"
     ],
     "reject": [
       "pathfinder",
@@ -18281,7 +18366,9 @@
       "offshore rig",
       "containment",
       "runof",
-      "caustic"
+      "caustic",
+      "Watchtower",
+      "Watch Tower"
     ],
     "reject": [
       "fragment",
@@ -18380,7 +18467,14 @@
       "shotgun bolt",
       "vault key",
       "3x",
-      "anvil receiver"
+      "anvil receiver",
+      "Nade",
+      "Arc",
+      "Helm",
+      "Purple Helmet",
+      "Purple Bag",
+      "Gold Bag",
+      "Blue Bag"
     ],
     "reject": [
       "wingman",
@@ -18416,7 +18510,13 @@
       "rapid fire frame",
       "zen moment",
       "envious assassin",
-      "explosive payload"
+      "explosive payload",
+      "FTTC",
+      "Golden Tri",
+      "Destab",
+      "Bait n Switch",
+      "ALH",
+      "Full Auto"
     ],
     "reject": [
       "gjallarhorn",
@@ -18502,7 +18602,13 @@
       "tarrabah",
       "acrius",
       "nullify",
-      "bequest"
+      "bequest",
+      "Malice",
+      "ToM",
+      "Rufus",
+      "Acasia's",
+      "Midha's",
+      "Koraxis"
     ],
     "reject": [
       "gjallarhorn",
@@ -18569,7 +18675,9 @@
       "savathun",
       "knights",
       "templar",
-      "brig"
+      "brig",
+      "Gaul",
+      "Xivu"
     ],
     "reject": [
       "cayde",
@@ -18577,7 +18685,8 @@
       "master chief",
       "zavala",
       "xur",
-      "gjallarhorn"
+      "gjallarhorn",
+      "Ghost"
     ]
   },
   "destiny-release": {
@@ -18603,7 +18712,9 @@
       "red war",
       "black armory",
       "undying",
-      "taken spring"
+      "taken spring",
+      "TWQ",
+      "TFS"
     ],
     "reject": [
       "vault of glass",
@@ -18671,7 +18782,8 @@
       "Mechanical Marquise 2.0",
       "Bandit Gangs",
       "Sunny Advocates",
-      "Drillbit Duchy"
+      "Drillbit Duchy",
+      "VB"
     ],
     "reject": [
       "Fox",
@@ -18792,7 +18904,9 @@
       "Defender of Catan",
       "Swift Journey",
       "Robber Attacks",
-      "Wedding"
+      "Wedding",
+      "Army",
+      "Plenty"
     ],
     "reject": [
       "Settlement",
@@ -18823,7 +18937,8 @@
       "Harbor Settlement",
       "Wonder",
       "Theatre",
-      "Aquaduct"
+      "Aquaduct",
+      "Dev"
     ],
     "reject": [
       "Sheep",
@@ -18888,7 +19003,8 @@
       "Gas Limiter",
       "Extra Life",
       "Buffet",
-      "Combiner"
+      "Combiner",
+      "Research"
     ],
     "reject": [
       "Steak",
@@ -18955,7 +19071,8 @@
       "Bronze Orb",
       "Repulsor",
       "Spire Spear",
-      "The Maw"
+      "The Maw",
+      "Repto"
     ],
     "reject": [
       "Ironclad",
@@ -18984,7 +19101,11 @@
       "Distilled Chaos",
       "Heart of Iron",
       "Elixer",
-      "Skill Potion"
+      "Skill Potion",
+      "Str",
+      "Dex",
+      "Juice",
+      "Capacity"
     ],
     "reject": [
       "Health Potion",
@@ -19014,7 +19135,13 @@
       "We Meet Again",
       "Moai Head",
       "Winding Halls",
-      "Designer"
+      "Designer",
+      "Idol",
+      "Golden Wing",
+      "Hypnotizing Mushrooms",
+      "Match",
+      "Tomb of Red Mask",
+      "Note"
     ],
     "reject": [
       "Merchant",
@@ -19048,7 +19175,11 @@
       "Grovetender",
       "Larva",
       "False Son",
-      "Overloading worm"
+      "Overloading worm",
+      "Queen",
+      "Elder",
+      "Scav",
+      "Twisted Scav"
     ],
     "reject": [
       "Commando",
@@ -19079,7 +19210,18 @@
       "Prime Meridian",
       "Conduit Canyon",
       "A Moment Fractured",
-      "Simulacrum"
+      "Simulacrum",
+      "Wetlands",
+      "Aspect",
+      "Delta",
+      "Acres",
+      "Depths",
+      "Grove",
+      "Meadow",
+      "Ambry",
+      "Sulphur Pools",
+      "Aphelian",
+      "Sanctuary"
     ],
     "reject": [
       "Petrichor V",
@@ -19150,7 +19292,11 @@
       "AMR",
       "Spear",
       "Hive",
-      "Dominater"
+      "Dominater",
+      "Incendiary Breaker",
+      "GP",
+      "MG",
+      "Flag"
     ],
     "reject": [
       "Eagle Airstrike",
@@ -19186,7 +19332,9 @@
       "Hive Lord",
       "Radical",
       "Gatekeeper",
-      "Fleshmob"
+      "Fleshmob",
+      "Zerker",
+      "Jet Trooper"
     ],
     "reject": [
       "Terminids",
@@ -19224,7 +19372,15 @@
       "Mehal Sefari",
       "Caravan",
       "Crossbow man",
-      "Land Ironclad"
+      "Land Ironclad",
+      "Crossbow",
+      "Xbow",
+      "Comp Bow",
+      "Longbow",
+      "Stealth",
+      "Sub",
+      "Mech Inf",
+      "SAM"
     ],
     "reject": [
       "Gandhi",
@@ -19323,7 +19479,13 @@
       "Salar de Uyuni",
       "Zuma Rock",
       "Uluru",
-      "Hotel des Invalides"
+      "Hotel des Invalides",
+      "Taj",
+      "Pharos",
+      "Machu",
+      "Liberty",
+      "Mount Mulu",
+      "Mulu"
     ],
     "reject": [
       "Great Wall of China",

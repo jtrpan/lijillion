@@ -183,13 +183,16 @@ export default {
   }),
   async OW_ACHIEVEMENTS() {
     const w = await wikitext("Achievements", OW), wiki = [...w.matchAll(/\{\{Achievement\|\s*(?:1=)?([^|{}]+?)\s*\|/g)].map((m) => m[1].replace("Shocking Suprise", "Shocking Surprise"));
+    // Orisa's, Pharah's and Doomfist's first ones left the page when Overwatch 2 came out: read them off the page as it was in 2020.
+    const then = (await api(OW, { action: "query", prop: "revisions", titles: "Achievements", rvlimit: "1", rvstart: "2021-01-01T00:00:00Z", rvdir: "older", rvprop: "content", rvslots: "main" })).query.pages[0].revisions[0].slots.main.content;
+    for (const m of then.matchAll(/\{\{Achievement\|\s*(?:1=)?([^|{}]+?)\s*\|/g)) if (!wiki.some((n) => key(n) === key(m[1]))) wiki.push(m[1]);
     // Steam's own list, with how many players have each one: the second source, and the order.
     const html = (await get("https://steamcommunity.com/stats/2357570/achievements/?l=english", { text: true })).replace(/\\+"/g, '"');
     const share = new Map((await get("https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v0002/?gameid=2357570")).achievementpercentages.achievements.map((a) => [a.name, Number(a.percent)]));
     const steam = [...html.matchAll(/"api_name":"([^"]+)","name":"([^"]+)"/g)].map((m) => ({ name: m[2], pct: share.get(m[1]) ?? 0 })).sort((a, b) => b.pct - a.pct);
     if (steam.length < 50) throw new Error(`Steam: ${steam.length} achievements`);
     const known = new Set(steam.map((a) => key(a.name))), rest = wiki.filter((n) => !known.has(key(n)) && n !== "Adaption"); // the wiki misspells Adaptation
-    return { ...result(`Overwatch Wiki, Achievements: every {{Achievement}} record (general, hero, map, event) + Steam's achievement list (${steam.length})`, [...steam.map((a) => a.name), ...rest]),
+    return { ...result(`Overwatch Wiki, Achievements: every {{Achievement}} record (general, hero, map, event), plus the page's July 2020 version for the ones since removed + Steam's achievement list (${steam.length})`, [...steam.map((a) => a.name), ...rest]),
       method: "Steam's own list in order of the share of players who have each one, then the ones only on the wiki.", tiers: { schooler: steam.map((a) => a.name), "deep-cut": unique(rest) } };
   },
   async OW_CONTROL_POINTS() {
