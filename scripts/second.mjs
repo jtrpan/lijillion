@@ -26,7 +26,24 @@ async function googleGlossary() {
 }
 googleGlossary.from = "developers.google.com/machine-learning/glossary";
 /** LIST: [[host, categories], ..., drop?] ; a plain array of strings is names read off a page (say where in the comment). */
-export const SECOND = {
+export // Bar books Wikipedia has no pages for (Rum Punch, Bahama Mama, Screaming Orgasm): TheCocktailDB (alcoholic drinks only) and Mr. Boston's guide.
+const barBooks = Object.assign(async () => {
+  const csv = async (file) => (await get(`https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2020/2020-05-26/${file}`, { text: true })).split("\n").slice(1)
+    .map((l) => [...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2]).replace(/""/g, '"')));
+  const db = (await csv("cocktails.csv")).filter((r) => /^(alcoholic|optional alcohol)$/i.test(r[4]) && !/Homemade Liqueur|Cocoa|Soft Drink/.test(r[5])).map((r) => r[1]);
+  // "Gin Cocktail" and "Duke Cocktail" keep the last word (gin alone is no cocktail); plain drinks and the guides' typos go.
+  const plain = /^(lemonade|pink lemonade|chocolate milk|champagne|applejack|tequila( straight)?|absinthe|calvados|dubonnet|plain vermouth|virgin|gaugin|cherry (rum|wine)|clamato|cappuccino|cream soda|limeade|port wine|sloe gin|(rye|irish|scotch) whisk(e?y)|.* on the rocks|.*(highballl|coooler|cocktai|sunries|blosson)|hawaiin|seaboabd|cuba libra|tennesee mud|(gluehwein|glogg))$/i;
+  const james = new Set(JSON.parse(readFileSync(new URL("../src/data/james.json", import.meta.url), "utf8")).words.map(key));
+  const live = [];
+  for (const c of "abcdefghijklmnopqrstuvwxyz123456789") for (const d of (await get(`https://www.thecocktaildb.com/api/json/v1/1/search.php?f=${c}`)).drinks ?? [])
+    if (/^(alcoholic|optional alcohol)$/i.test(d.strAlcoholic) && !/Homemade Liqueur|Cocoa|Soft Drink/.test(d.strCategory)) live.push(d.strDrink);
+  return [...new Set([...db, ...live, ...(await csv("boston_cocktails.csv")).map((r) => r[0])])].filter((n) => n && !/[_*,]/.test(n))
+    .map((n) => n.replace(/ \(.*\)$| - .*$/, "").replace(/ (#|No\. ?)?\d$/, "").trim())
+    .map((n) => { const s = n.replace(/ Cocktail$/i, ""); return isCommonWord(s) || plain.test(s) ? n : s; })
+    .filter((n) => !plain.test(n) && !james.has(key(n)));
+}, { from: "TheCocktailDB (alcoholic drinks) and Mr. Boston Bartender's Guide, TidyTuesday 2020-05-26 + thecocktaildb.com's API" });
+
+const SECOND = {
   OFFICE_CHARACTERS: [[f("theoffice"), ["Characters"]], /^(Chris Finch|Dawn Tinsley|Gareth Keenan|Keith Bishop|Garbage|Background .*|Dunder Mifflin .*)$/],
   FRIENDS_CHARACTERS: [[f("friends"), ["Characters", "Friends Characters"]]],
   SIMPSONS_CHARACTERS: [[f("simpsons"), ["Characters", "Recurring characters", "Tapped Out characters", "One-time characters"]], /in The Simpsons$|Griffin$/],
@@ -87,7 +104,7 @@ export const SECOND = {
   // + every "X breads" category under Category:Breads by country and Category:Breads (Breadstick is only under Italian breads)
   BREADS: [[W, ["Breads", "Flatbreads", "Sourdough breads", "Sweet breads", "Quick breads", "Yeast breads", "Buns", "Easter bread", "Breads of the Czech Republic", "Flatbread dishes",
     ..."Albanian|Algerian|American|Argentine|Armenian|Australian|Austrian|Azerbaijani|Belgian|Brazilian|British|Chilean|Chinese|Egyptian|Emirati|Finnish|French|French Polynesian|German|Greek|Hungarian|Icelandic|Indian|Indonesian|Iranian|Irish|Israeli|Italian|Jamaican|Japanese|Korean|Malaysian|Mexican|Moroccan|New Zealand|Norwegian|Pakistani|Philippine|Polish|Portuguese|Romanian|Serbian|South African|South Asian|South Korean|Spanish|Sri Lankan|Swedish|Swiss|Taiwanese|Turkish|Ukrainian|Yemeni|African|Arab|Caribbean|Jewish|Latin American|Southeast Asian".split("|").map((c) => `${c} breads`)]], /knife|machine|trough|plate$|price|process|alveograph|yeast|token|sauce$|^Bread in|^(Bread|Loaf|Alphitomancy|Breadcrumbs)$|^(Proofing|Staling|Pre-ferment|Sponge and dough|Straight dough|Khrushchev dough|Toast rack|Cinnamon Roll Day|Abingdon bun throwing|Bolludagur|Nordic bread culture|Persian|Pas Yisroel|Evangeline Maid|Gyoza|Migas|Açorda|Gyros|Pizza|Kottu|Wrap|Matzah pizza|Matzo lasagna|Goat roti|Beirute)$|^(Indian|Mexican) breads$|sourdough starter|Sourdough Library|^(Trencherman|Trencher-knives|Olive salad|Golden Table|Table of Showbread|Churro wagon|Pullman pan|Everlasting|Pandan|Toscano|Carioca|Dipping sticks?)$/i],
-  COCKTAILS: [[W, "gin|vodka|light rum|rum|whisky|tequila|brandy|liqueur|wine|beer|vermouth|absinthe|bitters|coffee liqueur|fruit liqueur|lemon juice|eggs|cola".split("|").map((x) => `Cocktails with ${x}`)]],
+  COCKTAILS: [[W, "gin|vodka|light rum|rum|whisky|tequila|brandy|liqueur|wine|beer|vermouth|absinthe|bitters|coffee liqueur|fruit liqueur|lemon juice|eggs|cola".split("|").map((x) => `Cocktails with ${x}`)], barBooks],
   CHESS_OPENINGS: [[W, ["Chess openings"]], /^(Chess opening|Closed Game|Encyclopaedia)/],
   AI_TERMS: [[W, ["Machine learning", "Artificial intelligence", "Deep learning", "Large language models", "Generative AI", "Artificial neural networks"]], googleGlossary, /^(Outline|2025–|The 2028)|journals|shortage/],
   HOCKEY_TERMS: [[W, ["Ice hockey terminology"]], /^Glossary/],

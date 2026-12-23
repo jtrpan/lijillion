@@ -2036,7 +2036,20 @@
       "Frost Queen's Claim",
       "Zeke's Herald",
       "Zhonya's Hourglas",
-      "Runaan's Huricane"
+      "Runaan's Huricane",
+      "anathema's chains",
+      "madred's bloodrazor",
+      "hunter's potion",
+      "ranger's trailblazer",
+      "poacher's knife",
+      "jaurim's fist",
+      "oracle's elixir",
+      "trickster's glass",
+      "doran's lost shield",
+      "jak'sho",
+      "spellthiefs",
+      "dcap",
+      "sorcs"
     ],
     "reject": [
       "Trinity Force",
@@ -3630,7 +3643,15 @@
       "sculpture",
       "carpet",
       "family tree",
-      "stained glass"
+      "stained glass",
+      "family portrait",
+      "word art",
+      "scroll",
+      "embroidery",
+      "kite",
+      "floating shelves",
+      "led sign",
+      "wall hanging"
     ],
     "reject": [
       "Sofa",
@@ -4682,7 +4703,21 @@
       "Lychee martini",
       "Vodka water",
       "Tequila soda",
-      "Trash can"
+      "Trash can",
+      "rum punch",
+      "vodka tonic",
+      "kir royale",
+      "vodka sour",
+      "rum runner",
+      "bahama mama",
+      "gin rickey",
+      "vodka gimlet",
+      "screaming orgasm",
+      "white sangria",
+      "spicy marg",
+      "long island",
+      "strawberry margarita",
+      "tequila mockingbird"
     ],
     "reject": [
       "Beer",
@@ -4690,7 +4725,11 @@
       "Coke",
       "Milk",
       "Heineken",
-      "Ketchup"
+      "Ketchup",
+      "gin",
+      "vodka",
+      "tequila",
+      "lemonade"
     ]
   },
   "bread": {
@@ -8945,7 +8984,8 @@
       "capito",
       "lowdon",
       "frank williams",
-      "alunni bravi"
+      "alunni bravi",
+      "arrivabene"
     ],
     "reject": [
       "Zak Brown",
@@ -10333,7 +10373,12 @@
       "Gridlock",
       "Striker",
       "Solid Snake",
-      "Snake"
+      "Snake",
+      "doki",
+      "fuse",
+      "dokebi",
+      "mav",
+      "thatch"
     ],
     "reject": [
       "Jäger",
@@ -15458,7 +15503,8 @@
       "Horizon",
       "Ash",
       "Axle",
-      "Alter"
+      "Alter",
+      "octain"
     ],
     "reject": [
       "Gibraltar",
@@ -20682,7 +20728,10 @@
       "busan sanctuary",
       "Control",
       "Uni",
-      "Mecha base"
+      "Mecha base",
+      "labs",
+      "sublevel",
+      "downtown samoa"
     ],
     "reject": [
       "ilios",
@@ -21686,7 +21735,10 @@
       "Urchin",
       "Obsidian",
       "Poly",
-      "Gem of Iso"
+      "Gem of Iso",
+      "magis",
+      "bumbas",
+      "titans"
     ],
     "reject": [
       "Infinity Edge",
@@ -21857,7 +21909,15 @@
       "Origin Isle",
       "Coral",
       "Elders",
-      "Guiding"
+      "Guiding",
+      "rotten veil",
+      "caverns",
+      "gathering hub",
+      "celestial pursuit",
+      "canteen",
+      "smithy",
+      "training area",
+      "tradeyard"
     ],
     "reject": [
       "Shrine Ruins",
@@ -23358,7 +23418,8 @@
       "Repulsor",
       "Spire Spear",
       "The Maw",
-      "Repto"
+      "Repto",
+      "deca and donu"
     ],
     "reject": [
       "Ironclad",
@@ -23586,7 +23647,9 @@
       "Incendiary Breaker",
       "GP",
       "MG",
-      "Flag"
+      "Flag",
+      "solo silo",
+      "nade pistol"
     ],
     "reject": [
       "Eagle Airstrike",
@@ -26105,7 +26168,8 @@
       "kubica",
       "russell",
       "perez",
-      "zonta"
+      "zonta",
+      "kevin magnussen"
     ]
   },
   "f1-canadian-gp-winner": {
@@ -26899,7 +26963,15 @@
       "lap penalty",
       "stop & go",
       "10 place grid penalty",
-      "repremand"
+      "repremand",
+      "10 second stop and go",
+      "back of grid",
+      "suspended fine",
+      "cost cap penalty",
+      "wind tunnel time reduction",
+      "constructors points deduction",
+      "fined",
+      "start from pit lane"
     ],
     "reject": [
       "yellow card",
@@ -27064,7 +27136,8 @@
       "STR",
       "Kick",
       "Stake F1",
-      "Caddy"
+      "Caddy",
+      "mercedes benz"
     ],
     "reject": []
   },
@@ -27546,7 +27619,9 @@
       "apt.",
       "toxic till the end",
       "two years",
-      "Electrical Safety Song"
+      "Electrical Safety Song",
+      "hylt",
+      "pwf"
     ],
     "reject": [
       "Fancy",
@@ -29148,7 +29223,12 @@
   "mk8-driver": {
     "accept": [
       "koopalings",
-      "link botw"
+      "link botw",
+      "black yoshi",
+      "red yoshi",
+      "villager girl",
+      "champion link",
+      "baby bowser"
     ],
     "reject": []
   },
@@ -29528,7 +29608,12 @@
       "red bean soup",
       "shrimp rolls",
       "crystal dumpling",
-      "pan fried dumplings"
+      "pan fried dumplings",
+      "ham sui gok",
+      "squid tentacles",
+      "shrimp cheung fun",
+      "char siu so",
+      "pork puff"
     ],
     "reject": [
       "Sushi",
@@ -29538,7 +29623,9 @@
       "hamburger",
       "pho",
       "poutine",
-      "nachos"
+      "nachos",
+      "dim sum",
+      "jade garden restaurant"
     ]
   },
   "nhl-mascot": {
@@ -29985,7 +30072,9 @@
       "palisade",
       "watch tower",
       "spiral staircase",
-      "cistern"
+      "cistern",
+      "scullery",
+      "dining room"
     ],
     "reject": [
       "princess",
@@ -30846,5 +30935,13 @@
       "Khaz",
       "Quiyanna"
     ]
+  },
+  "hsbg-demon": {
+    "accept": [
+      "trickster",
+      "rewinder",
+      "weaver"
+    ],
+    "reject": []
   }
 }
