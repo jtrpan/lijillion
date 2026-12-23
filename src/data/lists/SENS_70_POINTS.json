@@ -1,0 +1,43 @@
+{
+ "name": "SENS_70_POINTS",
+ "source": "NHL stats API (skater summary, franchiseId 30): all 12 Senators with a 70-point season",
+ "retrieved": "2026-12-23",
+ "method": "Every one of the Senators with a 70-point season, most first. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22points%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D2%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+ice+hockey+nicknames"
+ ],
+ "shortForms": "surnames",
+ "tiers": {
+  "schooler": [
+   "Daniel Alfredsson",
+   "Alexei Yashin",
+   "Jason Spezza",
+   "Dany Heatley",
+   "Tim Stützle"
+  ],
+  "rare": [
+   "Erik Karlsson",
+   "Marian Hossa",
+   "Brady Tkachuk",
+   "Claude Giroux",
+   "Shawn McEachern",
+   "Drake Batherson",
+   "Radek Bonk"
+  ]
+ },
+ "aliases": {
+  "Alfredsson": "Daniel Alfredsson",
+  "Yashin": "Alexei Yashin",
+  "Spezza": "Jason Spezza",
+  "Heatley": "Dany Heatley",
+  "Stützle": "Tim Stützle",
+  "Karlsson": "Erik Karlsson",
+  "Hossa": "Marian Hossa",
+  "Tkachuk": "Brady Tkachuk",
+  "Giroux": "Claude Giroux",
+  "McEachern": "Shawn McEachern",
+  "Batherson": "Drake Batherson",
+  "Bonk": "Radek Bonk"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "name": "SENS_2017_RUN",
+ "source": "NHL stats API (skater + goalie summary, 2016-17 playoffs, franchiseId 30): all 26 Senators who played",
+ "retrieved": "2026-12-23",
+ "method": "Everyone who played for Ottawa in the 2017 playoffs, most games first. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D3%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&start=100&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D3%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&start=200&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D3%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=false&start=300&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D3%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://api.nhle.com/stats/rest/en/goalie/summary?isAggregate=false&isGame=false&start=0&limit=100&sort=%5B%7B%22property%22%3A%22gamesPlayed%22%2C%22direction%22%3A%22DESC%22%7D%2C%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=franchiseId%3D30%20and%20gameTypeId%3D3%20and%20seasonId%3C%3D20262027%20and%20seasonId%3E%3D19171918",
+  "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=List+of+ice+hockey+nicknames"
+ ],
+ "shortForms": "surnames",
+ "tiers": {
+  "schooler": [
+   "Dion Phaneuf",
+   "Clarke MacArthur",
+   "Bobby Ryan",
+   "Derick Brassard",
+   "Kyle Turris"
+  ],
+  "rare": [
+   "Zack Smith",
+   "Erik Karlsson",
+   "Mike Hoffman",
+   "Mark Stone",
+   "Jean-Gabriel Pageau",
+   "Cody Ceci",
+   "Craig Anderson",
+   "Marc Methot"
+  ],
+  "deep-cut": [
+   "Viktor Stalberg",
+   "Alexandre Burrows",
+   "Chris Wideman",
+   "Ryan Dzingel",
+   "Tom Pyatt",
+   "Fredrik Claesson",
+   "Tommy Wingels",
+   "Ben Harpur",
+   "Chris Neil",
+   "Chris Kelly",
+   "Mark Borowiecki",
+   "Mike Condon",
+   "Colin White"
+  ]
+ },
+ "aliases": {
+  "Phaneuf": "Dion Phaneuf",
+  "MacArthur": "Clarke MacArthur",
+  "Ryan": "Bobby Ryan",
+  "Brassard": "Derick Brassard",
+  "Turris": "Kyle Turris",
+  "Smith": "Zack Smith",
+  "Karlsson": "Erik Karlsson",
+  "Hoffman": "Mike Hoffman",
+  "Stone": "Mark Stone",
+  "Pageau": "Jean-Gabriel Pageau",
+  "Ceci": "Cody Ceci",
+  "Anderson": "Craig Anderson",
+  "Methot": "Marc Methot",
+  "Stalberg": "Viktor Stalberg",
+  "Burrows": "Alexandre Burrows",
+  "Wideman": "Chris Wideman",
+  "Dzingel": "Ryan Dzingel",
+  "Pyatt": "Tom Pyatt",
+  "Claesson": "Fredrik Claesson",
+  "Wingels": "Tommy Wingels",
+  "Harpur": "Ben Harpur",
+  "Neil": "Chris Neil",
+  "Kelly": "Chris Kelly",
+  "Borowiecki": "Mark Borowiecki",
+  "Condon": "Mike Condon",
+  "White": "Colin White"
+ }
+}
