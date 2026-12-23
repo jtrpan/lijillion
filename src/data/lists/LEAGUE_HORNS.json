@@ -4,6 +4,7 @@
  "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
+  "https://lol.fandom.com/api.php?action=cargoquery&format=json&limit=500&offset=0&tables=ScoreboardPlayers&fields=Champion%2C+COUNT%28*%29%3DN&where=DateTime_UTC+%3E%3D+%222019-01-01%22&group_by=Champion&order_by=COUNT%28*%29+DESC",
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
  ],
  "shortForms": "nicknames",
@@ -28,9 +29,11 @@
   "deep-cut": [
    "Yone",
    "Lillia",
+   "Bard",
    "Hecarim",
    "Skarner",
    "Irelia",
+   "Lissandra",
    "Yunara",
    "Kindred",
    "Elise",
@@ -38,6 +41,7 @@
    "Naafiri",
    "Karthus",
    "Smolder",
+   "Ivern",
    "Cho'Gath",
    "Zyra",
    "Veigar",
@@ -49,7 +53,9 @@
    "Shyvana",
    "Bel'Veth",
    "Kayn",
+   "Nunu & Willump",
    "Rengar",
+   "Evelynn",
    "Rammus"
   ]
  },
@@ -65,9 +71,12 @@
   "Ali": "Alistar",
   "Kass": "Kassadin",
   "ASol": "Aurelion Sol",
+  "Liss": "Lissandra",
   "Raka": "Soraka",
   "Hec": "Hecarim",
+  "Eve": "Evelynn",
   "Jarvan Lightshield": "Jarvan IV",
+  "Nunu": "Nunu & Willump",
   "Morde": "Mordekaiser",
   "Cho": "Cho'Gath",
   "Heca": "Hecarim",
@@ -75,11 +84,13 @@
   "Rhaast": "Kayn",
   "Elise Kythera Zaavan": "Elise",
   "Xan Irelia": "Irelia",
+  "Ivern Bramblefoot": "Ivern",
   "Jarvan Lightshield IV": "Jarvan IV",
   "Shieda Kayn": "Kayn",
   "Lamb and Wolf": "Kindred",
   "Sahn-Uzal": "Mordekaiser",
   "Ignacarious Gigantareno Rex Le Spes Offerentis": "Smolder",
-  "Erlok Grael": "Thresh"
+  "Erlok Grael": "Thresh",
+  "Willump": "Nunu & Willump"
  }
 }
