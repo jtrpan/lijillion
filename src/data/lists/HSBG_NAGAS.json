@@ -1,7 +1,7 @@
 {
  "name": "HSBG_NAGAS",
- "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 83 Naga that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
- "retrieved": "2026-12-20",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 108 Naga that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
+ "retrieved": "2026-12-23",
  "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
@@ -9,6 +9,7 @@
  ],
  "tiers": {
   "schooler": [
+   "Ominous Seer",
    "Deep-Sea Angler",
    "Glowscale",
    "Lava Lurker",
@@ -17,10 +18,10 @@
    "Zesty Shaker",
    "Sea Witch Zar'jira",
    "Storm Splitter",
-   "The Glad-iator",
-   "Daggerspine Thrasher"
+   "The Glad-iator"
   ],
   "rare": [
+   "Daggerspine Thrasher",
    "Deep Blue Crooner",
    "Reef Riffer",
    "Warden of Old",
@@ -28,23 +29,23 @@
    "Snail Cavalry",
    "Mini-Myrmidon",
    "Tidemistress Athissa",
-   "Ominous Seer",
    "Pashmar the Vengeful",
    "Private Chef",
    "Waverider",
    "Silivaz the Vindictive",
    "Tranquil Meditative",
+   "Firescale Hoarder",
    "Showy Cyclist",
    "Slitherspear, Lord of Gains",
    "Eventide Brute",
    "Fauna Whisperer",
    "Groundbreaker",
    "Surf n' Surf",
-   "Darkcrest Strategist"
+   "Darkcrest Strategist",
+   "Rimescale Priestess",
+   "Eelbound Archer"
   ],
   "deep-cut": [
-   "Rimescale Priestess",
-   "Eelbound Archer",
    "Shoal Commander",
    "Silent Swimmer",
    "Thaumaturgist",
@@ -61,7 +62,6 @@
    "Greedy Snaketongue",
    "Shellemental",
    "Wrathscale Rogue",
-   "Firescale Hoarder",
    "Greta Gold-Gun",
    "Bluesy Siren",
    "Cagey Conjurer",
@@ -95,7 +95,32 @@
    "Timewarped Secretary",
    "Timewarped Seer",
    "Timewarped Siren",
-   "Timewarped Summoner"
+   "Timewarped Summoner",
+   "Gatekeeper Amalgam",
+   "Amalgadon",
+   "Nightmare Par-tea Guest",
+   "Arid Atrocity",
+   "Motley Phalanx",
+   "One-Amalgam Tour Group",
+   "Nightmare Amalgam",
+   "Ball of Minions",
+   "Primeval Monstrosity",
+   "Winged Chimera",
+   "The Last One Standing",
+   "Mistake",
+   "Dark Paradox",
+   "Mirror Monster",
+   "Jumping Jack",
+   "Timewarped Amalgadon",
+   "Timewarped Amalgam",
+   "Timewarped Amalgam of the Deep",
+   "Timewarped Ball of Minions",
+   "Timewarped Chimera",
+   "Timewarped Mythrax",
+   "Timewarped Nalaa",
+   "Timewarped Phalanx",
+   "Timewarped Theotar",
+   "Timewarped Tour Group"
   ]
  },
  "aliases": {
@@ -109,6 +134,7 @@
   "Athissa": "Tidemistress Athissa",
   "Pashmar": "Pashmar the Vengeful",
   "Silivaz": "Silivaz the Vindictive",
+  "Firescale": "Firescale Hoarder",
   "Slitherspear": "Slitherspear, Lord of Gains",
   "Darkcrest": "Darkcrest Strategist",
   "Rimescale": "Rimescale Priestess",
@@ -118,7 +144,6 @@
   "Seafloor": "Seafloor Recruiter",
   "Snaketongue": "Greedy Snaketongue",
   "Wrathscale": "Wrathscale Rogue",
-  "Firescale": "Firescale Hoarder",
   "Greta": "Greta Gold-Gun",
   "Bluesy": "Bluesy Siren",
   "Maelstrom": "Maelstrom Emergent",
@@ -134,6 +159,13 @@
   "Sapper": "Timewarped Sapper",
   "Seer": "Timewarped Seer",
   "Siren": "Timewarped Siren",
-  "Summoner": "Timewarped Summoner"
+  "Summoner": "Timewarped Summoner",
+  "Minions": "Ball of Minions",
+  "Chimera": "Timewarped Chimera",
+  "Mythrax": "Timewarped Mythrax",
+  "Nalaa": "Timewarped Nalaa",
+  "Phalanx": "Timewarped Phalanx",
+  "Theotar": "Timewarped Theotar",
+  "Tour Group": "Timewarped Tour Group"
  }
 }

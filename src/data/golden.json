@@ -4325,7 +4325,9 @@
       "Tempest",
       "Wildfire",
       "Anomaly",
-      "Party Ele"
+      "Party Ele",
+      "Amalgadon",
+      "Nightmare Amalgam"
     ],
     "reject": [
       "Roadboar"
@@ -4339,7 +4341,9 @@
       "Kalecgos",
       "Razorgore",
       "Poet",
-      "Kalec"
+      "Kalec",
+      "Amalgadon",
+      "Nightmare Amalgam"
     ],
     "reject": [
       "Sellemental",
@@ -4350,7 +4354,9 @@
     "accept": [
       "Roadboar",
       "Charlga",
-      "Captain Flat Tusk"
+      "Captain Flat Tusk",
+      "Amalgadon",
+      "Nightmare Amalgam"
     ],
     "reject": [
       "Sellemental",
@@ -14585,7 +14591,9 @@
       "Deep-Sea Angler",
       "Lava Lurker",
       "Glowscale",
-      "The Glad-iator"
+      "The Glad-iator",
+      "Amalgadon",
+      "Nightmare Amalgam"
     ],
     "reject": [
       "Alleycat",
@@ -30105,7 +30113,9 @@
   },
   "hsbg-beast": {
     "accept": [
-      "Macaw"
+      "Macaw",
+      "Amalgadon",
+      "Nightmare Amalgam"
     ],
     "reject": []
   },
@@ -30120,7 +30130,9 @@
       "Shredder",
       "Egg",
       "Leaper",
-      "Golem"
+      "Golem",
+      "Amalgadon",
+      "Nightmare Amalgam"
     ],
     "reject": []
   },
@@ -31139,7 +31151,9 @@
     "accept": [
       "trickster",
       "rewinder",
-      "weaver"
+      "weaver",
+      "Amalgadon",
+      "Nightmare Amalgam"
     ],
     "reject": []
   },
@@ -31173,5 +31187,26 @@
       "Easyhoon",
       "kkOma"
     ]
+  },
+  "hsbg-murloc": {
+    "accept": [
+      "Amalgadon",
+      "Nightmare Amalgam"
+    ],
+    "reject": []
+  },
+  "hsbg-pirate": {
+    "accept": [
+      "Amalgadon",
+      "Nightmare Amalgam"
+    ],
+    "reject": []
+  },
+  "hsbg-undead": {
+    "accept": [
+      "Amalgadon",
+      "Nightmare Amalgam"
+    ],
+    "reject": []
   }
 }

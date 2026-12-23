@@ -22,6 +22,7 @@ const DICT = new Set(existsSync("/usr/share/dict/words") ? readFileSync("/usr/sh
 // Warcraft places, races and unit words the dictionary may not have: not one minion's name.
 const GENERIC = new Set("hearthstone stormwind outland golem reaver defiler tauren worgen darkmoon tidehunter lich devourer".split(" "));
 function shortNames(names, firstWord = true, pool = names) {
+  if (!DICT.size) throw new Error("no /usr/share/dict/words: English words would become card names. Install a word list (FreeBSD's web2 is the macOS one)");
   const full = new Set(names.map(key)), out = {}, poolKeys = new Set(pool.map(key));
   // A word only one Battlegrounds minion has is that minion's name: "Tethys" = Fleet Admiral Tethys, "Blanchy", "Ur'zul".
   // "Timewarped Peggy" = Peggy.
@@ -37,18 +38,21 @@ function shortNames(names, firstWord = true, pool = names) {
   return out;
 }
 
-const tribe = (race, label, keep = (c) => (c.races ?? []).includes(race)) => async () => {
+/** Amalgadon and friends have every type, so they count as Dragons, Demons...: pool minions and their Timewarped versions, not hero tokens. */
+const isAll = (c) => (c.races ?? []).includes("ALL");
+const tribe = (race, label, keep = (c) => (c.races ?? []).includes(race) || (isAll(c) && (c.isBattlegroundsPoolMinion || PAST.includes(c) || /^Timewarped /.test(c.name)))) => async () => {
   const all = await get(URL), byId = new Map(all.map((c) => [c.id, c]));
   const cards = [...all.filter((c) => c.type === "MINION" && c.techLevel && !c.battlegroundsNormalDbfId), ...PAST].filter(keep);
   const plays = new Map();
   for (const s of (await get(PLAYS)).cardStats) { const c = byId.get(s.cardId); if (c) plays.set(c.name, (plays.get(c.name) ?? 0) + s.totalPlayed); }
   const inPool = new Set(cards.filter((c) => c.isBattlegroundsPoolMinion).map((c) => c.name));
-  const names = [...new Set(cards.map((c) => c.name))].filter((n) => !/\[/.test(n) && (inPool.has(n) || !isCommonWord(n))); // "[BGTEMPLATE]", old "Snake" tokens
+  const every = new Set(race ? cards.filter(isAll).map((c) => c.name) : []); // all types: rarest picks, listed last
+  const names = [...new Set(cards.map((c) => c.name))].filter((n) => !/\[/.test(n) && (inPool.has(n) || every.has(n) || !isCommonWord(n))); // "[BGTEMPLATE]", old "Snake" tokens
   const played = [...inPool].map((n) => plays.get(n) ?? 0).sort((a, b) => a - b), median = played[played.length >> 1] || 1;
   // A minion added last month is still seen every game: count it as at least as old as the tribe's typical retired minion.
   const gone = names.filter((n) => !inPool.has(n) && MONTHS.months[n]).map((n) => MONTHS.months[n]).sort((a, b) => a - b), typical = gone[gone.length >> 1] || 12;
   const score = (n) => inPool.has(n) ? Math.max(MONTHS.months[n] ?? 0, typical) * (plays.get(n) ?? 0) / median : MONTHS.months[n] ?? 0;
-  const order = names.sort((a, b) => score(b) - score(a) || a.localeCompare(b));
+  const order = names.sort((a, b) => every.has(a) - every.has(b) || score(b) - score(a) || a.localeCompare(b));
   return { source: `${SOURCE}: ${names.length} ${label} that have been Battlegrounds minions; ${MONTHS.source}; Firestone play counts (all ranks)`,
     method: "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last.",
     tiers: { schooler: order }, aliases: shortNames(order, false, [...all.filter((c) => c.type === "MINION" && c.techLevel).map((c) => c.name), ...PAST.map((c) => c.name)]) }; // "Kalecgos, Arcane Aspect" → Kalecgos (not first words: "Timewarped")
