@@ -98,7 +98,15 @@
    "Hatred's Reckoning",
    "Anima Strike",
    "Excavation Initiative",
-   "YOASOBI"
+   "YOASOBI",
+   "Taking Reign",
+   "Mystery Mayhem: Graveyard Games",
+   "Shooting Star: My MEKA Mania",
+   "Junkrat's Loot Hunt",
+   "World Cup Cheer Rally",
+   "Community Crafted",
+   "4v4 Evolved",
+   "Happy Holidays"
   ]
  },
  "aliases": {
@@ -127,6 +135,15 @@
   "Classic": "Overwatch: Classic",
   "Avatar": "Avatar: The Last Airbender",
   "Normalwatch": "Totally Normalwatch",
-  "NieR: Automata": "Project YoRHa"
+  "NieR: Automata": "Project YoRHa",
+  "Graveyard Games": "Mystery Mayhem: Graveyard Games",
+  "Mystery Madness": "Mystery Mayhem: Graveyard Games",
+  "Mystery Mayhem": "Mystery Mayhem: Graveyard Games",
+  "Mystery Madness: Graveyard Games": "Mystery Mayhem: Graveyard Games",
+  "My MEKA Mania": "Shooting Star: My MEKA Mania",
+  "MEKA Mania": "Shooting Star: My MEKA Mania",
+  "Loot Hunt": "Junkrat's Loot Hunt",
+  "Cheer Rally": "World Cup Cheer Rally",
+  "OWCS World Finals Cheer Rally": "World Cup Cheer Rally"
  }
 }
