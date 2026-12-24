@@ -516,8 +516,36 @@
    "Wounding whispers",
    "Wrath of Torm",
    "Wylunde's ward",
-   "Zone of sweet air"
+   "Zone of sweet air",
+   "Divine Shield",
+   "Regrowth",
+   "Breath of Eons",
+   "Pinky Swear",
+   "Aura of Vitality",
+   "Elminster's Elusion",
+   "Mass Heal",
+   "Prayer of Mending",
+   "Dream Breath",
+   "Dueling Ground",
+   "Aura of Evasion",
+   "Death Grip",
+   "Time Dilation",
+   "Dream Flight",
+   "Bonestorm",
+   "Contingency",
+   "Otiluke's Resilient Sphere",
+   "Alustriel's Mooncloak",
+   "Tranquility",
+   "Disruptive Tune",
+   "Hallow"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Elusion": "Elminster's Elusion",
+  "Resilient Sphere": "Otiluke's Resilient Sphere",
+  "Mooncloak": "Alustriel's Mooncloak"
+ },
+ "exact": [
+  "Backlash"
+ ]
 }

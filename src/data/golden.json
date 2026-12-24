@@ -1311,7 +1311,9 @@
       "Sorc",
       "Lock",
       "Rouge",
-      "shadow monk"
+      "shadow monk",
+      "Chronurgist",
+      "Order Cleric"
     ],
     "reject": [
       "Fire",
@@ -1362,7 +1364,10 @@
       "deafness",
       "tired",
       "grapple",
-      "KO"
+      "KO",
+      "Petrification",
+      "Feared",
+      "Downed"
     ],
     "reject": [
       "Bloodied",
@@ -1414,7 +1419,22 @@
       "burning",
       "force",
       "thunder",
-      "frost"
+      "frost",
+      "Fire damage",
+      "Cold damage",
+      "Lightning damage",
+      "Poison damage",
+      "Necrotic damage",
+      "Radiant damage",
+      "Acid damage",
+      "Psychic damage",
+      "Slashing damage",
+      "Piercing damage",
+      "Bludgeoning damage",
+      "Thunder damage",
+      "Force damage",
+      "Corrosive",
+      "Crushing"
     ],
     "reject": [
       "Water",
@@ -1435,7 +1455,8 @@
       "physical",
       "water",
       "wind",
-      "fireball"
+      "fireball",
+      "Divine"
     ]
   },
   "egg-cook": {
@@ -1517,7 +1538,12 @@
       "wrap",
       "folded",
       "souffle omelette",
-      "egg muffins"
+      "egg muffins",
+      "Japanese Omelette",
+      "Tortilla Española",
+      "Turkish Eggs",
+      "Half Boiled",
+      "Omurice"
     ],
     "reject": [
       "Raw",
@@ -1971,7 +1997,32 @@
       "Mashiro",
       "Hikaru",
       "Kotone",
-      "Hana"
+      "Hana",
+      "Aeri",
+      "Sakura Miyawaki",
+      "Tsuki Billlie",
+      "Mei",
+      "Kumi",
+      "Mia",
+      "Erin",
+      "Mio",
+      "Yura",
+      "Yuina",
+      "Ayaka",
+      "Himeki",
+      "Rena",
+      "Mako",
+      "Rima",
+      "Maya",
+      "Mayuka",
+      "Riku",
+      "Miihi",
+      "Kurumi",
+      "Takara",
+      "Rio",
+      "Michi",
+      "Aurora",
+      "Ako"
     ],
     "reject": [
       "Jennie",
@@ -2025,7 +2076,15 @@
       "Jose Bautsita",
       "Roy Haladay",
       "A. J. Burnett",
-      "Edwin"
+      "Edwin",
+      "Melky",
+      "Yunel",
+      "IKF",
+      "Boomer",
+      "O-Dog",
+      "Yariel",
+      "Orelvis",
+      "Eloy"
     ],
     "reject": [
       "Dante Bichette",
@@ -2043,7 +2102,8 @@
       "BJ Birdy",
       "James",
       "table",
-      "qzxvkj"
+      "qzxvkj",
+      "Joey Votto"
     ]
   },
   "katseye-meovv-member": {
@@ -2665,7 +2725,8 @@
       "Cleveland Barons",
       "hockey",
       "team",
-      "puck"
+      "puck",
+      "Arizona"
     ]
   },
   "overwatch-hero": {
@@ -3388,7 +3449,19 @@
       "JG Pageau",
       "Daniel Alfredson",
       "Brady Tkachuck",
-      "Alexei Kovalev"
+      "Alexei Kovalev",
+      "Borocop",
+      "Boro",
+      "Dion",
+      "A-Train",
+      "Drake",
+      "Linus",
+      "Danny Heatley",
+      "Neiler",
+      "Razor",
+      "Andy",
+      "Zibby",
+      "Wade"
     ],
     "reject": [
       "Frank Finnigan",
@@ -3531,11 +3604,12 @@
       "mixed herbs",
       "curry",
       "masala",
-      "dry mustard"
+      "dry mustard",
+      "Sichuan Peppercorn",
+      "Dried Onion"
     ],
     "reject": [
       "Salt",
-      "Sugar",
       "MSG",
       "Vinegar",
       "Ketchup",
@@ -4332,7 +4406,19 @@
       "Lauri",
       "Sabonis",
       "Chet",
-      "Jrue"
+      "Jrue",
+      "Pierce",
+      "Nash",
+      "Butler",
+      "Maxey",
+      "Mitchell",
+      "Paolo",
+      "Linsanity",
+      "Spida",
+      "J-Dub",
+      "JDub",
+      "White Mamba",
+      "Pat Bev"
     ],
     "reject": [
       "Tom Brady",
@@ -4360,7 +4446,13 @@
       "Jonas",
       "Tracy",
       "Sandro",
-      "Bebe"
+      "Bebe",
+      "Precious",
+      "Amir",
+      "Yuta",
+      "Steady Freddie",
+      "Red Rocket",
+      "Red Mamba"
     ],
     "reject": [
       "Drake",
@@ -4371,7 +4463,8 @@
       "Steph Curry",
       "Nick Nurse",
       "Giannis",
-      "Zach LaVine"
+      "Zach LaVine",
+      "Alonzo Mourning"
     ]
   },
   "leafs-player": {
@@ -4388,7 +4481,20 @@
       "Phaneuf",
       "JT",
       "Mo",
-      "Soup"
+      "Soup",
+      "Johnny T",
+      "Dion",
+      "Soupy",
+      "Sammy",
+      "Felix",
+      "Bunts",
+      "Bert",
+      "OEL",
+      "Mitch",
+      "Mats",
+      "Wayne Train",
+      "Reavo",
+      "Stolie"
     ],
     "reject": [
       "Gretzky",
@@ -4417,7 +4523,12 @@
       "Vasilevskiy",
       "Igor",
       "Ozzy",
-      "Freddie Andersen"
+      "Freddie Andersen",
+      "UPL",
+      "Elvis",
+      "Rogie",
+      "Zamboni driver",
+      "EBUG"
     ],
     "reject": [
       "Gretzky",
@@ -4446,7 +4557,21 @@
       "Tua",
       "Big Dick Nick",
       "Matty Ice",
-      "Jimmy G"
+      "Jimmy G",
+      "Lawrence",
+      "Dart",
+      "McCarthy",
+      "Luck",
+      "Kelly",
+      "Winston",
+      "Tyrod",
+      "Joe Milton",
+      "Herbert",
+      "Love",
+      "Joe Brrr",
+      "Snoop Huntley",
+      "Tommy Cutlets",
+      "Kaep"
     ],
     "reject": [
       "Travis Kelce",
@@ -4739,7 +4864,9 @@
       "Parks and Rec",
       "SNL",
       "Curb",
-      "Monty Python"
+      "Monty Python",
+      "WWDITS",
+      "The Office UK"
     ],
     "reject": [
       "Breaking Bad",
@@ -4767,13 +4894,32 @@
       "Edgerunners",
       "Shield Hero",
       "Kuroko",
-      "Gundam"
+      "Gundam",
+      "Haruhi",
+      "Macross",
+      "Lain",
+      "Madoka",
+      "Hellsing Ultimate",
+      "Hitman Reborn",
+      "Katekyo Hitman Reborn",
+      "Samurai X",
+      "Lupin",
+      "Ouran",
+      "Natsume Yuujinchou",
+      "Yuru Camp",
+      "Dungeon Meshi",
+      "Ashita no Joe",
+      "Ranma",
+      "Persona 4: The Animation",
+      "Terminator Zero"
     ],
     "reject": [
-      "Spirited Away",
-      "Avatar: The Last Airbender",
       "SpongeBob",
-      "Friends"
+      "Friends",
+      "Your Name",
+      "Akira",
+      "A Silent Voice",
+      "Arcane"
     ]
   },
   "poker-hand": {
@@ -5055,7 +5201,8 @@
       "cream",
       "nacho",
       "smoked",
-      "sharp cheddar"
+      "sharp cheddar",
+      "Gloucester"
     ],
     "reject": [
       "Milk",
@@ -5097,7 +5244,11 @@
       "spicy marg",
       "long island",
       "strawberry margarita",
-      "tequila mockingbird"
+      "tequila mockingbird",
+      "Hugo",
+      "Lemon Drop Shot",
+      "Grog",
+      "Canadian"
     ],
     "reject": [
       "Beer",
@@ -5175,7 +5326,8 @@
       "white wonder bread",
       "honey oat",
       "oatmeal",
-      "potato"
+      "potato",
+      "Miche"
     ],
     "reject": [
       "Butter",
@@ -5325,7 +5477,16 @@
       "danny r",
       "checo perez",
       "yuki tsunado",
-      "isaac hadjar"
+      "isaac hadjar",
+      "Kevin",
+      "Sebastian",
+      "Iceman",
+      "Honey Badger",
+      "Sergio",
+      "Nicholas",
+      "Nikita",
+      "Robert",
+      "Antonio"
     ],
     "reject": [
       "Michael Schumacher",
@@ -5348,7 +5509,9 @@
       "Teemu",
       "Leon",
       "Willy Nylander",
-      "JT"
+      "JT",
+      "David Salvian",
+      "Bill Anderson"
     ],
     "reject": [
       "LeBron James",
@@ -5368,7 +5531,11 @@
       "Patrick Roy",
       "Dryden",
       "Vezina",
-      "Slaf"
+      "Slaf",
+      "Saku",
+      "Pleky",
+      "Man Mountain",
+      "Slafy"
     ],
     "reject": [
       "Gretzky",
@@ -5389,7 +5556,11 @@
       "Taylor Hall",
       "Semenko",
       "Drai",
-      "Hallsy"
+      "Hallsy",
+      "Bouch",
+      "Ike Howard",
+      "99",
+      "Stu"
     ],
     "reject": [
       "Crosby",
@@ -5410,7 +5581,20 @@
       "Luongo",
       "Quinn Hughes",
       "Odjick",
-      "Naslund"
+      "Naslund",
+      "Brock",
+      "Bo",
+      "Nazzy",
+      "Burr",
+      "OEL",
+      "Steamer",
+      "Honey Badger",
+      "Shotgun Jake",
+      "Huggy Bear",
+      "Hank",
+      "Danny",
+      "Gino",
+      "Marky"
     ],
     "reject": [
       "Gretzky",
@@ -5427,7 +5611,12 @@
       "Kiprusoff",
       "Lanny McDonald",
       "Gaudreau",
-      "Makarov"
+      "Makarov",
+      "Backs",
+      "Ras",
+      "Chopper",
+      "Bread Man",
+      "Lanny"
     ],
     "reject": [
       "Gretzky",
@@ -5450,7 +5639,16 @@
       "OITNB",
       "Bojack",
       "Blue Eye Samurai",
-      "Dahmer"
+      "Dahmer",
+      "Love Death Robots",
+      "LDR",
+      "Sabrina",
+      "She-Ra",
+      "Kipo",
+      "Department Q",
+      "Untamed",
+      "Little House on the Prairie",
+      "Top Boy"
     ],
     "reject": [
       "Breaking Bad",
@@ -5458,7 +5656,9 @@
       "Friends",
       "Game of Thrones",
       "The Boys",
-      "Ted Lasso"
+      "Ted Lasso",
+      "Peaky Blinders",
+      "Derry Girls"
     ]
   },
   "tv-hbo": {
@@ -5475,7 +5675,10 @@
       "SATC",
       "HOTD",
       "John Oliver",
-      "Mr Show"
+      "Mr Show",
+      "Harry Potter",
+      "Arli$$",
+      "Ali G"
     ],
     "reject": [
       "Breaking Bad",
@@ -5483,7 +5686,8 @@
       "Friends",
       "The Office",
       "Dexter",
-      "Mad Men"
+      "Mad Men",
+      "And Just Like That"
     ]
   },
   "nintendo-game": {
@@ -5598,7 +5802,11 @@
       "Marchand",
       "Chara",
       "Bourque",
-      "Willie O'Ree"
+      "Willie O'Ree",
+      "Taz",
+      "Gryz",
+      "Rat",
+      "Bill Anderson"
     ],
     "reject": [
       "Gretzky",
@@ -5621,7 +5829,10 @@
       "Syl Apps",
       "Mario",
       "m.a. fleury",
-      "ulf"
+      "ulf",
+      "Dumo",
+      "87",
+      "Dave Michayluk"
     ],
     "reject": [
       "Gretzky",
@@ -5642,7 +5853,14 @@
       "Messier",
       "Panarin",
       "Leetch",
-      "Gump Worsley"
+      "Gump Worsley",
+      "Kreids",
+      "Foxy",
+      "Laf",
+      "Zucc",
+      "Big Game Brass",
+      "Mika",
+      "Moose"
     ],
     "reject": [
       "Crosby",
@@ -5661,7 +5879,13 @@
       "Toews",
       "Bedard",
       "Bobby Hull",
-      "Glenn Hall"
+      "Glenn Hall",
+      "DCat",
+      "Hoss",
+      "Sharpie",
+      "Teuvo",
+      "Probie",
+      "Alfie Moore"
     ],
     "reject": [
       "Crosby",
@@ -5680,7 +5904,16 @@
       "Datsyuk",
       "Ted Lindsay",
       "Alfredsson",
-      "Ozzy"
+      "Ozzy",
+      "Mo",
+      "Z",
+      "Abby",
+      "Jimmy",
+      "Cheli",
+      "Goose",
+      "AA",
+      "ASP",
+      "Pav"
     ],
     "reject": [
       "Crosby",
@@ -5703,7 +5936,12 @@
       "Carol",
       "Cathy",
       "Penny",
-      "Ryan the temp"
+      "Ryan the temp",
+      "Hank the Security Guard",
+      "Pam's Mom",
+      "Walter Jr",
+      "Brian the Boom Mic Guy",
+      "Boom Mic Guy"
     ],
     "reject": [
       "Ross",
@@ -5737,7 +5975,17 @@
       "Dr Ramoray",
       "Ross's monkey",
       "Phoebe's brother",
-      "Bing"
+      "Bing",
+      "Mark Robinson",
+      "Jack Bing",
+      "Erica Bing",
+      "Althea Geller",
+      "Rob Donnen",
+      "Chandler's Dad",
+      "Chandler's Mom",
+      "Susie Underpants",
+      "Princess Consuela Bananahammock",
+      "David the Scientist Guy"
     ],
     "reject": [
       "Dwight",
@@ -5763,7 +6011,16 @@
       "Fish head",
       "Handsome Squidward",
       "Mr Krabs mom",
-      "snail"
+      "snail",
+      "Nat",
+      "SpongeBob's Grandma",
+      "Shell City Cyclops",
+      "Patrick's Dad",
+      "Patrick's Mom",
+      "Sir Urchin",
+      "Snail Fail",
+      "Evelyn",
+      "Tyler"
     ],
     "reject": [
       "Nemo",
@@ -5826,7 +6083,11 @@
       "Laine",
       "Patrik Stefan",
       "Gabe Vilardi",
-      "Slava Kozlov"
+      "Slava Kozlov",
+      "JoMo",
+      "Patty Laine",
+      "Nino",
+      "KC"
     ],
     "reject": [
       "Crosby",
@@ -5846,7 +6107,13 @@
       "Oshie",
       "Holtby",
       "Rod Langway",
-      "The Great 8"
+      "The Great 8",
+      "Olie the Goalie",
+      "Godzilla",
+      "DSP",
+      "TvR",
+      "Nicky",
+      "LT"
     ],
     "reject": [
       "Crosby",
@@ -5865,7 +6132,15 @@
       "Hextall",
       "The Hammer",
       "Dave Schultz",
-      "Simmer"
+      "Simmer",
+      "Provy",
+      "Wayne Train",
+      "The Rifle",
+      "Kimmo",
+      "Risto",
+      "Hartsy",
+      "G",
+      "TK"
     ],
     "reject": [
       "Crosby",
@@ -5884,7 +6159,11 @@
       "Forsberg",
       "Patrick Roy",
       "Peter Stastny",
-      "Nate"
+      "Nate",
+      "Val",
+      "Bo",
+      "Cale",
+      "MacK"
     ],
     "reject": [
       "Crosby",
@@ -5905,7 +6184,12 @@
       "St. Louis",
       "Chris Kontos",
       "Pointer",
-      "Vinny Lecavalier"
+      "Vinny Lecavalier",
+      "Sergy",
+      "Eric Cernak",
+      "Big Cat",
+      "Heddy",
+      "Marty"
     ],
     "reject": [
       "Crosby",
@@ -5924,7 +6208,11 @@
       "Marchessault",
       "Engelland",
       "Marchy",
-      "Petro"
+      "Petro",
+      "Shea",
+      "Nabber",
+      "Mitch",
+      "Wild Bill Karlsson"
     ],
     "reject": [
       "Crosby",
@@ -6030,7 +6318,12 @@
       "Rod and Todd",
       "Kang and Kodos",
       "Ralphie",
-      "Barts teacher"
+      "Barts teacher",
+      "Martin",
+      "Lenny and Carl",
+      "Francesca",
+      "Skinner's Mom",
+      "Skinner's Mother"
     ],
     "reject": [
       "Peter Griffin",
@@ -6108,7 +6401,14 @@
       "Miller",
       "UPL",
       "Tage",
-      "Marty Biron"
+      "Marty Biron",
+      "Zemgus",
+      "Rico",
+      "Rayzor",
+      "Risto",
+      "Pommer",
+      "Pommers",
+      "Patty"
     ],
     "reject": [
       "Crosby",
@@ -6128,7 +6428,12 @@
       "Dionne",
       "Bernie Nicholls",
       "gabe vilardi",
-      "brownie"
+      "brownie",
+      "Rogie",
+      "Ziggy",
+      "99",
+      "Kovy",
+      "Dewey"
     ],
     "reject": [
       "Crosby",
@@ -6151,7 +6456,18 @@
       "Tavares",
       "Barzal",
       "Nystrom",
-      "DP"
+      "DP",
+      "JG Pageau",
+      "Beau",
+      "Ziggy",
+      "Dobber",
+      "Matt Barzal",
+      "Bo",
+      "Johnny T",
+      "The Boss",
+      "Trots",
+      "Varly",
+      "David Salvian"
     ],
     "reject": [
       "Crosby",
@@ -6171,7 +6487,13 @@
       "Scott Stevens",
       "Daneyko",
       "Lanny McDonald",
-      "Nico"
+      "Nico",
+      "Timo",
+      "Nieds",
+      "Rico",
+      "Slava Fetisov",
+      "Marty Brodeur",
+      "Patty Elias"
     ],
     "reject": [
       "Crosby",
@@ -6193,7 +6515,15 @@
       "Svechnikov",
       "Svech",
       "Brindy",
-      "Freddie"
+      "Freddie",
+      "Jarvy",
+      "Teuvo",
+      "Nino",
+      "Ned",
+      "Freddy",
+      "Dougie",
+      "Zamboni Driver",
+      "Kooch"
     ],
     "reject": [
       "Crosby",
@@ -6214,7 +6544,11 @@
       "Dino Ciccarelli",
       "kris barch",
       "Miro",
-      "Eddie Belfour"
+      "Eddie Belfour",
+      "Marty",
+      "Dino",
+      "Mo",
+      "Rads"
     ],
     "reject": [
       "Crosby",
@@ -6238,7 +6572,12 @@
       "Red Berenson",
       "Pronger",
       "Hullie",
-      "Vladdy"
+      "Vladdy",
+      "Snuggy",
+      "Chopper",
+      "Walt",
+      "Steener",
+      "Vladi"
     ],
     "reject": [
       "Crosby",
@@ -6262,7 +6601,15 @@
       "Chucky",
       "Reino",
       "Swaggy",
-      "Joker"
+      "Joker",
+      "Brady",
+      "Benny",
+      "OEL",
+      "E-Rod",
+      "Baby Barkov",
+      "Matty",
+      "Rat",
+      "Goalie Bob"
     ],
     "reject": [
       "Crosby",
@@ -6291,7 +6638,11 @@
       "Dickon",
       "john snow",
       "bran the broken",
-      "faceless man"
+      "faceless man",
+      "Sand Snakes",
+      "Eddie",
+      "Lord Royce",
+      "Lord Commander Mormont"
     ],
     "reject": [
       "Frodo",
@@ -6313,7 +6664,86 @@
       "Shania Twain",
       "Avril",
       "Nickelback",
-      "Tom Cochrane"
+      "Tom Cochrane",
+      "Steppenwolf",
+      "Prism",
+      "Trooper",
+      "Chilliwack",
+      "Platinum Blonde",
+      "The Glorious Sons",
+      "Monster Truck",
+      "The Reklaws",
+      "Valley",
+      "Emerson Drive",
+      "Sharon, Lois & Bram",
+      "The Rankin Family",
+      "High Valley",
+      "Majid Jordan",
+      "Men I Trust",
+      "Red Rider",
+      "Wide Mouth Mason",
+      "Harlequin",
+      "Doug and the Slugs",
+      "Streetheart",
+      "Felix Cartal",
+      "Sven Gali",
+      "Rational Youth",
+      "The Barra MacNeils",
+      "Valdy",
+      "Leahy",
+      "Prairie Oyster",
+      "Murray McLauchlan",
+      "Doc Walker",
+      "Killer Dwarfs",
+      "Ubiquitous Synergy Seeker",
+      "James Barker Band",
+      "Sofia Camara",
+      "Edward Bear",
+      "The Poppy Family",
+      "The Box",
+      "Ocean",
+      "Mashmakhan",
+      "Crowbar",
+      "The Stampeders",
+      "Strange Advance",
+      "Motherlode",
+      "A Foot in Coldwater",
+      "Frank Walker",
+      "Crown Lands",
+      "Dear Rouge",
+      "The Parachute Club",
+      "The Philosopher Kings",
+      "Skydiggers",
+      "Slik Toxik",
+      "Sweeney Todd",
+      "The Road Hammers",
+      "The Washboard Union",
+      "The Wilkinsons",
+      "Small Town Pistols",
+      "The Stellas",
+      "Whitehorse",
+      "Tomi Swick",
+      "Powder Blues Band",
+      "Leslie Spit Treeo",
+      "Jacksoul",
+      "Hatiras",
+      "Hey Romeo",
+      "Farmer's Daughter",
+      "Frozen Ghost",
+      "Doucette",
+      "David Usher",
+      "Barney Bentall",
+      "Bobby Curtola",
+      "Bootsauce",
+      "Bass Is Base",
+      "Ian Thomas",
+      "Infidels",
+      "Eddie Schwartz",
+      "Lenny Breau",
+      "Nick Fiorucci",
+      "Dave Somerville",
+      "BTO",
+      "Sam Roberts Band"
     ],
     "reject": [
       "Taylor Swift",
@@ -6358,14 +6788,16 @@
       "Hank",
       "Mike",
       "Tuco",
-      "Tortuga"
+      "Tortuga",
+      "Wendy the Hooker",
+      "Don Juan"
     ],
     "reject": [
       "Tony Soprano",
       "Dexter",
-      "Kim Wexler",
       "Dexter Morgan",
-      "Chuck McGill"
+      "Lalo Salamanca",
+      "Howard Hamlin"
     ]
   },
   "canadian-food": {
@@ -6427,7 +6859,13 @@
       "maple ice cream",
       "maple donut",
       "pickerel",
-      "steak"
+      "steak",
+      "Thunder Bay Persian",
+      "Matrimonial Cake",
+      "Dare Cookies",
+      "Milk in a Bag",
+      "Ice Cap",
+      "Atlantic Salmon"
     ],
     "reject": [
       "Tim Hortons",
@@ -6439,7 +6877,8 @@
       "Pierogi of Mars",
       "Croque monsieur",
       "burrito",
-      "paella"
+      "paella",
+      "Kinder Surprise"
     ]
   },
   "sharks-player": {
@@ -6450,7 +6889,13 @@
       "Pavelski",
       "Brent Burns",
       "Celebrini",
-      "Irbe"
+      "Irbe",
+      "Timo",
+      "Cheechoo Train",
+      "The Cheechoo Train",
+      "Seto",
+      "Patty Marleau",
+      "Heater"
     ],
     "reject": [
       "Crosby",
@@ -6469,19 +6914,25 @@
       "Kariya",
       "Giguere",
       "Guy Hebert",
-      "Teemu"
+      "Teemu",
+      "Gibby",
+      "Zeegs",
+      "Z",
+      "Silf",
+      "Rico",
+      "Sammy Pahlsson",
+      "Getz",
+      "Cutter"
     ],
     "reject": [
       "Crosby",
       "Alfredsson",
       "McDavid",
       "Sidney Crosby",
-      "Charlie Conway",
-      "Gordon Bombay",
-      "Goldberg",
       "Drew Doughty",
       "Rick Nash",
-      "Mike Richter"
+      "Mike Richter",
+      "Adam Banks"
     ]
   },
   "predators-player": {
@@ -6491,7 +6942,17 @@
       "Josi",
       "Subban",
       "Filip Forsberg",
-      "Tootoo"
+      "Tootoo",
+      "Joey",
+      "Juice",
+      "Arvy",
+      "Kimmo",
+      "Dante",
+      "Carrie Underwood's husband",
+      "Mr Carrie Underwood",
+      "Toots",
+      "Rads",
+      "Scoresberg"
     ],
     "reject": [
       "Crosby",
@@ -6511,7 +6972,17 @@
       "Suter",
       "Gaborik",
       "Boogeyman",
-      "Zuccy"
+      "Zuccy",
+      "Brock",
+      "Spurge",
+      "Nino",
+      "El Nino",
+      "Manny",
+      "Butch",
+      "PMB",
+      "Gus",
+      "Gabby",
+      "Doobie"
     ],
     "reject": [
       "Crosby",
@@ -6531,7 +7002,10 @@
       "McCann",
       "Eberle",
       "Grubauer",
-      "Ryan Donato"
+      "Ryan Donato",
+      "Joey",
+      "Matthew Beniers",
+      "Gru"
     ],
     "reject": [
       "Crosby",
@@ -6640,7 +7114,14 @@
       "Mr Wheeler",
       "Jim",
       "number one",
-      "Will's mom"
+      "Will's mom",
+      "Linda Hamilton",
+      "James",
+      "Mr Munson",
+      "Eddie's Uncle",
+      "Florence",
+      "Mary",
+      "Will's Dad"
     ],
     "reject": [
       "Spock",
@@ -6666,15 +7147,24 @@
       "Appa",
       "Cabbage Merchant",
       "My cabbages",
-      "Poppy"
+      "Poppy",
+      "Lion Turtle",
+      "Dock",
+      "Tui and La",
+      "Ran",
+      "Toph's Dad",
+      "Toph's Mom",
+      "Foo Foo",
+      "The Owl",
+      "Twinkletoes"
     ],
     "reject": [
-      "Korra",
       "Neytiri",
       "Jake Sully",
       "Naruto",
       "Asami",
-      "Tenzin"
+      "Avatar Wan",
+      "Raava"
     ]
   },
   "pizza-topping": {
@@ -6782,7 +7272,21 @@
       "kyles mom",
       "cartmans mom",
       "stan's dad",
-      "stan's sister"
+      "stan's sister",
+      "Kanye West",
+      "JD Vance",
+      "Mosquito",
+      "Mecha-Streisand",
+      "Mecha Streisand",
+      "Mr Kim",
+      "Bill",
+      "Pete",
+      "Annie",
+      "David",
+      "Butters' Dad",
+      "Butters' Mom",
+      "Miss Stevenson",
+      "Classy"
     ],
     "reject": [
       "Homer",
@@ -6810,7 +7314,11 @@
       "chicken",
       "mayor",
       "the maid",
-      "brians girlfriend"
+      "brians girlfriend",
+      "Trisha Takanawa",
+      "Tom",
+      "Conway Twitty",
+      "Seamus the Peg Legged Seaman"
     ],
     "reject": [
       "Homer",
@@ -6829,13 +7337,24 @@
       "South Street",
       "Freddy's",
       "Max",
-      "Byron"
+      "Byron",
+      "The Habit",
+      "Tommy's",
+      "Dick's",
+      "Milo's",
+      "Good Times",
+      "Johnny's Burger",
+      "Hwy 55",
+      "Slutty Vegan",
+      "Next Level Burger"
     ],
     "reject": [
       "Pizza Hut",
       "Subway",
       "Taco Bell",
-      "Domino's"
+      "Domino's",
+      "Zaxbys",
+      "Krusty Burger"
     ]
   },
   "hockey-slang": {
@@ -6921,7 +7440,17 @@
       "the show",
       "bottom six",
       "fourth liner",
-      "tarps off"
+      "tarps off",
+      "Power play quarterback",
+      "Soft hands",
+      "Paint",
+      "Suicide",
+      "Filthy",
+      "Spittin chiclets",
+      "Turtle",
+      "Give and go",
+      "Breakout",
+      "Sudden death"
     ],
     "reject": [
       "tripping",
@@ -6958,7 +7487,23 @@
       "Cookie",
       "Plant based burger",
       "Water",
-      "Bacon portabella melt"
+      "Bacon portabella melt",
+      "Homestyle French Toast Sticks",
+      "Home Style French Toast Sticks",
+      "Saucy Nuggets",
+      "Crispy Fish",
+      "Apple Bites",
+      "Sour Cream and Chives Potato",
+      "Bacon Cheese Potato",
+      "Ranch",
+      "BBQ Sauce",
+      "Baja Salad",
+      "Triple Berry Frosty",
+      "Orange Dreamsicle Frosty",
+      "Thin Mints Frosty",
+      "Frosty Fusion",
+      "Snickerdoodle Frosty",
+      "Peppermint Brownie Frosty Fusion"
     ],
     "reject": [
       "Big Mac",
@@ -7032,7 +7577,9 @@
       "rabbit",
       "quail",
       "pork belly burnt ends",
-      "bison"
+      "bison",
+      "Jowl",
+      "Chicken Halves"
     ]
   },
   "mlb-team": {
@@ -7050,7 +7597,10 @@
       "Cleveland",
       "Os",
       "Brew Crew",
-      "Cards"
+      "Cards",
+      "LA Angels",
+      "Montreal",
+      "Sacramento"
     ],
     "reject": [
       "Raptors",
@@ -7095,7 +7645,8 @@
       "indy",
       "indy pacers",
       "tor",
-      "denver nuggs"
+      "denver nuggs",
+      "Seattle"
     ],
     "reject": [
       "Blue Jays",
@@ -7128,7 +7679,19 @@
       "Cleveland",
       "Detroit",
       "Tampa",
-      "Tampa Bay"
+      "Tampa Bay",
+      "Indianapolis",
+      "Indy",
+      "Jacksonville",
+      "Cincinnati",
+      "Carolina",
+      "Arizona",
+      "Pittsburgh",
+      "San Francisco",
+      "Philadelphia",
+      "Baltimore",
+      "Minnesota",
+      "Tennessee"
     ],
     "reject": []
   },
@@ -7136,7 +7699,125 @@
     "accept": [
       "Hex",
       "Absorb Elements",
-      "Toll the Dead"
+      "Toll the Dead",
+      "Tasha's Laughter",
+      "Reduce",
+      "Invis",
+      "Otto's Dance",
+      "Floating Disc",
+      "Leomund's Hut",
+      "Summon Familiar",
+      "Divine Shield",
+      "Regrowth",
+      "Breath of Eons",
+      "Shattering Star",
+      "Psychic Horror",
+      "Sigil of Chains",
+      "Flurry",
+      "Rain of Fire",
+      "Leeching Strike",
+      "Roar of Ursoc",
+      "Insidious Rhythm",
+      "Pinky Swear",
+      "Elminster's Effulgent Spheres",
+      "Backlash",
+      "Bolster from Death",
+      "Remorseless Winter",
+      "Demon Spikes",
+      "Power Word Fortify",
+      "Grave Ground",
+      "Apotheosis",
+      "Summon Plant",
+      "Lay Waste",
+      "Starfall",
+      "Soul Reap",
+      "Conjure Tools",
+      "Prayer of Mending",
+      "Collapsing Star",
+      "Spirit Lantern",
+      "Fractured Awareness",
+      "Upheaval",
+      "Dream Breath",
+      "Summon Dinosaur",
+      "Dueling Ground",
+      "Azure Strike",
+      "Rescue",
+      "Conjure Constructs",
+      "Uncertain Footing",
+      "Explosive Trap",
+      "Void Star",
+      "Frostscythe",
+      "Combustion",
+      "Scourge Strike",
+      "Azure Sweep",
+      "Throw Glaive",
+      "Zone of Amicability",
+      "Chaos Nova",
+      "Consume Soul",
+      "Eruption",
+      "Festering Blast",
+      "Astral Flood",
+      "Distorted Distance",
+      "Inflict Doubt",
+      "Freezing Trap",
+      "Arcane Pulse",
+      "Guided Prayer",
+      "Aura of Evasion",
+      "Feral Prowl",
+      "Arcane Vigor",
+      "Wrath",
+      "Songal's Elemental Suffusion",
+      "Detonate",
+      "Quick Clothier",
+      "Entropic Embrace",
+      "Death Grip",
+      "Time Dilation",
+      "Curse of Agony",
+      "Emberstorm",
+      "Entrancing Mirrors",
+      "Fel Rush",
+      "Feign Interest",
+      "Tree of Life",
+      "Fiery Brand",
+      "Ebon Might",
+      "Frost Nova",
+      "Fount of Moonlight",
+      "Innervate",
+      "Conjure Vermin",
+      "Moment of Prescience",
+      "Vampiric Blood",
+      "Battle Familiar",
+      "Homunculus Servant",
+      "Reweave Fate",
+      "Sigil of Flame",
+      "Leomund's Lamentable Belaborment",
+      "Rune Strike",
+      "Spellfire Flare",
+      "Emerald Blossom",
+      "Dream Flight",
+      "Holy Nova",
+      "Eye Beam",
+      "Bonestorm",
+      "Infernal Strike",
+      "Jallarzi's Storm of Radiance",
+      "Shadow Word: Pain",
+      "Hindsight",
+      "Void Eruption",
+      "Deryan's Helpful Homunculi",
+      "Chilling Fog",
+      "Death and Decay",
+      "Holy Star of Mystra",
+      "Serpent Sting",
+      "Hand of Gul'dan",
+      "Tasha's Bubbling Cauldron",
+      "Chains of Ice",
+      "Blistering Scales",
+      "Yolande's Regal Presence",
+      "Alustriel's Mooncloak",
+      "Disruptive Tune",
+      "Spellfire Storm",
+      "Vision of Elapsing Eons",
+      "Living Flame"
     ],
     "reject": []
   },
@@ -7144,7 +7825,11 @@
     "accept": [
       "Kenku",
       "Tiamat",
-      "Dracolich"
+      "Dracolich",
+      "Griffin",
+      "Gryphon",
+      "Warg",
+      "Wyrmling"
     ],
     "reject": []
   },
@@ -7153,7 +7838,17 @@
       "Budapest",
       "Madrid",
       "austria",
-      "turkey"
+      "turkey",
+      "England",
+      "Italy",
+      "Texas",
+      "UAE",
+      "Spain",
+      "Dutch",
+      "Florida",
+      "Germany",
+      "IFEMA",
+      "Madrid street circuit"
     ],
     "reject": []
   },
@@ -7167,10 +7862,10 @@
       "King",
       "WLMK",
       "Steven Harper",
-      "Marc Carney"
+      "Marc Carney",
+      "Pierre"
     ],
     "reject": [
-      "Pierre Poilievre",
       "Jagmeet Singh",
       "Doug Ford",
       "Barack Obama"
@@ -7512,7 +8207,9 @@
       "hellberg",
       "merilainen",
       "Mike Brodeur",
-      "Tom Barrasso"
+      "Tom Barrasso",
+      "Linus",
+      "Soggy"
     ],
     "reject": [
       "Carey Price",
@@ -7610,7 +8307,8 @@
       "Housewife",
       "tit for tat",
       "10:35",
-      "What I Want"
+      "What I Want",
+      "I Wish I Loved You in the 90s"
     ],
     "reject": [
       "Espresso",
@@ -7656,7 +8354,14 @@
       "glow sticks",
       "bracelets",
       "wristbands",
-      "cans"
+      "cans",
+      "Shoes",
+      "Towels",
+      "Pretzels",
+      "Tennis balls",
+      "Frisbees",
+      "Sex toys",
+      "Apple"
     ],
     "reject": [
       "Gloves",
@@ -7685,7 +8390,10 @@
       "silver seven",
       "montreal wanderers",
       "seattle metropolitans",
-      "Toronto St Pats"
+      "Toronto St Pats",
+      "LA",
+      "Arenas",
+      "Seattle"
     ],
     "reject": [
       "Canucks",
@@ -7696,7 +8404,11 @@
       "Sharks",
       "Jets",
       "Predators",
-      "Kraken"
+      "Kraken",
+      "Vancouver",
+      "Buffalo",
+      "Nashville",
+      "Winnipeg"
     ]
   },
   "ow-map": {
@@ -7813,7 +8525,8 @@
       "yashin",
       "berard",
       "jbd",
-      "lazar"
+      "lazar",
+      "Yak"
     ],
     "reject": [
       "Redden",
@@ -7849,7 +8562,8 @@
       "Josh Allen",
       "Lamar Jackson",
       "Dan Marino",
-      "Brett Favre"
+      "Brett Favre",
+      "Sam Darnold"
     ]
   },
   "nba-mvp": {
@@ -7876,7 +8590,9 @@
       "Kawhi Leonard",
       "Luka Doncic",
       "Anthony Davis",
-      "Vince Carter"
+      "Vince Carter",
+      "Dwyane Wade",
+      "Chris Paul"
     ]
   },
   "ottawa-born-nhl": {
@@ -7897,7 +8613,9 @@
       "marc savard",
       "calvin de haan",
       "bruce cassidy",
-      "Borocop"
+      "Borocop",
+      "Jean Potvin",
+      "Buck Boucher"
     ],
     "reject": [
       "Steve Yzerman",
@@ -7989,7 +8707,9 @@
       "harry howell",
       "doug wilson",
       "zach werenski",
-      "roman josi"
+      "roman josi",
+      "EK",
+      "Cale"
     ],
     "reject": [
       "Josh Norris",
@@ -8031,7 +8751,8 @@
       "richard",
       "francis",
       "mcdonald",
-      "bucyk"
+      "bucyk",
+      "Mats"
     ],
     "reject": [
       "Daniel Alfredsson",
@@ -8154,7 +8875,8 @@
       "gary smith",
       "ken dryden",
       "tim thomas",
-      "Olaf Kolzig"
+      "Olaf Kolzig",
+      "Tony O"
     ],
     "reject": [
       "Craig Anderson",
@@ -8214,7 +8936,9 @@
       "lafreniere",
       "schaefer",
       "jack hughes",
-      "Slaf"
+      "Slaf",
+      "Slafy",
+      "Laffrenbust"
     ],
     "reject": [
       "Jason Spezza",
@@ -8332,7 +9056,10 @@
       "cam ward",
       "chris mason",
       "noronen",
-      "damian rhodes"
+      "damian rhodes",
+      "Battlin Billy",
+      "Ned",
+      "Gus"
     ],
     "reject": [
       "Gary Smith",
@@ -8372,7 +9099,8 @@
       "brett hull",
       "bobby hull",
       "Sedin",
-      "Elias"
+      "Elias",
+      "Mats"
     ],
     "reject": [
       "Jason Spezza",
@@ -8429,7 +9157,19 @@
       "ubs",
       "nationwide",
       "xcel",
-      "pnc"
+      "pnc",
+      "The Garden",
+      "LCA",
+      "Benchmark",
+      "SAP",
+      "Xfinity",
+      "Honda",
+      "Amerant",
+      "The Pru",
+      "Enterprise",
+      "Delta",
+      "PPG",
+      "McNichols"
     ],
     "reject": [
       "Scotia Place",
@@ -8441,7 +9181,8 @@
       "BMO Field",
       "Wembley",
       "Yankee Stadium",
-      "camp nou"
+      "camp nou",
+      "Videotron Centre"
     ]
   },
   "f1-pole": {
@@ -8468,7 +9209,9 @@
       "George",
       "Oscar",
       "Kimi",
-      "Carlos"
+      "Carlos",
+      "Pierre",
+      "Kevin"
     ],
     "reject": [
       "Daniel Ricciardo",
@@ -8577,7 +9320,8 @@
       "bobby richardson",
       "strasburg",
       "william contreras",
-      "Panda"
+      "Panda",
+      "Mo Rivera"
     ],
     "reject": [
       "Joe Carter",
@@ -8630,7 +9374,8 @@
       "Eck",
       "price",
       "hunter",
-      "webb"
+      "webb",
+      "The Miz"
     ],
     "reject": [
       "Kevin Gausman",
@@ -8685,7 +9430,8 @@
       "malone",
       "white",
       "barry",
-      "reed"
+      "reed",
+      "Isiah"
     ],
     "reject": [
       "Pascal Siakam",
@@ -8768,7 +9514,8 @@
       "naslund",
       "william karlsson",
       "zegras",
-      "bergeron"
+      "bergeron",
+      "Brady"
     ],
     "reject": [
       "Sidney Crosby",
@@ -8911,7 +9658,13 @@
       "Zandvoort GP",
       "Silverstone",
       "Madrid",
-      "Sepang"
+      "Sepang",
+      "Bahrain Grand Prix in Malaysia",
+      "Barcelona-Catalunya Grand Prix",
+      "Budapest",
+      "America",
+      "Mexico GP",
+      "Netherlands GP"
     ],
     "reject": [
       "Malaysian Grand Prix",
@@ -9157,7 +9910,8 @@
       "new zealand",
       "argentina",
       "poland",
-      "NZ"
+      "NZ",
+      "United States of America"
     ],
     "reject": [
       "Austria",
@@ -9230,7 +9984,16 @@
       "pittsburgh pirates",
       "philadelphia quakers",
       "quebec bulldogs",
-      "hamilton tigers"
+      "hamilton tigers",
+      "Quebec",
+      "Hartford",
+      "Atlanta",
+      "Winnipeg",
+      "Minnesota",
+      "Calgary",
+      "California",
+      "Senators",
+      "Hamilton"
     ],
     "reject": [
       "Utah Mammoth",
@@ -9242,7 +10005,8 @@
       "Leafs",
       "Canucks",
       "Bruins",
-      "Montreal Expos"
+      "Montreal Expos",
+      "Utah"
     ]
   },
   "jays-30-homers": {
@@ -9481,7 +10245,9 @@
       "biasatti",
       "gino sovran",
       "RJ",
-      "Sauce Castillo"
+      "Sauce Castillo",
+      "Maple Jordan",
+      "O-Max"
     ],
     "reject": [
       "Kyle Lowry",
@@ -9492,7 +10258,8 @@
       "Scottie Barnes",
       "Kawhi Leonard",
       "LeBron James",
-      "Drake"
+      "Drake",
+      "James Naismith"
     ]
   },
   "f1-team-principal": {
@@ -9531,7 +10298,17 @@
       "lowdon",
       "frank williams",
       "alunni bravi",
-      "arrivabene"
+      "arrivabene",
+      "Fred",
+      "Christian",
+      "Ayao",
+      "Claire",
+      "James",
+      "Andrea",
+      "Crusty Flavio",
+      "Cyril",
+      "Rossi",
+      "Roberts"
     ],
     "reject": [
       "Zak Brown",
@@ -9567,7 +10344,9 @@
       "kaapo kakko",
       "mason mctavish",
       "bates battaglia",
-      "marty mcsorley"
+      "marty mcsorley",
+      "Teuvo",
+      "Nino"
     ],
     "reject": [
       "Chris Kreider",
@@ -9684,7 +10463,9 @@
       "Sullyoon",
       "Haerin",
       "Minji",
-      "Somi"
+      "Somi",
+      "Lee Dain",
+      "Riracha Phondechaphiphat"
     ],
     "reject": [
       "Taylor Swift",
@@ -11428,7 +12209,12 @@
       "Inflict Minor Wounds",
       "Caltrops",
       "Purify Food and Drink",
-      "Detect poison"
+      "Detect poison",
+      "GFB",
+      "Toll of the Dead",
+      "Presti",
+      "Arcane Pulse",
+      "Wrath"
     ],
     "reject": [
       "Fireball",
@@ -11474,7 +12260,30 @@
       "Chaos Bolt",
       "Daltim's fiery tentacles",
       "Daltims",
-      "Fiery Tentacles"
+      "Fiery Tentacles",
+      "Wall of Flame",
+      "Delayed Fireball",
+      "Flaming Arrow",
+      "Rain of Fire",
+      "Metamorphosis",
+      "Elminster's Effulgent Spheres",
+      "Lay Waste",
+      "Sorcerous Burst",
+      "Upheaval",
+      "Explosive Trap",
+      "Combustion",
+      "Throw Glaive",
+      "Conjure Minor Elementals",
+      "Songal's Elemental Suffusion",
+      "Detonate",
+      "Emberstorm",
+      "Fel Rush",
+      "Fiery Brand",
+      "Sigil of Flame",
+      "Infernal Strike",
+      "Hand of Gul'dan",
+      "Blistering Scales",
+      "Living Flame"
     ],
     "reject": [
       "Eldritch Blast",
@@ -11547,7 +12356,9 @@
       "border ethereal",
       "seven heavens",
       "plane of ash",
-      "sigil"
+      "sigil",
+      "Fey",
+      "Shadow"
     ],
     "reject": [
       "Waterdeep",
@@ -11562,7 +12373,10 @@
       "forgotten realms",
       "underdark",
       "stygia",
-      "dis"
+      "dis",
+      "Avernus",
+      "Toril",
+      "Underdark"
     ]
   },
   "pokemon-gym-leader": {
@@ -18374,7 +19188,35 @@
       "Symbol",
       "Warding Bond",
       "Glyph of Warding",
-      "Ceremony"
+      "Ceremony",
+      "Divine Shield",
+      "Regrowth",
+      "Breath of Eons",
+      "Pinky Swear",
+      "Backlash",
+      "Aura of Vitality",
+      "Healing Word",
+      "Heal",
+      "Elminster's Elusion",
+      "Mass Heal",
+      "Prayer of Mending",
+      "Dream Breath",
+      "Dueling Ground",
+      "Prayer of Healing",
+      "Aura of Evasion",
+      "Arcane Vigor",
+      "Death Grip",
+      "Time Dilation",
+      "Dream Flight",
+      "Bonestorm",
+      "Contingency",
+      "Mass Cure Wounds",
+      "Otiluke's Resilient Sphere",
+      "Alustriel's Mooncloak",
+      "Mass Healing Word",
+      "Tranquility",
+      "Disruptive Tune",
+      "Hallow"
     ],
     "reject": [
       "Fireball",
@@ -18421,7 +19263,28 @@
       "Create Bonfire",
       "Dust Devil",
       "Watery Sphere",
-      "Maze"
+      "Maze",
+      "Giant Insect",
+      "Banishing Smite",
+      "Sigil of Chains",
+      "Summon Plant",
+      "Sylune's Viper",
+      "Goodberry",
+      "Conjure Tools",
+      "Summon Dinosaur",
+      "Rescue",
+      "Conjure Constructs",
+      "Conjure Vermin",
+      "Battle Familiar",
+      "Homunculus Servant",
+      "Emerald Blossom",
+      "Deryan's Helpful Homunculi",
+      "Chilling Fog",
+      "Hand of Gul'dan",
+      "Tasha's Bubbling Cauldron",
+      "Buzzing Bee",
+      "Summon Dragon",
+      "Etherealness"
     ],
     "reject": [
       "Fireball",
@@ -18464,7 +19327,13 @@
       "Rary's Telepathic Bond",
       "Telepathic Bond",
       "Locate Animals or Plants",
-      "Contact Other Plane"
+      "Contact Other Plane",
+      "Mordenkainen's Lucubration",
+      "Fractured Awareness",
+      "Moment of Prescience",
+      "Reweave Fate",
+      "Hindsight",
+      "Sending"
     ],
     "reject": [
       "Fireball",
@@ -18509,7 +19378,19 @@
       "Compulsion",
       "Mind Sliver",
       "Otto's Irresistible Dance",
-      "Irresistible Dance"
+      "Irresistible Dance",
+      "Glibness",
+      "Psychic Horror",
+      "Insidious Rhythm",
+      "Power Word Fortify",
+      "Dirge",
+      "Zone of Amicability",
+      "Inflict Doubt",
+      "Power Word Heal",
+      "Befuddlement",
+      "Leomund's Lamentable Belaborment",
+      "Yolande's Regal Presence",
+      "Staggering Smite"
     ],
     "reject": [
       "Fireball",
@@ -18566,7 +19447,50 @@
       "Chaos Bolt",
       "Sunburst",
       "Leomund's Tiny Hut",
-      "Tiny Hut"
+      "Tiny Hut",
+      "Shattering Star",
+      "Flurry",
+      "Rain of Fire",
+      "Elminster's Effulgent Spheres",
+      "Remorseless Winter",
+      "Lay Waste",
+      "Starfall",
+      "Starry Wisp",
+      "Moonfire",
+      "Collapsing Star",
+      "Sorcerous Burst",
+      "Upheaval",
+      "Azure Strike",
+      "Explosive Trap",
+      "Frostscythe",
+      "Combustion",
+      "Acid Splash",
+      "Azure Sweep",
+      "Throw Glaive",
+      "Chaos Nova",
+      "Eruption",
+      "Astral Flood",
+      "Freezing Trap",
+      "Arcane Pulse",
+      "Guided Prayer",
+      "Wrath",
+      "Detonate",
+      "Emberstorm",
+      "Fiery Brand",
+      "Frost Nova",
+      "Fount of Moonlight",
+      "Sigil of Flame",
+      "Rune Strike",
+      "Spellfire Flare",
+      "Holy Nova",
+      "Eye Beam",
+      "Infernal Strike",
+      "Jallarzi's Storm of Radiance",
+      "Holy Star of Mystra",
+      "Chains of Ice",
+      "Spellfire Storm",
+      "Divine Smite",
+      "Living Flame"
     ],
     "reject": [
       "Counterspell",
@@ -18610,7 +19534,13 @@
       "Mental Prison",
       "Illusory Dragon",
       "Nystul's Magic Aura",
-      "Magic Aura"
+      "Magic Aura",
+      "Dancing Lights",
+      "Uncertain Footing",
+      "Distorted Distance",
+      "Entrancing Mirrors",
+      "Feign Interest",
+      "Vision of Elapsing Eons"
     ],
     "reject": [
       "Fireball",
@@ -18659,7 +19589,25 @@
       "Abi-Dalzim's Horrid Wilting",
       "Negative Energy Flood",
       "Wither and Bloom",
-      "Soul Cage"
+      "Soul Cage",
+      "Leeching Strike",
+      "Bolster from Death",
+      "Grave Ground",
+      "Soul Reap",
+      "Spirit Lantern",
+      "Void Star",
+      "Scourge Strike",
+      "Consume Soul",
+      "Festering Blast",
+      "Poison Spray",
+      "Entropic Embrace",
+      "Curse of Agony",
+      "Wrathful Smite",
+      "Vampiric Blood",
+      "Shadow Word: Pain",
+      "Void Eruption",
+      "Death and Decay",
+      "Serpent Sting"
     ],
     "reject": [
       "Fireball",
@@ -18719,7 +19667,24 @@
       "Shape Water",
       "Mold Earth",
       "Animate Objects",
-      "Skywrite"
+      "Skywrite",
+      "Roar of Ursoc",
+      "Demon Spikes",
+      "Divine Favor",
+      "Apotheosis",
+      "Shining Smite",
+      "Earthquake",
+      "Blindness/Deafness",
+      "Elementalism",
+      "Feral Prowl",
+      "Songal's Elemental Suffusion",
+      "Quick Clothier",
+      "Fel Rush",
+      "Tree of Life",
+      "Ebon Might",
+      "Innervate",
+      "Sticks to Snakes",
+      "Blistering Scales"
     ],
     "reject": [
       "Fireball",
@@ -18767,7 +19732,36 @@
       "Unseen Servant",
       "Silvery Barbs",
       "Feeblemind",
-      "Motivational Speech"
+      "Motivational Speech",
+      "Transfix",
+      "Cacophonic Shield",
+      "Insidious Rhythm",
+      "Pinky Swear",
+      "Backlash",
+      "Power Word Fortify",
+      "Power Word Pain",
+      "Starry Wisp",
+      "Conjure Tools",
+      "Fractured Awareness",
+      "Dueling Ground",
+      "Uncertain Footing",
+      "Dirge",
+      "Zone of Amicability",
+      "Astral Flood",
+      "Distorted Distance",
+      "Inflict Doubt",
+      "Quick Clothier",
+      "Entrancing Mirrors",
+      "Fount of Moonlight",
+      "Befuddlement",
+      "Reweave Fate",
+      "Leomund's Lamentable Belaborment",
+      "Doomtide",
+      "Wardaway",
+      "Yolande's Regal Presence",
+      "Alustriel's Mooncloak",
+      "Disruptive Tune",
+      "Vision of Elapsing Eons"
     ],
     "reject": [
       "Fireball",
@@ -18818,7 +19812,30 @@
       "Mass Heal",
       "Guardian of Faith",
       "Gate",
-      "Word of Recall"
+      "Word of Recall",
+      "Psychic Horror",
+      "Bolster from Death",
+      "Power Word Fortify",
+      "Grave Ground",
+      "Apotheosis",
+      "Laeral's Silver Lance",
+      "Prayer of Mending",
+      "Circle Of Power",
+      "Spirit Lantern",
+      "Dueling Ground",
+      "Dirge",
+      "Astral Flood",
+      "Reweave Fate",
+      "Holy Nova",
+      "Doomtide",
+      "Shadow Word: Pain",
+      "Wardaway",
+      "Void Eruption",
+      "Deryan's Helpful Homunculi",
+      "Chilling Fog",
+      "Holy Star of Mystra",
+      "Sticks to Snakes",
+      "Searing Orb"
     ],
     "reject": [
       "Fireball",
@@ -18869,7 +19886,39 @@
       "Tsunami",
       "Heroes' Feast",
       "Primal Savagery",
-      "Reincarnate"
+      "Reincarnate",
+      "Regrowth",
+      "Message",
+      "Roar of Ursoc",
+      "Elminster's Effulgent Spheres",
+      "Bolster from Death",
+      "Summon Plant",
+      "Starfall",
+      "Sylune's Viper",
+      "Starry Wisp",
+      "Spare the Dying",
+      "Moonfire",
+      "Summon Dinosaur",
+      "Dueling Ground",
+      "Tortoise Shell",
+      "Festering Blast",
+      "Elementalism",
+      "Feral Prowl",
+      "Wrath",
+      "Songal's Elemental Suffusion",
+      "Tree of Life",
+      "Fount of Moonlight",
+      "Innervate",
+      "Conjure Vermin",
+      "Battle Familiar",
+      "Befuddlement",
+      "Lightning Ring",
+      "Chilling Fog",
+      "Sticks to Snakes",
+      "Aid",
+      "Alustriel's Mooncloak",
+      "Buzzing Bee",
+      "Tranquility"
     ],
     "reject": [
       "Fireball",
@@ -18919,7 +19968,16 @@
       "Spirit Shroud",
       "Dispel Magic",
       "Ceremony",
-      "Find Greater Steed"
+      "Find Greater Steed",
+      "Divine Shield",
+      "Pinky Swear",
+      "Consecration",
+      "Shining Smite",
+      "Dueling Ground",
+      "Guided Prayer",
+      "Greater Restoration",
+      "Wardaway",
+      "Searing Orb"
     ],
     "reject": [
       "Fireball",
@@ -18965,7 +20023,20 @@
       "Locate Object",
       "Freedom of Movement",
       "Darkvision",
-      "Swift Quiver"
+      "Swift Quiver",
+      "Summon Plant",
+      "Conjure Tools",
+      "Dueling Ground",
+      "Explosive Trap",
+      "Tortoise Shell",
+      "Freezing Trap",
+      "Conjure Vermin",
+      "Chilling Fog",
+      "Serpent Sting",
+      "Sticks to Snakes",
+      "Dispel Magic",
+      "Alustriel's Mooncloak",
+      "Buzzing Bee"
     ],
     "reject": [
       "Fireball",
@@ -19019,7 +20090,52 @@
       "Blur",
       "Witch Bolt",
       "Immolation",
-      "Chaos Bolt"
+      "Chaos Bolt",
+      "Breath of Eons",
+      "Shattering Star",
+      "Cacophonic Shield",
+      "Elminster's Effulgent Spheres",
+      "Backlash",
+      "Bolster from Death",
+      "Lay Waste",
+      "Laeral's Silver Lance",
+      "Sorcerous Burst",
+      "Fractured Awareness",
+      "Upheaval",
+      "Dream Breath",
+      "Dueling Ground",
+      "Azure Strike",
+      "Rescue",
+      "Wail of the Banshee",
+      "Iron Body",
+      "Azure Sweep",
+      "Eruption",
+      "Festering Blast",
+      "Astral Flood",
+      "Inflict Doubt",
+      "Elementalism",
+      "Aura of Evasion",
+      "Arcane Vigor",
+      "Songal's Elemental Suffusion",
+      "Detonate",
+      "Simbul's Synostodweomer",
+      "Waves of Exhaustion",
+      "Time Dilation",
+      "Emberstorm",
+      "Entrancing Mirrors",
+      "Ebon Might",
+      "Leomund's Lamentable Belaborment",
+      "Death Armor",
+      "Spellfire Flare",
+      "Emerald Blossom",
+      "Dream Flight",
+      "Lightning Ring",
+      "Blistering Scales",
+      "Buzzing Bee",
+      "Disruptive Tune",
+      "Spellfire Storm",
+      "Vision of Elapsing Eons",
+      "Living Flame"
     ],
     "reject": [
       "Cure Wounds",
@@ -19070,7 +20186,42 @@
       "Dream",
       "Sickening Radiance",
       "Psychic Scream",
-      "Hunger of Hadar"
+      "Hunger of Hadar",
+      "Transfix",
+      "Rain of Fire",
+      "Bane",
+      "Backlash",
+      "Bolster from Death",
+      "Grave Ground",
+      "Spirit Lantern",
+      "Fractured Awareness",
+      "Dueling Ground",
+      "Uncertain Footing",
+      "Wail of the Banshee",
+      "Void Star",
+      "Iron Body",
+      "Speak with Animals",
+      "Zone of Amicability",
+      "Detect Magic",
+      "Festering Blast",
+      "Astral Flood",
+      "Distorted Distance",
+      "Tasha's Hideous Laughter",
+      "Inflict Doubt",
+      "Aura of Evasion",
+      "Detonate",
+      "Waves of Exhaustion",
+      "Curse of Agony",
+      "Entrancing Mirrors",
+      "Battle Familiar",
+      "Befuddlement",
+      "Reweave Fate",
+      "Doomtide",
+      "Jallarzi's Storm of Radiance",
+      "Lightning Ring",
+      "Hand of Gul'dan",
+      "Tasha's Bubbling Cauldron",
+      "Vision of Elapsing Eons"
     ],
     "reject": [
       "Cure Wounds",
@@ -19129,7 +20280,65 @@
       "Otiluke's Freezing Sphere",
       "Maze",
       "Tenser's Floating Disk",
-      "Floating Disk"
+      "Floating Disk",
+      "Transfix",
+      "Cacophonic Shield",
+      "Flurry",
+      "Pinky Swear",
+      "Elminster's Effulgent Spheres",
+      "Backlash",
+      "Mordenkainen's Lucubration",
+      "Grave Ground",
+      "Sylune's Viper",
+      "Laeral's Silver Lance",
+      "Elminster's Elusion",
+      "Conjure Tools",
+      "Circle Of Power",
+      "Spirit Lantern",
+      "Fractured Awareness",
+      "Dueling Ground",
+      "Conjure Constructs",
+      "Uncertain Footing",
+      "Wail of the Banshee",
+      "Void Star",
+      "Combustion",
+      "Iron Body",
+      "Festering Blast",
+      "Astral Flood",
+      "Distorted Distance",
+      "Inflict Doubt",
+      "Elementalism",
+      "Aura of Evasion",
+      "Arcane Vigor",
+      "Songal's Elemental Suffusion",
+      "Detonate",
+      "Quick Clothier",
+      "Simbul's Synostodweomer",
+      "Waves of Exhaustion",
+      "Entrancing Mirrors",
+      "Feign Interest",
+      "Frost Nova",
+      "Moment of Prescience",
+      "Battle Familiar",
+      "Befuddlement",
+      "Reweave Fate",
+      "Leomund's Lamentable Belaborment",
+      "Death Armor",
+      "Spellfire Flare",
+      "Jallarzi's Storm of Radiance",
+      "Wardaway",
+      "Hindsight",
+      "Lightning Ring",
+      "Deryan's Helpful Homunculi",
+      "Holy Star of Mystra",
+      "Tasha's Bubbling Cauldron",
+      "Yolande's Regal Presence",
+      "Alustriel's Mooncloak",
+      "Buzzing Bee",
+      "Summon Dragon",
+      "Disruptive Tune",
+      "Spellfire Storm",
+      "Vision of Elapsing Eons"
     ],
     "reject": [
       "Cure Wounds",
@@ -19184,7 +20393,20 @@
       "Magic Mouth",
       "Expeditious Retreat",
       "False Life",
-      "Catapult"
+      "Catapult",
+      "Dragon's Breath",
+      "Conjure Tools",
+      "Circle Of Power",
+      "Spirit Lantern",
+      "Dueling Ground",
+      "Uncertain Footing",
+      "Tortoise Shell",
+      "Distorted Distance",
+      "True Strike",
+      "Elementalism",
+      "Arcane Vigor",
+      "Quick Clothier",
+      "Homunculus Servant"
     ],
     "reject": [
       "Fireball",
@@ -19223,7 +20445,17 @@
       "Prismatic Wall",
       "Elemental Bane",
       "Snilloc's Snowball Swarm",
-      "Snowball Swarm"
+      "Snowball Swarm",
+      "Flurry",
+      "Elminster's Effulgent Spheres",
+      "Remorseless Winter",
+      "Sorcerous Burst",
+      "Frostscythe",
+      "Astral Flood",
+      "Conjure Minor Elementals",
+      "Songal's Elemental Suffusion",
+      "Frost Nova",
+      "Chains of Ice"
     ],
     "reject": [
       "Beholder",
@@ -19257,7 +20489,8 @@
       "Summon Draconic Spirit",
       "Witch Bolt",
       "sorcerous burst",
-      "conjure minor elementals"
+      "conjure minor elementals",
+      "Wrath"
     ],
     "reject": [
       "Beholder",
@@ -19290,7 +20523,11 @@
       "Elemental Bane",
       "Illusory Dragon",
       "Summon Draconic Spirit",
-      "Primal Savagery"
+      "Primal Savagery",
+      "Elminster's Effulgent Spheres",
+      "Sorcerous Burst",
+      "Conjure Minor Elementals",
+      "Songal's Elemental Suffusion"
     ],
     "reject": [
       "Beholder",
@@ -19315,7 +20552,12 @@
       "Contagion",
       "Illusory Dragon",
       "Summon Draconic Spirit",
-      "Infestation"
+      "Infestation",
+      "Giant Insect",
+      "Summon Plant",
+      "Sorcerous Burst",
+      "Festering Blast",
+      "Serpent Sting"
     ],
     "reject": [
       "Beholder",
@@ -19353,7 +20595,23 @@
       "Summon Undead",
       "Contagion",
       "Abi-Dalzim's Horrid Wilting",
-      "Horrid Wilting"
+      "Horrid Wilting",
+      "Rain of Fire",
+      "Leeching Strike",
+      "Bolster from Death",
+      "Grave Ground",
+      "Void Star",
+      "Scourge Strike",
+      "Dirge",
+      "Festering Blast",
+      "Entropic Embrace",
+      "Wrathful Smite",
+      "Rune Strike",
+      "Death Armor",
+      "Bonestorm",
+      "Void Eruption",
+      "Death and Decay",
+      "Hand of Gul'dan"
     ],
     "reject": [
       "Beholder",
@@ -19392,7 +20650,19 @@
       "Summon Celestial",
       "Shining Smite",
       "Summon Draconic Spirit",
-      "Crown of Stars"
+      "Crown of Stars",
+      "Starfall",
+      "Consecration",
+      "Moonfire",
+      "Astral Flood",
+      "True Strike",
+      "Fount of Moonlight",
+      "Spellfire Flare",
+      "Holy Nova",
+      "Jallarzi's Storm of Radiance",
+      "Holy Star of Mystra",
+      "Spellfire Storm",
+      "Searing Orb"
     ],
     "reject": [
       "Beholder",
@@ -19420,7 +20690,12 @@
       "Elemental Bane",
       "Thunderlance",
       "Summon Draconic Spirit",
-      "Thunder Step"
+      "Thunder Step",
+      "Cacophonic Shield",
+      "Elminster's Effulgent Spheres",
+      "Songal's Elemental Suffusion",
+      "Jallarzi's Storm of Radiance",
+      "Lightning Ring"
     ],
     "reject": [
       "Beholder",
@@ -19458,7 +20733,20 @@
       "Antagonize",
       "Power Word Kill",
       "Raulothim's Psychic Lance",
-      "Psychic Lance"
+      "Psychic Lance",
+      "Transfix",
+      "Psychic Horror",
+      "Sorcerous Burst",
+      "Fractured Awareness",
+      "Wail of the Banshee",
+      "Distorted Distance",
+      "Curse of Agony",
+      "Entrancing Mirrors",
+      "Doomtide",
+      "Shadow Word: Pain",
+      "Conjure Fey",
+      "Yolande's Regal Presence",
+      "Vision of Elapsing Eons"
     ],
     "reject": [
       "Beholder",
@@ -19559,7 +20847,23 @@
       "Greater Restoration",
       "Reincarnate",
       "Enervation",
-      "Life Transference"
+      "Life Transference",
+      "Regrowth",
+      "Leeching Strike",
+      "Prayer of Mending",
+      "Spirit Lantern",
+      "Dream Breath",
+      "Void Star",
+      "Guided Prayer",
+      "Arcane Vigor",
+      "Entropic Embrace",
+      "Emerald Blossom",
+      "Dream Flight",
+      "Holy Nova",
+      "Bonestorm",
+      "Alustriel's Mooncloak",
+      "Tranquility",
+      "Living Flame"
     ],
     "reject": [
       "Fireball",
@@ -19637,7 +20941,15 @@
       "Takhisis",
       "Paladine",
       "Raulothim",
-      "Shimmergloom"
+      "Shimmergloom",
+      "Purple Dragon",
+      "Mithral Dragon",
+      "Orium Dragon",
+      "Chromium Dragon",
+      "Nickel Dragon",
+      "Tungsten Dragon",
+      "Undead dragon",
+      "Aspect of Tiamat"
     ],
     "reject": [
       "Beholder",
@@ -19702,7 +21014,11 @@
       "zombie",
       "heucuva",
       "atropal",
-      "vampire spawn"
+      "vampire spawn",
+      "Skeletal horse",
+      "Skeleton horse",
+      "Zombie beholder",
+      "Doresain"
     ],
     "reject": [
       "Beholder",
@@ -19778,7 +21094,11 @@
       "titivilus",
       "hell hound",
       "babau",
-      "orthon"
+      "orthon",
+      "Mephisto",
+      "Beelzebub",
+      "Errtu",
+      "Wendonai"
     ],
     "reject": [
       "Beholder",
@@ -19836,7 +21156,21 @@
       "half-ogre",
       "fog giant",
       "ettin",
-      "scrag"
+      "scrag",
+      "Forest Giant",
+      "Ocean Giant",
+      "Sun Giant",
+      "Annam",
+      "Stronmaus",
+      "Surtur",
+      "Thrym",
+      "Hiatea",
+      "Skoraeus Stonebones",
+      "Iallanis",
+      "Memnor",
+      "Karontor",
+      "Diancastra",
+      "Two-headed giant"
     ],
     "reject": [
       "Beholder",
@@ -19850,19 +21184,30 @@
       "dragon",
       "godzilla",
       "elf",
-      "giant rat"
+      "giant rat",
+      "Goliath"
     ]
   },
   "ottawa-sports-team": {
     "accept": [
       "Nepean Raiders",
       "Ottawa Jr Senators",
-      "Gee-Gees"
+      "Gee-Gees",
+      "Hull Olympiques",
+      "Junior Sens",
+      "Ottawa RCAF Flyers",
+      "Kanata Lasers",
+      "Ottawa Victorias",
+      "Ottawa Commandos",
+      "Greater Ottawa Kingfish",
+      "Algonquin Wolves",
+      "Ottawa Valley Roller Derby"
     ],
     "reject": [
       "Raptors",
       "Argonauts",
-      "Blue Jays"
+      "Blue Jays",
+      "Ottawa Aces"
     ]
   },
   "smash-fighter": {
@@ -19936,20 +21281,30 @@
       "Mighty Ducks of Anaheim",
       "Quebec",
       "Jets",
-      "Minnesota"
+      "Minnesota",
+      "Phoenix",
+      "Senators",
+      "Flames",
+      "Quebec Athletics"
     ],
     "reject": [
       "Leafs",
       "Seattle Supersonics",
       "Expos",
-      "Halifax Mooseheads"
+      "Halifax Mooseheads",
+      "Seattle Metropolitans"
     ]
   },
   "twice-single": {
     "accept": [
       "Mamushi"
     ],
-    "reject": []
+    "reject": [
+      "POP!",
+      "ABCD",
+      "Killin' Me Good",
+      "Run Away"
+    ]
   },
   "mk-item": {
     "accept": [
@@ -20047,7 +21402,13 @@
       "diapers",
       "tape",
       "shirt",
-      "pants"
+      "pants",
+      "Flutter board",
+      "PFD",
+      "Gum",
+      "Uno",
+      "Dryland shoes",
+      "ID card"
     ],
     "reject": [
       "Laptop",
@@ -20289,7 +21650,10 @@
       "pregnant woman",
       "couple",
       "hot girls",
-      "volleyball"
+      "volleyball",
+      "Cubbies",
+      "pH test kit",
+      "10m platform"
     ],
     "reject": [
       "Ice",
@@ -20378,7 +21742,9 @@
       "test strips",
       "chlorine",
       "mop",
-      "hose"
+      "hose",
+      "Polo",
+      "Chlorine test kit"
     ],
     "reject": [
       "Bikini",
@@ -20412,17 +21778,28 @@
       "Gold Fitness",
       "Boat operator",
       "BOAT",
-      "PCOC"
+      "PCOC",
+      "CPR-B",
+      "AED",
+      "Aquatic Safety Inspector",
+      "Aquatic Safety Auditor",
+      "Lifesaving Sport Official",
+      "Lifesaving Sport Coach",
+      "National Trainer",
+      "Swim to Survive+",
+      "Parent and Tot 1",
+      "Preschool 1",
+      "Adult 1"
     ],
     "reject": [
       "Gold Medallion",
       "Silver Cross",
-      "Red Cross",
       "Black belt",
       "Stanley Cup",
       "Nobel Prize",
       "Red Cross Junior Hockey",
-      "Oscar"
+      "Oscar",
+      "Water Safety Instructor"
     ]
   },
   "first-aid-kit": {
@@ -20511,7 +21888,12 @@
       "swiss army knife",
       "cast",
       "knee brace",
-      "wound cleaner"
+      "wound cleaner",
+      "Cortisone cream",
+      "Blister pads",
+      "Suture kit",
+      "Accident report form",
+      "Barf bag"
     ],
     "reject": [
       "Chainsaw",
@@ -20937,7 +22319,11 @@
       "sidestroke",
       "Frog",
       "Frog kick",
-      "Head up front crawl"
+      "Head up front crawl",
+      "Australian crawl",
+      "Front glide",
+      "Upside down breaststroke",
+      "Butterfly kick"
     ],
     "reject": [
       "Penalty kill",
@@ -20960,14 +22346,35 @@
       "200m obstacle event",
       "Mile",
       "4x100 relay",
-      "marathon"
+      "marathon",
+      "100 metre freestyle",
+      "50 metre freestyle",
+      "100 metre butterfly",
+      "100 metre backstroke",
+      "100 metre breaststroke",
+      "200 metre freestyle",
+      "1500 metre freestyle",
+      "200 metre individual medley",
+      "400 metre freestyle",
+      "400 metre individual medley",
+      "200 metre butterfly",
+      "200 metre backstroke",
+      "200 metre breaststroke",
+      "800 metre freestyle",
+      "50 metre backstroke",
+      "50 metre breaststroke",
+      "50 metre butterfly",
+      "4x100 metre freestyle relay",
+      "4x200 metre freestyle relay",
+      "4x100 metre medley relay",
+      "Open water swim"
     ],
     "reject": [
-      "Water polo",
-      "Diving",
       "Plunge for distance",
       "1650 free",
-      "100m sprint"
+      "100m sprint",
+      "Artistic swimming",
+      "100m individual medley"
     ]
   },
   "hockey-penalty": {
@@ -21030,7 +22437,9 @@
       "punch",
       "puck over the glass",
       "charging the goalie",
-      "slashing the goalie"
+      "slashing the goalie",
+      "Grabbing jersey",
+      "Taunting"
     ],
     "reject": [
       "icing",
@@ -21122,7 +22531,10 @@
       "ankle brace",
       "knee brace",
       "stickhandling ball",
-      "shooting pad"
+      "shooting pad",
+      "Long underwear",
+      "Cat eye cage",
+      "Butterfly knee pads"
     ],
     "reject": [
       "Zamboni",
@@ -21153,15 +22565,21 @@
       "Masterton",
       "Jennings",
       "William Jennings",
-      "Foundation Award"
+      "Foundation Award",
+      "Rookie of the year",
+      "Coach of the year",
+      "Goalie of the year",
+      "Best defenceman",
+      "Playoff MVP",
+      "Ross"
     ],
     "reject": [
-      "Grey Cup",
       "Heisman",
       "Ballon d'Or",
       "Celly",
       "Super Bowl",
-      "Cy Young"
+      "Cy Young",
+      "Memorial Cup"
     ]
   },
   "mkwii-track": {
@@ -21311,7 +22729,19 @@
       "rideau mcdonalds",
       "carleton u",
       "hill",
-      "sens arena"
+      "sens arena",
+      "Cenotaph",
+      "Parliament Library",
+      "Farm Museum",
+      "Parliament of Canada",
+      "LRT",
+      "The LRT",
+      "Ottawa LRT",
+      "Senate",
+      "Human Rights Monument",
+      "Champlain statue",
+      "Château Lafayette",
+      "Westboro Beach"
     ],
     "reject": [
       "CN Tower",
@@ -21323,7 +22753,11 @@
       "Louvre",
       "Canadas Wonderland",
       "Big Ben",
-      "Statue of Liberty"
+      "Statue of Liberty",
+      "Canadian Museum of Civilization",
+      "Casino Lac Leamy",
+      "Pink Lake",
+      "Calypso Waterpark"
     ]
   },
   "ow-ability": {
@@ -26930,7 +28364,11 @@
       "Bladesong",
       "Necro",
       "Echo",
-      "Astral Monk"
+      "Astral Monk",
+      "War Mage",
+      "Order Cleric",
+      "Open Palm",
+      "Dragon Sorcerer"
     ],
     "reject": [
       "Barbarian",
@@ -26964,7 +28402,10 @@
       "Fey Touch",
       "Shadow Touch",
       "Tavern brawl",
-      "Dual wield"
+      "Dual wield",
+      "GWF",
+      "Luck",
+      "Crossbow Mastery"
     ],
     "reject": [
       "Power Attack",
@@ -26973,7 +28414,8 @@
       "Fireball",
       "Strength",
       "Rage",
-      "Stealth"
+      "Stealth",
+      "Epic Boon"
     ]
   },
   "dnd-race": {
@@ -27001,7 +28443,14 @@
       "Feral tiefling",
       "Frost Goliath",
       "Stone Giant Goliath",
-      "Hare folk"
+      "Hare folk",
+      "Fae",
+      "Lizardman",
+      "Half vampire",
+      "Winged Elf",
+      "Frog",
+      "Frog people",
+      "Birdfolk"
     ],
     "reject": [
       "wizard",
@@ -27030,7 +28479,16 @@
       "survival",
       "SoH",
       "Athletic",
-      "Survive"
+      "Survive",
+      "Tracking",
+      "Lie",
+      "Diplomacy",
+      "Sense Motive",
+      "Heal",
+      "Hide",
+      "Search",
+      "Tumble",
+      "Animal"
     ],
     "reject": [
       "strength",
@@ -27039,7 +28497,8 @@
       "lockpicking",
       "spellcraft",
       "cooking",
-      "bluff"
+      "bluff",
+      "Thieves' Tools"
     ]
   },
   "dnd-background": {
@@ -27061,7 +28520,11 @@
       "Con man",
       "Thief",
       "Criminal/Spy",
-      "Revelry Pirate"
+      "Revelry Pirate",
+      "Royalty",
+      "Beggar",
+      "Minstrel",
+      "Scholar"
     ],
     "reject": [
       "wizard",
@@ -27103,7 +28566,16 @@
       "Cat o nine tails",
       "Bullwhip",
       "Cestus",
-      "Dwarven urgrosh"
+      "Dwarven urgrosh",
+      "Tomahawk",
+      "Voulge",
+      "Sword Cane",
+      "Spiked gauntlet",
+      "Spiked gauntlets",
+      "Brass knuckles",
+      "Improvised Weapon",
+      "Holy Water",
+      "Alchemist's Fire"
     ],
     "reject": [
       "eldritch blast",
@@ -27112,7 +28584,8 @@
       "fireball",
       "plate armor",
       "potion",
-      "wizard"
+      "wizard",
+      "Polearm"
     ]
   },
   "dnd-armor": {
@@ -27130,7 +28603,15 @@
       "elven chain",
       "half-plate",
       "spiked armor",
-      "field plate"
+      "field plate",
+      "Armor +1",
+      "Cloth",
+      "Wooden shield",
+      "Dragonhide",
+      "Plate and mail",
+      "Robe of the Archmagi",
+      "Cloak of Protection",
+      "Ring of Protection"
     ],
     "reject": [
       "mage armor",
@@ -27139,7 +28620,8 @@
       "sword",
       "natural armor",
       "longbow",
-      "unarmored defense"
+      "unarmored defense",
+      "Armor of Agathys"
     ]
   },
   "dnd-magic-item": {
@@ -27173,7 +28655,9 @@
       "Magic missile wand",
       "Lightning wand",
       "Speed boots",
-      "Spider climbing slippers"
+      "Spider climbing slippers",
+      "Haste potion",
+      "Healing pot"
     ],
     "reject": [
       "fireball",
@@ -27182,7 +28666,8 @@
       "torch",
       "wizard",
       "horse",
-      "dragon"
+      "dragon",
+      "Magic wand"
     ]
   },
   "dnd-language": {
@@ -27202,7 +28687,8 @@
       "gith",
       "kender taunt",
       "Fae",
-      "Sign"
+      "Sign",
+      "Hellish"
     ],
     "reject": [
       "english",
@@ -27240,7 +28726,10 @@
       "Zariel",
       "Bhal",
       "Ullr",
-      "Gond Wonderbringer"
+      "Gond Wonderbringer",
+      "Knowing Mistress",
+      "Raven",
+      "Umberly"
     ],
     "reject": [
       "jesus",
@@ -27301,7 +28790,10 @@
       "Heart of Ashes",
       "Salted Legacy",
       "Written in Blood",
-      "Wages of Vice"
+      "Wages of Vice",
+      "Planescape",
+      "Planescape: Adventures in the Multiverse",
+      "Tsojcanth"
     ],
     "reject": [
       "player's handbook",
@@ -27343,7 +28835,11 @@
       "Subtle",
       "Dreadful Aspect",
       "Turn the Faithless",
-      "Turn the Unholy"
+      "Turn the Unholy",
+      "Divine Spark",
+      "Crit range",
+      "Spell slots",
+      "Bonus action dash"
     ],
     "reject": [
       "fireball",
@@ -27383,7 +28879,21 @@
       "Fly",
       "Stand",
       "Equip",
-      "Interact"
+      "Interact",
+      "Cantrip",
+      "Ready action",
+      "Use object",
+      "Stealth",
+      "Inspect",
+      "Shout",
+      "Taunt",
+      "Slash",
+      "Break grapple",
+      "Ride",
+      "Switch weapons",
+      "Do Nothing",
+      "Take Cover",
+      "Flank"
     ],
     "reject": [
       "rage",
@@ -27392,7 +28902,8 @@
       "smite",
       "sleep",
       "longsword",
-      "wild shape"
+      "wild shape",
+      "Rage"
     ]
   },
   "dnd-familiar": {
@@ -27420,7 +28931,8 @@
       "Sheep",
       "Slaad",
       "Arctic Fox",
-      "Trout"
+      "Trout",
+      "Beetle"
     ],
     "reject": [
       "dog",
@@ -27446,7 +28958,11 @@
       "naiad",
       "eel",
       "hippocampus",
-      "water weird"
+      "water weird",
+      "Deep Scion",
+      "Selkie",
+      "Sirine",
+      "Water genie"
     ],
     "reject": [
       "goblin",
@@ -27512,7 +29028,8 @@
       "norris",
       "lando",
       "antonelli",
-      "kimi antonelli"
+      "kimi antonelli",
+      "Michael"
     ],
     "reject": [
       "leclerc",
@@ -27573,7 +29090,9 @@
       "ollie bearman",
       "sargent",
       "colopinto",
-      "bortoletto"
+      "bortoletto",
+      "George",
+      "Gabi"
     ],
     "reject": [
       "leclerc",
@@ -27621,7 +29140,10 @@
       "ricardo",
       "sergio perez",
       "dc",
-      "seb"
+      "seb",
+      "Daniel",
+      "Sebastian",
+      "Tonio Liuzzi"
     ],
     "reject": [
       "sainz",
@@ -27668,7 +29190,8 @@
       "tonio liuzzi",
       "speed",
       "scott speed",
-      "tsunoda yuki"
+      "tsunoda yuki",
+      "Pierre"
     ],
     "reject": [
       "perez",
@@ -27745,7 +29268,8 @@
       "rodriguez",
       "de portago",
       "merzario",
-      "derek bell"
+      "derek bell",
+      "Fernando"
     ],
     "reject": [
       "verstappen",
@@ -27861,7 +29385,8 @@
       "denis hulme",
       "kimi",
       "jackie stuart",
-      "mika hakinnen"
+      "mika hakinnen",
+      "George"
     ],
     "reject": [
       "leclerc",
@@ -28022,7 +29547,8 @@
       "mike hailwood",
       "stuck",
       "tom pryce",
-      "pryce"
+      "pryce",
+      "Jos"
     ],
     "reject": [
       "gasly",
@@ -28132,7 +29658,9 @@
       "spirit",
       "andrea moda",
       "lancia",
-      "bugatti"
+      "bugatti",
+      "Marrusia",
+      "Alpha Romeo"
     ],
     "reject": [
       "red bull",
@@ -28214,7 +29742,8 @@
       "bristol",
       "lancia",
       "pratt & whitney",
-      "cummins"
+      "cummins",
+      "DFV"
     ],
     "reject": [
       "cadillac",
@@ -28297,7 +29826,11 @@
       "charade",
       "clermont-ferrand",
       "le mans",
-      "bugatti"
+      "bugatti",
+      "Sweden",
+      "Swedish GP",
+      "Switzerland",
+      "Le Mans Bugatti"
     ],
     "reject": [
       "sepang",
@@ -28317,7 +29850,8 @@
       "suzuka",
       "spa",
       "daytona",
-      "laguna seca"
+      "laguna seca",
+      "Österreichring"
     ]
   },
   "f1-host-country": {
@@ -28363,7 +29897,9 @@
       "morocco",
       "united states",
       "the netherlands",
-      "Hungry"
+      "Hungry",
+      "KSA",
+      "West Germany"
     ],
     "reject": [
       "san marino",
@@ -28476,7 +30012,8 @@
       "r26",
       "ca01",
       "cadillac ca01",
-      "Cadillac MAC-26"
+      "Cadillac MAC-26",
+      "Pink Mercedes"
     ],
     "reject": [
       "rb17",
@@ -28615,7 +30152,9 @@
       "wind tunnel time reduction",
       "constructors points deduction",
       "fined",
-      "start from pit lane"
+      "start from pit lane",
+      "20 seconds",
+      "Monetary fine"
     ],
     "reject": [
       "yellow card",
@@ -28627,7 +30166,8 @@
       "2 minutes",
       "yellow flag",
       "electric shock",
-      "push ups"
+      "push ups",
+      "Track limits"
     ]
   },
   "f1-family": {
@@ -28692,7 +30232,10 @@
       "ricardo rodriguez",
       "hans stuck",
       "papis",
-      "brambilla"
+      "brambilla",
+      "Jos",
+      "Damon",
+      "Kevin"
     ],
     "reject": [
       "sainz",
@@ -28723,9 +30266,16 @@
       "Black white",
       "Unsportsmanlike flag",
       "Finish flag",
-      "Finish"
+      "Finish",
+      "Red and yellow stripes",
+      "Orange",
+      "Warning flag",
+      "End of race flag",
+      "Full course yellow"
     ],
-    "reject": []
+    "reject": [
+      "Safety car"
+    ]
   },
   "f1-tyre": {
     "accept": [
@@ -28741,9 +30291,18 @@
       "Hypers",
       "Soft tires",
       "Rain",
-      "Rain tire"
+      "Rain tire",
+      "Purple",
+      "Pink",
+      "Orange",
+      "Dry",
+      "Extreme wets",
+      "Grooved",
+      "Cinturato"
     ],
-    "reject": []
+    "reject": [
+      "Pirelli"
+    ]
   },
   "f1-winner": {
     "accept": [
@@ -28757,7 +30316,12 @@
       "Oscar",
       "Carlos",
       "Pierre",
-      "Kimi"
+      "Kimi",
+      "Honey Badger",
+      "Super Max",
+      "Kimi Antonelli",
+      "Valterri",
+      "Valterri Bottas"
     ],
     "reject": []
   },
@@ -28781,9 +30345,15 @@
       "Kick",
       "Stake F1",
       "Caddy",
-      "mercedes benz"
+      "mercedes benz",
+      "AMG",
+      "Macca",
+      "Toyota Haas",
+      "TGR Haas"
     ],
-    "reject": []
+    "reject": [
+      "Force India"
+    ]
   },
   "lol-region": {
     "accept": [
@@ -28821,7 +30391,8 @@
       "if darkness had a son",
       "human",
       "so what",
-      "(Anesthesia) Pulling Teeth"
+      "(Anesthesia) Pulling Teeth",
+      "Whiskey in a Jar"
     ],
     "reject": [
       "Crazy Train",
@@ -28939,7 +30510,11 @@
     "reject": [
       "Stairway to Heaven",
       "Hotel California",
-      "Dancing Queen"
+      "Dancing Queen",
+      "Living on My Own",
+      "Barcelona",
+      "The Great Pretender",
+      "Mr. Bad Guy"
     ]
   },
   "nickelback-song": {
@@ -29081,7 +30656,8 @@
       "the legend of john henry's hammer",
       "oney",
       "the general lee",
-      "The Chicken in Black"
+      "The Chicken in Black",
+      "John Henry"
     ],
     "reject": [
       "Achy Breaky Heart",
@@ -29160,7 +30736,9 @@
       "Missin you like this",
       "Seminole Wind",
       "Tennessee Whiskey",
-      "How I learned to pray"
+      "How I learned to pray",
+      "One Too Many",
+      "In Case I Ain't Around Long"
     ],
     "reject": [
       "Whiskey Glasses",
@@ -29232,7 +30810,9 @@
       "marty stuart",
       "lester flatt",
       "minnie pearl",
-      "DeFord Bailey"
+      "DeFord Bailey",
+      "The Browns",
+      "Felice and Boudleaux Bryant"
     ],
     "reject": [
       "Taylor Swift",
@@ -29312,9 +30892,9 @@
     ],
     "reject": [
       "DDU-DU DDU-DU",
-      "Kill This Love",
       "Lovesick Girls",
-      "Super Shy"
+      "Super Shy",
+      "JUMP"
     ]
   },
   "ive-song": {
@@ -29386,7 +30966,10 @@
     "reject": [
       "Super Shy",
       "ANTIFRAGILE",
-      "Next Level"
+      "Next Level",
+      "Villain",
+      "Drum Go Dum",
+      "I'll Show You"
     ]
   },
   "newjeans-song": {
@@ -29416,7 +30999,9 @@
       "Beautiful Restriction",
       "Oh My God",
       "Be Who You Are Real Magic",
-      "Gods Worlds"
+      "Gods Worlds",
+      "Our Night",
+      "Coke Zero"
     ],
     "reject": [
       "LOVE DIVE",
@@ -29452,7 +31037,8 @@
       "crazy",
       "chasing lightning",
       "pierrot",
-      "The World Is My Oyster"
+      "The World Is My Oyster",
+      "Hot n Fun"
     ],
     "reject": [
       "Super Shy",
@@ -29490,7 +31076,15 @@
       "orchestra",
       "Octobass",
       "baby grand piano",
-      "lap steel"
+      "lap steel",
+      "808",
+      "TR-808",
+      "Whip",
+      "Ride Cymbal",
+      "Rhodes",
+      "Wurlitzer",
+      "Church Organ",
+      "Baritone Ukulele"
     ],
     "reject": [
       "Spotify",
@@ -29527,7 +31121,19 @@
       "red dirt",
       "country rap",
       "jpop",
-      "Dungeon Synth"
+      "Dungeon Synth",
+      "Conscious Rap",
+      "Kids Music",
+      "Nursery Rhymes",
+      "Elevator Music",
+      "Muzak",
+      "Volksmusik",
+      "Melodeath",
+      "Slam",
+      "Goth",
+      "Uptempo",
+      "Acid",
+      "Chillhop"
     ],
     "reject": [
       "Guitar",
@@ -30033,7 +31639,8 @@
       "semien",
       "smoak",
       "navarro",
-      "dioner navarro"
+      "dioner navarro",
+      "Wells"
     ]
   },
   "sens-70-points": {
@@ -30165,7 +31772,8 @@
       "jaros",
       "chycrun",
       "brannstorm",
-      "sandersen"
+      "sandersen",
+      "The Storm"
     ],
     "reject": [
       "chris neil",
@@ -30477,7 +32085,8 @@
       "eckersley",
       "mattingly",
       "goldschmitt",
-      "yellich"
+      "yellich",
+      "Pudge"
     ],
     "reject": [
       "vladdy",
@@ -30765,7 +32374,12 @@
       "hillman",
       "darnell hillman",
       "mclung",
-      "dominque wilkins"
+      "dominque wilkins",
+      "Blake",
+      "Nate",
+      "J-Rich",
+      "Airplane Mode",
+      "Sky Walker"
     ],
     "reject": [
       "lebron",
@@ -30779,7 +32393,8 @@
       "jaylen brown",
       "andre iguodala",
       "steph curry",
-      "zion"
+      "zion",
+      "Larry Nance Jr."
     ]
   },
   "super-bowl-winner": {
@@ -31013,13 +32628,21 @@
       "Mac",
       "Alphabet",
       "Stars",
-      "Mostaccioli"
+      "Mostaccioli",
+      "Elbow",
+      "Wheels",
+      "Croxetti",
+      "Chitarra",
+      "Jumbo Shells",
+      "Fusilli col Buco",
+      "Alphagetti"
     ],
     "reject": [
       "Ramen",
       "Rice",
       "Pizza",
-      "Marinara"
+      "Carbonara",
+      "Pierogi"
     ]
   },
   "blizzard-game": {
@@ -31055,13 +32678,28 @@
       "Highball",
       "Souffle pancakes",
       "Kit Kat",
-      "Spicy tuna roll"
+      "Spicy tuna roll",
+      "Futomaki",
+      "Tekka maki",
+      "Rainbow roll",
+      "Spider roll",
+      "Philadelphia roll",
+      "Rice",
+      "White Rice",
+      "Sushi Rice",
+      "Hambagu",
+      "Karepan",
+      "Seaweed Salad",
+      "Roe",
+      "Fish Roe",
+      "Salmon",
+      "Ebi"
     ],
     "reject": [
-      "Kimchi",
       "Pad thai",
       "Pho",
-      "Tacos"
+      "Tacos",
+      "Boba"
     ]
   },
   "kitchen-tool": {
@@ -31134,7 +32772,14 @@
       "bbq brush",
       "pestle",
       "mortar",
-      "soda stream"
+      "soda stream",
+      "Bamboo Steamer",
+      "Icing Bag",
+      "Torch",
+      "Citrus Juicer",
+      "Kebab Skewers",
+      "Jigger",
+      "Ice pick"
     ],
     "reject": [
       "Couch",
@@ -31165,19 +32810,21 @@
       "arcadia",
       "jackson trails",
       "fernbank",
-      "st laurent"
+      "st laurent",
+      "Wateridge Village",
+      "Preston Street"
     ],
     "reject": [
       "Gatineau",
       "Hull",
       "Scarborough",
-      "Aylmer",
       "Montreal",
       "Toronto",
       "Laval",
       "Etobicoke",
       "Chelsea",
-      "Brockville"
+      "Brockville",
+      "Rockland"
     ]
   },
   "sens-captain": {
@@ -31282,7 +32929,13 @@
       "squid tentacles",
       "shrimp cheung fun",
       "char siu so",
-      "pork puff"
+      "pork puff",
+      "Black Bean Ribs",
+      "Zha Leung",
+      "Daan Tat",
+      "Liu Sha Bao",
+      "Lotus Paste Bun",
+      "Longevity Bun"
     ],
     "reject": [
       "Sushi",
@@ -31300,7 +32953,11 @@
   "nhl-mascot": {
     "accept": [
       "Hunter the Lynx",
-      "viktor"
+      "viktor",
+      "The Devil",
+      "Stanley",
+      "Mick",
+      "Mini Stanley"
     ],
     "reject": [
       "The Raptor",
@@ -31324,17 +32981,61 @@
   "o-train-station": {
     "reject": [
       "Union",
-      "Kanata",
       "Berri-UQAM",
       "Bloor",
       "spadina",
       "yonge",
-      "kanata lakes"
+      "kanata lakes",
+      "Barrhaven",
+      "Billings Bridge"
     ],
     "accept": [
       "Ottawa U",
       "Moodie Drive",
-      "Confederation"
+      "Confederation",
+      "Rideau station",
+      "Parliament station",
+      "Hurdman station",
+      "Blair station",
+      "Bayview station",
+      "Tunney's Pasture station",
+      "Lyon station",
+      "St-Laurent station",
+      "Lees station",
+      "Tremblay station",
+      "Cyrville station",
+      "Carleton station",
+      "South Keys station",
+      "Greenboro station",
+      "Limebank station",
+      "Lincoln Fields station",
+      "Bayshore station",
+      "Westboro station",
+      "Algonquin station",
+      "Place d'Orléans station",
+      "Trim station",
+      "Mooney's Bay station",
+      "Dow's Lake station",
+      "Corso Italia station",
+      "Walkley station",
+      "Uplands station",
+      "Leitrim station",
+      "Bowesville station",
+      "Pinecrest station",
+      "Jeanne d'Arc station",
+      "Convent Glen station",
+      "Montreal station",
+      "Queensview station",
+      "Iris station",
+      "New Orchard station",
+      "Sherbourne station",
+      "Moodie station",
+      "Kichi Zìbì station",
+      "Pimisi station",
+      "Airport station",
+      "Campus",
+      "Ottawa station",
+      "Cleary"
     ]
   },
   "beavertails-flavour": {
@@ -31343,7 +33044,11 @@
       "Reeses Pieces",
       "Apple cinnamon",
       "Skor",
-      "Oreo vanilla"
+      "Oreo vanilla",
+      "Garlic cheese",
+      "mEHple Nanaimo",
+      "Slice of Canada",
+      "Birthday cake"
     ],
     "reject": [
       "Glazed",
@@ -31388,7 +33093,11 @@
       "B99",
       "Parks and Rec",
       "SNL",
-      "TWD"
+      "TWD",
+      "TNG",
+      "Monty Python",
+      "Thomas the Tank Engine",
+      "Harry Potter"
     ],
     "reject": [
       "The Godfather",
@@ -31426,7 +33135,10 @@
       "Aqua Teen",
       "Re:Zero",
       "MLP",
-      "Mob Psycho"
+      "Mob Psycho",
+      "Popeye",
+      "Kipo",
+      "Tiny Toons"
     ],
     "reject": [
       "Breaking Bad",
@@ -31438,13 +33150,17 @@
       "the wiggles",
       "sesame street live action",
       "toy story 5",
-      "icarly"
+      "icarly",
+      "KPop Demon Hunters"
     ]
   },
   "tv-reality": {
     "accept": [
       "Drag Race",
-      "Bake Off"
+      "Bake Off",
+      "BGT",
+      "TOWIE",
+      "Mormon Wives"
     ],
     "reject": [
       "Breaking Bad",
@@ -33380,5 +35096,27 @@
     "reject": [
       "Tarkov"
     ]
+  },
+  "yg-artist": {
+    "accept": [
+      "Asa",
+      "Ahyeon",
+      "Ruka",
+      "Pharita",
+      "Rora",
+      "Rami",
+      "Chiquita",
+      "Junkyu",
+      "Haruto",
+      "Doyoung",
+      "Yoon Jae-hyuk",
+      "Park Jeong-woo",
+      "So Jung-hwan",
+      "Jang Su-won",
+      "Kim Jae-duck",
+      "Seungyoon",
+      "Hyunsuk"
+    ],
+    "reject": []
   }
 }

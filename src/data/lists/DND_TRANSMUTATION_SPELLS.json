@@ -440,8 +440,24 @@
    "Wood rot",
    "Wood shape",
    "Woodwisp arrow",
-   "Zephyr Strike"
+   "Zephyr Strike",
+   "Roar of Ursoc",
+   "Demon Spikes",
+   "Apotheosis",
+   "Shining Smite",
+   "Elementalism",
+   "Feral Prowl",
+   "Songal's Elemental Suffusion",
+   "Quick Clothier",
+   "Fel Rush",
+   "Tree of Life",
+   "Ebon Might",
+   "Innervate",
+   "Sticks to Snakes",
+   "Blistering Scales"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Elemental Suffusion": "Songal's Elemental Suffusion"
+ }
 }

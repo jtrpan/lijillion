@@ -177,8 +177,42 @@
    "True Strike",
    "Unseen Servant",
    "Vicious Mockery",
-   "Zone of Truth"
+   "Zone of Truth",
+   "Transfix",
+   "Cacophonic Shield",
+   "Insidious Rhythm",
+   "Pinky Swear",
+   "Power Word Fortify",
+   "Power Word Pain",
+   "Conjure Tools",
+   "Fractured Awareness",
+   "Dueling Ground",
+   "Uncertain Footing",
+   "Dirge",
+   "Zone of Amicability",
+   "Astral Flood",
+   "Distorted Distance",
+   "Inflict Doubt",
+   "Quick Clothier",
+   "Entrancing Mirrors",
+   "Fount of Moonlight",
+   "Befuddlement",
+   "Reweave Fate",
+   "Leomund's Lamentable Belaborment",
+   "Doomtide",
+   "Wardaway",
+   "Yolande's Regal Presence",
+   "Alustriel's Mooncloak",
+   "Disruptive Tune",
+   "Vision of Elapsing Eons"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Lamentable Belaborment": "Leomund's Lamentable Belaborment",
+  "Regal Presence": "Yolande's Regal Presence",
+  "Mooncloak": "Alustriel's Mooncloak"
+ },
+ "exact": [
+  "Backlash"
+ ]
 }

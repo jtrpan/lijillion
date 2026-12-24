@@ -69,8 +69,25 @@
    "Simbul's synostodweomer",
    "True Resurrection",
    "Lesser vigor",
-   "Vigorous cycle"
+   "Vigorous cycle",
+   "Regrowth",
+   "Leeching Strike",
+   "Prayer of Mending",
+   "Spirit Lantern",
+   "Dream Breath",
+   "Void Star",
+   "Guided Prayer",
+   "Entropic Embrace",
+   "Emerald Blossom",
+   "Dream Flight",
+   "Holy Nova",
+   "Bonestorm",
+   "Alustriel's Mooncloak",
+   "Tranquility",
+   "Living Flame"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Mooncloak": "Alustriel's Mooncloak"
+ }
 }

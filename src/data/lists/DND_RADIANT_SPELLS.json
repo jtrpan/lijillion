@@ -44,8 +44,22 @@
    "Dire radiance",
    "Dread star",
    "Glow of Ulban",
-   "Searing light"
+   "Searing light",
+   "Starfall",
+   "Consecration",
+   "Moonfire",
+   "Astral Flood",
+   "Fount of Moonlight",
+   "Spellfire Flare",
+   "Holy Nova",
+   "Jallarzi's Storm of Radiance",
+   "Holy Star of Mystra",
+   "Spellfire Storm",
+   "Searing Orb"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Storm of Radiance": "Jallarzi's Storm of Radiance",
+  "Holy Star": "Holy Star of Mystra"
+ }
 }

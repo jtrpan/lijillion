@@ -471,8 +471,26 @@
    "Wound",
    "Wound bind",
    "Zin-carla",
-   "Zone perilous"
+   "Zone perilous",
+   "Leeching Strike",
+   "Bolster from Death",
+   "Grave Ground",
+   "Soul Reap",
+   "Spirit Lantern",
+   "Void Star",
+   "Scourge Strike",
+   "Consume Soul",
+   "Festering Blast",
+   "Entropic Embrace",
+   "Curse of Agony",
+   "Vampiric Blood",
+   "Shadow Word: Pain",
+   "Void Eruption",
+   "Death and Decay",
+   "Serpent Sting"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "SW Pain": "Shadow Word: Pain"
+ }
 }

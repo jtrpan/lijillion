@@ -830,8 +830,53 @@
    "Wyvern watch",
    "Yawn",
    "Zajimarn's ice claw prison",
-   "Zone perilous"
+   "Zone perilous",
+   "Shattering Star",
+   "Flurry",
+   "Rain of Fire",
+   "Elminster's Effulgent Spheres",
+   "Remorseless Winter",
+   "Lay Waste",
+   "Starfall",
+   "Moonfire",
+   "Collapsing Star",
+   "Upheaval",
+   "Azure Strike",
+   "Explosive Trap",
+   "Frostscythe",
+   "Azure Sweep",
+   "Throw Glaive",
+   "Chaos Nova",
+   "Astral Flood",
+   "Freezing Trap",
+   "Arcane Pulse",
+   "Guided Prayer",
+   "Detonate",
+   "Emberstorm",
+   "Fiery Brand",
+   "Frost Nova",
+   "Fount of Moonlight",
+   "Sigil of Flame",
+   "Rune Strike",
+   "Spellfire Flare",
+   "Holy Nova",
+   "Eye Beam",
+   "Infernal Strike",
+   "Jallarzi's Storm of Radiance",
+   "Holy Star of Mystra",
+   "Chains of Ice",
+   "Spellfire Storm",
+   "Living Flame"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Effulgent Spheres": "Elminster's Effulgent Spheres",
+  "Storm of Radiance": "Jallarzi's Storm of Radiance",
+  "Holy Star": "Holy Star of Mystra"
+ },
+ "exact": [
+  "Combustion",
+  "Eruption",
+  "Wrath"
+ ]
 }

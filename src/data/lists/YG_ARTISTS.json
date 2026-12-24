@@ -69,7 +69,15 @@
    "DJ Tukutz",
    "Vivian Cha",
    "Wang Ji-won",
-   "Yoo In-na"
+   "Yoo In-na",
+   "Junkyu",
+   "Haruto",
+   "Doyoung",
+   "Yoon Jae-hyuk",
+   "Park Jeong-woo",
+   "So Jung-hwan",
+   "Jang Su-won",
+   "Kim Jae-duck"
   ]
  },
  "exact": [
@@ -209,6 +217,12 @@
   "Watanabe Haruto": "Treasure",
   "So Jung hwan": "Treasure",
   "Asahi": "Treasure",
-  "Hamada Asahi": "Treasure"
+  "Hamada Asahi": "Treasure",
+  "Kim Junkyu": "Junkyu",
+  "Jaehyuk": "Yoon Jae-hyuk",
+  "Jeongwoo": "Park Jeong-woo",
+  "Junghwan": "So Jung-hwan",
+  "Jang Suwon": "Jang Su-won",
+  "Kim Jaeduck": "Kim Jae-duck"
  }
 }

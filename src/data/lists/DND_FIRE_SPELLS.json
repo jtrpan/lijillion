@@ -160,8 +160,32 @@
    "Sunwarp",
    "Tears of fire",
    "Unleash monolith",
-   "Wall of Fire"
+   "Wall of Fire",
+   "Rain of Fire",
+   "Metamorphosis",
+   "Elminster's Effulgent Spheres",
+   "Lay Waste",
+   "Upheaval",
+   "Explosive Trap",
+   "Throw Glaive",
+   "Conjure Minor Elementals",
+   "Songal's Elemental Suffusion",
+   "Detonate",
+   "Emberstorm",
+   "Fel Rush",
+   "Fiery Brand",
+   "Sigil of Flame",
+   "Infernal Strike",
+   "Hand of Gul'dan",
+   "Blistering Scales",
+   "Living Flame"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Effulgent Spheres": "Elminster's Effulgent Spheres",
+  "Elemental Suffusion": "Songal's Elemental Suffusion"
+ },
+ "exact": [
+  "Combustion"
+ ]
 }

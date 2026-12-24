@@ -198,8 +198,44 @@
    "True Strike",
    "Unseen Servant",
    "Vampiric Touch",
-   "Wall of Fire"
+   "Wall of Fire",
+   "Transfix",
+   "Rain of Fire",
+   "Bolster from Death",
+   "Grave Ground",
+   "Spirit Lantern",
+   "Fractured Awareness",
+   "Dueling Ground",
+   "Uncertain Footing",
+   "Wail of the Banshee",
+   "Void Star",
+   "Iron Body",
+   "Zone of Amicability",
+   "Festering Blast",
+   "Astral Flood",
+   "Distorted Distance",
+   "Inflict Doubt",
+   "Aura of Evasion",
+   "Detonate",
+   "Waves of Exhaustion",
+   "Curse of Agony",
+   "Entrancing Mirrors",
+   "Battle Familiar",
+   "Befuddlement",
+   "Reweave Fate",
+   "Doomtide",
+   "Jallarzi's Storm of Radiance",
+   "Lightning Ring",
+   "Hand of Gul'dan",
+   "Tasha's Bubbling Cauldron",
+   "Vision of Elapsing Eons"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Storm of Radiance": "Jallarzi's Storm of Radiance",
+  "Bubbling Cauldron": "Tasha's Bubbling Cauldron"
+ },
+ "exact": [
+  "Backlash"
+ ]
 }

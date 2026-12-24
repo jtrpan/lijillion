@@ -49,8 +49,22 @@
    "Prophecy of Zhudun",
    "Scare",
    "Spiteful glamor",
-   "Your delicious weakness"
+   "Your delicious weakness",
+   "Transfix",
+   "Psychic Horror",
+   "Fractured Awareness",
+   "Wail of the Banshee",
+   "Distorted Distance",
+   "Curse of Agony",
+   "Entrancing Mirrors",
+   "Doomtide",
+   "Shadow Word: Pain",
+   "Yolande's Regal Presence",
+   "Vision of Elapsing Eons"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "SW Pain": "Shadow Word: Pain",
+  "Regal Presence": "Yolande's Regal Presence"
+ }
 }

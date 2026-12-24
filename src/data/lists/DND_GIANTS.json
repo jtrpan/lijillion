@@ -125,7 +125,20 @@
    "Troll",
    "Verbeeg",
    "Wang-liang",
-   "Ash giant"
+   "Ash giant",
+   "Forest Giant",
+   "Ocean Giant",
+   "Sun Giant",
+   "Annam",
+   "Stronmaus",
+   "Surtur",
+   "Thrym",
+   "Hiatea",
+   "Skoraeus Stonebones",
+   "Iallanis",
+   "Memnor",
+   "Karontor",
+   "Diancastra"
   ]
  },
  "exact": [
@@ -233,7 +246,6 @@
   "Gavin Oxtundre",
   "Pyraphenia",
   "Stolvor",
-  "Surtur",
   "Tartha",
   "Thulkaan",
   "Veperyd",
@@ -322,6 +334,10 @@
   "Sea troll": "Scrag",
   "Hunched giant": "Maur",
   "Baron Rajiram": "Rajiram",
-  "Twitchspine the Clinging": "Twitchspine"
+  "Twitchspine the Clinging": "Twitchspine",
+  "Annam All-Father": "Annam",
+  "Annam the All-Father": "Annam",
+  "Surtr": "Surtur",
+  "Skoraeus": "Skoraeus Stonebones"
  }
 }

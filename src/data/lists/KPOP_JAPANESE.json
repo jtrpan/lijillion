@@ -69,7 +69,24 @@
    "Yua",
    "Yuki",
    "Yuna",
-   "Yuuri"
+   "Yuuri",
+   "Mei",
+   "Kumi",
+   "Mio",
+   "Yura",
+   "Yuina",
+   "Ayaka",
+   "Himeki",
+   "Rena",
+   "Mako",
+   "Rima",
+   "Mayuka",
+   "Riku",
+   "Miihi",
+   "Kurumi",
+   "Takara",
+   "Michi",
+   "Ako"
   ]
  },
  "aliases": {
@@ -133,6 +150,16 @@
   "Mikami Yua": "Yua",
   "Mori Koyuki": "Yuki",
   "Iimura Yuna": "Yuna",
-  "Tokunaga Yuuri": "Yuuri"
- }
+  "Tokunaga Yuuri": "Yuuri",
+  "Fujiwara Michi": "Michi",
+  "Nakai Aurora": "Aurora",
+  "Sasaki Ako": "Ako"
+ },
+ "exact": [
+  "Mia",
+  "Erin",
+  "Maya",
+  "Rio",
+  "Aurora"
+ ]
 }
