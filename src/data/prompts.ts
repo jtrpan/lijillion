@@ -3857,8 +3857,8 @@ export const PROMPTS: Prompt[] = [
       { text: "PC crashed", aliases: ["My PC crashed", "Computer crashed", "Crashed"], tier: "plankton", points: 10 },
       { text: "Mic is updating", aliases: ["My mic is updating", "Mic updating", "Computer is updating", "Updating"], tier: "schooler", points: 30,
         note: "Berke's all-time classic. \"MY MIC IS UPDATING\" (2024, and again in 2025)." },
-      { text: "Pulled over", aliases: ["Got pulled over", "I got pulled over"], tier: "rare", points: 60,
-        note: "No ticket. Headshot." },
+      { text: "Pulled over", aliases: ["Got pulled over", "I got pulled over", "Police"], tier: "rare", points: 60,
+        note: "Berke, Jan 2025: \"I got pulled over\" / \"no ticket\" / \"my mic is updating\". All in one go." },
       { text: "Installing a fireplace", aliases: ["Fireplace"], tier: "deep-cut", points: 85,
         note: "Berke, June 2020: \"We were just installing a fireplace\". Alex: who asked? Berke: Matt and Josh." },
       { text: "Rode a moose home", aliases: ["Moose", "Tamed a moose", "Riding a moose"], tier: "deep-cut", points: 85,
@@ -4496,8 +4496,8 @@ export const PROMPTS: Prompt[] = [
         note: "Alex, Sept 2025: \"El Matador is fucking elite and I will not be hearing otherwise.\"" },
       { text: "LeWashed", aliases: ["Le Washed", "Lewashed"], tier: "rare", points: 60, note: "Berke, May 2025: \"Lewashed going into the water\"." },
       { text: "The Pastry", aliases: ["Pastry", "Pasty"], tier: "deep-cut", points: 85, note: "Alex, Oct 2025: \"The Pastry got Moldy\"." },
-      { text: "Kimikaze", aliases: ["Kimikaze Talibantonelli", "Talibantonelli"], tier: "deep-cut", points: 85,
-        note: "Kimi Antonelli, autumn 2025. Team Wipe." },
+      { text: "TALIBANtonelli", aliases: ["Talibantonelli", "Kimikaze Talibantonelli", "Kimikaze"], tier: "deep-cut", points: 85,
+        note: "James, Sept 2025. Then a month later: \"Kimikaze Talibantonelli takes out Lando\"." },
       { text: "Smooth Operator", tier: "plankton", points: 10,
         note: "Carlos Sainz. Body Shot." },
       { text: "Checo", tier: "schooler", points: 30,
@@ -5558,6 +5558,52 @@ export const PROMPTS: Prompt[] = [
       { text: "CoreJJ", tier: "rare", points: 60 },
       { text: "Looper", tier: "one-in-a-krillion", points: 100,
         funFact: "Looper was the top laner for Samsung White, the team that won Worlds 2014." },
+    ],
+  },
+  {
+    id: "matt-meme-shop",
+    category: "Our Campaign",
+    prompt: "Name an item from Matt's Halloween D&D shop",
+    hint: "Oct 2021. The Haunted Retirement House. He was the DM.",
+    sources: ["Matt's own item posts in #dungeons-and-weebs, 2021-10-30 03:08 to 06:15 (complete list)"],
+    answers: [
+      // 2021-10-30 05:50: "I'll be on in 20 minutes: ... On failure the target subtract -20 from their initiative." Line said in chat since 2017 (10 msgs).
+      { text: "I'll be on in 20 minutes", aliases: ["On in 20", "I'll be on in 20", "Ill be on in 20 minutes", "I'll be on in 20 mins", "On in 20 minutes", "Be on in 20"], tier: "plankton", points: 10,
+        note: "Fail the save and you lose 20 off your initiative. The boys have typed it for real since 2017. Body Shot." },
+      { text: "Tyler1's Bloodrush", aliases: ["Bloodrush", "Tyler1 Bloodrush", "Tyler 1 Bloodrush", "Tyler1"], tier: "plankton", points: 10 },
+      // 2021-10-30 03:08: Bitcoin "A stock you can get excited about"
+      { text: "Bitcoin", aliases: ["BTC"], tier: "too-clever", points: 15,
+        note: "\"A stock you can get excited about.\" Boop." },
+      // 2020-09-30 Matt: "paolo doesnt want people knowing he is a tier 3 pokimane sub..."
+      { text: "Tier 3 Sub to Pokimane", aliases: ["Pokimane", "Sub to Pokimane", "Pokimane sub", "Tier 3 Pokimane", "T3 Pokimane"], tier: "schooler", points: 30,
+        note: "Matt, a year earlier: \"paolo doesnt want people knowing he is a tier 3 pokimane sub\". Final Blow." },
+      // 2021-10-30 03:12 Braedan's first message after the list: "Tier 3 Sub to Amouranth"
+      { text: "Tier 3 Sub to Amouranth", aliases: ["Amouranth", "Sub to Amouranth", "Amouranth sub", "Tier 3 Amouranth", "T3 Amouranth"], tier: "schooler", points: 30,
+        note: "Braedan bought it four minutes after the shop opened. Final Blow." },
+      // 2021-10-30 05:50: "Incense Barrel: Poison Cloud is a 10 foot radius around the Barrel"
+      { text: "Incense Barrel", aliases: ["Incense"], tier: "schooler", points: 30,
+        note: "Poison cloud, 10 foot radius. Final Blow." },
+      { text: "Wraith Kunai", aliases: ["Kunai", "Wraith kunai heirloom", "Heirloom"], tier: "schooler", points: 30 },
+      // 2021-10-30 03:12 half&half: "Under the Bridge Vaccine"; Alex posted "under the bridge vaccine" 2021-08-28
+      { text: "Under the Bridge Vaccine", aliases: ["Under the bridge", "Bridge vaccine", "Vaccine"], tier: "rare", points: 60,
+        note: "Alex was already posting it in August. Matt's shop made it canon. Headshot." },
+      // 2021-05-07 Alex: "Matt, just because you CAN jump-pad in..."; shop item "I'm jump padding in"
+      { text: "I'm jump padding in", aliases: ["Jump padding in", "Jump pad", "Jump padding", "Im jumpading in", "Jumping in"], tier: "rare", points: 60,
+        note: "Alex roasted Matt for jump-padding in that whole year. So Matt sold it. Headshot." },
+      { text: "Belle Delphine Bath Water", aliases: ["Bath water", "Belle Delphine"], tier: "rare", points: 60 },
+      { text: "Restraining Order", tier: "rare", points: 60 },
+      // 2021-10-30 05:02: "The Roof Rock: Counts as a Dart / Always Critical Hit (Hits the Head)"
+      { text: "The Roof Rock", aliases: ["Roof Rock", "Rock"], tier: "deep-cut", points: 85,
+        note: "Counts as a dart. Always a critical hit. (Hits the head.) Team Wipe." },
+      // 2021-10-30 04:23: "Thirsting Sand: When throwing this sand at your opponent they are now vulnerable to water"
+      { text: "Thirsting Sand", aliases: ["Sand"], tier: "deep-cut", points: 85,
+        note: "Throw it and they're vulnerable to water. Team Wipe." },
+      { text: "Dream's Mod", aliases: ["Dreams Mod", "Dream mod"], tier: "deep-cut", points: 85 },
+      { text: "The cheese behind the fridge", aliases: ["Cheese behind the fridge", "Fridge cheese"], tier: "deep-cut", points: 85 },
+      { text: "The Big Gay", aliases: ["Big Gay"], tier: "deep-cut", points: 85 },
+      // 2021-10-30 06:15, Matt's item text (quoted)
+      { text: "Movie Pass for the Group", aliases: ["Movie Pass", "Movie pass for the boys", "Group movie pass"], tier: "one-in-a-krillion", points: 100,
+        funFact: "Matt's item text: \"You intended to invite one person to go to the movie but instead you invited everyone. Roll 1d4, every ally within a 10 foot radius gains that hp while you take the damage.\"" },
     ],
   },
 
@@ -13819,7 +13865,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Berke", tier: "rare", points: 60 },
       { text: "Braedan", tier: "rare", points: 60 },
       { text: "Paolo", tier: "rare", points: 60,
-        note: "D in 2019, then B in 2020. Headshot." },
+        note: "D in 2019, then B in 2020. Alex called it Paolo's list. Headshot." },
       { text: "Ergi", tier: "deep-cut", points: 85 },
       { text: "David", tier: "deep-cut", points: 85 },
       { text: "Alan", tier: "deep-cut", points: 85,

@@ -2849,7 +2849,9 @@
       "Unplugged SSD",
       "HDR problems",
       "Dishwasher",
-      "dishwaser"
+      "dishwaser",
+      "pulled over",
+      "police"
     ],
     "reject": [
       "Flat tire",
@@ -31817,6 +31819,18 @@
     ],
     "reject": [
       "became king"
+    ]
+  },
+  "matt-meme-shop": {
+    "accept": [
+      "bloodrush",
+      "bath water",
+      "restraining order",
+      "vaccine",
+      "movie pass"
+    ],
+    "reject": [
+      "health potion"
     ]
   }
 }
