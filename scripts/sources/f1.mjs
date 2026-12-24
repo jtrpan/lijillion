@@ -162,6 +162,7 @@ export default {
   async F1_CARS() {
     const cars = Object.values(DB.cars), aliases = {}, taken = new Set();
     for (const c of cars) {
+      if (c.name === "CA01") (c.name = "MAC-26"), (c.fullName = c.fullName.replace("CA01", "MAC-26")); // f1db's working name for the 2026 Cadillac
       const short = c.name.replace(/^F1 /, ""), team = c.fullName.replace(c.name, "").replace(/ EQ.*/, "").trim(); // "W11", "Mercedes"
       c.show = `${team} ${short}`;
       const forms = [short, c.name, c.fullName, `${team} ${c.name}`, short.replace(/ 0/, "0"), short.replace(/ 0/, " ")];

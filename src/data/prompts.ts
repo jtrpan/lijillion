@@ -35457,6 +35457,8 @@ export const PROMPTS: Prompt[] = [
       { text: "Aston Martin AMR23", aliases: ["AMR23"], tier: "rare", points: 60 },
       { text: "Racing Point RP20", aliases: ["RP20"], tier: "rare", points: 60 },
       { text: "RB VCARB 01", aliases: ["VCARB 01", "VCARB01", "Racing Bulls VCARB 01"], tier: "rare", points: 60 },
+      { text: "Cadillac MAC-26", aliases: ["MAC-26", "MAC26", "MAC 26", "Cadillac MAC26", "Cadillac CA01", "CA01"], tier: "deep-cut", points: 85,
+        note: "Cadillac's first F1 car, named for Mario Andretti. Team Wipe." },
       { text: "McLaren MCL60", aliases: ["MCL60"], tier: "one-in-a-krillion", points: 100,
         funFact: "McLaren's 2023 car was first called the MCL37. They renamed it, so the numbers go 36, 60, 38." },
       { text: "RB17", aliases: ["Red Bull RB17"], tier: "miss", points: 0,
