@@ -33207,5 +33207,178 @@
       "Zil"
     ],
     "reject": []
+  },
+  "james-ow-hero": {
+    "accept": [
+      "Juno",
+      "Kiri",
+      "Hog",
+      "Sigma",
+      "Zen"
+    ],
+    "reject": [
+      "Phillipa"
+    ]
+  },
+  "james-raid": {
+    "accept": [
+      "VoG",
+      "DSC",
+      "Crota",
+      "Last Wish"
+    ],
+    "reject": [
+      "Tarkov"
+    ]
+  },
+  "aurelin-moment": {
+    "accept": [
+      "rang the bell",
+      "double nat 1",
+      "vesper",
+      "crowbar",
+      "bathhouse"
+    ],
+    "reject": [
+      "drove a car"
+    ]
+  },
+  "berke-catch": {
+    "accept": [
+      "spiderman",
+      "sheep we",
+      "pikachu",
+      "zero chance"
+    ],
+    "reject": [
+      "Tarkov"
+    ]
+  },
+  "paolo-food": {
+    "accept": [
+      "tims",
+      "costco",
+      "shawarma",
+      "tuna"
+    ],
+    "reject": [
+      "table"
+    ]
+  },
+  "braedan-f1-driver": {
+    "accept": [
+      "charles",
+      "max",
+      "hulk",
+      "george"
+    ],
+    "reject": [
+      "Tarkov"
+    ]
+  },
+  "braedan-says": {
+    "accept": [
+      "aint",
+      "goat",
+      "coward",
+      "defensively",
+      "1d20"
+    ],
+    "reject": [
+      "Phillipa"
+    ]
+  },
+  "josh-ow-hero": {
+    "accept": [
+      "widow",
+      "hog",
+      "bastion",
+      "tracer"
+    ],
+    "reject": [
+      "Tarkov"
+    ]
+  },
+  "josh-game": {
+    "accept": [
+      "tarkov",
+      "wow",
+      "mtg",
+      "clash of clans",
+      "ow"
+    ],
+    "reject": [
+      "Phillipa"
+    ]
+  },
+  "jamie-game": {
+    "accept": [
+      "siege",
+      "roblox",
+      "gw2",
+      "tft",
+      "zero company"
+    ],
+    "reject": [
+      "Phillipa"
+    ]
+  },
+  "jamie-says": {
+    "accept": [
+      "bro",
+      "prolly",
+      "idk",
+      "balright",
+      "lowkey"
+    ],
+    "reject": [
+      "Phillipa"
+    ]
+  },
+  "jamie-f1-driver": {
+    "accept": [
+      "max",
+      "kimi",
+      "bort",
+      "george"
+    ],
+    "reject": [
+      "Tarkov"
+    ]
+  },
+  "sanad-says": {
+    "accept": [
+      "lol",
+      "me when i lie",
+      "updooting",
+      "sry",
+      "yo"
+    ],
+    "reject": [
+      "Phillipa"
+    ]
+  },
+  "sanad-game": {
+    "accept": [
+      "tft",
+      "r6",
+      "riftbound",
+      "pummel party"
+    ],
+    "reject": [
+      "Phillipa"
+    ]
+  },
+  "josh-unhinged": {
+    "accept": [
+      "ketamine",
+      "hiroshima",
+      "benadryl",
+      "homeless man",
+      "microwave a hamster"
+    ],
+    "reject": [
+      "Tarkov"
+    ]
   }
 }
