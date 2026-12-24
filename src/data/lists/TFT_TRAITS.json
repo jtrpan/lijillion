@@ -437,8 +437,34 @@
    "Thornmaiden",
    "Flora Fatalis",
    "Blossom",
-   "Emerald Aspect"
+   "Emerald Aspect",
+   "One Monster Band",
+   "Choreographer",
+   "Collab",
+   "Record Mogul",
+   "Encore",
+   "Frontman",
+   "Melodic Heart",
+   "Gu Feng",
+   "Hitmaker",
+   "Ionic Spark",
+   "Windblessed",
+   "Mystical Instrument",
+   "Mariachi",
+   "Beach Pop",
+   "Beat Master",
+   "Rising Star",
+   "Swiftstriker",
+   "Hype Man",
+   "Goth"
   ]
  },
- "aliases": {}
+ "aliases": {},
+ "exact": [
+  "Producer",
+  "Freestyle",
+  "Composer",
+  "Manager",
+  "Tango"
+ ]
 }
