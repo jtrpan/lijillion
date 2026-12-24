@@ -14042,7 +14042,7 @@ export const PROMPTS: Prompt[] = [
         note: "\"Plateup is cool, but have u ever tried ketamine?\" Body Shot." },
       { text: "Put hamster in the microwave", aliases: ["Hamster", "Microwave", "Hamster in the microwave", "Microwave a hamster", "Put Wrecking Ball in the microwave"], tier: "schooler", points: 30,
         note: "The Overwatch one. Probably. Final Blow." },
-      { text: "Stomp the cat", aliases: ["Cat", "Stomp a cat", "Jetpack Cat", "Stomp its head", "Stomp Jetpack Cat"], tier: "schooler", points: 30,
+      { text: "Stomp the cat", aliases: ["Cat", "Stomp a cat", "Stomp on the cat", "Stomp on a cat", "Jetpack Cat", "Stomp its head", "Stomp Jetpack Cat"], tier: "schooler", points: 30,
         note: "\"IF I EVER SAW THIS CAT IRL ID STOMP ITS LITTLE DISGUSTING HEAD\". Final Blow." },
       { text: "Just shoot him", aliases: ["Shoot someone", "Go shoot someone already", "Shoot him"], tier: "schooler", points: 30 },
       { text: "24 tablets of Benadryl", aliases: ["Benadryl", "Take Benadryl", "Benadryl challenge"], tier: "rare", points: 60,
@@ -14349,7 +14349,7 @@ export const PROMPTS: Prompt[] = [
     hint: "2026 messages. The caps lock is real.",
     rules: "Counted from our Discord export, to Dec 2026.",
     answers: [
-      { text: "LOOOOL", aliases: ["lol", "lool", "LOL", "Looool", "Loool"], tier: "plankton", points: 10,
+      { text: "LOOOOL", aliases: ["lol", "lool", "LOL", "Looool", "Loool", "Loooool", "Looooool", "Loooooool", "Looooooool", "Loooooooool", "Looooooooool"], tier: "plankton", points: 10,
         note: "The record is 26 Os. Body Shot." },
       { text: "yo", tier: "plankton", points: 10 },
       { text: "Guys", aliases: ["u guys", "You guys"], tier: "plankton", points: 10 },
