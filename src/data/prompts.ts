@@ -6239,11 +6239,11 @@ export const PROMPTS: Prompt[] = [
     sources: ["every Christmas greeting in the export, 2018-2025"],
     answers: [
       // Matt 2025-12-25 "merry Christmas"; Berke 2018/2023/2025; Josh 2025
-      { text: "Merry Christmas", aliases: ["Merry", "Merry Christmas boys", "Merry Christmas everyone", "Merry Christmas guys", "Merry Christmas all", "Merry Christmas Matt"], tier: "plankton", points: 10, note: "Matt, Christmas 2025: \"merry Christmas\". Classic. Body Shot." },
+      { text: "Merry Christmas", aliases: ["Merry", "Merry Christmas boys", "Merry Christmas everyone", "Merry Christmas guys", "Merry Christmas all", "Merry Christmas to all", "Merry Christmas Matt", "Merry Christmas lads", "Merry Christmas bois", "Merry Christmas fellas", "Merry Christmas gamers", "Merry Christmas dudes"], tier: "plankton", points: 10, note: "Matt, Christmas 2025: \"merry Christmas\". Classic. Body Shot." },
       // James 2023, 2025
-      { text: "Merry Xmas", aliases: ["Xmas"], tier: "too-clever", points: 15 },
+      { text: "Merry Xmas", aliases: ["Xmas", "Merry Xmas boys", "Merry Xmas everyone", "Merry Xmas guys", "Merry Xmas all", "Merry Xmas Matt"], tier: "too-clever", points: 15 },
       // Alex 2023, 2025 ("HAPPY CHRISTMAS")
-      { text: "Happy Christmas", tier: "schooler", points: 30, note: "Alex, in caps. Final Blow." },
+      { text: "Happy Christmas", aliases: ["Happy Xmas"], tier: "schooler", points: 30, note: "Alex, in caps. Final Blow." },
       // Paolo 2023-12-25 and 2024-12-25
       { text: "Merry Chrysler", aliases: ["Chrysler"], tier: "schooler", points: 30, note: "Paolo, two years in a row. Final Blow." },
       // James 2022-12-26 and 2024-12-25
