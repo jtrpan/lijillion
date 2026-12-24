@@ -21776,7 +21776,6 @@
       "Ice pack",
       "Hoodie",
       "Stretcher",
-      "Seizure pad",
       "Towel",
       "Phone",
       "Goggles",
@@ -21910,8 +21909,6 @@
       "Gravol",
       "Pepto",
       "Stethoscope",
-      "Sutures",
-      "Needle",
       "Tampons",
       "Splinter remover",
       "Razor",
@@ -21946,7 +21943,6 @@
       "eye drops",
       "cotton",
       "swabs",
-      "stitches",
       "super glue",
       "duct tape",
       "first aid tape",
@@ -21970,7 +21966,6 @@
       "electrolyte packets",
       "matches",
       "candle",
-      "compass",
       "multitool",
       "swiss army knife",
       "cast",
@@ -21978,7 +21973,6 @@
       "wound cleaner",
       "Cortisone cream",
       "Blister pads",
-      "Suture kit",
       "Accident report form",
       "Barf bag"
     ],
@@ -28672,7 +28666,8 @@
       "plate armor",
       "potion",
       "wizard",
-      "Polearm"
+      "Polearm",
+      "Unarmed Strike"
     ]
   },
   "dnd-armor": {
