@@ -4574,7 +4574,9 @@
       "N64",
       "Game Boy",
       "Steam Deck",
-      "Virtual Boy"
+      "Virtual Boy",
+      "TurboGrafx",
+      "Steam Machine"
     ],
     "reject": [
       "iPhone",
@@ -5236,7 +5238,11 @@
       "Mother 3",
       "EarthBound",
       "kirby",
-      "chibi robo"
+      "chibi robo",
+      "Ring Fit",
+      "Bananza",
+      "DK Bananza",
+      "Pokemon"
     ],
     "reject": [
       "Halo",
@@ -5258,7 +5264,10 @@
       "dota",
       "opposing force",
       "blue shift",
-      "deathmatch classic"
+      "deathmatch classic",
+      "Half-Life 2 Episode 2",
+      "Half-Life Episode 2",
+      "Half-Life Episode 1"
     ],
     "reject": [
       "Steam",
@@ -5315,7 +5324,8 @@
       "cod zombies",
       "modern warfare 2019",
       "mobilized",
-      "online"
+      "online",
+      "MW4"
     ],
     "reject": [
       "Battlefield",
@@ -5778,7 +5788,8 @@
       "Minish Cap",
       "Faces of Evil",
       "Link's Crossbow Training",
-      "mm"
+      "mm",
+      "LTTP"
     ],
     "reject": [
       "Smash",
@@ -7494,7 +7505,9 @@
       "sokolsky",
       "four knights",
       "budapest",
-      "ponziani"
+      "ponziani",
+      "Modern",
+      "Hippo"
     ],
     "reject": [
       "Scholar's Mate",
@@ -8576,12 +8589,13 @@
       "Shanghai GP",
       "Spa Francorchamps",
       "Suzuka GP",
-      "Zandvoort GP"
+      "Zandvoort GP",
+      "Silverstone",
+      "Madrid",
+      "Sepang"
     ],
     "reject": [
       "Malaysian Grand Prix",
-      "Madrid",
-      "Silverstone",
       "Korean Grand Prix",
       "Indian Grand Prix",
       "European Grand Prix",
@@ -17425,7 +17439,8 @@
       "Team Rocket",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Kukui"
     ]
   },
   "smash-mario-fighter": {
@@ -19264,7 +19279,9 @@
       "Belmont Richter",
       "Nana and Popo",
       "King Koopa",
-      "Erdrick"
+      "Erdrick",
+      "Yink",
+      "Pikmin"
     ],
     "reject": [
       "toad",
@@ -31365,7 +31382,9 @@
       "Al-Samawal",
       "Ibn Battuta",
       "Al-Ghazali",
-      "Al-Kindy"
+      "Al-Kindy",
+      "Yaqut al-Hamawi",
+      "Al-Ijliyyah"
     ],
     "reject": [
       "Aristotle",
