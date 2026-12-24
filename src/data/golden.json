@@ -7111,12 +7111,16 @@
       "Jockie",
       "Trissin Bot",
       "DueUtil",
-      "easy poll"
+      "easy poll",
+      "rythm",
+      "dyno"
     ],
     "reject": [
       "Groovy",
       "MEE6",
-      "Dank Memer"
+      "Dank Memer",
+      "carl-bot",
+      "mee6"
     ]
   },
   "campaign-place": {
@@ -31459,7 +31463,9 @@
     "reject": [
       "Fireball",
       "Eldritch Blast",
-      "Wish"
+      "Wish",
+      "spirit guardians",
+      "cure wounds"
     ]
   },
   "alex-banned": {
@@ -31483,7 +31489,8 @@
     "reject": [
       "Mercy",
       "Teemo",
-      "Discord"
+      "Discord",
+      "soundboard"
     ]
   },
   "f1-nickname": {
@@ -31497,12 +31504,25 @@
       "danny ric",
       "hulk",
       "georgey",
-      "wolf pack"
+      "wolf pack",
+      "honey badger",
+      "iceman",
+      "the professor",
+      "mad max",
+      "schumi",
+      "el maestro",
+      "crashtor",
+      "talibantonelli",
+      "kimikaze",
+      "super max",
+      "il predestinato",
+      "kmag"
     ],
     "reject": [
       "Senna",
       "Ferrari",
-      "Schumacher"
+      "Schumacher",
+      "danger mouse"
     ]
   },
   "dead-game": {
@@ -31526,17 +31546,6 @@
     ],
     "reject": [
       "Happy Birthday"
-    ]
-  },
-  "alex-title": {
-    "accept": [
-      "goalie whisperer",
-      "meta breaker",
-      "velkoz prodigy",
-      "torb prodigy"
-    ],
-    "reject": [
-      "President"
     ]
   },
   "campaign-npc": {
@@ -31685,6 +31694,109 @@
       "Barista",
       "Garrick",
       "Bard"
+    ]
+  },
+  "james-says": {
+    "accept": [
+      "lol",
+      "tyvm",
+      "pls"
+    ],
+    "reject": [
+      "poggers"
+    ]
+  },
+  "berke-says": {
+    "accept": [
+      "yes sir",
+      "holy",
+      "percent"
+    ],
+    "reject": [
+      "real and true"
+    ]
+  },
+  "paolo-says": {
+    "accept": [
+      "naw",
+      "lowkey",
+      "hear me out"
+    ],
+    "reject": [
+      "poggers"
+    ]
+  },
+  "paolo-game": {
+    "accept": [
+      "siege",
+      "tarkov",
+      "val",
+      "cod"
+    ],
+    "reject": [
+      "stardew valley"
+    ]
+  },
+  "braedan-nhl-team": {
+    "accept": [
+      "sens",
+      "leafs",
+      "preds",
+      "minnesota"
+    ],
+    "reject": [
+      "la kings",
+      "yankees"
+    ]
+  },
+  "jamie-car": {
+    "accept": [
+      "audi",
+      "aston",
+      "merc"
+    ],
+    "reject": [
+      "bugatti"
+    ]
+  },
+  "spaceius-moment": {
+    "accept": [
+      "eldritch blast",
+      "fainted",
+      "chimera"
+    ],
+    "reject": [
+      "stole a dragon"
+    ]
+  },
+  "ren-moment": {
+    "accept": [
+      "milked a cow",
+      "vending machine",
+      "pants fell down"
+    ],
+    "reject": [
+      "cast wish"
+    ]
+  },
+  "phillipa-moment": {
+    "accept": [
+      "bathroom",
+      "flaming sphere",
+      "sombrero"
+    ],
+    "reject": [
+      "tamed a dragon"
+    ]
+  },
+  "diajosh-moment": {
+    "accept": [
+      "thrown in the water",
+      "waterproof",
+      "named after josh"
+    ],
+    "reject": [
+      "became king"
     ]
   }
 }

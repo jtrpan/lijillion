@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
-import { index } from "./match.ts";
+import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -365,4 +365,13 @@ test("a big list doesn't hand out Team Wipes: unranked names are Headshots at mo
     const wipes = v.filter((a) => a.tier === "deep-cut").length / v.length;
     assert.ok(wipes <= 0.7, `${p.id}: ${Math.round(wipes * 100)}% Team Wipes`);
   }
+});
+
+test("small words don't matter in phrase answers, but one real word alone isn't a phrase", () => {
+  const p = PROMPTS.find((x) => x.id === "ren-moment")!;
+  for (const g of ["attacked a vending machine", "Ren's pants fell down", "fell out of the tree", "he milked the cow"]) {
+    const m = match(p, g.replace("Ren's", "his"));
+    assert.equal(m.kind, "hit", g);
+  }
+  assert.equal(match(p, "his the").kind, "none");
 });

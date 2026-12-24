@@ -74,6 +74,12 @@ const stemKey = (s: string) => norm(s).split(" ").map(stem).join("");
 /** stemKey() of words that are normalised already; only a leading article or a number word would change on a second pass. */
 const stemWords = (w: string[]) => (/^(the|a|an)$/.test(w[0]) || w.some((t) => SPECIAL.has(t)) ? stemKey(w.join(" ")) : w.map(stem).join(""));
 const NOT_PLURAL = new Set(["frances"]);
+/** Hand-written answers are often phrases: "attacked a vending machine" is "Attacked the vending machine". Needs two real words. */
+const FILLER = /^(the|a|an|his|her|their|my|he|she|they|got|gets|was|is|to)$/;
+const bareKey = (s: string) => {
+  const w = norm(s).split(" ").filter((t) => !FILLER.test(t));
+  return w.length > 1 ? w.map((t) => (t === "into" ? "in" : stem(t))).join("") : "";
+};
 
 /** Damerau-Levenshtein distance (optimal string alignment): a swap of two neighbouring letters is one typo. Stops early past `max`. */
 export function distance(a: string, b: string, max = 3): number {
@@ -113,7 +119,7 @@ interface Entry {
 }
 interface Index {
   exact: Map<string, Entry>;
-  stems: Map<string, Entry | null>;
+  stems: Map<string, Entry | null>; bare: Map<string, Entry | null>;
   byFirst: Map<string, Entry[]>;
   /** Entries that typo, part-of-name and nickname matching look at (everything but the exact-only ones). */
   loose: Entry[];
@@ -243,8 +249,15 @@ export function index(p: Prompt): Index {
     const other = stems.get(s);
     stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
   }
+  const bare = new Map<string, Entry | null>();
+  if (!list)
+    for (const a of p.answers)
+      for (const t of [a.text, ...(a.aliases ?? [])]) {
+        const b = bareKey(t), other = bare.get(b);
+        if (b) bare.set(b, other === undefined || other?.a === a ? { a, k: key(t), w: norm(t).split(" "), how: "alias" } : null);
+      }
   const answers = [...new Set([...exact.values()].map((e) => e.a))];
-  const ix = { exact, stems, byFirst, loose, byWord, answers };
+  const ix = { exact, stems, bare, byFirst, loose, byWord, answers };
   built.set(p, { list, common: hasCommon(), ix });
   return ix;
 }
@@ -369,6 +382,8 @@ export function match(p: Prompt, input: string, extra = true): Match {
   const s = ix.stems.get(sk);
   // ponytail: names that only look like plurals ("Frances" isn't two Frances); add one here if the James test finds it
   if (s && !NOT_PLURAL.has(k) && (sk !== k || p.nouns || getList(p.alsoValid)?.shortForms === "nicknames")) return { kind: "hit", a: s.a, how: "stem" };
+  const b = ix.bare.get(bareKey(input));
+  if (b) return { kind: "hit", a: b.a, how: "alias" };
   // An exact word of exactly one name ("Rallo" → Rallo Tubbs) beats a typo guess at some other name.
   const pa = partial(ix, k, iw);
   if (pa.kind === "hit") return pa;
