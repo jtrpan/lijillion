@@ -103,7 +103,22 @@
       "Ground truth",
       "Precision",
       "Recall",
-      "Black box"
+      "Black box",
+      "ASI",
+      "Reasoning",
+      "Red teaming",
+      "Classification",
+      "Accuracy",
+      "Context engineering",
+      "Tool use",
+      "Object detection",
+      "Beam search",
+      "AI winter",
+      "F1 score",
+      "Chinese room",
+      "P(doom)",
+      "Curriculum learning",
+      "Emergence"
     ],
     "reject": [
       "Blockchain",
@@ -1619,7 +1634,19 @@
       "Neopet",
       "Vault7",
       "SHEIN",
-      "under armor"
+      "under armor",
+      "Bitfinex hack",
+      "Coincheck hack",
+      "Half-Life 2 leak",
+      "DigiNotar hack",
+      "RSA hack",
+      "HBGary hack",
+      "Sarah Palin email hack",
+      "Heartland hack",
+      "Jaguar Land Rover hack",
+      "CD Projekt Red hack",
+      "Saudi Aramco",
+      "Hafnium"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -3062,21 +3089,20 @@
       "F",
       "Charm",
       "Javscript",
-      "TypeScirpt"
+      "TypeScirpt",
+      "LaTeX",
+      "Wasm",
+      "Batch",
+      "GraphQL",
+      "SPSS"
     ],
     "reject": [
       "Linux",
       "Windows",
-      "React",
-      "Node.js",
-      "Django",
       "Docker",
       "Git",
       "VS Code",
       "pandas",
-      "JSON",
-      "YAML",
-      "Markdown",
       "TempleOS",
       "Photoshop",
       "Visual",
@@ -3756,7 +3782,12 @@
       "Fanum",
       "Pokimaine",
       "Asmongol",
-      "Moistcritikal"
+      "Moistcritikal",
+      "Critikal",
+      "Penguinz0",
+      "NL",
+      "Hikaru",
+      "Lulu"
     ],
     "reject": [
       "Tyler2",
@@ -4051,7 +4082,16 @@
       "kite",
       "floating shelves",
       "led sign",
-      "wall hanging"
+      "wall hanging",
+      "Decorative plates",
+      "Motivational poster",
+      "Mona Lisa",
+      "Tin sign",
+      "Sticky notes",
+      "Shadow box",
+      "Growth chart",
+      "Light panels",
+      "Singing fish"
     ],
     "reject": [
       "Sofa",
@@ -4341,7 +4381,11 @@
       "Kate Bishp",
       "Dugan",
       "Cap'n Hip",
-      "General Pollock"
+      "General Pollock",
+      "Agent Carter",
+      "Lady Sif",
+      "JJJ",
+      "Spider Noir"
     ],
     "reject": [
       "Batman",
@@ -4365,7 +4409,15 @@
       "Matter-Eater Lad",
       "Supes",
       "Lex",
-      "Freeze"
+      "Freeze",
+      "Zsasz",
+      "Static Shock",
+      "Pa Kent",
+      "Arsenal",
+      "Spoiler",
+      "The Signal",
+      "Doctor Manhattan",
+      "Ozymandias"
     ],
     "reject": [
       "Spider-Man",
@@ -5000,7 +5052,15 @@
       "aries",
       "the fates",
       "muse",
-      "calliope"
+      "calliope",
+      "Melpomene",
+      "Polyhymnia",
+      "Macaria",
+      "Leucothea",
+      "Tisiphone",
+      "Megaera",
+      "Alecto",
+      "Keres"
     ],
     "reject": [
       "Thor",
@@ -5012,7 +5072,8 @@
       "mars",
       "venus",
       "horus",
-      "minotaur"
+      "minotaur",
+      "A Roman god"
     ]
   },
   "norse-god": {
@@ -5032,7 +5093,8 @@
       "Tyrr",
       "Thrud",
       "Tiw",
-      "Dag"
+      "Dag",
+      "Rindr"
     ],
     "reject": [
       "Zeus",
@@ -5044,7 +5106,8 @@
       "Vanaheim",
       "Aesir",
       "Vanir",
-      "Jarl"
+      "Jarl",
+      "Kratos"
     ]
   },
   "web-browser": {
@@ -5150,7 +5213,13 @@
       "Secret",
       "Sarahah",
       "Teamspeak",
-      "Ventrilo"
+      "Ventrilo",
+      "VSCO",
+      "Vero",
+      "Likee",
+      "Untappd",
+      "Sidechat",
+      "Swarm"
     ],
     "reject": [
       "Google",
@@ -21267,7 +21336,18 @@
       "USB drop",
       "MFA fatigue",
       "MFA bombing",
-      "Clickjack"
+      "Clickjack",
+      "SIM swap attack",
+      "Cookie theft",
+      "QR phishing",
+      "Rubber Ducky",
+      "Push bombing",
+      "RAT",
+      "Domain hijacking",
+      "Macro virus",
+      "Data exfiltration",
+      "DNS amplification",
+      "Data poisoning"
     ],
     "reject": [
       "Antivirus",
@@ -32612,13 +32692,15 @@
       "DSL",
       "Pop",
       "ChimeraOS",
-      "Tumbleweed"
+      "Tumbleweed",
+      "Nix",
+      "Cachy",
+      "Sparky",
+      "Guix"
     ],
     "reject": [
       "Windows",
       "macOS",
-      "TempleOS",
-      "FreeBSD",
       "GNOME",
       "KDE"
     ]
@@ -33477,7 +33559,11 @@
       "General of the Army",
       "Field Marshall",
       "Corporal of Horse",
-      "Lance Sergeant"
+      "Lance Sergeant",
+      "Marshal",
+      "Master Chief",
+      "Senior Chief",
+      "Private Second Class"
     ],
     "reject": [
       "soldier",
@@ -33919,7 +34005,11 @@
       "F-4EJ Phantom II",
       "Xiaolong",
       "F-117 Nighthawk",
-      "KF-X"
+      "KF-X",
+      "Felon",
+      "Mighty Dragon",
+      "Black Widow",
+      "Super Étendard"
     ],
     "reject": [
       "B-2",
@@ -34140,7 +34230,8 @@
       "Mosin-Nagant M91",
       "TT",
       "PPD",
-      "Schwarzlose M1907"
+      "Schwarzlose M1907",
+      "StG"
     ],
     "reject": [
       "AK-47",
@@ -34289,7 +34380,10 @@
       "Falaq",
       "Nas",
       "An Naas",
-      "Mankind"
+      "Mankind",
+      "Suad",
+      "Ad Dahr",
+      "Ha Mim Sajdah"
     ],
     "reject": [
       "Ramadan",
@@ -34339,7 +34433,10 @@
       "Rabi awal",
       "Rabi ul Thani",
       "Recep",
-      "Şevval"
+      "Şevval",
+      "Moharrem",
+      "Jamadi ul Thani",
+      "Zul Hajj"
     ],
     "reject": [
       "January",
