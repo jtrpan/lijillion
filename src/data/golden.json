@@ -149,7 +149,14 @@
       "Gain train",
       "Passive income",
       "Fraud squad",
-      "Bury me in whey powder"
+      "Bury me in whey powder",
+      "hell yeah",
+      "literally me",
+      "so back",
+      "banger",
+      "peak",
+      "highkey",
+      "my goat"
     ],
     "reject": [
       "We will be waiting",
@@ -1158,7 +1165,16 @@
       "jameschamp",
       "kirifinger",
       "MAUGA",
-      "GLUTEN"
+      "GLUTEN",
+      "noice",
+      "pog",
+      "weirdchamp",
+      "monkas",
+      "sheesh",
+      "huh",
+      "kekw",
+      "feelsbadman",
+      "let's fucking go"
     ],
     "reject": [
       "dd4",
@@ -1656,7 +1672,25 @@
       "Gigantic",
       "Marathon",
       "smash",
-      "super smash bros"
+      "super smash bros",
+      "marathon",
+      "root",
+      "smite",
+      "tft",
+      "hearthstone",
+      "cod",
+      "mario kart",
+      "fortnite",
+      "halo",
+      "civ 6",
+      "wow",
+      "bg3",
+      "catan",
+      "plate up",
+      "for honor",
+      "csgo",
+      "among us",
+      "nightreign"
     ],
     "reject": [
       "Mario Party",
@@ -1715,7 +1749,13 @@
       "Gabriel's Pizza",
       "Golden Palace",
       "Barley Mow",
-      "Mandarin"
+      "Mandarin",
+      "kfc",
+      "taco bell",
+      "arbys",
+      "boston pizza",
+      "lonestar",
+      "happy lamb"
     ],
     "reject": [
       "Swiss Chalet",
@@ -2274,7 +2314,9 @@
       "Bro is not cooking",
       "bro is not cookin",
       "In saying that",
-      "in sayng that"
+      "in sayng that",
+      "im down",
+      "ill be on later"
     ],
     "reject": [
       "Bury me in whey powder",
@@ -2366,7 +2408,10 @@
       "Rook",
       "Hanzo",
       "Nasus",
-      "Pikachu"
+      "Pikachu",
+      "Cassidy",
+      "mccree",
+      "Reaper"
     ],
     "reject": [
       "Soldier 75",
@@ -2381,7 +2426,8 @@
       "Ren",
       "James",
       "table",
-      "poiuytre"
+      "poiuytre",
+      "Bowser"
     ]
   },
   "matt-roast": {
@@ -6905,7 +6951,8 @@
       "dwarf",
       "horny irish dwarf",
       "leprechaun",
-      "gnome"
+      "gnome",
+      "tiny"
     ],
     "reject": [
       "Tall",
@@ -6918,7 +6965,12 @@
       "redbull",
       "celsius",
       "gfuel",
-      "5 hour energy"
+      "5 hour energy",
+      "white monster",
+      "prime",
+      "zoa",
+      "ghost",
+      "nos"
     ],
     "reject": [
       "Coffee",
@@ -6931,11 +6983,18 @@
       "china",
       "KHL",
       "kazakhstan",
-      "the airport"
+      "the airport",
+      "bench",
+      "press box",
+      "waivers",
+      "scratched",
+      "arizona",
+      "nashville"
     ],
     "reject": [
       "Toronto",
-      "Florida"
+      "Florida",
+      "ECHL"
     ]
   },
   "fight-tier-list": {
@@ -6948,7 +7007,8 @@
     ],
     "reject": [
       "James",
-      "Sanad"
+      "Sanad",
+      "Me"
     ]
   },
   "halifax-moment": {
@@ -6992,7 +7052,13 @@
       "due util",
       "easy poll",
       "Hydra",
-      "airhorn"
+      "airhorn",
+      "dyno",
+      "wildbot",
+      "trustybot",
+      "hydra",
+      "zyrulian",
+      "honeycrisp"
     ],
     "reject": [
       "Alex",
@@ -7063,12 +7129,17 @@
       "tomb of general shen",
       "moonlight chamber",
       "undercity",
-      "three banners"
+      "three banners",
+      "clock tower",
+      "bathhouse",
+      "palace",
+      "maze"
     ],
     "reject": [
       "Waterdeep",
       "Baldur's Gate",
-      "Neverwinter"
+      "Neverwinter",
+      "Roanoke"
     ]
   },
   "campaign-creature": {
@@ -7080,7 +7151,13 @@
       "sirens",
       "hatman",
       "abomination",
-      "pigmen"
+      "pigmen",
+      "custodian",
+      "chimera",
+      "direwolves",
+      "timekeeper",
+      "quetzalcoatlus",
+      "zombies"
     ],
     "reject": [
       "Beholder",
@@ -7096,7 +7173,14 @@
       "20th hour",
       "pocket watch",
       "lockbox",
-      "purification compound"
+      "purification compound",
+      "healing potion",
+      "spyglass",
+      "sombrero",
+      "medkit",
+      "targe",
+      "feather token",
+      "robe of stars"
     ],
     "reject": [
       "Bag of Holding",
@@ -7110,13 +7194,13 @@
       "eon concord",
       "empire",
       "searazion",
-      "brann",
-      "house aldren"
+      "brann"
     ],
     "reject": [
       "Harpers",
       "Zhentarim",
-      "Red Wizards"
+      "Red Wizards",
+      "House Aldren"
     ]
   },
   "berke-roast": {
@@ -31360,5 +31444,247 @@
       "Nightmare Amalgam"
     ],
     "reject": []
+  },
+  "garrick-spell": {
+    "accept": [
+      "zone of truth",
+      "healing word",
+      "spiritual weapon",
+      "heroism",
+      "mending",
+      "bless",
+      "hold person",
+      "banishment"
+    ],
+    "reject": [
+      "Fireball",
+      "Eldritch Blast",
+      "Wish"
+    ]
+  },
+  "alex-banned": {
+    "accept": [
+      "vayne",
+      "valk",
+      "IQ",
+      "vendetta",
+      "ana",
+      "doom",
+      "widow",
+      "dva",
+      "bastion",
+      "momo",
+      "poki",
+      "tts",
+      "gus",
+      "hockey",
+      "tatsu"
+    ],
+    "reject": [
+      "Mercy",
+      "Teemo",
+      "Discord"
+    ]
+  },
+  "f1-nickname": {
+    "accept": [
+      "lecrash",
+      "slowson",
+      "smooth operator",
+      "matador",
+      "albono",
+      "checo",
+      "danny ric",
+      "hulk",
+      "georgey",
+      "wolf pack"
+    ],
+    "reject": [
+      "Senna",
+      "Ferrari",
+      "Schumacher"
+    ]
+  },
+  "dead-game": {
+    "accept": [
+      "overwatch",
+      "league",
+      "marathon",
+      "gw2",
+      "destiny 2"
+    ],
+    "reject": [
+      "Solitaire"
+    ]
+  },
+  "merry-christmas": {
+    "accept": [
+      "merry christmas",
+      "merry xmas",
+      "happy hanukkah",
+      "merry crisis"
+    ],
+    "reject": [
+      "Happy Birthday"
+    ]
+  },
+  "alex-title": {
+    "accept": [
+      "goalie whisperer",
+      "meta breaker",
+      "velkoz prodigy",
+      "torb prodigy"
+    ],
+    "reject": [
+      "President"
+    ]
+  },
+  "campaign-npc": {
+    "accept": [
+      "keeper",
+      "wuxia",
+      "raidriar",
+      "diajosh",
+      "percy",
+      "hatman",
+      "grok",
+      "old betsy"
+    ],
+    "reject": [
+      "Strahd",
+      "Annabelle"
+    ]
+  },
+  "spaceius-spell": {
+    "accept": [
+      "eldritch blast",
+      "invisibility",
+      "misty step",
+      "speak with animals",
+      "speak with the dead",
+      "hold person"
+    ],
+    "reject": [
+      "Fireball",
+      "Zone of Truth",
+      "Healing Word"
+    ]
+  },
+  "campaign-fate-card": {
+    "accept": [
+      "joker",
+      "panda",
+      "pendulum",
+      "open pit",
+      "lava",
+      "crossroads",
+      "collapsing timeline"
+    ],
+    "reject": [
+      "Ace of Spades",
+      "The Fool",
+      "Uno Reverse"
+    ]
+  },
+  "campaign-verity-ring": {
+    "accept": [
+      "ruby",
+      "diamond",
+      "tigers eye",
+      "lapis",
+      "moonstone",
+      "onyx",
+      "rose quartz"
+    ],
+    "reject": [
+      "Topaz",
+      "Pearl",
+      "Garnet"
+    ]
+  },
+  "campaign-masla-pockets": {
+    "accept": [
+      "poison",
+      "coins",
+      "tea",
+      "flask",
+      "letter from his mom",
+      "shackles",
+      "sewing kit",
+      "buttons",
+      "dagger"
+    ],
+    "reject": [
+      "Infinity Blade",
+      "Crossbow",
+      "Fenta-Fuel"
+    ]
+  },
+  "campaign-grubble-toll": {
+    "accept": [
+      "joke",
+      "applause",
+      "stories",
+      "potion",
+      "diagnosis",
+      "shares",
+      "investment"
+    ],
+    "reject": [
+      "Gold",
+      "Fenta-Fuel",
+      "A cow"
+    ]
+  },
+  "campaign-ouch": {
+    "accept": [
+      "piston door",
+      "boar",
+      "octopus",
+      "masla",
+      "tripwire",
+      "bomb",
+      "riftbound",
+      "vending machine",
+      "villagers"
+    ],
+    "reject": [
+      "Tarrasque",
+      "Beholder",
+      "Lucy"
+    ]
+  },
+  "campaign-raid-encounter": {
+    "accept": [
+      "riftbound",
+      "custodian",
+      "percy",
+      "grok",
+      "chimera",
+      "timekeeper",
+      "cows",
+      "bird statue"
+    ],
+    "reject": [
+      "Oryx",
+      "Calus",
+      "Beholder"
+    ]
+  },
+  "campaign-oneshot-role": {
+    "accept": [
+      "project director",
+      "grand wizard",
+      "chief scientist",
+      "reaver",
+      "weaponsmith",
+      "watch commander",
+      "finance director"
+    ],
+    "reject": [
+      "Barista",
+      "Garrick",
+      "Bard"
+    ]
   }
 }
