@@ -1816,7 +1816,9 @@
       "for honor",
       "csgo",
       "among us",
-      "nightreign"
+      "nightreign",
+      "r6s",
+      "ssbu"
     ],
     "reject": [
       "Mario Party",
@@ -1881,7 +1883,9 @@
       "arbys",
       "boston pizza",
       "lonestar",
-      "happy lamb"
+      "happy lamb",
+      "mcds",
+      "starbs"
     ],
     "reject": [
       "Swiss Chalet",
@@ -9767,7 +9771,9 @@
       "julian mckenzie",
       "buccigross",
       "bob mckenzie",
-      "bobby mac"
+      "bobby mac",
+      "bob",
+      "pierre"
     ],
     "reject": [
       "JFresh",
@@ -34879,7 +34885,9 @@
       "siege",
       "tarkov",
       "val",
-      "cod"
+      "cod",
+      "d2",
+      "ow2"
     ],
     "reject": [
       "stardew valley"
@@ -34901,7 +34909,9 @@
     "accept": [
       "audi",
       "aston",
-      "merc"
+      "merc",
+      "rbr",
+      "beemer"
     ],
     "reject": [
       "bugatti"
@@ -35030,7 +35040,8 @@
       "Kiri",
       "Hog",
       "Sigma",
-      "Zen"
+      "Zen",
+      "monkey"
     ],
     "reject": [
       "Phillipa"
@@ -35041,7 +35052,12 @@
       "VoG",
       "DSC",
       "Crota",
-      "Last Wish"
+      "Last Wish",
+      "LW",
+      "CE",
+      "spire",
+      "pit",
+      "scourge"
     ],
     "reject": [
       "Tarkov"
@@ -35086,7 +35102,9 @@
       "charles",
       "max",
       "hulk",
-      "george"
+      "george",
+      "nando",
+      "pierre"
     ],
     "reject": [
       "Tarkov"
@@ -35156,7 +35174,9 @@
       "max",
       "kimi",
       "bort",
-      "george"
+      "george",
+      "gabi",
+      "isack"
     ],
     "reject": [
       "Tarkov"
