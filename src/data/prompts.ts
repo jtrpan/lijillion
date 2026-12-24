@@ -13818,7 +13818,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Berke", tier: "rare", points: 60 },
       { text: "Braedan", tier: "rare", points: 60 },
       { text: "Paolo", tier: "rare", points: 60,
-        note: "D in 2019, then B in 2020. Alex called it \"paolos list\"." },
+        note: "D in 2019, then B in 2020. Headshot." },
       { text: "Ergi", tier: "deep-cut", points: 85 },
       { text: "David", tier: "deep-cut", points: 85 },
       { text: "Alan", tier: "deep-cut", points: 85,

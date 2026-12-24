@@ -109,8 +109,7 @@ To change a fun fact or a roast, edit the text in the same file. The generic roa
 
 ### Placeholders and prompts held back
 
-A prompt marked `placeholder: true` stays out of every game. `npm test` lists any there are. The three old placeholders about Matt (dishes,
-kitchen disasters, gifts) are no longer in the bank: they need real answers from James first ([what's needed](docs/MATT_FACTS_NEEDED.md)).
+A prompt marked `placeholder: true` stays out of every game. `npm test` lists any there are.
 The ones marked now are real prompts, held back for James to check. Delete the `placeholder: true` line to turn one on.
 
 ---
