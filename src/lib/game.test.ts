@@ -13,7 +13,7 @@ import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
-import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isComplete, offPacks, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, type Dives } from "./daily.ts";
+import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isComplete, offPacks, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, unplayed, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
@@ -276,6 +276,12 @@ test("ranks and share text", () => {
   assert.equal(shareText("Match #12", os), "Lijillion — Match #12\n🎆 260 points · Diamond\n⬜⬛🟨🟦🟩⬛🟦");
 });
 
+test("an everyday surname that pays less than the full name says so", () => {
+  const p = get("sens-player"), [short, full] = [judge(p, "roy"), judge(p, "andre roy")];
+  assert.ok(short.matched === full.matched && short.points < full.points && short.capped && !full.capped);
+  assert.ok(!judge(p, "alfredsson").capped);
+});
+
 test("daily dives are fixed per date; streaks need same-day plays", () => {
   const a = diveFor("2027-03-14").map((p) => p.id);
   assert.deepEqual(a, diveFor("2027-03-14").map((p) => p.id));
@@ -288,6 +294,13 @@ test("daily dives are fixed per date; streaks need same-day plays", () => {
   assert.ok(onlyGames.length > 7 && onlyGames.every((p) => PACKS[0][1].includes(p.category)));
   assert.equal(new Set(pickSeven(Math.random, onlyGames).map((p) => p.id)).size, 7);
   assert.equal(packPool([...PACKS.map(([n]) => n), OTHER_PACK]).length, 0);
+  // Practice: ten matches in a row never repeat a prompt; a pack too small for that still deals a full match.
+  const played: string[] = [];
+  for (let i = 0; i < 10; i++) played.push(...pickSeven(Math.random, packPool([]), played).map((p) => p.id));
+  assert.equal(new Set(played).size, 70);
+  const tiny = PLAYABLE.slice(0, 8), last = tiny.slice(0, 7).map((p) => p.id);
+  assert.equal(new Set(pickSeven(Math.random, tiny, last).map((p) => p.id)).size, 7);
+  assert.deepEqual(unplayed(tiny, last).map((p) => p.id), [tiny[0], tiny[1], tiny[2], tiny[7]].map((p) => p.id)); // half stay in, the oldest first
 
   const rec = (playedOn: string, n = 7) => ({ ids: Array(7).fill("x"), outcomes: Array(n).fill({}), playedOn });
   const dives: Dives = { "2027-01-03": rec("2027-01-03"), "2027-01-02": rec("2027-01-02"), "2027-01-01": rec("2027-01-05") };

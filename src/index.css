@@ -134,8 +134,10 @@ input:focus-visible { outline-offset: 1px; }
 .vt-main { view-transition-name: main; }
 .vt-hud { view-transition-name: hud; }
 ::view-transition-group(*) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
-::view-transition-old(main) { animation: vt-out 0.22s ease-in both; }
-::view-transition-new(main) { animation: vt-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-old(main) { animation: vt-out 0.1s ease-in both; }
+::view-transition-new(main) { animation: vt-in 0.24s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-old(hud) { display: none; }
+::view-transition-new(hud) { animation: none; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-14px) scale(0.98); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
 

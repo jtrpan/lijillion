@@ -152,7 +152,10 @@ export function RoundTracker({ outcomes, rounds, current, points }: { outcomes: 
           );
         })}
       </ol>
-      <span className="font-mono text-xl font-black text-gold tabular-nums">{String(points).padStart(3, "0")}</span>
+      <span className="font-mono text-xl font-black text-gold tabular-nums">
+        <span className="mr-2 font-sans text-[10px] font-bold tracking-widest text-ink/60 uppercase">Total</span>
+        {points}
+      </span>
     </div>
   );
 }

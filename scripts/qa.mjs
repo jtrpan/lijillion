@@ -8,7 +8,7 @@ import { join, resolve } from "node:path";
 import "../src/lib/lists-node.ts";
 import { diveFor, PLAYABLE } from "../src/lib/daily.ts";
 import { INTRO_MESSAGE } from "../src/data/prompts.ts";
-import { judge, validAnswers } from "../src/lib/scoring.ts";
+import { judge, key, validAnswers } from "../src/lib/scoring.ts";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = resolve(import.meta.dirname, "..");
@@ -184,8 +184,13 @@ try {
     const text = await page.evaluate(() => navigator.clipboard.readText());
     check("share text: match, points, 7 squares, no answers", /^Lijillion — Match #1\n🎆 \d+ points · .+\n[⬛⬜🟫🟩🟦🟪🟨]{7}$/u.test(text), text);
     await page.getByRole("button", { expanded: false }).nth(4).click();
-    await page.getByPlaceholder("Try any answer").fill("parliament hill");
+    const tester = page.getByPlaceholder("Try any answer");
+    await tester.fill("parliament hill");
     check("recap search judges any answer", /\+\d+/.test(await page.getByRole("status").innerText()));
+    const asked = PLAYABLE.find((p) => p.id === ids[4]), hidden = asked.answers.flatMap((a) => (a.tier === "miss" ? [] : (a.aliases ?? []).map((x) => [x, a.text]))).filter(([x, t]) => !key(t).includes(key(x))).slice(0, 5);
+    let lost = "";
+    for (const [x, t] of hidden) { await tester.fill(x); if (!(await page.locator("ul.overflow-y-auto").innerText()).includes(t)) lost += `${x} `; }
+    check("recap search lists the answer a nickname counts as", hidden.length > 0 && !lost, lost || `${hidden.length} tried`);
     await page.getByRole("button", { name: "Come back tomorrow" }).click();
     check("start screen says done", await seen(page.getByText("Match #1 · done")));
     // Left open on the start screen over midnight (a home-screen app is never reloaded).
@@ -231,15 +236,19 @@ try {
     const { page, errors, close } = await player();
     await queue(page);
     await current(page);
+    await say(page, "zzqx");
     await page.clock.fastForward(26_000);
     await page.getByText("Whiff").first().waitFor();
-    check("time runs out: a whiff", (await saved(page))["2026-12-25"].outcomes[0].points === 0);
+    const late = (await saved(page))["2026-12-25"].outcomes[0];
+    check("time runs out after a wrong guess: a whiff, and the guess isn't the answer", late.points === 0 && late.input === "" && !(await page.getByText("You said").count()), JSON.stringify(late.input));
     await next(page);
     let p = await current(page);
     await page.clock.fastForward(23_500);
     await input(page).fill(good(p));
     await page.clock.fastForward(3_000);
     await page.getByText("You said “").waitFor();
+    const got = (await saved(page))["2026-12-25"].outcomes[1].points; // the clock is faked: an animation would still be on its first frame
+    check("the points shown are the points scored, from the first frame", (await page.getByText(`+${got} pts`).count()) === 1 && (await page.getByRole("img", { name: /^Round 2 of 7/ }).innerText()).trim().endsWith(String(got)));
     check("an answer typed but not sent in time still counts", (await saved(page))["2026-12-25"].outcomes[1].points > 0);
     await next(page);
     await current(page);

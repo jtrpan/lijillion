@@ -6,7 +6,7 @@ import { FreeForAll } from "./components/FreeForAll.tsx";
 import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
-import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, saveDive, streak } from "./lib/daily.ts";
+import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, rememberPlayed, saveDive, streak } from "./lib/daily.ts";
 import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
 import { stopSong } from "./lib/music.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
@@ -77,7 +77,9 @@ export default function App() {
 
   const playUnlimited = () => {
     setLivePoints(0);
-    go({ name: "play", run: { mode: "unlimited", key: "unlimited", label: "Practice", prompts: pickSeven(Math.random), outcomes: [] } });
+    const prompts = pickSeven(Math.random);
+    rememberPlayed(prompts.map((p) => p.id));
+    go({ name: "play", run: { mode: "unlimited", key: "unlimited", label: "Practice", prompts, outcomes: [] } });
   };
 
   const progress = (run: Run) => (outcomes: Outcome[]) => {

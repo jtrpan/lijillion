@@ -111,13 +111,38 @@ export function packPool(off = offPacks()): Prompt[] {
   return PLAYABLE.filter((p) => !off.includes(packOf(p))); // empty when every pack is off: the start screen greys out Practice
 }
 
+// ── what was just played (Practice and Free-for-All only; the daily match never looks at it) ──
+const RECENT_STORE = "mattillion:recent";
+export function recentIds(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(RECENT_STORE) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+export function rememberPlayed(ids: string[]) {
+  try {
+    localStorage.setItem(RECENT_STORE, JSON.stringify([...recentIds().filter((x) => !ids.includes(x)), ...ids].slice(-300)));
+  } catch {
+    /* fine */
+  }
+}
+/** The pool minus its most recently played prompts, never more than half of it: a small pack still has something to deal. */
+export function unplayed(pool = packPool(), recent = recentIds()): Prompt[] {
+  const ids = new Set(pool.map((p) => p.id)), half = Math.floor(pool.length / 2);
+  const skip = new Set(half ? recent.filter((x) => ids.has(x)).slice(-half) : []);
+  return pool.filter((p) => !skip.has(p.id));
+}
+
 /** 7 random prompts for Practice, from the packs that are on: weighted by tier, a different game each round when there are enough. */
-export function pickSeven(rand: () => number, pool = packPool()): Prompt[] {
+export function pickSeven(rand: () => number, all = packPool(), recent = recentIds()): Prompt[] {
+  const pool = unplayed(all, recent);
   const dive = pickCategories(pool.map((p) => p.category), rand).map((c) => {
     const ps = pool.filter((p) => p.category === c);
     return ps[Math.floor(rand() * ps.length)];
   });
-  for (const p of shuffle(pool, rand)) if (dive.length < DIVE_LENGTH && !dive.includes(p)) dive.push(p); // small packs: fill from what's on
+  for (const p of [...shuffle(pool, rand), ...shuffle(all, rand)]) if (dive.length < DIVE_LENGTH && !dive.includes(p)) dive.push(p); // small packs: fill from what's on
   return dive;
 }
 

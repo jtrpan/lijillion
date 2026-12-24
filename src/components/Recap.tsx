@@ -1,9 +1,9 @@
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import type { Prompt, Tier } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
-import { judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, shareText, TIERS, total, validAnswers, type Outcome } from "../lib/scoring.ts";
+import { CAPPED, judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, shareText, TIERS, total, validAnswers, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { CountUp } from "./Feedback.tsx";
+import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
 import type { Run } from "./GameScreen.tsx";
 import { BTN_GHOST, BTN_PRIMARY, Chip } from "./ui.tsx";
@@ -130,7 +130,7 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
     [prompt, ready],
   );
   const counts = useMemo(() => Object.fromEntries(ORDER.map((t) => [t, all.filter((a) => a.tier === t).length])), [all]);
-  const verdict = useMemo(() => (ready && key(q).length >= 2 ? judge(prompt, q) : undefined), [prompt, q, ready]);
+  const verdict = useMemo(() => (ready && key(q) ? judge(prompt, q) : undefined), [prompt, q, ready]);
   // A Twitch miss gets the same live check as in the game.
   const [live, setLive] = useState<Outcome | "checking">();
   useEffect(() => {
@@ -145,8 +145,9 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
   const v = live && live !== "checking" ? live : verdict;
   const k = key(q);
   const searching = k !== "";
-  const keys = useMemo(() => (searching ? all.map((a) => key(a.text)) : []), [all, searching]); // once, not per letter: 225k games
-  const list = all.filter((a, i) => (only === "all" || a.tier === only) && (!searching || keys[i].includes(k)));
+  const keys = useMemo(() => (searching ? all.map((a) => [a.text, ...(a.aliases ?? [])].map(key).join("|")) : []), [all, searching]); // once, not per letter: 225k games
+  // The answer the judge matched is always listed, whatever nickname or typo found it.
+  const list = all.filter((a, i) => (only === "all" || a.tier === only) && (!searching || a.text === v?.matched || keys[i].includes(k)));
 
   return (
     <div className="space-y-3 pt-3">
@@ -170,10 +171,11 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
             {TIERS[v.tier].icon} {TIERS[v.tier].label} · +{v.points}
           </b>
           <span className="text-ink/70">
-            {v.tier === "miss" ? (live === "checking" ? " · checking Twitch…" : prompt.answers.find((a) => a.text === v.matched)?.note ? ` · ${prompt.answers.find((a) => a.text === v.matched)!.note}` : " · not on the list") : v.matched && key(v.matched) !== key(q) ? ` · counts as ${v.matched}` : ""}
+            {v.tier === "miss" ? (live === "checking" ? " · checking Twitch…" : prompt.answers.find((a) => a.text === v.matched)?.note ? ` · ${prompt.answers.find((a) => a.text === v.matched)!.note}` : " · not on the list") : v.matched && key(v.matched) !== key(q) ? ` · counts as ${v.matched}${v.capped ? `. ${CAPPED}` : ""}` : ""}
           </span>
         </p>
       )}
+      {v?.tier === "miss" && live !== "checking" && !v.matched && !list.length && k.length > 2 && <ShouldCount key={q} prompt={prompt} input={q.trim()} />}
       <div className="flex flex-wrap gap-2" role="group" aria-label="Show tier">
         {(["all", ...ORDER] as const).map((t) => {
           const n = t === "all" ? all.length : counts[t];
@@ -208,7 +210,7 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
             {a.funFact && <p className="mt-1 text-xs text-ink/70">{a.funFact}</p>}
           </li>
         ))}
-        {!list.length && <li className="px-3 py-3 text-sm text-ink/65">No answers like that.</li>}
+        {!list.length && <li className="px-3 py-3 text-sm text-ink/65">{v?.points ? `Nothing like that in ${only === "all" ? "the list" : TIERS[only].label}.` : "No answers like that."}</li>}
       </ul>
       {list.length > shown && (
         <button className="w-full text-center min-h-11 text-xs font-bold text-ink/60 hover:text-ink" onClick={() => setShown(shown + 300)}>
@@ -257,6 +259,7 @@ function BoxScore({ run, ready, failed }: { run: Run; ready: boolean; failed: bo
                     <span className={`font-bold ${TEXT[tier]}`}>{TIERS[tier].label}</span>
                   </div>
                   {o?.message && <p className="mt-2 text-sm text-ink/75">{o.message}</p>}
+                  {o?.capped && <p className="mt-1 text-sm text-ink/75">{CAPPED}</p>}
                   <Explorer prompt={p} ready={ready} failed={failed} />
                 </div>
               )}
@@ -285,7 +288,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
       <header className="animate-rise-in text-center">
         <p className="text-xs font-bold tracking-[.3em] text-ink/55 uppercase">{daily ? `${run.label} · Final` : "Practice · Final"}</p>
         <p className="glow-text mt-1 font-arena text-7xl tabular-nums sm:text-8xl">
-          <CountUp to={pts} ms={1400} />
+          {pts}
         </p>
         <p className="font-arena text-xl tracking-wider text-gold">{rank.title}</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-ink/70">

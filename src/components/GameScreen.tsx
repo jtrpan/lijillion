@@ -27,7 +27,6 @@ export interface Run {
 export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, bgm = false }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean; bgm?: boolean }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
-  const lastMiss = useRef<Outcome>(undefined); // shown in the recap if time runs out: the trap note beats "time's up"
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
@@ -41,9 +40,9 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
   const [checkingUi, setCheckingUi] = useState(false);
   useEffect(() => {
     if (left > 0 || checking.current) return;
-    // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else the last miss stands.
+    // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else it's a whiff with no answer.
     const o = text.trim() ? judge(prompt, text) : undefined;
-    send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
+    send(o && o.tier !== "miss" ? o : timeoutOutcome(prompt));
   });
   useEffect(() => {
     play("start"); // round start
@@ -89,7 +88,6 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
       return setHint(keepShooting ? `${o.message} Fix it and shoot again.` : o.message);
     }
     if (o.tier === "miss" && keepShooting) {
-      lastMiss.current = o;
       setText("");
       return setHint(`${o.message} Keep shooting!`);
     }

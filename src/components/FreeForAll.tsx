@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Tier } from "../data/prompts.ts";
-import { packPool, PLAYABLE, shuffle } from "../lib/daily.ts";
+import { packPool, PLAYABLE, rememberPlayed, shuffle, unplayed } from "../lib/daily.ts";
 import { loadLists, prepare } from "../lib/lists-browser.ts";
 import { key, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
@@ -34,7 +34,9 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
   const prompt = deck[round % deck.length];
   // Build this round's answer index on the "pass the phone" screen, not on someone's clock.
   useEffect(() => {
-    if (stage === "ready") prepare(prompt).catch(() => undefined);
+    if (stage !== "ready") return;
+    rememberPlayed([prompt.id]);
+    prepare(prompt).catch(() => undefined);
   }, [stage, prompt]);
 
   const newRound = (r: number) => {
@@ -46,7 +48,8 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
   const start = async () => {
     const players = names.map((n) => n.trim()).filter(Boolean);
     setNames(players);
-    const d = shuffle(packPool());
+    const fresh = unplayed();
+    const d = [...shuffle(fresh), ...shuffle(packPool().filter((p) => !fresh.includes(p)))];
     setLoadFailed(false);
     setLoading(true);
     try {

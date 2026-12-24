@@ -1,5 +1,5 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
-import { key, match, type How } from "./match.ts";
+import { index, key, match, type How } from "./match.ts";
 
 export { distance, key, norm, validAnswers } from "./match.ts";
 
@@ -26,10 +26,14 @@ export interface Outcome {
   matched?: string;
   /** How it matched (exact name, alias, typo, part of a name...). */
   how?: How;
+  /** An everyday word that pays less than the full name does: the screen says why. */
+  capped?: boolean;
   message: string;
   /** Not a final answer: "check your spelling", the clock keeps running. */
   retry?: boolean;
 }
+
+export const CAPPED = "One everyday word pays a Final Blow at most; the full name pays more";
 
 const line = (lines: string[], a = "") => lines[Math.floor(Math.random() * lines.length)].replaceAll("{a}", a);
 
@@ -54,7 +58,8 @@ export function judge(p: Prompt, raw: string, { canRetry = false } = {}): Outcom
     // A fixed typo or part of a name scores the answer's full tier (James: "typo fixes do not alter the score").
     const { a, how } = m;
     const lines = a.tier === "miss" ? ROASTS.wrong : ROASTS[a.tier];
-    return { ...outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text), how };
+    const capped = (index(p).exact.get(key(a.text))?.a.points ?? 0) > a.points;
+    return { ...outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text), how, ...(capped && { capped }) };
   }
   // Part of two names ("New York": Rangers or Islanders) needs more words; a typo that fits two needs a fix.
   if (m.kind === "ambiguous" && canRetry)
