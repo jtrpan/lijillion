@@ -13186,8 +13186,6 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "paolo-nickname",
-    // Held back for James to check. Delete the next line to turn it on.
-    placeholder: true,
     category: "Friend Group",
     prompt: "Name a nickname for Paolo",
     hint: "Lijiang Tower, 2016-2026.",
@@ -13209,8 +13207,6 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "josh-nickname",
-    // Held back for James to check. Delete the next line to turn it on.
-    placeholder: true,
     category: "Friend Group",
     prompt: "Name something the boys call Josh",
     hint: "He's short. And Irish.",
@@ -13432,8 +13428,6 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "bingo-2025",
-    // Held back for James to check. Delete the next line to turn it on.
-    placeholder: true,
     category: "Friend Group",
     prompt: "Name a square on the boys' 2025 bingo card",
     hint: "James's card for the year. A few words is enough.",
