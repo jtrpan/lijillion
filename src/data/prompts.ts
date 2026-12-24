@@ -3891,7 +3891,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Scholar Shu", aliases: ["Shu"], tier: "deep-cut", points: 85 },
       { text: "Grok", aliases: ["Viking Grok"], tier: "deep-cut", points: 85 },
       { text: "Old Betsy", aliases: ["Betsy", "The cow"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Old Betsy was the farmer's cow, brought along for the Pigmen. Ren milked her straight into his mouth. Spaceius dressed her up as a bush. And Berke argued: \"It's just a cow, how would the farmer even know?!\"" },
+        funFact: "Old Betsy was the farmer's cow, brought along for the Pigmen. Ren milked her straight into his mouth. Spaceius dressed her up as a bush, then found out that spanking her stops the mooing for a while." },
     ],
   },
   {
@@ -4104,7 +4104,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Counted from every message in our Discord export, Nov 2016 to Dec 2026. Any hero in a message counts.",
     answers: [
       { text: "Juno", tier: "plankton", points: 10,
-        note: "25 messages. Body Shot." },
+        note: "44 messages. Body Shot." },
       { text: "Mercy", tier: "plankton", points: 10,
         note: "16 messages. Body Shot." },
       { text: "Kiriko", aliases: ["Kiri"], tier: "plankton", points: 10,
@@ -14446,7 +14446,7 @@ export const PROMPTS: Prompt[] = [
       { text: "lol", aliases: ["lmao"], tier: "plankton", points: 10 },
       { text: "Fuck", aliases: ["Fuck you"], tier: "plankton", points: 10 },
       { text: "Rolling a d20", aliases: ["1d20", "!r 1d20", "Roll 1d20", "Dice rolls", "Rolls dice", "D&D rolls", "Dice"], tier: "schooler", points: 30,
-        note: "88 messages. Final Blow." },
+        note: "91 dice rolls. Final Blow." },
       { text: "Ain't", aliases: ["Aint"], tier: "schooler", points: 30 },
       { text: "Sens", aliases: ["Senators", "Ottawa Senators"], tier: "schooler", points: 30 },
       { text: "Trade", aliases: ["Trades"], tier: "schooler", points: 30 },
