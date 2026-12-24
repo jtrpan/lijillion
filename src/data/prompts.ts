@@ -4126,7 +4126,7 @@ export const PROMPTS: Prompt[] = [
       { text: "KEKW", tier: "deep-cut", points: 85 },
       { text: "wholesomechungus", aliases: ["Wholesome chungus"], tier: "deep-cut", points: 85 },
       { text: "GLUTEN", tier: "one-in-a-krillion", points: 100,
-        funFact: "Matt, June 2022: \"bro why is the emote called gluten\". Seven months later: \"no session tonight my stomach is sad\". Braedan's diagnosis: \"Gluten debuff\"." },
+        funFact: "Matt, June 2022: \"bro why is the emote called gluten\"." },
     ],
   },
   {
@@ -5693,7 +5693,7 @@ export const PROMPTS: Prompt[] = [
       // 2023-02-23 Alex: "per Seraspaghetti" (reporter Frank Seravalli)
       { text: "Seraspaghetti", aliases: ["Seravalli", "Frank Seravalli"], tier: "deep-cut", points: 85 },
       // 2024-11-21 Braedan
-      { text: "Osama Bin Hamonic", aliases: ["Bin Hamonic", "Hamonic", "Travis Hamonic"], tier: "deep-cut", points: 85 },
+      { text: "Travis Hamonic", aliases: ["Hamonic", "Bin Hamonic", "Osama Bin Hamonic"], tier: "deep-cut", points: 85 },
       // Braedan 2022-11-05: "Having Zaitsev is killing us on the back end"; Alex 2022-12-04: "ZAITSEV 2-0 IN DECEMBER. ZAITCEMBER"
       { text: "Zaitcember", aliases: ["Zaitsev", "Nikita Zaitsev"], tier: "one-in-a-krillion", points: 100,
         funFact: "Nov 2022, Braedan: \"Having Zaitsev is killing us on the back end\". One month later, Alex: \"ZAITSEV 2-0 IN DECEMBER. ZAITCEMBER\"" },
@@ -5869,8 +5869,6 @@ export const PROMPTS: Prompt[] = [
       // Jamie 00:03 "Sniffles"; Alex 00:05 "Why she doesn't have cat flu"
       { text: "Sniffles", tier: "rare", points: 60, note: "Jamie. Alex: \"Why she doesn't have cat flu\". Headshot." },
       { text: "OptiMiss Prime", aliases: ["Optimiss", "Optimus Prime"], tier: "rare", points: 60 },
-      { text: "Benjamin Netanyahu", aliases: ["Netanyahu", "Bibi"], tier: "deep-cut", points: 85 },
-      { text: "9/11", aliases: ["911", "Nine eleven"], tier: "deep-cut", points: 85 },
       // Paolo 00:08 "Asteroid destroyer"; Alex 00:09 "It's a she"; Paolo 00:10 "Don't matter"
       { text: "Asteroid destroyer", aliases: ["Asteroid"], tier: "one-in-a-krillion", points: 100,
         funFact: "Paolo pitched \"Asteroid destroyer\". Alex: \"It's a she\". Paolo: \"Don't matter\"" },
