@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index } from "./match.ts";
+import { getList } from "./lists.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
@@ -352,4 +353,16 @@ test("a save from the live version (Dec 2026) still reads: streak and career", (
   const dives: Dives = JSON.parse(JSON.parse(readFileSync(new URL("../../scripts/qa-save.json", import.meta.url), "utf8"))["mattillion:dives"]);
   assert.equal(streak(dives, "2026-12-23"), 2);
   assert.equal(careerStats(dives, "2026-12-23").played, 2);
+});
+
+test("a big list doesn't hand out Team Wipes: unranked names are Headshots at most, ranked ones only past the known half", () => {
+  assert.equal(judge(get("infinity-blade"), "Zuorsara").tier, "rare"); // a wiki's A-Z dump
+  assert.equal(judge(get("dnd-spell"), "Zuth").tier, "rare");
+  assert.equal(judge(get("f1-podium-no-win"), "Dorino Serafini").tier, "deep-cut"); // best known first: he's near the end
+  for (const p of PLAYABLE) {
+    const list = p.alsoValid && getList(p.alsoValid), v = list ? validAnswers(p) : [];
+    if (!list || p.id === "lol-champion" || v.length <= 120 || v.length > 5000 || list.exact) continue;
+    const wipes = v.filter((a) => a.tier === "deep-cut").length / v.length;
+    assert.ok(wipes <= 0.7, `${p.id}: ${Math.round(wipes * 100)}% Team Wipes`);
+  }
 });

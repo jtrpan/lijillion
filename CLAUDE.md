@@ -52,7 +52,9 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - **Krillion's tier sizes** (docs/KRILLION_RESEARCH.md): ~3 plankton, 0-2 too-clever, then schooler ≈ 3.1·n^0.26 and
   rare ≈ 1.7·n^0.56 (5 and 8 when n ≤ 50), the rest deep-cut. build-data cuts every list to this (`krillionShape`).
   Where a list's own order is poor (sitelinks for common nouns, ID order, recent page hits) the prompt sets
-  `headByHand: true`: the list only says what counts (all Bar Down) and every tier above is a hand answer.
+  `headByHand: true`: the list only says what counts and every tier above is a hand answer.
+  On top of that (James, 2026-12-24: no 786-name dump where 721 names pay a Team Wipe), `wipeFrom()` in match.ts: lists over
+  60 names pay Team Wipes only past the better-known half, and unranked ones pay Headshots at most.
   lol-champion's tiers and the friend-group prompts are James's: don't re-tier them.
 
 ## Gotchas

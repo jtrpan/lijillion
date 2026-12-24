@@ -122,6 +122,23 @@ interface Index {
   answers: Answer[];
 }
 
+/** Lists their source sorts by fame without cutting a head (scripts/sources/f1.mjs). */
+const BEST_KNOWN_FIRST = new Set(["FERRARI_F1_DRIVERS", "F1_WINNERS_NO_TITLE", "F1_PODIUM_NO_WIN", "F1_GONE_TEAMS", "F1_ENGINES", "F1_FAMILIES"]);
+/** Mostly A-Z: the source has no idea which of these are famous. */
+const alphabetical = (l: string[]) => l.length > 5 && l.slice(1).filter((x, i) => l[i].toLowerCase() <= x.toLowerCase()).length / (l.length - 1) > 0.8;
+/**
+ * From which place in its generated list an answer is a Team Wipe; the ones before it are Headshots at most.
+ * Ranked list: past the better-known half (past about 500 names in a list of 1,000, 2,000 in the biggest).
+ * Unranked list (a wiki's A-Z category): nothing says those names are rare, so none of them is.
+ * Up to 60 names every tier was looked at by hand, and lol-champion's tiers are James's: those stay as they are.
+ */
+function wipeFrom(p: Prompt, list: Tiered): number {
+  const tail = list["deep-cut"] ?? [], n = TIER_ORDER.reduce((s, t) => s + (list[t]?.length ?? 0), 0);
+  if (n <= 60 || p.id === "lol-champion") return 0;
+  if ((list.schooler?.length || list.rare?.length || BEST_KNOWN_FIRST.has(p.alsoValid!)) && !alphabetical(tail.slice(0, 40))) return Math.min(n / 2, 8 * n ** 0.6, 2000);
+  return n > 2 * p.answers.filter((a) => a.points && a.tier !== "deep-cut").length ? Infinity : 0;
+}
+
 const built = new Map<Prompt, { list?: Tiered; common: boolean; ix: Index }>();
 
 export function index(p: Prompt): Index {
@@ -137,21 +154,27 @@ export function index(p: Prompt): Index {
   };
   for (const a of p.answers) [a.text, ...(a.aliases ?? [])].forEach((s, i) => add(s, a, i ? "alias" : "exact"));
   const byName = new Map<string, Answer>();
+  /** Not in its list's famous head, whatever it pays: a bare title or a short form of it needs more care. */
+  const obscure = new Set<Answer>();
   for (const e of exact.values()) byName.set(e.k, e.a);
   if (list) {
+    const wipe = wipeFrom(p, list);
+    let place = 0;
     for (const t of TIER_ORDER)
       for (const text of (list[t] ?? []) as string[]) {
         const n = norm(text), k = n.replace(/ /g, "");
+        place++;
         if (k && !byName.has(k)) {
-          const tier = p.headByHand ? "deep-cut" : t;
+          const tier: Tier = !p.headByHand && t !== "deep-cut" ? t : place > wipe ? "deep-cut" : "rare";
           const a = { text, tier, points: POINTS[tier] };
+          if (p.headByHand || t === "deep-cut") obscure.add(a);
           byName.set(k, a);
           add(text, a, "list", n, k);
         }
       }
     for (const text of list.exact ?? []) {
       const n = norm(text), k = n.replace(/ /g, "");
-      const tier = isCommon(k) ? "schooler" : "deep-cut"; // a show called "Bob" is real, but no brag
+      const tier = isCommon(k) ? "schooler" : wipe === Infinity && !p.live ? "rare" : "deep-cut"; // a show called "Bob" is real, but no brag
       if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: n.split(" "), how: "list", x: true, only: true });
     }
   }
@@ -179,7 +202,8 @@ export function index(p: Prompt): Index {
     const [main, sub] = [m[1], m[2]].map((s) => norm(s).split(" "));
     // The bare title only for a famous entry or a series ("Breaking Bad: Original Minisodes" isn't "Breaking Bad").
     const series = (series_[key(m[1])] ??= prefixes.get(m[1]) ?? 0) > 1;
-    if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1])))
+    const known = e.a.points <= POINTS.rare && !obscure.has(e.a);
+    if ((known || series) && (main.length > 1 || !isCommon(key(m[1])) || known) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1])))
       // One everyday word ("Order", "Cities") is a real bare title, but pays a Final Blow at most, like a cast's common first names.
       add(m[1], isCommon(key(m[1])) && e.a.points > POINTS.schooler ? { ...e.a, tier: "schooler", points: POINTS.schooler } : e.a, "listAlias");
     if (sub.length > 1 && !isCommon(key(m[2])) && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
