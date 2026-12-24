@@ -6134,10 +6134,10 @@ export const PROMPTS: Prompt[] = [
     hint: "Alex posted it 42 times in Nov 2016.",
     sources: ["the copypasta as posted in #general, 2016-10-31 to 2016-11-04 (Alex 42x, Berke 3x)"],
     answers: [
-      { text: "Two number 9s", aliases: ["Number 9", "Number 9s", "2 number 9s", "Two number nines", "Number nine", "Two 9s"], tier: "plankton", points: 10 },
+      { text: "Two number 9s", aliases: ["Number 9", "Number 9s", "2 number 9s", "Two number 9", "Two number nines", "Number nine", "Two 9s"], tier: "plankton", points: 10 },
       { text: "Large soda", aliases: ["Soda"], tier: "too-clever", points: 15, note: "The big finish. Boop." },
       { text: "Number 9 large", aliases: ["9 large", "Large number 9", "A number 9 large"], tier: "schooler", points: 30 },
-      { text: "Two number 45s", aliases: ["Number 45", "Number 45s", "2 number 45s", "Two 45s"], tier: "schooler", points: 30 },
+      { text: "Two number 45s", aliases: ["Number 45", "Number 45s", "2 number 45s", "Two number 45", "Two 45s"], tier: "schooler", points: 30 },
       { text: "Number 6 with extra dip", aliases: ["Number 6", "Extra dip", "6 with extra dip", "Number six"], tier: "rare", points: 60 },
       { text: "One with cheese", aliases: ["With cheese", "Cheese", "Number 45 with cheese", "45 with cheese"], tier: "deep-cut", points: 85 },
       // 2016-11-28 Alex: "t!ratewaifu big smoke" -> Tatsu: "I'd give big smoke a 5/10"
@@ -6239,7 +6239,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["every Christmas greeting in the export, 2018-2025"],
     answers: [
       // Matt 2025-12-25 "merry Christmas"; Berke 2018/2023/2025; Josh 2025
-      { text: "Merry Christmas", aliases: ["Merry"], tier: "plankton", points: 10, note: "Matt, Christmas 2025: \"merry Christmas\". Classic. Body Shot." },
+      { text: "Merry Christmas", aliases: ["Merry", "Merry Christmas boys", "Merry Christmas everyone", "Merry Christmas guys", "Merry Christmas all", "Merry Christmas Matt"], tier: "plankton", points: 10, note: "Matt, Christmas 2025: \"merry Christmas\". Classic. Body Shot." },
       // James 2023, 2025
       { text: "Merry Xmas", aliases: ["Xmas"], tier: "too-clever", points: 15 },
       // Alex 2023, 2025 ("HAPPY CHRISTMAS")
@@ -14743,7 +14743,7 @@ export const PROMPTS: Prompt[] = [
         note: "Alex offered to drive them there himself." },
       { text: "The press box", aliases: ["Press box", "Healthy scratch", "Scratched", "Healthy scratched"], tier: "schooler", points: 30 },
       { text: "The bench", aliases: ["Bench", "Benched", "Bench him"], tier: "schooler", points: 30 },
-      { text: "Waivers", aliases: ["On waivers", "Waived", "Waive him", "The waiver wire"], tier: "schooler", points: 30 },
+      { text: "Waivers", aliases: ["On waivers", "Waived", "Waive him", "Waiver", "The waiver wire"], tier: "schooler", points: 30 },
       { text: "Arizona", aliases: ["The Coyotes", "Coyotes", "Arizona Coyotes"], tier: "rare", points: 60,
         note: "Where Alex wanted Zaitsev in 2022. Headshot." },
       { text: "Nashville", aliases: ["The Preds", "Predators", "Nashville Predators"], tier: "deep-cut", points: 85 },
