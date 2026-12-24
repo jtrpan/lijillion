@@ -120,7 +120,7 @@ export default {
     ..."Alberta|British Columbia|Manitoba|New Brunswick|Ontario|Prince Edward Island|Saskatchewan|Nova Scotia|Yukon|Atlantic Canada|Western Canada".split("|").map((p) => `Cuisine of ${p}`),
     "Acadian cuisine", "Canadian Chinese cuisine", "First Nations cuisine in Canada", "Inuit cuisine", "Jewish Canadian cuisine", "Métis cuisine", "Canadian meat dishes", "Canadian seafood dishes", "Food made from maple"], pages: ["Canadian cuisine"], stop: /\n==+\s*(?:Food festivals|Festivals|Cultivars|Agricultur)/i, drop: /Brew|Factories|Food Guide|with the Wolfman|Oven$|grilling|^(Beauty's Luncheonette|Big 8 Beverages|Co-op Atlantic|Corby Spirit and Wine|East Coast Bakery|Eric Chong|Extra Foods|Inez Cook|Le Piment Rouge|Needs Convenience|Real Atlantic Superstore|Save-On-Foods|SaveEasy|Wok with Yan|Yukon Liquor Corporation|Cuisine of the Maritimes|Chinese restaurant|House dish|Jardin Tiki)$|^(AnnaLena|Back|Calgary|Labrador|West Coast|Brands|St\. Lawrence|La Binerie Mont-Royal|Le Riopelle|Clam garden|Liliget Feast House|Coffeehouses.*|Miscellaneous.*|Pizzerias|Condiments|Mr|Québécois dish|Doukhobour-Canadian|La Poutine Week|Reload|J\.P|hamburger|chow mein|Pancake|Donald Sutherland|Snacks|Cereal|Coffee|Bread|Toffee|Fast food|Alcohol Global.*|Non-alcoholic drinks|Pudding|Chocolate (bars|candy)|Candy\/sweets)$/ }),
   JAPANESE_FOODS: wide({ lists: ["JAPANESE_DISHES"], cats: ["Japanese cuisine", "Ramen", "Japanese desserts and sweets"], trees: ["Japanese cuisine"], pages: ["List of Japanese desserts and sweets", "List of Japanese condiments"], drop: /restaurant|museum|instant noodle brands/i }),
-  DIM_SUM_ALL: wide({ lists: ["DIM_SUM"], cats: ["Dim sum"] }),
+  DIM_SUM_ALL: wide({ lists: ["DIM_SUM"], cats: ["Dim sum"], drop: /^Dim sum|Restaurant$|as food$/i }),
   KITCHEN_TOOLS: wide({ lists: ["KITCHEN_UTENSILS"], cats: ["Kitchenware", "Cooking appliances", "Cookware and bakeware", "Food preparation utensils", "Kitchen knives", "Eating utensils", "Serving utensils"], pages: ["List of cooking appliances", "List of cooking vessels", "List of eating utensils"] }),
   SEASONINGS: wide({ lists: ["SPICES_AND_HERBS"], cats: ["Herbs", "Spices", "Herb and spice mixtures"], drop: /^Spinach dock$/i }), // a sorrel redirect: "Spinach" would match it
   EGG_DISHES: wide({ cats: ["Egg dishes"], pages: ["List of egg dishes"], drop: /^Egg pancake$/i }), // Danbing's redirect: "Pancake" would match it
@@ -170,7 +170,22 @@ export default {
       aliases[a] = target;
       have.add(key(a));
     }
-    return { source: "forgottenrealms.fandom.com: Category:Classes + Template:Class (+ redirects) + Wikipedia Category:Dungeons & Dragons character classes, Character class (D&D) redirects/OD&D table & Player's Handbook 3 (Runepriest)", tiers: flat("deep-cut", names), aliases };
+    // Every subclass counts here too: our DND_SUBCLASSES list and its short forms ("Twilight Cleric", "School of Evocation").
+    const sub = JSON.parse(readFileSync(new URL("../../src/data/lists/DND_SUBCLASSES.json", import.meta.url), "utf8")), owner = new Map(names.map((n) => [key(n), n]));
+    for (const n of sub.tiers["deep-cut"]) if (!have.has(key(n))) { names.push(n); have.add(key(n)); owner.set(key(n), n); }
+    for (const k of Object.keys(aliases)) have.add(key(k));
+    for (const [a, n] of Object.entries(sub.aliases)) if (!have.has(key(a)) && owner.has(key(n))) { aliases[a] = owner.get(key(n)); have.add(key(a)); }
+    return { source: "our list DND_SUBCLASSES (dnd5e.wikidot.com, dnd2024.wikidot.com) + forgottenrealms.fandom.com: Category:Classes + Template:Class (+ redirects) + Wikipedia Category:Dungeons & Dragons character classes, Character class (D&D) redirects/OD&D table & Player's Handbook 3 (Runepriest)", tiers: flat("deep-cut", names), aliases };
   },
-  DND_SEA_MONSTERS: wide({ host: FR, cats: ["Aquatic creatures", "Creatures found in seas and oceans", "Swimming creatures"] }),
+  // + rivers, lakes and fish, and everything with a swim speed in the free rules (giant frogs, lizardfolk, giant toads).
+  DND_SEA_MONSTERS: async () => {
+    const r = await wide({ host: FR, cats: ["Aquatic creatures", "Creatures found in seas and oceans", "Swimming creatures", "Creatures found in freshwater lakes", "Creatures found in rivers", "Fish"], drop: /^(Fish|Snowy owlbear)$/ })();
+    const swim = (await get("https://api.open5e.com/v2/creatures/?limit=1000&document__key__in=srd-2014,srd-2024")).results.filter((m) => m.speed.swim).map((m) => m.name).filter((n) => !/(Gold|Green|White) Dragon|Bear$|^Flying/.test(n)); // these can swim but live on land
+    if (swim.length < 60) throw new Error(`swimmers: ${swim.length}`);
+    const have = new Set([...r.tiers["deep-cut"], ...r.exact].map(key)), fresh = [...new Set(swim)].filter((n) => !have.has(key(n)));
+    r.tiers["deep-cut"].push(...fresh.filter((n) => !isCommonWord(n)));
+    r.exact.push(...fresh.filter((n) => isCommonWord(n)));
+    for (const n of swim) delete r.aliases[n];
+    return { ...r, source: `${r.source} + open5e.com: SRD monsters with a swim speed (2014 and 2024)` };
+  },
 };

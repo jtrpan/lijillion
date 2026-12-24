@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Tier } from "../data/prompts.ts";
-import { packPool, PLAYABLE, shuffle } from "../lib/daily.ts";
-import { loadLists } from "../lib/lists-browser.ts";
+import { packPool, PLAYABLE, rememberPlayed, shuffle, unplayed } from "../lib/daily.ts";
+import { loadLists, prepare } from "../lib/lists-browser.ts";
 import { key, type Outcome } from "../lib/scoring.ts";
 import { play } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
@@ -30,7 +30,14 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
   const [said, setSaid] = useState<Said[]>([]);
   const [popped, setPopped] = useState("");
   const [loadFailed, setLoadFailed] = useState(false);
+  const [loading, setLoading] = useState(false);
   const prompt = deck[round % deck.length];
+  // Build this round's answer index on the "pass the phone" screen, not on someone's clock.
+  useEffect(() => {
+    if (stage !== "ready") return;
+    rememberPlayed([prompt.id]);
+    prepare(prompt).catch(() => undefined);
+  }, [stage, prompt]);
 
   const newRound = (r: number) => {
     setRound(r);
@@ -41,15 +48,20 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
   const start = async () => {
     const players = names.map((n) => n.trim()).filter(Boolean);
     setNames(players);
-    setScores(players.map(() => 0));
-    const d = shuffle(packPool());
-    setDeck(d);
+    const fresh = unplayed();
+    const d = [...shuffle(fresh), ...shuffle(packPool().filter((p) => !fresh.includes(p)))];
     setLoadFailed(false);
+    setLoading(true);
     try {
       await loadLists(d.slice(0, 40)); // ponytail: the first 40 prompts' lists; nobody plays 40 Free-for-All rounds
     } catch {
       return setLoadFailed(true); // never play without the answer lists: real answers would be called wrong
+    } finally {
+      setLoading(false);
     }
+    // Only now: on "Play again" the final screen is still up while it loads, and it lists its deck's Plays of the Game.
+    setScores(players.map(() => 0));
+    setDeck(d);
     newRound(0);
   };
   const pop = (why: string, buzzer = false) => {
@@ -130,8 +142,8 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
           <button className={BTN_GHOST} disabled={names.length >= 6} onClick={() => setNames([...names, ""])}>
             + Add player
           </button>
-          <button className={`${BTN_PRIMARY} sm:col-span-2`} disabled={names.filter((n) => n.trim()).length < 2} onClick={start}>
-            Start the match
+          <button className={`${BTN_PRIMARY} sm:col-span-2`} disabled={loading || names.filter((n) => n.trim()).length < 2} onClick={start}>
+            {loading ? "Loading into Lijiang…" : "Start the match"}
           </button>
           {loadFailed && <p className="text-center text-sm text-ink/80 sm:col-span-2">Couldn't load the answers. Check your connection and try again.</p>}
         </div>
@@ -205,12 +217,13 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
         ))}
       </ol>
       <div className="grid gap-2 sm:grid-cols-2">
-        <button className={BTN_PRIMARY} onClick={start}>
-          Play again
+        <button className={BTN_PRIMARY} disabled={loading} onClick={start}>
+          {loading ? "Loading…" : "Play again"}
         </button>
         <button className={BTN_GHOST} onClick={onExit}>
           Home
         </button>
+        {loadFailed && <p className="text-sm text-ink/80 sm:col-span-2">Couldn't load the answers. Check your connection and try again.</p>}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_SWORD",
  "source": "Riot Data Dragon default splash art and champion kits: champions with a sword or blades (scripts/sources/league-looks.json)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
@@ -45,8 +45,10 @@
    "Locke",
    "Talon",
    "Akshan",
+   "Rengar",
    "Nilah",
    "Katarina",
+   "Shaco",
    "Master Yi"
   ]
  },
@@ -59,6 +61,20 @@
   "Kass": "Kassadin",
   "Aph": "Aphelios",
   "Yi": "Master Yi",
-  "Leo": "Leona"
+  "Leo": "Leona",
+  "Renek": "Renekton",
+  "Irel": "Irelia",
+  "Cam": "Camille",
+  "Akali Jhomen Tethi": "Akali",
+  "Ambessa Medarda": "Ambessa",
+  "Camille Ferros": "Camille",
+  "Fiora Laurent": "Fiora",
+  "Garen Crownguard": "Garen",
+  "Xan Irelia": "Irelia",
+  "Katarina Du Couteau": "Katarina",
+  "Corvin Locke": "Locke",
+  "Konte Riven": "Riven",
+  "Talon Du Couteau": "Talon",
+  "Viego Santiarul Molach vol Kalah Heigaari": "Viego"
  }
 }

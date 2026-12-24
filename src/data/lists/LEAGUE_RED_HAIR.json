@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_RED_HAIR",
  "source": "Riot Data Dragon default splash art and champion kits: champions with red, orange or pink hair (scripts/sources/league-looks.json)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
@@ -12,21 +12,24 @@
    "Rakan",
    "Leona",
    "Xayah",
-   "Gragas",
-   "Vi"
+   "Ornn",
+   "Gragas"
   ],
   "rare": [
+   "Vi",
    "Taliyah",
    "Trundle",
    "Olaf",
    "Miss Fortune",
    "Sett",
    "Poppy",
-   "Renata Glasc",
-   "Seraphine"
+   "Neeko"
   ],
   "deep-cut": [
+   "Renata Glasc",
+   "Seraphine",
    "Zoe",
+   "Lillia",
    "Aurora",
    "Fiora",
    "Annie",
@@ -34,6 +37,7 @@
    "Elise",
    "Zyra",
    "Brand",
+   "Heimerdinger",
    "Zaahen",
    "Shyvana",
    "Evelynn",
@@ -44,9 +48,22 @@
  "aliases": {
   "Shyv": "Shyvana",
   "MF": "Miss Fortune",
+  "Heimer": "Heimerdinger",
+  "Donger": "Heimerdinger",
   "Kat": "Katarina",
   "Leo": "Leona",
   "Eve": "Evelynn",
-  "Renata": "Renata Glasc"
+  "Renata": "Renata Glasc",
+  "Sera": "Seraphine",
+  "Grag": "Gragas",
+  "Annie Hastur": "Annie",
+  "Kegan Rodhe": "Brand",
+  "Elise Kythera Zaavan": "Elise",
+  "Fiora Laurent": "Fiora",
+  "Cecil B. Heimerdinger": "Heimerdinger",
+  "Katarina Du Couteau": "Katarina",
+  "Sarah Fortune": "Miss Fortune",
+  "Settrigh": "Sett",
+  "Violet": "Vi"
  }
 }

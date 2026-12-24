@@ -23,7 +23,7 @@ const COMMON_COLOURS = new Set(["red", "blue", "black", "white", "green", "brown
 // Since Dec 2026 the stats API wants a season range and its clauses in alphabetical order ("CANONICAL_ORDER").
 const canonical = (f) => [...f.split(" and "), "seasonId<=20262027", "seasonId>=19171918"].sort().join(" and ");
 /** Every row of an NHL stats report (all pages), sorted by `stat` desc, while keep(row) holds. */
-async function stats(kind, { aggregate = true, stat, filter = "gameTypeId=2", keep }) {
+export async function stats(kind, { aggregate = true, stat, filter = "gameTypeId=2", keep }) {
   const out = [];
   for (let start = 0; ; start += 100) {
     const sort = encodeURIComponent(JSON.stringify([{ property: stat, direction: "DESC" }, { property: "playerId", direction: "ASC" }]));

@@ -1,0 +1,70 @@
+{
+ "name": "JAYS_MANAGERS",
+ "source": "MLB Stats API (teams/141/coaches, 1977 on) + Wikipedia: List of Toronto Blue Jays managers: all 15",
+ "retrieved": "2026-12-23",
+ "method": "Every manager, interim ones included, most seasons first. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1977",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1978",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1979",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1980",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1981",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1982",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1983",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1984",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1985",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1986",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1987",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1988",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1989",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1990",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1991",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1992",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1993",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1994",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1995",
+  "https://statsapi.mlb.com/api/v1/teams/141/coaches?season=1996"
+ ],
+ "shortForms": "surnames",
+ "tiers": {
+  "schooler": [
+   "Cito Gaston",
+   "John Gibbons",
+   "John Schneider",
+   "Bobby Cox",
+   "Jimy Williams"
+  ],
+  "rare": [
+   "Charlie Montoyo",
+   "Roy Hartsfield",
+   "Carlos Tosca",
+   "Bobby Mattick",
+   "Jim Fregosi",
+   "Buck Martinez",
+   "John Farrell",
+   "Mel Queen"
+  ],
+  "deep-cut": [
+   "Tim Johnson",
+   "Gene Tenace"
+  ]
+ },
+ "aliases": {
+  "Gaston": "Cito Gaston",
+  "Gibbons": "John Gibbons",
+  "Schneider": "John Schneider",
+  "Cox": "Bobby Cox",
+  "Williams": "Jimy Williams",
+  "Montoyo": "Charlie Montoyo",
+  "Hartsfield": "Roy Hartsfield",
+  "Tosca": "Carlos Tosca",
+  "Mattick": "Bobby Mattick",
+  "Fregosi": "Jim Fregosi",
+  "Martinez": "Buck Martinez",
+  "Farrell": "John Farrell",
+  "Queen": "Mel Queen",
+  "Johnson": "Tim Johnson",
+  "Tenace": "Gene Tenace",
+  "Buck": "Buck Martinez"
+ }
+}

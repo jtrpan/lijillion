@@ -1,0 +1,553 @@
+// Browser QA of the production build: node scripts/qa.mjs [--shots <dir>] [--only <text>] [--dist <dir>] [--port <n>] [--heavy]   (after `npx vite build`; ~75 s)
+// --heavy adds the slow-phone check of the 225k-game list (+30 s). Needs Playwright with Chromium installed globally (not a dependency of the game): NODE_PATH="$(npm root -g)" node scripts/qa.mjs
+import { spawn } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import "../src/lib/lists-node.ts";
+import { diveFor, PLAYABLE } from "../src/lib/daily.ts";
+import { INTRO_MESSAGE } from "../src/data/prompts.ts";
+import { judge, key, validAnswers } from "../src/lib/scoring.ts";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const ROOT = resolve(import.meta.dirname, "..");
+const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
+const DIST = resolve(arg("--dist") ?? join(ROOT, "dist")), SHOTS = arg("--shots"), ONLY = arg("--only"), PORT = Number(arg("--port") ?? 4391);
+const BASE = `http://localhost:${PORT}/`;
+const SIZES = { se: [375, 667], iphone15: [393, 852], landscape: [852, 393], desktop: [1280, 800] };
+if (SHOTS) mkdirSync(SHOTS, { recursive: true });
+
+// Served from a copy, so the update test can "deploy" a new build into it.
+const site = mkdtempSync(join(tmpdir(), "lijillion-qa-"));
+cpSync(DIST, site, { recursive: true });
+const server = spawn(process.execPath, [join(ROOT, "node_modules/vite/bin/vite.js"), "preview", "--port", String(PORT), "--strictPort", "--outDir", site], { cwd: ROOT, stdio: "ignore" });
+for (let i = 0; i < 50 && !(await fetch(BASE).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200));
+if (server.exitCode !== null) throw new Error(`port ${PORT} is taken (an older run?)`);
+const browser = await chromium.launch();
+
+let failed = 0;
+const check = (name, ok, detail = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail && (!ok || detail.length < 140) ? `  [${detail}]` : ""}`); };
+const tests = [];
+const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : name !== "heavy" || process.argv.includes("--heavy")) && tests.push({ name, fn, alone }));
+async function run({ name, fn }) {
+  const t = Date.now();
+  try { await fn(); } catch (e) { check(`${name}: finished`, false, String(e.message).split("\n").slice(0, 6).join(" ")); }
+  console.log(`      ${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`);
+}
+
+/** A fresh player: `at` = the faked local clock, `save` = localStorage before the first visit. */
+async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}, sw = false, init, path = "", ...opts } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: SIZES[size][0], height: SIZES[size][1] }, hasTouch: size !== "desktop", serviceWorkers: sw ? "allow" : "block", permissions: ["clipboard-read", "clipboard-write"], ...opts });
+  const page = await ctx.newPage(), errors = [], outside = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  ctx.on("request", (r) => /^(data|blob):/.test(r.url()) || r.url().startsWith(BASE) || outside.push(r.url()));
+  if (init) await page.addInitScript(init);
+  await page.addInitScript((s) => { try { if (!sessionStorage.qa) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.qa = 1; } catch { /* storage blocked */ } }, save);
+  if (at) await page.clock.install({ time: new Date(at) });
+  await page.goto(BASE + path);
+  await page.getByRole("button", { name: "Practice" }).waitFor();
+  return { ctx, page, errors, outside, close: () => ctx.close() };
+}
+const shot = async (page, name) => { if (SHOTS) await page.waitForTimeout(450), await page.screenshot({ path: join(SHOTS, `${name}.png`) }); };
+/** Shown within 3 s (screens crossfade, so an instant check would be a coin toss). */
+const seen = (loc) => loc.first().waitFor({ timeout: 3000 }).then(() => true, () => false);
+const queue = (page) => page.getByRole("button", { name: /Queue Up|Resume today/ }).click();
+const input = (page) => page.locator("#answer");
+const current = async (page) => { await input(page).waitFor(); const t = await page.locator("h2.jumbo-text").innerText(); return PLAYABLE.find((p) => p.prompt === t); };
+const say = async (page, text) => { await input(page).fill(text); await input(page).press("Enter"); };
+const good = (p) => p.answers.find((a) => a.tier !== "miss" && a.tier !== "one-in-a-krillion").text;
+const next = async (page) => { const b = page.getByRole("button", { name: /Next round|See the results/ }); await b.waitFor(); await page.clock.runFor(1000); await b.click(); };
+const saved = (page) => page.evaluate(() => JSON.parse(localStorage["mattillion:dives"] ?? "{}"));
+const finish = async (page, n = 7) => { for (let i = 0; i < n; i++) { await say(page, good(await current(page))); await next(page); } await page.getByText("Scoreboard").waitFor(); };
+const done = (k, from = k) => { const ps = diveFor(k); return { ids: ps.map((p) => p.id), outcomes: ps.map((p) => judge(p, good(p))), playedOn: from }; };
+
+/** Text below WCAG AA (4.5, or 3 for large text), over the colours really behind it (the sky counted at its lightest). */
+const lowContrast = (page) => page.evaluate(() => {
+  const cv = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]));
+  const lum = (c) => { const [r, g, b] = c.map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const bad = new Map(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const test = (el, color, text) => {
+    const s = getComputedStyle(el), chain = []; let op = 1;
+    for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e); op *= +c.opacity; chain.unshift(c); }
+    let bg = [42, 16, 48];
+    for (const c of chain) {
+      const stops = c.backgroundClip === "text" ? [] : (c.backgroundImage.match(/(?:rgba?|oklab|oklch|color)\([^)]*\)/g) ?? []).map(rgba);
+      bg = over(rgba(c.backgroundColor), bg);
+      if (stops.length) bg = stops.map((x) => over(x, bg)).sort((a, b) => lum(b) - lum(a))[0]; // light text: its lightest stop is the hardest
+    }
+    const fg = rgba(color); fg[3] *= op;
+    const [a, b] = [lum(over(fg, bg)), lum(bg)], ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const px = parseFloat(s.fontSize), large = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700);
+    if (ratio < (large ? 3 : 4.5)) bad.set(text.slice(0, 40), ratio.toFixed(2));
+  };
+  while (w.nextNode()) {
+    const el = w.currentNode.parentElement, text = w.currentNode.textContent.trim();
+    if (!text || el.closest("[aria-hidden=true],:disabled,script,style,.sr-only") || !el.checkVisibility()) continue;
+    const s = getComputedStyle(el);
+    if (s.webkitTextFillColor === "rgba(0, 0, 0, 0)" || rgba(s.color)[3] === 0) continue; // gradient-filled tagline: checked by hand
+    test(el, el instanceof SVGElement ? s.fill : s.color, text);
+  }
+  for (const i of document.querySelectorAll("input")) if (i.placeholder) test(i, getComputedStyle(i, "::placeholder").color, i.placeholder);
+  return [...bad].map(([t, r]) => `${t} ${r}`);
+});
+const smallTargets = (page) => page.evaluate(() => [...document.querySelectorAll("button, summary, input, a[href]")].filter((e) => e.checkVisibility()).map((e) => {
+  const r = e.getBoundingClientRect(), a = getComputedStyle(e, "::after"), grow = a.position === "absolute" ? -2 * Math.min(0, parseFloat(a.top) || 0) : 0; // an ::after that widens the tap area
+  return [e, { width: r.width + grow, height: r.height + grow }];
+}).filter(([, r]) => r.height < 43.5 || r.width < 43.5).map(([e, r]) => `${(e.getAttribute("aria-label") ?? e.textContent ?? e.id).trim().slice(0, 24)} ${Math.round(r.width)}x${Math.round(r.height)}`));
+const noSideScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+
+try {
+  test("sizes", async () => {
+    await Promise.all(Object.keys(SIZES).map(async (size) => {
+      const { page, errors, outside, close } = await player({ size });
+      const low = new Set(), small = new Set(); let wide = "";
+      const look = async (name) => {
+        await shot(page, `${size}-${name}`);
+        await page.evaluate(() => document.getAnimations().forEach((a) => a.effect?.getComputedTiming().endTime < Infinity && a.finish()));
+        (await lowContrast(page)).forEach((x) => low.add(`${name}: ${x}`));
+        (await smallTargets(page)).forEach((x) => small.add(`${name}: ${x}`));
+        if (!(await noSideScroll(page))) wide += name + " ";
+      };
+      await look("start");
+      await page.locator("summary").evaluateAll((s) => s.forEach((x) => x.click()));
+      await look("start-open");
+      await queue(page);
+      const fits = [];
+      for (let i = 0; i < 7; i++) {
+        const p = await current(page);
+        const box = await input(page).boundingBox();
+        fits.push(box.y + box.height <= SIZES[size][1]);
+        if (!i) await look("round");
+        if (i === 1) await say(page, "zzqx"), await page.getByText("Keep shooting!").waitFor(), await look("whiff");
+        await say(page, i === 2 ? p.answers.find((a) => a.tier === "one-in-a-krillion").text : good(p));
+        await page.getByRole("button", { name: /Next round|See the results/ }).waitFor();
+        if (i === 2) await look("potg");
+        if (i === 3) await look("feedback");
+        await next(page);
+      }
+      check(`${size}: the answer box is on screen every round`, fits.every(Boolean));
+      await page.getByText("Scoreboard").waitFor();
+      await look("recap");
+      await page.getByRole("button", { expanded: false }).first().click();
+      await look("recap-row");
+      await page.getByRole("button", { name: "Come back tomorrow" }).click();
+      await page.getByRole("button", { name: "Career Profile" }).click();
+      await page.getByRole("heading", { name: "Career Profile" }).waitFor();
+      await look("career");
+      await page.getByRole("button", { name: "Back" }).click();
+      await page.getByRole("button", { name: "Archive" }).click();
+      await page.getByRole("heading", { name: "Archive" }).waitFor();
+      await look("archive");
+      check(`${size}: no sideways scroll`, !wide, wide);
+      check(`${size}: text contrast is AA`, !low.size, [...low].join(" | "));
+      check(`${size}: touch targets ≥ 44 px`, !small.size, [...small].join(" | "));
+      check(`${size}: no errors, and with sound off nothing leaves the site`, !errors.length && !outside.length, [...errors, ...outside].join(" | "));
+      await close();
+    }));
+  }, true);
+
+  test("christmas", async () => {
+    const { page, close } = await player();
+    check("sound is off by default", await seen(page.getByRole("button", { name: "Sound off" })));
+    check("the intro message is there, word for word", await seen(page.getByText(INTRO_MESSAGE)));
+    check("Dec 25 is Match #1", (await page.getByText("Match #1").count()) > 0);
+    await queue(page);
+    const ids = [];
+    for (let i = 0; i < 7; i++) {
+      const p = await current(page);
+      ids.push(p.id);
+      if (i === 0) {
+        check("focus lands in the answer box", await input(page).evaluate((e) => e === document.activeElement));
+        check("answer font ≥ 16 px (no iOS zoom)", await input(page).evaluate((e) => parseFloat(getComputedStyle(e).fontSize) >= 16));
+        await input(page).press("Enter");
+        check("an empty Enter does nothing", await input(page).isVisible());
+        await say(page, "zzqx");
+        check("a wrong answer keeps the round open", await seen(page.getByText("Keep shooting!")));
+      }
+      if (p.id === "f1-driver") {
+        await say(page, "Max Verstapen");
+        check("a typo counts", await seen(page.getByText("counted as Max Verstappen")));
+      } else if (p.id === "ottawa-landmark") {
+        await say(page, "Rideau");
+        check("part of several names asks", await seen(page.getByText(/Which one|Check your spelling/)));
+        await say(page, good(p));
+      } else await say(page, good(p));
+      await next(page);
+    }
+    check("Match #1 is the pinned seven and ends on merry-christmas", ids.join() === diveFor("2026-12-25").map((p) => p.id).join() && ids[6] === "merry-christmas", ids.join());
+    await page.getByText("Scoreboard").waitFor();
+    await page.getByRole("button", { name: /Copy result/ }).click();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    check("share text: match, points, 7 squares, no answers", /^Lijillion — Match #1\n🎆 \d+ points · .+\n[⬛⬜🟫🟩🟦🟪🟨]{7}$/u.test(text), text);
+    await page.getByRole("button", { expanded: false }).nth(4).click();
+    const tester = page.getByPlaceholder("Try any answer");
+    await tester.fill("parliament hill");
+    check("recap search judges any answer", /\+\d+/.test(await page.getByRole("status").innerText()));
+    const asked = PLAYABLE.find((p) => p.id === ids[4]), hidden = asked.answers.flatMap((a) => (a.tier === "miss" ? [] : (a.aliases ?? []).map((x) => [x, a.text]))).filter(([x, t]) => !key(t).includes(key(x))).slice(0, 5);
+    let lost = "";
+    for (const [x, t] of hidden) { await tester.fill(x); if (!(await page.locator("ul.overflow-y-auto").innerText()).includes(t)) lost += `${x} `; }
+    check("recap search lists the answer a nickname counts as", hidden.length > 0 && !lost, lost || `${hidden.length} tried`);
+    await page.getByRole("button", { name: "Come back tomorrow" }).click();
+    check("start screen says done", await seen(page.getByText("Match #1 · done")));
+    // Left open on the start screen over midnight (a home-screen app is never reloaded).
+    await page.clock.fastForward("14:00:30");
+    check("open over midnight: Dec 26 is offered without a reload", await seen(page.getByRole("button", { name: "Queue Up" })));
+    await page.reload();
+    check("Dec 26: 1-day streak", await seen(page.getByText("1-day streak")));
+    await queue(page); await finish(page);
+    await page.getByRole("button", { name: "Come back tomorrow" }).click();
+    check("Dec 26 played: Match #2, 2-day streak", (await seen(page.getByText("2-day streak"))) && (await seen(page.getByText("Match #2 · done"))));
+    await page.getByRole("button", { name: "Archive" }).click();
+    await page.getByRole("button", { name: /Match #1/ }).click();
+    check("archive reopens the finished Match #1", await seen(page.getByText("Match #1 · Final")));
+    await close();
+  });
+
+  test("dates", async () => {
+    let p = await player({ at: "2026-12-23T20:00:00" });
+    check("Dec 23 is a Sneak Peek", await seen(p.page.getByText(/Sneak Peek/).first()));
+    await queue(p.page);
+    check("Dec 23 deals diveFor(Dec 23)", (await current(p.page)).id === diveFor("2026-12-23")[0].id);
+    await p.close();
+    p = await player({ at: "2026-12-25T23:59:00" });
+    await queue(p.page);
+    for (let i = 0; i < 7; i++) { await say(p.page, good(await current(p.page))); if (i === 3) await p.page.clock.fastForward("02:00"); await next(p.page); }
+    const d = await saved(p.page);
+    check("a match started at 23:59 stays Dec 25's", d["2026-12-25"]?.playedOn === "2026-12-25" && d["2026-12-25"].outcomes.length === 7 && !d["2026-12-26"]);
+    await p.page.getByRole("button", { name: "Come back tomorrow" }).click();
+    check("...and Dec 26 is ready after it, streak 1", (await seen(p.page.getByRole("button", { name: "Queue Up" }))) && (await seen(p.page.getByText("1-day streak"))));
+    await p.page.getByRole("button", { name: "Archive" }).click();
+    check("archive lists Match #1", await seen(p.page.getByRole("button", { name: /Match #1/ })));
+    await p.close();
+    p = await player({ at: "2026-12-27T09:00:00" });
+    await p.page.getByRole("button", { name: "Archive" }).click();
+    await p.page.getByRole("button", { name: /Match #1 / }).click();
+    await finish(p.page);
+    await p.page.getByRole("button", { name: "Come back tomorrow" }).click();
+    check("a late archive match doesn't make a streak", await seen(p.page.getByText("start a streak today")));
+    await p.close();
+  });
+
+  test("timer", async () => {
+    const { page, errors, close } = await player();
+    await queue(page);
+    await current(page);
+    await say(page, "zzqx");
+    await page.clock.fastForward(26_000);
+    await page.getByText("Whiff").first().waitFor();
+    const late = (await saved(page))["2026-12-25"].outcomes[0];
+    check("time runs out after a wrong guess: a whiff, and the guess isn't the answer", late.points === 0 && late.input === "" && !(await page.getByText("You said").count()), JSON.stringify(late.input));
+    await next(page);
+    let p = await current(page);
+    await page.clock.fastForward(23_500);
+    await input(page).fill(good(p));
+    await page.clock.fastForward(3_000);
+    await page.getByText("You said “").waitFor();
+    const got = (await saved(page))["2026-12-25"].outcomes[1].points; // the clock is faked: an animation would still be on its first frame
+    check("the points shown are the points scored, from the first frame", (await page.getByText(`+${got} pts`).count()) === 1 && (await page.getByRole("img", { name: /^Round 2 of 7/ }).innerText()).trim().endsWith(String(got)));
+    check("an answer typed but not sent in time still counts", (await saved(page))["2026-12-25"].outcomes[1].points > 0);
+    await next(page);
+    await current(page);
+    await page.reload();
+    check("reload mid-round: the start screen offers to resume", await seen(page.getByRole("button", { name: /Resume today/ })));
+    const o = (await saved(page))["2026-12-25"].outcomes;
+    check("...and that round is a miss", o.length === 3 && o[2].points === 0 && !o[2].input);
+    await queue(page);
+    p = await current(page);
+    check("resume deals round 4", p.id === diveFor("2026-12-25")[3].id);
+    // A tab in the background: its timers stop, the wall clock doesn't.
+    await page.evaluate(() => { Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true }); document.dispatchEvent(new Event("visibilitychange")); });
+    await page.clock.fastForward("10:00");
+    await page.getByText("Whiff").first().waitFor();
+    check("ten minutes in the background: a whiff, not a pause", (await saved(page))["2026-12-25"].outcomes.length === 4);
+    await next(page);
+    await current(page);
+    await page.getByRole("button", { name: "Leave this match" }).click();
+    check("leaving asks twice", await seen(page.getByText("TAP AGAIN")));
+    await page.getByRole("button", { name: "Leave this match" }).click();
+    await page.getByRole("button", { name: /Resume today/ }).waitFor();
+    check("no errors", !errors.length, errors.join(" | "));
+    await close();
+  });
+
+  test("keyboard", async () => {
+    const { page, close } = await player({ size: "desktop" });
+    const stops = [], unseen = [];
+    for (let i = 0; i < 9; i++) {
+      await page.keyboard.press("Tab");
+      const [name, ring] = await page.evaluate(() => { const e = document.activeElement; return [(e.getAttribute("aria-label") ?? e.textContent).trim().slice(0, 16), getComputedStyle(e).outlineStyle !== "none" && parseFloat(getComputedStyle(e).outlineWidth) >= 2]; });
+      stops.push(name); if (!ring) unseen.push(name);
+    }
+    check("Tab goes header → Queue Up → modes → packs, always with a visible ring", !unseen.length && /Queue/.test(stops[2]) && /Practice/.test(stops[3]), stops.join(", "));
+    await page.getByRole("button", { name: "Queue Up" }).focus();
+    await page.keyboard.press("Enter");
+    for (let i = 0; i < 7; i++) {
+      const p = await current(page);
+      await page.keyboard.type(good(p));
+      await page.keyboard.press("Enter");
+      await page.getByRole("button", { name: /Next round|See the results/ }).waitFor();
+      await page.keyboard.press("Enter"); // a held or double Enter must not skip the result
+      if (!i) check("a second Enter doesn't skip the result", await seen(page.getByText("You said “")));
+      await page.clock.runFor(1000);
+      await page.waitForFunction(() => /Next round|See the results/.test(document.activeElement?.textContent ?? ""));
+      await page.keyboard.press("Enter");
+    }
+    await page.getByText("Scoreboard").waitFor();
+    check("a whole match with only the keyboard", true);
+    await close();
+  });
+
+  test("phone keyboard", async () => {
+    for (const [name, w, h, left] of [["SE", 375, 667, 407], ["15", 393, 852, 516]]) {
+      const inView = async (page) => page.evaluate((bottom) => ["h2.jumbo-text", "#answer", "[role=timer]"].map((s) => document.querySelector(s).getBoundingClientRect()).every((r) => r.top >= -1 && r.bottom <= bottom + 1), left);
+      let p = await player({ viewport: { width: w, height: h } });
+      await queue(p.page); await current(p.page);
+      await p.page.setViewportSize({ width: w, height: left });
+      await p.page.waitForTimeout(100);
+      check(`${name}: keyboard shrinks the page (Android): prompt, box and timer all in view`, await inView(p.page));
+      await shot(p.page, `keyboard-android-${name}`);
+      await p.close();
+      // iOS shrinks only the visual viewport.
+      p = await player({ viewport: { width: w, height: h } });
+      await queue(p.page); await current(p.page);
+      await p.page.evaluate((x) => { Object.defineProperty(visualViewport, "height", { get: () => x, configurable: true }); visualViewport.dispatchEvent(new Event("resize")); }, left);
+      await p.page.waitForTimeout(100);
+      check(`${name}: keyboard covers the page (iOS): prompt, box and timer all in view`, await inView(p.page));
+      await shot(p.page, `keyboard-ios-${name}`);
+      await p.close();
+    }
+  });
+
+  test("modes", async () => {
+    const { page, errors, close } = await player({ save: { "mattillion:off-packs": "[]" } });
+    await page.locator("summary").first().click();
+    await page.getByRole("button", { name: "All off" }).click();
+    check("all packs off: Practice and Free-for-All greyed out", (await page.getByRole("button", { name: "Practice" }).isDisabled()) && (await page.getByRole("button", { name: "Free-for-All" }).isDisabled()));
+    await page.getByRole("button", { name: /^🏎️ F1/ }).click();
+    await page.reload();
+    await page.getByRole("button", { name: "Practice" }).click();
+    const cats = [];
+    for (let i = 0; i < 7; i++) { const p = await current(page); cats.push(p.category); await say(page, good(p)); await next(page); }
+    check("packs are saved, Practice deals only from the one that's on", cats.every((c) => c === "F1"), cats.join());
+    check("Practice leaves the daily save alone", !Object.keys(await saved(page)).length);
+    await page.getByRole("button", { name: "Home", exact: true }).click();
+    await page.getByRole("button", { name: "Free-for-All" }).click();
+    await page.getByRole("button", { name: "Start the match" }).click();
+    await page.getByRole("button", { name: /Pass to Matt/ }).click();
+    const p = await current(page), a = good(p);
+    await say(page, a);
+    await page.getByRole("button", { name: /Pass to James/ }).click();
+    await say(page, a);
+    check("Free-for-All: a repeat eliminates", await seen(page.getByText("repeated Matt's answer")));
+    check("...without naming the Play of the Game", !(await page.locator("main").innerText()).includes(p.answers.find((x) => x.tier === "one-in-a-krillion").text));
+    await shot(page, "ffa-eliminated");
+    await page.getByRole("button", { name: "Next round" }).click();
+    await page.getByRole("button", { name: /Pass to James/ }).click();
+    await current(page);
+    await page.clock.fastForward(16_000);
+    check("Free-for-All: 15 s then out", await seen(page.getByText("James ran out of time")));
+    await page.getByRole("button", { name: "End the match" }).click();
+    check("the final screen shows the Plays of the Game", await seen(page.getByText("Play of the Game:").first()));
+    await shot(page, "ffa-final");
+    check("no errors", !errors.length, errors.join(" | "));
+    await close();
+  });
+
+  test("sound", async () => {
+    const { page, ctx, outside, close } = await player({ save: { "mattillion:sound": "on" }, init: () => {
+      window.playing = new Set();
+      HTMLMediaElement.prototype.play = function () { playing.add(this); return Promise.resolve(); };
+      window.woken = 0; // an iPhone's audio: asleep until a tap resumes it
+      Object.defineProperty(AudioContext.prototype, "state", { get: () => (woken ? "running" : "suspended") });
+      AudioContext.prototype.resume = () => (woken++, Promise.resolve());
+      HTMLMediaElement.prototype.pause = function () { playing.delete(this); };
+    } });
+    await ctx.route("https://itunes.apple.com/**", (r) => { const t = new URL(r.request().url()).searchParams.get("term"); return r.fulfill({ json: { results: [{ artistName: "Brian Tyler", trackName: "Formula 1 Theme", previewUrl: "https://x.invalid/a.m4a", trackViewUrl: "https://x.invalid", t }] }, headers: { "access-control-allow-origin": "*" } }); });
+    await queue(page);
+    check("the first tap wakes sleeping audio", (await page.evaluate(() => woken)) > 0);
+    for (let i = 0; i < 3; i++) { const p = await current(page); if (p.id === "f1-driver") break; await say(page, good(p)); await next(page); }
+    await page.getByText("Formula 1 Theme").waitFor();
+    await page.clock.runFor(2000);
+    check("sound on: a theme plays", (await page.evaluate(() => playing.size)) === 1 && outside.length > 0);
+    await page.getByRole("button", { name: "Sound on" }).click();
+    check("muting stops the music at once", (await page.evaluate(() => playing.size)) === 0);
+    await close();
+  });
+
+  test("motion", async () => {
+    const { page, close } = await player({ reducedMotion: "reduce", save: { "mattillion:dives": JSON.stringify({ "2026-12-24": done("2026-12-24") }) }, init: () => { window.vt = 0; const f = document.startViewTransition; document.startViewTransition = function (c) { vt++; return f.call(document, c); }; } });
+    const moving = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect.getComputedTiming().duration > 20 && (a.effect.target?.checkVisibility() ?? true)).map((a) => a.animationName ?? a.transitionProperty));
+    await page.waitForTimeout(700);
+    check("reduced motion: the start screen is still, no snow", !(await moving()).length && !(await page.locator(".flake").first().isVisible()), (await moving()).join());
+    await queue(page);
+    const p = await current(page);
+    await say(page, p.answers.find((a) => a.tier === "one-in-a-krillion").text);
+    await page.getByText("You said “").waitFor();
+    check("reduced motion: no fireworks, shake, call or view transitions", !(await moving()).length && !(await page.locator(".spark").first().isVisible()) && !(await page.locator(".goal-call").isVisible()) && (await page.evaluate(() => vt)) === 0);
+    check("reduced motion: points don't count up", (await page.getByText(/^\+\d+ pts$/).innerText()) === "+100 pts");
+    await close();
+  });
+
+  test("saves", async () => {
+    const old = JSON.parse(readFileSync(join(ROOT, "scripts/qa-save.json"), "utf8")), was = JSON.parse(old["mattillion:dives"]);
+    const { page, errors, close } = await player({ at: "2026-12-23T12:00:00", save: old });
+    check("a save from the live version loads: resume, 2-day streak", (await seen(page.getByRole("button", { name: /Resume today/ }))) && (await seen(page.getByText("2-day streak"))));
+    check("...packs too", /[^0]\d* prompts/.test(await page.getByText("for Practice & Free-for-All").innerText()));
+    await queue(page);
+    check("...at round 5 of the same seven", (await current(page)).id === was["2026-12-23"].ids[4]);
+    await finish(page, 3);
+    const now = await saved(page);
+    check("...finished days untouched", ["2026-12-21", "2026-12-22"].every((k) => JSON.stringify(now[k]) === JSON.stringify(was[k])) && JSON.stringify(now["2026-12-23"].outcomes.slice(0, 4)) === JSON.stringify(was["2026-12-23"].outcomes));
+    await page.getByRole("button", { name: "Come back tomorrow" }).click();
+    await page.getByRole("button", { name: "Career Profile" }).click();
+    check("...career counts 3 matches", (await page.locator("dl").innerText()).startsWith("3"));
+    check("no errors", !errors.length, errors.join(" | "));
+    await close();
+    // A half-played match whose last prompt was since cut from the bank.
+    const rec = done("2026-12-24"); rec.ids[6] = "cut-from-the-bank"; rec.outcomes.length = 6;
+    const q = await player({ at: "2026-12-24T12:00:00", save: { "mattillion:dives": JSON.stringify({ "2026-12-24": rec }) } });
+    await queue(q.page);
+    check("a half-played match whose prompt was cut still ends in the recap", await q.page.getByText("Scoreboard").waitFor({ timeout: 3000 }).then(() => true, () => false), q.errors[0]);
+    await q.close();
+    for (const bad of ["null", "[]", "{oops", '"x"']) {
+      const b = await player({ save: { "mattillion:dives": bad, "mattillion:off-packs": bad } }).catch(() => undefined);
+      check(`a broken save (${bad}) still opens`, !!b && !b.errors.length);
+      await b?.close();
+    }
+  });
+
+  test("storage", async () => {
+    for (const [name, init] of [
+      ["blocked", () => Object.defineProperty(window, "localStorage", { get() { throw new DOMException("denied", "SecurityError"); } })],
+      ["full", () => { Storage.prototype.setItem = () => { throw new DOMException("full", "QuotaExceededError"); }; }],
+    ]) {
+      const { page, errors, close } = await player({ init });
+      await queue(page);
+      await finish(page);
+      await page.getByRole("button", { name: "Come back tomorrow" }).click();
+      check(`storage ${name}: a whole match plays and shows as done`, (await seen(page.getByText("Match #1 · done"))) && !errors.length, errors.join(" | "));
+      await close();
+    }
+  });
+
+  test("offline", async () => {
+    const { page, ctx, errors, close } = await player({ sw: true, at: undefined });
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    const lists = readdirSync(join(site, "assets/answers")).length;
+    const t0 = Date.now();
+    const count = () => page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/answers/")).length; return n; });
+    while ((await count()) < lists && Date.now() - t0 < 40_000) await page.waitForTimeout(500);
+    check("every answer list is cached for offline", (await count()) >= lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s`);
+    await ctx.setOffline(true);
+    server.kill("SIGSTOP"); // service workers have their own network path: stop the server too
+    await page.reload();
+    await page.getByRole("button", { name: "Queue Up" }).click();
+    let lazy = 0;
+    for (let i = 0; i < 7; i++) {
+      const p = await current(page), fromList = p.alsoValid && validAnswers(p).find((a) => a.tier === "deep-cut" && !p.answers.includes(a));
+      await say(page, fromList ? fromList.text : good(p));
+      await page.getByText("You said “").waitFor();
+      if (fromList && (await page.getByText("+85 pts").waitFor({ timeout: 3000 }).then(() => true, () => false))) lazy++;
+      await page.getByRole("button", { name: /Next round|See the results/ }).click();
+    }
+    await page.getByText("Scoreboard").waitFor();
+    check("offline: reload and a whole match, with answers from lazy lists", lazy > 0, `${lazy} list answers`);
+    server.kill("SIGCONT");
+    await ctx.setOffline(false);
+    // A deploy caught halfway: the page names a new main bundle that isn't there yet, and the old one is gone.
+    const html = readFileSync(join(site, "index.html"), "utf8"), main = html.match(/assets\/(index-[^"]+\.js)/)[1], fresh = "index-NEWBUILD.js";
+    const common = readdirSync(join(site, "assets")).find((f) => f.startsWith("common-")), file = (f) => join(site, "assets", f), text = readFileSync(file(main), "utf8");
+    renameSync(file(common), file("common-NEWBUILD.js"));
+    rmSync(file(main));
+    writeFileSync(join(site, "index.html"), html.replace(main, fresh));
+    check("after a deploy, a tab opened before it still gets its own scripts", await page.evaluate((f) => fetch(f).then(async (r) => r.ok && !/html/.test(r.headers.get("content-type"))), `./assets/${common}`));
+    await page.reload();
+    await page.waitForTimeout(500);
+    server.kill("SIGSTOP"); await ctx.setOffline(true);
+    await page.reload();
+    check("offline after half an update: the old build still opens whole", await seen(page.getByRole("button", { name: "Practice" })));
+    server.kill("SIGCONT"); await ctx.setOffline(false);
+    // The rest of the deploy lands, with one new list.
+    writeFileSync(file(fresh), "window.build = 2;\n" + text.replaceAll(common, "common-NEWBUILD.js"));
+    writeFileSync(file("answers/BRAND_NEW.json.js"), "export default {}");
+    const mf = JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8").replaceAll(main, fresh).replaceAll(common, "common-NEWBUILD.js"));
+    const changed = Object.values(mf).find((f) => f.file.endsWith("/F1_DRIVERS.json.js")); // same name, new content
+    writeFileSync(join(site, changed.file), readFileSync(join(site, changed.file), "utf8") + "\n//build 2");
+    changed.v = "build002";
+    writeFileSync(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js" } }));
+    await page.reload();
+    await page.getByRole("button", { name: "Practice" }).waitFor();
+    check("an installed player gets the new build on the next open", await page.evaluate(() => window.build === 2));
+    const has = () => page.evaluate(async () => !!(await caches.match("./assets/answers/BRAND_NEW.json.js")));
+    for (let i = 0; i < 50 && !(await has()); i++) await page.waitForTimeout(500);
+    check("...and its new lists offline too", await has());
+    const renewed = () => page.evaluate(async (f) => (await (await caches.match("./" + f)).text()).includes("//build 2"), changed.file);
+    for (let i = 0; i < 40 && !(await renewed()); i++) await page.waitForTimeout(500);
+    check("...and a list that changed under the same name", await renewed());
+    server.kill("SIGSTOP"); await ctx.setOffline(true);
+    await page.reload();
+    await page.getByRole("button", { name: "Queue Up" }).or(page.getByRole("button", { name: "See today" })).waitFor();
+    check("...and offline it's still the new build", await page.evaluate(() => window.build === 2));
+    server.kill("SIGCONT");
+    check("offline/update: no page errors", !errors.filter((e) => !/Failed to load (resource|module script)|ERR_/.test(e)).length, errors.join(" | "));
+    await close();
+  }, true);
+
+  test("install", async () => {
+    const m = JSON.parse(readFileSync(join(DIST, "manifest.webmanifest"), "utf8")), png = (f) => { const b = readFileSync(join(DIST, f)); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
+    check("manifest: name, start_url, standalone, 192 and 512 icons of the right size", !!m.name && m.start_url === "./" && m.display === "standalone" && ["192x192", "512x512"].every((s) => m.icons.some((i) => i.sizes === s)) && m.icons.every((i) => png(i.src) === i.sizes));
+    check("apple-touch-icon is 180x180 and linked", png("apple-touch-icon.png") === "180x180" && readFileSync(join(DIST, "index.html"), "utf8").includes('rel="apple-touch-icon"'));
+    // A list that imports the main bundle would start another build's whole game on top of this one after a deploy.
+    const linked = readdirSync(join(DIST, "assets/answers")).filter((f) => /\bimport\b[^;`]{0,80}["'`]\.\.?\//.test(readFileSync(join(DIST, "assets/answers", f), "utf8").slice(0, 300)));
+    check("answer lists stand alone", !linked.length, linked.slice(0, 5).join(", "));
+    // Answers in the built files: a spread of hand answers and fun facts, long enough not to turn up by chance.
+    const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => f.endsWith(".js") && !f.startsWith("common-")).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
+    const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("Merry Christmas, boys.") and rank messages are no secret
+    const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
+    const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));
+    const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/answers"), 60)])];
+    check("no answer or fun fact in plain text in dist", !found.length, found.slice(0, 12).join(", "));
+  });
+
+  test("heavy", async () => {
+    // The 225k-game list on a slow phone: whatever it costs must be paid before the clock starts.
+    const { page, ctx, close } = await player({ at: "2026-12-24T12:00:00", save: { "mattillion:dives": JSON.stringify({ "2026-12-24": { ids: ["f1-driver", "video-game", "tv-show"], outcomes: [], playedOn: "2026-12-24" } }) } });
+    await page.clock.resume();
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    // Long tasks that overlap a round with its clock running (from when its answer box appeared).
+    await page.evaluate(() => {
+      window.long = []; let since = Infinity;
+      new MutationObserver(() => { const on = !!document.querySelector("#answer"); since = on ? Math.min(since, performance.now()) : Infinity; }).observe(document.body, { childList: true, subtree: true });
+      new PerformanceObserver((l) => { for (const e of l.getEntries()) if (e.startTime > since) long.push(Math.round(e.duration)); }).observe({ entryTypes: ["longtask"] });
+    });
+    await queue(page);
+    const starts = [], waits = [];
+    for (let i = 0; i < 3; i++) {
+      const t = Date.now();
+      await input(page).waitFor({ timeout: 60_000 });
+      waits.push(`${((Date.now() - t) / 1000).toFixed(1)} s`);
+      await page.waitForTimeout(3000);
+      starts.push((await page.locator("[role=timer]").innerText()).split("\n")[0]);
+      if (i < 2) { await say(page, good(await current(page))); await page.getByRole("button", { name: "Next round" }).click({ timeout: 60_000 }); }
+    }
+    const long = await page.evaluate(() => long), worst = Math.max(0, ...long);
+    check("4x slower CPU: no freeze over 400 ms while a round's clock runs (225k games, 100k shows)", worst < 400, `worst ${worst} ms; clock 3 s in: ${starts.join("/")}; loading before each: ${waits.join(", ")}`);
+    await close();
+  }, true);
+
+  // Four at a time; the ones that load the machine or stop the server go alone.
+  const pool = tests.filter((t) => !t.alone);
+  await Promise.all([1, 2, 3, 4].map(async () => { for (let t; (t = pool.shift()); ) await run(t); }));
+  for (const t of tests) if (t.alone) await run(t);
+} finally {
+  await browser.close();
+  server.kill("SIGCONT"); server.kill();
+  rmSync(site, { recursive: true, force: true });
+}
+console.log(failed ? `\n${failed} failed` : "\nAll passed");
+process.exit(failed ? 1 : 0);

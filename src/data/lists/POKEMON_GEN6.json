@@ -1,8 +1,8 @@
 {
  "name": "POKEMON_GEN6",
- "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 72 Generation VI species (Kalos, #650-721); familiarity = Wikidata sitelinks (P1685 Pokémon index items)",
- "retrieved": "2026-12-18",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 13.04 / 6.04 / 4.04. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "source": "PokéAPI database (github.com/PokeAPI/pokeapi data/v2/csv: pokemon_species, pokemon_species_names, pokemon, pokemon_types, types): 72 Generation VI species (Kalos, #650-721); familiarity = Wikidata sitelinks (their order as saved in POKEMON.json, 2026-12-18) (P1685 Pokémon index items)",
+ "retrieved": "2026-12-23",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 1910.04 / 1554.04 / 1347.04. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
@@ -10,8 +10,7 @@
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_forms.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_form_names.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
  ],
  "tiers": {
   "schooler": [
@@ -94,6 +93,7 @@
   ]
  },
  "aliases": {
+  "Ash Greninja": "Greninja",
   "Battle Bond Greninja": "Greninja",
   "Greninja Battle Bond": "Greninja",
   "Ash's Greninja": "Greninja",
@@ -114,12 +114,12 @@
   "Malamar Mega": "Malamar",
   "50% Forme Zygarde": "Zygarde",
   "Zygarde 50% Forme": "Zygarde",
+  "50% Zygarde": "Zygarde",
+  "Zygarde 50%": "Zygarde",
   "10% Zygarde": "Zygarde",
   "Zygarde 10%": "Zygarde",
   "10% Forme Zygarde": "Zygarde",
   "Zygarde 10% Forme": "Zygarde",
-  "50% Zygarde": "Zygarde",
-  "Zygarde 50%": "Zygarde",
   "Complete Zygarde": "Zygarde",
   "Zygarde Complete": "Zygarde",
   "Complete Forme Zygarde": "Zygarde",
@@ -228,6 +228,8 @@
   "Goodra Hisuian": "Goodra",
   "Hisuian Form Goodra": "Goodra",
   "Goodra Hisuian Form": "Goodra",
+  "Hisui Goodra": "Goodra",
+  "Goodra Hisui": "Goodra",
   "Average Gourgeist": "Gourgeist",
   "Gourgeist Average": "Gourgeist",
   "Average Size Gourgeist": "Gourgeist",
@@ -248,6 +250,8 @@
   "Avalugg Hisuian": "Avalugg",
   "Hisuian Form Avalugg": "Avalugg",
   "Avalugg Hisuian Form": "Avalugg",
+  "Hisui Avalugg": "Avalugg",
+  "Avalugg Hisui": "Avalugg",
   "Confined Hoopa": "Hoopa",
   "Hoopa Confined": "Hoopa",
   "Hoopa Unbound": "Hoopa",
@@ -373,6 +377,8 @@
   "Sliggoo Hisuian": "Sliggoo",
   "Hisuian Form Sliggoo": "Sliggoo",
   "Sliggoo Hisuian Form": "Sliggoo",
+  "Hisui Sliggoo": "Sliggoo",
+  "Sliggoo Hisui": "Sliggoo",
   "Average Pumpkaboo": "Pumpkaboo",
   "Pumpkaboo Average": "Pumpkaboo",
   "Average Size Pumpkaboo": "Pumpkaboo",

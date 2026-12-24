@@ -1,7 +1,7 @@
 {
  "name": "HSBG_SPELLCRAFT",
- "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 30 Spellcraft minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
- "retrieved": "2026-12-20",
+ "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): 33 Spellcraft minions that have been Battlegrounds minions; hsdata CardDefs.xml + HearthstoneJSON: the Battlegrounds pool in the last build of each month, 2019-11 to 2026-12; Firestone play counts (all ranks)",
+ "retrieved": "2026-12-23",
  "method": "Months in the pool × today's play rate (Firestone) relative to the tribe's median (a new minion counts as old as the tribe's typical retired one); retired minions: months in the pool; never in the pool (tokens, Timewarped) last. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
@@ -29,6 +29,8 @@
    "Surf n' Surf",
    "Darkcrest Strategist",
    "Rimescale Priestess",
+   "Eelbound Archer",
+   "Shoal Commander",
    "Silent Swimmer",
    "Thaumaturgist",
    "Volcanic Visitor",
@@ -36,6 +38,7 @@
    "Slippery Slider",
    "Shellemental",
    "Greta Gold-Gun",
+   "Vengeful Slitherer",
    "Seaborn Summoner",
    "Azsharan Veteran",
    "Draconic Deathscale",
@@ -52,7 +55,9 @@
   "Silivaz": "Silivaz the Vindictive",
   "Darkcrest": "Darkcrest Strategist",
   "Rimescale": "Rimescale Priestess",
+  "Eelbound": "Eelbound Archer",
   "Greta": "Greta Gold-Gun",
+  "Slitherer": "Vengeful Slitherer",
   "Seaborn": "Seaborn Summoner",
   "Deathscale": "Draconic Deathscale",
   "Summoner": "Timewarped Summoner"

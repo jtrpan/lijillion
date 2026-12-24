@@ -1,0 +1,61 @@
+{
+ "name": "RED_BULL_F1_DRIVERS",
+ "source": "f1db (github.com/f1db/f1db, CC BY 4.0), commit 93ccdefe 2026-12-14: race results, Red Bull",
+ "retrieved": "2026-12-23",
+ "method": "Every driver who started a Grand Prix for Red Bull (2005 on); all of them are in Jolpica's list for the team too. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.jolpi.ca/ergast/f1/constructors/red_bull/drivers/?limit=100&offset=0"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Max Verstappen",
+   "Sebastian Vettel",
+   "David Coulthard",
+   "Sergio Pérez",
+   "Daniel Ricciardo",
+   "Mark Webber",
+   "Pierre Gasly",
+   "Alexander Albon",
+   "Yuki Tsunoda",
+   "Daniil Kvyat",
+   "Vitantonio Liuzzi",
+   "Liam Lawson",
+   "Christian Klien",
+   "Isack Hadjar",
+   "Robert Doornbos"
+  ]
+ },
+ "aliases": {
+  "Verstappen": "Max Verstappen",
+  "Mad Max": "Max Verstappen",
+  "Max V": "Max Verstappen",
+  "Vettel": "Sebastian Vettel",
+  "Seb": "Sebastian Vettel",
+  "Coulthard": "David Coulthard",
+  "DC": "David Coulthard",
+  "Pérez": "Sergio Pérez",
+  "Checo": "Sergio Pérez",
+  "Checo Perez": "Sergio Pérez",
+  "Ricciardo": "Daniel Ricciardo",
+  "The Honey Badger": "Daniel Ricciardo",
+  "Honey Badger": "Daniel Ricciardo",
+  "Danny Ric": "Daniel Ricciardo",
+  "Webber": "Mark Webber",
+  "Gasly": "Pierre Gasly",
+  "Albon": "Alexander Albon",
+  "Tsunoda": "Yuki Tsunoda",
+  "Kvyat": "Daniil Kvyat",
+  "The Torpedo": "Daniil Kvyat",
+  "Dany Kvyat": "Daniil Kvyat",
+  "Liuzzi": "Vitantonio Liuzzi",
+  "Lawson": "Liam Lawson",
+  "Klien": "Christian Klien",
+  "Hadjar": "Isack Hadjar",
+  "Doornbos": "Robert Doornbos",
+  "Yuki": "Yuki Tsunoda",
+  "Daniil": "Daniil Kvyat",
+  "Vitantonio": "Vitantonio Liuzzi",
+  "Isack": "Isack Hadjar"
+ }
+}

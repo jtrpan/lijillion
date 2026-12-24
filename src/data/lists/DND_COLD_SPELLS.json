@@ -86,8 +86,20 @@
    "Tirumael's energy spheres",
    "Wall of Ice",
    "Zajimarn's field of icy razors",
-   "Zajimarn's ice claw prison"
+   "Zajimarn's ice claw prison",
+   "Flurry",
+   "Elminster's Effulgent Spheres",
+   "Remorseless Winter",
+   "Frostscythe",
+   "Astral Flood",
+   "Conjure Minor Elementals",
+   "Songal's Elemental Suffusion",
+   "Frost Nova",
+   "Chains of Ice"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Effulgent Spheres": "Elminster's Effulgent Spheres",
+  "Elemental Suffusion": "Songal's Elemental Suffusion"
+ }
 }

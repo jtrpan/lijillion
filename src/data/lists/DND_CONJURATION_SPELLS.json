@@ -549,8 +549,32 @@
    "Wolf spirits",
    "Wondercraft",
    "Word of Recall",
-   "Wyvern call"
+   "Wyvern call",
+   "Banishing Smite",
+   "Sigil of Chains",
+   "Summon Plant",
+   "Sylune's Viper",
+   "Conjure Tools",
+   "Summon Dinosaur",
+   "Conjure Constructs",
+   "Conjure Vermin",
+   "Battle Familiar",
+   "Homunculus Servant",
+   "Emerald Blossom",
+   "Deryan's Helpful Homunculi",
+   "Chilling Fog",
+   "Hand of Gul'dan",
+   "Tasha's Bubbling Cauldron",
+   "Buzzing Bee",
+   "Summon Dragon",
+   "Etherealness"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Helpful Homunculi": "Deryan's Helpful Homunculi",
+  "Bubbling Cauldron": "Tasha's Bubbling Cauldron"
+ },
+ "exact": [
+  "Rescue"
+ ]
 }

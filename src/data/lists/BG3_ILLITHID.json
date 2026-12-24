@@ -1,0 +1,52 @@
+{
+ "name": "BG3_ILLITHID",
+ "source": "bg3.wiki/w: Category:Illithid Powers (+ redirects to them as aliases)",
+ "retrieved": "2026-12-22",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://bg3.wiki/w/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AIllithid+Powers&cmlimit=500&cmnamespace=0",
+  "https://bg3.wiki/w/api.php?format=json&formatversion=2&action=query&generator=categorymembers&gcmtitle=Category%3AIllithid+Powers&gcmlimit=500&gcmnamespace=0&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
+  "https://bg3.wiki/w/api.php?format=json&formatversion=2&action=query&titles=Ability+Drain%7CAbsorb+Intellect%7CAugmented+Shield+of+Thralls%7CAwakened%7CBlack+Hole%7CConcentrated+Blast%7CCull+the+Weak%7CDisplace%7CDisplacer+Beast+Shape%7CFavourable+Beginnings%7CFierce+Perilous+Stakes%7CFly+%28Illithid+Power%29%7CForce+Tunnel%7CFracture+Psyche%7CFracture+Psyche+%28Full-illithid%29%7CFreecast%7CIllithid+Expertise%7CIllithid+Persuasion%7CIllithid+powers%7CLuck+of+the+Far+Realms%7CMind+Blast%7CMind+Sanctuary%7CNebulous+Black+Hole%7CPerilous+Stakes%7CPermanent+Mind+Sanctuary%7CPotent+Concentrated+Blast%7CPsionic+Backlash%7CPsionic+Dominance%7CPsionic+Overload%7CRepulsor+%28Illithid+Power%29%7CShatter+Psyche%7CShatter+Psyche+%28Full-illithid%29%7CShield+of+Thralls%7CStage+Fright%7CStrengthened+Force+Tunnel%7CSurvival+Instinct%7CSynaptic+Consumption%7CTadpole+Charm%7CTransfuse+Health&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Ability Drain",
+   "Absorb Intellect",
+   "Augmented Shield of Thralls",
+   "Awakened",
+   "Black Hole",
+   "Concentrated Blast",
+   "Cull the Weak",
+   "Displace",
+   "Displacer Beast Shape",
+   "Favourable Beginnings",
+   "Fierce Perilous Stakes",
+   "Fly",
+   "Force Tunnel",
+   "Fracture Psyche",
+   "Freecast",
+   "Illithid Expertise",
+   "Illithid Persuasion",
+   "Luck of the Far Realms",
+   "Mind Blast",
+   "Mind Sanctuary",
+   "Nebulous Black Hole",
+   "Perilous Stakes",
+   "Permanent Mind Sanctuary",
+   "Potent Concentrated Blast",
+   "Psionic Backlash",
+   "Psionic Dominance",
+   "Psionic Overload",
+   "Repulsor",
+   "Shatter Psyche",
+   "Shield of Thralls",
+   "Stage Fright",
+   "Strengthened Force Tunnel",
+   "Survival Instinct",
+   "Synaptic Consumption",
+   "Tadpole Charm",
+   "Transfuse Health"
+  ]
+ },
+ "aliases": {}
+}

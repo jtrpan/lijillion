@@ -1,0 +1,36 @@
+{
+ "name": "MHW_ELDER_DRAGONS",
+ "source": "monsterhunter.fandom.com: large monsters on MHWI: Monsters whose infobox type is Elder Dragon",
+ "retrieved": "2026-12-22",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://monsterhunter.fandom.com/api.php?format=json&formatversion=2&action=parse&prop=wikitext&redirects=1&page=MHWI%3A+Monsters",
+  "https://monsterhunter.fandom.com/api.php?format=json&formatversion=2&action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&titles=Alatreon%7CAnjanath%7CFulgur+Anjanath%7CBanbaro%7CBarioth%7CFrostfang+Barioth%7CBarroth%7CBazelgeuse%7CSeething+Bazelgeuse%7CBehemoth%7CBeotodus%7CBrachydios%7CRaging+Brachydios%7CDeviljho%7CSavage+Deviljho%7CDiablos%7CBlack+Diablos%7CDodogama%7CFatalis%7CGlavenus%7CAcidic+Glavenus%7CGreat+Girros%7CGreat+Jagras%7CJyuratodus%7CKirin%7CKulu-Ya-Ku%7CKulve+Taroth%7CKushala+Daora%7CLavasioth%7CLegiana%7CShrieking+Legiana%7CLeshen%7CAncient+Leshen%7CLunastra%7CNamielle%7CNargacuga%7CNergigante%7CRuiner+Nergigante%7COdogaron%7CEbony+Odogaron%7CPaolumu%7CNightshade+Paolumu%7CPukei-Pukei%7CCoral+Pukei-Pukei%7CRadobaan%7CRajang%7CFurious+Rajang%7CRathalos%7CAzure+Rathalos%7CSilver+Rathalos",
+  "https://monsterhunter.fandom.com/api.php?format=json&formatversion=2&action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&titles=Rathian%7CPink+Rathian%7CGold+Rathian%7CSafi%27jiiva%7CTeostra%7CShara+Ishvalda%7CTigrex%7CBrute+Tigrex%7CTobi-Kadachi%7CViper+Tobi-Kadachi%7CTzitzi-Ya-Ku%7CUragaan%7CVaal+Hazak%7CBlackveil+Vaal+Hazak%7CVelkhana%7CXeno%27jiiva%7CYian+Garuga%7CScarred+Yian+Garuga%7CZinogre%7CStygian+Zinogre%7CZorah+Magdaros",
+  "https://monsterhunter.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Alatreon%7CBehemoth%7CFatalis%7CKirin%7CKulve+Taroth%7CKushala+Daora%7CLunastra%7CNamielle%7CNergigante%7CRuiner+Nergigante%7CSafi%27jiiva%7CTeostra%7CShara+Ishvalda%7CVaal+Hazak%7CBlackveil+Vaal+Hazak%7CVelkhana%7CXeno%27jiiva%7CZorah+Magdaros&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Alatreon",
+   "Behemoth",
+   "Fatalis",
+   "Kirin",
+   "Kulve Taroth",
+   "Kushala Daora",
+   "Lunastra",
+   "Namielle",
+   "Nergigante",
+   "Ruiner Nergigante",
+   "Safi'jiiva",
+   "Teostra",
+   "Shara Ishvalda",
+   "Vaal Hazak",
+   "Blackveil Vaal Hazak",
+   "Velkhana",
+   "Xeno'jiiva",
+   "Zorah Magdaros"
+  ]
+ },
+ "aliases": {}
+}

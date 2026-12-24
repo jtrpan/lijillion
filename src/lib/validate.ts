@@ -21,6 +21,8 @@ export function problems(p: Prompt): string[] {
   else if (p.hint?.toLowerCase().includes(top[0].text.toLowerCase())) out.push(`${at} the hint gives away the Play of the Game "${top[0].text}"`);
   for (const [short, full] of Object.entries(p.listAliases ?? {}))
     if (!valid.some((a) => key(a.text) === key(full))) out.push(`${at} listAliases "${short}" points at "${full}", which isn't an answer`);
+  const texts = p.answers.map((a) => a.text);
+  for (const t of new Set(texts.filter((t, i) => texts.indexOf(t) !== i))) out.push(`${at} "${t}" is listed twice`);
   const owner = new Map<string, string>();
   for (const a of p.answers) {
     if (!(a.tier in TIERS)) out.push(`${at} "${a.text}" has unknown tier "${a.tier}"`);

@@ -1,0 +1,32 @@
+{
+ "name": "DND_SKILLS",
+ "source": "open5e.com: the 18 skills of the 5e core rules (same in 2014 and 2024)",
+ "retrieved": "2026-12-23",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.open5e.com/v2/skills/?limit=1000&document__key__in=core,srd-2014,srd-2024"
+ ],
+ "tiers": {
+  "deep-cut": [
+   "Acrobatics",
+   "Animal Handling",
+   "Arcana",
+   "Athletics",
+   "Deception",
+   "History",
+   "Insight",
+   "Intimidation",
+   "Investigation",
+   "Medicine",
+   "Nature",
+   "Perception",
+   "Performance",
+   "Persuasion",
+   "Religion",
+   "Sleight of Hand",
+   "Stealth",
+   "Survival"
+  ]
+ },
+ "aliases": {}
+}

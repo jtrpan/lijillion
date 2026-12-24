@@ -52,7 +52,9 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - **Krillion's tier sizes** (docs/KRILLION_RESEARCH.md): ~3 plankton, 0-2 too-clever, then schooler ≈ 3.1·n^0.26 and
   rare ≈ 1.7·n^0.56 (5 and 8 when n ≤ 50), the rest deep-cut. build-data cuts every list to this (`krillionShape`).
   Where a list's own order is poor (sitelinks for common nouns, ID order, recent page hits) the prompt sets
-  `headByHand: true`: the list only says what counts (all Bar Down) and every tier above is a hand answer.
+  `headByHand: true`: the list only says what counts and every tier above is a hand answer.
+  On top of that (James, 2026-12-24: no 786-name dump where 721 names pay a Team Wipe), `wipeFrom()` in match.ts: lists over
+  60 names pay Team Wipes only past the better-known half, and unranked ones pay Headshots at most.
   lol-champion's tiers and the friend-group prompts are James's: don't re-tier them.
 
 ## Gotchas
@@ -364,4 +366,10 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   "Matt" (34). Landscape/short screens: `short:` variant (max-height 500px) compacts the round screen.
   Renamed **Lijillion** (James picked it over Bastillion/Squadillion/Aegillion); the setting stays Lijiang Tower, and
   "Lijiang Tower" in prompts.ts sources/hints is the Discord server. Repo, URL path and localStorage keys stay `mattillion`.
-
+- **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
+  dropped ideas and doubts in `docs/lanes/*.md`). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
+  prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle
+  started a second copy of the game mid-match). Prompts are for the whole group: write "Matt", not "you". Held back with
+  `placeholder: true` for James: paolo-nickname, josh-nickname, bingo-2025, quran-surah (combat tier names next to surahs).
+  Later: matches of Jan 8-21 tested again (`docs/lanes/january.md`): ~3% of blind answers were wrongly missed, fixed. All-type Battlegrounds minions count on
+  type prompts. match.ts: aliases of a list's `exact` names count, typed in full only. `hearthstone.mjs` needs /usr/share/dict/words (it stops without it).

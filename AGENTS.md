@@ -1,6 +1,6 @@
 # Instructions for AI coding agents (Codex, Gemini, Claude, Cursor, Copilot...)
 
-Mattillion is a Krillion-style daily trivia game ("name the rarest valid answer") built as a Christmas 2026 gift for
+Lijillion (repo name: mattillion) is a Krillion-style daily trivia game ("name the rarest valid answer") built as a Christmas 2026 gift for
 Matt. Read `CLAUDE.md` for the project (commands, file layout, matching rules, gotchas). Your job right now:
 
 **Rebuild and verify every prompt's accepted answers from real, fetched data. Follow `docs/REBUILD_ANSWERS.md`

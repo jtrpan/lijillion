@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
-import { loadLists } from "../lib/lists-browser.ts";
-import { hasList } from "../lib/lists.ts";
-import { index, key } from "../lib/match.ts";
+import { isReady, loadLists, prepare } from "../lib/lists-browser.ts";
+import { key } from "../lib/match.ts";
 import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { cheer, play, soundOn } from "../lib/sound.ts";
@@ -28,13 +27,10 @@ export interface Run {
 export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, bgm = false }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean; bgm?: boolean }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
-  const lastMiss = useRef<Outcome>(undefined); // shown in the recap if time runs out: the trap note beats "time's up"
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
   const retried = useRef("");
-  // Build the answer index (≈25 ms for the 2,000-name lists on a laptop) while Matt reads, not when he shoots.
-  useEffect(() => void setTimeout(() => index(prompt)), [prompt]);
   const send = (o: Outcome) => {
     if (sent.current) return;
     sent.current = true;
@@ -44,9 +40,9 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
   const [checkingUi, setCheckingUi] = useState(false);
   useEffect(() => {
     if (left > 0 || checking.current) return;
-    // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else the last miss stands.
+    // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else it's a whiff with no answer.
     const o = text.trim() ? judge(prompt, text) : undefined;
-    send(o && o.tier !== "miss" ? o : (lastMiss.current ?? o ?? timeoutOutcome(prompt)));
+    send(o && o.tier !== "miss" ? o : timeoutOutcome(prompt));
   });
   useEffect(() => {
     play("start"); // round start
@@ -92,7 +88,6 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
       return setHint(keepShooting ? `${o.message} Fix it and shoot again.` : o.message);
     }
     if (o.tier === "miss" && keepShooting) {
-      lastMiss.current = o;
       setText("");
       return setHint(`${o.message} Keep shooting!`);
     }
@@ -139,7 +134,7 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
           enterKeyHint="go"
           maxLength={80}
           placeholder="Type your answer…"
-          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-4 text-2xl font-bold short:py-2 short:text-xl ring-1 ring-white/20 placeholder:text-ink/30 focus:bg-white/15"
+          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-4 text-2xl font-bold short:py-2 short:text-xl ring-1 ring-white/20 placeholder:text-ink/60 focus:bg-white/15"
         />
         <button className={BTN_PRIMARY} disabled={!text.trim() || checkingUi}>
           {checkingUi ? "…" : "Shoot"}
@@ -152,10 +147,10 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
           {keepShooting ? hint : `${hint} Fix it and shoot again (one try).`}
         </p>
       ) : (
-        <p className="mt-2 text-xs text-ink/50">{keepShooting ? "Enter to shoot · wrong answers just cost time · first hit counts" : "Enter to submit · small typos are OK · no take-backs"}</p>
+        <p className="mt-2 text-xs text-ink/60">{keepShooting ? "Enter to shoot · wrong answers just cost time · first hit counts" : "Enter to submit · small typos are OK · no take-backs"}</p>
       )}
       {theme && (
-        <a href={theme.link} target="_blank" rel="noreferrer" tabIndex={-1} className="mt-3 flex items-center gap-2 text-xs text-ink/45 hover:text-ink/70">
+        <a href={theme.link} target="_blank" rel="noreferrer" tabIndex={-1} className="mt-3 flex min-h-11 items-center gap-2 text-xs text-ink/65 hover:text-ink/80">
           <span aria-hidden className="eq scale-75">
             <i />
             <i />
@@ -189,20 +184,28 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   const i = revealing ? outcomes.length - 1 : outcomes.length;
   const prompt = run.prompts[i];
   // No waiting for all 7 lists: this round waits only for its own (never judged without it); the rest load behind it.
-  const ready = !prompt?.alsoValid || hasList(prompt.alsoValid);
-  useEffect(() => void loadLists(run.prompts).then(() => run.prompts.forEach((p) => index(p)), () => undefined), [run.prompts]);
+  const ready = isReady(prompt);
+  useEffect(() => void loadLists(run.prompts).catch(() => undefined), [run.prompts]);
   useEffect(() => {
-    if (ready || !prompt) return;
+    if (ready) return;
     setFailed(false);
-    loadLists([prompt]).then(() => loaded((n) => n + 1), () => setFailed(true));
+    prepare(prompt).then(() => loaded((n) => n + 1), () => setFailed(true));
   }, [prompt, ready, attempt]);
+  // Get the next round ready while this one's result is on screen (after its animations).
+  const upNext = revealing ? run.prompts[outcomes.length] : undefined;
+  useEffect(() => {
+    if (!upNext) return;
+    const t = setTimeout(() => prepare(upNext, true).catch(() => undefined), 700);
+    return () => clearTimeout(t);
+  }, [upNext]);
   const points = total(outcomes);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
     // Pessimistic save: refresh mid-prompt and this prompt stays a Miss. A reload is not a pause button.
-    if (!revealing) onProgress([...outcomes, refreshOutcome(prompt)]);
-  }, [i, revealing]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Only once the prompt has been seen: a reload while it's still loading costs nothing.
+    if (!revealing && ready) onProgress([...outcomes, refreshOutcome(prompt)]);
+  }, [i, revealing, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = (o: Outcome) => {
     playSound(o);

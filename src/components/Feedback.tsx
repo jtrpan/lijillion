@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { findSong, playSong, stopSong, type Track } from "../lib/music.ts";
-import { key, TIERS, type Outcome } from "../lib/scoring.ts";
+import { CAPPED, key, TIERS, type Outcome } from "../lib/scoring.ts";
 import { soundOn } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge } from "./ui.tsx";
@@ -20,7 +20,7 @@ export function TopAnswer({ prompt, className = "" }: { prompt: Prompt; classNam
 }
 
 /** On a miss: send James the answer that should have counted. The site is static (GitHub Pages), so it goes out through the phone's share sheet, or the clipboard. */
-function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
+export function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
   const [sent, setSent] = useState("");
   const text = `Lijillion: "${input}" should count for "${prompt.prompt}" (${prompt.id})`;
   const send = async () => {
@@ -38,23 +38,6 @@ function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
       {sent || "That should count! →  tell James"}
     </button>
   );
-}
-
-/** Counts the points up over `ms`, writing the text directly (no React re-render per frame). */
-export function CountUp({ to, ms = 700 }: { to: number; ms?: number }) {
-  const el = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const t0 = performance.now();
-    let raf = 0;
-    const step = (t: number) => {
-      const k = Math.min(1, (t - t0) / ms);
-      if (el.current) el.current.textContent = String(Math.round(to * (1 - (1 - k) ** 3)));
-      if (k < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [to, ms]);
-  return <span ref={el}>0</span>;
 }
 
 /** The song for a music prompt (the one Matt named, when Apple has it), with the link back Apple asks for. */
@@ -117,7 +100,7 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
         <TierBadge tier={outcome.tier} big />
       </div>
       <p className={`animate-rise-in font-arena text-4xl tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
-        +<CountUp to={outcome.points} /> pts
+        +{outcome.points} pts
       </p>
       <p className="text-xl leading-snug">{outcome.message}</p>
       {outcome.input && (
@@ -126,7 +109,7 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
           {corrected && (
             <>
               {" "}
-              (counted as <b className="text-ink">{outcome.matched}</b>)
+              (counted as <b className="text-ink">{outcome.matched}</b>{outcome.capped && `. ${CAPPED}`})
             </>
           )}
         </p>

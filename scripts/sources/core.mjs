@@ -111,7 +111,11 @@ export default {
     const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
     const d = await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/item.json`);
     const names = Object.values(d.data).filter((i) => i.maps?.["11"] && i.gold?.purchasable && /'s\b/.test(i.name)).map((i) => i.name);
-    return [`Riot Data Dragon v${v}, Summoner's Rift items with 's`, flat("deep-cut", names)];
+    // Removed items, Ornn upgrades, Arena and Twisted Treeline items count too: every item the League wiki has ever listed.
+    const LW = "https://wiki.leagueoflegends.com/en-us";
+    for (const page of ["Module:ItemData/data", "Module:ItemData/data/removed"])
+      for (const [, n] of (await wikitext(page, LW)).matchAll(/^(?: {4}|\t)\["([^"\n]+)"\]\s*=\s*\{/gm)) if (/'s\b/i.test(n)) names.push(n.replace(/ \((?:Quick Charge|\d+)\)$/, ""));
+    return [`Riot Data Dragon v${v} (Summoner's Rift) + League wiki item data, current and removed: items with 's`, flat("deep-cut", [...new Set(names)])];
   },
   async DEADLOCK_HEROES() {
     const DL = "https://deadlock.wiki";

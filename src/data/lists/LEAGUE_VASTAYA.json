@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_VASTAYA",
  "source": "League of Legends Wiki: the species on every champion's lore page (who are vastaya, or part vastaya)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json",
@@ -45,6 +45,7 @@
  },
  "aliases": {
   "Nid": "Nidalee",
-  "Monkey King": "Wukong"
+  "Monkey King": "Wukong",
+  "Settrigh": "Sett"
  }
 }

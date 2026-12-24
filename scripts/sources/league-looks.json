@@ -60,24 +60,34 @@
   "Wukong",
   "Yuumi",
   "Ziggs",
-  "Evelynn"
+  "Evelynn",
+  "Quinn"
  ],
  "horns": [
   "Aatrox",
   "Alistar",
   "Aurelion Sol",
+  "Bard",
   "Bel'Veth",
   "Cho'Gath",
+  "Elise",
+  "Evelynn",
+  "Galio",
   "Gnar",
   "Hecarim",
+  "Irelia",
+  "Ivern",
   "Jarvan IV",
-  "Kassadin",
   "Karthus",
+  "Kassadin",
   "Kayn",
+  "Kindred",
   "Lillia",
+  "Lissandra",
   "Mordekaiser",
   "Naafiri",
   "Nocturne",
+  "Nunu & Willump",
   "Olaf",
   "Ornn",
   "Rammus",
@@ -96,10 +106,7 @@
   "Yone",
   "Yunara",
   "Zaahen",
-  "Zyra",
-  "Elise",
-  "Galio",
-  "Kindred"
+  "Zyra"
  ],
  "hidden": [
   "Akali",
@@ -142,7 +149,13 @@
   "Corki",
   "Vex",
   "Heimerdinger",
-  "Kalista"
+  "Kalista",
+  "Olaf",
+  "Tryndamere",
+  "Jarvan IV",
+  "Sejuani",
+  "Rammus",
+  "Ziggs"
  ],
  "beard": [
   "Braum",
@@ -172,7 +185,9 @@
   "Yasuo",
   "Xin Zhao",
   "Darius",
-  "Viktor"
+  "Viktor",
+  "Akshan",
+  "Rengar"
  ],
  "gun": [
   "Caitlyn",
@@ -231,7 +246,9 @@
   "Akshan",
   "Gwen",
   "Locke",
-  "Qiyana"
+  "Qiyana",
+  "Shaco",
+  "Rengar"
  ],
  "staff": [
   "Nidalee",
@@ -262,7 +279,8 @@
   "Mel",
   "Kayn",
   "Fiddlesticks",
-  "Yorick"
+  "Yorick",
+  "Nasus"
  ],
  "axe": [
   "Darius",
@@ -285,7 +303,8 @@
   "Taric",
   "Kled",
   "Ambessa",
-  "K'Sante"
+  "K'Sante",
+  "Hecarim"
  ],
  "whitehair": [
   "Ashe",
@@ -318,7 +337,10 @@
   "Kled",
   "Sejuani",
   "Kayle",
-  "Senna"
+  "Senna",
+  "Rell",
+  "Zilean",
+  "Gangplank"
  ],
  "redhair": [
   "Katarina",
@@ -346,7 +368,11 @@
   "Poppy",
   "Briar",
   "Renata Glasc",
-  "Zaahen"
+  "Zaahen",
+  "Heimerdinger",
+  "Neeko",
+  "Ornn",
+  "Lillia"
  ],
  "bluehair": [
   "Jinx",
@@ -373,7 +399,10 @@
   "Kayn",
   "Rumble",
   "Ryze",
-  "Udyr"
+  "Udyr",
+  "Evelynn",
+  "Akali",
+  "Zoe"
  ],
  "animal": [
   "Ahri",
@@ -424,7 +453,10 @@
   "Udyr",
   "Cho'Gath",
   "Vel'Koz",
-  "Sett"
+  "Sett",
+  "Bel'Veth",
+  "Vex",
+  "Soraka"
  ],
  "summon": [
   "Azir",
@@ -442,15 +474,24 @@
   "Bard",
   "Ornn",
   "Mordekaiser",
-  "Kled"
+  "Kled",
+  "Hecarim",
+  "Rell"
  ],
  "pull": [
   "Skarner",
   "Ambessa",
-  "Illaoi"
+  "Illaoi",
+  "Aurelion Sol",
+  "Gnar",
+  "Tahm Kench"
  ],
  "stun": [
-  "Nami"
+  "Nami",
+  "Briar",
+  "Taliyah",
+  "Tristana",
+  "Vi"
  ],
  "knockup": [
   "Orianna",
@@ -459,7 +500,8 @@
   "Urgot",
   "Tahm Kench",
   "Neeko",
-  "Skarner"
+  "Skarner",
+  "Darius"
  ],
  "nothuman": [
   "Elise",
@@ -471,6 +513,8 @@
   "Swain",
   "Brand",
   "Vladimir",
-  "Yone"
+  "Yone",
+  "Lissandra",
+  "Camille"
  ]
 }

@@ -404,8 +404,23 @@
    "Wondercraft",
    "Wondrous recall",
    "Worship",
-   "Zone of Truth"
+   "Zone of Truth",
+   "Glibness",
+   "Psychic Horror",
+   "Insidious Rhythm",
+   "Power Word Fortify",
+   "Dirge",
+   "Zone of Amicability",
+   "Inflict Doubt",
+   "Power Word Heal",
+   "Befuddlement",
+   "Leomund's Lamentable Belaborment",
+   "Yolande's Regal Presence",
+   "Staggering Smite"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Lamentable Belaborment": "Leomund's Lamentable Belaborment",
+  "Regal Presence": "Yolande's Regal Presence"
+ }
 }

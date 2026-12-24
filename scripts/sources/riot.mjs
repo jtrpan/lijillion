@@ -16,7 +16,9 @@ const NICKS = { Panth: "Pantheon", Mumu: "Amumu", Shyv: "Shyvana", Sej: "Sejuani
   Kass: "Kassadin", ASol: "Aurelion Sol", WW: "Warwick", Cait: "Caitlyn", Kog: "Kog'Maw", Aph: "Aphelios", Trist: "Tristana",
   Liss: "Lissandra", Mundo: "Dr. Mundo", Yi: "Master Yi", Xin: "Xin Zhao", Lee: "Lee Sin", Tahm: "Tahm Kench", TK: "Tahm Kench",
   Vlad: "Vladimir", Ori: "Orianna", Leo: "Leona", Raka: "Soraka", Nid: "Nidalee", Hec: "Hecarim", Eve: "Evelynn",
-  "Monkey King": "Wukong", "Jarvan Lightshield": "Jarvan IV", Nunu: "Nunu & Willump", Renata: "Renata Glasc", Kha: "Kha'Zix", Mao: "Maokai" };
+  "Monkey King": "Wukong", "Jarvan Lightshield": "Jarvan IV", Nunu: "Nunu & Willump", Renata: "Renata Glasc", Kha: "Kha'Zix", Mao: "Maokai",
+  LB: "LeBlanc", Morde: "Mordekaiser", Renek: "Renekton", Cho: "Cho'Gath", Sera: "Seraphine", Malz: "Malzahar", Heca: "Hecarim",
+  Tris: "Tristana", Irel: "Irelia", Cam: "Camille", Grag: "Gragas", Rhaast: "Kayn" };
 // Full names from the League wiki's champion data (["fullname"]): Luxanna Crownguard, Jarvan Lightshield IV, Mel Medarda, Powder.
 for (const block of (await wikitext("Module:ChampionData/data", "https://wiki.leagueoflegends.com/en-us")).split(/\n  \["/).slice(1)) {
   const name = block.slice(0, block.indexOf('"')), full = block.match(/\["fullname"\]\s*=\s*"([^"]+)"/)?.[1];

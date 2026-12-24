@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 
 const CACHE = new URL("../node_modules/.cache/mattillion-data/", import.meta.url);
-const HEADERS = { "User-Agent": "MattillionGiftGame/1.0 (personal project)" };
+const HEADERS = { "User-Agent": "trivia-list-builder/1.0 (personal static quiz game)" };
 const WP = "https://en.wikipedia.org/w";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

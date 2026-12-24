@@ -8,15 +8,16 @@ import { BTN_GHOST, BTN_PRIMARY, CARD, TierBadge } from "./ui.tsx";
 
 const LEGEND = Object.keys(TIERS) as Tier[];
 
-const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK];
-const SIZE = Object.fromEntries(ALL_PACKS.map((n) => [n, PLAYABLE.filter((p) => packOf(p) === n).length]));
+const SIZE: Record<string, number> = {};
+for (const p of PLAYABLE) SIZE[packOf(p)] = (SIZE[packOf(p)] ?? 0) + 1;
+const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK].filter((n) => SIZE[n]); // no switch for a pack with nothing in it yet
 
 /** Toggle chips: which categories Practice and Free-for-All deal from. Saved on this device. */
 function Packs({ off, save }: { off: string[]; save: (next: string[]) => void }) {
   const n = packPool(off).length;
   return (
     <details className={`${CARD} text-left`} open={off.length > 0}>
-      <summary className="cursor-pointer text-lg font-black">
+      <summary className="-my-2 cursor-pointer py-2 text-lg font-black">
         🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Free-for-All · {!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
       </summary>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -27,17 +28,17 @@ function Packs({ off, save }: { off: string[]; save: (next: string[]) => void })
               key={name}
               aria-pressed={on}
               onClick={() => save(on ? [...off, name] : off.filter((x) => x !== name))}
-              className={`rounded-full px-3 py-1.5 text-sm font-bold ring-1 transition active:scale-95 ${on ? "bg-gold/20 text-ink ring-gold/60 shadow-[0_0_12px_rgba(242,193,78,.35)]" : "bg-white/5 text-ink/40 ring-white/10 line-through"}`}
+              className={`min-h-11 rounded-full px-3 py-1.5 text-sm font-bold ring-1 transition active:scale-95 ${on ? "bg-gold/20 text-ink ring-gold/60 shadow-[0_0_12px_rgba(242,193,78,.35)]" : "bg-white/5 text-ink/70 ring-white/10 line-through"}`}
             >
-              {name} <span className="font-normal opacity-60">{SIZE[name]}</span>
+              {name} <span className="font-normal opacity-80">{SIZE[name]}</span>
             </button>
           );
         })}
       </div>
-      <div className="mt-3 flex gap-2 text-sm">
-        <button className="underline opacity-75" onClick={() => save([])}>All on</button>
-        <button className="underline opacity-75" onClick={() => save(ALL_PACKS)}>All off</button>
-        <span className="text-ink/50">(tap one after "All off" to play only that)</span>
+      <div className="mt-1 flex items-center gap-1 text-sm">
+        <button className="min-h-11 min-w-11 shrink-0 underline opacity-75" onClick={() => save([])}>All on</button>
+        <button className="min-h-11 min-w-11 shrink-0 underline opacity-75" onClick={() => save(ALL_PACKS)}>All off</button>
+        <span className="text-ink/60">(tap one after "All off" to play only that)</span>
       </div>
     </details>
   );
@@ -178,7 +179,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
       <Packs off={off} save={save} />
 
       <details className={`${CARD} text-left`}>
-        <summary className="cursor-pointer text-lg font-black">How to play</summary>
+        <summary className="-my-2 cursor-pointer py-2 text-lg font-black">How to play</summary>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/85">
           <li>One match a day: 7 rounds (prompts), 25 seconds each.</li>
           <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>

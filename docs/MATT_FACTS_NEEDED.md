@@ -4,12 +4,9 @@ The rule for this game is that nothing about Matt or the group gets made up. Eve
 unconfirmed, so it's either hidden from games (placeholders) or left out. Details and leads are in the untracked
 `FRIEND_FINDS.md` (kept out of git on purpose).
 
-## 1. Three placeholder prompts (hidden from every game until real)
-| id | prompt | what's needed |
-|---|---|---|
-| `placeholder-dish` | Name a dish Matt has tried to cook | 6+ real dishes, or kill it. The group chat has almost no Matt cooking, so the premise may be wrong. |
-| `placeholder-disaster` | Name a Matt kitchen disaster | Same: real stories, or kill it. |
-| `placeholder-gift` | Name a gift Matt has given someone in the group | Real gifts. Nothing in the chats or the vault. |
+## 1. The three old Matt prompts are gone
+Dishes, kitchen disasters and gifts are dropped for good (James, Dec 2026): he barbecues, there were no disasters, and nobody remembers the
+gifts. A barbecue prompt needs 6 real foods; only hamburgers and chicken wings are confirmed so far.
 
 Every prompt needs at least 6 answers in at least 4 tiers, plus one Michigan answer with a true fun fact. Edit with
 `npm run edit`, or send the answers and Claude will write them in.

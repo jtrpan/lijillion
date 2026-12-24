@@ -1,7 +1,7 @@
 {
  "name": "LEAGUE_ANIMAL",
  "source": "Riot Data Dragon default splash art and champion kits: champions who look like an animal (scripts/sources/league-looks.json)",
- "retrieved": "2026-12-17",
+ "retrieved": "2026-12-23",
  "method": "Ranked by pro picks since 2019 (Leaguepedia). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://universe-meeps.leagueoflegends.com/v1/en_us/champion-browse/index.json"
@@ -13,19 +13,17 @@
    "Renekton",
    "Azir",
    "Sejuani",
-   "Alistar"
-  ],
-  "rare": [
+   "Alistar",
    "Wukong",
    "Gnar",
    "Xayah",
-   "Ornn",
+   "Ornn"
+  ],
+  "rare": [
    "Ahri",
    "Rumble",
    "Volibear",
-   "Sett"
-  ],
-  "deep-cut": [
+   "Sett",
    "Tahm Kench",
    "Neeko",
    "Lillia",
@@ -37,7 +35,9 @@
    "Cassiopeia",
    "Udyr",
    "Nidalee",
-   "Ziggs",
+   "Ziggs"
+  ],
+  "deep-cut": [
    "Aurora",
    "Rek'Sai",
    "Kindred",
@@ -46,13 +46,16 @@
    "Smolder",
    "Kha'Zix",
    "Cho'Gath",
+   "Vex",
    "Kog'Maw",
    "Anivia",
+   "Soraka",
    "Twitch",
    "Heimerdinger",
    "Kled",
    "Aurelion Sol",
    "Shyvana",
+   "Bel'Veth",
    "Vel'Koz",
    "Nasus",
    "Nunu & Willump",
@@ -77,11 +80,26 @@
   "Kog": "Kog'Maw",
   "Tahm": "Tahm Kench",
   "TK": "Tahm Kench",
+  "Raka": "Soraka",
   "Nid": "Nidalee",
   "Hec": "Hecarim",
   "Monkey King": "Wukong",
   "Nunu": "Nunu & Willump",
   "Kha": "Kha'Zix",
+  "Renek": "Renekton",
+  "Cho": "Cho'Gath",
+  "Heca": "Hecarim",
+  "Omah Azir": "Azir",
+  "Cassiopeia Du Couteau": "Cassiopeia",
+  "Elise Kythera Zaavan": "Elise",
+  "Cecil B. Heimerdinger": "Heimerdinger",
+  "Lamb and Wolf": "Kindred",
+  "Kled and Skaarl": "Kled",
+  "Quinn and Valor": "Quinn",
+  "Settrigh": "Sett",
+  "Ignacarious Gigantareno Rex Le Spes Offerentis": "Smolder",
+  "Vander": "Warwick",
+  "Zigmund": "Ziggs",
   "Willump": "Nunu & Willump"
  }
 }

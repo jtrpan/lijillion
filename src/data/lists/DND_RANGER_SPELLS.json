@@ -81,8 +81,22 @@
    "Tree Stride",
    "Water Breathing",
    "Water Walk",
-   "Wind Wall"
+   "Wind Wall",
+   "Summon Plant",
+   "Conjure Tools",
+   "Dueling Ground",
+   "Explosive Trap",
+   "Tortoise Shell",
+   "Freezing Trap",
+   "Conjure Vermin",
+   "Chilling Fog",
+   "Serpent Sting",
+   "Sticks to Snakes",
+   "Alustriel's Mooncloak",
+   "Buzzing Bee"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Mooncloak": "Alustriel's Mooncloak"
+ }
 }

@@ -1,7 +1,7 @@
 // Answer matching: normalization, the per-prompt index, and typo/partial matching with anti-exploit guardrails.
 // Every rule and threshold is explained in docs/MATCHING_DESIGN.md; game.test.ts holds the James test and golden set.
 import type { Answer, Prompt, Tier, Tiered } from "../data/prompts.ts";
-import { getList, isCommon } from "./lists.ts";
+import { getList, hasCommon, isCommon } from "./lists.ts";
 
 export const POINTS: Record<Tier, number> = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
 const TIER_ORDER: Tier[] = ["plankton", "too-clever", "schooler", "rare", "deep-cut", "one-in-a-krillion", "miss"];
@@ -17,31 +17,38 @@ const ROMAN = Object.fromEntries("ii iii iv v vi vii viii ix x xi xii xiii xiv x
 /** One spelling for words people write both ways: "Dr. Strange" = "Doctor Strange", "St. Louis" = "Saint Louis". */
 const SAME: Record<string, string> = { doctor: "dr", mister: "mr", saint: "st" };
 
+/** Every word numbers() changes: most names have none, and skipping them matters on a 225k-name list. */
+const SPECIAL = new Set([...UNITS, ...Object.keys(TENS), ...Object.keys(ORDINALS), ...Object.keys(ROMAN), ...Object.keys(SAME), "v"]);
+
 function numbers(w: string[]): string[] {
+  if (!w.some((t) => SPECIAL.has(t))) return w;
   const out: string[] = [];
   for (let i = 0; i < w.length; i++) {
     const t = w[i];
     const unit = UNITS.indexOf(t);
-    if (t in TENS) {
+    if (Object.hasOwn(TENS, t)) { // not `in`: every object has a "constructor"
       const next = UNITS.indexOf(w[i + 1] ?? "");
       out.push(String(TENS[t] + (next > 0 && next < 10 ? (i++, next) : 0)));
     } else if (unit >= 0) out.push(String(unit));
-    else if (t in ORDINALS) out.push(ORDINALS[t]);
-    else if (i > 0 && t in ROMAN) out.push(ROMAN[t]);
+    else if (Object.hasOwn(ORDINALS, t)) out.push(ORDINALS[t]);
+    else if (i > 0 && Object.hasOwn(ROMAN, t)) out.push(ROMAN[t]);
     else if (i > 0 && t === "v" && i === w.length - 1) out.push("5");
-    else if (t in SAME) out.push(SAME[t]); // "GTA V", "Civilization V" (X stays: "Malcolm X")
+    else if (Object.hasOwn(SAME, t)) out.push(SAME[t]); // "GTA V", "Civilization V" (X stays: "Malcolm X")
     else out.push(t);
   }
   return out;
 }
 
+const PLAIN = /^[a-z0-9]+(?: [a-z0-9]+)*$/;
 /** Normalised words: case, accents, punctuation, a leading "the/a/an", number words and II–XX don't matter. */
 export function norm(s: string): string {
-  const t = s
+  const plain = /^[\x00-\x7f]*$/.test(s) ? s.toLowerCase() : s
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
-    .replace(/[æœøłßđðþıħ]/g, (c) => LETTERS[c])
+    .replace(/[æœøłßđðþıħ]/g, (c) => LETTERS[c]);
+  // Most names are plain words already: skipping the clean-up halves the index build on the 225k-game list.
+  const t = PLAIN.test(plain) ? plain : plain
     .replace(/&/g, " and ")
     .replace(/\+/g, " plus ")
     .replace(/#/g, " sharp ")
@@ -64,7 +71,15 @@ export const key = (s: string) => norm(s).replace(/ /g, "");
 const stem = (w: string) =>
   w.length < 4 ? w : /ies$/.test(w) ? w.slice(0, -3) + "y" : /(ss|sh|ch|x|z|o)es$/.test(w) ? w.slice(0, -2) : /[^su]s$/.test(w) ? w.slice(0, -1) : w;
 const stemKey = (s: string) => norm(s).split(" ").map(stem).join("");
+/** stemKey() of words that are normalised already; only a leading article or a number word would change on a second pass. */
+const stemWords = (w: string[]) => (/^(the|a|an)$/.test(w[0]) || w.some((t) => SPECIAL.has(t)) ? stemKey(w.join(" ")) : w.map(stem).join(""));
 const NOT_PLURAL = new Set(["frances"]);
+/** Hand-written answers are often phrases: "attacked a vending machine" is "Attacked the vending machine". Needs two real words. */
+const FILLER = /^(the|a|an|his|her|their|my|he|she|they|got|gets|was|is|to)$/;
+const bareKey = (s: string) => {
+  const w = norm(s).split(" ").filter((t) => !FILLER.test(t));
+  return w.length > 1 ? w.map((t) => (t === "into" ? "in" : stem(t))).join("") : "";
+};
 
 /** Damerau-Levenshtein distance (optimal string alignment): a swap of two neighbouring letters is one typo. Stops early past `max`. */
 export function distance(a: string, b: string, max = 3): number {
@@ -104,45 +119,69 @@ interface Entry {
 }
 interface Index {
   exact: Map<string, Entry>;
-  stems: Map<string, Entry | null>;
+  stems: Map<string, Entry | null>; bare: Map<string, Entry | null>;
   byFirst: Map<string, Entry[]>;
   /** Entries that typo, part-of-name and nickname matching look at (everything but the exact-only ones). */
   loose: Entry[];
+  /** Loose entries by each word in them: part-of-a-name checks only look at names that hold the word. */
+  byWord: Map<string, Entry[]>;
   answers: Answer[];
 }
 
-const built = new Map<Prompt, { list?: Tiered; ix: Index }>();
+/** Lists their source sorts by fame without cutting a head (scripts/sources/f1.mjs). */
+const BEST_KNOWN_FIRST = new Set(["FERRARI_F1_DRIVERS", "F1_WINNERS_NO_TITLE", "F1_PODIUM_NO_WIN", "F1_GONE_TEAMS", "F1_ENGINES", "F1_FAMILIES"]);
+/** Mostly A-Z: the source has no idea which of these are famous. */
+const alphabetical = (l: string[]) => l.length > 5 && l.slice(1).filter((x, i) => l[i].toLowerCase() <= x.toLowerCase()).length / (l.length - 1) > 0.8;
+/**
+ * From which place in its generated list an answer is a Team Wipe; the ones before it are Headshots at most.
+ * Ranked list: past the better-known half (past about 500 names in a list of 1,000, 2,000 in the biggest).
+ * Unranked list (a wiki's A-Z category): nothing says those names are rare, so none of them is.
+ * Up to 60 names every tier was looked at by hand, and lol-champion's tiers are James's: those stay as they are.
+ */
+function wipeFrom(p: Prompt, list: Tiered): number {
+  const tail = list["deep-cut"] ?? [], n = TIER_ORDER.reduce((s, t) => s + (list[t]?.length ?? 0), 0);
+  if (n <= 60 || p.id === "lol-champion") return 0;
+  if ((list.schooler?.length || list.rare?.length || BEST_KNOWN_FIRST.has(p.alsoValid!)) && !alphabetical(tail.slice(0, 40))) return Math.min(n / 2, 8 * n ** 0.6, 2000);
+  return n > 2 * p.answers.filter((a) => a.points && a.tier !== "deep-cut").length ? Infinity : 0;
+}
+
+const built = new Map<Prompt, { list?: Tiered; common: boolean; ix: Index }>();
 
 export function index(p: Prompt): Index {
   const list = getList(p.alsoValid);
   const hit = built.get(p);
-  if (hit && hit.list === list) return hit.ix;
+  if (hit && hit.list === list && hit.common === hasCommon()) return hit.ix; // built before its list or the common words came in: build again
   const exact = new Map<string, Entry>();
   // ponytail: past 10k names (225k games, 17k swimmers) an obscure name only matches exactly; typo-fixing would always find *some* game
   // ("Sonos" → "Sono") and scanning them all is too slow. The famous head keeps typo and partial matching.
   const huge = !!list && TIER_ORDER.reduce((n, t) => n + ((list[t] as string[] | undefined)?.length ?? 0), 0) > 10_000;
-  const add = (s: string, a: Answer, how: How) => {
-    const k = key(s);
-    if (k && !exact.has(k)) exact.set(k, { a, k, w: norm(s).split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
+  const add = (s: string, a: Answer, how: How, n = norm(s), k = n.replace(/ /g, "")) => {
+    if (k && !exact.has(k)) exact.set(k, { a, k, w: n.split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
   };
   for (const a of p.answers) [a.text, ...(a.aliases ?? [])].forEach((s, i) => add(s, a, i ? "alias" : "exact"));
   const byName = new Map<string, Answer>();
+  /** Not in its list's famous head, whatever it pays: a bare title or a short form of it needs more care. */
+  const obscure = new Set<Answer>();
   for (const e of exact.values()) byName.set(e.k, e.a);
   if (list) {
+    const wipe = wipeFrom(p, list);
+    let place = 0;
     for (const t of TIER_ORDER)
       for (const text of (list[t] ?? []) as string[]) {
-        const k = key(text);
+        const n = norm(text), k = n.replace(/ /g, "");
+        place++;
         if (k && !byName.has(k)) {
-          const tier = p.headByHand ? "deep-cut" : t;
+          const tier: Tier = !p.headByHand && t !== "deep-cut" ? t : place > wipe ? "deep-cut" : "rare";
           const a = { text, tier, points: POINTS[tier] };
+          if (p.headByHand || t === "deep-cut") obscure.add(a);
           byName.set(k, a);
-          add(text, a, "list");
+          add(text, a, "list", n, k);
         }
       }
     for (const text of list.exact ?? []) {
-      const k = key(text);
-      const tier = isCommon(k) ? "schooler" : "deep-cut"; // a show called "Bob" is real, but no brag
-      if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: norm(text).split(" "), how: "list", x: true, only: true });
+      const n = norm(text), k = n.replace(/ /g, "");
+      const tier = isCommon(k) ? "schooler" : wipe === Infinity && !p.live ? "rare" : "deep-cut"; // a show called "Bob" is real, but no brag
+      if (k && !exact.has(k)) exact.set(k, { a: { text, tier, points: POINTS[tier] }, k, w: n.split(" "), how: "list", x: true, only: true });
     }
   }
   // Short forms → full names. Hand-written ones first, so they beat generated ones.
@@ -150,7 +189,7 @@ export function index(p: Prompt): Index {
   for (const [short, full] of Object.entries(list?.aliases ?? {})) {
     const a = byName.get(key(full));
     // A generated surname that's also a common word ("Paul", "House") only points at a famous entry (Final Blow or better).
-    const generic = isCommon(key(short)) || /^\d+$/.test(key(short)); // "Six" is "6" by now
+    const generic = isCommon(key(short)) || /^\d+(st|nd|rd|th)?$/.test(key(short)); // "Six" is "6" and "first" is "1st" by now
     if (a && (list?.shortForms === "nicknames" || !generic || a.points <= POINTS.schooler)) add(short, a, "listAlias");
     // A cast's common first name ("Val" = Val Johnson) counts, but as a Final Blow: typing "Gary" everywhere mustn't pay.
     // Same for a player list's everyday-word surnames and nicknames ("Price", "Smith", "Bread"): real, but a Final Blow at most.
@@ -158,15 +197,22 @@ export function index(p: Prompt): Index {
   }
   // Subtitled names: "Captain Toad: Treasure Tracker" is also "Captain Toad" and "Treasure Tracker". Existing names keep
   // their key, and the most popular of several "WarioWare: …" games gets the bare title (entries are in tier order).
+  // Counted once up front: rescanning every entry per title took over a minute on the 225k-game list (a frozen phone).
+  const prefixes = new Map<string, number>();
+  for (const { a: { text } } of exact.values())
+    for (let i = text.indexOf(":"); i > 0; i = text.indexOf(":", i + 1)) prefixes.set(text.slice(0, i), (prefixes.get(text.slice(0, i)) ?? 0) + 1);
   const series_: Record<string, number> = {};
   for (const e of [...exact.values()]) {
     const m = e.a.text.match(/^(.+?)\s*(?::|\s[–—-]\s)\s*(.+)$/);
     if (!m || e.how === "alias" || e.how === "listAlias") continue;
     const [main, sub] = [m[1], m[2]].map((s) => norm(s).split(" "));
     // The bare title only for a famous entry or a series ("Breaking Bad: Original Minisodes" isn't "Breaking Bad").
-    const series = (series_[key(m[1])] ??= [...exact.values()].filter((o) => o.a.text.startsWith(m[1] + ":")).length) > 1;
-    if ((e.a.points <= POINTS.rare || series) && (main.length > 1 || !isCommon(key(m[1])) || e.a.points <= POINTS.rare) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1]))) add(m[1], e.a, "listAlias");
-    if (sub.length > 1 && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
+    const series = (series_[key(m[1])] ??= prefixes.get(m[1]) ?? 0) > 1;
+    const known = e.a.points <= POINTS.rare && !obscure.has(e.a);
+    if ((known || series) && (main.length > 1 || !isCommon(key(m[1])) || known) && key(m[1]).length >= 4 && !/^\d+$/.test(key(m[1])))
+      // One everyday word ("Order", "Cities") is a real bare title, but pays a Final Blow at most, like a cast's common first names.
+      add(m[1], isCommon(key(m[1])) && e.a.points > POINTS.schooler ? { ...e.a, tier: "schooler", points: POINTS.schooler } : e.a, "listAlias");
+    if (sub.length > 1 && !isCommon(key(m[2])) && !/\b(edition|version|game|card game|board game|remaster(ed)?|collection|trilogy|deluxe|complete|anthology|mobile|season|part)\b/i.test(m[2]))
       add(m[2], e.a, "listAlias");
   }
 
@@ -178,22 +224,41 @@ export function index(p: Prompt): Index {
     if (d && key(rest).length >= 3 && !/^(\d+|of|the|and|who|what|in|on|at|to|for)( |$)/.test(rest) && !isCommon(key(rest))) add(rest, e.a, "listAlias"); // "Robot" isn't Mr. Robot
   }
 
+  // Other names of the exact-only entries ("Steven Rogers" for an obscure Rogers): typed in full only, and last, so they never take another answer's key.
+  if (list?.exact?.length)
+    for (const [short, full] of Object.entries(list.aliases ?? {})) {
+      const e = byName.has(key(full)) ? undefined : exact.get(key(full)), n = norm(short), k = n.replace(/ /g, "");
+      if (e?.only && k.length >= 3 && !exact.has(k) && !isCommon(k) && !/^\d+(st|nd|rd|th)?$/.test(k)) exact.set(k, { ...e, k, w: n.split(" "), how: "listAlias" });
+    }
+
   const loose = [...exact.values()].filter((e) => !e.x);
-  const byFirst = new Map<string, Entry[]>();
+  const byFirst = new Map<string, Entry[]>(), byWord = new Map<string, Entry[]>();
   for (const e of loose) {
+    for (const w of new Set(e.w)) {
+      const l = byWord.get(w);
+      if (l) l.push(e);
+      else byWord.set(w, [e]);
+    }
     const b = byFirst.get(e.k[0]);
     if (b) b.push(e);
     else byFirst.set(e.k[0], [e]);
   }
   const stems = new Map<string, Entry | null>();
   for (const e of exact.values()) {
-    const s = stemKey(e.w.join(" "));
+    const s = stemWords(e.w);
     const other = stems.get(s);
     stems.set(s, other === undefined || other?.a === e.a ? e : null); // two different answers → ambiguous, never used
   }
+  const bare = new Map<string, Entry | null>();
+  if (!list)
+    for (const a of p.answers)
+      for (const t of [a.text, ...(a.aliases ?? [])]) {
+        const b = bareKey(t), other = bare.get(b);
+        if (b) bare.set(b, other === undefined || other?.a === a ? { a, k: key(t), w: norm(t).split(" "), how: "alias" } : null);
+      }
   const answers = [...new Set([...exact.values()].map((e) => e.a))];
-  const ix = { exact, stems, byFirst, loose, answers };
-  built.set(p, { list, ix });
+  const ix = { exact, stems, bare, byFirst, loose, byWord, answers };
+  built.set(p, { list, common: hasCommon(), ix });
   return ix;
 }
 
@@ -247,7 +312,7 @@ function partial(ix: Index, ik: string, iw: string[]): Match {
   if (ik.length < 4 || (iw.length === 1 && (ik.length < 5 || isCommon(ik)))) return { kind: "none" };
   const found = new Map<Answer, Entry>();
   const all = new Set<Answer>(); // every answer containing the phrase, even ones it's too short to pick
-  for (const e of ix.loose) {
+  for (const e of ix.byWord.get(iw[0]) ?? []) {
     if (e.w.length <= iw.length) continue;
     const at = e.w.findIndex((_, i) => iw.every((x, j) => e.w[i + j] === x));
     if (at < 0) continue;
@@ -277,7 +342,7 @@ const sameFirst = (a: string, b: string) => {
 function nick(ix: Index, iw: string[]): Match {
   if (iw.length < 2) return { kind: "none" };
   const found = new Set<Answer>();
-  for (const e of ix.loose)
+  for (const e of ix.byWord.get(iw[1]) ?? [])
     if (e.w.length === iw.length && iw.every((x, i) => (i ? x === e.w[i] : sameFirst(x, e.w[0])))) found.add(e.a);
   if (found.size > 1) return { kind: "ambiguous", options: [...found] };
   return found.size ? { kind: "hit", a: [...found][0], how: "nick" } : { kind: "none" };
@@ -317,6 +382,8 @@ export function match(p: Prompt, input: string, extra = true): Match {
   const s = ix.stems.get(sk);
   // ponytail: names that only look like plurals ("Frances" isn't two Frances); add one here if the James test finds it
   if (s && !NOT_PLURAL.has(k) && (sk !== k || p.nouns || getList(p.alsoValid)?.shortForms === "nicknames")) return { kind: "hit", a: s.a, how: "stem" };
+  const b = ix.bare.get(bareKey(input));
+  if (b) return { kind: "hit", a: b.a, how: "alias" };
   // An exact word of exactly one name ("Rallo" → Rallo Tubbs) beats a typo guess at some other name.
   const pa = partial(ix, k, iw);
   if (pa.kind === "hit") return pa;
@@ -325,8 +392,15 @@ export function match(p: Prompt, input: string, extra = true): Match {
   const f = fuzzy(ix, k, iw);
   if (f.kind !== "none") return f;
   // Last resort, after a typo fix of the whole thing failed: extra words + a typo ("Princess Azulla").
-  return (extra && lead(p, input, false)) || pa;
+  const l2 = extra && lead(p, input, false);
+  if (l2) return l2;
+  // One word typed as two ("Watch Tower" for Watchtower North/South) is still that word: same rules as typing it whole.
+  return pa.kind === "none" && iw.length === 2 ? partial(ix, k, [k]) : pa;
 }
 
-/** Every valid (non-trap) answer, for the recap. */
-export const validAnswers = (p: Prompt) => index(p).answers.filter((a) => a.tier !== "miss");
+/** Every valid (non-trap) answer once, for the recap. A capped short form ("Price" pays a Final Blow) is a cheaper copy of its answer: left out. */
+export function validAnswers(p: Prompt): Answer[] {
+  const best = new Map<string, Answer>();
+  for (const a of index(p).answers) if (a.tier !== "miss" && a.points > (best.get(a.text)?.points ?? -1)) best.set(a.text, a);
+  return [...best.values()];
+}

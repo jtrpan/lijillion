@@ -125,3 +125,7 @@ Fan-wiki character casts (`wiki()` in wikis.mjs) take the wiki's redirects too, 
 as a Wrister ("Val" = Val Johnson), so typing "Gary" on a 2,400-character cast can't pay a Bar Down.
 Wikidata casts (`wd()` with `shortForms: "names"`): when two characters share a first name, it goes to the one with 10×
 the sitelinks ("Sansa" = Sansa Stark, not the book-only Sansa Hunter); otherwise it's ambiguous and dropped.
+
+### Bare titles and split words (2026-12-23)
+A bare title that is one everyday word ("Order" = The Order: 1886, "Cities" = Cities: Skylines) counts, at a Final Blow at most.
+One word typed as two ("Watch Tower") follows the same part-of-a-name rules as the whole word, so it can also get "Which one?".

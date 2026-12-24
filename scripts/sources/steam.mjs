@@ -41,7 +41,7 @@ export default {
   SNAP_CARDS: snapFan("cards", "card", ["Cards", "Card"]),
   SNAP_LOCATIONS: snapFan("locations", "location", ["Locations"]),
   // Powers (Pontoon, Tech Bot…), a hero and an upgrade sit in the wiki's Towers category too.
-  BTD6_TOWERS: nick(without(drop("Banana Farmer|Cave Monkey|Dungeon Statue|Pontoon|Portable Lake|Portrait|Tech Bot|Geraldo|Ice Tower"), both(BLOONS, "Towers", "Bloons TD 6", { also: /\(BTD6\)$/ }))),
+  BTD6_TOWERS: nick(without(drop("Banana Farmer|Cave Monkey|Dungeon Statue|Pontoon|Portable Lake|Portrait|Tech Bot|Geraldo|Ice Tower|Primary Monkeys|Military Monkeys|Magic Monkeys|Support Monkeys|Monkey Academy"), both(BLOONS, "Towers", "Bloons TD 6", { also: /\(BTD6\)$/ }))),
   BTD6_HEROES: nick(without(JUNK, both(BLOONS, "Heroes", "Bloons TD 6", { also: /\(BTD6\)$/ }))),
   BTD6_UPGRADES: noAlias(/\b(Monkey|Shooter|Factory|Gunner|Pilot|Farm|Village)\s+Paragon$/i, cats(BLOONS, ["BTD6 Upgrades"], { drop: JUNK })),
   ROR2_ITEMS: cats(ROR, ["Items", "Equipment"], { drop: JUNK }),
@@ -49,7 +49,7 @@ export default {
   STS_RELICS: cats(STS, ["Relics (StS1)", "Relics (StS2)"], { drop: JUNK }),
   STS_CARDS: cats(STS, ["Cards (StS1)", "Cards (StS2)"], { drop: JUNK }),
   BG3_COMPANIONS: nick(cats(BG3, ["Companions"], { drop: JUNK })),
-  HUMANKIND_CULTURES: cats(HK, ["Cultures"], { drop: JUNK }),
+  HUMANKIND_CULTURES: cats(HK, ["Cultures"], { drop: new RegExp(`${JUNK.source}|^(Culture|Legacy Trait|Independent People)$`, JUNK.flags) }),
   HD2_STRATAGEMS: cats(HD, ["Stratagems"], { drop: /^(Stratagems|Equipment Traits)$|^April Fools/, fix: uncode }), // codes have slashes: no JUNK
   BRAWLHALLA_LEGENDS: nick(cats(BH, ["Legends"], { drop: JUNK })),
 };

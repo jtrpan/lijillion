@@ -1,0 +1,47 @@
+{
+ "name": "DEADLOCK_OLD_ITEM_NAMES",
+ "source": "Deadlock API (28 item names players could buy in past client versions that today's shop doesn't have) + Liquipedia patch notes (renames; removed: Ammo Scavenger, Bullet Armor, Enduring Spirit, Spirit Armor)",
+ "retrieved": "2026-12-22",
+ "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "fetched": [
+  "https://api.deadlock-api.com/v1/assets/items",
+  "https://liquipedia.net/deadlock/api.php?format=json&formatversion=2&action=query&prop=revisions&rvprop=content&rvslots=main&titles=Patch%2FPlaytest%2F2024-06-13%7CPatch%2FPlaytest%2F2024-07-04%7CPatch%2FPlaytest%2F2025-05-08%7CPatch+2026-01-30%7CPatch+2026-03-06"
+ ],
+ "shortForms": "nicknames",
+ "tiers": {
+  "deep-cut": [
+   "Basic Magazine",
+   "Ammo Scavenger",
+   "Hollow Point Ward",
+   "Pristine Emblem",
+   "Soul Shredder Bullets",
+   "Silence Glyph",
+   "Bullet Armor",
+   "Spirit Armor",
+   "Debuff Remover",
+   "Improved Spirit Armor",
+   "Improved Bullet Armor",
+   "Superior Stamina",
+   "Combat Barrier",
+   "Enchanter's Barrier",
+   "Improved Reach",
+   "Mystic Reach",
+   "Improved Burst",
+   "Improved Cooldown",
+   "Withering Whip",
+   "Soul Rebirth",
+   "Health Nova",
+   "Curse",
+   "Enduring Spirit",
+   "High-Velocity Mag",
+   "Spellslinger Headshots",
+   "Spirit Shredder Bullets",
+   "Armor Piercing Rounds",
+   "Backstabber",
+   "Medic Bullets",
+   "Shifting Shroud",
+   "Enchanted Holsters"
+  ]
+ },
+ "aliases": {}
+}

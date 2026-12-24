@@ -1,0 +1,101 @@
+{
+ "source": "github.com/HearthSim/hsdata CardDefs.xml",
+ "builds": [
+  5170,
+  6024,
+  6898,
+  8036,
+  9166,
+  10784,
+  12051,
+  13619,
+  14366,
+  15590,
+  17994,
+  19759,
+  21517,
+  23321,
+  24589,
+  26992,
+  27641,
+  28556,
+  30795,
+  31761,
+  34104,
+  37060,
+  39954,
+  44582,
+  48705,
+  56359,
+  63160,
+  70828,
+  73652,
+  82994,
+  88605,
+  93849,
+  126451,
+  131337,
+  137436,
+  139963,
+  145077,
+  150659,
+  158725,
+  162867,
+  170126,
+  175913,
+  181554,
+  184968,
+  188645,
+  191554,
+  194648,
+  198314,
+  200097,
+  204283,
+  208182,
+  212031,
+  216149,
+  219846,
+  223542,
+  226928,
+  229984,
+  234747,
+  238087,
+  241135,
+  244584,
+  248348,
+  251952,
+  255130,
+  260747
+ ],
+ "renamed": {
+  "Succubus": {
+   "type": "MINION",
+   "now": "Felstalker"
+  },
+  "Adrenaline Rush": {
+   "type": "SPELL"
+  },
+  "Mistress of Pain": {
+   "type": "MINION",
+   "now": "Queen of Pain"
+  },
+  "Banshee": {
+   "type": "MINION",
+   "now": "Wailing Banshee"
+  },
+  "Brood Queen": {
+   "type": "MINION",
+   "now": "Hive Queen"
+  }
+ },
+ "zero": {
+  "Twin Slice": 48705,
+  "Power Word: Shield": 73652,
+  "First Day of School": 73652,
+  "Priestess Valishj": 158725
+ },
+ "charge": {
+  "Skycap'n Kragg": 260747,
+  "Patches the Pirate": 21517
+ }
+}

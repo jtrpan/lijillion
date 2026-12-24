@@ -10,7 +10,7 @@ import path from "node:path";
 
 const FILE = path.resolve("src/data/prompts.ts");
 const POINTS = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
-const HEADER = ["id", "category", "prompt", "hint", "rules", "sources", "placeholder", "alsoValid", "listAliases", "nouns"];
+const HEADER = ["id", "category", "prompt", "hint", "rules", "sources", "placeholder", "music", "alsoValid", "listAliases", "headByHand", "live", "nouns"];
 const q = JSON.stringify;
 
 async function load() {
@@ -21,7 +21,7 @@ async function load() {
 }
 
 /** Line range [start, end] of a prompt block ("  {" … "  },"), or null. */
-function findBlock(lines, id) {
+export function findBlock(lines, id) {
   const i = lines.indexOf(`    id: ${q(id)},`);
   if (i < 0) return null;
   let s = i, e = i;
@@ -36,7 +36,7 @@ function answerLines(a) {
   const parts = [`text: ${q(a.text)}`];
   if (a.aliases?.length) parts.push(`aliases: [${a.aliases.map(q).join(", ")}]`);
   parts.push(`tier: ${q(a.tier)}`, `points: ${POINTS[a.tier]}`);
-  const extra = a.funFact ? `funFact: ${q(a.funFact)}` : a.note ? `note: ${q(a.note)}` : "";
+  const extra = [a.note && `note: ${q(a.note)}`, a.funFact && `funFact: ${q(a.funFact)}`].filter(Boolean).join(", ");
   return extra ? [`      { ${parts.join(", ")},`, `        ${extra} },`] : [`      { ${parts.join(", ")} },`];
 }
 
@@ -45,7 +45,7 @@ const clean = (a) => ({ text: a.text, aliases: a.aliases?.length ? a.aliases : u
   funFact: a.funFact || undefined, note: a.note || undefined });
 
 /** Source lines for prompt `p`, reusing the old block's lines wherever nothing changed. */
-function render(p, oldLines, oldPrompt, alsoValidName) {
+export function render(p, oldLines, oldPrompt, alsoValidName) {
   const out = ["  {"];
   const want = { ...p, alsoValid: alsoValidName, placeholder: p.placeholder || undefined, nouns: p.nouns || undefined,
     hint: p.hint || undefined, rules: p.rules || undefined };
@@ -65,6 +65,7 @@ function render(p, oldLines, oldPrompt, alsoValidName) {
   out.push("    answers: [");
   // Answers: map old answer text → its original lines (plus any comment lines above it).
   const old = new Map();
+  let tail = []; // comments after the last answer
   if (oldLines) {
     let pending = [], cur = null, n = 0;
     for (i++; oldLines[i] !== "    ],"; i++) {
@@ -73,13 +74,14 @@ function render(p, oldLines, oldPrompt, alsoValidName) {
       else if (l.startsWith("      { ")) { cur = { pre: pending, lines: [l], ans: oldPrompt.answers[n++] }; pending = []; old.set(cur.ans.text, cur); }
       else cur.lines.push(l);
     }
+    tail = pending;
   }
   for (const a of p.answers) {
     const o = old.get(a.text);
     if (o) out.push(...o.pre);
     out.push(...(o && same(clean(o.ans), clean(a)) ? o.lines : answerLines(a)));
   }
-  out.push("    ],", "  },");
+  out.push(...tail, "    ],", "  },");
   return out;
 }
 

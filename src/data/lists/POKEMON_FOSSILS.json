@@ -1,16 +1,17 @@
 {
  "name": "POKEMON_FOSSILS",
- "source": "Bulbapedia: Category:Fossil Pokémon: 25 Pokémon; familiarity = Wikidata sitelinks",
- "retrieved": "2026-12-17",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 12.09 / 10.09 / 6.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "source": "Bulbapedia: Category:Fossil Pokémon: 25 Pokémon; familiarity = Wikidata sitelinks (their order as saved in POKEMON.json, 2026-12-18)",
+ "retrieved": "2026-12-23",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 1897.09 / 1827.09 / 1578.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://bulbapedia.bulbagarden.net/w/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AFossil+Pok%C3%A9mon&cmlimit=500&cmnamespace=0",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_forms.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_form_names.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
  ],
  "tiers": {
   "schooler": [
@@ -46,6 +47,7 @@
   ]
  },
  "aliases": {
-  "Mega Aerodactyl": "Aerodactyl"
+  "Mega Aerodactyl": "Aerodactyl",
+  "Aerodactyl Mega": "Aerodactyl"
  }
 }

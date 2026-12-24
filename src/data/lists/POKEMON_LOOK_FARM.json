@@ -1,31 +1,33 @@
 {
  "name": "POKEMON_LOOK_FARM",
- "source": "Official artwork (PokéAPI sprites) + Bulbapedia Biology sections: farm: 39 Pokémon; familiarity = Wikidata sitelinks",
- "retrieved": "2026-12-17",
- "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 24.09 / 12.02 / 7.06. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
+ "source": "Official artwork (PokéAPI sprites) + Bulbapedia Biology sections: farm: 49 Pokémon; familiarity = Wikidata sitelinks (their order as saved in POKEMON.json, 2026-12-18)",
+ "retrieved": "2026-12-23",
+ "method": "Ranked by familiarity score, then cut by position: Plankton = top 0 (0%, max 12), Wrister to 10%, Snipe to 35%, Bar Down after. Score at the cuts: 1987.09 / 1874.09 / 1655.02. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species_names.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/types.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv",
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_types.csv",
-  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv",
-  "https://query.wikidata.org/sparql?format=json&query=SELECT%20DISTINCT%20%3Fl%20%3Fn%20WHERE%20%7B%20%3Fp%20wdt%3AP1685%20%5B%5D%3B%20wikibase%3Asitelinks%20%3Fn%3B%20rdfs%3Alabel%20%3Fl%20FILTER(lang(%3Fl)%3D%22en%22)%20%7D"
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_forms.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_form_names.csv",
+  "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_species.csv"
  ],
  "tiers": {
   "schooler": [
    "Psyduck",
    "Torchic",
    "Farfetch’d",
-   "Blaziken"
+   "Blaziken",
+   "Wooloo"
   ],
   "rare": [
-   "Wooloo",
    "Golduck",
    "Quaxly",
    "Tauros",
    "Ponyta",
    "Rapidash",
    "Tepig",
+   "Keldeo",
    "Dubwool"
   ],
   "deep-cut": [
@@ -46,6 +48,9 @@
    "Grumpig",
    "Ducklett",
    "Bouffalant",
+   "Terrakion",
+   "Tapu Koko",
+   "Tapu Bulu",
    "Sirfetch’d",
    "Swanna",
    "Bunnelby",
@@ -54,18 +59,58 @@
    "Gogoat",
    "Mudbray",
    "Mudsdale",
+   "Quaxwell",
+   "Quaquaval",
    "Lechonk",
-   "Oinkologne"
+   "Oinkologne",
+   "Glastrier",
+   "Spectrier",
+   "Iron Boulder",
+   "Iron Crown"
   ]
  },
  "aliases": {
-  "Galarian Farfetch’d": "Farfetch’d",
+  "Galarian Farfetch'd": "Farfetch’d",
+  "Galarian Form Farfetch’d": "Farfetch’d",
+  "Farfetch’d Galarian Form": "Farfetch’d",
+  "Galar Farfetch'd": "Farfetch’d",
   "Mega Blaziken": "Blaziken",
+  "Blaziken Mega": "Blaziken",
   "Paldean Tauros": "Tauros",
+  "Tauros Paldean": "Tauros",
+  "Paldean Form Tauros": "Tauros",
+  "Tauros Paldean Form": "Tauros",
+  "Paldea Tauros": "Tauros",
+  "Tauros Paldea": "Tauros",
   "Galarian Ponyta": "Ponyta",
+  "Ponyta Galarian": "Ponyta",
+  "Galarian Form Ponyta": "Ponyta",
+  "Ponyta Galarian Form": "Ponyta",
+  "Galar Ponyta": "Ponyta",
+  "Ponyta Galar": "Ponyta",
   "Galarian Rapidash": "Rapidash",
+  "Rapidash Galarian": "Rapidash",
+  "Galarian Form Rapidash": "Rapidash",
+  "Rapidash Galarian Form": "Rapidash",
+  "Galar Rapidash": "Rapidash",
+  "Rapidash Galar": "Rapidash",
+  "Ordinary Keldeo": "Keldeo",
+  "Keldeo Ordinary": "Keldeo",
+  "Ordinary Form Keldeo": "Keldeo",
+  "Keldeo Ordinary Form": "Keldeo",
+  "Resolute Keldeo": "Keldeo",
+  "Keldeo Resolute": "Keldeo",
+  "Resolute Form Keldeo": "Keldeo",
+  "Keldeo Resolute Form": "Keldeo",
   "Mega Ampharos": "Ampharos",
+  "Ampharos Mega": "Ampharos",
   "Mega Lopunny": "Lopunny",
-  "Mega Emboar": "Emboar"
+  "Lopunny Mega": "Lopunny",
+  "Mega Emboar": "Emboar",
+  "Emboar Mega": "Emboar",
+  "Male Oinkologne": "Oinkologne",
+  "Oinkologne Male": "Oinkologne",
+  "Female Oinkologne": "Oinkologne",
+  "Oinkologne Female": "Oinkologne"
  }
 }

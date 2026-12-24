@@ -198,8 +198,42 @@
    "Water Walk",
    "Web",
    "Wind Walk",
-   "Wind Wall"
+   "Wind Wall",
+   "Regrowth",
+   "Roar of Ursoc",
+   "Elminster's Effulgent Spheres",
+   "Bolster from Death",
+   "Summon Plant",
+   "Starfall",
+   "Sylune's Viper",
+   "Moonfire",
+   "Summon Dinosaur",
+   "Dueling Ground",
+   "Tortoise Shell",
+   "Festering Blast",
+   "Elementalism",
+   "Feral Prowl",
+   "Songal's Elemental Suffusion",
+   "Tree of Life",
+   "Fount of Moonlight",
+   "Innervate",
+   "Conjure Vermin",
+   "Battle Familiar",
+   "Befuddlement",
+   "Lightning Ring",
+   "Chilling Fog",
+   "Sticks to Snakes",
+   "Alustriel's Mooncloak",
+   "Buzzing Bee",
+   "Tranquility"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Effulgent Spheres": "Elminster's Effulgent Spheres",
+  "Elemental Suffusion": "Songal's Elemental Suffusion",
+  "Mooncloak": "Alustriel's Mooncloak"
+ },
+ "exact": [
+  "Wrath"
+ ]
 }

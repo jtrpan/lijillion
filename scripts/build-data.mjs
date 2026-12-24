@@ -43,6 +43,9 @@ const only = args.filter((a) => !a.startsWith("--"));
 for (const n of only) if (!SOURCES[n]) throw new Error(`no source ${n} (see --list)`);
 
 const today = new Date().toISOString().slice(0, 10);
+/** Wiki leftovers: page addresses that aren't names go, HTML codes become the character. */
+const JUNK = /\/zh-\w+$|\]\]|^Category:/;
+const tidy = (l) => l.filter((n) => !JUNK.test(n)).map((n) => n.replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&eacute;/g, "é").replace(/&amp;/g, "&"));
 for (const [name, fn] of Object.entries(SOURCES)) {
   if (only.length && !only.includes(name)) continue;
   process.stdout.write(`${name}… `);
@@ -51,8 +54,9 @@ for (const [name, fn] of Object.entries(SOURCES)) {
   const { source, tiers: raw, aliases = {}, method, query, shortForms } = Array.isArray(r)
     ? { source: r[0], tiers: Object.fromEntries(Object.entries(r[1]).filter(([k]) => k !== "aliases" && k !== "shortForms")), aliases: r[1].aliases ?? {}, shortForms: r[1].shortForms }
     : r;
-  const { tiers, exact, aliases: second } = addSecond(name, krillionShape(raw), r.exact);
+  const { tiers, exact, aliases: second } = addSecond(name, krillionShape(Object.fromEntries(Object.entries(raw).map(([t, l]) => [t, tidy(l)]))), r.exact);
   for (const [a, n] of Object.entries(second)) aliases[a] ??= n;
+  for (const a of Object.keys(aliases)) aliases[a] = tidy([aliases[a]])[0] ?? aliases[a];
   const counts = Object.entries(tiers).map(([t, l]) => `${t} ${l.length}`).join(", ");
   console.log(`${counts}, aliases ${Object.keys(aliases).length}`);
   if (!write) {

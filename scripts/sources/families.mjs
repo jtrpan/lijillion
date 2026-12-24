@@ -46,12 +46,12 @@ const species = (what, keep) => async () => {
 const ITEM_NICKS = { Zhonyas: "Zhonya's Hourglass", Zhonya: "Zhonya's Hourglass", Codex: "Fiendish Codex", Warhammer: "Caulfield's Warhammer", Navori: "Navori Flickerblade", FoN: "Force of Nature", Kaenic: "Kaenic Rookern", Rookern: "Kaenic Rookern",
   Locket: "Locket of the Iron Solari", Mikaels: "Mikael's Blessing", Zekes: "Zeke's Convergence", Maw: "Maw of Malmortius", Steraks: "Sterak's Gage", Triforce: "Trinity Force", Shojin: "Spear of Shojin", Bloodmail: "Overlord's Bloodmail",
   Alternator: "Hextech Alternator", Protobelt: "Hextech Rocketbelt", Catalyst: "Catalyst of Aeons", Stoneplate: "Gargoyle Stoneplate", Youmuus: "Youmuu's Ghostblade", Serpents: "Serpent's Fang", Cyclosword: "Voltaic Cyclosword", Hexplate: "Experimental Hexplate" };
-/** Summoner's Rift shop items whose stat block has the stat (Riot's tags miss some and add joke items). */
-const stat = (label, re) => async () => {
+/** Summoner's Rift shop items whose stat block has the stat (Riot's tags miss some and add joke items), or whose text matches `text`. */
+const stat = (label, re, text = /$^/) => async () => {
   const [v] = await get("https://ddragon.leagueoflegends.com/api/versions.json");
   const all = Object.values((await get(`https://ddragon.leagueoflegends.com/cdn/${v}/data/en_US/item.json`)).data);
   return list(`Riot Data Dragon v${v}: Summoner's Rift shop items with ${label} in their stats`,
-    all.filter((i) => i.maps?.["11"] && i.gold?.purchasable && re.test((i.description.match(/<stats>([\s\S]*?)<\/stats>/)?.[1] ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " "))).map((i) => i.name), ITEM_NICKS);
+    all.filter((i) => i.maps?.["11"] && i.gold?.purchasable && (text.test(i.description.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")) || re.test((i.description.match(/<stats>([\s\S]*?)<\/stats>/)?.[1] ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")))).map((i) => i.name), ITEM_NICKS);
 };
 
 // Valorant agents by role, from the game files.
@@ -96,7 +96,7 @@ const buildings = (race) => cats(SC, [`StarCraft II ${race} buildings`, `StarCra
 
 // D&D: the free rules plus every 5e book's spell table, plus the Forgotten Realms wiki (older editions).
 const WIKIDOT = "https://dnd5e.wikidot.com";
-export const spellTable = async (page) => [...(await (await fetch(`${WIKIDOT}/${page}`, { headers: { "User-Agent": "MattillionGiftGame/1.0 (personal project)" } })).text())
+export const spellTable = async (page) => [...(await (await fetch(`${WIKIDOT}/${page}`, { headers: { "User-Agent": "trivia-list-builder/1.0 (personal static quiz game)" } })).text())
   .matchAll(/<td><a href="\/spell:[^"]+">([^<]+)<\/a><\/td>\s*<td><em>([A-Za-z]+)/g)].map((m) => ({ name: noParen(m[1].replace(/&#8217;|’/g, "'").replace(/&amp;/g, "&")), school: m[2] }));
 const school = (s) => async () => {
   const srd = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.filter((x) => x.school.toLowerCase() === s.toLowerCase()).map((x) => x.name);
@@ -111,20 +111,33 @@ const classSpells = (c) => async () => {
   const srd = (await get("https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500")).results.filter((x) => (x.dnd_class ?? "").toLowerCase().split(", ").includes(c)).map((x) => x.name);
   return list(`D&D 5e: the ${c} spell list (dnd5e.wikidot.com, open5e.com)`, [...all, ...srd]);
 };
-/** Spells whose 5e text deals this damage (dnd-damage.json: names only, from all 574 spell pages of dnd5e.wikidot.com), the 2024 free rules, and the wiki's category for older editions. */
+/** Spells whose 5e text deals this damage (dnd-damage.json: names only, from all 574 spell pages of dnd5e.wikidot.com; force also from the 541 of dnd2024.wikidot.com), the 2024 free rules, and the wiki's category for older editions. */
 const DAMAGE = JSON.parse(readFileSync(new URL("./dnd-damage.json", import.meta.url), "utf8"));
 const damage = (type, ...frCats) => async () => {
   const v2 = (await get("https://api.open5e.com/v2/spells/?document__key=srd-2024&limit=500")).results;
   const fr = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().map((p) => p.name);
-  return list(`D&D 5e spells that deal ${type} damage (dnd5e.wikidot.com spell pages, SRD 2024 on open5e.com)${frCats.length ? ` + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}` : ""}`,
+  return list(`D&D 5e spells that deal ${type} damage (dnd5e.wikidot.com${type === "force" ? " and dnd2024.wikidot.com" : ""} spell pages, SRD 2024 on open5e.com)${frCats.length ? ` + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")}` : ""}`,
     [...DAMAGE[type], ...v2.filter((s) => new RegExp(`\\dd\\d+ (extra )?${type} damage`, "i").test(s.desc)).map((s) => s.name), ...fr]);
 };
-const monsters = (srdType, ...frCats) => async () => {
+/** Wikipedia's list of every 5e monster book, by creature type ("Description=Type: Undead. ..."). */
+let wpMonsters;
+const wp5e = async (type) => {
+  wpMonsters ??= [...(await wikitext("List of Dungeons & Dragons 5th edition monsters")).matchAll(/\|Name=([^\n]+)\n[\s\S]*?\|Description=([^\n]*)/g)]
+    .map((m) => ({ name: noParen(m[1].replace(/<ref[\s\S]*?(<\/ref>|\/>)/g, "").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^}]*\}\}|'{2,3}/g, "").trim()), type: m[2].match(/^\s*Types?: *([^.<]+)/)?.[1] ?? "" }));
+  if (wpMonsters.length < 700) throw new Error(`Wikipedia's 5e monsters: ${wpMonsters.length}`);
+  return wpMonsters.filter((m) => new RegExp(`\\b${type}s?\\b`, "i").test(m.type)).map((m) => m.name.replace(/^(Dragon|Giant), (\w+)$/, "$2 $1").replace(/, (Giant|Dragon)$/, " $1"));
+};
+/** `people`: wiki categories of individuals (liches, storm giants): their names count typed in full only. */
+const monsters = (srdType, frCats, people = []) => async () => {
   const d = (await get("https://api.open5e.com/v1/monsters/?document__slug=wotc-srd&limit=500")).results;
+  const d24 = (await get("https://api.open5e.com/v2/creatures/?limit=1000&document__key=srd-2024")).results.filter((m) => m.type.key === srdType).map((m) => m.name);
   const frPages = (await Promise.all(frCats.map((c) => category(c, FR)))).flat().filter((p) => !/^List of/.test(p.name));
   const fr = frPages.map((p) => p.name);
+  const single = new Set([...d.map((m) => m.name), ...d24, ...fr].map(key));
+  const one = (n) => [n.replace(/ies$/, "y"), n.replace(/s$/, "")].some((x) => x !== n && single.has(key(x))); // "Skeletons" when Skeleton is there
+  const wp = (await wp5e(srdType)).filter((n) => !one(n) && n.length < 40 && !/^(Variant|Aspects?|Dragons?|Demons?|Devils?|Giants?|Yugoloths?)$/.test(n));
   const redirs = await wikiRedirects([...new Set(frPages.map((p) => p.title))], FR);
-  const out = unique([...(srdType ? d.filter((m) => new RegExp(srdType, "i").test(m.type + " " + (m.subtype ?? ""))).map((m) => m.name) : []), ...fr]);
+  const out = unique([...d.filter((m) => new RegExp(srdType, "i").test(m.type + " " + (m.subtype ?? ""))).map((m) => m.name), ...d24, ...wp, ...fr]);
   const have = new Set(out.map(key));
   const aliases = {};
   for (const [a, to] of Object.entries(redirs)) {
@@ -132,7 +145,8 @@ const monsters = (srdType, ...frCats) => async () => {
     const target = out.find((n) => key(n) === key(to));
     if (target) { aliases[a] = target; have.add(key(a)); }
   }
-  return { source: `D&D 5e SRD monsters of type ${srdType} (open5e.com) + ${FR.slice(8)}: ${frCats.map((c) => `Category:${c}`).join(" + ")} (+ redirects)`, tiers: flat("deep-cut", out), ...(Object.keys(aliases).length && { aliases }) };
+  const exact = unique((await Promise.all(people.map((c) => category(c, FR)))).flat().map((p) => p.name)).filter((n) => !have.has(key(n)));
+  return { source: `D&D 5e SRD monsters of type ${srdType}, 2014 and 2024 (open5e.com) + Wikipedia: List of Dungeons & Dragons 5th edition monsters (type ${srdType}) + ${FR.slice(8)}: ${[...frCats, ...people].map((c) => `Category:${c}`).join(" + ")} (+ redirects)`, tiers: flat("deep-cut", out), ...(exact.length && { exact }), ...(Object.keys(aliases).length && { aliases }) };
 };
 
 /** Bulbapedia's own league tables: {{gldr|...|ldr=Brock|...}} under "===Indigo League===". */
@@ -204,7 +218,7 @@ export default {
   LEAGUE_AD_ITEMS: stat("attack damage", /\d Attack Damage/),
   LEAGUE_ARMOR_ITEMS: stat("armor", /\d Armor(?! Pen)/),
   LEAGUE_MR_ITEMS: stat("magic resist", /\d Magic Resist/),
-  LEAGUE_MANA_ITEMS: stat("mana", /\d Mana/),
+  LEAGUE_MANA_ITEMS: stat("mana or mana regen", /\d Mana|Mana Regen/, /Restores? \d+ Mana|grants Mana/),
   LEAGUE_HEALTH_ITEMS: stat("health", /\d Health/),
   LEAGUE_ATTACK_SPEED_ITEMS: stat("attack speed", /% Attack Speed/),
   LEAGUE_HASTE_ITEMS: stat("ability haste", /\d Ability Haste/),
@@ -279,10 +293,10 @@ export default {
     return list(`D&D 5e SRD (open5e.com): spells that give back hit points + ${FR.slice(8)}: Category:Healing spells`,
       [...DAMAGE.healing, ...all.filter((s) => /regains?[^.]{0,60}hit points?|restores?[^.]{0,40}hit points?/i.test(s.desc)).map((s) => s.name), ...(await category("Healing spells", FR)).map((p) => p.name)]);
   },
-  DND_DRAGONS: monsters("dragon", "Dragons", "Dragons (5e)", "Dragons (5.5)", "True dragons", "Dracoliches", "Greatwyrms", "Red dragons", "Blue dragons", "Green dragons", "Black dragons", "White dragons", "Gold dragons", "Silver dragons", "Bronze dragons", "Brass dragons", "Copper dragons", "Platinum dragons"),
-  DND_UNDEAD: monsters("undead", "Undead", "Undead (5e)", "Undead (5.5)"),
-  DND_FIENDS: monsters("fiend", "Fiends", "Fiends (5e)", "Fiends (5.5)", "Demons", "Devils", "Archfiends", "Demon lords", "Archdevils", "Lords of the Nine", "Yugoloths"),
-  DND_GIANTS: monsters("giant", "Giants", "Giants (5e)", "True giants", "Giant-kin"),
+  DND_DRAGONS: monsters("dragon", ["Dragons", "Dragons (5e)", "Dragons (5.5)", "True dragons", "Dracoliches", "Greatwyrms", "Red dragons", "Blue dragons", "Green dragons", "Black dragons", "White dragons", "Gold dragons", "Silver dragons", "Bronze dragons", "Brass dragons", "Copper dragons", "Platinum dragons", "Dragons (3e)", "Dragons (4e)", "Drakes", "Chromatic dragons", "Metallic dragons", "Gem dragons", "Amethyst dragons", "Crystal dragons", "Emerald dragons", "Ruby dragons", "Sapphire dragons", "Topaz dragons", "Deep dragons", "Drow-dragons", "Faerie dragons", "Fang dragons", "Ferrous dragons", "Howling dragons", "Lesser dragons", "Lung dragons", "Maztican dragons", "Planar dragons", "Proto-dragons", "Shadow dragons", "Song dragons", "Steel dragons", "Dragon turtles", "Great wyrms"]),
+  DND_UNDEAD: monsters("undead", ["Undead", "Undead (5e)", "Undead (5.5)", "Undead (3e)", "Undead (4e)"], ["Liches", "Vampires", "Death knights"]),
+  DND_FIENDS: monsters("fiend", ["Fiends", "Fiends (5e)", "Fiends (5.5)", "Demons", "Devils", "Archfiends", "Demon lords", "Archdevils", "Lords of the Nine", "Yugoloths"]),
+  DND_GIANTS: monsters("giant", ["Giants", "Giants (5e)", "True giants", "Giant-kin", "Giants (3e)", "Giants (4e)"], ["Hill giants", "Stone giants", "Frost giants", "Fire giants", "Cloud giants", "Storm giants"]),
   ...Object.fromEntries(Object.entries({ KANTO: "Indigo", JOHTO: "Johto", HOENN: "Hoenn", SINNOH: "Sinnoh", UNOVA: "Unova", KALOS: "Kalos", GALAR: "Galar", PALDEA: "Paldea" }).map(([r, l]) => [`POKEMON_${r}_LEADERS`, leaders(l)])),
   POKEMON_ELITE_FOUR: cats(POKEWIKI, ["Elite Fours"], { drop: /^(Elite Four|Geeta|Hapu)$/ }),
   POKEMON_CHAMPIONS: cats(POKEWIKI, ["Pokémon Champions"], { drop: /^Pokémon Champion$/ }),

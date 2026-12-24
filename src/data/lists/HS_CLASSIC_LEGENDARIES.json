@@ -1,7 +1,7 @@
 {
  "name": "HS_CLASSIC_LEGENDARIES",
  "source": "HearthstoneJSON (api.hearthstonejson.com/v1/latest/enUS/cards.json): all 36 legendary minions in set VANILLA",
- "retrieved": "2026-12-13",
+ "retrieved": "2026-12-23",
  "method": "Complete original VANILLA set legendary minions, in card release order. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.hearthstonejson.com/v1/latest/enUS/cards.json"
@@ -52,18 +52,38 @@
  },
  "aliases": {
   "Gelbin": "Gelbin Mekkatorque",
+  "Mekkatorque": "Gelbin Mekkatorque",
   "Bloodmage": "Bloodmage Thalnos",
+  "Thalnos": "Bloodmage Thalnos",
+  "Mukla": "King Mukla",
   "Sylvanas": "Sylvanas Windrunner",
+  "Windrunner": "Sylvanas Windrunner",
   "Tinkmaster": "Tinkmaster Overspark",
+  "Overspark": "Tinkmaster Overspark",
   "Lorewalker": "Lorewalker Cho",
   "Cairne": "Cairne Bloodhoof",
+  "Bloodhoof": "Cairne Bloodhoof",
   "Leeroy": "Leeroy Jenkins",
+  "Geddon": "Baron Geddon",
   "Ragnaros": "Ragnaros the Firelord",
+  "Firelord": "Ragnaros the Firelord",
+  "Jaraxxus": "Lord Jaraxxus",
+  "Velen": "Prophet Velen",
   "Tirion": "Tirion Fordring",
+  "Fordring": "Tirion Fordring",
   "Grommash": "Grommash Hellscream",
+  "Hellscream": "Grommash Hellscream",
+  "Krush": "King Krush",
+  "Pagle": "Nat Pagle",
   "Archmage": "Archmage Antonidas",
+  "Antonidas": "Archmage Antonidas",
+  "VanCleef": "Edwin VanCleef",
   "Illidan": "Illidan Stormrage",
+  "Stormrage": "Illidan Stormrage",
   "Al'Akir": "Al'Akir the Windlord",
-  "Millhouse": "Millhouse Manastorm"
+  "Windlord": "Al'Akir the Windlord",
+  "Greenskin": "Captain Greenskin",
+  "Millhouse": "Millhouse Manastorm",
+  "Manastorm": "Millhouse Manastorm"
  }
 }

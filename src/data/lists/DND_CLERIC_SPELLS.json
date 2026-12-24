@@ -173,8 +173,36 @@
    "Water Walk",
    "Wind Wall",
    "Word of Recall",
-   "Zone of Truth"
+   "Zone of Truth",
+   "Psychic Horror",
+   "Bolster from Death",
+   "Power Word Fortify",
+   "Grave Ground",
+   "Apotheosis",
+   "Laeral's Silver Lance",
+   "Prayer of Mending",
+   "Circle Of Power",
+   "Spirit Lantern",
+   "Dueling Ground",
+   "Dirge",
+   "Astral Flood",
+   "Reweave Fate",
+   "Holy Nova",
+   "Doomtide",
+   "Shadow Word: Pain",
+   "Wardaway",
+   "Void Eruption",
+   "Deryan's Helpful Homunculi",
+   "Chilling Fog",
+   "Holy Star of Mystra",
+   "Sticks to Snakes",
+   "Searing Orb"
   ]
  },
- "aliases": {}
+ "aliases": {
+  "Silver Lance": "Laeral's Silver Lance",
+  "SW Pain": "Shadow Word: Pain",
+  "Helpful Homunculi": "Deryan's Helpful Homunculi",
+  "Holy Star": "Holy Star of Mystra"
+ }
 }
