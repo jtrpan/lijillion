@@ -1,7 +1,5 @@
 # Our D.Va impressions for Nerf This!
 
-Our own voices only, never clips from the game: this repo and the site are public.
-
 Any of `.m4a` (Voice Memos), `.mp3` or `.wav`. Small letters, no spaces. Missing ones are just never said.
 More takes of a line: `nerfthis-2.m4a`, `nerfthis-3.m4a` (one is picked at random).
 
