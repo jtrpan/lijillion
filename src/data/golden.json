@@ -3438,7 +3438,8 @@
       "Terran",
       "James",
       "table",
-      "qzxvkj"
+      "qzxvkj",
+      "Creep Tumor"
     ]
   },
   "sens-player": {
@@ -3611,11 +3612,6 @@
       "celery seed",
       "coriander seeds",
       "fresh basil",
-      "green onion",
-      "scallion",
-      "shallot",
-      "bouillon",
-      "nutritional yeast",
       "rose hip",
       "dried parsley",
       "tony chachere",
@@ -3624,7 +3620,6 @@
       "ginger powder",
       "cocoa",
       "lemon zest",
-      "tea",
       "hibiscus",
       "italian herbs",
       "mixed herbs",
@@ -3651,7 +3646,11 @@
       "Honey",
       "James",
       "table",
-      "qzxvkj"
+      "qzxvkj",
+      "Bouillon",
+      "Nutritional yeast",
+      "Shallot",
+      "Green onion"
     ]
   },
   "tft-bf-sword-item": {
@@ -4883,7 +4882,8 @@
       "Kalec",
       "Amalgadon",
       "Nightmare Amalgam",
-      "Vael"
+      "Vael",
+      "Atramedes"
     ],
     "reject": [
       "Sellemental",
@@ -7437,10 +7437,7 @@
       "Dirty",
       "Backdoor",
       "Breezers",
-      "Cookie",
       "Tarp off",
-      "Buckle",
-      "Jesus save",
       "Riding the pine",
       "Wheel snipe celly",
       "Hoser",
@@ -7480,8 +7477,6 @@
       "roof",
       "roof daddy",
       "roofed it",
-      "changeup",
-      "wobbler",
       "paddle down",
       "stand on his head",
       "blue paint",
@@ -7494,18 +7489,13 @@
       "hosers",
       "sweater",
       "tape job",
-      "tilt the ice",
       "call up",
       "wagon",
       "rocket",
       "zam",
-      "cookies",
       "chel",
-      "keepaway",
       "giver",
       "give'r",
-      "donkey",
-      "donkeys",
       "the show",
       "bottom six",
       "fourth liner",
@@ -8424,9 +8414,6 @@
       "bracelets",
       "wristbands",
       "cans",
-      "Shoes",
-      "Towels",
-      "Pretzels",
       "Tennis balls",
       "Frisbees",
       "Sex toys",
@@ -12224,7 +12211,8 @@
       "Stick",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Milk Bucket"
     ]
   },
   "dnd-cantrip": {
@@ -21372,7 +21360,8 @@
       "Seattle Supersonics",
       "Expos",
       "Halifax Mooseheads",
-      "Seattle Metropolitans"
+      "Seattle Metropolitans",
+      "Toronto Blueshirts"
     ]
   },
   "twice-single": {
@@ -22594,8 +22583,6 @@
       "velcro straps",
       "velcro",
       "sports bra",
-      "gatorade",
-      "mouthwash",
       "hockey tape remover",
       "sweat towel",
       "dryer rack",
@@ -23409,12 +23396,12 @@
       "Mecha base",
       "labs",
       "sublevel",
-      "downtown samoa"
+      "downtown samoa",
+      "temple"
     ],
     "reject": [
       "ilios",
       "lijiang tower",
-      "temple",
       "kings row",
       "point a",
       "hanamura"
@@ -26851,10 +26838,10 @@
       "catch",
       "thunderstorm",
       "tough luck",
-      "i would have been your daddy"
+      "i would have been your daddy",
+      "fog"
     ],
     "reject": [
-      "fog",
       "envy",
       "sputnik",
       "bandana",
@@ -28168,7 +28155,6 @@
       "Classical",
       "R&B",
       "Boy Band",
-      "Superstar",
       "Synthwave",
       "Indie",
       "Producer",
@@ -32578,7 +32564,9 @@
       "electricity",
       "lightning"
     ],
-    "reject": []
+    "reject": [
+      "Shadow"
+    ]
   },
   "pokemon-legendary": {
     "accept": [
@@ -32880,14 +32868,12 @@
       "britannia bay",
       "st claire gardens",
       "hog's back",
-      "riverside",
       "beaconhill north",
       "civic",
       "chapman mills",
       "arcadia",
       "jackson trails",
       "fernbank",
-      "st laurent",
       "Wateridge Village",
       "Preston Street"
     ],
@@ -32995,10 +32981,8 @@
       "chow mein",
       "gai lan",
       "chinese broccoli",
-      "egg waffle",
       "coconut jelly",
       "jello",
-      "red bean soup",
       "shrimp rolls",
       "crystal dumpling",
       "pan fried dumplings",
@@ -34578,7 +34562,8 @@
   "hsbg-undead": {
     "accept": [
       "Amalgadon",
-      "Nightmare Amalgam"
+      "Nightmare Amalgam",
+      "Radio Star"
     ],
     "reject": []
   },
@@ -34682,7 +34667,13 @@
       "merry christmas",
       "merry xmas",
       "happy hanukkah",
-      "merry crisis"
+      "merry crisis",
+      "joyeux noel",
+      "frohe weihnachten",
+      "圣诞快乐",
+      "sheng dan kuai le",
+      "メリークリスマス",
+      "meri kurisumasu"
     ],
     "reject": [
       "Happy Birthday"
