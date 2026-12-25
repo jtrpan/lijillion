@@ -32813,7 +32813,8 @@
       "misty step",
       "speak with animals",
       "speak with the dead",
-      "hold person"
+      "hold person",
+      "charm person"
     ],
     "reject": [
       "Fireball",
@@ -33013,7 +33014,12 @@
     "accept": [
       "eldritch blast",
       "fainted",
-      "chimera"
+      "chimera",
+      "died",
+      "killed the cow",
+      "ferryman",
+      "wheelbarrow",
+      "mating call"
     ],
     "reject": [
       "stole a dragon"
