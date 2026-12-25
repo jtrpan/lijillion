@@ -8138,7 +8138,10 @@
       "direwolves",
       "timekeeper",
       "quetzalcoatlus",
-      "zombies"
+      "zombies",
+      "gelatinous cube",
+      "gel cube",
+      "roper"
     ],
     "reject": [
       "Beholder",
@@ -32913,7 +32916,9 @@
       "chimera",
       "timekeeper",
       "cows",
-      "bird statue"
+      "bird statue",
+      "gelatinous cube",
+      "roper"
     ],
     "reject": [
       "Oryx",
@@ -34255,6 +34260,39 @@
       "lobster",
       "ramen",
       "coffee"
+    ]
+  },
+  "campaign-party": {
+    "accept": [
+      "AEGIS-01",
+      "Philipa",
+      "Spacious",
+      "Garrick"
+    ],
+    "reject": [
+      "King Vonathon",
+      "Raidriar"
+    ]
+  },
+  "dnd-time-spell": {
+    "accept": [
+      "timestop",
+      "Temporal Shunt",
+      "Gift of Alacrity"
+    ],
+    "reject": [
+      "Fireball"
+    ]
+  },
+  "infinity-blade": {
+    "accept": [
+      "Dodge",
+      "Epic Games",
+      "Donald Mustard",
+      "Galath"
+    ],
+    "reject": [
+      "Fortnite"
     ]
   }
 }
