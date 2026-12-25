@@ -50,6 +50,8 @@ export function playSong(t: Track, delay = 0, volume = 0.4) {
 const T = (artist: string, track: string): Music => ({ artist, track });
 const LEAGUE = ["Awaken", "Legends Never Die", "RISE", "Warriors", "GODS", "Phoenix", "Burn It All Down"].map((t) => T("League of Legends", t));
 const BY_ID: [RegExp, Music[]][] = [
+  [/^(nfl|super-bowl)-/, [T("Johnny Pearson", "Heavy Action")]],
+  [/^santa-reindeer$/, [T("Leroy Anderson", "Sleigh Ride")]],
   [/^pokemon-.*leader$/, [T("Braxton Burks", "Battle! Gym Leader")]],
   [/^pokemon-elite-four$/, [T("Braxton Burks", "Battle! Elite Four")]],
   [/^pokemon-champion$/, [T("Braxton Burks", "Battle! Champion")]],
@@ -67,10 +69,10 @@ const BY_ID: [RegExp, Music[]][] = [
 ];
 const BY_CATEGORY: Record<string, Music[]> = {
   "Pokémon": [T("Braxton Burks", "Battle! Wild Pokémon"), T("Braxton Burks", "Pallet Town"), T("Jonathan Young", "Pokémon Theme")],
-  "League of Legends": LEAGUE, "LoL Esports": LEAGUE, Riot: LEAGUE, Caedrel: LEAGUE,
+  "League of Legends": LEAGUE, "LoL Esports": LEAGUE,
   TFT: [T("League of Legends", "Teamfight Tactics")],
   NHL: [T("Orchestre Métropolitain", "The Hockey Theme")], Senators: [T("Orchestre Métropolitain", "The Hockey Theme")],
-  NBA: [T("John Tesh", "Roundball Rock")], NFL: [T("Johnny Pearson", "Heavy Action")], F1: [T("Brian Tyler", "Formula 1 Theme")],
+  NBA: [T("John Tesh", "Roundball Rock")], F1: [T("Brian Tyler", "Formula 1 Theme")],
   "Blue Jays": [T("The Bat Boys", "OK Blue Jays")], MLB: [T("The Bat Boys", "OK Blue Jays")],
   "Halo Reach": [T("Martin O'Donnell", "Overture")],
   "Black Ops": [T("Kevin Sherwood", "115"), T("Kevin Sherwood", "Damned")],
@@ -79,7 +81,6 @@ const BY_CATEGORY: Record<string, Music[]> = {
   "Destiny 2": [T("Michael Salvatori", "Deep Stone Lullaby")],
   "Rainbow Six Siege": [T("Paul Haslinger", "Rainbow Six Siege Main Theme")],
   "D&D": [T("Lorne Balfe", "Dungeons and Dragons")],
-  Christmas: [T("Leroy Anderson", "Sleigh Ride")],
 };
 /** A background theme for a prompt (none for music prompts: their song plays after the shot). */
 export function themeFor(p: { id: string; category: string; music?: Music }): Music | undefined {

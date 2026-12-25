@@ -60,7 +60,8 @@ test("fuzzy matching forgives case, spaces and typos", () => {
 });
 
 test("Asa easter egg, closed lists, unlisted answers, timeouts", () => {
-  const egg = judge(get("babymonster-member"), "Asa");
+  assert.equal(judge(get("babymonster-member"), "Asa").points, 10); // James, Dec 2026: she counts here now
+  const egg = judge(get("egg-cook"), "Asa");
   assert.equal(egg.points, 0);
   assert.equal(egg.message, "Asa isn't the answer to everything. …Okay, this time it almost was.");
   assert.equal(judge(get("egg-cook"), "asa").points, 0); // open prompt: still the egg, not Plankton

@@ -89,7 +89,7 @@ function runTests() {
   return new Promise((res) =>
     execFile(process.execPath, ["--test", "src/lib/game.test.ts"], { timeout: 60000 }, (err, stdout, stderr) => {
       const text = stdout + stderr;
-      const msgs = [...new Set(text.split("\n").filter((l) => /^\s+(error:|Error|AssertionError|.*must|.*needs|.*collide)/i.test(l)).map((l) => l.trim()))];
+      const msgs = [...new Set(text.split("\n").filter((l) => /^\s+(\[[a-z0-9-]+\] |error:|Error|AssertionError|.*must|.*needs|.*collide)/i.test(l)).map((l) => l.trim()))];
       res({ ok: !err, errors: err ? (msgs.length ? msgs : text.split("\n").slice(-30)) : [] });
     }));
 }
