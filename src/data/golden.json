@@ -8217,11 +8217,20 @@
       "medkit",
       "targe",
       "feather token",
-      "robe of stars"
+      "robe of stars",
+      "deck of cards",
+      "the deck",
+      "time shield",
+      "sixteen rings",
+      "ruby ring",
+      "encounter 1 exotic"
     ],
     "reject": [
       "Bag of Holding",
-      "Vorpal Sword"
+      "Vorpal Sword",
+      "cards",
+      "watch",
+      "shield"
     ]
   },
   "campaign-faction": {
@@ -34792,10 +34801,13 @@
       "double nat 1",
       "vesper",
       "crowbar",
-      "bathhouse"
+      "bathhouse",
+      "slept with raidriar",
+      "dated raidriar"
     ],
     "reject": [
-      "drove a car"
+      "drove a car",
+      "had sex"
     ]
   },
   "berke-catch": {
@@ -35912,6 +35924,32 @@
       "lobster",
       "ramen",
       "coffee"
+    ]
+  },
+  "dnd-time-spell": {
+    "accept": [
+      "time stop",
+      "temporal stasis",
+      "time warp",
+      "stasis",
+      "reality break"
+    ],
+    "reject": [
+      "fireball",
+      "time"
+    ]
+  },
+  "infinity-blade": {
+    "accept": [
+      "ausar the vile",
+      "dodge",
+      "magic",
+      "titan",
+      "isaline",
+      "troy baker"
+    ],
+    "reject": [
+      "fireball"
     ]
   }
 }
