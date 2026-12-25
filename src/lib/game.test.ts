@@ -9,7 +9,8 @@ import { guessRow } from "./guesslog.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
-import { answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
+import { type Ev, type Room, answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
+import { BANTER_GAP, GAP, lineFor, whiffs, wait } from "./lines.ts";
 import { packets } from "./net.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -395,7 +396,7 @@ test("the editor's old test cases follow James's edits, and only those", () => {
   assert.deepEqual(moved, ["fortnite", "Catan", "Asa"]);
 });
 
-test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
+test("Nerf This!: Krillion's Puffer Party rules, a whole match", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver"), names = ["Lewis Hamilton", "Max Verstappen", "Fernando Alonso", "Charles Leclerc", "Lando Norris", "Carlos Sainz", "George Russell", "Oscar Piastri"];
   const say = (id: string, text: string, now: number) => answer(r, f, id, r.turn, judge(p, text), now);
   const hi = (now: number) => r.seats.forEach((s) => (s.seen = now));
@@ -456,7 +457,7 @@ test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
   assert.ok(r.seats.every((s) => s.alive && s.lives === 2 && !s.score) && r.seats.length === 4, "play again: everyone's back in");
 });
 
-test("Pass the Bomb: whiff on a prompt, and it's a new one when the bomb comes back to you", () => {
+test("Nerf This!: whiff on a prompt, and it's a new one when the bomb comes back to you", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver");
   for (const id of ["a", "b"]) join(r, id, id, "x", 0);
   start(r, f, 0, () => 0);
@@ -470,7 +471,7 @@ test("Pass the Bomb: whiff on a prompt, and it's a new one when the bomb comes b
   assert.deepEqual([r.phase, r.holder, r.events.at(-1)!.kind, r.events.at(-1)!.who, f.deal, f.left], ["swap", "a", "fresh", "a", true, 15_000]);
 });
 
-test("Pass the Bomb: someone who vanishes is out, and the newest host's room wins", () => {
+test("Nerf This!: someone who vanishes is out, and the newest host's room wins", () => {
   const r = newRoom("KRLP", "a"), f = newFuse();
   for (const id of ["a", "b", "c"]) join(r, id, id, "x", 0);
   start(r, f, 0, () => 0.5);
@@ -488,7 +489,7 @@ test("Pass the Bomb: someone who vanishes is out, and the newest host's room win
   assert.notEqual(newer(at(2, "b", 1), at(2, "c", 1)), newer(at(2, "c", 1), at(2, "b", 1))); // two hosts at once: one gives way
 });
 
-test("Pass the Bomb: a right answer to the question before says so, and stays a miss", () => {
+test("Nerf This!: a right answer to the question before says so, and stays a miss", () => {
   const dungeon = get("destiny-dungeon"), crit = get("lol-crit-item");
   const o = late(judge(crit, "Duality"), dungeon, crit);
   assert.equal(o.tier, "miss");
@@ -496,6 +497,21 @@ test("Pass the Bomb: a right answer to the question before says so, and stays a 
   assert.doesNotMatch(late(judge(crit, "zzqx"), dungeon, crit).message, /last question/);
   assert.doesNotMatch(late(judge(crit, "Duality"), undefined, crit).message, /last question/);
   assert.notEqual(late(judge(crit, "Infinity Edge"), dungeon, crit).tier, "miss");
+});
+
+test("Nerf This!: one D.Va line at a time, with quiet in between, and the roasts only from the third wrong guess in a row", () => {
+  assert.equal(wait(false, 0, -1e9), 0);
+  for (const big of [true, false]) assert.notEqual(wait(big, 1000, 2000), 0, "never over a line that's playing");
+  assert.equal(wait(true, 2000, 2000), GAP);
+  assert.equal(wait(false, 2000 + BANTER_GAP - 1, 2000), undefined, "banter doesn't queue up");
+  assert.equal(wait(false, 2000 + BANTER_GAP, 2000), 0);
+  const ev = (seq: number, kind: Ev["kind"], who = "b") => ({ seq, kind, who, q: "x" });
+  const r = { events: [ev(1, "miss"), ev(2, "pass"), ev(3, "miss"), ev(4, "repeat"), ev(5, "miss")] } as Room;
+  assert.deepEqual(r.events.map((e) => whiffs(e, r)), [1, 0, 1, 2, 3]);
+  assert.equal(lineFor(r.events[3], r, "a", 0.9), undefined);
+  assert.ok(lineFor(r.events[3], r, "a", 0)!.lines.includes("nicetry"));
+  assert.ok(lineFor(r.events[4], r, "a", 0.9)!.lines.includes("theyrecooked"));
+  assert.equal(lineFor(r.events[4], r, "b", 0), undefined, "she never roasts you for your own guess");
 });
 
 test("relay packets survive being cut up or glued together", () => {

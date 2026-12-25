@@ -29,6 +29,9 @@
       "Salty",
       "Licorish",
       "lifes 2 short",
+      "Goblin Fire",
+      "Good Day",
+      "WDA",
       "Get Going",
       "Shaking"
     ],
@@ -381,7 +384,9 @@
       "Billionare",
       "Stuck in the Midle",
       "BATTER UP",
-      "Sugar Honey Iced Tea"
+      "Sugar Honey Iced Tea",
+      "Woke Up Tokyo",
+      "Clap Your Hands"
     ],
     "reject": [
       "How You Like That",
@@ -904,7 +909,11 @@
       "Archives have no doors",
       "The Piston Door",
       "piston door",
-      "pistion door"
+      "pistion door",
+      "mcdonald's",
+      "tobu kill",
+      "poisoned tea",
+      "wise boar"
     ],
     "reject": [
       "Infinity Blade",
@@ -2001,11 +2010,14 @@
       "Michi",
       "Aurora",
       "Ako",
+      "Nina",
       "Jurin",
+      "Chisa",
+      "Hinata",
       "Harvey",
-      "Nina Hillman",
       "Shoo",
       "Yukika",
+      "Coco",
       "Juri Takahashi",
       "Hiichan"
     ],
@@ -2275,8 +2287,7 @@
       "Belt",
       "Shusheis Mana Jug",
       "Lord Doms",
-      "Zeke",
-      "Lord Van Damm"
+      "Zeke"
     ],
     "reject": [
       "Trinity Force",
@@ -2421,7 +2432,8 @@
       "Heimerdiner",
       "Trist",
       "Tris",
-      "Mumu"
+      "Mumu",
+      "Cork"
     ],
     "reject": [
       "Annie",
@@ -2514,7 +2526,12 @@
       "Fanny pack backpack",
       "fanny pack",
       "Paladin's Placebo",
-      "paladins placbo"
+      "paladins placbo",
+      "gravity orb",
+      "parrying sword",
+      "johnny",
+      "schrodinger's cat",
+      "pumpkin bomb"
     ],
     "reject": [
       "Tyler1's Bloodrush",
@@ -8025,7 +8042,11 @@
       "Philippa",
       "spacius",
       "Dia Josh",
-      "Garrick Ironhand"
+      "Garrick Ironhand",
+      "grey",
+      "ramen",
+      "camellia",
+      "eva"
     ],
     "reject": [
       "Gandalf",
@@ -8128,7 +8149,10 @@
       "clock tower",
       "bathhouse",
       "palace",
-      "maze"
+      "maze",
+      "temple",
+      "meat shop",
+      "the raid"
     ],
     "reject": [
       "Waterdeep",
@@ -8155,7 +8179,10 @@
       "zombies",
       "gelatinous cube",
       "gel cube",
-      "roper"
+      "roper",
+      "skeleton",
+      "phase spider",
+      "rust monster"
     ],
     "reject": [
       "Beholder",
@@ -8201,7 +8228,11 @@
       "eon concord",
       "empire",
       "searazion",
-      "brann"
+      "brann",
+      "pigmen",
+      "pirates",
+      "house highvale",
+      "cowboys"
     ],
     "reject": [
       "Harpers",
@@ -32814,7 +32845,11 @@
       "percy",
       "hatman",
       "grok",
-      "old betsy"
+      "old betsy",
+      "cyrus",
+      "skrolk",
+      "the farmer",
+      "holmes"
     ],
     "reject": [
       "Strahd",
@@ -32828,7 +32863,8 @@
       "misty step",
       "speak with animals",
       "speak with the dead",
-      "hold person"
+      "hold person",
+      "charm person"
     ],
     "reject": [
       "Fireball",
@@ -32880,7 +32916,8 @@
       "shackles",
       "sewing kit",
       "buttons",
-      "dagger"
+      "dagger",
+      "electric shackles"
     ],
     "reject": [
       "Infinity Blade",
@@ -32896,7 +32933,8 @@
       "potion",
       "diagnosis",
       "shares",
-      "investment"
+      "investment",
+      "garrick's joke"
     ],
     "reject": [
       "Gold",
@@ -32914,7 +32952,11 @@
       "bomb",
       "riftbound",
       "vending machine",
-      "villagers"
+      "villagers",
+      "emotional damage",
+      "red virus",
+      "hatman",
+      "chimera"
     ],
     "reject": [
       "Tarrasque",
@@ -32933,7 +32975,10 @@
       "cows",
       "bird statue",
       "gelatinous cube",
-      "roper"
+      "roper",
+      "hatman",
+      "diajosh",
+      "hooded man"
     ],
     "reject": [
       "Oryx",
@@ -32949,7 +32994,9 @@
       "reaver",
       "weaponsmith",
       "watch commander",
-      "finance director"
+      "finance director",
+      "gnomeo",
+      "qhrotch"
     ],
     "reject": [
       "Barista",
@@ -33028,7 +33075,12 @@
     "accept": [
       "eldritch blast",
       "fainted",
-      "chimera"
+      "chimera",
+      "died",
+      "killed the cow",
+      "ferryman",
+      "wheelbarrow",
+      "mating call"
     ],
     "reject": [
       "stole a dragon"
@@ -33038,7 +33090,14 @@
     "accept": [
       "milked a cow",
       "vending machine",
-      "pants fell down"
+      "pants fell down",
+      "shiori",
+      "killed akio",
+      "chester",
+      "monetary",
+      "threatened a tpk",
+      "hatman",
+      "eat eat eat"
     ],
     "reject": [
       "cast wish"
@@ -33048,7 +33107,13 @@
     "accept": [
       "bathroom",
       "flaming sphere",
-      "sombrero"
+      "sombrero",
+      "antidote",
+      "tracking coins",
+      "poisoned by masla",
+      "robe of stars",
+      "custodian",
+      "lent aurelin money"
     ],
     "reject": [
       "tamed a dragon"
@@ -33058,7 +33123,11 @@
     "accept": [
       "thrown in the water",
       "waterproof",
-      "named after josh"
+      "named after josh",
+      "shiori",
+      "washed ashore",
+      "grabbed by a giant bird",
+      "joined the party"
     ],
     "reject": [
       "became king"
@@ -33070,7 +33139,8 @@
       "bath water",
       "restraining order",
       "vaccine",
-      "movie pass"
+      "movie pass",
+      "decanter of endless water"
     ],
     "reject": [
       "health potion"
@@ -33357,7 +33427,10 @@
       "berke sacrifices his wife",
       "custom items",
       "indian family",
-      "gay character"
+      "gay character",
+      "crossroads finale",
+      "swimming",
+      "wife sacrifice"
     ],
     "reject": [
       "rat king",
@@ -33379,7 +33452,10 @@
       "invocation of fire",
       "teleport",
       "matt spamming enemies",
-      "berke in a cam campaign"
+      "berke in a cam campaign",
+      "1v1",
+      "puzzle",
+      "teleportation"
     ],
     "reject": [
       "crossroads",

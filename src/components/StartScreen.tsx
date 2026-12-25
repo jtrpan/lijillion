@@ -13,7 +13,7 @@ const SIZE: Record<string, number> = {};
 for (const p of PLAYABLE) SIZE[packOf(p)] = (SIZE[packOf(p)] ?? 0) + 1;
 const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK].filter((n) => SIZE[n]); // no switch for a pack with nothing in it yet
 
-/** Toggle chips: which categories Practice (saved on this device) or a Pass the Bomb lobby deals from. Without `save` they only show it. */
+/** Toggle chips: which categories Practice (saved on this device) or a Nerf This! lobby deals from. Without `save` they only show it. */
 export function Packs({ off, save, title, note, open }: { off: string[]; save?: (next: string[]) => void; title: string; note: string; open: boolean }) {
   const n = packPool(off).length;
   return (
@@ -111,7 +111,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
     setOff(next);
     setOffPacks(next);
   };
-  const none = !packPool(off).length; // every category off: nothing to deal, so no Practice (Pass the Bomb then plays them all)
+  const none = !packPool(off).length; // every category off: nothing to deal, so no Practice (Nerf This! then plays them all)
 
   return (
     <div className="space-y-7 text-center">
@@ -171,7 +171,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           🗓️ Archive
         </button>
         <button className={BTN_GHOST} onClick={onParty}>
-          💣 Pass the Bomb
+          💥 Nerf This!
         </button>
         <button className={BTN_GHOST} onClick={onStats}>
           🏆 Career Profile
@@ -179,7 +179,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
       </div>
 
       {none && <p className="text-sm font-bold text-yellow-200">Every category is off: turn one on below for Practice.</p>}
-      <Packs off={off} save={save} title="Pick your categories" note="for Practice & Pass the Bomb · " open={off.length > 0} />
+      <Packs off={off} save={save} title="Pick your categories" note="for Practice & Nerf This! · " open={off.length > 0} />
 
       <details className={`${CARD} text-left`}>
         <summary className="-my-2 cursor-pointer py-2 text-lg font-black">How to play</summary>
@@ -189,7 +189,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           <li>Rarer answer = bigger play = more points. Perfect match: 700.</li>
           <li>Each prompt has one secret answer that scores Play of the Game. You see them all after the last round.</li>
           <li>Practice: play forever, your streak stays safe. Pick your categories to play only the ones you want.</li>
-          <li>Pass the Bomb: online with the group. One of you hosts, the rest join by link. Name an answer to throw the bomb on before it blows up.</li>
+          <li>Nerf This!: online with the group. One of you hosts, the rest join by link. D.Va's mech is about to blow: name an answer to boost it to the next player before it blows up.</li>
         </ul>
         <p className="mt-4 font-black">The kill feed (worst to best)</p>
         <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
