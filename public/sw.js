@@ -1,5 +1,5 @@
 // Service worker: fresh when online, cached when offline (or when the connection hangs), and never half of a new build.
-const CACHE = "mattillion-v4"; // v3 holds lists that start an old copy of the game (see veilAnswers in vite.config.ts)
+const CACHE = "lijillion-v1"; // "mattillion-*" are caches from the old address
 const here = (f) => new URL(f, self.registration.scope).href;
 const ANY = { ignoreVary: true }; // a script asked for by the page and by this worker is the same file, whatever "Vary: Origin" says
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -54,7 +54,7 @@ self.addEventListener("install", (e) =>
 
 self.addEventListener("activate", (e) =>
   // Other sites live on this origin: only this game's old caches go.
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("mattillion-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())),
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^(mattillion|lijillion)-/.test(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())),
 );
 
 // The page asks for the lists once it has settled (main.tsx), not while the first match is loading.

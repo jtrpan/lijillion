@@ -1816,7 +1816,9 @@
       "for honor",
       "csgo",
       "among us",
-      "nightreign"
+      "nightreign",
+      "r6s",
+      "ssbu"
     ],
     "reject": [
       "Mario Party",
@@ -1881,7 +1883,9 @@
       "arbys",
       "boston pizza",
       "lonestar",
-      "happy lamb"
+      "happy lamb",
+      "mcds",
+      "starbs"
     ],
     "reject": [
       "Swiss Chalet",
@@ -3438,7 +3442,8 @@
       "Terran",
       "James",
       "table",
-      "qzxvkj"
+      "qzxvkj",
+      "Creep Tumor"
     ]
   },
   "sens-player": {
@@ -3611,11 +3616,6 @@
       "celery seed",
       "coriander seeds",
       "fresh basil",
-      "green onion",
-      "scallion",
-      "shallot",
-      "bouillon",
-      "nutritional yeast",
       "rose hip",
       "dried parsley",
       "tony chachere",
@@ -3624,7 +3624,6 @@
       "ginger powder",
       "cocoa",
       "lemon zest",
-      "tea",
       "hibiscus",
       "italian herbs",
       "mixed herbs",
@@ -3651,7 +3650,11 @@
       "Honey",
       "James",
       "table",
-      "qzxvkj"
+      "qzxvkj",
+      "Bouillon",
+      "Nutritional yeast",
+      "Shallot",
+      "Green onion"
     ]
   },
   "tft-bf-sword-item": {
@@ -4883,7 +4886,8 @@
       "Kalec",
       "Amalgadon",
       "Nightmare Amalgam",
-      "Vael"
+      "Vael",
+      "Atramedes"
     ],
     "reject": [
       "Sellemental",
@@ -7437,10 +7441,7 @@
       "Dirty",
       "Backdoor",
       "Breezers",
-      "Cookie",
       "Tarp off",
-      "Buckle",
-      "Jesus save",
       "Riding the pine",
       "Wheel snipe celly",
       "Hoser",
@@ -7480,8 +7481,6 @@
       "roof",
       "roof daddy",
       "roofed it",
-      "changeup",
-      "wobbler",
       "paddle down",
       "stand on his head",
       "blue paint",
@@ -7494,18 +7493,13 @@
       "hosers",
       "sweater",
       "tape job",
-      "tilt the ice",
       "call up",
       "wagon",
       "rocket",
       "zam",
-      "cookies",
       "chel",
-      "keepaway",
       "giver",
       "give'r",
-      "donkey",
-      "donkeys",
       "the show",
       "bottom six",
       "fourth liner",
@@ -8025,6 +8019,7 @@
       "bench",
       "press box",
       "waivers",
+      "waiver",
       "scratched",
       "arizona",
       "nashville"
@@ -8424,9 +8419,6 @@
       "bracelets",
       "wristbands",
       "cans",
-      "Shoes",
-      "Towels",
-      "Pretzels",
       "Tennis balls",
       "Frisbees",
       "Sex toys",
@@ -9766,7 +9758,9 @@
       "julian mckenzie",
       "buccigross",
       "bob mckenzie",
-      "bobby mac"
+      "bobby mac",
+      "bob",
+      "pierre"
     ],
     "reject": [
       "JFresh",
@@ -12224,7 +12218,8 @@
       "Stick",
       "James",
       "table",
-      "zqxjv"
+      "zqxjv",
+      "Milk Bucket"
     ]
   },
   "dnd-cantrip": {
@@ -21372,7 +21367,8 @@
       "Seattle Supersonics",
       "Expos",
       "Halifax Mooseheads",
-      "Seattle Metropolitans"
+      "Seattle Metropolitans",
+      "Toronto Blueshirts"
     ]
   },
   "twice-single": {
@@ -21769,7 +21765,6 @@
       "Ice pack",
       "Hoodie",
       "Stretcher",
-      "Seizure pad",
       "Towel",
       "Phone",
       "Goggles",
@@ -21903,8 +21898,6 @@
       "Gravol",
       "Pepto",
       "Stethoscope",
-      "Sutures",
-      "Needle",
       "Tampons",
       "Splinter remover",
       "Razor",
@@ -21939,7 +21932,6 @@
       "eye drops",
       "cotton",
       "swabs",
-      "stitches",
       "super glue",
       "duct tape",
       "first aid tape",
@@ -21963,7 +21955,6 @@
       "electrolyte packets",
       "matches",
       "candle",
-      "compass",
       "multitool",
       "swiss army knife",
       "cast",
@@ -21971,7 +21962,6 @@
       "wound cleaner",
       "Cortisone cream",
       "Blister pads",
-      "Suture kit",
       "Accident report form",
       "Barf bag"
     ],
@@ -22600,8 +22590,6 @@
       "velcro straps",
       "velcro",
       "sports bra",
-      "gatorade",
-      "mouthwash",
       "hockey tape remover",
       "sweat towel",
       "dryer rack",
@@ -23415,12 +23403,12 @@
       "Mecha base",
       "labs",
       "sublevel",
-      "downtown samoa"
+      "downtown samoa",
+      "temple"
     ],
     "reject": [
       "ilios",
       "lijiang tower",
-      "temple",
       "kings row",
       "point a",
       "hanamura"
@@ -26857,10 +26845,10 @@
       "catch",
       "thunderstorm",
       "tough luck",
-      "i would have been your daddy"
+      "i would have been your daddy",
+      "fog"
     ],
     "reject": [
-      "fog",
       "envy",
       "sputnik",
       "bandana",
@@ -28174,7 +28162,6 @@
       "Classical",
       "R&B",
       "Boy Band",
-      "Superstar",
       "Synthwave",
       "Indie",
       "Producer",
@@ -28665,7 +28652,8 @@
       "plate armor",
       "potion",
       "wizard",
-      "Polearm"
+      "Polearm",
+      "Unarmed Strike"
     ]
   },
   "dnd-armor": {
@@ -32583,7 +32571,9 @@
       "electricity",
       "lightning"
     ],
-    "reject": []
+    "reject": [
+      "Shadow"
+    ]
   },
   "pokemon-legendary": {
     "accept": [
@@ -32885,14 +32875,12 @@
       "britannia bay",
       "st claire gardens",
       "hog's back",
-      "riverside",
       "beaconhill north",
       "civic",
       "chapman mills",
       "arcadia",
       "jackson trails",
       "fernbank",
-      "st laurent",
       "Wateridge Village",
       "Preston Street"
     ],
@@ -33000,10 +32988,8 @@
       "chow mein",
       "gai lan",
       "chinese broccoli",
-      "egg waffle",
       "coconut jelly",
       "jello",
-      "red bean soup",
       "shrimp rolls",
       "crystal dumpling",
       "pan fried dumplings",
@@ -34583,7 +34569,8 @@
   "hsbg-undead": {
     "accept": [
       "Amalgadon",
-      "Nightmare Amalgam"
+      "Nightmare Amalgam",
+      "Radio Star"
     ],
     "reject": []
   },
@@ -34685,9 +34672,20 @@
   "merry-christmas": {
     "accept": [
       "merry christmas",
+      "Merry Christmas, boys",
+      "merry xmas boys",
+      "happy xmas",
+      "merry christmas lads",
+      "merry christmas everyone",
       "merry xmas",
       "happy hanukkah",
-      "merry crisis"
+      "merry crisis",
+      "joyeux noel",
+      "frohe weihnachten",
+      "圣诞快乐",
+      "sheng dan kuai le",
+      "メリークリスマス",
+      "meri kurisumasu"
     ],
     "reject": [
       "Happy Birthday"
@@ -34876,7 +34874,9 @@
       "siege",
       "tarkov",
       "val",
-      "cod"
+      "cod",
+      "d2",
+      "ow2"
     ],
     "reject": [
       "stardew valley"
@@ -34898,7 +34898,9 @@
     "accept": [
       "audi",
       "aston",
-      "merc"
+      "merc",
+      "rbr",
+      "beemer"
     ],
     "reject": [
       "bugatti"
@@ -35027,7 +35029,8 @@
       "Kiri",
       "Hog",
       "Sigma",
-      "Zen"
+      "Zen",
+      "monkey"
     ],
     "reject": [
       "Phillipa"
@@ -35038,7 +35041,12 @@
       "VoG",
       "DSC",
       "Crota",
-      "Last Wish"
+      "Last Wish",
+      "LW",
+      "CE",
+      "spire",
+      "pit",
+      "scourge"
     ],
     "reject": [
       "Tarkov"
@@ -35083,7 +35091,9 @@
       "charles",
       "max",
       "hulk",
-      "george"
+      "george",
+      "nando",
+      "pierre"
     ],
     "reject": [
       "Tarkov"
@@ -35153,7 +35163,9 @@
       "max",
       "kimi",
       "bort",
-      "george"
+      "george",
+      "gabi",
+      "isack"
     ],
     "reject": [
       "Tarkov"
