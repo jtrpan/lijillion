@@ -9159,7 +9159,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Lee Sung-kyung", tier: "deep-cut", points: 85,
         note: "Weightlifting Fairy Kim Bok-joo herself. She started as a YG model." },
       { text: "Asa", tier: "schooler", points: 30,
-        note: "Half of this prompt exists because of her. James knows what he did." },
+        note: "One of the two Japanese members of BABYMONSTER, with Ruka. The hint was about her." },
       { text: "Ahyeon", tier: "rare", points: 60,
         note: "Missed the first debut, came back, and the group debuted properly on April 1, 2024." },
       { text: "Ruka", tier: "rare", points: 60,
