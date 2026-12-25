@@ -31,6 +31,8 @@ export interface Outcome {
   message: string;
   /** Not a final answer: "check your spelling", the clock keeps running. */
   retry?: boolean;
+  /** Wrong guesses made on the way (they only cost time): the result screen offers "should count!" for them. */
+  misses?: string[];
 }
 
 export const CAPPED = "One everyday word pays a Final Blow at most; the full name pays more";

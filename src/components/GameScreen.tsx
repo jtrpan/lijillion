@@ -32,10 +32,14 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
   const retried = useRef("");
+  const misses = useRef<string[]>([]);
+  const missed = (o?: Outcome) => {
+    if (o?.tier === "miss" && !o.matched && !misses.current.includes(o.input)) misses.current.push(o.input);
+  };
   const send = (o: Outcome) => {
     if (sent.current) return;
     sent.current = true;
-    onSubmit(o);
+    onSubmit(misses.current.length ? { ...o, misses: misses.current } : o);
   };
   const checking = useRef(false); // a live check in flight: the clock waits for it, then the miss stands
   const [checkingUi, setCheckingUi] = useState(false);
@@ -43,6 +47,7 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
     if (left > 0 || checking.current) return;
     // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else it's a whiff with no answer.
     const o = text.trim() ? judge(prompt, text) : undefined;
+    missed(o);
     send(o && o.tier !== "miss" ? o : timeoutOutcome(prompt));
   });
   useEffect(() => {
@@ -90,6 +95,7 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
       return setHint(keepShooting ? `${o.message} Fix it and shoot again.` : o.message);
     }
     if (o.tier === "miss" && keepShooting) {
+      missed(o);
       setText("");
       return setHint(`${o.message} Keep shooting!`);
     }

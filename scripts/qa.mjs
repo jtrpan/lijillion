@@ -101,6 +101,20 @@ const smallTargets = (page) => page.evaluate(() => [...document.querySelectorAll
 const noSideScroll = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 try {
+  test("should count", async () => {
+    const { page, close } = await player();
+    await queue(page);
+    await current(page);
+    await say(page, "zzqx"); await say(page, "blorbo");
+    await page.clock.runFor(26_000);
+    const claims = page.getByRole("button", { name: "should count!" });
+    check("out of time: every wrong guess can be sent to James", (await seen(claims)) && (await claims.count()) === 2, String(await claims.count()));
+    await shot(page, "should-count");
+    await claims.first().click();
+    await page.clock.runFor(300);
+    check("...and sending it says so", await seen(page.getByRole("button", { name: /Sent!|Copied/ })));
+    await close();
+  });
   test("sizes", async () => {
     await Promise.all(Object.keys(SIZES).map(async (size) => {
       const { page, errors, outside, close } = await player({ size });
@@ -176,6 +190,8 @@ try {
         check("part of several names asks", await seen(page.getByText(/Which one|Check your spelling/)));
         await say(page, good(p));
       } else await say(page, good(p));
+      if (i === 0) check("a wrong guess can still be sent to James after scoring", await seen(page.getByRole("button", { name: "“zzqx” should count!" })));
+      if (i === 1) check("no 'should count' button without a wrong guess", (await seen(page.getByRole("button", { name: "Next round" }))) && !(await page.getByRole("button", { name: "should count!" }).count()));
       await next(page);
     }
     check("Match #1 is the pinned seven and ends on merry-christmas", ids.join() === diveFor("2026-12-25").map((p) => p.id).join() && ids[6] === "merry-christmas", ids.join());

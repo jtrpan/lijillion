@@ -19,7 +19,7 @@ export function TopAnswer({ prompt, className = "" }: { prompt: Prompt; classNam
   );
 }
 
-/** On a miss: send James the answer that should have counted. The site is static (GitHub Pages), so it goes out through the phone's share sheet, or the clipboard. */
+/** For a wrong guess: send James the answer that should have counted. The site is static (GitHub Pages), so it goes out through the phone's share sheet, or the clipboard. */
 export function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
   const [sent, setSent] = useState("");
   const text = `Lijillion: "${input}" should count for "${prompt.prompt}" (${prompt.id})`;
@@ -35,7 +35,7 @@ export function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }
   };
   return (
     <button onClick={send} className={`${BTN_GHOST} w-full text-sm`}>
-      {sent || "That should count! →  tell James"}
+      {sent || `“${input}” should count! →  tell James`}
     </button>
   );
 }
@@ -133,7 +133,9 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
           <span className="shrink-0 text-xs text-ink/60">Apple Music ↗</span>
         </a>
       )}
-      {outcome.tier === "miss" && outcome.input && !outcome.retry && <ShouldCount prompt={prompt} input={outcome.input} />}
+      {(outcome.misses ?? (outcome.tier === "miss" && outcome.input && !outcome.retry ? [outcome.input] : [])).slice(-3).map((x) => (
+        <ShouldCount key={x} prompt={prompt} input={x} />
+      ))}
       <button ref={next} disabled={!ready} onClick={onNext} className={`${BTN_PRIMARY} w-full text-lg`}>
         {last ? "See the results →" : "Next round →"}
       </button>
