@@ -2505,7 +2505,12 @@
       "fanny pack",
       "Paladin's Placebo",
       "paladins placbo",
-      "Bag of Holding"
+      "Bag of Holding",
+      "gravity orb",
+      "parrying sword",
+      "johnny",
+      "schrodinger's cat",
+      "pumpkin bomb"
     ],
     "reject": [
       "Tyler1's Bloodrush",
@@ -8015,7 +8020,11 @@
       "Philippa",
       "spacius",
       "Dia Josh",
-      "Garrick Ironhand"
+      "Garrick Ironhand",
+      "grey",
+      "ramen",
+      "camellia",
+      "eva"
     ],
     "reject": [
       "Gandalf",
@@ -32888,7 +32897,8 @@
       "shackles",
       "sewing kit",
       "buttons",
-      "dagger"
+      "dagger",
+      "electric shackles"
     ],
     "reject": [
       "Infinity Blade",
@@ -32904,7 +32914,8 @@
       "potion",
       "diagnosis",
       "shares",
-      "investment"
+      "investment",
+      "garrick's joke"
     ],
     "reject": [
       "Gold",
@@ -32964,7 +32975,9 @@
       "reaver",
       "weaponsmith",
       "watch commander",
-      "finance director"
+      "finance director",
+      "gnomeo",
+      "qhrotch"
     ],
     "reject": [
       "Barista",
@@ -33107,7 +33120,8 @@
       "bath water",
       "restraining order",
       "vaccine",
-      "movie pass"
+      "movie pass",
+      "decanter of endless water"
     ],
     "reject": [
       "health potion"
