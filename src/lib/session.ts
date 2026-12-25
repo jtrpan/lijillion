@@ -1,4 +1,4 @@
-// One player's seat in a Pass the Bomb lobby. The first browser hosts: it runs the rules (party.ts), judges the answers and
+// One player's seat in a Nerf This! lobby. The first browser hosts: it runs the rules (party.ts), judges the answers and
 // sends everyone the whole Room after every change. If the host goes quiet, the next player's browser takes over from its
 // own copy, so a locked phone doesn't end the match.
 import type { Prompt } from "../data/prompts.ts";
@@ -281,7 +281,7 @@ export class Session {
       if (e.kind === "pass" || e.kind === "pop") this.typing = { ...this.typing, [e.who]: "" };
       const p = promptById(e.q);
       if (e.who === this.me.id && p && e.text && (e.kind === "pass" || e.kind === "miss" || e.kind === "ask")) {
-        logGuess("Pass the Bomb", `Q${r.q?.n ?? ""}`, p.prompt, e.text, { id: p.id, input: e.text, tier: e.tier ?? "miss", points: e.points ?? 0, matched: e.matched, message: "", retry: e.kind === "ask" });
+        logGuess("Nerf This!", `Q${r.q?.n ?? ""}`, p.prompt, e.text, { id: p.id, input: e.text, tier: e.tier ?? "miss", points: e.points ?? 0, matched: e.matched, message: "", retry: e.kind === "ask" });
         if (e.kind === "miss" && !this.misses.some((m) => m.q === p.id && m.text === e.text)) this.misses = [...this.misses, { q: p.id, text: e.text }].slice(-6);
       }
       this.onEvent(e, r);

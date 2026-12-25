@@ -1,4 +1,4 @@
-// Pass the Bomb: the rules, as plain functions on one Room object. Same rules and numbers as Krillion's Puffer Party
+// Nerf This!: the rules, as plain functions on one Room object. Same rules and numbers as Krillion's Puffer Party
 // (its FAQ and its page's own default settings): a 10-30 s fuse of random length that keeps burning as the bomb is passed, at least
 // 8 s for whoever gets it, 2 lives, a heart per 600 points. Only the hosting browser runs these; everyone else gets the Room.
 import type { Prompt, Tier } from "../data/prompts.ts";

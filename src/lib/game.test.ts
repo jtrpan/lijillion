@@ -395,7 +395,7 @@ test("the editor's old test cases follow James's edits, and only those", () => {
   assert.deepEqual(moved, ["fortnite", "Catan", "Asa"]);
 });
 
-test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
+test("Nerf This!: Krillion's Puffer Party rules, a whole match", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver"), names = ["Lewis Hamilton", "Max Verstappen", "Fernando Alonso", "Charles Leclerc", "Lando Norris", "Carlos Sainz", "George Russell", "Oscar Piastri"];
   const say = (id: string, text: string, now: number) => answer(r, f, id, r.turn, judge(p, text), now);
   const hi = (now: number) => r.seats.forEach((s) => (s.seen = now));
@@ -456,7 +456,7 @@ test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
   assert.ok(r.seats.every((s) => s.alive && s.lives === 2 && !s.score) && r.seats.length === 4, "play again: everyone's back in");
 });
 
-test("Pass the Bomb: whiff on a prompt, and it's a new one when the bomb comes back to you", () => {
+test("Nerf This!: whiff on a prompt, and it's a new one when the bomb comes back to you", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver");
   for (const id of ["a", "b"]) join(r, id, id, "x", 0);
   start(r, f, 0, () => 0);
@@ -470,7 +470,7 @@ test("Pass the Bomb: whiff on a prompt, and it's a new one when the bomb comes b
   assert.deepEqual([r.phase, r.holder, r.events.at(-1)!.kind, r.events.at(-1)!.who, f.deal, f.left], ["swap", "a", "fresh", "a", true, 15_000]);
 });
 
-test("Pass the Bomb: someone who vanishes is out, and the newest host's room wins", () => {
+test("Nerf This!: someone who vanishes is out, and the newest host's room wins", () => {
   const r = newRoom("KRLP", "a"), f = newFuse();
   for (const id of ["a", "b", "c"]) join(r, id, id, "x", 0);
   start(r, f, 0, () => 0.5);
@@ -488,7 +488,7 @@ test("Pass the Bomb: someone who vanishes is out, and the newest host's room win
   assert.notEqual(newer(at(2, "b", 1), at(2, "c", 1)), newer(at(2, "c", 1), at(2, "b", 1))); // two hosts at once: one gives way
 });
 
-test("Pass the Bomb: a right answer to the question before says so, and stays a miss", () => {
+test("Nerf This!: a right answer to the question before says so, and stays a miss", () => {
   const dungeon = get("destiny-dungeon"), crit = get("lol-crit-item");
   const o = late(judge(crit, "Duality"), dungeon, crit);
   assert.equal(o.tier, "miss");

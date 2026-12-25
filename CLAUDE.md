@@ -29,13 +29,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - `src/lib/scoring.ts`: judge() (correction cap, "Check your spelling" retry), tiers, ranks, share text.
 - `src/lib/validate.ts`: bank rules shared by the tests and scripts/check.mjs. `src/lib/lists*.ts`: list registry + loaders.
 - `src/lib/daily.ts`: date keys, dive selection, localStorage records, streaks.
-- Pass the Bomb (online): `src/lib/party.ts` rules on one Room object, `session.ts` hosting/joining/taking over, `net.ts` relays + WebRTC, `components/Party.tsx`.
+- Nerf This! (online): `src/lib/party.ts` rules on one Room object, `session.ts` hosting/joining/taking over, `net.ts` relays + WebRTC, `components/Party.tsx`.
 - `src/lib/game.test.ts`: the build gate.
 - `docs/`: AUDIT (old engine), MATCHING_DESIGN, KRILLION_RESEARCH, MATT_FACTS_NEEDED, PLAN.
 - `public/sw.js`: tiny network-first service worker (offline after first visit).
 
 ## Rules for prompt content
-- **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Pass the Bomb:
+- **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Nerf This!:
   on the final screen), unless the player scored it. Hints and notes must not name it either.
 - Players: the group, mostly from Ottawa. Short, simple prompts; no book trivia; easy geography is fine. **No in-game cosmetics** (skins etc).
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.

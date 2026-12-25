@@ -3,15 +3,17 @@ import { packPool, promptById } from "../lib/daily.ts";
 import { here, live, MAX_SEATS, RULES, type Ev, type Room, type Rule, type Seat } from "../lib/party.ts";
 import { TIERS, type Outcome } from "../lib/scoring.ts";
 import { cleanCode, newCode, newId, savedSeat, Session } from "../lib/session.ts";
-import { play } from "../lib/sound.ts";
+import { findSong, LOBBY_SONGS, playSong, stopSong, WIN_SONG, type Music, type Track } from "../lib/music.ts";
+import { cheer, play, soundOn } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
+import { Mech } from "./Dva.tsx";
 import { ShouldCount, TopAnswer } from "./Feedback.tsx";
 import { playSound } from "./GameScreen.tsx";
 import { Packs } from "./StartScreen.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, Overlay, TierBadge } from "./ui.tsx";
 
-const FACES = ["🐡", "🦍", "🐹", "🐸", "🦊", "🐲", "🤖", "👻", "🥷", "🧙", "🦖", "🐐", "🐻", "🍁"];
+const FACES = ["🐰", "🎮", "🎤", "💖", "🐯", "🐻", "🦊", "🐱", "🦍", "🐹", "🐸", "🐲", "🐡", "👻"];
 const store = (k: string, v?: string) => {
   try {
     if (v !== undefined) localStorage.setItem(`mattillion:${k}`, v);
@@ -38,6 +40,10 @@ export function Party({ invite, onExit, onLive }: { invite: string; onExit: () =
     setS(mine.current);
   };
   useEffect(() => {
+    document.documentElement.classList.add("nerf"); // pink instead of red, everywhere on the page
+    return () => document.documentElement.classList.remove("nerf");
+  }, []);
+  useEffect(() => {
     if (savedSeat(invite) && store("name")) enter(invite, false, store("name"), store("face") || FACES[0]); // a reload: straight back to my seat
     return () => {
       mine.current?.close();
@@ -59,6 +65,21 @@ export function Party({ invite, onExit, onLive }: { invite: string; onExit: () =
   );
 }
 
+/** A K-pop preview while this screen is up (sound on only), with the link back Apple asks for. */
+function Song({ song, volume }: { song: Music; volume: number }) {
+  const [track, setTrack] = useState<Track>();
+  useEffect(() => {
+    if (!soundOn()) return;
+    let on = true;
+    findSong(song).then((t) => on && t && (setTrack(t), playSong(t, 800, volume)), () => undefined);
+    return () => {
+      on = false;
+      stopSong();
+    };
+  }, [song, volume]);
+  return track && <a href={track.link} target="_blank" rel="noreferrer" className="flex min-h-11 items-center justify-center text-sm text-ink/75">🎵 {track.title} · {track.artist} · Apple Music ↗</a>;
+}
+
 function Door({ invite, onEnter, onExit }: { invite: string; onEnter: (code: string, host: boolean, name: string, face: string) => void; onExit: () => void }) {
   const [name, setName] = useState(() => store("name"));
   const [face, setFace] = useState(() => store("face") || FACES[Math.floor(Math.random() * FACES.length)]);
@@ -72,17 +93,23 @@ function Door({ invite, onEnter, onExit }: { invite: string; onEnter: (code: str
   };
   return (
     <div className="space-y-5">
-      <h2 className="text-4xl font-black">💣 Pass the Bomb</h2>
+      <div className="flex items-center gap-4">
+        <span className="bomb size-24 shrink-0" style={{ "--heat": 0, animationDuration: "1.6s" } as CSSProperties}><Mech /></span>
+        <div>
+          <h2 className="nerf-title font-arena text-4xl leading-none">Nerf This!</h2>
+          <p className="mt-2 font-bold text-ink/85">Starring D.Va · <span lang="ko">송하나</span></p>
+        </div>
+      </div>
       <ul className="list-disc space-y-1 pl-5 text-ink/85">
         <li>Online, 2 to {MAX_SEATS} players. One of you hosts, the rest join with the code or the link.</li>
-        <li>Name an answer to throw the bomb to the next player before it blows up on you. The fuse is a different length every time.</li>
-        <li>A new prompt comes up when the bomb goes off, once it has had enough answers, or when it comes back to someone who already guessed wrong on it. You get a few seconds to read it before the fuse is lit.</li>
+        <li>D.Va's mech is about to self-destruct. Name an answer to boost it over to the next player before it blows up on you. The countdown is a different length every time.</li>
+        <li>A new prompt comes up when the mech blows up, once it has had enough answers, or when it comes back to someone who already guessed wrong on it. You get a few seconds to read it before it starts.</li>
         <li>Rarer answers fill your bar. A full bar is an extra life.</li>
         <li>No repeats on the same question. Last one alive wins.</li>
       </ul>
       <div className="space-y-3">
         <label htmlFor="name" className="block font-black">Your name</label>
-        <input id="name" value={name} maxLength={16} autoComplete="off" placeholder="Who are you?" onChange={(e) => setName(e.target.value)} className={`${INPUT} w-full`} />
+        <input id="name" value={name} maxLength={16} autoComplete="off" placeholder="Your stage name" onChange={(e) => setName(e.target.value)} className={`${INPUT} w-full`} />
         <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Your face">
           {FACES.map((f) => (
             <button key={f} role="radio" aria-checked={f === face} aria-label={f} onClick={() => setFace(f)} className={`grid size-11 place-items-center rounded-full text-2xl ring-1 ${f === face ? "bg-gold/30 ring-2 ring-gold" : "bg-white/8 ring-white/15"}`}>
@@ -128,12 +155,14 @@ const hostName = (r: Room) => r.seats.find((x) => x.id === r.host)?.name ?? "the
 
 function Lobby({ s, room, heard, onExit }: { s: Session; room: Room; heard: Heard; onExit: () => void }) {
   const [copied, setCopied] = useState(false);
-  heard.current = (e) => e.kind === "pop" && play("buzzer");
+  heard.current = (e) => e.kind === "pop" && (play("boom"), cheer(1));
+  const [song] = useState(() => (room.phase === "over" ? WIN_SONG : LOBBY_SONGS[Math.floor(Math.random() * LOBBY_SONGS.length)]));
   const n = here(room).length, none = !packPool(room.off).length, over = room.phase === "over";
   const copy = () => navigator.clipboard.writeText(location.href).then(() => setCopied(true), () => undefined);
   return (
     <>
       {over && <Results s={s} room={room} />}
+      <Song song={song} volume={over ? 0.35 : 0.15} />
       <div className={`${CARD} space-y-4`}>
         <div className="flex items-center justify-between gap-3">
           <div>
@@ -173,10 +202,10 @@ function Lobby({ s, room, heard, onExit }: { s: Session; room: Room; heard: Hear
         </dl>
         {s.hosting ? (
           <button className={`${BTN_PRIMARY} w-full text-lg`} disabled={n < 2 || none || s.loading} onClick={() => s.start()}>
-            {s.loading ? "Loading into Lijiang…" : n < 2 ? "Waiting for somebody to join…" : none ? "Turn on a category" : over ? "Play again" : "Light the fuse"}
+            {s.loading ? "Loading into Lijiang…" : n < 2 ? "Waiting for somebody to join…" : none ? "Turn on a category" : over ? "Encore! Play again" : "Start the show"}
           </button>
         ) : (
-          <p role="status" className="text-center font-bold text-ink/80">Waiting for {hostName(room)} to {over ? "start the next one" : "light the fuse"}…</p>
+          <p role="status" className="text-center font-bold text-ink/80">Waiting for {hostName(room)} to {over ? "start the encore" : "start the show"}…</p>
         )}
         {s.failed && <p className="text-center text-sm text-ink/80">Couldn't load the answers. Check your connection and try again.</p>}
         {s.hosting && !over && <p className="text-sm text-ink/60">Keep this page open: if you leave, someone else takes over as host.</p>}
@@ -191,12 +220,13 @@ function Results({ s, room }: { s: Session; room: Room }) {
   const ranked = room.seats.filter((x) => x.place).sort((a, b) => a.place - b.place), won = ranked[0];
   return (
     <div className="space-y-5 text-center">
-      <Celebrate lanterns />
+      <Celebrate bursts={7} />
+      <p className="font-arena text-2xl text-gold"><span lang="ko">1위!</span> NO. 1 ON THE CHARTS</p>
       <h2 className="text-4xl font-black">👑 {won?.id === s.me.id ? "You win!" : `${won?.name ?? "Nobody"} wins!`}</h2>
       <ol className={`${CARD} space-y-1 text-left`} aria-label="Final standings">
         {ranked.map((x) => (
           <li key={x.id} className="flex justify-between gap-3 rounded-xl bg-white/5 px-3 py-2">
-            <span className="min-w-0 truncate">{x.place}. {x.face} <b>{x.name}</b></span>
+            <span className="min-w-0 truncate">{x.place}. {x.face} <b>{x.name}</b> <span className="text-sm text-ink/65">{x.place === 1 ? "center" : x.place === ranked.length ? "still a trainee" : x.place === 2 ? "lead vocal" : "backup dancer"}</span></span>
             <span className="shrink-0 text-ink/70 tabular-nums">{x.score} pts</span>
           </li>
         ))}
@@ -224,7 +254,7 @@ function Results({ s, room }: { s: Session; room: Room }) {
 }
 
 /** Every question has its own colour, so a new one never looks like the last. */
-const COLORS = ["#f2c14e", "#a9dcff", "#ff9ec4", "#8ef0b0", "#cdbcff", "#ffb38a"];
+const COLORS = ["#ff8fc7", "#6fe4ff", "#fff07a", "#cdb0ff", "#8ef5c4", "#ffb38a"];
 
 function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   const [text, setText] = useState("");
@@ -246,7 +276,8 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
     if (e.kind === "heart") play("ding");
     if (e.kind === "pop") {
-      play("buzzer");
+      play("boom");
+      cheer(0.6);
       if (own) navigator.vibrate?.([200, 80, 300]);
     }
   };
@@ -291,24 +322,25 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       <Overlay>
         {myTurn && <div aria-hidden className="danger-vignette" />}
         {boom && <div key={`b${room.turn}`} aria-hidden className="boom-flash" />}
-        {(boom || reading) && <div key={room.phase + room.turn} aria-hidden className="goal-call" data-tier={boom ? "" : "one-in-a-krillion"}>{boom ? "BOOM!" : "NEW PROMPT!"}</div>}
+        {(boom || reading) && <div key={room.phase + room.turn} aria-hidden className="goal-call" data-tier={boom ? "" : "one-in-a-krillion"}>{boom ? "NERF THIS!" : "NEW PROMPT!"}</div>}
       </Overlay>
 
       {!swap && (
-        <p key={room.turn + room.phase} role="status" className={`holder animate-pop flex min-h-12 items-center justify-center gap-2 rounded-2xl px-3 text-center font-arena text-lg short:min-h-9 short:text-base ${mine ? "holder-me bg-[#c3142f] text-white" : "bg-[#1a2233] text-ink ring-1 ring-white/20"}`}>
-          <span aria-hidden>💣</span>
+        <p key={room.turn + room.phase} role="status" className={`holder animate-pop flex min-h-12 items-center justify-center gap-2 rounded-2xl px-3 text-center font-arena text-lg short:min-h-9 short:text-base ${mine ? "holder-me bg-[#c2185b] text-white" : "bg-[#1a2233] text-ink ring-1 ring-white/20"}`}>
+          <Mech className="size-8 shrink-0" />
           <span className="min-w-0 truncate">{mine ? (round ? "You have the bomb!" : "You're up first!") : `${holder?.name ?? "Somebody"} ${round ? "has the bomb" : "is up first"}`}</span>
-          <span aria-hidden>{mine ? "💣" : (holder?.face ?? "")}</span>
+          {mine ? <Mech className="size-8 shrink-0" /> : <span aria-hidden>{holder?.face}</span>}
         </p>
       )}
 
       {room.phase === "countdown" ? (
         <div className="jumbo rounded-3xl bg-black/55 py-8 text-center ring-1 ring-white/15">
           <p key={secs} className="animate-pop font-arena text-7xl tabular-nums">{secs}</p>
+          <p className="mt-2 text-xl font-black text-gold"><span lang="ko">{secs > 1 ? "준비…" : "시작!"}</span> {secs > 1 ? "Get ready" : "Showtime"}</p>
         </div>
       ) : swap ? (
         <div key={room.turn} className="animate-pop rounded-3xl bg-black/70 px-5 py-6 text-center ring-2 ring-white/25" role="status">
-          <p className="font-arena text-3xl">{end?.kind === "cleared" ? "✅ CLEARED!" : end?.kind === "fresh" ? "🔄 FRESH PROMPT" : end?.kind === "out" ? "💀 ELIMINATED" : "💥 NERF THIS!"}</p>
+          <p className="font-arena text-3xl">{end?.kind === "cleared" ? "✅ CLEARED! 통과!" : end?.kind === "fresh" ? "🔄 FRESH PROMPT" : end?.kind === "out" ? "💀 GG! 탈락!" : "💥 AIGO! 아이고!"}</p>
           <p className="mt-2 text-xl font-bold">{end?.kind === "cleared" ? "Enough answers for that one." : end?.kind === "fresh" ? `${name(end.who)} already whiffed on that one.` : `${name(end?.who)} ${end?.kind === "out" ? (end.who === me.id ? "are out." : "is out.") : end?.who === me.id ? "lose a life." : "loses a life."}`}</p>
           {end && <p className="mt-3 text-sm text-ink/65"><s>{promptById(end.q)?.prompt}</s></p>}
           <p className="mt-1 animate-pulse font-black text-yellow-200">New prompt coming up…</p>
@@ -316,7 +348,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       ) : room.q && (
         <div key={room.q.n} className={`q-card rounded-3xl bg-black/65 ${reading ? "q-new" : ""}`}>
           <div className="q-bar rounded-t-[1.35rem] flex items-center justify-between gap-2 px-4 py-1.5 font-black text-black">
-            <span>{reading ? `NEW PROMPT · #${room.q.n}` : `PROMPT #${room.q.n}`}</span>
+            <span>{reading ? `NEW PROMPT · #${room.q.n} · 새 문제` : `PROMPT #${room.q.n}`}</span>
             {reading ? <span className="font-arena text-xl tabular-nums" role="timer" aria-label={`${secs} seconds to read`}>{secs}</span> : <span className="text-sm tabular-nums">{room.q.got}/{room.q.need} answers</span>}
           </div>
           {reading && <div aria-hidden className="q-drain h-1.5" style={{ animationDuration: `${room.rules.read}s` }} />}
@@ -346,14 +378,14 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
             placeholder={myTurn ? "You've got the bomb!" : reading ? "Read it first…" : "Type ahead…"}
             className={`${INPUT} flex-1 text-xl short:py-2 ${myTurn ? "ring-2 ring-sens" : ""}`}
           />
-          <button className={BTN_PRIMARY} disabled={!mine || !(round || reading) || !text.trim()}>{armed ? "Ready!" : "Throw"}</button>
+          <button className={BTN_PRIMARY} disabled={!mine || !(round || reading) || !text.trim()}>{armed ? "Ready!" : "Boost!"}</button>
         </form>
       ) : (
         <p className="text-center font-bold text-ink/70">{me.playing ? "You're out. Enjoy the show." : "You're watching. You're in the next match."}</p>
       )}
       <p aria-live="polite" className="min-h-5 text-sm text-ink/75">
-        {round && (nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "Go go go!" : ""))}
-        {reading && "The fuse isn't lit yet. Read, and type your answer."}
+        {round && (nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "화이팅! Go go go!" : ""))}
+        {reading && "It hasn't started yet. Read, and type your answer."}
       </p>
 
       <Arena s={s} room={room} now={now} mine={text} boom={boom ? end?.who : undefined} pass={round && last?.kind === "pass" ? last : undefined} />
@@ -368,7 +400,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   );
 }
 
-/** Everyone in a circle, you at the bottom, and the bomb flying from one to the next. */
+/** Everyone in a circle, you at the bottom, and the mech flying from one to the next. */
 function Arena({ s, room, now, mine, boom, pass }: { s: Session; room: Room; now: number; mine: string; boom?: string; pass?: Ev }) {
   const seats = room.seats.filter((x) => x.playing), n = seats.length, small = n > 6;
   const own = Math.max(0, seats.findIndex((x) => x.id === s.me.id));
@@ -390,7 +422,7 @@ function Arena({ s, room, now, mine, boom, pass }: { s: Session; room: Room; now
           <div key={pass.seq} className="animate-pop">
             <p className="text-lg leading-tight font-black break-words">{pass.matched ?? pass.text}</p>
             <TierBadge tier={pass.tier!} />
-            <p className="font-arena text-lg text-yellow-200">+{pass.points}</p>
+            <p className="font-arena text-lg text-yellow-200">{pass.points! >= 60 && <span lang="ko">대박! </span>}+{pass.points}</p>
           </div>
         ) : null}
       </div>
@@ -400,9 +432,9 @@ function Arena({ s, room, now, mine, boom, pass }: { s: Session; room: Room; now
         ))}
       </ul>
       {h >= 0 && !boom && (
-        <div className="bomb-path" style={at(h)} role="img" aria-label={`${who.name} has the bomb`}>
+        <div className="bomb-path" style={{ ...at(h), translate: `${parseFloat(at(h).left) > 52 ? -105 : 5}% -100%` }} role="img" aria-label={`${who.name} has the bomb`}>
           <span key={room.turn} className="bomb-throw">
-            <span className="bomb" style={{ "--heat": heat, animationDuration: `${(1 - heat * 0.75).toFixed(1)}s` } as CSSProperties}>💣</span>
+            <span className="bomb" style={{ "--heat": heat, animationDuration: `${(1 - heat * 0.75).toFixed(1)}s` } as CSSProperties}><Mech /></span>
           </span>
         </div>
       )}
@@ -417,8 +449,8 @@ function Player({ x, me, hot, boom, small, need, gone, style }: { x: Seat; me: b
       <span className={`seat-face ${small ? "size-11 text-2xl" : "size-16 text-4xl"}`} style={{ "--meter": `${(100 * x.meter) / need}%` } as CSSProperties} role="img" aria-label={`${x.meter} of ${need} points to an extra life`}>
         <span aria-hidden>{boom ? "💥" : x.alive ? x.face : "💀"}</span>
       </span>
-      <b className={`mt-1 max-w-full truncate rounded-full ${small ? "px-1 text-xs" : "px-2 text-sm"} ${hot ? "bg-[#c3142f] text-white" : "bg-[#0c1220]/90"}`}>{me ? "You" : x.name}</b>
-      <span className="text-xs" aria-label={x.alive ? `${x.lives} lives` : "out"}>{x.alive ? (x.lives > 3 || small ? `❤️×${x.lives}` : "❤️".repeat(x.lives)) : "out"}</span>
+      <b className={`mt-1 max-w-full truncate rounded-full ${small ? "px-1 text-xs" : "px-2 text-sm"} ${hot ? "bg-[#c2185b] text-white" : "bg-[#0c1220]/90"}`}>{me ? "You" : x.name}</b>
+      <span className="text-xs" aria-label={x.alive ? `${x.lives} lives` : "out"}>{x.alive ? (x.lives > 3 || small ? `💖×${x.lives}` : "💖".repeat(x.lives)) : "out"}</span>
       {!small && <span className="h-4 max-w-full truncate text-xs text-ink/75">{gone ? "gone quiet…" : x.last && x.alive ? `${TIERS[x.last.tier].icon} ${x.last.text}` : ""}</span>}
     </li>
   );
@@ -436,7 +468,7 @@ function Chat({ s, room }: { s: Session; room: Room }) {
   }, [top, open]);
   return (
     <details className={CARD} onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary className="-my-2 cursor-pointer py-2.5 font-black">💬 Trash talk {top > read && !open && <span className="ml-1 rounded-full bg-[#b3122b] px-2 py-0.5 text-xs">{top - read} new</span>}</summary>
+      <summary className="-my-2 cursor-pointer py-2.5 font-black">💬 Stream chat {top > read && !open && <span className="ml-1 rounded-full bg-[#b3122b] px-2 py-0.5 text-xs">{top - read} new</span>}</summary>
       <ul ref={log} className="mt-3 max-h-40 space-y-1 overflow-y-auto text-sm" aria-live="polite">
         {room.chat.map((c) => <li key={c.seq} className="break-words"><b>{c.name}:</b> {c.text}</li>)}
       </ul>

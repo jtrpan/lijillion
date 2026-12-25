@@ -101,29 +101,40 @@ input:focus-visible { outline-offset: 1px; }
 .ring-drain { animation: drain linear forwards; }
 @keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--c) * 1px); } }
 
-/* Pass the Bomb. The bomb swells and shakes faster as the fuse gets shorter; the cord round the table burns down with it. No numbers. */
-.bomb { display: block; will-change: transform; animation: bomb ease-in-out infinite; filter: drop-shadow(0 0 calc(8px + 14px * var(--heat)) rgb(255 90 40)); }
+/* Nerf This! The mech swells and shakes faster as the fuse gets shorter; the cord round the table burns down with it. No numbers. */
+.bomb { display: block; will-change: transform; animation: bomb ease-in-out infinite; filter: drop-shadow(0 0 calc(6px + 14px * var(--heat)) color-mix(in srgb, #ff3b3b calc(var(--heat) * 100%), #ff4fa3)); }
 @keyframes bomb { 0%, 100% { transform: scale(calc(1 + 0.35 * var(--heat))) rotate(-12deg); } 50% { transform: scale(calc(1.18 + 0.5 * var(--heat))) rotate(12deg); } }
 /* It slides from seat to seat while the inner part flies an arc. */
-.bomb-path { position: absolute; z-index: 5; font-size: 2.6rem; line-height: 1; translate: 5% -105%; transition: left 0.5s ease-in-out, top 0.5s ease-in-out; pointer-events: none; }
+.bomb-path { position: absolute; z-index: 5; width: 3.4rem; height: 3.4rem; transition: left 0.5s ease-in-out, top 0.5s ease-in-out, translate 0.5s ease-in-out; pointer-events: none; }
 .bomb-throw { display: block; animation: throw 0.5s ease-in-out; }
 @keyframes throw { 50% { transform: translateY(-46px) scale(1.7) rotate(200deg); } to { transform: rotate(360deg); } }
-.arena-ring { position: absolute; inset: 16% 13% 20%; border-radius: 50%; border: 2px dashed rgb(242 193 78 / 0.35); background: radial-gradient(closest-side, rgb(227 24 55 / 0.22), transparent); }
-.arena-fuse { position: absolute; inset: 16% 13% 20%; border-radius: 50%; opacity: 0.6; border: 4px solid color-mix(in srgb, #ff4d3d, #f2c14e calc(var(--left) * 160%)); mask: conic-gradient(#000 calc(var(--left) * 1turn), transparent 0); }
+.arena-ring { position: absolute; inset: 16% 13% 20%; border-radius: 50%; border: 2px dashed rgb(95 227 255 / 0.4); background: radial-gradient(closest-side, rgb(255 79 163 / 0.3), transparent); }
+.arena-fuse { position: absolute; inset: 16% 13% 20%; border-radius: 50%; opacity: 0.6; border: 4px solid color-mix(in srgb, #ff3b3b, #5fe3ff calc(var(--left) * 160%)); mask: conic-gradient(#000 calc(var(--left) * 1turn), transparent 0); }
 .seat { position: absolute; translate: -50% -42%; display: flex; flex-direction: column; align-items: center; transition: scale 0.3s, opacity 0.3s; }
 .seat-face { display: grid; place-items: center; border-radius: 50%; border: 4px solid transparent; background: linear-gradient(#131b2c, #131b2c) padding-box, conic-gradient(var(--color-gold) var(--meter), #3a455c 0) border-box; }
 .seat-hot { scale: 1.14; z-index: 2; }
-.seat-hot .seat-face { background: linear-gradient(#7c1022, #7c1022) padding-box, conic-gradient(var(--color-gold) var(--meter), #ff5a4d 0) border-box; position: relative; }
+.seat-hot .seat-face { background: linear-gradient(#7a1548, #7a1548) padding-box, conic-gradient(var(--color-gold) var(--meter), #ff4fa3 0) border-box; position: relative; }
 /* Glows: only the opacity of a ready-made shadow moves, so nothing is repainted on every frame. */
 .seat-hot .seat-face::after, .holder-me::after, .q-new::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; will-change: opacity; animation: glow 0.6s ease-in-out infinite alternate; }
-.seat-hot .seat-face::after { inset: -4px; box-shadow: 0 0 0 7px rgb(255 77 61 / 0.45), 0 0 32px 12px rgb(255 77 61 / 0.7); }
-.holder-me::after { box-shadow: 0 0 0 4px rgb(255 77 61 / 0.5), 0 0 26px 8px rgb(255 77 61 / 0.6); }
+.seat-hot .seat-face::after { inset: -4px; box-shadow: 0 0 0 7px rgb(255 79 163 / 0.45), 0 0 32px 12px rgb(255 79 163 / 0.75); }
+.holder-me::after { box-shadow: 0 0 0 4px rgb(255 79 163 / 0.5), 0 0 26px 8px rgb(255 79 163 / 0.65); }
 @keyframes glow { from { opacity: 0.25; } }
 .seat-boom .seat-face { animation: boom 0.9s ease-out both; }
 @keyframes boom { 0% { transform: scale(0.4); } 30% { transform: scale(2.3) rotate(18deg); box-shadow: 0 0 60px 30px rgb(255 140 40 / 0.8); } to { transform: scale(1); } }
-.boom-flash { position: fixed; inset: 0; z-index: 44; pointer-events: none; background: radial-gradient(circle, #fff, #ff9a3d 35%, rgb(227 24 55 / 0.6) 70%); animation: boom-flash 0.7s ease-out both; }
+.boom-flash { position: fixed; inset: 0; z-index: 44; pointer-events: none; background: radial-gradient(circle, #fff, #5fe3ff 30%, rgb(255 79 163 / 0.75) 65%); animation: boom-flash 0.7s ease-out both; }
 @keyframes boom-flash { from { opacity: 0.95; } to { opacity: 0; } }
 .holder-me { position: relative; }
+/* D.Va colours for the whole page while this mode is open. */
+:root.nerf { --color-sens: #cf2470; --color-gold: #ff8fc7; }
+:root.nerf .shine { --tw-gradient-to: #8d1560; }
+:root.nerf .danger-vignette { box-shadow: inset 0 0 120px 20px rgb(255 50 140 / 0.6); }
+.nerf-title { color: #fff; text-shadow: 0 0 20px #ff4fa3, 0 3px 0 #c2185b, 0 6px 0 #2a9fc0; }
+.stage { position: fixed; inset: 0; z-index: -10; overflow: hidden; background: linear-gradient(180deg, #12082b, #2a0f45 50%, #4a1150 82%, #1a0828); }
+.beam { position: absolute; top: -12vh; width: 26vmax; height: 105vh; margin-left: -13vmax; transform-origin: 50% 0; clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%); background: linear-gradient(var(--beam), transparent 85%); opacity: 0.16; will-change: transform; animation: beam 7.5s ease-in-out infinite alternate; }
+@keyframes beam { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+.lightstick { position: absolute; width: 7px; height: 52px; border-radius: 6px; transform-origin: 50% 160%; background: linear-gradient(var(--stick) 62%, #e6e9f5 62%); box-shadow: 0 0 16px 3px var(--stick); opacity: 0.7; will-change: transform; animation: wave 0.95s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(-11deg); } to { transform: rotate(11deg); } }
+
 /* The question: its own colour (--q); a new one flips in with a bright frame and a draining bar while you read. */
 .q-card { position: relative; border: 2px solid var(--q); }
 .q-new::after { box-shadow: 0 0 34px 8px var(--q); }

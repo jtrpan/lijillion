@@ -44,6 +44,8 @@ const SOUNDS = {
   ding: [["sine", 2093, 2093, 0.45, 0], ["sine", 3136, 3136, 0.3, 0], ["triangle", 900, 300, 0.08, 0]],
   tick: [["square", 1000, 1000, 0.05, 0]],
   buzzer: [["sawtooth", 110, 108, 0.9, 0], ["square", 165, 163, 0.9, 0]],
+  // Nerf This!: the mech winds up and goes off.
+  boom: [["sawtooth", 180, 1500, 0.35, 0], ["sine", 150, 28, 1.3, 0.3], ["sawtooth", 90, 30, 0.9, 0.3]],
   // Play of the Game: a big temple gong.
   gong: [["sine", 98, 92, 3, 0], ["sine", 196, 190, 2.4, 0], ["triangle", 147, 140, 2.6, 0], ["sine", 311, 300, 1.6, 0]],
   // Round start: a short pentatonic run up to a held note.
