@@ -8161,7 +8161,16 @@
       "medkit",
       "targe",
       "feather token",
-      "robe of stars"
+      "robe of stars",
+      "stopwatch",
+      "deck of fate",
+      "time shield",
+      "the sixteen rings",
+      "diamond ring",
+      "mystic item forge",
+      "+2 lance",
+      "potion of invulnerability",
+      "glock"
     ],
     "reject": [
       "Bag of Holding",
@@ -33190,7 +33199,9 @@
       "open pit",
       "lava",
       "crossroads",
-      "collapsing timeline"
+      "collapsing timeline",
+      "time freeze",
+      "jester"
     ],
     "reject": [
       "Ace of Spades",
@@ -33490,7 +33501,14 @@
       "double nat 1",
       "vesper",
       "crowbar",
-      "bathhouse"
+      "bathhouse",
+      "slept with raidriar",
+      "dated raidriar",
+      "broke up with raidriar",
+      "ring trial",
+      "bird statue",
+      "died in the maze",
+      "captured masla"
     ],
     "reject": [
       "drove a car"
