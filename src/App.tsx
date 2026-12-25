@@ -2,20 +2,24 @@ import { useEffect, useRef, useState } from "react";
 import { Archive } from "./components/Archive.tsx";
 import { Backdrop } from "./components/Lijiang.tsx";
 import { GameScreen, type Run } from "./components/GameScreen.tsx";
-import { FreeForAll } from "./components/FreeForAll.tsx";
+import { Party } from "./components/Party.tsx";
 import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
 import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, rememberPlayed, saveDive, streak } from "./lib/daily.ts";
 import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
 import { stopSong } from "./lib/music.ts";
+import { cleanCode } from "./lib/session.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
 import { smooth } from "./components/ui.tsx";
 
 type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
 
 export default function App() {
-  const [view, setView] = useState<View>({ name: "start" });
+  // An invite link (?room=KRLP) opens on the lobby's door.
+  const [invite, setInvite] = useState(() => cleanCode(new URLSearchParams(location.search).get("room") ?? ""));
+  const [view, setView] = useState<View>(invite.length === 4 ? { name: "party" } : { name: "start" });
+  const [inMatch, setInMatch] = useState(false); // a live Pass the Bomb match
   const [dives, setDives] = useState(loadDives);
   const [sound, setSoundState] = useState(soundOn);
   const [livePoints, setLivePoints] = useState(0);
@@ -47,7 +51,7 @@ export default function App() {
   }, [view.name]);
 
   const go = (v: View) => smooth(() => setView(v));
-  const home = () => go({ name: "start" });
+  const home = () => (setInvite(""), go({ name: "start" }));
   // Mid-game the logo asks twice, so a stray tap can't end a game. In the daily game the round you leave on is a miss (like a reload).
   const [leaving, setLeaving] = useState(false);
   useEffect(() => {
@@ -56,7 +60,7 @@ export default function App() {
     return () => clearTimeout(t);
   }, [leaving]);
   const logo = () => {
-    if (view.name !== "play" || leaving) return (setLeaving(false), home());
+    if ((view.name !== "play" && !inMatch) || leaving) return (setLeaving(false), home());
     setLeaving(true);
   };
 
@@ -90,13 +94,13 @@ export default function App() {
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
   const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : view.name === "party" ? 200 : 0;
-  const badge = run ? (run.mode === "daily" ? run.label : "Practice") : view.name === "party" ? "Free-for-All" : undefined;
+  const badge = run ? (run.mode === "daily" ? run.label : "Practice") : view.name === "party" ? "Pass the Bomb" : undefined;
 
   return (
     <div className="relative isolate min-h-dvh">
       <Backdrop heat={heat / MAX_POINTS} />
       <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 py-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] short:py-1.5">
-        <button onClick={logo} className={`min-h-11 font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" ? "Leave this match" : "Lijillion home"}>
+        <button onClick={logo} className={`min-h-11 font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" || inMatch ? "Leave this match" : "Lijillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJILLION"}
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
@@ -135,7 +139,7 @@ export default function App() {
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}
-        {view.name === "party" && <FreeForAll onExit={home} />}
+        {view.name === "party" && <Party invite={invite} onExit={home} onLive={setInMatch} />}
         {view.name === "stats" && <Stats dives={dives} today={today} onBack={home} />}
       </main>
     </div>

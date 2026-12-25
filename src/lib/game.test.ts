@@ -9,6 +9,8 @@ import { guessRow } from "./guesslog.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
+import { answer, ask, join, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
+import { packets } from "./net.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
@@ -391,4 +393,80 @@ test("the editor's old test cases follow James's edits, and only those", () => {
   const { cases, moved } = sync(p, { accept: ["halo", "fortnite", "Catan", "Tetris"], reject: ["Asa", "table"] }, ["Halo", "Catan"]);
   assert.deepEqual(cases, { accept: ["halo", "Tetris", "Asa"], reject: ["fortnite", "table"] }); // Tetris was never his answer: still a failure to look at
   assert.deepEqual(moved, ["fortnite", "Catan", "Asa"]);
+});
+
+test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
+  const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver"), names = ["Lewis Hamilton", "Max Verstappen", "Fernando Alonso", "Charles Leclerc", "Lando Norris", "Carlos Sainz", "George Russell", "Oscar Piastri"];
+  const say = (id: string, text: string, now: number) => answer(r, f, id, r.turn, judge(p, text), now);
+  const hi = (now: number) => r.seats.forEach((s) => (s.seen = now));
+  const show = () => { f.deal = false; ask(r, p, () => 0.99); f.ready = true; }; // what the host's browser does: 8 answers a question
+  start(r, f, 0);
+  assert.equal(r.phase, "lobby", "nobody plays alone");
+  for (const id of ["a", "b", "c"]) join(r, id, id.toUpperCase(), "x", 0);
+  start(r, f, 0, () => 0);
+  assert.deepEqual([r.phase, r.holder, f.deal, r.seats[0].lives], ["countdown", "a", true, 2]);
+  show();
+  assert.ok(!tick(r, f, 2999) && tick(r, f, 3000, () => 0.5)); // a 20 s fuse
+  assert.deepEqual([r.phase, f.ends], ["round", 23_000]);
+  say("b", names[0], 4000);
+  assert.equal(r.said.length, 0, "only the one with the bomb is heard");
+  say("a", "zzqx", 4000);
+  assert.deepEqual([r.events.at(-1)!.kind, r.holder, r.seats[0].lives], ["miss", "a", 2], "a wrong answer only costs time");
+  say("a", names[0], 5000);
+  assert.deepEqual([r.holder, f.ends], ["b", 23_000], "the fuse burns on");
+  say("b", names[0], 6000);
+  assert.deepEqual([r.events.at(-1)!.kind, r.holder], ["repeat", "b"]);
+  say("b", names[1], 22_000);
+  assert.deepEqual([r.holder, f.ends], ["c", 30_000], "at least 8 s for the next one");
+  const old = r.turn - 1;
+  answer(r, f, "c", old, judge(p, names[2]), 22_500);
+  assert.equal(r.holder, "c", "an answer to an older turn is ignored");
+  hi(30_000);
+  assert.ok(!tick(r, f, 29_999) && tick(r, f, 30_000));
+  assert.deepEqual([r.seats[2].lives, r.phase, r.holder, f.deal], [1, "swap", "a", true], "boom: a life, and a new question");
+  show();
+  assert.ok(!tick(r, f, 31_000) && tick(r, f, 31_500, () => 0));
+  assert.deepEqual([r.said.length, f.ends, r.asked.length], [0, 41_500, 2]);
+  r.seats[0].meter = 595;
+  let now = 32_000;
+  for (const n of names) { say(r.holder, n, now); hi(now += 1000); }
+  assert.equal(r.seats[0].lives, 3, "600 points are a life");
+  assert.deepEqual([r.phase, r.events.at(-1)!.kind], ["swap", "cleared"], "8 answers clear the question");
+  const left = f.left!;
+  show();
+  tick(r, f, 60_000 - 15_000);
+  assert.equal(f.ends, 45_000 + left, "and the fuse carries over");
+  assert.ok(leave(r, f, "b", 46_000));
+  hi(46_000);
+  r.holder = "c";
+  assert.ok(tick(r, f, f.ends));
+  assert.deepEqual([r.phase, r.seats.map((s) => s.place)], ["over", [1, 3, 2]]);
+  join(r, "d", "D", "x", 60_000);
+  hi(60_000);
+  start(r, f, 60_000, () => 0);
+  assert.ok(r.seats.every((s) => s.alive && s.lives === 2 && !s.score) && r.seats.length === 4, "play again: everyone's back in");
+});
+
+test("Pass the Bomb: someone who vanishes is out, and the newest host's room wins", () => {
+  const r = newRoom("KRLP", "a"), f = newFuse();
+  for (const id of ["a", "b", "c"]) join(r, id, id, "x", 0);
+  start(r, f, 0, () => 0.5);
+  assert.equal(r.holder, "b");
+  r.seats[2].seen = 14_000;
+  tick(r, f, 15_001);
+  assert.deepEqual([r.holder, r.seats[1].alive, r.phase], ["c", false, "countdown"]);
+  tick(r, f, 30_000);
+  assert.deepEqual([r.phase, r.seats[0].place], ["over", 1]);
+  const at = (term: number, host: string, v: number) => ({ ...r, term, host, v });
+  assert.ok(newer(at(2, "b", 1), at(1, "a", 99)) && !newer(at(1, "a", 99), at(2, "b", 1)) && newer(at(1, "a", 3), at(1, "a", 2)));
+  assert.notEqual(newer(at(2, "b", 1), at(2, "c", 1)), newer(at(2, "c", 1), at(2, "b", 1))); // two hosts at once: one gives way
+});
+
+test("relay packets survive being cut up or glued together", () => {
+  const big = new Uint8Array(303).fill(7);
+  big.set([0x30, 0xac, 0x02]); // a 300-byte body: a two-byte length
+  const all = new Uint8Array([0x20, 2, 0, 0, ...big, 0xd0, 0]), got: number[][] = [];
+  let rest = new Uint8Array();
+  for (const b of all) rest = packets(new Uint8Array([...rest, b]), (type, body) => got.push([type, body.length]));
+  assert.deepEqual([got, rest.length], [[[2, 2], [3, 300], [13, 0]], 0]);
 });

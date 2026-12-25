@@ -68,7 +68,7 @@ function pickCategories(categories: string[], rand: () => number): string[] {
   return out;
 }
 
-/** Category packs players can switch off for Practice and Free-for-All (the daily game is always the full mix). */
+/** Category packs players can switch off for Practice and Pass the Bomb (the daily game is always the full mix). */
 export const PACKS: [string, string[]][] = [
   ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Battlegrounds", "Hearthstone", "Games", "Black Ops", "Destiny 2",
     "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart",
@@ -108,7 +108,7 @@ export function packPool(off = offPacks()): Prompt[] {
   return PLAYABLE.filter((p) => !off.includes(packOf(p))); // empty when every pack is off: the start screen greys out Practice
 }
 
-// ── what was just played (Practice and Free-for-All only; the daily match never looks at it) ──
+// ── what was just played (Practice and Pass the Bomb only; the daily match never looks at it) ──
 const RECENT_STORE = "mattillion:recent";
 export function recentIds(): string[] {
   try {

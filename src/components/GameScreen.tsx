@@ -22,10 +22,9 @@ export interface Run {
 /**
  * One prompt: big text, countdown, one answer that scores. No pause, no skip; an empty Enter does nothing.
  * A risky correction ("did you mean…?" territory) asks "check your spelling" while the clock keeps running.
- * With `keepShooting` (the daily game), a wrong answer doesn't end the shot either, like Krillion: only the first answer
- * that scores locks in, and the clock is the only limit. Free-for-All leaves it off: there a miss ends your turn.
+ * A wrong answer doesn't end the shot either, like Krillion: only the first answer that scores locks in, and the clock is the only limit.
  */
-export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = false, bgm = false }: { prompt: Prompt; seconds: number; label: string; match: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean; bgm?: boolean }) {
+function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; seconds: number; label: string; match: string; onSubmit: (o: Outcome) => void }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
   const [deadline] = useState(() => Date.now() + seconds * 1000);
@@ -56,7 +55,7 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
   // A quiet theme under the question, after the round-start fanfare. Never one whose title or artist would score here (no free answers).
   const [theme, setTheme] = useState<Track>();
   useEffect(() => {
-    const m = bgm && soundOn() ? themeFor(prompt) : undefined;
+    const m = soundOn() ? themeFor(prompt) : undefined;
     if (!m) return;
     let live = true;
     findSong(m).then(
@@ -71,7 +70,7 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
       live = false;
       stopSong();
     };
-  }, [prompt, bgm]);
+  }, [prompt]);
   // Last five seconds: a clock tick each second, and the edges glow red.
   const secs = Math.ceil(left / 1000);
   useEffect(() => {
@@ -80,7 +79,7 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
   const shoot = async () => {
     if (checking.current) return;
     // "Which one?" / "check your spelling" asks once; the same text again is judged as it is.
-    const o = judge(prompt, text, { canRetry: keepShooting ? key(text) !== retried.current : !hint });
+    const o = judge(prompt, text, { canRetry: key(text) !== retried.current });
     if (o.tier === "miss" && !o.retry && prompt.live) {
       checking.current = true;
       setCheckingUi(true);
@@ -92,9 +91,9 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
     logGuess(match, label, prompt.prompt, text, o);
     if (o.retry) {
       retried.current = key(text);
-      return setHint(keepShooting ? `${o.message} Fix it and shoot again.` : o.message);
+      return setHint(`${o.message} Fix it and shoot again.`);
     }
-    if (o.tier === "miss" && keepShooting) {
+    if (o.tier === "miss") {
       missed(o);
       setText("");
       return setHint(`${o.message} Keep shooting!`);
@@ -152,10 +151,10 @@ export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = 
         <p role="status" className="mt-2 text-xs font-bold text-ink/60">Not on the list: checking Twitch…</p>
       ) : hint ? (
         <p id="spelling" role="alert" className="mt-2 font-bold text-yellow-200">
-          {keepShooting ? hint : `${hint} Fix it and shoot again (one try).`}
+          {hint}
         </p>
       ) : (
-        <p className="mt-2 text-xs text-ink/60">{keepShooting ? "Enter to shoot · wrong answers just cost time · first hit counts" : "Enter to submit · small typos are OK · no take-backs"}</p>
+        <p className="mt-2 text-xs text-ink/60">Enter to shoot · wrong answers just cost time · first hit counts</p>
       )}
       {theme && (
         <a href={theme.link} target="_blank" rel="noreferrer" tabIndex={-1} className="mt-3 flex min-h-11 items-center gap-2 text-xs text-ink/65 hover:text-ink/80">
@@ -238,7 +237,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : smooth(() => setRevealing(false)))}
           />
         ) : ready ? (
-          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} match={run.label} onSubmit={submit} keepShooting bgm />
+          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} match={run.label} onSubmit={submit} />
         ) : (
           failed ? (
             <div className="space-y-3 py-16 text-center">

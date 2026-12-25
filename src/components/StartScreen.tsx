@@ -13,13 +13,13 @@ const SIZE: Record<string, number> = {};
 for (const p of PLAYABLE) SIZE[packOf(p)] = (SIZE[packOf(p)] ?? 0) + 1;
 const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK].filter((n) => SIZE[n]); // no switch for a pack with nothing in it yet
 
-/** Toggle chips: which categories Practice and Free-for-All deal from. Saved on this device. */
+/** Toggle chips: which categories Practice and the Pass the Bomb lobbies you host deal from. Saved on this device. */
 function Packs({ off, save }: { off: string[]; save: (next: string[]) => void }) {
   const n = packPool(off).length;
   return (
     <details className={`${CARD} text-left`} open={off.length > 0}>
       <summary className="-my-2 cursor-pointer py-2 text-lg font-black">
-        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Free-for-All · {!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
+        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Pass the Bomb · {!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
       </summary>
       <div className="mt-3 flex flex-wrap gap-2">
         {ALL_PACKS.map((name) => {
@@ -110,7 +110,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
     setOff(next);
     setOffPacks(next);
   };
-  const none = !packPool(off).length; // every category off: nothing to deal, so no Practice or Free-for-All
+  const none = !packPool(off).length; // every category off: nothing to deal, so no Practice (Pass the Bomb then plays them all)
 
   return (
     <div className="space-y-7 text-center">
@@ -169,15 +169,15 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
         <button className={BTN_GHOST} onClick={onArchive}>
           🗓️ Archive
         </button>
-        <button className={`${BTN_GHOST} disabled:opacity-40`} disabled={none} onClick={onParty}>
-          ⚔️ Free-for-All
+        <button className={BTN_GHOST} onClick={onParty}>
+          💣 Pass the Bomb
         </button>
         <button className={BTN_GHOST} onClick={onStats}>
           🏆 Career Profile
         </button>
       </div>
 
-      {none && <p className="text-sm font-bold text-yellow-200">Every category is off: turn one on below for Practice and Free-for-All.</p>}
+      {none && <p className="text-sm font-bold text-yellow-200">Every category is off: turn one on below for Practice.</p>}
       <Packs off={off} save={save} />
 
       <details className={`${CARD} text-left`}>
@@ -188,7 +188,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           <li>Rarer answer = bigger play = more points. Perfect match: 700.</li>
           <li>Each prompt has one secret answer that scores Play of the Game. You see them all after the last round.</li>
           <li>Practice: play forever, your streak stays safe. Pick your categories to play only the ones you want.</li>
-          <li>Free-for-All: pass the phone. Repeat an answer, say a wrong one or run out of time and you're eliminated.</li>
+          <li>Pass the Bomb: online with the group. One of you hosts, the rest join by link. Name an answer to throw the bomb on before it blows up.</li>
         </ul>
         <p className="mt-4 font-black">The kill feed (worst to best)</p>
         <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
