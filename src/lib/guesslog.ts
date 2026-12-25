@@ -2,8 +2,8 @@
 // Only on the live site (never in dev or tests). Offline or blocked: the guess is lost and the game doesn't notice.
 import type { Outcome } from "./scoring.ts";
 
-const FORM = ""; // https://docs.google.com/forms/d/e/…/formResponse ("" = off)
-const FIELD = ""; // entry.123456789
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdW5BVUkflG-m-Rr5IVOQoa2QJ_mo-vOrnxAoQDhArtGBwduw/formResponse"; // "" = off
+const FIELD = "entry.1744540661";
 export const LOGGING = !!FORM;
 
 /** A random tag per browser, so one player's guesses can be told apart without asking for a name. */
