@@ -9,7 +9,7 @@ import { guessRow } from "./guesslog.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
-import { answer, ask, join, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
+import { answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
 import { packets } from "./net.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -406,8 +406,12 @@ test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
   start(r, f, 0, () => 0);
   assert.deepEqual([r.phase, r.holder, f.deal, r.seats[0].lives], ["countdown", "a", true, 2]);
   show();
-  assert.ok(!tick(r, f, 2999) && tick(r, f, 3000, () => 0.5)); // a 20 s fuse
-  assert.deepEqual([r.phase, f.ends], ["round", 23_000]);
+  assert.ok(!tick(r, f, 2999) && tick(r, f, 3000));
+  say("a", names[0], 3500);
+  assert.deepEqual([r.phase, r.said.length, r.startsAt], ["read", 0, 8000], "5 s to read, nobody can answer yet");
+  assert.ok(!tick(r, f, 7999) && tick(r, f, 8000, () => 0.5)); // a 20 s fuse
+  assert.deepEqual([r.phase, f.ends], ["round", 28_000]);
+  f.ends = 23_000;
   say("b", names[0], 4000);
   assert.equal(r.said.length, 0, "only the one with the bomb is heard");
   say("a", "zzqx", 4000);
@@ -425,19 +429,24 @@ test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
   assert.ok(!tick(r, f, 29_999) && tick(r, f, 30_000));
   assert.deepEqual([r.seats[2].lives, r.phase, r.holder, f.deal], [1, "swap", "a", true], "boom: a life, and a new question");
   show();
-  assert.ok(!tick(r, f, 31_000) && tick(r, f, 31_500, () => 0));
-  assert.deepEqual([r.said.length, f.ends, r.asked.length], [0, 41_500, 2]);
+  assert.ok(!tick(r, f, 32_199) && tick(r, f, 32_200));
+  assert.equal(r.phase, "read");
+  assert.ok(tick(r, f, 37_200, () => 0));
+  assert.deepEqual([r.said.length, f.ends, r.asked.length], [0, 47_200, 2]);
   r.seats[0].meter = 595;
-  let now = 32_000;
+  let now = 38_000;
+  r.q!.missed = [];
   for (const n of names) { say(r.holder, n, now); hi(now += 1000); }
   assert.equal(r.seats[0].lives, 3, "600 points are a life");
   assert.deepEqual([r.phase, r.events.at(-1)!.kind], ["swap", "cleared"], "8 answers clear the question");
   const left = f.left!;
   show();
-  tick(r, f, 60_000 - 15_000);
-  assert.equal(f.ends, 45_000 + left, "and the fuse carries over");
-  assert.ok(leave(r, f, "b", 46_000));
-  hi(46_000);
+  tick(r, f, 50_000);
+  hi(55_000);
+  tick(r, f, 55_000);
+  assert.equal(f.ends, 55_000 + left, "and the fuse carries over, stopped while everyone reads");
+  assert.ok(leave(r, f, "b", 56_000));
+  hi(56_000);
   r.holder = "c";
   assert.ok(tick(r, f, f.ends));
   assert.deepEqual([r.phase, r.seats.map((s) => s.place)], ["over", [1, 3, 2]]);
@@ -445,6 +454,20 @@ test("Pass the Bomb: Krillion's Puffer Party rules, a whole match", () => {
   hi(60_000);
   start(r, f, 60_000, () => 0);
   assert.ok(r.seats.every((s) => s.alive && s.lives === 2 && !s.score) && r.seats.length === 4, "play again: everyone's back in");
+});
+
+test("Pass the Bomb: whiff on a prompt, and it's a new one when the bomb comes back to you", () => {
+  const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver");
+  for (const id of ["a", "b"]) join(r, id, id, "x", 0);
+  start(r, f, 0, () => 0);
+  ask(r, p, () => 0.99);
+  Object.assign(r, { phase: "round" });
+  Object.assign(f, { ends: 20_000, deal: false });
+  const say = (id: string, text: string) => answer(r, f, id, r.turn, judge(p, text), 5000);
+  say("a", "zzqx"); say("a", "Lewis Hamilton");
+  assert.deepEqual([r.phase, r.holder], ["round", "b"], "b hasn't tried it yet");
+  say("b", "Lando Norris");
+  assert.deepEqual([r.phase, r.holder, r.events.at(-1)!.kind, r.events.at(-1)!.who, f.deal, f.left], ["swap", "a", "fresh", "a", true, 15_000]);
 });
 
 test("Pass the Bomb: someone who vanishes is out, and the newest host's room wins", () => {
@@ -457,9 +480,22 @@ test("Pass the Bomb: someone who vanishes is out, and the newest host's room win
   assert.deepEqual([r.holder, r.seats[1].alive, r.phase], ["c", false, "countdown"]);
   tick(r, f, 30_000);
   assert.deepEqual([r.phase, r.seats[0].place], ["over", 1]);
+  const line = (seen: number[]) => ["a", "b", "c"].map((id) => heir({ ...r, host: "a", now: 20_000, seats: r.seats.map((s, i) => ({ ...s, seen: seen[i] })) }, id));
+  assert.deepEqual(line([20_000, 19_000, 19_000]), [-1, 0, 1]);
+  assert.deepEqual(line([20_000, 5000, 19_000]), [-1, 0, 0], "someone the host had stopped hearing still takes over if they're there; the others don't wait for them");
   const at = (term: number, host: string, v: number) => ({ ...r, term, host, v });
   assert.ok(newer(at(2, "b", 1), at(1, "a", 99)) && !newer(at(1, "a", 99), at(2, "b", 1)) && newer(at(1, "a", 3), at(1, "a", 2)));
   assert.notEqual(newer(at(2, "b", 1), at(2, "c", 1)), newer(at(2, "c", 1), at(2, "b", 1))); // two hosts at once: one gives way
+});
+
+test("Pass the Bomb: a right answer to the question before says so, and stays a miss", () => {
+  const dungeon = get("destiny-dungeon"), crit = get("lol-crit-item");
+  const o = late(judge(crit, "Duality"), dungeon, crit);
+  assert.equal(o.tier, "miss");
+  assert.match(o.message, /last question.*gives crit/);
+  assert.doesNotMatch(late(judge(crit, "zzqx"), dungeon, crit).message, /last question/);
+  assert.doesNotMatch(late(judge(crit, "Duality"), undefined, crit).message, /last question/);
+  assert.notEqual(late(judge(crit, "Infinity Edge"), dungeon, crit).tier, "miss");
 });
 
 test("relay packets survive being cut up or glued together", () => {

@@ -13,13 +13,13 @@ const SIZE: Record<string, number> = {};
 for (const p of PLAYABLE) SIZE[packOf(p)] = (SIZE[packOf(p)] ?? 0) + 1;
 const ALL_PACKS = [...PACKS.map(([name]) => name), OTHER_PACK].filter((n) => SIZE[n]); // no switch for a pack with nothing in it yet
 
-/** Toggle chips: which categories Practice and the Pass the Bomb lobbies you host deal from. Saved on this device. */
-function Packs({ off, save }: { off: string[]; save: (next: string[]) => void }) {
+/** Toggle chips: which categories Practice (saved on this device) or a Pass the Bomb lobby deals from. Without `save` they only show it. */
+export function Packs({ off, save, title, note, open }: { off: string[]; save?: (next: string[]) => void; title: string; note: string; open: boolean }) {
   const n = packPool(off).length;
   return (
-    <details className={`${CARD} text-left`} open={off.length > 0}>
+    <details className={`${CARD} text-left`} open={open}>
       <summary className="-my-2 cursor-pointer py-2 text-lg font-black">
-        🎛️ Pick your categories <span className="text-sm font-bold text-ink/60">for Practice & Pass the Bomb · {!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
+        🎛️ {title} <span className="text-sm font-bold text-ink/60">{note}{!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
       </summary>
       <div className="mt-3 flex flex-wrap gap-2">
         {ALL_PACKS.map((name) => {
@@ -28,7 +28,8 @@ function Packs({ off, save }: { off: string[]; save: (next: string[]) => void })
             <button
               key={name}
               aria-pressed={on}
-              onClick={() => save(on ? [...off, name] : off.filter((x) => x !== name))}
+              disabled={!save}
+              onClick={() => save?.(on ? [...off, name] : off.filter((x) => x !== name))}
               className={`min-h-11 rounded-full px-3 py-1.5 text-sm font-bold ring-1 transition active:scale-95 ${on ? "bg-gold/20 text-ink ring-gold/60 shadow-[0_0_12px_rgba(242,193,78,.35)]" : "bg-white/5 text-ink/70 ring-white/10 line-through"}`}
             >
               {name} <span className="font-normal opacity-80">{SIZE[name]}</span>
@@ -36,11 +37,11 @@ function Packs({ off, save }: { off: string[]; save: (next: string[]) => void })
           );
         })}
       </div>
-      <div className="mt-1 flex items-center gap-1 text-sm">
+      {save && <div className="mt-1 flex items-center gap-1 text-sm">
         <button className="min-h-11 min-w-11 shrink-0 underline opacity-75" onClick={() => save([])}>All on</button>
         <button className="min-h-11 min-w-11 shrink-0 underline opacity-75" onClick={() => save(ALL_PACKS)}>All off</button>
         <span className="text-ink/60">(tap one after "All off" to play only that)</span>
-      </div>
+      </div>}
     </details>
   );
 }
@@ -178,7 +179,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
       </div>
 
       {none && <p className="text-sm font-bold text-yellow-200">Every category is off: turn one on below for Practice.</p>}
-      <Packs off={off} save={save} />
+      <Packs off={off} save={save} title="Pick your categories" note="for Practice & Pass the Bomb · " open={off.length > 0} />
 
       <details className={`${CARD} text-left`}>
         <summary className="-my-2 cursor-pointer py-2 text-lg font-black">How to play</summary>
