@@ -35337,5 +35337,571 @@
       "south korea",
       "florida"
     ]
+  },
+  "inferno-wheel": {
+    "accept": [
+      "nox",
+      "roast",
+      "hot shots",
+      "killer bean",
+      "beans",
+      "gin and tonic",
+      "aftermath",
+      "nightmare",
+      "twist of fate"
+    ],
+    "reject": [
+      "tortilla slap",
+      "ice bucket",
+      "dance",
+      "pushups",
+      "hot sauce",
+      "drink"
+    ]
+  },
+  "real-take": {
+    "accept": [
+      "speed limit",
+      "canada sucks",
+      "rolex",
+      "social media",
+      "shoplifting",
+      "office dogs",
+      "ww3",
+      "sens",
+      "motorcycles",
+      "construction workers",
+      "dxd",
+      "investing"
+    ],
+    "reject": [
+      "Matt",
+      "sushi",
+      "flat earth",
+      "golf",
+      "covid",
+      "pineapple pizza",
+      "taxes"
+    ]
+  },
+  "real-game-take": {
+    "accept": [
+      "siege",
+      "apex",
+      "league",
+      "esports",
+      "6v6",
+      "dnd",
+      "aim",
+      "1080p",
+      "old games",
+      "sonic",
+      "mmo",
+      "triple a"
+    ],
+    "reject": [
+      "Minecraft",
+      "fortnite",
+      "VR",
+      "roblox",
+      "speed limits",
+      "nintendo switch"
+    ]
+  },
+  "real-group-take": {
+    "accept": [
+      "paolo pulls",
+      "james rich",
+      "no one married by 30",
+      "yearly trip",
+      "female member",
+      "counter culture",
+      "david",
+      "paolo best dressed",
+      "alex inting",
+      "boring takes"
+    ],
+    "reject": [
+      "Josh is tall",
+      "Berke is smart",
+      "Berke is late",
+      "gluten",
+      "Josh is short"
+    ]
+  },
+  "fake-take": {
+    "accept": [
+      "flat earth",
+      "covid",
+      "sushi",
+      "vr",
+      "golf",
+      "ai",
+      "keyboards",
+      "local multiplayer",
+      "the bus",
+      "chevy",
+      "nukes",
+      "online school",
+      "gabriels"
+    ],
+    "reject": [
+      "rolex",
+      "speed limits",
+      "boba",
+      "taxes",
+      "country music",
+      "Matt"
+    ]
+  },
+  "fake-group-take": {
+    "accept": [
+      "josh is tall",
+      "berke smartest",
+      "gluten",
+      "roommates",
+      "die alone",
+      "math award",
+      "kidney",
+      "braedan best dm",
+      "closeted gays",
+      "japanese wife",
+      "best apex player"
+    ],
+    "reject": [
+      "golf",
+      "Josh is short",
+      "Alex is a cop",
+      "Berke is late",
+      "paolo is broke"
+    ]
+  },
+  "worst-take": {
+    "accept": [
+      "60hz",
+      "sparkling water",
+      "boba",
+      "toronto",
+      "onlyfans",
+      "TD bankrupt",
+      "rice cooker",
+      "metal",
+      "anthony davis",
+      "going pro",
+      "land bridge"
+    ],
+    "reject": [
+      "speed limits",
+      "rolex",
+      "flat earth",
+      "pineapple on pizza",
+      "kpop",
+      "sushi"
+    ]
+  },
+  "inferno-debate": {
+    "accept": [
+      "siege",
+      "onlyfans",
+      "metal",
+      "monitors",
+      "keyboards",
+      "destiny",
+      "apex",
+      "sports takes"
+    ],
+    "reject": [
+      "kpop",
+      "boba",
+      "sparkling water",
+      "valorant",
+      "gigantic"
+    ]
+  },
+  "hottest-take": {
+    "accept": [
+      "onlyfans",
+      "paolo's girlfriend",
+      "gay porn",
+      "group gaming",
+      "mmos",
+      "careers",
+      "fumbled girls"
+    ],
+    "reject": [
+      "boba",
+      "flat earth",
+      "60hz",
+      "speed limits",
+      "berke never leaving nova scotia"
+    ]
+  },
+  "music-hot-take": {
+    "accept": [
+      "metal",
+      "kpop",
+      "country",
+      "screamo",
+      "beer",
+      "trucks",
+      "latin music",
+      "new music",
+      "classical",
+      "death metal"
+    ],
+    "reject": [
+      "jazz",
+      "rap",
+      "taylor swift",
+      "edm",
+      "drake"
+    ]
+  },
+  "suggestion-box": {
+    "accept": [
+      "cocaine",
+      "snacks",
+      "bread",
+      "funko pop",
+      "jaffa cakes",
+      "dice",
+      "fight",
+      "map tier list",
+      "moby",
+      "gummies"
+    ],
+    "reject": [
+      "shopping cart",
+      "money",
+      "lance stroll jersey",
+      "hockey tickets",
+      "beer"
+    ]
+  },
+  "show-award": {
+    "accept": [
+      "gamba",
+      "gladiator",
+      "questionnaire accuracy",
+      "predictions",
+      "light stepper",
+      "most trades",
+      "okayge",
+      "matt's award"
+    ],
+    "reject": [
+      "mvp",
+      "best dressed",
+      "tortilla slap",
+      "first place",
+      "lawn mower",
+      "headshot"
+    ]
+  },
+  "group-tier-list": {
+    "accept": [
+      "f1 drivers",
+      "fighting",
+      "waifu",
+      "income",
+      "iq",
+      "maps",
+      "gm",
+      "raids",
+      "glizzy",
+      "mental",
+      "soda",
+      "aura",
+      "homeless"
+    ],
+    "reject": [
+      "anime",
+      "cereal",
+      "pokemon",
+      "cars",
+      "fast food"
+    ]
+  },
+  "favourite-moment": {
+    "accept": [
+      "vancouver",
+      "banff",
+      "trivia night",
+      "ten sushi",
+      "banter",
+      "cheese",
+      "can't remember"
+    ],
+    "reject": [
+      "halifax",
+      "peggys cove",
+      "quebec trip",
+      "graduation",
+      "cottage"
+    ]
+  },
+  "trivia-2024-question": {
+    "accept": [
+      "valorant spending",
+      "berke's tickets",
+      "waifu tier list",
+      "strong winds",
+      "mastery",
+      "childhood movie",
+      "matt's deadlock wins",
+      "minecraft glitch",
+      "kiriko feet",
+      "golden ticket"
+    ],
+    "reject": [
+      "world cup",
+      "hockey trivia",
+      "music",
+      "capital cities",
+      "Taylor Swift",
+      "car brands"
+    ]
+  },
+  "game-show-mechanic": {
+    "accept": [
+      "landmine",
+      "the gamba",
+      "headshot",
+      "wheel",
+      "flag on the play",
+      "lock it in",
+      "confidence score",
+      "prize draft",
+      "silent man"
+    ],
+    "reject": [
+      "double jeopardy",
+      "phone a friend",
+      "50/50",
+      "daily double",
+      "buzzer",
+      "steal",
+      "lifeline"
+    ]
+  },
+  "game-show-prize": {
+    "accept": [
+      "stroll jersey",
+      "shopping cart",
+      "funko",
+      "xur funko",
+      "t-shirts",
+      "displate",
+      "cologne",
+      "hoodie",
+      "snacks"
+    ],
+    "reject": [
+      "gift card",
+      "trip to Quebec",
+      "gaming mouse",
+      "steam deck",
+      "a car",
+      "cash"
+    ]
+  },
+  "trivia-2024-waifu": {
+    "accept": [
+      "mercy",
+      "dva",
+      "kiriko",
+      "jett",
+      "wattson",
+      "mara sov",
+      "sylvanas",
+      "yogg",
+      "grippers"
+    ],
+    "reject": [
+      "Widowmaker",
+      "Ahri",
+      "Tracer",
+      "Hatsune Miku",
+      "Tifa",
+      "Gragas"
+    ]
+  },
+  "trivia-2024-exposed": {
+    "accept": [
+      "guardian bear",
+      "tard wrangler",
+      "threesome",
+      "uber",
+      "pregnancy scare",
+      "driveway",
+      "demoted",
+      "flirting at work",
+      "fumbled a girl"
+    ],
+    "reject": [
+      "got arrested",
+      "shit his pants",
+      "got fired",
+      "hit by a bus",
+      "slept with a teacher"
+    ]
+  },
+  "trivia-2024-scenario": {
+    "accept": [
+      "josh loss streak",
+      "bread sandwich",
+      "vaporeon funko",
+      "throne room",
+      "er rush",
+      "waitress"
+    ],
+    "reject": [
+      "wifi goes out",
+      "berke driving",
+      "getting fired",
+      "power outage",
+      "zombie apocalypse"
+    ]
+  },
+  "trivia-2024-vote": {
+    "accept": [
+      "berke coming back to ottawa",
+      "longer schlong",
+      "echo as a wife",
+      "ten sushi pass",
+      "gravity boots",
+      "dnd prep assistant"
+    ],
+    "reject": [
+      "a million dollars",
+      "a girlfriend",
+      "free gas",
+      "new gaming pc",
+      "gigantic 2"
+    ]
+  },
+  "trivia-2024-landmine": {
+    "accept": [
+      "moira",
+      "highway driving",
+      "longer schlong",
+      "echo as a wife",
+      "tinder",
+      "pigeon",
+      "american psycho",
+      "shaco",
+      "the butcher"
+    ],
+    "reject": [
+      "strong winds",
+      "crocodile",
+      "google+",
+      "godzilla",
+      "america",
+      "snakes"
+    ]
+  },
+  "trivia-2024-ow-hero": {
+    "accept": [
+      "moira",
+      "kiriko",
+      "wrecking ball",
+      "bap",
+      "soldier",
+      "hog",
+      "dva",
+      "venture",
+      "mccree",
+      "bob"
+    ],
+    "reject": [
+      "Genji",
+      "Tracer",
+      "Lucio",
+      "Reinhardt",
+      "Zenyatta",
+      "Hanzo"
+    ]
+  },
+  "trivia-2024-r6-op": {
+    "accept": [
+      "bandit",
+      "clash",
+      "dokk",
+      "azami",
+      "doc",
+      "warden",
+      "sens"
+    ],
+    "reject": [
+      "Jackal",
+      "Caveira",
+      "Ash",
+      "Thermite",
+      "Jager",
+      "Tachanka"
+    ]
+  },
+  "trivia-2024-braedan-movie": {
+    "accept": [
+      "godzilla",
+      "nemo",
+      "american psycho",
+      "brokeback mountain",
+      "interstellar",
+      "black panther"
+    ],
+    "reject": [
+      "Shrek",
+      "Toy Story",
+      "The Lion King",
+      "Cars",
+      "Jurassic Park",
+      "Transformers"
+    ]
+  },
+  "trivia-2024-game": {
+    "accept": [
+      "overwatch",
+      "val",
+      "league",
+      "r6",
+      "destiny 2",
+      "apex",
+      "dnd",
+      "diablo",
+      "csgo",
+      "minecraft",
+      "jackbox"
+    ],
+    "reject": [
+      "Fortnite",
+      "Call of Duty",
+      "Helldivers",
+      "Guild Wars",
+      "Rocket League",
+      "Among Us"
+    ]
+  },
+  "trivia-2024-food": {
+    "accept": [
+      "crocodile",
+      "tortilla",
+      "sushi",
+      "subway",
+      "candy",
+      "pigeon",
+      "bread sandwich",
+      "water buffalo",
+      "snake"
+    ],
+    "reject": [
+      "pizza",
+      "poutine",
+      "kangaroo",
+      "lobster",
+      "ramen",
+      "coffee"
+    ]
   }
 }
