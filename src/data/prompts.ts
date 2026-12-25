@@ -4993,7 +4993,7 @@ export const PROMPTS: Prompt[] = [
         note: "A goblin eye in water, honey and ogre blood. You get true sight. And hallucinations." },
       { text: "Squid potion", aliases: ["Squid"], tier: "deep-cut", points: 85,
         note: "Two hours of breathing underwater, and +1 AC as long as you stay wet." },
-      { text: "Fanny pack backpack", aliases: ["Fanny pack", "Fanny packs", "Bag of fanny packs", "Backpack", "Bag of holding"], tier: "deep-cut", points: 85,
+      { text: "Fanny pack backpack", aliases: ["Fanny pack", "Fanny packs", "Bag of fanny packs", "Backpack"], tier: "deep-cut", points: 85,
         note: "A backpack that holds 3 fanny packs, and you reach into the backpack through a fanny pack. Matt's finest work." },
       { text: "Parrying Sword", aliases: ["Parry sword", "Da parrying sword", "The parrying sword"], tier: "schooler", points: 30,
         note: "From Matt's item shop, first come first served. It sold out." },
