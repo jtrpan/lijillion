@@ -156,7 +156,7 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
   if (stage === "turn")
     return (
       <div className="space-y-5">
-        <Round key={`${round}-${said.length}`} prompt={prompt} seconds={TURN_SECONDS} label={`${names[turn]}'s turn`} onSubmit={answer} />
+        <Round key={`${round}-${said.length}`} prompt={prompt} seconds={TURN_SECONDS} label={`${names[turn]}'s turn`} match="Free-for-All" onSubmit={answer} />
         {saidList}
       </div>
     );

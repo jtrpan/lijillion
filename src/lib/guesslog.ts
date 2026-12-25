@@ -21,11 +21,12 @@ function player(): string {
 }
 
 const clean = (s: string) => s.replace(/[|\s]+/g, " ").trim().slice(0, 100);
-export const guessRow = (who: string, prompt: string, guess: string, o: Pick<Outcome, "tier" | "points" | "retry" | "matched">) =>
-  [who, clean(prompt), clean(guess), o.retry ? "asked again" : o.tier === "miss" ? "whiff" : o.points, clean(o.matched ?? "-")].join(" | ");
+/** player | match | round | prompt | guess | points | matched answer */
+export const guessRow = (who: string, where: string, round: string, prompt: string, guess: string, o: Pick<Outcome, "tier" | "points" | "retry" | "matched">) =>
+  [who, clean(where), clean(round), clean(prompt), clean(guess), o.retry ? "asked again" : o.tier === "miss" ? "whiff" : o.points, clean(o.matched ?? "-")].join(" | ");
 
-export function logGuess(prompt: string, guess: string, o: Outcome) {
+export function logGuess(where: string, round: string, prompt: string, guess: string, o: Outcome) {
   if (!LOGGING || location.hostname !== "jtrpan.ca") return;
-  const body = new URLSearchParams({ [FIELD]: guessRow(player(), prompt, guess, o) });
+  const body = new URLSearchParams({ [FIELD]: guessRow(player(), where, round, prompt, guess, o) });
   fetch(FORM, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => undefined);
 }

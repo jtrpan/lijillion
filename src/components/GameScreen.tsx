@@ -25,7 +25,7 @@ export interface Run {
  * With `keepShooting` (the daily game), a wrong answer doesn't end the shot either, like Krillion: only the first answer
  * that scores locks in, and the clock is the only limit. Free-for-All leaves it off: there a miss ends your turn.
  */
-export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, bgm = false }: { prompt: Prompt; seconds: number; label: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean; bgm?: boolean }) {
+export function Round({ prompt, seconds, label, match, onSubmit, keepShooting = false, bgm = false }: { prompt: Prompt; seconds: number; label: string; match: string; onSubmit: (o: Outcome) => void; keepShooting?: boolean; bgm?: boolean }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
   const [deadline] = useState(() => Date.now() + seconds * 1000);
@@ -82,9 +82,9 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
       const l = await liveCheck(prompt, text);
       checking.current = false;
       setCheckingUi(false);
-      if (l) return (logGuess(prompt.prompt, text, l), send(l));
+      if (l) return (logGuess(match, label, prompt.prompt, text, l), send(l));
     }
-    logGuess(prompt.prompt, text, o);
+    logGuess(match, label, prompt.prompt, text, o);
     if (o.retry) {
       retried.current = key(text);
       return setHint(keepShooting ? `${o.message} Fix it and shoot again.` : o.message);
@@ -232,7 +232,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : smooth(() => setRevealing(false)))}
           />
         ) : ready ? (
-          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} onSubmit={submit} keepShooting bgm />
+          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} match={run.label} onSubmit={submit} keepShooting bgm />
         ) : (
           failed ? (
             <div className="space-y-3 py-16 text-center">

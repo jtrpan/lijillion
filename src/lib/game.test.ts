@@ -379,6 +379,6 @@ test("small words don't matter in phrase answers, but one real word alone isn't 
 });
 
 test("a guess is one clean row, whatever someone types", () => {
-  assert.equal(guessRow("ab12", "Name an F1 team", " fer|rari\n ", { tier: "plankton", points: 10, matched: "Ferrari" }), "ab12 | Name an F1 team | fer rari | 10 | Ferrari");
-  assert.equal(guessRow("ab12", "Q", "zzz", { tier: "miss", points: 0 }), "ab12 | Q | zzz | whiff | -");
+  assert.equal(guessRow("ab12", "Match #1", "3/7", "Name an F1 team", " fer|rari\n ", { tier: "plankton", points: 10, matched: "Ferrari" }), "ab12 | Match #1 | 3/7 | Name an F1 team | fer rari | 10 | Ferrari");
+  assert.equal(guessRow("ab12", "Practice", "1/7", "Q", "zzz", { tier: "miss", points: 0 }), "ab12 | Practice | 1/7 | Q | zzz | whiff | -");
 });
