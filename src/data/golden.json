@@ -28256,15 +28256,15 @@
       "Taliyah",
       "Dr. Mundo",
       "Nidalee",
-      "Rell",
-      "Smeech"
+      "Rell"
     ],
     "reject": [
       "Warwick",
       "Poppy",
       "Tristana",
       "Choncc",
-      "Faker"
+      "Faker",
+      "Smeech"
     ]
   },
   "tft-augment": {
