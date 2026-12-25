@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
+import { guessRow } from "./guesslog.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
@@ -374,4 +375,9 @@ test("small words don't matter in phrase answers, but one real word alone isn't 
     assert.equal(m.kind, "hit", g);
   }
   assert.equal(match(p, "his the").kind, "none");
+});
+
+test("a guess is one clean row, whatever someone types", () => {
+  assert.equal(guessRow("ab12", "Name an F1 team", " fer|rari\n ", { tier: "plankton", points: 10, matched: "Ferrari" }), "ab12 | Name an F1 team | fer rari | 10 | Ferrari");
+  assert.equal(guessRow("ab12", "Q", "zzz", { tier: "miss", points: 0 }), "ab12 | Q | zzz | whiff | -");
 });

@@ -1,5 +1,6 @@
 import { INTRO_MESSAGE, type Tier } from "../data/prompts.ts";
 import { useState, type CSSProperties } from "react";
+import { LOGGING } from "../lib/guesslog.ts";
 import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
 import { Tower } from "./Lijiang.tsx";
@@ -156,6 +157,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
       <Ticker dives={dives} today={today} />
 
       {soundOff && <p className="text-sm text-ink/65">🔊 Turn the sound on (top right) for the gong.</p>}
+      {LOGGING && <p className="text-sm text-ink/65">📝 James can see what you guess.</p>}
       <p className="text-sm text-ink/65">
         {label} · {prettyDate(today)} · {streak > 0 ? `🔥 ${streak}-day streak` : "start a streak today"}
       </p>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { isReady, loadLists, prepare } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
+import { logGuess } from "../lib/guesslog.ts";
 import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { cheer, play, soundOn } from "../lib/sound.ts";
@@ -81,8 +82,9 @@ export function Round({ prompt, seconds, label, onSubmit, keepShooting = false, 
       const l = await liveCheck(prompt, text);
       checking.current = false;
       setCheckingUi(false);
-      if (l) return send(l);
+      if (l) return (logGuess(prompt.prompt, text, l), send(l));
     }
+    logGuess(prompt.prompt, text, o);
     if (o.retry) {
       retried.current = key(text);
       return setHint(keepShooting ? `${o.message} Fix it and shoot again.` : o.message);

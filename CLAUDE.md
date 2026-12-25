@@ -1,7 +1,7 @@
 # Mattillion: notes for Claude
 
 A Krillion-style daily trivia game ("name the rarest valid answer") that James (the user) is building as a
-Christmas 2026 gift for his best friend Matt. Static Vite + React + TS + Tailwind app; no backend, localStorage only.
+Christmas 2026 gift for his best friend Matt. Static Vite + React + TS + Tailwind app; no backend, saves in localStorage only. Guesses go to James's Google Form (src/lib/guesslog.ts, his call, 2026-12-25).
 Player-facing docs: README.md. Matt's interests and the rules for writing prompts are in Claude's memory, and summarised below.
 
 ## Commands

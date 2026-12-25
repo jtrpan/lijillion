@@ -2,7 +2,7 @@
 
 It's Krillion for the whole group, set on a night in Lijiang Tower: every day you get one match of 7 prompts (rounds) with 25 seconds each, and you're trying to name the *rarest* valid answer. Obvious answers are Body Shots. Obscure ones are Team Wipes, and the rarest answer on each prompt is the **Play of the Game** (gong and fireworks included). The old hockey-night theme lives on the `hockey-night` branch.
 
-There's no backend, no accounts and no tracking. Progress lives in `localStorage`, it installs to the home screen like an app, and after the first visit it works offline too.
+There's no backend and no accounts. Guesses go to James's private Google Sheet through a Google Form (`src/lib/guesslog.ts`; the start screen says so). Progress lives in `localStorage`, it installs to the home screen like an app, and after the first visit it works offline too.
 
 > **Stack:** Vite + React + TypeScript + Tailwind. It's a static single-page game with no server, so there was no reason to use Next.js.
 

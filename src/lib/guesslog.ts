@@ -1,0 +1,31 @@
+// Every guess goes to James's Google Form, which fills his private Google Sheet: no server, and nothing secret in this file.
+// Only on the live site (never in dev or tests). Offline or blocked: the guess is lost and the game doesn't notice.
+import type { Outcome } from "./scoring.ts";
+
+const FORM = ""; // https://docs.google.com/forms/d/e/…/formResponse ("" = off)
+const FIELD = ""; // entry.123456789
+export const LOGGING = !!FORM;
+
+/** A random tag per browser, so one player's guesses can be told apart without asking for a name. */
+function player(): string {
+  const STORE = "mattillion:player";
+  try {
+    const had = localStorage.getItem(STORE);
+    if (had) return had;
+    const tag = Math.random().toString(36).slice(2, 6).padEnd(4, "0");
+    localStorage.setItem(STORE, tag);
+    return tag;
+  } catch {
+    return "private";
+  }
+}
+
+const clean = (s: string) => s.replace(/[|\s]+/g, " ").trim().slice(0, 100);
+export const guessRow = (who: string, prompt: string, guess: string, o: Pick<Outcome, "tier" | "points" | "retry" | "matched">) =>
+  [who, clean(prompt), clean(guess), o.retry ? "asked again" : o.tier === "miss" ? "whiff" : o.points, clean(o.matched ?? "-")].join(" | ");
+
+export function logGuess(prompt: string, guess: string, o: Outcome) {
+  if (!LOGGING || location.hostname !== "jtrpan.ca") return;
+  const body = new URLSearchParams({ [FIELD]: guessRow(player(), prompt, guess, o) });
+  fetch(FORM, { method: "POST", mode: "no-cors", keepalive: true, body }).catch(() => undefined);
+}
