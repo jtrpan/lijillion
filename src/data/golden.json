@@ -901,7 +901,11 @@
       "Archives have no doors",
       "The Piston Door",
       "piston door",
-      "pistion door"
+      "pistion door",
+      "mcdonald's",
+      "tobu kill",
+      "poisoned tea",
+      "wise boar"
     ],
     "reject": [
       "Infinity Blade",
@@ -8114,13 +8118,18 @@
       "clock tower",
       "bathhouse",
       "palace",
-      "maze"
+      "maze",
+      "Roanoke",
+      "roanoke",
+      "temple",
+      "meat shop",
+      "moonwater garden",
+      "the raid"
     ],
     "reject": [
       "Waterdeep",
       "Baldur's Gate",
-      "Neverwinter",
-      "Roanoke"
+      "Neverwinter"
     ]
   },
   "campaign-creature": {
@@ -8141,12 +8150,16 @@
       "zombies",
       "gelatinous cube",
       "gel cube",
-      "roper"
+      "roper",
+      "Tarrasque",
+      "skeleton",
+      "phase spider",
+      "tarrasque",
+      "rust monster"
     ],
     "reject": [
       "Beholder",
-      "Mind Flayer",
-      "Tarrasque"
+      "Mind Flayer"
     ]
   },
   "campaign-item": {
@@ -8187,13 +8200,17 @@
       "eon concord",
       "empire",
       "searazion",
-      "brann"
+      "brann",
+      "House Aldren",
+      "pigmen",
+      "pirates",
+      "house highvale",
+      "cowboys"
     ],
     "reject": [
       "Harpers",
       "Zhentarim",
-      "Red Wizards",
-      "House Aldren"
+      "Red Wizards"
     ]
   },
   "berke-roast": {
@@ -32799,11 +32816,16 @@
       "percy",
       "hatman",
       "grok",
-      "old betsy"
+      "old betsy",
+      "Annabelle",
+      "cyrus",
+      "annabelle",
+      "skrolk",
+      "the farmer",
+      "holmes"
     ],
     "reject": [
-      "Strahd",
-      "Annabelle"
+      "Strahd"
     ]
   },
   "spaceius-spell": {
@@ -32900,7 +32922,11 @@
       "bomb",
       "riftbound",
       "vending machine",
-      "villagers"
+      "villagers",
+      "emotional damage",
+      "red virus",
+      "hatman",
+      "chimera"
     ],
     "reject": [
       "Tarrasque",
@@ -32919,7 +32945,10 @@
       "cows",
       "bird statue",
       "gelatinous cube",
-      "roper"
+      "roper",
+      "hatman",
+      "diajosh",
+      "hooded man"
     ],
     "reject": [
       "Oryx",
