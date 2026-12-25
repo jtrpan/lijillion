@@ -136,7 +136,7 @@ turn. A new prompt changes a few of the future matches (about 1 round in 15); ma
 
 ## Deploy
 
-**Live at https://jtrpan.ca/mattillion/** (GitHub Pages). Every push to `main` rebuilds and publishes it
+**Live at https://jtrpan.ca/lijillion/** (GitHub Pages). Every push to `main` rebuilds and publishes it
 (`.github/workflows/pages.yml`, about a minute). Run `npm run build` before pushing: CI only builds, the tests gate locally.
 
 On his iPhone: open the link, then **Share → Add to Home Screen**. It opens like an app (tower icon and all) and works offline after the first load.
