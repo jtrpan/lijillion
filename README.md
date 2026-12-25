@@ -153,7 +153,7 @@ src/lib/scoring.ts         fuzzy matching, tiers (plays), ranks, share text
 src/lib/daily.ts           date-seeded game picking, saved results, streaks, career-profile stats
 src/lib/game.test.ts       prompt-bank validator + scoring tests (npm test)
 src/lib/sound.ts           synthesized hit / whiff / headshot ding / gong sounds (off by default)
-src/components/            StartScreen, GameScreen, Feedback, Recap, Lijiang (tower, night skyline, round tracker), FreeForAll, Stats…
+src/components/            StartScreen, GameScreen, Feedback, Recap, Lijiang (tower, night skyline, round tracker), Party (Pass the Bomb), Stats…
 editor.html + scripts/prompt-editor.mjs   the dev-only prompt editor (npm run edit)
 public/sw.js               tiny offline cache (+ manifest and icons for Add to Home Screen)
 ```
@@ -162,7 +162,7 @@ public/sw.js               tiny offline cache (+ manifest and icons for Add to H
 
 - **Daily Match**: one per day. You can't replay it the same day, and refreshing mid-prompt counts as a Miss, so a reload isn't a pause button. Half-finished games resume where you left off. The Archive lists every past game, and unplayed ones can still be played.
 - **Practice**: 7 random prompts, replayable forever. It never touches the daily streak.
-- **Free-for-All**: pass-and-play for 2–6 people on one device. Everyone gets the same prompt and takes turns naming a new answer in 15 seconds. Repeat an answer, give a wrong one, or run out of time and you're eliminated. Points are kept across rounds.
+- **Pass the Bomb**: online, 2 to 16 players, with the rules of Krillion's Puffer Party. One player hosts, the rest join by link or four-letter code. Name an answer to throw the bomb to the next player before its hidden fuse (10-30 s, at least 8 s for whoever gets it) runs out. Wrong answers and repeats only cost time. 2 lives, an extra one per 600 points, last one alive wins. The host's browser runs the match; if it disappears, the next player's takes over. No server: messages go through two free public relays, scrambled with the room code, plus a direct link to the host when the network allows it (`src/lib/net.ts`).
 - **Career Profile**: lifetime stats from daily matches: matches, average, best, streaks, every round by play, and every Play of the Game you've found.
 
-Deliberately not built: online multiplayer, leaderboards, accounts, any backend.
+Deliberately not built: public lobbies, leaderboards, accounts, any backend.
