@@ -1,17 +1,18 @@
 // Pass the Bomb: the rules, as plain functions on one Room object. Same rules and numbers as Krillion's Puffer Party
-// (its FAQ and its page's own default settings): a hidden 10-30 s fuse that keeps burning as the bomb is passed, at least
+// (its FAQ and its page's own default settings): a 10-30 s fuse of random length that keeps burning as the bomb is passed, at least
 // 8 s for whoever gets it, 2 lives, a heart per 600 points. Only the hosting browser runs these; everyone else gets the Room.
 import type { Prompt, Tier } from "../data/prompts.ts";
 import { key } from "./match.ts";
 import { judge, type Outcome } from "./scoring.ts";
 
-export const COUNTDOWN = 3000, SWAP = 1300, FREEZE = 1500, MAX_SEATS = 16, GONE = 15_000;
+export const COUNTDOWN = 3000, SWAP = 3000, FREEZE = 2200, MAX_SEATS = 16, GONE = 15_000;
 const FUSE = [10_000, 30_000] as const;
 
 /** What the host can change in the lobby: [label, choices]. */
 export const RULES = {
   lives: ["Lives", [1, 2, 3, 4, 5]],
   cap: ["Most lives", [2, 3, 4, 5, 10]],
+  read: ["Reading time (s)", [3, 5, 8]],
   minTurn: ["Shortest turn (s)", [5, 8, 12, 15]],
   heart: ["Points for a heart", [300, 600, 1000]],
 } as const satisfies Record<string, readonly [string, readonly number[]]>;
@@ -36,7 +37,7 @@ export interface Seat {
 }
 export interface Ev {
   seq: number;
-  kind: "pass" | "miss" | "repeat" | "ask" | "heart" | "pop" | "out" | "cleared" | "win";
+  kind: "pass" | "miss" | "repeat" | "ask" | "heart" | "pop" | "out" | "cleared" | "fresh" | "win";
   who: string;
   q: string;
   text?: string;
@@ -51,7 +52,7 @@ export interface Room {
   term: number;
   v: number;
   now: number;
-  phase: "lobby" | "countdown" | "swap" | "round" | "over";
+  phase: "lobby" | "countdown" | "swap" | "read" | "round" | "over";
   host: string;
   rules: Record<Rule, number>;
   seats: Seat[];
@@ -59,14 +60,19 @@ export interface Room {
   /** Goes up whenever the bomb moves: an answer to an older turn is ignored. */
   turn: number;
   since: number;
+  /** When the countdown or the reading time is over. */
   startsAt: number;
-  q?: { n: number; id: string; prompt: string; category: string; hint?: string; need: number; got: number };
+  /** When the bomb goes off (0: the fuse isn't burning). Shown as a burning cord, never as a number. */
+  ends: number;
+  /** Categories the host has switched off. */
+  off: string[];
+  q?: { n: number; id: string; prompt: string; category: string; hint?: string; need: number; got: number; missed: string[] };
   said: { who: string; text: string; tier: Tier; k: string }[];
   asked: string[];
   events: Ev[];
   chat: { seq: number; name: string; text: string }[];
 }
-/** The host's secrets: nobody else is told when the bomb goes off. */
+/** The host's own clockwork. */
 export interface Fuse {
   ends: number;
   /** A cleared question carries the fuse over; a pop starts a new one. */
@@ -78,15 +84,19 @@ export interface Fuse {
 }
 
 export const newFuse = (): Fuse => ({ ends: Infinity, deal: false, ready: false, at: 0 });
-export const newRoom = (code: string, host: string): Room => ({
-  code, term: 1, v: 0, now: 0, phase: "lobby", host, rules: { lives: 2, cap: 5, minTurn: 8, heart: 600 },
-  seats: [], holder: "", turn: 0, since: 0, startsAt: 0, said: [], asked: [], events: [], chat: [],
+export const newRoom = (code: string, host: string, off: string[] = []): Room => ({
+  code, term: 1, v: 0, now: 0, phase: "lobby", host, rules: { lives: 2, cap: 5, read: 5, minTurn: 8, heart: 600 },
+  seats: [], holder: "", turn: 0, since: 0, startsAt: 0, ends: 0, off, said: [], asked: [], events: [], chat: [],
 });
-export const live = (r: Room) => r.phase === "countdown" || r.phase === "swap" || r.phase === "round";
+export const live = (r: Room) => r.phase === "countdown" || r.phase === "swap" || r.phase === "read" || r.phase === "round";
 export const seat = (r: Room, id: string) => r.seats.find((s) => s.id === id);
 /** Everyone the host has heard from lately. */
 export const here = (r: Room, now = r.now) => r.seats.filter((s) => now - s.seen <= GONE);
 const alive = (r: Room) => r.seats.filter((s) => s.alive);
+
+/** My place in the line to take over from a host who's gone (-1: not in this room). Whether the host still heard ME doesn't matter: I'm here. */
+export const heir = (r: Room, me: string) =>
+  r.seats.filter((s) => s.id !== r.host && (s.id === me || r.now - s.seen < 6000)).findIndex((s) => s.id === me);
 
 /** Which of two copies of the room counts: the later host, then the later change. */
 export const newer = (a: Room, b?: Room) =>
@@ -114,7 +124,7 @@ export function start(r: Room, f: Fuse, now: number, rand = Math.random) {
 /** Put a question on the table. It lasts for 5-8 answers (fewer when it hasn't got many), then a new one comes. */
 export function ask(r: Room, p: Prompt, rand = Math.random) {
   const few = p.alsoValid ? Infinity : p.answers.filter((a) => a.tier !== "miss").length;
-  r.q = { n: r.asked.length + 1, id: p.id, prompt: p.prompt, category: p.category, hint: p.hint, need: Math.max(3, Math.min(5 + Math.floor(rand() * 4), Math.floor(few / 2))), got: 0 };
+  r.q = { n: r.asked.length + 1, id: p.id, prompt: p.prompt, category: p.category, hint: p.hint, need: Math.max(3, Math.min(5 + Math.floor(rand() * 4), Math.floor(few / 2))), got: 0, missed: [] };
   r.asked = [...r.asked, p.id];
   r.said = [];
 }
@@ -156,7 +166,10 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   if (r.phase !== "round" || !r.q || !s || r.holder !== id || r.turn !== turn) return;
   const text = o.matched ?? o.input;
   if (o.retry) return event(r, { kind: "ask", who: id, text: o.input, message: o.message });
-  if (o.tier === "miss") return event(r, { kind: "miss", who: id, text: o.input, message: o.message });
+  if (o.tier === "miss") {
+    if (!r.q.missed.includes(id)) r.q.missed.push(id);
+    return event(r, { kind: "miss", who: id, text: o.input, message: o.message });
+  }
   const k = key(text);
   if (r.said.some((x) => x.k === k)) return event(r, { kind: "repeat", who: id, text });
   r.said = [...r.said, { who: id, text, tier: o.tier, k }];
@@ -173,8 +186,10 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   r.turn++;
   r.since = now;
   f.ends = Math.max(f.ends, now + r.rules.minTurn * 1000);
-  if (++r.q.got < r.q.need) return;
-  event(r, { kind: "cleared", who: id });
+  // Enough answers, or it's back at someone who already guessed wrong on it: nobody has to struggle with the same one twice.
+  if (++r.q.got >= r.q.need) event(r, { kind: "cleared", who: id });
+  else if (r.q.missed.includes(r.holder)) event(r, { kind: "fresh", who: r.holder });
+  else return;
   f.left = f.ends - now;
   swap(r, f, SWAP, now);
 }
@@ -187,6 +202,13 @@ export function tick(r: Room, f: Fuse, now: number, rand = Math.random): boolean
     if (now - s.seen > GONE) changed = leave(r, f, s.id, now) || changed;
   }
   if ((r.phase === "countdown" || r.phase === "swap") && f.ready && now >= f.at) {
+    // Everyone sees the new question at the same moment and gets time to read it: the fuse isn't burning yet.
+    r.phase = "read";
+    r.since = now;
+    r.startsAt = f.at = now + r.rules.read * 1000;
+    return true;
+  }
+  if (r.phase === "read" && now >= f.at) {
     r.phase = "round";
     r.since = now;
     f.ends = now + (f.left ?? FUSE[0] + rand() * (FUSE[1] - FUSE[0]));

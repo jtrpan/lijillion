@@ -101,9 +101,37 @@ input:focus-visible { outline-offset: 1px; }
 .ring-drain { animation: drain linear forwards; }
 @keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--c) * 1px); } }
 
-/* Pass the Bomb: it swells and shakes faster the longer it's held (never how long is left: nobody knows). */
-.bomb { animation: bomb ease-in-out infinite; filter: drop-shadow(0 0 calc(4px + 10px * var(--heat)) rgb(255 70 40)); }
-@keyframes bomb { 0%, 100% { transform: scale(calc(1 + 0.4 * var(--heat))) rotate(-10deg); } 50% { transform: scale(calc(1.15 + 0.6 * var(--heat))) rotate(10deg); } }
+/* Pass the Bomb. The bomb swells and shakes faster as the fuse gets shorter; the cord round the table burns down with it. No numbers. */
+.bomb { display: block; will-change: transform; animation: bomb ease-in-out infinite; filter: drop-shadow(0 0 calc(8px + 14px * var(--heat)) rgb(255 90 40)); }
+@keyframes bomb { 0%, 100% { transform: scale(calc(1 + 0.35 * var(--heat))) rotate(-12deg); } 50% { transform: scale(calc(1.18 + 0.5 * var(--heat))) rotate(12deg); } }
+/* It slides from seat to seat while the inner part flies an arc. */
+.bomb-path { position: absolute; z-index: 5; font-size: 2.6rem; line-height: 1; translate: 5% -105%; transition: left 0.5s ease-in-out, top 0.5s ease-in-out; pointer-events: none; }
+.bomb-throw { display: block; animation: throw 0.5s ease-in-out; }
+@keyframes throw { 50% { transform: translateY(-46px) scale(1.7) rotate(200deg); } to { transform: rotate(360deg); } }
+.arena-ring { position: absolute; inset: 16% 13% 20%; border-radius: 50%; border: 2px dashed rgb(242 193 78 / 0.35); background: radial-gradient(closest-side, rgb(227 24 55 / 0.22), transparent); }
+.arena-fuse { position: absolute; inset: 16% 13% 20%; border-radius: 50%; opacity: 0.6; border: 4px solid color-mix(in srgb, #ff4d3d, #f2c14e calc(var(--left) * 160%)); mask: conic-gradient(#000 calc(var(--left) * 1turn), transparent 0); }
+.seat { position: absolute; translate: -50% -42%; display: flex; flex-direction: column; align-items: center; transition: scale 0.3s, opacity 0.3s; }
+.seat-face { display: grid; place-items: center; border-radius: 50%; border: 4px solid transparent; background: linear-gradient(#131b2c, #131b2c) padding-box, conic-gradient(var(--color-gold) var(--meter), #3a455c 0) border-box; }
+.seat-hot { scale: 1.14; z-index: 2; }
+.seat-hot .seat-face { background: linear-gradient(#7c1022, #7c1022) padding-box, conic-gradient(var(--color-gold) var(--meter), #ff5a4d 0) border-box; position: relative; }
+/* Glows: only the opacity of a ready-made shadow moves, so nothing is repainted on every frame. */
+.seat-hot .seat-face::after, .holder-me::after, .q-new::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; will-change: opacity; animation: glow 0.6s ease-in-out infinite alternate; }
+.seat-hot .seat-face::after { inset: -4px; box-shadow: 0 0 0 7px rgb(255 77 61 / 0.45), 0 0 32px 12px rgb(255 77 61 / 0.7); }
+.holder-me::after { box-shadow: 0 0 0 4px rgb(255 77 61 / 0.5), 0 0 26px 8px rgb(255 77 61 / 0.6); }
+@keyframes glow { from { opacity: 0.25; } }
+.seat-boom .seat-face { animation: boom 0.9s ease-out both; }
+@keyframes boom { 0% { transform: scale(0.4); } 30% { transform: scale(2.3) rotate(18deg); box-shadow: 0 0 60px 30px rgb(255 140 40 / 0.8); } to { transform: scale(1); } }
+.boom-flash { position: fixed; inset: 0; z-index: 44; pointer-events: none; background: radial-gradient(circle, #fff, #ff9a3d 35%, rgb(227 24 55 / 0.6) 70%); animation: boom-flash 0.7s ease-out both; }
+@keyframes boom-flash { from { opacity: 0.95; } to { opacity: 0; } }
+.holder-me { position: relative; }
+/* The question: its own colour (--q); a new one flips in with a bright frame and a draining bar while you read. */
+.q-card { position: relative; border: 2px solid var(--q); }
+.q-new::after { box-shadow: 0 0 34px 8px var(--q); }
+.q-bar { background: var(--q); }
+.q-new { animation: q-flip 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+@keyframes q-flip { from { transform: perspective(700px) rotateX(-95deg) scale(0.8); opacity: 0; } }
+.q-drain { background: #fff; transform-origin: left; animation: q-drain linear both; }
+@keyframes q-drain { to { transform: scaleX(0); } }
 
 /* Title: letters drop in one by one. */
 .drop-letter { display: inline-block; animation: drop-in 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
@@ -147,7 +175,7 @@ input:focus-visible { outline-offset: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .spark, .sky-lantern, .potg-flash, .shot, .goal-call, .danger-vignette, .flake { display: none; }
+  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake { display: none; }
   .ticker > span { padding-left: 0; }
   .ring-drain { animation: none !important; }
 }

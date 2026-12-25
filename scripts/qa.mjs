@@ -411,7 +411,11 @@ try {
     await shot(a.page, "bomb-lobby");
     const small = [...await smallTargets(a.page)], low = await lowContrast(a.page);
     await a.page.getByRole("button", { name: "Light the fuse" }).click();
+    check("bomb: a new prompt is announced to everyone, with time to read", (await Promise.all([a, b, c].map((q) => shown(q.page.getByText("NEW PROMPT · #1"), 15_000)))).every(Boolean));
+    await shot(b.page, "bomb-read");
+    check("...and nobody has to answer yet", !(await holding(a.page).count()) && (await a.page.getByPlaceholder("Read it first…").count()) === 1);
     await holding(a.page).waitFor({ timeout: 20_000 });
+    check("bomb: everyone sees who has it", (await shown(a.page.getByText("You have the bomb!"))) && (await shown(b.page.getByText("James has the bomb", { exact: true }))));
     const p = await question(b.page), [x, y] = options(p);
     check("bomb: same question for everyone", !!p && (await question(c.page)).id === p.id);
     await a.page.locator("#answer").pressSequentially("zzq");
@@ -423,19 +427,24 @@ try {
     check("bomb: a good answer throws it on", await shown(holding(b.page)));
     check("...and typing ahead survives the pass", (await b.page.locator("#answer").inputValue()) === x);
     await b.page.locator("#answer").press("Enter");
-    check("bomb: a repeat doesn't count", (await shown(b.page.getByText("already said"))) && (await holding(b.page).count()) === 1);
+    check("bomb: a repeat doesn't count", (await shown(b.page.getByText(/ALREADY SAID.*by James/))) && (await holding(b.page).count()) === 1);
     await shot(b.page, "bomb-turn");
+    await b.page.waitForTimeout(700); // the banner has popped in
     small.push(...await smallTargets(b.page)); low.push(...await lowContrast(b.page));
     await say(b.page, y);
     await holding(c.page).waitFor();
     check("bomb: the Play of the Game isn't given away", !(await c.page.locator("main").innerText()).includes(p.answers.find((q) => q.tier === "one-in-a-krillion").text));
     await shot(c.page, "bomb-se");
+    await a.page.locator("#answer").fill("typed for the old prompt");
     check("bomb: it goes off on whoever has it", (await shown(b.page.getByText("Sanad is out."), 20_000)) && await shown(c.page.getByText("You're out.")));
     await shot(b.page, "bomb-boom");
+    check("bomb: the old prompt is crossed out", await shown(a.page.locator("s", { hasText: p.prompt })));
     const p2 = await question(a.page);
-    check("bomb: then a new question", p2.id !== p.id);
+    check("bomb: then a new prompt on every screen, and what was typed for the old one is gone", p2.id !== p.id && (await question(b.page)).id === p2.id && (await a.page.locator("#answer").inputValue()) === "" && await shown(a.page.getByText("NEW PROMPT · #2")));
+    await a.page.locator("#answer").fill("zzqx2"); await a.page.locator("#answer").press("Enter");
+    check("bomb: Enter while reading throws when the fuse is lit", (await shown(a.page.getByText("Ready!"))) && await shown(a.page.getByText("“zzqx2”?"), 8000));
     check("bomb: last one alive wins", (await shown(b.page.getByRole("heading", { name: "wins!" }).or(b.page.getByRole("heading", { name: "You win!" })), 25_000)) && (await b.page.getByLabel("Final standings").locator("li").count()) === 3);
-    check("bomb: my wrong guess can be sent to James", await shown(a.page.getByRole("button", { name: /zzqx.*should count/ })));
+    check("bomb: my wrong guess can be sent to James", await shown(a.page.getByRole("button", { name: /zzqx”.*should count/ })));
     await b.page.getByText("The Plays of the Game").click();
     check("bomb: the Plays of the Game come at the end", (await b.page.getByText("Play of the Game:").count()) === 2);
     await shot(b.page, "bomb-over");
@@ -474,10 +483,54 @@ try {
     await c.close();
   });
 
+  test("bomb crowd", async () => {
+    const relay = fakeRelay(), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a), names = ["Berke", "Braedan", "Sanad", "Josh", "Paolo", "Alex", "Matt", "Phillipa", "Spaceius"];
+    const all = [a, ...await Promise.all(names.map(async (n) => { const q = await friend(relay, n, { path: `?room=${code}`, size: "se" }); await sit(q); await q.page.getByTestId("code").waitFor({ timeout: 20_000 }); return q; }))];
+    const table = async (n) => {
+      const me = all[1].page;
+      await a.page.waitForFunction((n) => document.querySelectorAll('[aria-label="Players"] li').length === n, n);
+      await a.page.getByRole("button", { name: /Light the fuse/ }).click();
+      await me.getByText("NEW PROMPT · #1").waitFor({ timeout: 20_000 });
+      await me.waitForTimeout(1500);
+      await shot(me, `bomb-crowd-${n}`);
+      const clash = await me.evaluate(() => {
+        const r = [...document.querySelectorAll(".seat")].map((s) => [...s.children].slice(0, 2).map((e) => e.getBoundingClientRect())).map(([f, t]) => ({ l: Math.min(f.left, t.left), r: Math.max(f.right, t.right), t: f.top, b: t.bottom }));
+        return r.flatMap((x, i) => r.slice(i + 1).filter((y) => Math.min(x.r, y.r) - Math.max(x.l, y.l) > 3 && Math.min(x.b, y.b) - Math.max(x.t, y.t) > 3)).length + (r.some((x) => x.l < 0 || x.r > innerWidth) ? 100 : 0);
+      });
+      check(`bomb: ${n} players fit round the table on a small phone`, !clash && (await me.locator(".seat").count()) === n && (await noSideScroll(me)), String(clash));
+    };
+    await table(10);
+    await Promise.all(all.splice(8).map(async (q) => { await q.page.getByRole("button", { name: "Leave this match" }).click(); await q.page.getByRole("button", { name: "Leave this match" }).click(); await q.page.waitForTimeout(500); await q.close(); }));
+    check("bomb: leaving puts you out of the match", await a.page.waitForFunction(() => document.querySelectorAll('.seat [aria-label="out"]').length === 2, null, { timeout: 8000 }).then(() => true, () => false));
+    check("bomb: no errors with a crowd", !all.some((q) => q.errors.length), all.flatMap((q) => q.errors).join(" | "));
+    await Promise.all(all.map((q) => q.close()));
+    const r2 = fakeRelay(), h = await friend(r2, "James", { init: roll }), c2 = await hostLobby(h);
+    const eight = [h, ...await Promise.all(names.slice(0, 7).map(async (n) => { const q = await friend(r2, n, { path: `?room=${c2}`, size: "se" }); await sit(q); await q.page.getByTestId("code").waitFor({ timeout: 20_000 }); return q; }))];
+    all.splice(0, all.length, ...eight); a.page = h.page;
+    await table(8);
+    await Promise.all(eight.map((q) => q.close()));
+  }, true); // alone: ten browsers would slow the timed tests down
+
   test("bomb direct", async () => {
-    const relay = fakeRelay(), a = await friend(relay, "James", { rtc: true }), code = await hostLobby(a);
+    const relay = fakeRelay(), a = await friend(relay, "James", { rtc: true, init: roll }), code = await hostLobby(a);
     const b = await friend(relay, "Berke", { path: `?room=${code}`, rtc: true }); await sit(b);
     check("bomb: a direct link to the host opens", await shown(b.page.locator("[data-link=direct]"), 15_000));
+    // Categories: the host switches, everyone sees it, and the match keeps to them.
+    const chip = (q, n) => q.page.getByRole("button", { name: n });
+    await a.page.getByRole("button", { name: "All off" }).click();
+    check("bomb: no categories, no match", await shown(a.page.getByRole("button", { name: "Turn on a category" })));
+    await chip(a, /F1/).click();
+    check("bomb: guests see the host's categories but can't change them", (await b.page.waitForFunction(() => document.querySelectorAll("button[aria-pressed=true]:disabled").length === 1, null, { timeout: 5000 }).then(() => true, () => false)) && await chip(b, /F1/).isDisabled());
+    await shot(b.page, "bomb-categories");
+    await a.page.getByRole("button", { name: "Light the fuse" }).click();
+    await holding(a.page).waitFor({ timeout: 25_000 });
+    const p = await question(a.page), [x, y] = options(p);
+    check("bomb: only prompts from those categories", p.category === "F1", p.category);
+    await say(a.page, "zzqx"); await a.page.getByText("Keep guessing!").waitFor(); await say(a.page, x);
+    await holding(b.page).waitFor(); await shot(b.page, "bomb-fuse"); await say(b.page, y);
+    check("bomb: back at someone who whiffed on it: a fresh prompt", (await shown(a.page.getByText("FRESH PROMPT"))) && await shown(b.page.getByText("James already whiffed on that one.")));
+    await shot(a.page, "bomb-fresh");
+    check("...on both screens", (await shown(a.page.getByText("NEW PROMPT · #2"), 8000)) && await shown(b.page.getByText("NEW PROMPT · #2")));
     const wrong = await friend(relay, "Josh", { path: "?room=ZZZZ" }); await sit(wrong);
     check("bomb: a wrong code says so", await shown(wrong.page.getByText("Nobody's answering"), 15_000));
     await Promise.all([a, b, wrong].map((q) => q.close()));
@@ -667,8 +720,10 @@ try {
   }, true);
 
   // Four at a time; the ones that load the machine or stop the server go alone.
-  const pool = tests.filter((t) => !t.alone);
-  await Promise.all([1, 2, 3, 4].map(async () => { for (let t; (t = pool.shift()); ) await run(t); }));
+  // The bomb tests come after the rest, together: their relay lives in this process, and the others' heavy work would hold up its messages.
+  const bomb = (t) => t.name.startsWith("bomb");
+  for (const pool of [tests.filter((t) => !t.alone && !bomb(t)), tests.filter((t) => !t.alone && bomb(t))])
+    await Promise.all([1, 2, 3, 4].map(async () => { for (let t; (t = pool.shift()); ) await run(t); }));
   for (const t of tests) if (t.alone) await run(t);
 } finally {
   await browser.close();

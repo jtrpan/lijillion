@@ -2,11 +2,11 @@
 // sends everyone the whole Room after every change. If the host goes quiet, the next player's browser takes over from its
 // own copy, so a locked phone doesn't end the match.
 import type { Prompt } from "../data/prompts.ts";
-import { packPool, PLAYABLE, promptById, rememberPlayed, shuffle, unplayed } from "./daily.ts";
+import { offPacks, packPool, PLAYABLE, promptById, rememberPlayed, shuffle, unplayed } from "./daily.ts";
 import { logGuess } from "./guesslog.ts";
 import { loadLists, prepare } from "./lists-browser.ts";
 import { connect, randomId, type Msg, type Net } from "./net.ts";
-import { answer, ask, GONE, join, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
+import { answer, ask, GONE, heir, join, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
 import { judge, liveCheck, TIERS } from "./scoring.ts";
 
 export type Act =
@@ -32,7 +32,7 @@ export function savedSeat(code: string): { id: string; room?: Room } | undefined
 const isRoom = (x: unknown): x is Room => {
   const r = x as Room;
   return !!r && typeof r.term === "number" && typeof r.v === "number" && typeof r.now === "number" && typeof r.host === "string" && typeof r.rules === "object" && !!r.rules
-    && [r.seats, r.said, r.asked, r.events, r.chat].every(Array.isArray) && r.seats.every((s) => typeof s?.id === "string" && typeof s.name === "string" && (!s.last || s.last.tier in TIERS))
+    && [r.seats, r.said, r.asked, r.events, r.chat, r.off].every(Array.isArray) && r.seats.every((s) => typeof s?.id === "string" && typeof s.name === "string" && (!s.last || s.last.tier in TIERS))
     && r.said.every((s) => s?.tier in TIERS) && (!r.q || typeof r.q.prompt === "string");
 };
 
@@ -75,7 +75,7 @@ export class Session {
     this.onEvent = onEvent;
     const saved = savedSeat(code)?.room;
     if (host || saved) {
-      this.room = isRoom(saved) ? saved : newRoom(code, me.id);
+      this.room = isRoom(saved) ? saved : newRoom(code, me.id, offPacks());
       if (isRoom(saved)) this.resume(); // same term: if somebody has taken over meanwhile, theirs is the newer room
       join(this.room, me.id, me.name, me.face, Date.now());
       this.lastSeq = this.room.events.at(-1)?.seq ?? 0;
@@ -133,6 +133,12 @@ export class Session {
     this.room.rules.cap = Math.max(this.room.rules.cap, this.room.rules.lives);
     this.push();
   }
+  /** The host's category switches, for this lobby only. */
+  packs(off: string[]) {
+    if (!this.hosting || !this.room || live(this.room)) return;
+    this.room.off = off;
+    this.push();
+  }
   async start() {
     if (!this.hosting || !this.room || this.loading) return;
     this.failed = false;
@@ -151,13 +157,14 @@ export class Session {
 
   // ── hosting ──
   private shuffleDeck() {
-    const on = packPool(), pool = on.length ? on : PLAYABLE, fresh = unplayed(pool), asked = this.room?.asked ?? [];
+    const on = packPool(this.room?.off), pool = on.length ? on : PLAYABLE, fresh = unplayed(pool), asked = this.room?.asked ?? [];
     this.deck = [...shuffle(pool.filter((p) => !fresh.includes(p))), ...shuffle(fresh)].filter((p) => !asked.includes(p.id)); // dealt from the end
   }
   private push() {
     const r = this.room!;
     r.now = Date.now();
     r.v = Math.max(r.v + 1, r.now);
+    r.ends = r.phase === "round" ? this.fuse.ends : 0;
     this.sentAt = r.now;
     this.skew = 0;
     this.roomAt = r.now;
@@ -197,9 +204,10 @@ export class Session {
     const r = this.room!, now = Date.now();
     for (const s of r.seats) s.seen = now;
     this.fuse = { ...newFuse(), ready: true, at: now + 1000 };
-    if (r.phase === "round") { r.phase = "swap"; r.since = now; } // same question, new fuse
-    const p = r.q && promptById(r.q.id);
-    if (live(r) && p && r.phase === "swap") {
+    // Mid-question: the same one again, with a new fuse. Between two questions: my copy still has the old one, so deal a new one.
+    const p = (r.phase === "round" || r.phase === "read") && r.q ? promptById(r.q.id) : undefined;
+    if (live(r) && p) {
+      r.phase = "swap";
       this.fuse.ready = false;
       prepare(p).then(() => (this.fuse.ready = true), () => (this.fuse.deal = true));
     } else if (live(r)) Object.assign(this.fuse, { ready: false, deal: true });
@@ -280,7 +288,7 @@ export class Session {
     }
     this.lastSeq = Math.max(this.lastSeq, r.events.at(-1)?.seq ?? 0);
     if (r.phase === "countdown") this.misses = [];
-    if (r.phase === "round" && r.q) rememberPlayed([r.q.id]);
+    if (r.phase === "read" && r.q) rememberPlayed([r.q.id]);
     this.changed();
   }
   private beat() {
@@ -306,7 +314,7 @@ export class Session {
     if (!r) return;
     if (!this.direct && this.dials < 3 && now - this.dialAt > 15_000) { this.dials++; this.dialAt = now; this.net?.dial(r.host); }
     // The host has gone quiet and my own connection is fine: the first player still here takes over (then the second, ...).
-    const line = r.seats.filter((s) => s.id !== r.host && r.now - s.seen < 6000).findIndex((s) => s.id === this.me.id);
+    const line = heir(r, this.me.id);
     if (line >= 0 && now - this.roomAt > 8000 + line * 3000 && (this.net?.upFor() ?? 0) > 6000) {
       this.takeOver();
       this.push();
