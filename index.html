@@ -12,6 +12,15 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Lijillion</title>
+    <!-- The game's home is jtrpan.ca/lijillion/. The old address goes there, but only if that page answers, so nobody is left with a dead link. -->
+    <script>
+      if (location.hostname === "jtrpan.ca" && location.pathname.startsWith("/mattillion/")) {
+        var show = function () { document.documentElement.style.visibility = ""; };
+        document.documentElement.style.visibility = "hidden";
+        setTimeout(show, 5000);
+        fetch("/lijillion/", { cache: "reload" }).then(function (r) { if (r.ok) location.replace("/lijillion/" + location.search + location.hash); else show(); }, show);
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
