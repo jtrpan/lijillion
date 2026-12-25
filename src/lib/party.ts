@@ -3,7 +3,7 @@
 // 8 s for whoever gets it, 2 lives, a heart per 600 points. Only the hosting browser runs these; everyone else gets the Room.
 import type { Prompt, Tier } from "../data/prompts.ts";
 import { key } from "./match.ts";
-import type { Outcome } from "./scoring.ts";
+import { judge, type Outcome } from "./scoring.ts";
 
 export const COUNTDOWN = 3000, SWAP = 1300, FREEZE = 1500, MAX_SEATS = 16, GONE = 15_000;
 const FUSE = [10_000, 30_000] as const;
@@ -142,6 +142,12 @@ function out(r: Room, s: Seat) {
   r.phase = "over";
   r.holder = "";
   return true;
+}
+
+/** A miss that was right for the question before it: they were still typing when it changed (James's "Duality", 2026-12-26), so say so. */
+export function late(o: Outcome, last: Prompt | undefined, now: Prompt): Outcome {
+  if (o.tier !== "miss" || o.retry || !last || last === now || judge(last, o.input).tier === "miss") return o;
+  return { ...o, message: `That was for the last question. Now it's: ${now.prompt}.` };
 }
 
 /** One judged answer from `id`. Only the one holding the bomb is heard. A wrong or repeated answer costs nothing but time. */

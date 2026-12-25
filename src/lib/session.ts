@@ -6,7 +6,7 @@ import { packPool, PLAYABLE, promptById, rememberPlayed, shuffle, unplayed } fro
 import { logGuess } from "./guesslog.ts";
 import { loadLists, prepare } from "./lists-browser.ts";
 import { connect, randomId, type Msg, type Net } from "./net.ts";
-import { answer, ask, GONE, join, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
+import { answer, ask, GONE, join, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
 import { judge, liveCheck, TIERS } from "./scoring.ts";
 
 export type Act =
@@ -219,7 +219,7 @@ export class Session {
         const o = judge(p, text, { canRetry: !again });
         if (o.tier === "miss" && !o.retry && p.live)
           void liveCheck(p, text).then((l) => { if (this.hosting) answer(r, this.fuse, id, act.turn, l ?? o, Date.now()), this.push(); });
-        else answer(r, this.fuse, id, act.turn, o, Date.now());
+        else answer(r, this.fuse, id, act.turn, late(o, promptById(r.asked.at(-2) ?? ""), p), Date.now());
       }
     }
     this.push();

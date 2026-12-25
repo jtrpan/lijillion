@@ -260,10 +260,12 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   const last = room.events.findLast((e) => ["pass", "miss", "repeat", "ask"].includes(e.kind) && e.q === room.q?.id);
   const pop = room.events.findLast((e) => e.kind === "pop" || e.kind === "out" || e.kind === "cleared");
   const name = (id = "") => (id === me.id ? "You" : (room.seats.find((x) => x.id === id)?.name ?? "Somebody"));
+  const said = last?.kind === "repeat" ? room.said.find((x) => x.text === last.text) : undefined;
+  const nope = last?.who === me.id && last.kind !== "pass"; // why my answer didn't count: impossible to miss
   const scoop = last && {
     pass: `${name(last.who)}: ${last.matched ?? last.text}. ${last.message ?? ""}`,
     miss: `“${last.text}”? ${last.who === me.id ? `${last.message ?? "Nope."} Keep guessing!` : `Nope, ${name(last.who)}.`}`,
-    repeat: `“${last.text}” was already said.${last.who === me.id ? " Keep guessing!" : ""}`,
+    repeat: `🔁 ALREADY SAID: “${last.text}”${said ? `, by ${said.who === me.id ? "you" : name(said.who)}` : ""}.${last.who === me.id ? " Keep guessing!" : ""}`,
     ask: `${name(last.who)}: “${last.text}”? ${last.message ?? ""}`,
   }[last.kind as "pass" | "miss" | "repeat" | "ask"];
   const heat = Math.min(1, Math.max(0, now - room.since) / 15_000);
@@ -275,6 +277,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
           <>
             <div className="flex items-center justify-between gap-2">
               <Chip category={room.q.category} />
+              {room.q.n > 1 && room.q.got === 0 && <span className="animate-pop rounded-full bg-gold px-3 py-0.5 text-sm font-black whitespace-nowrap text-black">NEW QUESTION</span>}
               <span className="text-xs font-bold text-ink/65 tabular-nums" aria-label={`${room.q.got} of ${room.q.need} answers until the next question`}>{room.q.got}/{room.q.need}</span>
             </div>
             <h2 className="jumbo-text mt-2 text-2xl leading-tight font-black text-balance sm:text-4xl short:text-xl">{room.q.prompt}</h2>
@@ -316,8 +319,8 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       ) : (
         <p className="text-center font-bold text-ink/70">{me.playing ? "You're out. Enjoy the show." : "You're watching. You're in the next match."}</p>
       )}
-      <p aria-live="polite" className={`min-h-6 text-sm ${last?.who === me.id && last.kind !== "pass" ? "font-bold text-yellow-200" : "text-ink/75"}`}>
-        {round && (scoop ?? (myTurn ? "Go go go!" : `${holder?.name ?? "Somebody"} has the bomb.`))}
+      <p aria-live="polite" className="min-h-6 text-sm text-ink/75">
+        {round && (nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "Go go go!" : `${holder?.name ?? "Somebody"} has the bomb.`))}
       </p>
 
       <ul className="grid grid-cols-3 gap-2 min-[420px]:grid-cols-4" aria-label="Players">
@@ -328,7 +331,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       {round && room.said.length > 0 && (
         <ul className="flex flex-wrap gap-2" aria-label="Already said">
           {room.said.map((x) => (
-            <li key={x.k} className="flex items-center gap-1.5 rounded-full bg-white/8 py-1 pr-1 pl-3 text-sm ring-1 ring-white/10"><b>{x.text}</b> <TierBadge tier={x.tier} /></li>
+            <li key={x.k} className={`flex items-center gap-1.5 rounded-full py-1 pr-1 pl-3 text-sm ${x === said ? "animate-pop bg-yellow-200/25 ring-2 ring-yellow-200" : "bg-white/8 ring-1 ring-white/10"}`}><b>{x.text}</b> <TierBadge tier={x.tier} /></li>
           ))}
         </ul>
       )}

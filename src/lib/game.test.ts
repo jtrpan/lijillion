@@ -9,7 +9,7 @@ import { guessRow } from "./guesslog.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
-import { answer, ask, join, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
+import { answer, ask, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
 import { packets } from "./net.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -460,6 +460,16 @@ test("Pass the Bomb: someone who vanishes is out, and the newest host's room win
   const at = (term: number, host: string, v: number) => ({ ...r, term, host, v });
   assert.ok(newer(at(2, "b", 1), at(1, "a", 99)) && !newer(at(1, "a", 99), at(2, "b", 1)) && newer(at(1, "a", 3), at(1, "a", 2)));
   assert.notEqual(newer(at(2, "b", 1), at(2, "c", 1)), newer(at(2, "c", 1), at(2, "b", 1))); // two hosts at once: one gives way
+});
+
+test("Pass the Bomb: a right answer to the question before says so, and stays a miss", () => {
+  const dungeon = get("destiny-dungeon"), crit = get("lol-crit-item");
+  const o = late(judge(crit, "Duality"), dungeon, crit);
+  assert.equal(o.tier, "miss");
+  assert.match(o.message, /last question.*gives crit/);
+  assert.doesNotMatch(late(judge(crit, "zzqx"), dungeon, crit).message, /last question/);
+  assert.doesNotMatch(late(judge(crit, "Duality"), undefined, crit).message, /last question/);
+  assert.notEqual(late(judge(crit, "Infinity Edge"), dungeon, crit).tier, "miss");
 });
 
 test("relay packets survive being cut up or glued together", () => {
