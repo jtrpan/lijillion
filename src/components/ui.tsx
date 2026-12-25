@@ -35,8 +35,6 @@ export function TierBadge({ tier, big }: { tier: Tier; big?: boolean }) {
 }
 
 const CHIP: Record<string, string> = {
-  BABYMONSTER: "bg-bm/20 text-pink-200 ring-bm/50",
-  aespa: "bg-ae/20 text-violet-200 ring-ae/50",
   "K-pop": "bg-gradient-to-r from-bm/20 to-ae/20 text-pink-100 ring-pink-300/40",
 };
 export const Chip = ({ category }: { category: string }) => (

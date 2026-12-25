@@ -21,4 +21,6 @@ Hard rules:
 - Don't edit `src/lib/*` or the test thresholds to make a test pass. If matching itself is wrong, log it.
 - `npm test` must pass before every commit. Generated lists (`src/data/lists/*.json`) are only written by
   `node scripts/build-data.mjs --write NAME`, never by hand.
+- No category with fewer than 4 prompts (James, 2026-12-25): use a category that already exists, like `Games` or `General Knowledge`.
+- No Islam prompts: James deleted them (2026-12-25). Don't add them back.
 - No in-game cosmetics prompts (skins etc). Matt's interests: see CLAUDE.md.

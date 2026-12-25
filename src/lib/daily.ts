@@ -50,8 +50,7 @@ export function shuffle<T>(items: T[], rand: () => number = Math.random): T[] {
 export const tierOf = (category: string) => CATEGORY_TIERS[category] ?? 0;
 /** Categories that are the same game: a match has at most one of each. */
 const GAME: Record<string, string> = {
-  "LoL Esports": "League of Legends", Riot: "League of Legends", Caedrel: "League of Legends", Battlegrounds: "Hearthstone", Senators: "NHL",
-  "Our Campaign": "D&D", BABYMONSTER: "K-pop", aespa: "K-pop", "Monster Hunter Rise": "Monster Hunter World",
+  "LoL Esports": "League of Legends", Battlegrounds: "Hearthstone", Senators: "NHL", "Our Campaign": "D&D",
 };
 export const gameOf = (category: string) => GAME[category] ?? category;
 
@@ -71,26 +70,24 @@ function pickCategories(categories: string[], rand: () => number): string[] {
 
 /** Category packs Matt can switch off for Practice and Free-for-All (the daily game is always the full mix). */
 export const PACKS: [string, string[]][] = [
-  ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Riot", "Caedrel", "Battlegrounds", "Hearthstone", "Blizzard",
-    "Games", "Black Ops", "Destiny 2", "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock",
-    "Halo Reach", "Mario Kart", "PlateUp!", "Avorion", "Civilization V", "Marvel Snap", "Bloons TD 6", "Risk of Rain 2", "Slay the Spire",
-    "Baldur's Gate 3", "Humankind", "Helldivers 2", "Brawlhalla", "Gigantic", "Smite", "Monster Hunter World", "Monster Hunter Rise"]],
-  ["♟️ Board games", ["Root", "Catan"]],
+  ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Battlegrounds", "Hearthstone", "Games", "Black Ops", "Destiny 2",
+    "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart",
+    "Civilization V", "Risk of Rain 2", "Slay the Spire", "Baldur's Gate 3", "Helldivers 2", "Smite", "Monster Hunter"]],
+  ["♟️ Board games", ["Board Games"]],
   ["🏎️ F1", ["F1"]],
-  ["🏆 Sports", ["NHL", "Senators", "NBA", "Blue Jays", "NFL", "MLB", "Swimming", "Sports", "Golf"]],
-  ["🎤 K-pop", ["K-pop", "BABYMONSTER", "aespa"]],
-  ["🎸 Music", ["Music", "Metal & Rock", "Country"]],
+  ["🏆 Sports", ["NHL", "Senators", "NBA", "Blue Jays", "MLB", "Swimming", "Sports"]],
+  ["🎤 K-pop", ["K-pop"]],
+  ["🎸 Music", ["Music"]],
   ["🐉 D&D", ["D&D"]],
   ["🪖 Military history", ["Military History"]],
-  ["📺 TV & movies", ["TV", "Movies", "Superheroes"]],
-  ["🎥 Streamers", ["Streamers"]],
+  ["📺 TV & movies", ["TV & Movies"]],
   ["👥 Friend group", ["Friend Group", "Our Campaign"]],
 ]; // anything else, food included, is "Everything else"
 export const OTHER_PACK = "🎲 Everything else";
 export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.category))?.[0] ?? OTHER_PACK;
 const PACK_STORE = "mattillion:off-packs";
 /** Packs renamed or split since 22 Dec 2026: a pack switched off under its old name stays off. */
-const OLD_PACKS: Record<string, string[]> = { "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"] };
+const OLD_PACKS: Record<string, string[]> = { "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"], "🎥 Streamers": [] };
 export function offPacks(): string[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");
