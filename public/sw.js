@@ -1,6 +1,9 @@
 // Service worker: fresh when online, cached when offline (or when the connection hangs), and never half of a new build.
 const CACHE = "lijillion-v1"; // "mattillion-*" are caches from the old address
 const here = (f) => new URL(f, self.registration.scope).href;
+// Where the built files are. Normally beside the page; jtrpan.ca/lijillion/ is a page of its own that runs the files under /mattillion/,
+// so its sw.js is two lines: self.GAME = "/mattillion/"; importScripts("/mattillion/sw.js");
+const GAME = new URL(self.GAME ?? "./", self.registration.scope).href, MANIFEST = new URL("asset-manifest.json", GAME).href;
 const ANY = { ignoreVary: true }; // a script asked for by the page and by this worker is the same file, whatever "Vary: Origin" says
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const HASHED = /\/assets\/[^/]+-[\w-]{8}\.\w+$/; // the content is in the name: a cached copy is never stale
@@ -20,6 +23,10 @@ async function saveShell(html) {
   const manifest = await chunks();
   const need = [...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map((m) => here(m[1])).concat(manifest.map(([u]) => u).filter((u) => !u.includes("/answers/")));
   for (const url of new Set(need)) if (!(HASHED.test(url) && (await cache.match(url, ANY)))) await save(cache, url);
+  if (GAME !== here("./")) {
+    if (!manifest.length) throw new Error("no asset-manifest.json"); // that page finds its scripts through it
+    await save(cache, MANIFEST);
+  }
   await cache.put(here("./"), new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }));
   // Scripts of older builds stay for a while (a tab opened before a deploy still wants them), then go, oldest first.
   const old = (await cache.keys()).map((r) => r.url).filter((u) => HASHED.test(u) && !need.includes(u));
@@ -28,8 +35,8 @@ async function saveShell(html) {
 
 /** Every built script as [url, version], from the build's own list. Only answer lists have a version: their names never change. */
 async function chunks() {
-  const manifest = await fetch(here("asset-manifest.json"), { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
-  return [...new Map(Object.values(manifest).flatMap((f) => [[f.file, f.v], ...[...(f.css ?? []), ...(f.assets ?? [])].map((x) => [x])]))].map(([f, v]) => [here(f), v]);
+  const manifest = await fetch(MANIFEST, { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
+  return [...new Map(Object.values(manifest).flatMap((f) => [[f.file, f.v], ...[...(f.css ?? []), ...(f.assets ?? [])].map((x) => [x])]))].map(([f, v]) => [new URL(f, GAME).href, v]);
 }
 
 /** The answer lists this phone doesn't have yet or has from an older build, two at a time so they never crowd out a game. Stops when offline; the next visit goes on. */
@@ -64,7 +71,7 @@ self.addEventListener("message", (e) => {
 
 self.addEventListener("fetch", (e) => {
   const { request } = e, page = request.mode === "navigate" && /\/(index\.html)?$/.test(new URL(request.url).pathname); // not the manifest or an icon opened by itself
-  if (request.method !== "GET" || !request.url.startsWith(self.registration.scope)) return;
+  if (request.method !== "GET" || ![self.registration.scope, GAME].some((u) => request.url.startsWith(u))) return;
   e.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
@@ -72,6 +79,7 @@ self.addEventListener("fetch", (e) => {
       if (cached && HASHED.test(request.url)) return cached;
       const net = fetch(request).then((res) => {
         if (page && res.ok) e.waitUntil(res.clone().text().then(saveShell).catch(() => undefined));
+        else if (request.url === MANIFEST && res.ok) return res; // saveShell stores it, once the scripts it names are stored
         else if (good(res, request.url)) e.waitUntil(cache.put(request, res.clone()));
         else if (cached && !res.ok && res.type !== "opaqueredirect") return cached;
         return res;
