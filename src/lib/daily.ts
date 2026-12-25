@@ -3,7 +3,7 @@ import type { Outcome } from "./scoring.ts";
 
 export const DIVE_LENGTH = 7;
 const byId = new Map(PROMPTS.map((p) => [p.id, p]));
-/** What actually gets played. Placeholders hold made-up answers about Matt, so they stay out until James makes them real. */
+/** What actually gets played. Placeholders hold made-up answers about the group, so they stay out until James makes them real. */
 export const PLAYABLE = PROMPTS.filter((p) => !p.placeholder);
 export const promptById = (id: string) => byId.get(id);
 
@@ -68,7 +68,7 @@ function pickCategories(categories: string[], rand: () => number): string[] {
   return out;
 }
 
-/** Category packs Matt can switch off for Practice and Free-for-All (the daily game is always the full mix). */
+/** Category packs players can switch off for Practice and Free-for-All (the daily game is always the full mix). */
 export const PACKS: [string, string[]][] = [
   ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Battlegrounds", "Hearthstone", "Games", "Black Ops", "Destiny 2",
     "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart",

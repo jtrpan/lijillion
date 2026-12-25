@@ -1,12 +1,12 @@
 // 30-second song previews from Apple's public iTunes Search API (CORS-open, no key). Apple's terms want a link
-// back to the track, which Feedback shows. Nothing is hosted here; Matt's browser asks Apple directly.
+// back to the track, which Feedback shows. Nothing is hosted here; the player's browser asks Apple directly.
 import { key } from "./match.ts";
 import { soundOn } from "./sound.ts";
 
 export interface Music {
-  /** Whose song plays. "{answer}" = the artist Matt just named (e.g. a K-pop group). */
+  /** Whose song plays. "{answer}" = the artist just named (e.g. a K-pop group). */
   artist: string;
-  /** Matt names songs: play the one he named when Apple has it. */
+  /** The answers are songs: play the one named when Apple has it. */
   song?: boolean;
   /** A fixed theme (starts with this title), played under the question. */
   track?: string;

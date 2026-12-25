@@ -12,6 +12,8 @@ import { getList } from "./lists.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
+// @ts-ignore: plain-JS dev tool, no types needed
+import { sync } from "../../scripts/sync-golden.mjs";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
@@ -381,4 +383,12 @@ test("small words don't matter in phrase answers, but one real word alone isn't 
 test("a guess is one clean row, whatever someone types", () => {
   assert.equal(guessRow("ab12", "Match #1", "3/7", "Name an F1 team", " fer|rari\n ", { tier: "plankton", points: 10, matched: "Ferrari" }), "ab12 | Match #1 | 3/7 | Name an F1 team | fer rari | 10 | Ferrari");
   assert.equal(guessRow("ab12", "Practice", "1/7", "Q", "zzz", { tier: "miss", points: 0 }), "ab12 | Practice | 1/7 | Q | zzz | whiff | -");
+});
+
+test("the editor's old test cases follow James's edits, and only those", () => {
+  const p = { id: "t", category: "Games", prompt: "?", answers: [
+    { text: "Halo", tier: "plankton", points: 10 }, { text: "Fortnite", tier: "miss", points: 0 }, { text: "Asa", tier: "rare", points: 60 } ] } as Prompt;
+  const { cases, moved } = sync(p, { accept: ["halo", "fortnite", "Catan", "Tetris"], reject: ["Asa", "table"] }, ["Halo", "Catan"]);
+  assert.deepEqual(cases, { accept: ["halo", "Tetris", "Asa"], reject: ["fortnite", "table"] }); // Tetris was never his answer: still a failure to look at
+  assert.deepEqual(moved, ["fortnite", "Catan", "Asa"]);
 });

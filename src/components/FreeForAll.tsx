@@ -21,7 +21,7 @@ interface Said {
 
 /** Pass-and-play: same prompt, take turns naming a NEW answer. Repeat, miss, or time out = eliminated, round over. */
 export function FreeForAll({ onExit }: { onExit: () => void }) {
-  const [names, setNames] = useState(["Matt", "James", "Alex"]);
+  const [names, setNames] = useState(["James", "Berke", "Braedan", "Sanad", "Josh", "Paolo", "Alex", "Matt"]);
   const [scores, setScores] = useState<number[]>([]);
   const [stage, setStage] = useState<Stage>("setup");
   const [deck, setDeck] = useState(PLAYABLE);
@@ -139,7 +139,7 @@ export function FreeForAll({ onExit }: { onExit: () => void }) {
           ))}
         </ul>
         <div className="grid gap-2 sm:grid-cols-3">
-          <button className={BTN_GHOST} disabled={names.length >= 6} onClick={() => setNames([...names, ""])}>
+          <button className={BTN_GHOST} disabled={names.length >= 10} onClick={() => setNames([...names, ""])}>
             + Add player
           </button>
           <button className={`${BTN_PRIMARY} sm:col-span-2`} disabled={loading || names.filter((n) => n.trim()).length < 2} onClick={start}>

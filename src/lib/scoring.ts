@@ -93,7 +93,7 @@ export const total = (os: Outcome[]) => os.reduce((s, o) => s + o.points, 0);
 export const RANKS = [
   { min: 450, title: "Lijiang Legend", verdict: "Hall of Fame. Frame this next to the Displates. Asa would be proud." },
   { min: 351, title: "Top 500", verdict: "Fireworks over the Night Market. Alex is checking for a phone under the table." },
-  { min: 251, title: "Diamond", verdict: "Carrying the lobby. Garrick raises a tankard." },
+  { min: 251, title: "Diamond", verdict: "Carrying the lobby. The whole party raises a tankard." },
   { min: 151, title: "Gold", verdict: "Solid games. Nobody's clipping it." },
   { min: 0, title: "Bronze", verdict: "Bronze 5 tonight. Tomorrow's a new match." },
 ];

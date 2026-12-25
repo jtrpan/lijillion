@@ -1806,21 +1806,21 @@
       "hearthstone",
       "cod",
       "mario kart",
-      "fortnite",
       "halo",
       "civ 6",
-      "wow",
       "bg3",
       "catan",
       "plate up",
       "for honor",
-      "csgo",
       "among us",
       "nightreign",
       "r6s",
       "ssbu"
     ],
     "reject": [
+      "fortnite",
+      "wow",
+      "csgo",
       "Mario Party",
       "Codenames",
       "Phasmophobia",
@@ -34961,5 +34961,381 @@
       "Hyunsuk"
     ],
     "reject": []
+  },
+  "malding-moment": {
+    "accept": [
+      "theme park",
+      "corki",
+      "xerath",
+      "pink wards",
+      "josh apex meltdown",
+      "matt uninstalls apex",
+      "berke siege coaching",
+      "josh uninstalls league",
+      "alex goes quiet"
+    ],
+    "reject": [
+      "teemo",
+      "matt falls asleep",
+      "berke rage quits",
+      "paolo gets banned",
+      "clash"
+    ]
+  },
+  "dnd-best-moment": {
+    "accept": [
+      "crossroads",
+      "grand wizard",
+      "invocation of fire",
+      "berke jumps off the ship",
+      "shark",
+      "drippy",
+      "cam mic issues",
+      "berke sacrifices his wife",
+      "custom items",
+      "indian family",
+      "gay character"
+    ],
+    "reject": [
+      "rat king",
+      "dragon tpk",
+      "natural 20",
+      "nat 20",
+      "the tavern",
+      "paolo shanks berke"
+    ]
+  },
+  "dnd-worst-moment": {
+    "accept": [
+      "no visuals",
+      "dragon tpk",
+      "rat king",
+      "matt no backstory",
+      "alex stealth loots",
+      "paolo shanks berke",
+      "invocation of fire",
+      "teleport",
+      "matt spamming enemies",
+      "berke in a cam campaign"
+    ],
+    "reject": [
+      "crossroads",
+      "grand wizard",
+      "cam mic issues",
+      "dripy",
+      "the shark",
+      "josh oneshot"
+    ]
+  },
+  "hs-nickname": {
+    "accept": [
+      "tard wrangler",
+      "oompa loompa",
+      "chemical woman",
+      "costa rica",
+      "master chef mohamed",
+      "alien",
+      "garlic patch",
+      "kapowie kazowie"
+    ],
+    "reject": [
+      "shrek",
+      "big nose",
+      "puerto rico",
+      "four eyes",
+      "garlic bread"
+    ]
+  },
+  "overrated-character": {
+    "accept": [
+      "sonic",
+      "master chief",
+      "kratos",
+      "pacman",
+      "lara croft",
+      "dk",
+      "big daddy",
+      "altair",
+      "marcus fenix",
+      "chris redfield"
+    ],
+    "reject": [
+      "mario",
+      "link",
+      "cloud",
+      "ezio",
+      "tracer",
+      "leon kennedy"
+    ]
+  },
+  "music-genre-vote": {
+    "accept": [
+      "pop",
+      "rap",
+      "hip hop",
+      "edm",
+      "rock",
+      "metal",
+      "country",
+      "kpop",
+      "jazz",
+      "opera",
+      "spanish",
+      "gospel",
+      "anime soundtracks",
+      "r&b"
+    ],
+    "reject": [
+      "reggae",
+      "folk",
+      "ambient",
+      "polka"
+    ]
+  },
+  "movie-genre-vote": {
+    "accept": [
+      "action",
+      "horror",
+      "comedy",
+      "sci fi",
+      "romcom",
+      "western",
+      "sports",
+      "thriller",
+      "fantasy",
+      "war movies",
+      "zombie movies"
+    ],
+    "reject": [
+      "drama",
+      "documentary",
+      "musical",
+      "anime",
+      "mystery"
+    ]
+  },
+  "group-game-tier-list": {
+    "accept": [
+      "dnd",
+      "siege",
+      "league",
+      "overwatch",
+      "valorant",
+      "apex",
+      "minecraft",
+      "civ",
+      "bloons",
+      "bdo",
+      "head soccer",
+      "clash of clans",
+      "agario",
+      "pubg",
+      "bo4",
+      "forest",
+      "avorion",
+      "slaughtering grounds"
+    ],
+    "reject": [
+      "destiny 2",
+      "fortnite",
+      "among us",
+      "counter-strike",
+      "smite",
+      "catan",
+      "deadlock"
+    ]
+  },
+  "siege-map-tier": {
+    "accept": [
+      "oregon",
+      "bank",
+      "clubhouse",
+      "club house",
+      "theme park",
+      "cafe",
+      "nighthaven",
+      "emerald",
+      "coastline",
+      "villa",
+      "tower",
+      "kanal"
+    ],
+    "reject": [
+      "hereford",
+      "plane",
+      "favela",
+      "yacht",
+      "fortress",
+      "house",
+      "stadium"
+    ]
+  },
+  "valorant-map-tier": {
+    "accept": [
+      "bind",
+      "haven",
+      "split",
+      "ascent",
+      "icebox",
+      "breeze",
+      "fracture",
+      "pearl",
+      "lotus",
+      "sunset"
+    ],
+    "reject": [
+      "abyss",
+      "corrode",
+      "dust 2",
+      "mirage",
+      "inferno"
+    ]
+  },
+  "group-map-tier": {
+    "accept": [
+      "worlds edge",
+      "kings canyon",
+      "olympus",
+      "storm point",
+      "broken moon",
+      "summoners rift",
+      "treeline",
+      "picaro bay",
+      "ghost reef",
+      "sanctum falls",
+      "ember grove",
+      "sirens strand"
+    ],
+    "reject": [
+      "howling abyss",
+      "aram",
+      "e-district",
+      "coastline",
+      "bind",
+      "crystal scar"
+    ]
+  },
+  "majority-take": {
+    "accept": [
+      "alex overhyped gigantic",
+      "berke is toxic",
+      "berke never leaving nova scotia",
+      "japan trip",
+      "boba is bad",
+      "josh weakest mental",
+      "braedan comeback",
+      "braedan second best apex",
+      "siege weak mentals",
+      "social media",
+      "new dnd campaign",
+      "halifax trip first of many"
+    ],
+    "reject": [
+      "i miss high school",
+      "matt could have gone pro",
+      "cigarettes smell good",
+      "esports is not a sport",
+      "sparkling water is better",
+      "destiny 2 is the best"
+    ]
+  },
+  "one-vs-six-take": {
+    "accept": [
+      "destiny 2",
+      "cam was not the worst dm",
+      "paolo beats braedan",
+      "street fight",
+      "banks",
+      "td bankrupt",
+      "braedan job",
+      "alex overhyping gigantic",
+      "halifax trip first of many",
+      "happiness over money"
+    ],
+    "reject": [
+      "berke is toxic",
+      "sparkling water",
+      "boba",
+      "i miss high school",
+      "japan trip",
+      "josh weakest mental"
+    ]
+  },
+  "halifax-cook-off": {
+    "accept": [
+      "james",
+      "josh",
+      "alex",
+      "paolo",
+      "braedan",
+      "matt",
+      "matthew"
+    ],
+    "reject": [
+      "jamie",
+      "sanad",
+      "cam",
+      "david",
+      "gordon ramsay"
+    ]
+  },
+  "ranked-dead-last": {
+    "accept": [
+      "country",
+      "horror",
+      "jazz",
+      "gospel",
+      "romcom",
+      "thriller",
+      "sports movies",
+      "kratos",
+      "dk",
+      "master chief",
+      "altair",
+      "alien",
+      "costa rica",
+      "buck tooth"
+    ],
+    "reject": [
+      "pop",
+      "edm",
+      "action",
+      "sonic",
+      "lara croft",
+      "oompa loompa",
+      "big hips",
+      "comedy"
+    ]
+  },
+  "group-trip-vote": {
+    "accept": [
+      "japan",
+      "nyc",
+      "new york",
+      "texas",
+      "vegas",
+      "california",
+      "uk",
+      "england",
+      "cruise",
+      "germany",
+      "spain",
+      "italy",
+      "greece",
+      "portugal",
+      "vancouver",
+      "seattle",
+      "nyc and nearby cities"
+    ],
+    "reject": [
+      "france",
+      "australia",
+      "mexico",
+      "hawaii",
+      "iceland",
+      "singapore",
+      "south korea",
+      "florida"
+    ]
   }
 }

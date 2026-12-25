@@ -85,6 +85,10 @@ export function render(p, oldLines, oldPrompt, alsoValidName) {
   return out;
 }
 
+/** Old test expectations follow the edit (see sync-golden.mjs). A broken bank can't be judged: the tests then say why. */
+const syncGolden = (id, before = []) => new Promise((res) =>
+  execFile(process.execPath, ["--no-warnings", "scripts/sync-golden.mjs", id, JSON.stringify(before)], { timeout: 60000 }, () => res()));
+
 function runTests() {
   return new Promise((res) =>
     execFile(process.execPath, ["--test", "src/lib/game.test.ts"], { timeout: 60000 }, (err, stdout, stderr) => {
@@ -98,6 +102,9 @@ export async function save(p) {
   if (!/^[a-z0-9-]+$/.test(p.id ?? "")) throw new Error("id must be lowercase-with-dashes");
   const { prompts, lines } = await load();
   const oldPrompt = prompts.find((x) => x.id === p.id);
+  // A renamed answer that keeps its old name as a spelling ("Baba" → "Baba Yaga"): list nicknames follow it.
+  if (p.listAliases) p.listAliases = Object.fromEntries(Object.entries(p.listAliases).map(([k, t]) =>
+    [k, p.answers.some((a) => a.text === t) ? t : (p.answers.find((a) => a.aliases?.includes(t))?.text ?? t)]));
   const blk = findBlock(lines, p.id);
   if (blk) {
     const oldLines = lines.slice(blk[0], blk[1] + 1);
@@ -109,6 +116,7 @@ export async function save(p) {
     lines.splice(at, 0, ...render(p, null, null, p.alsoValid), "");
   }
   writeFileSync(FILE, lines.join("\n"));
+  await syncGolden(p.id, oldPrompt?.answers.flatMap((a) => [a.text, ...(a.aliases ?? [])]));
 }
 
 async function remove(id) {
@@ -118,6 +126,7 @@ async function remove(id) {
   lines.splice(blk[0], blk[1] - blk[0] + 1);
   if (lines[blk[0]] === "" && lines[blk[0] - 1] === "") lines.splice(blk[0], 1);
   writeFileSync(FILE, lines.join("\n"));
+  await syncGolden(id);
 }
 
 const body = (req) => new Promise((res) => { let s = ""; req.on("data", (c) => (s += c)); req.on("end", () => res(JSON.parse(s || "{}"))); });
@@ -136,7 +145,12 @@ export default function promptEditor() {
           if (req.method === "GET" && req.url === "/prompts") {
             return send((await load()).prompts);
           }
-          if (req.method === "POST" && req.url === "/save") { await save((await body(req)).prompt); return send(await runTests()); }
+          if (req.method === "POST" && req.url === "/save") {
+            const { prompt, was } = await body(req);
+            const now = (await load()).prompts.find((p) => p.id === prompt.id);
+            if (now && JSON.stringify(now) !== was) return send({ ok: false, stale: true, errors: ["NOT saved: this prompt was changed somewhere else since you opened this page. Copy what you typed, refresh, and add it again."] });
+            await save(prompt); return send(await runTests());
+          }
           if (req.method === "POST" && req.url === "/delete") { await remove((await body(req)).id); return send(await runTests()); }
           send({ error: "unknown route" }, 404);
         } catch (e) { send({ ok: false, errors: [String(e.message ?? e)] }, 500); }

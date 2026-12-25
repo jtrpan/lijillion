@@ -1,8 +1,9 @@
 # Mattillion: notes for Claude
 
 A Krillion-style daily trivia game ("name the rarest valid answer") that James (the user) is building as a
-Christmas 2026 gift for his best friend Matt. Static Vite + React + TS + Tailwind app; no backend, saves in localStorage only. Guesses go to James's Google Form (src/lib/guesslog.ts, his call, 2026-12-25).
-Player-facing docs: README.md. Matt's interests and the rules for writing prompts are in Claude's memory, and summarised below.
+Christmas 2026 gift for the whole friend group: James/Aurelin, Berke/Ren, Braedan/Phillipa, Sanad/Spaceius, Matt/Garrick, Alex (DM), Josh, Paolo, Jamie.
+**It is NOT a Matt game any more** (James, 2026-12-25): never single Matt or Garrick out in new wording, spread prompts and notes over everybody. Static Vite + React + TS + Tailwind app; no backend, saves in localStorage only. Guesses go to James's Google Form (src/lib/guesslog.ts, his call, 2026-12-25).
+Player-facing docs: README.md. The rules for writing prompts are in Claude's memory, and summarised below.
 
 ## Commands
 ```bash
@@ -35,7 +36,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 ## Rules for prompt content
 - **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Free-for-All:
   on the final screen), unless the player scored it. Hints and notes must not name it either.
-- Matt: Ottawa; weak at English (short, simple prompts); doesn't read books; OK at geography. **No in-game cosmetics** (skins etc).
+- Players: the group, mostly from Ottawa. Short, simple prompts; no book trivia; easy geography is fine. **No in-game cosmetics** (skins etc).
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
 - **Judging is Krillion-style: anything not on the list is a Miss, on every prompt** (`closed` no longer changes scoring).

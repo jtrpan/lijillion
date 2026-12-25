@@ -40,7 +40,7 @@ export function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }
   );
 }
 
-/** The song for a music prompt (the one Matt named, when Apple has it), with the link back Apple asks for. */
+/** The song for a music prompt (the one the player named, when Apple has it), with the link back Apple asks for. */
 function useSong(prompt: Prompt, outcome: Outcome) {
   const [track, setTrack] = useState<Track>();
   useEffect(() => {

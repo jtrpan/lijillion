@@ -52,8 +52,8 @@
 <datalist id="cats"></datalist>
 <script>
 const TIERS = ["one-in-a-krillion", "deep-cut", "rare", "schooler", "too-clever", "plankton", "miss"];
-const LABEL = { "one-in-a-krillion": "🚨 Michigan (1 only)", "deep-cut": "💥 Bar Down", rare: "🎯 Snipe", schooler: "🏒 Wrister", "too-clever": "🌀 Spin-o-rama", plankton: "🥅 Empty Netter", miss: "🔔 Off the Post (wrong)" };
-let prompts = [], cur = null;
+const LABEL = { "one-in-a-krillion": "🎆 Play of the Game (1 only)", "deep-cut": "💥 Team Wipe", rare: "🎯 Headshot", schooler: "⚔️ Final Blow", "too-clever": "🌀 Boop", plankton: "🔫 Body Shot", miss: "💨 Whiff (wrong)" };
+let prompts = [], cur = null, was = {};
 const dirty = new Set();
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -61,6 +61,7 @@ const byTier = (a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier);
 
 async function load(keepId) {
   prompts = await (await fetch("/__editor/prompts")).json();
+  was = Object.fromEntries(prompts.map((p) => [p.id, JSON.stringify(p)])); // sent back on save, so an old page can't overwrite newer edits
   for (const p of prompts) for (const a of p.answers) { a.note = a.funFact ?? a.note ?? ""; delete a.funFact; a.aliases ??= []; }
   for (const p of prompts) p.answers.sort(byTier);
   $("#cats").innerHTML = [...new Set(prompts.map((p) => p.category))].map((c) => `<option value="${esc(c)}">`).join("");
@@ -98,7 +99,7 @@ function draw() {
     </div>
     <h2>Answers (${p.answers.filter((a) => a.tier !== "miss").length}) ${krillions !== 1 ? `<span class="err">· needs exactly 1 Michigan, has ${krillions}</span>` : ""}</h2>
     <table>
-      <tr><th style="width:150px">Tier</th><th style="width:22%">Answer</th><th style="width:22%">Also accept (comma-separated)</th><th>Note shown when Matt gives it (fun fact for the Michigan)</th><th></th></tr>
+      <tr><th style="width:150px">Tier</th><th style="width:22%">Answer</th><th style="width:22%">Also accept (comma-separated)</th><th>Note shown when someone gives it (fun fact for the Play of the Game)</th><th></th></tr>
       ${p.answers.map((a, i) => `<tr class="t-${a.tier}">
         <td><select data-a="${i}" data-k="tier">${TIERS.map((t) => `<option value="${t}" ${t === a.tier ? "selected" : ""}>${LABEL[t]}</option>`).join("")}</select></td>
         <td><input type="text" data-a="${i}" data-k="text" value="${esc(a.text)}"></td>
@@ -121,11 +122,11 @@ async function showList(p) {
   const chips = (t) => (l.tiers[t] ?? []).map((n) => `<button class="chip ${mine.has(n.toLowerCase()) ? "done" : ""}" data-take="${esc(n)}" data-tier="${t}">${esc(n)}</button>`).join(" ") || '<span class="muted">none</span>';
   const all = Object.values(l.tiers).flat().length;
   el.innerHTML = `<h2>Generated list: ${esc(l.name)} (${all} names: every one of them is a right answer)</h2><p class="muted">${esc(l.source)}</p>` + (p.headByHand
-    ? `<p class="muted">Hand-ranked prompt: every name on this list counts as 💥 Bar Down, and the answers above set every tier higher.</p>`
-    : `<p class="muted">Its top tiers are below; the other ${(l.tiers["deep-cut"] ?? []).length} names are 💥 Bar Down. Tier wrong? Click the name to copy it into the answers above, then change its tier there. Greyed = already overridden above.</p>
-       <p><b>🏒 Wrister</b> ${chips("schooler")}</p><p><b>🎯 Snipe</b> ${chips("rare")}</p>`)
-    + (p.headByHand ? `<details><summary><b>💥 Bar Down</b>: all ${all} names (click to show)</summary><p>${Object.keys(l.tiers).map(chips).join(" ")}</p></details>`
-      : `<details><summary><b>💥 Bar Down</b>: all ${(l.tiers["deep-cut"] ?? []).length} names (click to show)</summary><p>${chips("deep-cut")}</p></details>`);
+    ? `<p class="muted">Hand-ranked prompt: every name on this list counts as 💥 Team Wipe, and the answers above set every tier higher.</p>`
+    : `<p class="muted">Its top tiers are below; the other ${(l.tiers["deep-cut"] ?? []).length} names are 💥 Team Wipe. Tier wrong? Click the name to copy it into the answers above, then change its tier there. Greyed = already overridden above.</p>
+       <p><b>⚔️ Final Blow</b> ${chips("schooler")}</p><p><b>🎯 Headshot</b> ${chips("rare")}</p>`)
+    + (p.headByHand ? `<details><summary><b>💥 Team Wipe</b>: all ${all} names (click to show)</summary><p>${Object.keys(l.tiers).map(chips).join(" ")}</p></details>`
+      : `<details><summary><b>💥 Team Wipe</b>: all ${(l.tiers["deep-cut"] ?? []).length} names (click to show)</summary><p>${chips("deep-cut")}</p></details>`);
 }
 
 // One delegated listener for every field.
@@ -165,7 +166,7 @@ async function post(url, body) {
   $("#status").className = "muted"; $("#status").textContent = "Saving and running the checks…";
   const r = await (await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })).json();
   $("#status").className = r.ok ? "ok" : "err";
-  $("#status").textContent = r.ok ? "✓ Saved. All checks pass." : "Saved, but the checks found problems (the game won't build until fixed):\n" + r.errors.join("\n");
+  $("#status").textContent = r.stale ? r.errors[0] : r.ok ? "✓ Saved. All checks pass." : "Saved, but the checks found problems (the game won't build until fixed):\n" + r.errors.join("\n");
   return r;
 }
 
@@ -177,7 +178,7 @@ async function save() {
     if (a.note.trim()) o[a.tier === "one-in-a-krillion" ? "funFact" : "note"] = a.note.trim();
     return o;
   }) };
-  await post("/__editor/save", { prompt: p });
+  if ((await post("/__editor/save", { prompt: p, was: was[cur.id] })).stale) return;
   dirty.delete(cur.id); await load(cur.id);
 }
 $("#save").onclick = save;

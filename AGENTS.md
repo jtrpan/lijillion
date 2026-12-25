@@ -1,7 +1,7 @@
 # Instructions for AI coding agents (Codex, Gemini, Claude, Cursor, Copilot...)
 
 Lijillion (repo name: mattillion) is a Krillion-style daily trivia game ("name the rarest valid answer") built as a Christmas 2026 gift for
-Matt. Read `CLAUDE.md` for the project (commands, file layout, matching rules, gotchas). Your job right now:
+the whole friend group (James, Matt, Alex, Berke, Braedan, Josh, Paolo, Sanad, Jamie: never just Matt). Read `CLAUDE.md` for the project (commands, file layout, matching rules, gotchas). Your job right now:
 
 **Rebuild and verify every prompt's accepted answers from real, fetched data. Follow `docs/REBUILD_ANSWERS.md`
 exactly, and only the prompts in your lane** (the person who started you names it: codex, gemini or open).
@@ -23,4 +23,4 @@ Hard rules:
   `node scripts/build-data.mjs --write NAME`, never by hand.
 - No category with fewer than 4 prompts (James, 2026-12-25): use a category that already exists, like `Games` or `General Knowledge`.
 - No Islam prompts: James deleted them (2026-12-25). Don't add them back.
-- No in-game cosmetics prompts (skins etc). Matt's interests: see CLAUDE.md.
+- No in-game cosmetics prompts (skins etc). 

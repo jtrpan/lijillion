@@ -92,7 +92,7 @@ loads it only when that prompt comes up (so answers aren't sitting in the page).
 A list plugs into a prompt with `alsoValid: "SENATORS_PLAYERS"`. Every name in it scores its generated tier, unless you've
 hand-tiered it in `answers`, which always wins. When a new player or champion shows up, re-run `npm run data`.
 
-**No in-game cosmetics** (skins and the like). Matt doesn't care about them.
+**No in-game cosmetics** (skins and the like). Nobody cares about them.
 
 How matching works (details: [`docs/MATCHING_DESIGN.md`](docs/MATCHING_DESIGN.md)):
 
@@ -103,7 +103,7 @@ How matching works (details: [`docs/MATCHING_DESIGN.md`](docs/MATCHING_DESIGN.md
   it's at least half of it ("Bronze Dragon" → "Adult Bronze Dragon"). If a part fits two answers, the game asks
   "Which one?".
 - Add `aliases` for nicknames and short names, e.g. `"Checo"` or `"Verstappen"`.
-- A `tier: "miss"` answer is a known-wrong **trap** (e.g. Salt → "Salt is a rock, Matt"). Give it a `note`.
+- A `tier: "miss"` answer is a known-wrong **trap** (e.g. Salt → "Salt is a rock, buddy"). Give it a `note`.
 
 To change a fun fact or a roast, edit the text in the same file. The generic roast lines live in `ROASTS` near the top.
 

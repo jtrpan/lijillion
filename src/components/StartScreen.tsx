@@ -45,7 +45,7 @@ function Packs({ off, save }: { off: string[]; save: (next: string[]) => void })
   );
 }
 
-/** Scoreboard ticker: Matt's career numbers, or the house rules before his first game. */
+/** Scoreboard ticker: the player's career numbers, or the house rules before the first game. */
 function Ticker({ dives, today }: { dives: Dives; today: string }) {
   const s = careerStats(dives, today);
   const items = s.played
