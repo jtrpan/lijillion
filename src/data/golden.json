@@ -1610,7 +1610,12 @@
       "Jaguar Land Rover hack",
       "CD Projekt Red hack",
       "Saudi Aramco",
-      "Hafnium"
+      "Hafnium",
+      "Binance",
+      "Co-op",
+      "Indigo",
+      "Petro-Canada",
+      "Elk Cloner"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -3724,7 +3729,9 @@
       "Rise of Elements",
       "Gizmos",
       "Remix",
-      "Beta"
+      "Beta",
+      "Neon Lights",
+      "Reforged"
     ],
     "reject": [
       "Set 20",
