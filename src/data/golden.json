@@ -1518,7 +1518,11 @@
       "Tortilla Española",
       "Turkish Eggs",
       "Half Boiled",
-      "Omurice"
+      "Omurice",
+      "cloud egg",
+      "mayak eggs",
+      "eggs royale",
+      "tortilla de patatas"
     ],
     "reject": [
       "Raw",
@@ -3077,7 +3081,13 @@
       "Wasm",
       "Batch",
       "GraphQL",
-      "SPSS"
+      "SPSS",
+      "Zsh",
+      "x86",
+      "Papyrus",
+      "Blueprints",
+      "ArnoldC",
+      "Rockstar"
     ],
     "reject": [
       "Linux",
