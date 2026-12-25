@@ -8128,17 +8128,15 @@
       "bathhouse",
       "palace",
       "maze",
-      "Roanoke",
-      "roanoke",
       "temple",
       "meat shop",
-      "moonwater garden",
       "the raid"
     ],
     "reject": [
       "Waterdeep",
       "Baldur's Gate",
-      "Neverwinter"
+      "Neverwinter",
+      "Roanoke"
     ]
   },
   "campaign-creature": {
@@ -8160,15 +8158,14 @@
       "gelatinous cube",
       "gel cube",
       "roper",
-      "Tarrasque",
       "skeleton",
       "phase spider",
-      "tarrasque",
       "rust monster"
     ],
     "reject": [
       "Beholder",
-      "Mind Flayer"
+      "Mind Flayer",
+      "Tarrasque"
     ]
   },
   "campaign-item": {
@@ -8210,7 +8207,6 @@
       "empire",
       "searazion",
       "brann",
-      "House Aldren",
       "pigmen",
       "pirates",
       "house highvale",
@@ -8219,7 +8215,8 @@
     "reject": [
       "Harpers",
       "Zhentarim",
-      "Red Wizards"
+      "Red Wizards",
+      "House Aldren"
     ]
   },
   "berke-roast": {
@@ -32826,15 +32823,14 @@
       "hatman",
       "grok",
       "old betsy",
-      "Annabelle",
       "cyrus",
-      "annabelle",
       "skrolk",
       "the farmer",
       "holmes"
     ],
     "reject": [
-      "Strahd"
+      "Strahd",
+      "Annabelle"
     ]
   },
   "spaceius-spell": {
