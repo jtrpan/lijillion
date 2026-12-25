@@ -10648,7 +10648,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Any minion of that type that has ever been in the Battlegrounds pool, old or current. Minions with every type (Amalgams) count too. Golden versions aren't separate.",
     sources: ["HearthstoneJSON (every card, from the game files)", "Firestone play counts (static.zerotoheroes.com, all ranks), Dec 2026", "hsdata + HearthstoneJSON: the pool in every month's game build, Nov 2019 to Dec 2026"],
     alsoValid: "HSBG_DRAGONS",
-    listAliases: { "Poet": "Persistent Poet", "Chromawing": "Evolving Chromawing", "Kalec": "Kalecgos, Arcane Aspect" },
+    listAliases: { "Vael": "Vaelastrasz", "Poet": "Persistent Poet", "Chromawing": "Evolving Chromawing", "Kalec": "Kalecgos, Arcane Aspect" },
     answers: [
       { text: "Tarecgosa", tier: "plankton", points: 10 },
       { text: "Murozond", tier: "plankton", points: 10 },
