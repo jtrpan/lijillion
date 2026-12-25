@@ -12,6 +12,7 @@ import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
 import { stopSong } from "./lib/music.ts";
 import { cleanCode } from "./lib/session.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
+import { hush } from "./lib/voice.ts";
 import { smooth } from "./components/ui.tsx";
 
 type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
@@ -108,7 +109,7 @@ export default function App() {
         <button
           onClick={() => {
             setSound(!sound);
-            if (sound) stopSong();
+            if (sound) stopSong(), hush();
             setSoundState(!sound);
           }}
           aria-pressed={sound}

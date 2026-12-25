@@ -23,6 +23,11 @@ function wake() {
 if (typeof document !== "undefined") for (const e of ["touchend", "click", "keydown"]) document.addEventListener(e, wake, { capture: true, passive: true });
 
 export const soundOn = () => on;
+/** The one audio output, for D.Va's lines (undefined with the sound off). */
+export function audio() {
+  wake();
+  return on ? ctx : undefined;
+}
 export function setSound(v: boolean) {
   on = v;
   try {

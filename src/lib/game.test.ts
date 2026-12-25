@@ -9,7 +9,8 @@ import { guessRow } from "./guesslog.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
-import { answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
+import { type Ev, type Room, answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
+import { BANTER_GAP, GAP, lineFor, whiffs, wait } from "./lines.ts";
 import { packets } from "./net.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -496,6 +497,21 @@ test("Nerf This!: a right answer to the question before says so, and stays a mis
   assert.doesNotMatch(late(judge(crit, "zzqx"), dungeon, crit).message, /last question/);
   assert.doesNotMatch(late(judge(crit, "Duality"), undefined, crit).message, /last question/);
   assert.notEqual(late(judge(crit, "Infinity Edge"), dungeon, crit).tier, "miss");
+});
+
+test("Nerf This!: one D.Va line at a time, with quiet in between, and the roasts only from the third wrong guess in a row", () => {
+  assert.equal(wait(false, 0, -1e9), 0);
+  for (const big of [true, false]) assert.notEqual(wait(big, 1000, 2000), 0, "never over a line that's playing");
+  assert.equal(wait(true, 2000, 2000), GAP);
+  assert.equal(wait(false, 2000 + BANTER_GAP - 1, 2000), undefined, "banter doesn't queue up");
+  assert.equal(wait(false, 2000 + BANTER_GAP, 2000), 0);
+  const ev = (seq: number, kind: Ev["kind"], who = "b") => ({ seq, kind, who, q: "x" });
+  const r = { events: [ev(1, "miss"), ev(2, "pass"), ev(3, "miss"), ev(4, "repeat"), ev(5, "miss")] } as Room;
+  assert.deepEqual(r.events.map((e) => whiffs(e, r)), [1, 0, 1, 2, 3]);
+  assert.equal(lineFor(r.events[3], r, "a", 0.9), undefined);
+  assert.ok(lineFor(r.events[3], r, "a", 0)!.lines.includes("nicetry"));
+  assert.ok(lineFor(r.events[4], r, "a", 0.9)!.lines.includes("theyrecooked"));
+  assert.equal(lineFor(r.events[4], r, "b", 0), undefined, "she never roasts you for your own guess");
 });
 
 test("relay packets survive being cut up or glued together", () => {

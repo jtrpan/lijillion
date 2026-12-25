@@ -483,6 +483,33 @@ try {
     await c.close();
   });
 
+  test("bomb voice", async () => {
+    if (!readdirSync("dist/assets").some((f) => /\.(mp3|wav)$/.test(f))) return; // no recordings in this build: nothing to hear
+    const relay = fakeRelay(), init = () => {
+      Math.random = () => 0.001;
+      localStorage["mattillion:sound"] = "on";
+      window.heard = [];
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer.duration < 2.9) heard.push([Date.now(), (a[2] ?? this.buffer.duration) * 1000]); return start.apply(this, a); };
+    };
+    const [a, b, c] = [await friend(relay, "James", { init }), await friend(relay, "Berke", { init }), await friend(relay, "Sanad", { init })], code = await hostLobby(a);
+    for (const q of [b, c]) { await q.page.getByLabel("Lobby code").fill(code); await sit(q); await q.page.getByTestId("code").waitFor(); }
+    await c.page.getByRole("button", { name: /mute her/ }).click();
+    await a.page.getByLabel("Lives", { exact: true }).selectOption("2");
+    await a.page.getByRole("button", { name: "Start the show" }).click();
+    const over = b.page.getByRole("heading", { name: /wins!|You win!/ });
+    for (const end = Date.now() + 100_000; Date.now() < end && !(await over.count()); await b.page.waitForTimeout(300)) // whoever has it guesses badly, over and over
+      for (const q of [a, b, c]) if (await holding(q.page).count()) await q.page.locator("#answer").fill("zzqx", { timeout: 500 }).then(() => q.page.locator("#answer").press("Enter", { timeout: 500 })).catch(() => undefined);
+    await b.page.waitForTimeout(9000);
+    for (const q of [a, b]) {
+      const h = await q.page.evaluate(() => heard), gaps = h.slice(1).map(([t], i) => Math.round(t - h[i][0] - h[i][1]));
+      check(`bomb: ${q.name} hears D.Va, one line at a time with a pause between`, h.length > 3 && Math.min(...gaps) > 2000, `${h.length} lines, pauses ${gaps.join(" ")} ms`);
+    }
+    check("bomb: D.Va muted on one screen stays quiet there", (await c.page.evaluate(() => heard.length)) === 0);
+    check("bomb: no errors with her voice", ![a, b, c].some((q) => q.errors.length), [a, b, c].flatMap((q) => q.errors).join(" | "));
+    await Promise.all([a, b, c].map((q) => q.close()));
+  });
+
   test("bomb crowd", async () => {
     const relay = fakeRelay(), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a), names = ["Berke", "Braedan", "Sanad", "Josh", "Paolo", "Alex", "Matt", "Phillipa", "Spaceius"];
     const all = [a, ...await Promise.all(names.map(async (n) => { const q = await friend(relay, n, { path: `?room=${code}`, size: "se" }); await sit(q); await q.page.getByTestId("code").waitFor({ timeout: 20_000 }); return q; }))];

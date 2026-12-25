@@ -4,6 +4,8 @@ import { here, live, MAX_SEATS, RULES, type Ev, type Room, type Rule, type Seat 
 import { TIERS, type Outcome } from "../lib/scoring.ts";
 import { cleanCode, newCode, newId, savedSeat, Session } from "../lib/session.ts";
 import { findSong, LOBBY_SONGS, playSong, stopSong, WIN_SONG, type Music, type Track } from "../lib/music.ts";
+import { lineFor } from "../lib/lines.ts";
+import { hasVoice, hush, say, setVoice, voiceOn, warmVoice } from "../lib/voice.ts";
 import { cheer, play, soundOn } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { Mech } from "./Dva.tsx";
@@ -35,13 +37,16 @@ export function Party({ invite, onExit, onLive }: { invite: string; onExit: () =
   const enter = (code: string, host: boolean, name: string, face: string) => {
     mine.current?.close();
     const me = { id: savedSeat(code)?.id ?? newId(), name, face };
-    mine.current = new Session(code, me, host, () => redraw((n) => n + 1), (e, r) => heard.current?.(e, r));
+    mine.current = new Session(code, me, host, () => redraw((n) => n + 1), (e, r) => (heard.current?.(e, r), say(lineFor(e, r, me.id))));
     setLink(code);
     setS(mine.current);
   };
   useEffect(() => {
     document.documentElement.classList.add("nerf"); // pink instead of red, everywhere on the page
-    return () => document.documentElement.classList.remove("nerf");
+    return () => {
+      document.documentElement.classList.remove("nerf");
+      hush();
+    };
   }, []);
   useEffect(() => {
     if (savedSeat(invite) && store("name")) enter(invite, false, store("name"), store("face") || FACES[0]); // a reload: straight back to my seat
@@ -61,7 +66,18 @@ export function Party({ invite, onExit, onLive }: { invite: string; onExit: () =
       {s.lost && <p role="status" className="animate-pulse text-center font-bold text-yellow-200">Lost the host. Reconnecting…</p>}
       {live(s.room) ? <Match s={s} room={s.room} heard={heard} /> : <Lobby s={s} room={s.room} heard={heard} onExit={onExit} />}
       <Chat s={s} room={s.room} />
+      {hasVoice && <VoiceSwitch />}
     </div>
+  );
+}
+
+/** D.Va's voice on this device only: everybody picks for themselves. */
+function VoiceSwitch() {
+  const [on, setOn] = useState(voiceOn);
+  return (
+    <button aria-pressed={on} onClick={() => (setVoice(!on), setOn(!on))} className="mx-auto flex min-h-11 items-center gap-2 rounded-full bg-black/50 px-4 text-sm font-bold ring-1 ring-white/20 hover:bg-black/70">
+      {on ? "🎙️ D.Va's voice is on. Tap to mute her" : "🤐 D.Va's voice is off. Tap to turn on"}
+    </button>
   );
 }
 
@@ -283,7 +299,12 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   };
   const fire = () => s.act({ do: "answer", text: text.trim(), turn: room.turn });
   useEffect(() => {
+    warmVoice();
+    if (room.phase === "countdown") say({ lines: ["gameon"], big: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
     if (!myTurn) return;
+    if (Math.random() < 0.5) say({ lines: ["activating"] });
     if (armed && text.trim()) fire();
     setArmed(false);
     navigator.vibrate?.(80);
