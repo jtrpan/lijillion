@@ -31256,5 +31256,167 @@
       "shaxx",
       "goku"
     ]
+  },
+  "ow-subrole": {
+    "accept": [
+      "flanker",
+      "medic",
+      "bruiser",
+      "sharpshooter",
+      "specialist",
+      "initiator",
+      "recon",
+      "tactician",
+      "survivor",
+      "stalwart"
+    ],
+    "reject": [
+      "off tank",
+      "healer",
+      "sniper"
+    ]
+  },
+  "ow-flanker": {
+    "accept": [
+      "tracer",
+      "genji",
+      "reaper",
+      "venture",
+      "vendetta",
+      "anran",
+      "shion"
+    ],
+    "reject": [
+      "sombra",
+      "widowmaker",
+      "mei"
+    ]
+  },
+  "ow-specialist": {
+    "accept": [
+      "junkrat",
+      "mei",
+      "torb",
+      "bastion",
+      "soldier",
+      "sym",
+      "hudson"
+    ],
+    "reject": [
+      "hanzo",
+      "tracer",
+      "ana"
+    ]
+  },
+  "ow-stalwart": {
+    "accept": [
+      "rein",
+      "sigma",
+      "ramattra",
+      "jq",
+      "domina",
+      "dmon"
+    ],
+    "reject": [
+      "dva",
+      "orisa",
+      "winston"
+    ]
+  },
+  "ow-tactician": {
+    "accept": [
+      "ana",
+      "zen",
+      "lucio",
+      "bap",
+      "sombra",
+      "jetpack cat"
+    ],
+    "reject": [
+      "mercy",
+      "moira",
+      "kiriko"
+    ]
+  },
+  "ow-survivor": {
+    "accept": [
+      "brig",
+      "illari",
+      "juno",
+      "wuyang",
+      "mizuki",
+      "doctrine"
+    ],
+    "reject": [
+      "kiriko",
+      "mercy",
+      "ana"
+    ]
+  },
+  "tarkov-gun": {
+    "accept": [
+      "m4",
+      "ak",
+      "mosin",
+      "mp5",
+      "vector",
+      "ppsh",
+      "hk416",
+      "ak 50"
+    ],
+    "reject": [
+      "awp",
+      "needler",
+      "killa"
+    ]
+  },
+  "tarkov-med": {
+    "accept": [
+      "salewa",
+      "ifak",
+      "ai2",
+      "morphine",
+      "grizzly",
+      "ibuprofen",
+      "vaseline"
+    ],
+    "reject": [
+      "ledx",
+      "medigel",
+      "bandaid"
+    ]
+  },
+  "battlefield-class": {
+    "accept": [
+      "assault",
+      "medic",
+      "engineer",
+      "support",
+      "recon",
+      "pilot",
+      "enforcer"
+    ],
+    "reject": [
+      "wizard",
+      "tank buster",
+      "healer"
+    ]
+  },
+  "fortnite-ltm": {
+    "accept": [
+      "50v50",
+      "playground",
+      "team rumble",
+      "solid gold",
+      "floor is lava",
+      "impostors",
+      "zero build",
+      "fog of war"
+    ],
+    "reject": [
+      "solos",
+      "dust 2",
+      "gambit"
+    ]
   }
 }
