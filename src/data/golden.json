@@ -11046,33 +11046,6 @@
       "Infuser"
     ]
   },
-  "reach-mission": {
-    "accept": [
-      "Winter Contingency",
-      "Lone Wolf",
-      "The Pillar of Autumn",
-      "Pillar of Autumn",
-      "New Alexandria",
-      "Long Night of Solace",
-      "ONI: Sword Base",
-      "Sword Base",
-      "Nightfall",
-      "Tip of the Spear",
-      "Exodus",
-      "The Package",
-      "Package",
-      "Noble Actual"
-    ],
-    "reject": [
-      "Zealot",
-      "Hemorrhage",
-      "Silent Cartographer",
-      "Vorkuta",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "siege-attacker": {
     "accept": [
       "Ash",
@@ -11864,49 +11837,6 @@
       "zqxjv"
     ]
   },
-  "lol-wings": {
-    "accept": [
-      "Aatrox",
-      "Kayle",
-      "Anivia",
-      "Galio",
-      "Khaz",
-      "K6"
-    ],
-    "reject": [
-      "Garen",
-      "Jinx",
-      "Teemo",
-      "Darius",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-animal": {
-    "accept": [
-      "Rammus",
-      "Nasus",
-      "Warwick",
-      "Cassiopeia",
-      "Bel'Veth",
-      "Cassio",
-      "Khaz",
-      "Nida",
-      "Rek",
-      "Seju",
-      "Monkey"
-    ],
-    "reject": [
-      "Garen",
-      "Yasuo",
-      "Katarina",
-      "Lux",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "lol-not-human": {
     "accept": [
       "Teemo",
@@ -11977,51 +11907,6 @@
       "Katarina",
       "Lux",
       "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-pull": {
-    "accept": [
-      "Blitzcrank",
-      "Thresh",
-      "Nautilus",
-      "Singed",
-      "Tahm Kench",
-      "Aurelion Sol",
-      "Morde",
-      "ASol",
-      "Gnar",
-      "TK"
-    ],
-    "reject": [
-      "Garen",
-      "Katarina",
-      "Lux",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-invisible": {
-    "accept": [
-      "Evelynn",
-      "Shaco",
-      "Twitch",
-      "Aurora",
-      "evelyn",
-      "rengo",
-      "K6",
-      "Vane",
-      "Monkey"
-    ],
-    "reject": [
-      "Garen",
-      "Yasuo",
-      "Lux",
-      "Jinx",
       "James",
       "table",
       "zqxjv"
@@ -12586,41 +12471,6 @@
     "reject": [
       "Deathwing",
       "Ragnaros",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-taunt": {
-    "accept": [
-      "Annoy-o-Tron",
-      "Voidlord",
-      "Imprisoner",
-      "Dozy Whelp"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv",
-      "Brann"
-    ]
-  },
-  "hsbg-reborn": {
-    "accept": [
-      "Micro Mummy",
-      "Bronze Warden",
-      "Risen Rider",
-      "Sinrunner Blanchy",
-      "Mummy",
-      "Rider"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
       "Teemo",
       "James",
       "table",
@@ -20575,40 +20425,6 @@
       "Creeper"
     ]
   },
-  "hd2-planet": {
-    "accept": [
-      "Super Earth",
-      "Malevelon Creek",
-      "the creek",
-      "Meridia",
-      "Hellmire",
-      "Mars",
-      "Cyberstan",
-      "Angels Venture",
-      "Fori Prime",
-      "Fori",
-      "Popli IX",
-      "Estanu",
-      "Erata Prime",
-      "X-45",
-      "Zagon Prime",
-      "Vernen Wells",
-      "Marfark",
-      "K",
-      "Penta",
-      "Tien Kwan",
-      "Moradesh",
-      "Gar Haren"
-    ],
-    "reject": [
-      "Earth",
-      "Jupiter",
-      "Severin",
-      "Tatooine",
-      "Reach",
-      "Terminids"
-    ]
-  },
   "hd2-weapon": {
     "accept": [
       "Liberator",
@@ -20873,37 +20689,6 @@
       "CN Tower",
       "Niagara Falls",
       "Leaning Tower of Pisa"
-    ]
-  },
-  "mk8-track": {
-    "accept": [
-      "rainbow road",
-      "coconut mall",
-      "baby park",
-      "mt wario",
-      "moo moo meadows",
-      "sunset wilds",
-      "tokyo blur",
-      "paris",
-      "waluigi pinball",
-      "toad harbour",
-      "excitebike",
-      "gba boo lake",
-      "urchin underpass",
-      "mute city",
-      "Coconut",
-      "Hyrule",
-      "Neo Koopa City",
-      "Moo Moo"
-    ],
-    "reject": [
-      "delfino square",
-      "toads factory",
-      "dry bones burnout",
-      "luigi raceway",
-      "crown city",
-      "princess peach",
-      "choco island"
     ]
   },
   "hs-keyword": {
