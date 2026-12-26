@@ -14846,154 +14846,6 @@
       "zqxjv"
     ]
   },
-  "hsbg-rally": {
-    "accept": [
-      "Monstrous Macaw",
-      "Macaw",
-      "Roadboar",
-      "Bonker",
-      "Niuzao"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-start-of-combat": {
-    "accept": [
-      "Amber Guardian",
-      "Humming Bird",
-      "Prized Promo-Drake",
-      "Thousandth Paper Drake",
-      "Choral"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-spellcraft": {
-    "accept": [
-      "Deep-Sea Angler",
-      "Reef Riffer",
-      "Glowscale",
-      "Surf n' Surf",
-      "Shoal Commander",
-      "Eelbound Archer",
-      "Surf and Surf",
-      "Angler",
-      "Crooner"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-magnetic": {
-    "accept": [
-      "Annoy-o-Module",
-      "Replicating Menace",
-      "Accord-o-Tron",
-      "Lullabot",
-      "Menace",
-      "Module"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-stealth": {
-    "accept": [
-      "Cultist S'Thara",
-      "Raptor Elder",
-      "Heroic Underdog",
-      "Primeval Monstrosity",
-      "Implant Subject",
-      "worgen infiltrator"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-choose-one": {
-    "accept": [
-      "Sprightly Scarab",
-      "Fearless Foodie",
-      "Intrepid Botanist",
-      "Disco Shuffler",
-      "Scarab"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-end-of-turn": {
-    "accept": [
-      "Lightfang Enforcer",
-      "Lightfang",
-      "Razorgore, the Untamed",
-      "Razorgore",
-      "Micro Mummy",
-      "Famished Felbat",
-      "Cobalt"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-sell": {
-    "accept": [
-      "Sellemental",
-      "Tad",
-      "Patient Scout",
-      "Sun-Bacon Relaxer",
-      "Freedealing Gambler",
-      "Gambler",
-      "Relaxer",
-      "Skipper",
-      "Scout"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "hsbg-blood-gem": {
     "accept": [
       "Razorfen Geomancer",
@@ -34425,6 +34277,125 @@
       "skull town",
       "estates",
       "fragment"
+    ]
+  },
+  "tft-component": {
+    "accept": [
+      "bf sword",
+      "tear",
+      "rod",
+      "bow",
+      "belt",
+      "chain vest",
+      "negatron cloak",
+      "spatula",
+      "frying pan"
+    ],
+    "reject": [
+      "infinity edge",
+      "warmogs",
+      "augment"
+    ]
+  },
+  "tft-item": {
+    "accept": [
+      "ie",
+      "bt",
+      "warmogs",
+      "rageblade",
+      "deathcap",
+      "blue buff",
+      "morello",
+      "void staff",
+      "tacticians cape"
+    ],
+    "reject": [
+      "tear",
+      "fishbones",
+      "yasuo"
+    ]
+  },
+  "tft-tear-item": {
+    "accept": [
+      "blue buff",
+      "shojin",
+      "archangels",
+      "adaptive helm",
+      "void staff"
+    ],
+    "reject": [
+      "infinity edge",
+      "warmogs",
+      "rageblade"
+    ]
+  },
+  "tft-rod-item": {
+    "accept": [
+      "deathcap",
+      "jg",
+      "morello",
+      "rageblade",
+      "crownguard"
+    ],
+    "reject": [
+      "warmogs",
+      "bloodthirster",
+      "blue buff"
+    ]
+  },
+  "tft-bow-item": {
+    "accept": [
+      "rageblade",
+      "giant slayer",
+      "last whisper",
+      "titans",
+      "void staff"
+    ],
+    "reject": [
+      "infinity edge",
+      "warmogs"
+    ]
+  },
+  "tft-belt-item": {
+    "accept": [
+      "warmogs",
+      "sunfire",
+      "morello",
+      "steraks",
+      "strikers flail"
+    ],
+    "reject": [
+      "infinity edge",
+      "blue buff"
+    ]
+  },
+  "tft-glove-item": {
+    "accept": [
+      "ie",
+      "thiefs gloves",
+      "jg",
+      "qss",
+      "steadfast heart"
+    ],
+    "reject": [
+      "warmogs",
+      "blue buff"
+    ]
+  },
+  "tft-artifact": {
+    "accept": [
+      "shiv",
+      "zhonyas",
+      "fishbones",
+      "collector",
+      "trench coat",
+      "mittens",
+      "cappa juice"
+    ],
+    "reject": [
+      "infinity edge",
+      "warmogs",
+      "tear"
     ]
   }
 }
