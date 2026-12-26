@@ -4031,7 +4031,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Riftbound", aliases: ["Riftbound: League of Legends Trading Card Game"], tier: "rare", points: 60,
         note: "The trading card game. Alex, 2026: \"Guys I actually love Riftbound and KDA now\"" },
       { text: "Mechs vs. Minions", aliases: ["Mechs vs Minions"], tier: "deep-cut", points: 85,
-        note: "2016, a real board game in a huge box with painted mechs. You mostly hit each other." },
+        note: "2016, a real board game in a huge box. It's co-op, so all the yelling stays inside your own team." },
       { text: "Tellstones: King's Gambit", aliases: ["Tellstones"], tier: "deep-cut", points: 85,
         note: "2020. A memory game with stones. You win by bragging, which suits League players." },
       { text: "Hextech Mayhem", aliases: ["Hextech Mayhem: A League of Legends Story"], tier: "one-in-a-krillion", points: 100,
