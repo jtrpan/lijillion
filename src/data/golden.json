@@ -31418,5 +31418,156 @@
       "dust 2",
       "gambit"
     ]
+  },
+  "siege-site-clubhouse": {
+    "accept": [
+      "cctv",
+      "cash",
+      "church",
+      "bar",
+      "gym",
+      "bedroom",
+      "arsenal",
+      "stage"
+    ],
+    "reject": [
+      "garage",
+      "kitchen",
+      "oregon"
+    ]
+  },
+  "siege-site-oregon": {
+    "accept": [
+      "kids dorm",
+      "laundry",
+      "kitchen",
+      "dorms",
+      "dining hall",
+      "meeting hall",
+      "supply",
+      "tower"
+    ],
+    "reject": [
+      "attic",
+      "garage",
+      "church"
+    ]
+  },
+  "siege-site-house": {
+    "accept": [
+      "garage",
+      "kids bedroom",
+      "pink room",
+      "master bedroom",
+      "workshop",
+      "tv room",
+      "gym",
+      "music room"
+    ],
+    "reject": [
+      "lobby",
+      "church",
+      "cctv"
+    ]
+  },
+  "siege-site-bank": {
+    "accept": [
+      "ceo",
+      "cctv",
+      "lockers",
+      "tellers",
+      "archives",
+      "open area",
+      "staff room"
+    ],
+    "reject": [
+      "vault",
+      "kitchen",
+      "church"
+    ]
+  },
+  "siege-site-consulate": {
+    "accept": [
+      "garage",
+      "consul office",
+      "meeting room",
+      "tellers",
+      "cafeteria",
+      "press room",
+      "piano room"
+    ],
+    "reject": [
+      "roof",
+      "church",
+      "dorms"
+    ]
+  },
+  "siege-site-kafe": {
+    "accept": [
+      "kitchen",
+      "bar",
+      "cocktail",
+      "reading room",
+      "fireplace",
+      "mining room",
+      "bakery"
+    ],
+    "reject": [
+      "train",
+      "church",
+      "garage"
+    ]
+  },
+  "siege-site-border": {
+    "accept": [
+      "armory",
+      "archives",
+      "vent",
+      "workshop",
+      "bathroom",
+      "tellers",
+      "customs",
+      "supply"
+    ],
+    "reject": [
+      "detention",
+      "kitchen",
+      "church"
+    ]
+  },
+  "siege-mid-dlc-operator": {
+    "accept": [
+      "lion",
+      "finka",
+      "maestro",
+      "alibi",
+      "maverick",
+      "nomad",
+      "mozzie",
+      "kali",
+      "nokk"
+    ],
+    "reject": [
+      "ash",
+      "oryx",
+      "vigil"
+    ]
+  },
+  "destiny-currency": {
+    "accept": [
+      "glimmer",
+      "legendary shards",
+      "bright dust",
+      "silver",
+      "strange coins",
+      "enhancement core",
+      "motes of light",
+      "herealways piece"
+    ],
+    "reject": [
+      "orbs",
+      "gold",
+      "v bucks"
+    ]
   }
 }
