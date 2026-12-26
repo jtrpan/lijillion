@@ -7302,7 +7302,7 @@ export const PROMPTS: Prompt[] = [
     hint: "His real messages since 2016. We counted.",
     answers: [
       { text: "You wanna play?", aliases: ["You wanna", "Do you wanna play", "Wanna play", "U wanna play"], tier: "plankton", points: 10,
-        note: "643 messages with \"you wanna\" since 2016. Predictable king." },
+        note: "644 messages with \"you wanna\" since 2016. Predictable king." },
       { text: "I'm game", aliases: ["Im game", "I'm game to play"], tier: "plankton", points: 10,
         note: "Playing GM in June 2023: \"hey if the guy wants to sign long term for less than brady im game\". Alex had already typed \"Please dont\"." },
       { text: "Ah ok", aliases: ["Ahh ok", "Ah okay"], tier: "schooler", points: 30,
@@ -7330,7 +7330,7 @@ export const PROMPTS: Prompt[] = [
       { text: "I'll be on later", aliases: ["I'll be on", "Ill be on", "Be on later", "Ill be on later"], tier: "rare", points: 60,
         note: "May 2026, on why he might be late: \"I got a bunch of Germans coming over xD\"." },
       { text: "In saying that", tier: "one-in-a-krillion", points: 100,
-        funFact: "Matt has typed \"in saying that\" 38 times since 2016. His top hits: \"you wanna\" (643 messages), \"ah ok\" (283), \"srry\" (261), \"I'm game\" (230) and \"night dude\" (136)." },
+        funFact: "Matt has typed \"in saying that\" 38 times since 2016. For scale: \"you wanna\" 644, \"I'm down\" 401, \"ah ok\" 283, \"srry\" 261, \"I'm game\" 235 and \"night dude\" 136." },
     ],
   },
   {
