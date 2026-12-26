@@ -6328,81 +6328,6 @@
       "Wayne Gretzky"
     ]
   },
-  "pokemon-gen5": {
-    "accept": [
-      "Snivy",
-      "Zekrom",
-      "Stunfisk",
-      "Zoroark",
-      "Victini"
-    ],
-    "reject": [
-      "Pikachu",
-      "Mewtwo",
-      "Charizard"
-    ]
-  },
-  "pokemon-gen6": {
-    "accept": [
-      "Froakie",
-      "Greninja",
-      "Sylveon",
-      "Klefki",
-      "Xerneas"
-    ],
-    "reject": [
-      "Pikachu",
-      "Mewtwo",
-      "Eevee"
-    ]
-  },
-  "pokemon-gen7": {
-    "accept": [
-      "Rowlet",
-      "Mimikyu",
-      "Cosmog",
-      "Nebby",
-      "Incineroar"
-    ],
-    "reject": [
-      "Pikachu",
-      "Raichu",
-      "Mewtwo"
-    ]
-  },
-  "pokemon-gen8": {
-    "accept": [
-      "Grookey",
-      "Scorbunny",
-      "Zacian",
-      "Falinks",
-      "Cinderace"
-    ],
-    "reject": [
-      "Pikachu",
-      "Mewtwo",
-      "Charizard",
-      "Corsola",
-      "Poltchageist"
-    ]
-  },
-  "pokemon-gen9": {
-    "accept": [
-      "Sprigatito",
-      "Fuecoco",
-      "Koraidon",
-      "Wiglett",
-      "Quaxly"
-    ],
-    "reject": [
-      "Pikachu",
-      "Diglett",
-      "Mewtwo",
-      "Dunsparce",
-      "Sinistea",
-      "Polteageist"
-    ]
-  },
   "simpsons-character": {
     "accept": [
       "Homer",
@@ -13120,58 +13045,6 @@
       "zqxjv"
     ]
   },
-  "pokemon-water-move": {
-    "accept": [
-      "Water Gun",
-      "Surf",
-      "Hydro Pump",
-      "Fishious Rend"
-    ],
-    "reject": [
-      "Ember",
-      "Earthquake",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-grass-move": {
-    "accept": [
-      "Vine Whip",
-      "Razor Leaf",
-      "Solar Beam",
-      "Matcha Gotcha"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv",
-      "Snore"
-    ]
-  },
-  "pokemon-electric-move": {
-    "accept": [
-      "Thunderbolt",
-      "Thunder Shock",
-      "Thunder",
-      "Double Shock"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "lol-shurima": {
     "accept": [
       "Azir",
@@ -15668,55 +15541,6 @@
       "Creeper",
       "Cobblestone",
       "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-kanto-leader": {
-    "accept": [
-      "Brock",
-      "Misty",
-      "Lt. Surge",
-      "Lt Surge",
-      "Surge",
-      "Giovanni",
-      "Sabrina",
-      "Erika",
-      "Koga",
-      "Blaine",
-      "Blue",
-      "Green",
-      "Gary",
-      "Gary Oak",
-      "Janine"
-    ],
-    "reject": [
-      "Pikachu",
-      "Cynthia",
-      "Team Rocket",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-johto-leader": {
-    "accept": [
-      "Whitney",
-      "Falkner",
-      "Clair",
-      "Claire",
-      "Morty",
-      "Jasmine",
-      "Bugsy",
-      "Chuck",
-      "Pryce",
-      "price"
-    ],
-    "reject": [
-      "Pikachu",
-      "Cynthia",
-      "Team Rocket",
       "James",
       "table",
       "zqxjv"
@@ -33450,6 +33274,171 @@
       "purple mag",
       "digi threat",
       "kraber"
+    ]
+  },
+  "siege-map-country": {
+    "accept": [
+      "usa",
+      "germany",
+      "france",
+      "russia",
+      "italy",
+      "spain",
+      "ivory coast",
+      "singapore"
+    ],
+    "reject": [
+      "canada",
+      "mexico",
+      "sweden"
+    ]
+  },
+  "siege-si-finalist": {
+    "accept": [
+      "g2",
+      "faze",
+      "tsm",
+      "nip",
+      "ssg",
+      "empire",
+      "w7m",
+      "elevate"
+    ],
+    "reject": [
+      "darkzero",
+      "t1",
+      "cloud9"
+    ]
+  },
+  "root-vagabond": {
+    "accept": [
+      "thief",
+      "ranger",
+      "tinker",
+      "ronin",
+      "harrier"
+    ],
+    "reject": [
+      "cats",
+      "birds",
+      "lizard cult"
+    ]
+  },
+  "destiny-exotic-mission": {
+    "accept": [
+      "whisper",
+      "zero hour",
+      "presage",
+      "seraphs shield",
+      "avalon",
+      "dual destiny",
+      "heliostat"
+    ],
+    "reject": [
+      "last wish",
+      "duality",
+      "gambit"
+    ]
+  },
+  "ow-low-health": {
+    "accept": [
+      "tracer",
+      "mercy",
+      "widow",
+      "lucio",
+      "sombra",
+      "echo",
+      "jetpack cat"
+    ],
+    "reject": [
+      "genji",
+      "reinhardt",
+      "roadhog"
+    ]
+  },
+  "ow-team-ult": {
+    "accept": [
+      "trans",
+      "sound barrier",
+      "nano",
+      "coalescence",
+      "rally",
+      "tree of life",
+      "photon barrier"
+    ],
+    "reject": [
+      "dragonblade",
+      "high noon",
+      "earthshatter"
+    ]
+  },
+  "ow-npc": {
+    "accept": [
+      "bob",
+      "athena",
+      "efi",
+      "balderich",
+      "emily",
+      "maximilien",
+      "kace"
+    ],
+    "reject": [
+      "echo",
+      "tracer",
+      "faker"
+    ]
+  },
+  "tft-cloak-item": {
+    "accept": [
+      "bt",
+      "dclaw",
+      "gargoyle",
+      "qss",
+      "runaans"
+    ],
+    "reject": [
+      "warmogs",
+      "ie"
+    ]
+  },
+  "tft-vest-item": {
+    "accept": [
+      "sunfire",
+      "bramble",
+      "titans",
+      "ga",
+      "steadfast heart"
+    ],
+    "reject": [
+      "warmogs",
+      "ie"
+    ]
+  },
+  "marathon-rarity": {
+    "accept": [
+      "prestige",
+      "superior",
+      "deluxe",
+      "enhanced",
+      "standard",
+      "contraband"
+    ],
+    "reject": [
+      "exotic",
+      "legendary"
+    ]
+  },
+  "marathon-ammo": {
+    "accept": [
+      "light",
+      "heavy",
+      "mips",
+      "volt battery",
+      "hyphatic gel"
+    ],
+    "reject": [
+      "special",
+      "arrows"
     ]
   }
 }
