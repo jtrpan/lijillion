@@ -917,7 +917,12 @@
       "mcdonald's",
       "tobu kill",
       "poisoned tea",
-      "wise boar"
+      "wise boar",
+      "blame spaceius",
+      "tpk",
+      "old betsy",
+      "ren is stupid",
+      "truke"
     ],
     "reject": [
       "Infinity Blade",
@@ -8101,7 +8106,10 @@
       "grey",
       "ramen",
       "camellia",
-      "eva"
+      "eva",
+      "gorath",
+      "sin lee",
+      "edward light"
     ],
     "reject": [
       "Gandalf",
@@ -8207,7 +8215,13 @@
       "maze",
       "temple",
       "meat shop",
-      "the raid"
+      "the raid",
+      "the sewers",
+      "the inn",
+      "grubble's bridge",
+      "hot spring",
+      "the river",
+      "tent"
     ],
     "reject": [
       "Waterdeep",
@@ -8237,7 +8251,10 @@
       "roper",
       "skeleton",
       "phase spider",
-      "rust monster"
+      "rust monster",
+      "wolves",
+      "ghosts",
+      "cube"
     ],
     "reject": [
       "Beholder",
@@ -8269,7 +8286,15 @@
       "mystic item forge",
       "+2 lance",
       "potion of invulnerability",
-      "glock"
+      "glock",
+      "compass",
+      "liquor",
+      "antidote",
+      "shackles",
+      "vending machine",
+      "throne",
+      "tusks",
+      "warhammer"
     ],
     "reject": [
       "Bag of Holding",
@@ -8287,7 +8312,10 @@
       "pigmen",
       "pirates",
       "house highvale",
-      "cowboys"
+      "cowboys",
+      "the villagers",
+      "ratfolk",
+      "monks"
     ],
     "reject": [
       "Harpers",
@@ -32910,7 +32938,14 @@
       "the farmer",
       "holmes",
       "jester",
-      "the panda"
+      "the panda",
+      "yushin",
+      "the knight",
+      "pegasus",
+      "the octopus",
+      "pigmen",
+      "custodian",
+      "village elder"
     ],
     "reject": [
       "Strahd",
@@ -32943,7 +32978,9 @@
       "crossroads",
       "collapsing timeline",
       "time freeze",
-      "jester"
+      "jester",
+      "swap",
+      "fire"
     ],
     "reject": [
       "Ace of Spades",
@@ -32978,7 +33015,9 @@
       "sewing kit",
       "buttons",
       "dagger",
-      "electric shackles"
+      "electric shackles",
+      "drugs",
+      "taser"
     ],
     "reject": [
       "Infinity Blade",
@@ -33017,7 +33056,11 @@
       "emotional damage",
       "red virus",
       "hatman",
-      "chimera"
+      "chimera",
+      "scaffolding",
+      "chain lightning",
+      "the dice",
+      "cannons"
     ],
     "reject": [
       "Tarrasque",
@@ -33041,7 +33084,10 @@
       "diajosh",
       "hooded man",
       "the jester",
-      "panda"
+      "panda",
+      "robed man",
+      "phillipa's father",
+      "cube"
     ],
     "reject": [
       "Oryx",
@@ -33059,7 +33105,9 @@
       "watch commander",
       "finance director",
       "gnomeo",
-      "qhrotch"
+      "qhrotch",
+      "assassin",
+      "wizard"
     ],
     "reject": [
       "Barista",
@@ -33145,7 +33193,14 @@
       "wheelbarrow",
       "mating call",
       "played cards with a panda",
-      "got fates gambit"
+      "got fates gambit",
+      "dropped a drawer",
+      "injected himself",
+      "got bitten by a wolf",
+      "garrick my goat",
+      "chased a shade",
+      "burned his hand",
+      "got saved by diajosh"
     ],
     "reject": [
       "stole a dragon"
@@ -33163,7 +33218,13 @@
       "threatened a tpk",
       "hatman",
       "eat eat eat",
-      "played cards with the jester"
+      "played cards with the jester",
+      "can't read",
+      "piston door",
+      "insulted garrick",
+      "chased a shade",
+      "had to pick",
+      "roomed with spaceius"
     ],
     "reject": [
       "cast wish"
@@ -33180,7 +33241,14 @@
       "robe of stars",
       "custodian",
       "lent aurelin money",
-      "played cards with the jester"
+      "played cards with the jester",
+      "pooped",
+      "was racist",
+      "saw her sister leave",
+      "got stabbed",
+      "killed the merrows",
+      "loaned 2 gold",
+      "amber"
     ],
     "reject": [
       "tamed a dragon"
@@ -33194,7 +33262,12 @@
       "shiori",
       "washed ashore",
       "grabbed by a giant bird",
-      "joined the party"
+      "joined the party",
+      "befriended ren",
+      "found by raidriar",
+      "stolen by a bird",
+      "scanned everyone",
+      "got his name"
     ],
     "reject": [
       "became king"
@@ -33297,7 +33370,14 @@
       "bird statue",
       "died in the maze",
       "captured masla",
-      "played cards with a panda"
+      "played cards with a panda",
+      "was in an octopus",
+      "got married",
+      "escorted lucy",
+      "climbed a tree",
+      "borrowed money",
+      "got healed",
+      "killed a merrow"
     ],
     "reject": [
       "drove a car"
@@ -34448,7 +34528,11 @@
     "accept": [
       "timestop",
       "Temporal Shunt",
-      "Gift of Alacrity"
+      "Gift of Alacrity",
+      "temporal stasis",
+      "true strike",
+      "time loop",
+      "freeze time"
     ],
     "reject": [
       "Fireball"
@@ -34459,7 +34543,13 @@
       "Dodge",
       "Epic Games",
       "Donald Mustard",
-      "Galath"
+      "Galath",
+      "gems",
+      "armor",
+      "magic",
+      "combo",
+      "iphone",
+      "dual wield"
     ],
     "reject": [
       "Fortnite"
