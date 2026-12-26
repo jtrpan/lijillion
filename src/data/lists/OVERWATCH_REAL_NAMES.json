@@ -1,7 +1,7 @@
 {
  "name": "OVERWATCH_REAL_NAMES",
- "source": "Overwatch Wiki Category:Heroes and each hero page's realname infobox (50 names)",
- "retrieved": "2026-12-13",
+ "source": "Overwatch Wiki Category:Heroes and each hero page's realname infobox (51 names)",
+ "retrieved": "2026-12-26",
  "method": "Fetched the full hero category, extracted each non-empty realname infobox value, and removed explanatory aliases in parentheses and reference markup. Bastion, Orisa, Ramattra, Shion, and Hudson have no listed real name. Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://overwatch.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3AHeroes&cmlimit=500&cmnamespace=0",
@@ -44,6 +44,7 @@
    "Genji Shimada",
    "Hanzo Shimada",
    "Findlay Docherty",
+   "Ellis Hudson",
    "Illari Quispe Ruiz",
    "Fika Lindholm",
    "Odessa Stone",
