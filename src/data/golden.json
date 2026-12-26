@@ -20010,7 +20010,6 @@
       "Ray of Sickness",
       "Chromatic Orb",
       "Dragon's Breath",
-      "Stinking Cloud",
       "Chaos Bolt",
       "Prismatic Spray",
       "Prismatic Wall",
@@ -20025,6 +20024,7 @@
       "Serpent Sting"
     ],
     "reject": [
+      "Stinking Cloud",
       "Beholder",
       "Garen",
       "Pikachu",
