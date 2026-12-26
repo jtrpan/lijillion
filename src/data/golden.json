@@ -30912,5 +30912,118 @@
       "lux",
       "teemo"
     ]
+  },
+  "siege-early-dlc-operator": {
+    "accept": [
+      "frost",
+      "buck",
+      "cav",
+      "valk",
+      "hibana",
+      "ela",
+      "mira",
+      "capitao"
+    ],
+    "reject": [
+      "ash",
+      "lion",
+      "alibi",
+      "maverick"
+    ]
+  },
+  "siege-trap-operator": {
+    "accept": [
+      "frost",
+      "kapkan",
+      "lesion",
+      "ela",
+      "bandit",
+      "goyo",
+      "aruni",
+      "denari"
+    ],
+    "reject": [
+      "mira",
+      "rook",
+      "ash"
+    ]
+  },
+  "for-honor-knight": {
+    "accept": [
+      "warden",
+      "lawbringer",
+      "conq",
+      "pk",
+      "glad",
+      "gryphon"
+    ],
+    "reject": [
+      "raider",
+      "orochi",
+      "tiandi"
+    ]
+  },
+  "for-honor-viking": {
+    "accept": [
+      "raider",
+      "berserker",
+      "valk",
+      "warlord",
+      "shaman",
+      "varangian guard"
+    ],
+    "reject": [
+      "warden",
+      "orochi"
+    ]
+  },
+  "for-honor-samurai": {
+    "accept": [
+      "orochi",
+      "kensei",
+      "shugoki",
+      "shinobi",
+      "hitokiri",
+      "arakure"
+    ],
+    "reject": [
+      "warden",
+      "raider",
+      "tiandi"
+    ]
+  },
+  "battlefield-map": {
+    "accept": [
+      "metro",
+      "locker",
+      "shanghai",
+      "caspian border",
+      "karkand",
+      "sinai",
+      "zavod",
+      "kaleidoscope"
+    ],
+    "reject": [
+      "dust 2",
+      "erangel",
+      "nuketown"
+    ]
+  },
+  "tarkov-faction": {
+    "accept": [
+      "usec",
+      "bear",
+      "scavs",
+      "rogues",
+      "raiders",
+      "cultists",
+      "black division",
+      "morana"
+    ],
+    "reject": [
+      "prapor",
+      "killa",
+      "customs"
+    ]
   }
 }
