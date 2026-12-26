@@ -14009,24 +14009,6 @@
       "zqxjv"
     ]
   },
-  "lol-ixtal": {
-    "accept": [
-      "Qiyana",
-      "Rengar",
-      "Nidalee",
-      "Milio",
-      "Nida"
-    ],
-    "reject": [
-      "Garen",
-      "Ahri",
-      "Jinx",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "lol-void": {
     "accept": [
       "Cho'Gath",
@@ -14047,47 +14029,6 @@
       "zqxjv"
     ]
   },
-  "lol-bandle-city": {
-    "accept": [
-      "Teemo",
-      "Veigar",
-      "Tristana",
-      "Lulu",
-      "Rumble",
-      "Yuumi",
-      "Corki"
-    ],
-    "reject": [
-      "Garen",
-      "Ahri",
-      "Jinx",
-      "Darius",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-no-region": {
-    "accept": [
-      "Annie",
-      "Alistar",
-      "Shaco",
-      "Tahm Kench",
-      "evelyn",
-      "Rhyze",
-      "Jaxx",
-      "Fid"
-    ],
-    "reject": [
-      "Garen",
-      "Ahri",
-      "Jinx",
-      "Darius",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "lol-wings": {
     "accept": [
       "Aatrox",
@@ -14102,66 +14043,6 @@
       "Jinx",
       "Teemo",
       "Darius",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-gun": {
-    "accept": [
-      "Jinx",
-      "Caitlyn",
-      "Lucian",
-      "Urgot",
-      "Jihn"
-    ],
-    "reject": [
-      "Ahri",
-      "Ashe",
-      "Lux",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-sword": {
-    "accept": [
-      "Garen",
-      "Yasuo",
-      "Riven",
-      "Kassadin",
-      "Rengar",
-      "Shaco",
-      "Tryn",
-      "Yas"
-    ],
-    "reject": [
-      "Ahri",
-      "Ashe",
-      "Lux",
-      "Jinx",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-white-hair": {
-    "accept": [
-      "Ashe",
-      "Riven",
-      "Diana",
-      "Camille",
-      "Zilean",
-      "Rell",
-      "Gangplank",
-      "Seju"
-    ],
-    "reject": [
-      "Garen",
-      "Yasuo",
-      "Jinx",
-      "Miss Fortune",
       "James",
       "table",
       "zqxjv"
@@ -14214,25 +14095,6 @@
       "Katarina",
       "Lux",
       "Darius",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-vastaya": {
-    "accept": [
-      "Ahri",
-      "Xayah",
-      "Rakan",
-      "Udyr",
-      "Nida",
-      "Monkey"
-    ],
-    "reject": [
-      "Garen",
-      "Katarina",
-      "Lux",
-      "Teemo",
       "James",
       "table",
       "zqxjv"
@@ -14325,27 +14187,6 @@
       "Yasuo",
       "Lux",
       "Jinx",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-summon": {
-    "accept": [
-      "Annie",
-      "Yorick",
-      "Heimerdinger",
-      "Illaoi",
-      "Rell",
-      "Fid",
-      "Seju",
-      "Monkey"
-    ],
-    "reject": [
-      "Garen",
-      "Katarina",
-      "Lux",
-      "Darius",
       "James",
       "table",
       "zqxjv"
@@ -34453,6 +34294,137 @@
       "nova bomb",
       "gjallarhorn",
       "orb of power"
+    ]
+  },
+  "deadlock-brawler": {
+    "accept": [
+      "abrams",
+      "bebop",
+      "mo and krill",
+      "warden",
+      "shiv",
+      "billy",
+      "viscous",
+      "victor",
+      "rat king"
+    ],
+    "reject": [
+      "lash",
+      "haze",
+      "kelvin"
+    ]
+  },
+  "deadlock-marksman": {
+    "accept": [
+      "vindicta",
+      "wraith",
+      "paradox",
+      "holliday",
+      "venator",
+      "deadman danny"
+    ],
+    "reject": [
+      "haze",
+      "grey talon",
+      "abrams"
+    ]
+  },
+  "deadlock-assassin": {
+    "accept": [
+      "haze",
+      "lash",
+      "yamato",
+      "pocket",
+      "calico",
+      "mirage",
+      "vyper",
+      "apollo"
+    ],
+    "reject": [
+      "shiv",
+      "wraith",
+      "kelvin"
+    ]
+  },
+  "deadlock-mystic": {
+    "accept": [
+      "infernus",
+      "seven",
+      "lady geist",
+      "mcginnis",
+      "sinclair",
+      "doorman",
+      "mina",
+      "solomon"
+    ],
+    "reject": [
+      "kelvin",
+      "haze",
+      "bebop"
+    ]
+  },
+  "deadlock-healer": {
+    "accept": [
+      "kelvin",
+      "ivy",
+      "dynamo",
+      "paige",
+      "rem",
+      "nurse harrow"
+    ],
+    "reject": [
+      "mcginnis",
+      "haze",
+      "mercy"
+    ]
+  },
+  "apex-passive": {
+    "accept": [
+      "voices from the void",
+      "double time",
+      "swift mend",
+      "tracker",
+      "nox vision",
+      "combat revive",
+      "gifted ear"
+    ],
+    "reject": [
+      "nano boost",
+      "peacekeeper",
+      "wraith"
+    ]
+  },
+  "apex-olympus": {
+    "accept": [
+      "estates",
+      "bonsai",
+      "docks",
+      "hydro",
+      "turbine",
+      "elysium",
+      "icarus",
+      "reverie lounge"
+    ],
+    "reject": [
+      "skull town",
+      "fragment",
+      "artillery"
+    ]
+  },
+  "apex-storm-point": {
+    "accept": [
+      "command center",
+      "barometer",
+      "the mill",
+      "fish farms",
+      "the wall",
+      "downed beast",
+      "zavala's crossing"
+    ],
+    "reject": [
+      "skull town",
+      "estates",
+      "fragment"
     ]
   }
 }
