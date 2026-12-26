@@ -4626,139 +4626,6 @@
       "Air Bud"
     ]
   },
-  "pokemon-fairy": {
-    "accept": [
-      "Jigglypuff",
-      "Sylveon",
-      "Klefki",
-      "Clefairy"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charmander",
-      "Galarian Mr. Mime",
-      "Mr. Mime Galarian"
-    ]
-  },
-  "pokemon-steel": {
-    "accept": [
-      "Lucario",
-      "Steelix",
-      "Bronzor",
-      "Magnemite"
-    ],
-    "reject": [
-      "Onix",
-      "Pikachu",
-      "Alolan Meowth",
-      "Meowth Alolan"
-    ]
-  },
-  "pokemon-ice": {
-    "accept": [
-      "Articuno",
-      "Lapras",
-      "Delibird",
-      "Glaceon",
-      "cloyster",
-      "galarian darmanitan",
-      "frosmoth",
-      "arctovish",
-      "bergmite",
-      "walrien",
-      "baxcalibur",
-      "regice",
-      "vanilluxe",
-      "alolan sandslash",
-      "chien pao",
-      "iron bundle",
-      "glastrier",
-      "ice rotom",
-      "ice castform",
-      "fridge rotom",
-      "freezer rotom",
-      "arceus ice",
-      "ice arceus",
-      "silvally ice",
-      "ice silvally"
-    ],
-    "reject": [
-      "Squirtle",
-      "Pikachu",
-      "galarian articuno",
-      "wooper",
-      "ditto",
-      "Articuno Galarian",
-      "Hisuian Sneasel",
-      "Sneasel Hisuian"
-    ]
-  },
-  "pokemon-rock": {
-    "accept": [
-      "Onix",
-      "Geodude",
-      "Sudowoodo",
-      "Aerodactyl"
-    ],
-    "reject": [
-      "Steelix",
-      "Pikachu",
-      "Cursola",
-      "Galarian Corsola",
-      "Corsola Galarian"
-    ]
-  },
-  "pokemon-ground": {
-    "accept": [
-      "Diglett",
-      "Cubone",
-      "Stunfisk",
-      "Onix",
-      "Garchomp"
-    ],
-    "reject": [
-      "Wiglett",
-      "Pikachu",
-      "alolan sandshrew",
-      "Sandshrew Alolan",
-      "Alolan Sandslash",
-      "Sandslash Alolan",
-      "Alolan Geodude",
-      "Geodude Alolan",
-      "Alolan Graveler",
-      "Graveler Alolan",
-      "Alolan Golem",
-      "Golem Alolan",
-      "Alolan Marowak",
-      "Marowak Alolan"
-    ]
-  },
-  "pokemon-fighting": {
-    "accept": [
-      "Machamp",
-      "Lucario",
-      "Sirfetchd",
-      "Hitmonlee",
-      "Farfetch'd",
-      "Galarian Farfetch'd"
-    ],
-    "reject": [
-      "Pikachu",
-      "Pawmi"
-    ]
-  },
-  "pokemon-poison": {
-    "accept": [
-      "Gengar",
-      "Bulbasaur",
-      "Garbodor",
-      "Ekans"
-    ],
-    "reject": [
-      "Charmander",
-      "Pikachu"
-    ]
-  },
   "pokemon-dark": {
     "accept": [
       "Umbreon",
@@ -4798,46 +4665,6 @@
       "Hisuian Zorua",
       "Zorua Hisuian",
       "Zoroark Hisuian"
-    ]
-  },
-  "pokemon-normal": {
-    "accept": [
-      "Eevee",
-      "Snorlax",
-      "Smeargle",
-      "Meowth"
-    ],
-    "reject": [
-      "Pikachu",
-      "Gengar",
-      "Seaking",
-      "Alolan Meowth",
-      "Meowth Alolan",
-      "Galarian Meowth",
-      "Meowth Galarian",
-      "Alolan Persian",
-      "Persian Alolan",
-      "Galarian Farfetch’d",
-      "Galarian Farfetch'd",
-      "Paldean Tauros",
-      "Tauros Paldean",
-      "Hisuian Braviary",
-      "Braviary Hisuian"
-    ]
-  },
-  "pokemon-flying": {
-    "accept": [
-      "Charizard",
-      "Pidgey",
-      "Hawlucha",
-      "Gyarados",
-      "Dragonite"
-    ],
-    "reject": [
-      "Pikachu",
-      "Bulbasaur",
-      "Galarian Farfetch’d",
-      "Galarian Farfetch'd"
     ]
   },
   "hsbg-elemental": {
@@ -32642,6 +32469,101 @@
     "reject": [
       "special",
       "arrows"
+    ]
+  },
+  "fortnite-vehicle": {
+    "accept": [
+      "shopping cart",
+      "plane",
+      "baller",
+      "choppa",
+      "brute",
+      "boar",
+      "boat",
+      "delorean"
+    ],
+    "reject": [
+      "tilted towers",
+      "chug jug",
+      "horse armor"
+    ]
+  },
+  "tarkov-loot": {
+    "accept": [
+      "gpu",
+      "ledx",
+      "bitcoin",
+      "red keycard",
+      "kappa",
+      "moonshine",
+      "teapot"
+    ],
+    "reject": [
+      "ak47",
+      "killa",
+      "customs"
+    ]
+  },
+  "for-honor-mode": {
+    "accept": [
+      "duel",
+      "dominion",
+      "brawl",
+      "breach",
+      "tribute",
+      "arcade"
+    ],
+    "reject": [
+      "ranked",
+      "control",
+      "warden"
+    ]
+  },
+  "apex-town-takeover": {
+    "accept": [
+      "octanes gauntlet",
+      "mirage voyage",
+      "caustic treatment",
+      "fight night",
+      "big maude",
+      "lifelines clinic"
+    ],
+    "reject": [
+      "skull town",
+      "estates"
+    ]
+  },
+  "deadlock-first-hero": {
+    "accept": [
+      "abrams",
+      "haze",
+      "bebop",
+      "seven",
+      "lash",
+      "mo and krill",
+      "viscous"
+    ],
+    "reject": [
+      "mirage",
+      "calico",
+      "billy",
+      "silver"
+    ]
+  },
+  "ow-comic": {
+    "accept": [
+      "reflections",
+      "old soldiers",
+      "uprising",
+      "train hopper",
+      "dragon slayer",
+      "binary",
+      "tear it down"
+    ],
+    "reject": [
+      "recall",
+      "dragons",
+      "alive"
     ]
   }
 }
