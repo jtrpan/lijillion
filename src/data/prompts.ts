@@ -60814,7 +60814,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Revenant", tier: "one-in-a-krillion", points: 100,
         funFact: "Season 4. Respawn announced a different legend, Forge, and then had this one kill him on camera." },
       { text: "Loba", tier: "miss", points: 0,
-        note: "Season 5. She was hunting Revenant." },
+        note: "Season 5. She came to steal something. She usually does." },
       { text: "Rampart", tier: "miss", points: 0,
         note: "Season 6." },
     ],
@@ -62122,7 +62122,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Art Storage", aliases: ["Art", "Storage"], tier: "one-in-a-krillion", points: 100,
         funFact: "The other half of the Old Office site. Stolen paintings, probably. This family isn't in olive oil." },
       { text: "Vault", tier: "miss", points: 0,
-        note: "Upstairs. Great art, no bomb." },
+        note: "Upstairs. Full of valuables, but no bomb." },
     ],
   },
 
