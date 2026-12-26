@@ -31126,5 +31126,135 @@
       "frost mine",
       "awp"
     ]
+  },
+  "destiny-villain": {
+    "accept": [
+      "witness",
+      "oryx",
+      "savathun",
+      "ghaul",
+      "calus",
+      "uldren",
+      "rhulk",
+      "quria",
+      "kelgorath"
+    ],
+    "reject": [
+      "cayde",
+      "zavala",
+      "ikora"
+    ]
+  },
+  "apex-early-legend": {
+    "accept": [
+      "wraith",
+      "pathfinder",
+      "octane",
+      "bang",
+      "gibby",
+      "wattson",
+      "crypto",
+      "revenant"
+    ],
+    "reject": [
+      "loba",
+      "horizon",
+      "valkyrie"
+    ]
+  },
+  "valorant-flash-agent": {
+    "accept": [
+      "phoenix",
+      "breach",
+      "skye",
+      "reyna",
+      "kayo",
+      "omen",
+      "hush"
+    ],
+    "reject": [
+      "jett",
+      "sova",
+      "brimstone"
+    ]
+  },
+  "valorant-smoke-agent": {
+    "accept": [
+      "omen",
+      "brim",
+      "viper",
+      "jett",
+      "astra",
+      "clove",
+      "harbor",
+      "miks"
+    ],
+    "reject": [
+      "sage",
+      "raze",
+      "killjoy"
+    ]
+  },
+  "for-honor-wu-lin": {
+    "accept": [
+      "shaolin",
+      "tiandi",
+      "nuxia",
+      "jiang jun",
+      "zhanhu",
+      "juren"
+    ],
+    "reject": [
+      "orochi",
+      "shinobi",
+      "warden"
+    ]
+  },
+  "for-honor-outlander": {
+    "accept": [
+      "pirate",
+      "medjay",
+      "ocelotl",
+      "afeera",
+      "khatun",
+      "virtuosa"
+    ],
+    "reject": [
+      "raider",
+      "zhanhu"
+    ]
+  },
+  "csgo-major-winner": {
+    "accept": [
+      "astralis",
+      "navi",
+      "faze",
+      "fnatic",
+      "vitality",
+      "cloud9",
+      "gambit",
+      "ldlc"
+    ],
+    "reject": [
+      "g2",
+      "liquid",
+      "tsm"
+    ]
+  },
+  "fortnite-boss": {
+    "accept": [
+      "midas",
+      "meowscles",
+      "darth vader",
+      "peter griffin",
+      "brutus",
+      "storm king",
+      "highcards"
+    ],
+    "reject": [
+      "pikachu",
+      "shaxx",
+      "goku"
+    ]
   }
 }
