@@ -17138,7 +17138,11 @@
       "G2 Minnesota",
       "Quincy Crew",
       "Entity",
-      "nouns"
+      "nouns",
+      "w7m",
+      "black dragons",
+      "yakult brothers",
+      "kungarna"
     ],
     "reject": [
       "McDonald's",
@@ -17215,7 +17219,11 @@
       "Human Rights Monument",
       "Champlain statue",
       "Château Lafayette",
-      "Westboro Beach"
+      "Westboro Beach",
+      "changing of the guard",
+      "musical ride",
+      "corktown footbridge",
+      "adisoke"
     ],
     "reject": [
       "CN Tower",
@@ -25390,7 +25398,12 @@
       "Roe",
       "Fish Roe",
       "Salmon",
-      "Ebi"
+      "Ebi",
+      "tebasaki",
+      "chicken nanban",
+      "gunkan",
+      "amaebi",
+      "orion beer"
     ],
     "reject": [
       "Pad thai",
@@ -25476,7 +25489,12 @@
       "Citrus Juicer",
       "Kebab Skewers",
       "Jigger",
-      "Ice pick"
+      "Ice pick",
+      "aeropress",
+      "chemex",
+      "meat slicer",
+      "chip clip",
+      "wire whisk"
     ],
     "reject": [
       "Couch",
@@ -25507,7 +25525,10 @@
       "jackson trails",
       "fernbank",
       "Wateridge Village",
-      "Preston Street"
+      "Preston Street",
+      "faircrest heights",
+      "cardinal creek",
+      "playfair"
     ],
     "reject": [
       "Gatineau",
