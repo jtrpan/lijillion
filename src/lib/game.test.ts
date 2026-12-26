@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
-import { guessRow } from "./guesslog.ts";
+import { feedbackRow, guessRow } from "./guesslog.ts";
 import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
@@ -384,6 +384,7 @@ test("small words don't matter in phrase answers, but one real word alone isn't 
 });
 
 test("a guess is one clean row, whatever someone types", () => {
+  assert.equal(feedbackRow("ab12", "", " more | F1\nplease "), "ab12 | - | more F1 please");
   assert.equal(guessRow("ab12", "Match #1", "3/7", "Name an F1 team", " fer|rari\n ", { tier: "plankton", points: 10, matched: "Ferrari" }), "ab12 | Match #1 | 3/7 | Name an F1 team | fer rari | 10 | Ferrari");
   assert.equal(guessRow("ab12", "Practice", "1/7", "Q", "zzz", { tier: "miss", points: 0 }), "ab12 | Practice | 1/7 | Q | zzz | whiff | -");
 });
@@ -400,7 +401,7 @@ test("Nerf This!: Krillion's Puffer Party rules, a whole match", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver"), names = ["Lewis Hamilton", "Max Verstappen", "Fernando Alonso", "Charles Leclerc", "Lando Norris", "Carlos Sainz", "George Russell", "Oscar Piastri"];
   const say = (id: string, text: string, now: number) => answer(r, f, id, r.turn, judge(p, text), now);
   const hi = (now: number) => r.seats.forEach((s) => (s.seen = now));
-  const show = () => { f.deal = false; ask(r, p, () => 0.99); f.ready = true; }; // what the host's browser does: 8 answers a question
+  const show = () => { f.deal = false; ask(r, p); r.q!.need = 8; f.ready = true; }; // what the host's browser does (8 answers: a short question)
   start(r, f, 0);
   assert.equal(r.phase, "lobby", "nobody plays alone");
   for (const id of ["a", "b", "c"]) join(r, id, id.toUpperCase(), "x", 0);
@@ -410,8 +411,8 @@ test("Nerf This!: Krillion's Puffer Party rules, a whole match", () => {
   assert.ok(!tick(r, f, 2999) && tick(r, f, 3000));
   say("a", names[0], 3500);
   assert.deepEqual([r.phase, r.said.length, r.startsAt], ["read", 0, 8000], "5 s to read, nobody can answer yet");
-  assert.ok(!tick(r, f, 7999) && tick(r, f, 8000, () => 0.5)); // a 20 s fuse
-  assert.deepEqual([r.phase, f.ends], ["round", 28_000]);
+  assert.ok(!tick(r, f, 7999) && tick(r, f, 8000, () => 0.5)); // a 25 s fuse
+  assert.deepEqual([r.phase, f.ends], ["round", 33_000]);
   f.ends = 23_000;
   say("b", names[0], 4000);
   assert.equal(r.said.length, 0, "only the one with the bomb is heard");
@@ -428,49 +429,68 @@ test("Nerf This!: Krillion's Puffer Party rules, a whole match", () => {
   assert.equal(r.holder, "c", "an answer to an older turn is ignored");
   hi(30_000);
   assert.ok(!tick(r, f, 29_999) && tick(r, f, 30_000));
-  assert.deepEqual([r.seats[2].lives, r.phase, r.holder, f.deal], [1, "swap", "a", true], "boom: a life, and a new question");
+  assert.deepEqual([r.seats[2].lives, r.phase, r.holder, f.deal], [1, "swap", "a", false], "boom: a life, and the prompt stays for the next player");
+  assert.ok(!tick(r, f, 32_999) && tick(r, f, 33_000, () => 0));
+  assert.deepEqual([r.phase, r.asked.length, r.said.length, f.ends], ["round", 1, 2, 53_000], "straight on: they've read it, and a new fuse");
+  say("a", names[2], 34_000);
+  say("b", names[3], 35_000);
+  assert.deepEqual([r.phase, r.events.at(-1)!.kind, r.holder, f.deal], ["swap", "fresh", "c", true], "back at the one who lost a life on it: a new prompt");
   show();
-  assert.ok(!tick(r, f, 32_199) && tick(r, f, 32_200));
+  hi(38_000);
+  assert.ok(!tick(r, f, 37_999) && tick(r, f, 38_000));
   assert.equal(r.phase, "read");
-  assert.ok(tick(r, f, 37_200, () => 0));
-  assert.deepEqual([r.said.length, f.ends, r.asked.length], [0, 47_200, 2]);
+  assert.ok(tick(r, f, 43_000));
+  assert.deepEqual([r.said.length, f.ends, r.asked.length], [0, 61_000, 2]);
   r.seats[0].meter = 595;
-  let now = 38_000;
-  r.q!.missed = [];
+  let now = 44_000;
   for (const n of names) { say(r.holder, n, now); hi(now += 1000); }
   assert.equal(r.seats[0].lives, 3, "600 points are a life");
   assert.deepEqual([r.phase, r.events.at(-1)!.kind], ["swap", "cleared"], "8 answers clear the question");
   const left = f.left!;
   show();
-  tick(r, f, 50_000);
-  hi(55_000);
-  tick(r, f, 55_000);
-  assert.equal(f.ends, 55_000 + left, "and the fuse carries over, stopped while everyone reads");
-  assert.ok(leave(r, f, "b", 56_000));
-  hi(56_000);
+  tick(r, f, 54_000);
+  hi(59_000);
+  tick(r, f, 59_000);
+  assert.equal(f.ends, 59_000 + left, "and the fuse carries over, stopped while everyone reads");
+  assert.ok(leave(r, f, "b", 60_000));
+  hi(60_000);
   r.holder = "c";
   assert.ok(tick(r, f, f.ends));
   assert.deepEqual([r.phase, r.seats.map((s) => s.place)], ["over", [1, 3, 2]]);
-  join(r, "d", "D", "x", 60_000);
-  hi(60_000);
-  start(r, f, 60_000, () => 0);
+  join(r, "d", "D", "x", 70_000);
+  hi(70_000);
+  start(r, f, 70_000, () => 0);
   assert.ok(r.seats.every((s) => s.alive && s.lives === 2 && !s.score) && r.seats.length === 4, "play again: everyone's back in");
 });
 
-test("Nerf This!: whiff twice on a prompt, and it's a new one when the bomb comes back to you; one slip keeps it", () => {
+test("Nerf This!: wrong guesses never change the prompt; two lost lives do", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver");
-  for (const id of ["a", "b"]) join(r, id, id, "x", 0);
+  for (const id of ["a", "b", "c"]) join(r, id, id, "x", 0);
   start(r, f, 0, () => 0);
-  ask(r, p, () => 0.99);
+  ask(r, p);
   Object.assign(r, { phase: "round" });
   Object.assign(f, { ends: 20_000, deal: false });
   const say = (id: string, text: string) => answer(r, f, id, r.turn, judge(p, text), 5000);
-  say("a", "zzqx"); say("a", "Lewis Hamilton"); say("b", "Oscar Piastri");
-  assert.deepEqual([r.phase, r.holder], ["round", "a"], "wrong once, then right: the same prompt stays");
-  say("a", "zzqy"); say("a", "Charles Leclerc");
-  assert.deepEqual([r.phase, r.holder], ["round", "b"], "b hasn't tried it yet");
-  say("b", "Lando Norris");
-  assert.deepEqual([r.phase, r.holder, r.events.at(-1)!.kind, r.events.at(-1)!.who, f.deal, f.left], ["swap", "a", "fresh", "a", true, 15_000]);
+  for (const w of ["zzqx", "zzqy", "zzqz", "Lewis Hamilton"]) say("a", w);
+  say("b", "Lando Norris"); say("c", "Oscar Piastri");
+  assert.deepEqual([r.phase, r.holder, r.q!.got], ["round", "a", 3], "wrong, then right: the same prompt when it's back");
+  const hi = (at: number) => r.seats.forEach((s) => (s.seen = at));
+  hi(20_000); tick(r, f, 20_000);
+  hi(23_000); tick(r, f, 23_000, () => 0);
+  assert.deepEqual([r.phase, r.holder, r.asked.length], ["round", "b", 1], "a lost a life, b gets the same one");
+  hi(43_000); tick(r, f, 43_000);
+  assert.deepEqual([r.phase, r.holder, f.deal, r.seats.map((s) => s.lives)], ["swap", "c", true, [1, 1, 2]], "two lost a life on it: a new prompt");
+});
+
+test("Nerf This!: a question goes round and round, but never asks for more than it has", () => {
+  const need = (id: string, players: number) => {
+    const r = newRoom("KRLP", "0");
+    for (let i = 0; i < players; i++) join(r, `${i}`, `${i}`, "x", 0);
+    start(r, newFuse(), 0);
+    ask(r, get(id));
+    return r.q!.need;
+  };
+  assert.deepEqual([need("f1-driver", 2), need("lol-champion", 8), need("f1-driver", 8), need("apex-recon", 8)], [20, 32, 29, 4]);
 });
 
 test("Nerf This!: someone who vanishes is out, and the newest host's room wins", () => {

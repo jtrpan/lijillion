@@ -1,12 +1,12 @@
 // Nerf This!: the rules, as plain functions on one Room object. Same rules and numbers as Krillion's Puffer Party
-// (its FAQ and its page's own default settings): a 10-30 s fuse of random length that keeps burning as the bomb is passed, at least
+// (its FAQ and its page's own default settings): a fuse of random length (20-30 s here: James found 10-30 s too random) that keeps burning as the bomb is passed, at least
 // 8 s for whoever gets it, 2 lives, a heart per 600 points. Only the hosting browser runs these; everyone else gets the Room.
 import type { Prompt, Tier } from "../data/prompts.ts";
-import { key } from "./match.ts";
+import { key, validAnswers } from "./match.ts";
 import { judge, type Outcome } from "./scoring.ts";
 
 export const COUNTDOWN = 3000, SWAP = 3000, FREEZE = 2200, MAX_SEATS = 16, GONE = 15_000;
-const FUSE = [10_000, 30_000] as const;
+const FUSE = [20_000, 30_000] as const;
 
 /** What the host can change in the lobby: [label, choices]. */
 export const RULES = {
@@ -66,7 +66,7 @@ export interface Room {
   ends: number;
   /** Categories the host has switched off. */
   off: string[];
-  q?: { n: number; id: string; prompt: string; category: string; hint?: string; need: number; got: number; missed: string[] };
+  q?: { n: number; id: string; prompt: string; category: string; hint?: string; need: number; got: number; /** Who lost a life on it. */ missed: string[] };
   said: { who: string; text: string; tier: Tier; k: string }[];
   asked: string[];
   events: Ev[];
@@ -75,7 +75,7 @@ export interface Room {
 /** The host's own clockwork. */
 export interface Fuse {
   ends: number;
-  /** A cleared question carries the fuse over; a pop starts a new one. */
+  /** A question that ends without an explosion carries the fuse over; a pop starts a new one. */
   left?: number;
   /** The next question must be dealt / is loaded, and when it may show. */
   deal: boolean;
@@ -121,10 +121,11 @@ export function start(r: Room, f: Fuse, now: number, rand = Math.random) {
   Object.assign(f, { ends: Infinity, left: undefined, deal: true, ready: false, at: now + COUNTDOWN });
 }
 
-/** Put a question on the table. It lasts for 5-8 answers (fewer when it hasn't got many), then a new one comes. */
-export function ask(r: Room, p: Prompt, rand = Math.random) {
-  const few = p.alsoValid ? Infinity : p.answers.filter((a) => a.tier !== "miss").length;
-  r.q = { n: r.asked.length + 1, id: p.id, prompt: p.prompt, category: p.category, hint: p.hint, need: Math.max(3, Math.min(5 + Math.floor(rand() * 4), Math.floor(few / 2))), got: 0, missed: [] };
+/** Put a question on the table. While it goes well it goes round and round (James, 2026-12-26): 20 right answers, or four times round
+ *  a big table, but never more than 70% of what it has (its list must be loaded), so the last ones aren't impossible. */
+export function ask(r: Room, p: Prompt) {
+  const need = Math.max(3, Math.min(Math.max(20, 4 * alive(r).length), Math.floor(validAnswers(p).length * 0.7)));
+  r.q = { n: r.asked.length + 1, id: p.id, prompt: p.prompt, category: p.category, hint: p.hint, need, got: 0, missed: [] };
   r.asked = [...r.asked, p.id];
   r.said = [];
 }
@@ -137,6 +138,15 @@ function swap(r: Room, f: Fuse, wait: number, now: number) {
   r.phase = "swap";
   Object.assign(f, { ends: Infinity, deal: true, ready: false, at: now + wait });
 }
+/** Whoever lost a life on this prompt never gets it again: back at them, it's a new one. */
+function fresh(r: Room, f: Fuse, now: number) {
+  if (r.phase !== "round" || !r.q?.missed.includes(r.holder)) return;
+  event(r, { kind: "fresh", who: r.holder });
+  f.left = f.ends - now;
+  swap(r, f, SWAP, now);
+}
+/** The mech went off, but the prompt stays for the next player: only its second life ends it. */
+export const stays = (r: Room, q: string) => r.phase === "swap" && r.q?.id === q && r.q.missed.length === 1;
 /** Out of the match. True when that ended it. */
 function out(r: Room, s: Seat) {
   s.place = alive(r).length;
@@ -166,10 +176,7 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   if (r.phase !== "round" || !r.q || !s || r.holder !== id || r.turn !== turn) return;
   const text = o.matched ?? o.input;
   if (o.retry) return event(r, { kind: "ask", who: id, text: o.input, message: o.message });
-  if (o.tier === "miss") {
-    r.q.missed.push(id);
-    return event(r, { kind: "miss", who: id, text: o.input, message: o.message });
-  }
+  if (o.tier === "miss") return event(r, { kind: "miss", who: id, text: o.input, message: o.message });
   const k = key(text);
   if (r.said.some((x) => x.k === k)) return event(r, { kind: "repeat", who: id, text });
   r.said = [...r.said, { who: id, text, tier: o.tier, k }];
@@ -186,10 +193,8 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   r.turn++;
   r.since = now;
   f.ends = Math.max(f.ends, now + r.rules.minTurn * 1000);
-  // Enough answers, or it's back at someone who guessed wrong on it twice or more. One slip, then right, keeps it (the group, 2026-12-26).
-  if (++r.q.got >= r.q.need) event(r, { kind: "cleared", who: id });
-  else if (r.q.missed.filter((x) => x === r.holder).length >= 2) event(r, { kind: "fresh", who: r.holder });
-  else return;
+  if (++r.q.got < r.q.need) return fresh(r, f, now);
+  event(r, { kind: "cleared", who: id });
   f.left = f.ends - now;
   swap(r, f, SWAP, now);
 }
@@ -201,14 +206,14 @@ export function tick(r: Room, f: Fuse, now: number, rand = Math.random): boolean
     if (s.id === r.host) s.seen = now;
     if (now - s.seen > GONE) changed = leave(r, f, s.id, now) || changed;
   }
-  if ((r.phase === "countdown" || r.phase === "swap") && f.ready && now >= f.at) {
+  if ((r.phase === "countdown" || (r.phase === "swap" && !r.q?.missed.length)) && f.ready && now >= f.at) {
     // Everyone sees the new question at the same moment and gets time to read it: the fuse isn't burning yet.
     r.phase = "read";
     r.since = now;
     r.startsAt = f.at = now + r.rules.read * 1000;
     return true;
   }
-  if (r.phase === "read" && now >= f.at) {
+  if ((r.phase === "read" || (r.phase === "swap" && f.ready && r.q?.missed.length)) && now >= f.at) { // a prompt that stays was read already
     r.phase = "round";
     r.since = now;
     f.ends = now + (f.left ?? FUSE[0] + rand() * (FUSE[1] - FUSE[0]));
@@ -218,12 +223,15 @@ export function tick(r: Room, f: Fuse, now: number, rand = Math.random): boolean
   const s = seat(r, r.holder);
   if (r.phase !== "round" || now < f.ends || !s) return changed;
   s.lives--;
+  r.q?.missed.push(s.id);
   event(r, { kind: "pop", who: s.id });
   if (s.lives > 0 || !out(r, s)) {
     r.holder = after(r, s.id);
     r.turn++;
     f.left = undefined;
     swap(r, f, FREEZE, now);
+    // The next player gets the same prompt, until two have lost a life on it (the group, 2026-12-26).
+    if (r.q?.missed.length === 1) Object.assign(f, { deal: false, ready: true, at: now + SWAP });
   }
   return true;
 }
@@ -239,6 +247,7 @@ export function leave(r: Room, f: Fuse, id: string, now: number): boolean {
     r.turn++;
     r.since = now;
     f.ends = Math.max(f.ends, now + r.rules.minTurn * 1000);
+    fresh(r, f, now);
   }
   return true;
 }

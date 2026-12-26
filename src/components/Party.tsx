@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { packPool, promptById } from "../lib/daily.ts";
-import { here, live, MAX_SEATS, RULES, type Ev, type Room, type Rule, type Seat } from "../lib/party.ts";
+import { here, live, MAX_SEATS, RULES, stays, type Ev, type Room, type Rule, type Seat } from "../lib/party.ts";
 import { TIERS, type Outcome } from "../lib/scoring.ts";
 import { cleanCode, newCode, newId, savedSeat, Session } from "../lib/session.ts";
 import { findSong, LOBBY_SONGS, playSong, stopSong, WIN_SONG, type Music, type Track } from "../lib/music.ts";
@@ -119,7 +119,7 @@ function Door({ invite, onEnter, onExit }: { invite: string; onEnter: (code: str
       <ul className="list-disc space-y-1 pl-5 text-ink/85">
         <li>Online, 2 to {MAX_SEATS} players. One of you hosts, the rest join with the code or the link.</li>
         <li>D.Va's mech is about to self-destruct. Name an answer to boost it over to the next player before it blows up on you. The countdown is a different length every time.</li>
-        <li>A new prompt comes up when the mech blows up, once it has had enough answers, or when it comes back to someone who already guessed wrong on it. You get a few seconds to read it before it starts.</li>
+        <li>When the mech blows up, the next player gets the same prompt. A new one comes when it's back at someone who lost a life on it, when two of you have, or after about 20 right answers. Wrong guesses only cost time. You get a few seconds to read it before it starts.</li>
         <li>Rarer answers fill your bar. A full bar is an extra life.</li>
         <li>No repeats on the same question. Last one alive wins.</li>
       </ul>
@@ -285,9 +285,9 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     setArmed(false);
     s.type(t);
   };
-  heard.current = (e) => {
+  heard.current = (e, r) => {
     const own = e.who === me.id;
-    if (e.kind === "cleared" || e.kind === "fresh" || e.kind === "pop") write(""); // what was typed for the old question goes too
+    if (e.kind === "cleared" || e.kind === "fresh" || (e.kind === "pop" && !stays(r, e.q))) write(""); // what was typed for the old question goes too
     if (own && e.kind === "ask") setText((t) => t || (e.text ?? "")); // "check your spelling": back in the box, unless they've typed on
     if (e.kind === "pass") playSound({ tier: e.tier, points: e.points, input: e.text } as Outcome);
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
@@ -338,6 +338,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     ask: `${name(last.who)}: “${last.text}”? ${last.message ?? ""}`,
   }[last.kind as "pass" | "miss" | "repeat" | "ask"];
   const swap = room.phase === "swap", boom = swap && (end?.kind === "pop" || end?.kind === "out");
+  const same = boom && !!end && stays(room, end.q);
   const color = COLORS[((room.q?.n ?? 1) - 1) % COLORS.length];
 
   return (
@@ -364,9 +365,9 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       ) : swap ? (
         <div key={room.turn} className="animate-pop rounded-3xl bg-black/70 px-5 py-6 text-center ring-2 ring-white/25" role="status">
           <p className="font-arena text-3xl">{end?.kind === "cleared" ? "✅ CLEARED! 통과!" : end?.kind === "fresh" ? "🔄 FRESH PROMPT" : end?.kind === "out" ? "💀 GG! 탈락!" : "💥 AIGO! 아이고!"}</p>
-          <p className="mt-2 text-xl font-bold">{end?.kind === "cleared" ? "Enough answers for that one." : end?.kind === "fresh" ? `${name(end.who)} already whiffed twice on that one.` : `${name(end?.who)} ${end?.kind === "out" ? (end.who === me.id ? "are out." : "is out.") : end?.who === me.id ? "lose a life." : "loses a life."}`}</p>
-          {end && <p className="mt-3 text-sm text-ink/65"><s>{promptById(end.q)?.prompt}</s></p>}
-          <p className="mt-1 animate-pulse font-black text-yellow-200">New prompt coming up…</p>
+          <p className="mt-2 text-xl font-bold">{end?.kind === "cleared" ? "Enough answers for that one." : end?.kind === "fresh" ? `${name(end.who)} already lost a life on that one.` : `${name(end?.who)} ${end?.kind === "out" ? (end.who === me.id ? "are out." : "is out.") : end?.who === me.id ? "lose a life." : "loses a life."}`}</p>
+          {same ? <p className="mt-3 text-2xl leading-tight font-black">{room.q?.prompt}</p> : end && <p className="mt-3 text-sm text-ink/65"><s>{promptById(end.q)?.prompt}</s></p>}
+          <p className="mt-1 animate-pulse font-black text-yellow-200">{same ? `Same prompt! ${mine ? "You're" : `${holder?.name ?? "Somebody"} is`} up next…` : "New prompt coming up…"}</p>
         </div>
       ) : room.q && (
         <div key={room.q.n} className={`q-card rounded-3xl bg-black/65 ${reading ? "q-new" : ""}`}>

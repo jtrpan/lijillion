@@ -160,8 +160,10 @@ export class Session {
 
   // ── hosting ──
   private shuffleDeck() {
-    const on = packPool(this.room?.off), pool = on.length ? on : PLAYABLE, fresh = unplayed(pool), asked = this.room?.asked ?? [];
-    this.deck = [...shuffle(pool.filter((p) => !fresh.includes(p))), ...shuffle(fresh)].filter((p) => !asked.includes(p.id)); // dealt from the end
+    const on = packPool(this.room?.off), pool = on.length ? on : PLAYABLE, asked = this.room?.asked ?? [];
+    const left = pool.filter((p) => !asked.includes(p.id)), some = left.length ? left : pool.filter((p) => p.id !== asked.at(-1)); // a small category goes round again
+    const deal = some.length ? some : pool, fresh = unplayed(deal);
+    this.deck = [...shuffle(deal.filter((p) => !fresh.includes(p))), ...shuffle(fresh)]; // dealt from the end
   }
   private push() {
     const r = this.room!;

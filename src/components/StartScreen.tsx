@@ -1,6 +1,6 @@
 import { INTRO_MESSAGE, type Tier } from "../data/prompts.ts";
 import { useState, type CSSProperties } from "react";
-import { LOGGING } from "../lib/guesslog.ts";
+import { LOGGING, sendFeedback } from "../lib/guesslog.ts";
 import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
 import { Tower } from "./Lijiang.tsx";
@@ -42,6 +42,33 @@ export function Packs({ off, save, title, note, open }: { off: string[]; save?: 
         <button className="min-h-11 min-w-11 shrink-0 underline opacity-75" onClick={() => save(ALL_PACKS)}>All off</button>
         <span className="text-ink/60">(tap one after "All off" to play only that)</span>
       </div>}
+    </details>
+  );
+}
+
+/** The suggestion box: goes to James's Google Sheet. */
+function SuggestionBox() {
+  const [name, setName] = useState(""), [text, setText] = useState("");
+  const [state, setState] = useState<"" | "sending" | "sent" | "failed">("");
+  const field = "w-full rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/20 placeholder:text-ink/60 focus:bg-white/15";
+  return (
+    <details className={`${CARD} text-left`}>
+      <summary className="-my-2 cursor-pointer py-2 text-lg font-black">💡 Suggestion box</summary>
+      <form
+        className="mt-3 space-y-2"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setState("sending");
+          const ok = await sendFeedback(name, text);
+          if (ok) setText("");
+          setState(ok ? "sent" : "failed");
+        }}
+      >
+        <input aria-label="Your name (optional)" placeholder="Your name (optional)" value={name} maxLength={30} autoComplete="off" onChange={(e) => setName(e.target.value)} className={field} />
+        <textarea aria-label="Your suggestion" placeholder="Prompt ideas, missing answers, bugs, complaints…" value={text} rows={3} maxLength={1000} onChange={(e) => (setText(e.target.value), setState(""))} className={field} />
+        <button className={`${BTN_GHOST} w-full disabled:opacity-40`} disabled={!text.trim() || state === "sending"}>Send to James</button>
+        <p role="status" className="text-sm text-ink/75">{state === "sent" ? "Sent! Thank you." : state === "failed" ? "Couldn't send it. Check your connection and try again." : ""}</p>
+      </form>
     </details>
   );
 }
@@ -205,6 +232,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           ))}
         </ul>
       </details>
+      {LOGGING && <SuggestionBox />}
     </div>
   );
 }
