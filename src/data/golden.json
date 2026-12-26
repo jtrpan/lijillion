@@ -547,49 +547,6 @@
       "xqzvb"
     ]
   },
-  "bo1-killstreak": {
-    "accept": [
-      "Attack Dogs",
-      "Dogs",
-      "Spy Plane",
-      "UAV",
-      "chopper gunner",
-      "Napalm Strike",
-      "Napalm",
-      "RC-XD",
-      "RCXD",
-      "Care Package",
-      "Attack Helicopter",
-      "Sentry Gun",
-      "Gunship",
-      "Blackbird",
-      "SR-71",
-      "Counter-Spy Plane",
-      "Mortar Team",
-      "SAM Turret",
-      "Rolling Thunder",
-      "Valkyrie Rockets",
-      "Valkyrie Rokets",
-      "Blackbrid",
-      "Attack Helicoptor"
-    ],
-    "reject": [
-      "Predator Missile",
-      "Harrier Strike",
-      "AC-130",
-      "Tactical Nuke",
-      "Pave Low",
-      "Stealth Bomber",
-      "Swarm",
-      "Lodestar",
-      "Hellstorm Missile",
-      "Lightning Strike",
-      "VTOL Warship",
-      "James",
-      "table",
-      "qzxwk"
-    ]
-  },
   "bo1-map": {
     "accept": [
       "Nuketown",
@@ -636,52 +593,6 @@
       "James",
       "table",
       "qxzvp"
-    ]
-  },
-  "bo1-perk": {
-    "accept": [
-      "Lightweight",
-      "Lightweight Pro",
-      "Ghost",
-      "Ghost Pro",
-      "Ninja",
-      "Marathon",
-      "Sleight of Hand",
-      "SoH",
-      "Scavenger",
-      "Flak Jacket",
-      "Flak Jacket Pro",
-      "Hardline",
-      "Steady Aim",
-      "Scout",
-      "Second Chance",
-      "Hacker",
-      "Tactical Mask",
-      "Tac Mask",
-      "Warlord",
-      "Hardened",
-      "hardened pro",
-      "Lightwieght",
-      "Scavanger",
-      "Slight of Hand",
-      "Flack Jacket",
-      "Harden"
-    ],
-    "reject": [
-      "Stopping Power",
-      "Juggernaut",
-      "Commando",
-      "Cold-Blooded",
-      "Danger Close",
-      "Juggernog",
-      "Quick Revive",
-      "Dexterity",
-      "Fast Hands",
-      "Toughness",
-      "Spy Plane",
-      "James",
-      "table",
-      "zkxqv"
     ]
   },
   "bo2-gun": {
@@ -827,70 +738,6 @@
       "James",
       "table",
       "zqvkx"
-    ]
-  },
-  "bo2-scorestreak": {
-    "accept": [
-      "UAV",
-      "Swarm",
-      "lodestar",
-      "VTOL Warship",
-      "VTOL",
-      "K9 Unit",
-      "Orbital VSAT",
-      "VSAT",
-      "Hunter Killer",
-      "Care Package",
-      "Lightning Strike",
-      "Stealth Chopper",
-      "Hellstorm Missile",
-      "Hellstorm",
-      "Dragonfire",
-      "Counter-UAV",
-      "RC-XD",
-      "Death Machine",
-      "War Machine",
-      "Sentry Gun",
-      "AGR",
-      "Escort Drone",
-      "EMP Systems",
-      "Warthog",
-      "Guardian",
-      "Stealth Choper",
-      "Hellstrom Missile",
-      "Lightening Strike",
-      "A10",
-      "Care pkg",
-      "Care Pkg",
-      "Hunter",
-      "loadstar",
-      "hk",
-      "stealth heli",
-      "stealth helicopter",
-      "dog",
-      "orbital",
-      "escort",
-      "hellstorm rocket",
-      "drone swarm",
-      "microwave turret",
-      "minigun",
-      "grenade launcher"
-    ],
-    "reject": [
-      "Spy Plane",
-      "Napalm Strike",
-      "Mortar Team",
-      "Valkyrie Rockets",
-      "Chopper Gunner",
-      "Gunship",
-      "Blackbird",
-      "Predator Missile",
-      "AC-130",
-      "Tactical Nuke",
-      "Osprey Gunner",
-      "James",
-      "table",
-      "vkqzx"
     ]
   },
   "campaign-running-joke": {
@@ -11298,109 +11145,6 @@
       "Infuser"
     ]
   },
-  "bo1-mission": {
-    "accept": [
-      "Vorkuta",
-      "Numbers",
-      "The Numbers",
-      "Operation 40",
-      "WMD",
-      "S.O.G.",
-      "Khe Sanh",
-      "Rebirth",
-      "Redemption",
-      "Executive Order",
-      "The Defector",
-      "Defector",
-      "Hue City",
-      "Victor Charlie",
-      "Payback",
-      "Revelations",
-      "Crash Site",
-      "Project Nova",
-      "U.S.D.D.",
-      "Nova",
-      "Revelation",
-      "Rebirth Island"
-    ],
-    "reject": [
-      "Nuketown",
-      "Firing Range",
-      "Kino der Toten",
-      "Cordis Die",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "bo2-mission": {
-    "accept": [
-      "Cordis Die",
-      "Karma",
-      "Judgment Day",
-      "Judgement Day",
-      "Suffer With Me",
-      "Old Wounds",
-      "Celerium",
-      "Fallen Angel",
-      "Odysseus",
-      "Time and Fate",
-      "Achilles' Veil",
-      "Strike Force",
-      "Pyrrhic Victory",
-      "Shipwreck",
-      "Dispatch",
-      "FOB Spectre",
-      "I.E.D.",
-      "IED",
-      "Second Chance"
-    ],
-    "reject": [
-      "Nuketown",
-      "Raid",
-      "Vorkuta",
-      "Tranzit",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "bo2-assault-rifle": {
-    "accept": [
-      "AN-94",
-      "AN94",
-      "M8A1",
-      "M8",
-      "AK-47",
-      "AK",
-      "SCAR-H",
-      "SCAR",
-      "FAL OSW",
-      "FAL",
-      "M27",
-      "MTAR",
-      "Type 25",
-      "SWAT-556",
-      "SWAT",
-      "Galil",
-      "M16A1",
-      "M16",
-      "M14",
-      "STG-44",
-      "STG",
-      "SMR",
-      "MTAR-21"
-    ],
-    "reject": [
-      "MP7",
-      "DSR-50",
-      "Ballista",
-      "Five-seveN",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "reach-mission": {
     "accept": [
       "Winter Contingency",
@@ -13645,38 +13389,6 @@
       "Jett",
       "Omen",
       "Cypher",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "bo1-assault-rifle": {
-    "accept": [
-      "FAMAS",
-      "AK-47",
-      "AK47",
-      "AK",
-      "M16",
-      "Galil",
-      "Commando",
-      "AUG",
-      "FAL",
-      "FN FAL",
-      "M14",
-      "G11",
-      "STG-44",
-      "STG",
-      "M1 Garand",
-      "Garand",
-      "M1 Carbine",
-      "Enfield",
-      "Kalashnikov"
-    ],
-    "reject": [
-      "MP5K",
-      "Python",
-      "RPK",
-      "Ray Gun",
       "James",
       "table",
       "zqxjv"
@@ -32298,6 +32010,134 @@
       "recall",
       "dragons",
       "alive"
+    ]
+  },
+  "smite-roman-god": {
+    "accept": [
+      "hercules",
+      "cupid",
+      "bacchus",
+      "mercury",
+      "vulcan",
+      "janus",
+      "discordia"
+    ],
+    "reject": [
+      "zeus",
+      "ares",
+      "thor"
+    ]
+  },
+  "smite-chinese-god": {
+    "accept": [
+      "wukong",
+      "guan yu",
+      "mulan",
+      "ne zha",
+      "hou yi",
+      "xing tian"
+    ],
+    "reject": [
+      "susano",
+      "zeus",
+      "loki"
+    ]
+  },
+  "valorant-launch-agent": {
+    "accept": [
+      "jett",
+      "sage",
+      "phoenix",
+      "sova",
+      "omen",
+      "viper",
+      "brimstone",
+      "reyna"
+    ],
+    "reject": [
+      "killjoy",
+      "chamber",
+      "neon"
+    ]
+  },
+  "pubg-vehicle": {
+    "accept": [
+      "uaz",
+      "dacia",
+      "motorcycle",
+      "buggy",
+      "boat",
+      "mirado",
+      "jet ski",
+      "helicopter"
+    ],
+    "reject": [
+      "tank",
+      "horse",
+      "erangel"
+    ]
+  },
+  "apex-creature": {
+    "accept": [
+      "prowler",
+      "marvin",
+      "spider",
+      "flyer",
+      "spectre",
+      "dummie",
+      "nessie"
+    ],
+    "reject": [
+      "wraith",
+      "pathfinder",
+      "zombie"
+    ]
+  },
+  "racing-game": {
+    "accept": [
+      "mario kart",
+      "forza",
+      "gran turismo",
+      "nfs",
+      "iracing",
+      "f1 25",
+      "assetto corsa",
+      "trackmania",
+      "daytona usa"
+    ],
+    "reject": [
+      "rocket league",
+      "fifa",
+      "halo"
+    ]
+  },
+  "tft-five-cost": {
+    "accept": [
+      "lux",
+      "ashe",
+      "draven",
+      "elder dragon",
+      "gnar",
+      "alune"
+    ],
+    "reject": [
+      "ahri",
+      "yasuo",
+      "teemo"
+    ]
+  },
+  "tft-four-cost": {
+    "accept": [
+      "ahri",
+      "aphelios",
+      "ezreal",
+      "sett",
+      "brambleback",
+      "blue sentinel"
+    ],
+    "reject": [
+      "lux",
+      "teemo"
     ]
   }
 }
