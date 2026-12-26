@@ -102,7 +102,7 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--c) * 1px); } }
 
 /* Nerf This! The mech swells and shakes faster as the fuse gets shorter; the cord round the table burns down with it. No numbers. */
-.bomb { display: block; will-change: transform; animation: bomb ease-in-out infinite; filter: drop-shadow(0 0 calc(6px + 14px * var(--heat)) color-mix(in srgb, #ff3b3b calc(var(--heat) * 100%), #ff4fa3)); }
+.bomb { display: block; will-change: transform; animation: bomb 1s ease-in-out infinite; filter: drop-shadow(0 0 calc(6px + 14px * var(--heat)) color-mix(in srgb, #ff3b3b calc(var(--heat) * 100%), #ff4fa3)); }
 @keyframes bomb { 0%, 100% { transform: scale(calc(1 + 0.35 * var(--heat))) rotate(-12deg); } 50% { transform: scale(calc(1.18 + 0.5 * var(--heat))) rotate(12deg); } }
 /* It slides from seat to seat while the inner part flies an arc. */
 .bomb-path { position: absolute; z-index: 5; width: 3.4rem; height: 3.4rem; transition: left 0.5s ease-in-out, top 0.5s ease-in-out, translate 0.5s ease-in-out; pointer-events: none; }

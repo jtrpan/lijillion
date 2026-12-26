@@ -70,9 +70,29 @@ function pickCategories(categories: string[], rand: () => number): string[] {
 
 /** Category packs players can switch off for Practice and Nerf This! (the daily game is always the full mix). */
 export const PACKS: [string, string[]][] = [
-  ["🎮 Games", ["Pokémon", "League of Legends", "LoL Esports", "TFT", "Battlegrounds", "Hearthstone", "Games", "Black Ops", "Destiny 2",
-    "StarCraft II", "Overwatch", "Smash Bros", "Apex Legends", "Valorant", "Rainbow Six Siege", "Deadlock", "Halo Reach", "Mario Kart",
-    "Civilization V", "Risk of Rain 2", "Slay the Spire", "Baldur's Gate 3", "Helldivers 2", "Smite", "Monster Hunter"]],
+  // One switch per game (James, 2026-12-26).
+  ["🟠 Overwatch", ["Overwatch"]],
+  ["🎩 Deadlock", ["Deadlock"]],
+  ["⚔️ League & TFT", ["League of Legends", "LoL Esports", "TFT"]],
+  ["🌌 Destiny 2", ["Destiny 2"]],
+  ["🟡 Pokémon", ["Pokémon"]],
+  ["🃏 Hearthstone & Battlegrounds", ["Hearthstone", "Battlegrounds"]],
+  ["🔺 Apex Legends", ["Apex Legends"]],
+  ["🛡️ Rainbow Six Siege", ["Rainbow Six Siege"]],
+  ["🔫 Valorant", ["Valorant"]],
+  ["💣 Black Ops", ["Black Ops"]],
+  ["🪐 Halo Reach", ["Halo Reach"]],
+  ["🍄 Mario Kart", ["Mario Kart"]],
+  ["👊 Smash Bros", ["Smash Bros"]],
+  ["🦖 Monster Hunter", ["Monster Hunter"]],
+  ["🎲 Baldur's Gate 3", ["Baldur's Gate 3"]],
+  ["🏛️ Civilization V", ["Civilization V"]],
+  ["🔱 Smite", ["Smite"]],
+  ["🗼 Slay the Spire", ["Slay the Spire"]],
+  ["👾 StarCraft II", ["StarCraft II"]],
+  ["🌧️ Risk of Rain 2", ["Risk of Rain 2"]],
+  ["🪂 Helldivers 2", ["Helldivers 2"]],
+  ["🎮 Other games", ["Games"]],
   ["♟️ Board games", ["Board Games"]],
   ["🏎️ F1", ["F1"]],
   ["🏆 Sports", ["NHL", "Senators", "NBA", "Blue Jays", "MLB", "Swimming", "Sports"]],
@@ -87,7 +107,8 @@ export const OTHER_PACK = "🎲 Everything else";
 export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.category))?.[0] ?? OTHER_PACK;
 const PACK_STORE = "mattillion:off-packs";
 /** Packs renamed or split since 22 Dec 2026: a pack switched off under its old name stays off. */
-const OLD_PACKS: Record<string, string[]> = { "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"], "🎥 Streamers": [] };
+const GAME_PACKS = PACKS.slice(0, PACKS.findIndex(([n]) => n === "🎮 Other games") + 1).map(([n]) => n);
+const OLD_PACKS: Record<string, string[]> = { "🎮 Games": GAME_PACKS, "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"], "🎥 Streamers": [] };
 export function offPacks(): string[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");

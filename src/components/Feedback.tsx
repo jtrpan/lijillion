@@ -1,3 +1,4 @@
+import { sendFeedback } from "../lib/guesslog.ts";
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { findSong, playSong, stopSong, type Track } from "../lib/music.ts";
@@ -19,23 +20,16 @@ export function TopAnswer({ prompt, className = "" }: { prompt: Prompt; classNam
   );
 }
 
-/** For a wrong guess: send James the answer that should have counted. The site is static (GitHub Pages), so it goes out through the phone's share sheet, or the clipboard. */
+/** For a wrong guess: send James the answer that should have counted, to the suggestion box's sheet. */
 export function ShouldCount({ prompt, input }: { prompt: Prompt; input: string }) {
-  const [sent, setSent] = useState("");
-  const text = `Lijillion: "${input}" should count for "${prompt.prompt}" (${prompt.id})`;
+  const [state, setState] = useState<"" | "sending" | "sent" | "failed">("");
   const send = async () => {
-    const share = "share" in navigator;
-    try {
-      if (share) await navigator.share({ text });
-      else await navigator.clipboard.writeText(text);
-      setSent(share ? "Sent!" : "Copied — text it to James");
-    } catch {
-      // ponytail: share cancelled; nothing to do
-    }
+    setState("sending");
+    setState((await sendFeedback("SHOULD COUNT", `"${input}" for "${prompt.prompt}" (${prompt.id})`)) ? "sent" : "failed");
   };
   return (
-    <button onClick={send} className={`${BTN_GHOST} w-full text-sm`}>
-      {sent || `“${input}” should count! →  tell James`}
+    <button onClick={send} disabled={state === "sending" || state === "sent"} className={`${BTN_GHOST} w-full text-sm`}>
+      {state === "sent" ? "Sent! James will look at it" : state === "failed" ? "Couldn't send it. Tap to try again" : `“${input}” should count! →  tell James`}
     </button>
   );
 }

@@ -123,7 +123,13 @@
       "Chinese room",
       "P(doom)",
       "Curriculum learning",
-      "Emergence"
+      "Emergence",
+      "AI",
+      "ML",
+      "ChatGPT",
+      "OCR",
+      "Paperclip maximizer",
+      "Self-driving"
     ],
     "reject": [
       "Blockchain",
@@ -913,7 +919,12 @@
       "mcdonald's",
       "tobu kill",
       "poisoned tea",
-      "wise boar"
+      "wise boar",
+      "blame spaceius",
+      "tpk",
+      "old betsy",
+      "ren is stupid",
+      "truke"
     ],
     "reject": [
       "Infinity Blade",
@@ -1520,7 +1531,11 @@
       "Tortilla Española",
       "Turkish Eggs",
       "Half Boiled",
-      "Omurice"
+      "Omurice",
+      "cloud egg",
+      "mayak eggs",
+      "eggs royale",
+      "tortilla de patatas"
     ],
     "reject": [
       "Raw",
@@ -1608,7 +1623,12 @@
       "Jaguar Land Rover hack",
       "CD Projekt Red hack",
       "Saudi Aramco",
-      "Hafnium"
+      "Hafnium",
+      "Binance",
+      "Co-op",
+      "Indigo",
+      "Petro-Canada",
+      "Elk Cloner"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -1777,7 +1797,14 @@
       "among us",
       "nightreign",
       "r6s",
-      "ssbu"
+      "ssbu",
+      "Slaughtering Grounds",
+      "BTD6",
+      "The Forest",
+      "F1 25",
+      "Battlefront 2",
+      "Humankind",
+      "Pokemon Go"
     ],
     "reject": [
       "fortnite",
@@ -2183,7 +2210,9 @@
       "Fid",
       "Jihn",
       "Karth",
-      "Monkey"
+      "Monkey",
+      "BV",
+      "Lamb and Wolf"
     ],
     "reject": [
       "Silco",
@@ -2297,6 +2326,7 @@
       "Caulfield",
       "LVD",
       "Shushei's Mana Jug",
+      "LDR",
       "Lord Doms",
       "Zeke"
     ],
@@ -3084,7 +3114,13 @@
       "Wasm",
       "Batch",
       "GraphQL",
-      "SPSS"
+      "SPSS",
+      "Zsh",
+      "x86",
+      "Papyrus",
+      "Blueprints",
+      "ArnoldC",
+      "Rockstar"
     ],
     "reject": [
       "Linux",
@@ -3617,7 +3653,13 @@
       "masala",
       "dry mustard",
       "Sichuan Peppercorn",
-      "Dried Onion"
+      "Dried Onion",
+      "Tulsi",
+      "Mango powder",
+      "Habanero",
+      "Shichimi",
+      "Shawarma",
+      "Mint leaves"
     ],
     "reject": [
       "Salt",
@@ -3721,7 +3763,9 @@
       "Rise of Elements",
       "Gizmos",
       "Remix",
-      "Beta"
+      "Beta",
+      "Neon Lights",
+      "Reforged"
     ],
     "reject": [
       "Set 20",
@@ -4080,7 +4124,16 @@
       "Shadow box",
       "Growth chart",
       "Light panels",
-      "Singing fish"
+      "Singing fish",
+      "Medicine cabinet",
+      "Concert ticket",
+      "Comic book",
+      "Baseball bat",
+      "Hockey puck",
+      "Headphones",
+      "Ring doorbell",
+      "Barometer",
+      "Bull skull"
     ],
     "reject": [
       "Sofa",
@@ -6467,7 +6520,8 @@
       "Risto",
       "Pommer",
       "Pommers",
-      "Patty"
+      "Patty",
+      "Jason Polin"
     ],
     "reject": [
       "Crosby",
@@ -7956,7 +8010,12 @@
       "professor pancakes",
       "profpancakess",
       "puncakes",
-      "Baker"
+      "Baker",
+      "simp",
+      "soyboy",
+      "coach pinto",
+      "paolochamp",
+      "discord kitten"
     ],
     "reject": [
       "Josh",
@@ -7988,7 +8047,8 @@
       "prime",
       "zoa",
       "ghost",
-      "nos"
+      "nos",
+      "bucked up"
     ],
     "reject": [
       "Coffee",
@@ -8057,7 +8117,10 @@
       "grey",
       "ramen",
       "camellia",
-      "eva"
+      "eva",
+      "gorath",
+      "sin lee",
+      "edward light"
     ],
     "reject": [
       "Gandalf",
@@ -8163,7 +8226,13 @@
       "maze",
       "temple",
       "meat shop",
-      "the raid"
+      "the raid",
+      "the sewers",
+      "the inn",
+      "grubble's bridge",
+      "hot spring",
+      "the river",
+      "tent"
     ],
     "reject": [
       "Waterdeep",
@@ -8193,7 +8262,10 @@
       "roper",
       "skeleton",
       "phase spider",
-      "rust monster"
+      "rust monster",
+      "wolves",
+      "ghosts",
+      "cube"
     ],
     "reject": [
       "Beholder",
@@ -8225,7 +8297,15 @@
       "mystic item forge",
       "+2 lance",
       "potion of invulnerability",
-      "glock"
+      "glock",
+      "compass",
+      "liquor",
+      "antidote",
+      "shackles",
+      "vending machine",
+      "throne",
+      "tusks",
+      "warhammer"
     ],
     "reject": [
       "Bag of Holding",
@@ -8243,7 +8323,10 @@
       "pigmen",
       "pirates",
       "house highvale",
-      "cowboys"
+      "cowboys",
+      "the villagers",
+      "ratfolk",
+      "monks"
     ],
     "reject": [
       "Harpers",
@@ -16042,7 +16125,8 @@
       "Raptor Elder",
       "Heroic Underdog",
       "Primeval Monstrosity",
-      "Implant Subject"
+      "Implant Subject",
+      "worgen infiltrator"
     ],
     "reject": [
       "Alleycat",
@@ -19966,7 +20050,6 @@
       "Ray of Sickness",
       "Chromatic Orb",
       "Dragon's Breath",
-      "Stinking Cloud",
       "Chaos Bolt",
       "Prismatic Spray",
       "Prismatic Wall",
@@ -19981,6 +20064,7 @@
       "Serpent Sting"
     ],
     "reject": [
+      "Stinking Cloud",
       "Beholder",
       "Garen",
       "Pikachu",
@@ -31225,7 +31309,11 @@
       "Chitarra",
       "Jumbo Shells",
       "Fusilli col Buco",
-      "Alphagetti"
+      "Alphagetti",
+      "Reginette",
+      "Risoni",
+      "SpaghettiOs",
+      "Scoobi doo"
     ],
     "reject": [
       "Ramen",
@@ -32860,7 +32948,16 @@
       "cyrus",
       "skrolk",
       "the farmer",
-      "holmes"
+      "holmes",
+      "jester",
+      "the panda",
+      "yushin",
+      "the knight",
+      "pegasus",
+      "the octopus",
+      "pigmen",
+      "custodian",
+      "village elder"
     ],
     "reject": [
       "Strahd",
@@ -32893,7 +32990,9 @@
       "crossroads",
       "collapsing timeline",
       "time freeze",
-      "jester"
+      "jester",
+      "swap",
+      "fire"
     ],
     "reject": [
       "Ace of Spades",
@@ -32928,7 +33027,9 @@
       "sewing kit",
       "buttons",
       "dagger",
-      "electric shackles"
+      "electric shackles",
+      "drugs",
+      "taser"
     ],
     "reject": [
       "Infinity Blade",
@@ -32967,7 +33068,11 @@
       "emotional damage",
       "red virus",
       "hatman",
-      "chimera"
+      "chimera",
+      "scaffolding",
+      "chain lightning",
+      "the dice",
+      "cannons"
     ],
     "reject": [
       "Tarrasque",
@@ -32989,7 +33094,12 @@
       "roper",
       "hatman",
       "diajosh",
-      "hooded man"
+      "hooded man",
+      "the jester",
+      "panda",
+      "robed man",
+      "phillipa's father",
+      "cube"
     ],
     "reject": [
       "Oryx",
@@ -33007,7 +33117,9 @@
       "watch commander",
       "finance director",
       "gnomeo",
-      "qhrotch"
+      "qhrotch",
+      "assassin",
+      "wizard"
     ],
     "reject": [
       "Barista",
@@ -33091,7 +33203,16 @@
       "killed the cow",
       "ferryman",
       "wheelbarrow",
-      "mating call"
+      "mating call",
+      "played cards with a panda",
+      "got fates gambit",
+      "dropped a drawer",
+      "injected himself",
+      "got bitten by a wolf",
+      "garrick my goat",
+      "chased a shade",
+      "burned his hand",
+      "got saved by diajosh"
     ],
     "reject": [
       "stole a dragon"
@@ -33108,7 +33229,14 @@
       "monetary",
       "threatened a tpk",
       "hatman",
-      "eat eat eat"
+      "eat eat eat",
+      "played cards with the jester",
+      "can't read",
+      "piston door",
+      "insulted garrick",
+      "chased a shade",
+      "had to pick",
+      "roomed with spaceius"
     ],
     "reject": [
       "cast wish"
@@ -33124,7 +33252,15 @@
       "poisoned by masla",
       "robe of stars",
       "custodian",
-      "lent aurelin money"
+      "lent aurelin money",
+      "played cards with the jester",
+      "pooped",
+      "was racist",
+      "saw her sister leave",
+      "got stabbed",
+      "killed the merrows",
+      "loaned 2 gold",
+      "amber"
     ],
     "reject": [
       "tamed a dragon"
@@ -33138,7 +33274,12 @@
       "shiori",
       "washed ashore",
       "grabbed by a giant bird",
-      "joined the party"
+      "joined the party",
+      "befriended ren",
+      "found by raidriar",
+      "stolen by a bird",
+      "scanned everyone",
+      "got his name"
     ],
     "reject": [
       "became king"
@@ -33201,7 +33342,9 @@
       "Hog",
       "Sigma",
       "Zen",
-      "monkey"
+      "monkey",
+      "Shion",
+      "DMon"
     ],
     "reject": [
       "Phillipa"
@@ -33217,7 +33360,9 @@
       "CE",
       "spire",
       "pit",
-      "scourge"
+      "scourge",
+      "Prophecy",
+      "Spire of the Watcher"
     ],
     "reject": [
       "Tarkov"
@@ -33236,7 +33381,15 @@
       "ring trial",
       "bird statue",
       "died in the maze",
-      "captured masla"
+      "captured masla",
+      "played cards with a panda",
+      "was in an octopus",
+      "got married",
+      "escorted lucy",
+      "climbed a tree",
+      "borrowed money",
+      "got healed",
+      "killed a merrow"
     ],
     "reject": [
       "drove a car"
@@ -34213,14 +34366,21 @@
       "vaporeon funko",
       "throne room",
       "er rush",
-      "waitress"
+      "waitress",
+      "matt eating a sandwich",
+      "hospital",
+      "toilet",
+      "cops",
+      "losing in league",
+      "funko pop",
+      "berke"
     ],
     "reject": [
       "wifi goes out",
-      "berke driving",
       "getting fired",
       "power outage",
-      "zombie apocalypse"
+      "zombie apocalypse",
+      "sanad"
     ]
   },
   "trivia-2024-vote": {
@@ -34380,7 +34540,11 @@
     "accept": [
       "timestop",
       "Temporal Shunt",
-      "Gift of Alacrity"
+      "Gift of Alacrity",
+      "temporal stasis",
+      "true strike",
+      "time loop",
+      "freeze time"
     ],
     "reject": [
       "Fireball"
@@ -34391,10 +34555,388 @@
       "Dodge",
       "Epic Games",
       "Donald Mustard",
-      "Galath"
+      "Galath",
+      "gems",
+      "armor",
+      "magic",
+      "combo",
+      "iphone",
+      "dual wield"
     ],
     "reject": [
       "Fortnite"
+    ]
+  },
+  "zero-sugar-drink": {
+    "accept": [
+      "Coke Zero",
+      "Diet Coke",
+      "coke zero sugar",
+      "Diet Pepsi",
+      "Pepsi Max",
+      "pepsi zero",
+      "sprite zero",
+      "Diet Dr Pepper",
+      "dr pepper zero",
+      "Monster Ultra",
+      "white monster",
+      "red bull zero",
+      "Fanta Zero",
+      "A&W zero",
+      "diet root beer",
+      "mtn dew zero",
+      "Celsius",
+      "Gatorade Zero",
+      "powerade zero",
+      "LaCroix",
+      "bubly",
+      "water",
+      "black coffee",
+      "Crystal Light",
+      "Fresca",
+      "Tab",
+      "crush zero",
+      "Zevia",
+      "Gfuel",
+      "gamersupps",
+      "cream soda zero",
+      "vanilla coke zero"
+    ],
+    "reject": [
+      "Orange juice",
+      "Milk",
+      "Beer",
+      "Regular coke",
+      "Poppi",
+      "Table",
+      "James",
+      "zqxjv"
+    ]
+  },
+  "alcohol-type": {
+    "accept": [
+      "Beer",
+      "Wine",
+      "Vodka",
+      "Rum",
+      "Tequila",
+      "Gin",
+      "Whiskey",
+      "whisky",
+      "Bourbon",
+      "Scotch",
+      "Cognac",
+      "Sake",
+      "Soju",
+      "Champagne",
+      "Absinthe",
+      "Mezcal",
+      "Cider",
+      "Mead",
+      "Baijiu",
+      "Moonshine",
+      "Jagermeister",
+      "Baileys",
+      "Kahlua",
+      "Schnapps",
+      "Limoncello",
+      "IPA",
+      "Aperol",
+      "Sambuca",
+      "Everclear",
+      "Fireball",
+      "White claw",
+      "rose",
+      "gluhwein",
+      "malort"
+    ],
+    "reject": [
+      "Margarita",
+      "Water",
+      "Orange juice",
+      "Coke",
+      "Lean",
+      "Table",
+      "James",
+      "zqxjv"
+    ]
+  },
+  "jackbox-game": {
+    "accept": [
+      "Quiplash",
+      "Fibbage",
+      "Drawful",
+      "trivia murder party",
+      "tee ko",
+      "fakin it",
+      "faking it",
+      "you dont know jack",
+      "earwax",
+      "bidiots",
+      "guesspionage",
+      "push the button",
+      "monster seeking monster",
+      "mad verse city",
+      "split the room",
+      "joke boat",
+      "champd up",
+      "blather round",
+      "talking points",
+      "weapons drawn",
+      "poll mine",
+      "job job",
+      "junktopia",
+      "quixort",
+      "roomerang",
+      "dodo re mi"
+    ],
+    "reject": [
+      "Cards against humanity",
+      "Gartic phone",
+      "Among Us",
+      "Monopoly",
+      "Party pack 3",
+      "Table",
+      "James",
+      "zqxjv"
+    ]
+  },
+  "friendslop-game": {
+    "accept": [
+      "Peak",
+      "Lethal Company",
+      "REPO",
+      "R.E.P.O.",
+      "Content Warning",
+      "Among Us",
+      "Phasmophobia",
+      "Webfishing",
+      "web fishing",
+      "Chained Together",
+      "Schedule 1",
+      "Fall guys",
+      "Human fall flat",
+      "rv there yet",
+      "mage arena",
+      "liars bar",
+      "goose goose duck",
+      "yapyap",
+      "big walk",
+      "meccha chameleon",
+      "gang beasts",
+      "dale and dawson",
+      "Backrooms",
+      "gorilla tag"
+    ],
+    "reject": [
+      "League of Legends",
+      "Minecraft",
+      "Fortnite",
+      "Getting over it",
+      "Elden Ring",
+      "Table",
+      "James",
+      "zqxjv"
+    ]
+  },
+  "party-game": {
+    "accept": [
+      "Musical chairs",
+      "Pin the tail on the donkey",
+      "Truth or dare",
+      "Spin the bottle",
+      "Beer pong",
+      "Flip cup",
+      "Charades",
+      "Twister",
+      "Never have I ever",
+      "Mafia",
+      "Werewolf",
+      "Secret hitler",
+      "Cards against humanity",
+      "Mario party",
+      "Jackbox",
+      "7 minutes in heaven",
+      "Limbo",
+      "Pinata",
+      "Hide and seek",
+      "Hot potato",
+      "Duck duck goose",
+      "Simon says",
+      "Codenames",
+      "Telestrations",
+      "Karaoke",
+      "Taboo",
+      "Two truths and a lie",
+      "Would you rather",
+      "fuck marry kill",
+      "Sardines",
+      "three legged race",
+      "sack race",
+      "tug of war",
+      "Jenga",
+      "asshole",
+      "bop it"
+    ],
+    "reject": [
+      "Chess",
+      "Monopoly",
+      "Risk",
+      "Blackjack",
+      "League of Legends",
+      "Table",
+      "James",
+      "zqxjv"
+    ]
+  },
+  "brainrot-meme": {
+    "accept": [
+      "skibidi",
+      "skibidi toilet",
+      "67",
+      "six seven",
+      "6 7",
+      "rizz",
+      "sigma",
+      "ohio",
+      "gyatt",
+      "gyat",
+      "fanum tax",
+      "tralalero tralala",
+      "tung tung tung sahur",
+      "tuntun sahur",
+      "bombardino crocodilo",
+      "ballerina capuccina",
+      "chimpanzini bananini",
+      "brr brr patapim",
+      "lirili larila",
+      "labubu",
+      "dubai chocolate",
+      "grimace shake",
+      "hawk tuah",
+      "mewing",
+      "mogging",
+      "looksmaxing",
+      "aura farming",
+      "low taper fade",
+      "chill guy",
+      "gooning",
+      "delulu",
+      "crashout",
+      "let him cook",
+      "unc",
+      "clanker",
+      "griddy",
+      "big chungus",
+      "quandale dingle",
+      "john pork",
+      "chicken jockey",
+      "100 men vs gorilla",
+      "moo deng",
+      "oiia",
+      "ts pmo",
+      "gurt",
+      "lava chicken",
+      "espressona signora"
+    ],
+    "reject": [
+      "Doge",
+      "Pepe",
+      "Rickroll",
+      "Harlem shake",
+      "Nyan cat",
+      "Table",
+      "James",
+      "zqxjv"
+    ]
+  },
+  "game-show-punishment": {
+    "accept": [
+      "nox",
+      "laughing gas",
+      "cold water",
+      "shower",
+      "ice bucket",
+      "concoction",
+      "mystery drink",
+      "stand up comedy",
+      "roast",
+      "shots",
+      "dance",
+      "center stage",
+      "beans",
+      "killer bean",
+      "twist of fate",
+      "spin of humility",
+      "double or nothing",
+      "tortilla slap",
+      "tortilla",
+      "nightmare tier list",
+      "gin and tonic",
+      "aftermatch",
+      "lose points",
+      "grass block"
+    ],
+    "reject": [
+      "Bankrupt",
+      "Electric shock",
+      "Hot wings",
+      "Pie in the face",
+      "Pushups",
+      "Table",
+      "James",
+      "zqxjv"
+    ]
+  },
+  "alex-magic-item": {
+    "accept": [
+      "infinity blade",
+      "fenta fuel",
+      "hourglass",
+      "zhonyas",
+      "20th hour",
+      "stopwatch",
+      "verity rings",
+      "pocket watch",
+      "tracking coins",
+      "deck of fate",
+      "fates gambit",
+      "targe",
+      "injector",
+      "glock",
+      "truke",
+      "kazablam",
+      "shroom juice",
+      "bloodthirster",
+      "caduceus staff",
+      "pedro",
+      "rat crown",
+      "brightstone",
+      "golden kobold",
+      "lizard boots",
+      "jade hand",
+      "vorpal blade",
+      "butterfly knife",
+      "timberlands",
+      "meat hook",
+      "headcollector",
+      "sword of the sunken sands",
+      "item forge",
+      "fizzy lifting drink",
+      "regular lantern",
+      "lantern",
+      "poison potion"
+    ],
+    "reject": [
+      "Bag of holding",
+      "Robe of stars",
+      "Healing potion",
+      "Deck of many things",
+      "Staff of power",
+      "Flying carpet",
+      "Table",
+      "James",
+      "zqxjv"
     ]
   }
 }

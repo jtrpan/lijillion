@@ -112,7 +112,7 @@ try {
     await shot(page, "should-count");
     await claims.first().click();
     await page.clock.runFor(300);
-    check("...and sending it says so", await seen(page.getByRole("button", { name: /Sent!|Copied/ })));
+    check("...and sending it says so", await seen(page.getByRole("button", { name: /Sent!/ })));
     await close();
   });
   test("sizes", async () => {
@@ -340,6 +340,10 @@ try {
 
   test("modes", async () => {
     const { page, errors, close } = await player({ save: { "mattillion:off-packs": "[]" } });
+    await page.getByText("Suggestion box").click();
+    await page.getByLabel("Your suggestion").fill("more F1");
+    await page.getByRole("button", { name: "Send to James" }).click();
+    check("the suggestion box says it was sent, and empties", (await seen(page.getByText("Sent! Thank you."))) && (await page.getByLabel("Your suggestion").inputValue()) === "");
     await page.locator("summary").first().click();
     await page.getByRole("button", { name: "All off" }).click();
     check("all packs off: Practice greyed out, lobbies still open", (await page.getByRole("button", { name: "Practice" }).isDisabled()) && (await page.getByRole("button", { name: "Nerf This!" }).isEnabled()));
@@ -356,20 +360,20 @@ try {
   });
 
   // ── Nerf This!: several browsers in one lobby, over a stand-in for the public relays ──
-  function fakeRelay() {
+  function fakeRelay(delay = 0) {
     const subs = new Set();
     return { subs, plug: (ctx) => ctx.routeWebSocket(/\/mqtt$/, (ws) => {
       ws.onMessage((m) => {
         const type = m[0] >> 4;
         if (type === 1) ws.send(Buffer.from([0x20, 2, 0, 0]));
         if (type === 8) subs.add(ws), ws.send(Buffer.from([0x90, 3, 0, 1, 0]));
-        if (type === 3) for (const s of subs) s.send(m);
+        if (type === 3) setTimeout(() => { for (const s of subs) s.send(m); }, delay);
         if (type === 12) ws.send(Buffer.from([0xd0, 0]));
       });
       ws.onClose(() => subs.delete(ws));
     }) };
   }
-  const roll = () => { Math.random = () => 0.001; }; // the shortest fuse (10 s), the first seat starts, 5 answers a question
+  const roll = () => { Math.random = () => 0.001; }; // the shortest fuse (20 s), the first seat starts
   async function friend(relay, name, { path = "", init, size, rtc = false } = {}) {
     const ctx = await browser.newContext({ viewport: { width: SIZES[size ?? "iphone15"][0], height: SIZES[size ?? "iphone15"][1] }, serviceWorkers: "block", permissions: ["clipboard-read", "clipboard-write"] });
     const page = await ctx.newPage(), errors = [];
@@ -435,18 +439,18 @@ try {
     await holding(c.page).waitFor();
     check("bomb: the Play of the Game isn't given away", !(await c.page.locator("main").innerText()).includes(p.answers.find((q) => q.tier === "one-in-a-krillion").text));
     await shot(c.page, "bomb-se");
-    await a.page.locator("#answer").fill("typed for the old prompt");
-    check("bomb: it goes off on whoever has it", (await shown(b.page.getByText("Sanad is out."), 20_000)) && await shown(c.page.getByText("You're out.")));
+    await a.page.locator("#answer").fill("zzqx2");
+    check("bomb: it goes off on whoever has it", (await shown(b.page.getByText("Sanad is out."), 30_000)) && await shown(c.page.getByText("You're out.")));
     await shot(b.page, "bomb-boom");
-    check("bomb: the old prompt is crossed out", await shown(a.page.locator("s", { hasText: p.prompt })));
-    const p2 = await question(a.page);
-    check("bomb: then a new prompt on every screen, and what was typed for the old one is gone", p2.id !== p.id && (await question(b.page)).id === p2.id && (await a.page.locator("#answer").inputValue()) === "" && await shown(a.page.getByText("NEW PROMPT · #2")));
+    check("bomb: the same prompt for the next player", (await shown(a.page.getByText("Same prompt! You're up next…"))) && await shown(holding(a.page)) && (await question(a.page)).id === p.id && await shown(b.page.getByText("PROMPT #1")));
+    check("...and what they typed ahead is still there", (await a.page.locator("#answer").inputValue()) === "zzqx2");
+    await a.page.locator("#answer").press("Enter");
+    check("...a wrong guess is still only a wrong guess", await shown(a.page.getByText("“zzqx2”?")));
     await a.page.locator("#answer").fill("zzqx2"); await a.page.locator("#answer").press("Enter");
-    check("bomb: Enter while reading throws when the fuse is lit", (await shown(a.page.getByText("Ready!"))) && await shown(a.page.getByText("“zzqx2”?"), 8000));
-    check("bomb: last one alive wins", (await shown(b.page.getByRole("heading", { name: "wins!" }).or(b.page.getByRole("heading", { name: "You win!" })), 25_000)) && (await b.page.getByLabel("Final standings").locator("li").count()) === 3);
+    check("bomb: last one alive wins", (await shown(b.page.getByRole("heading", { name: "wins!" }).or(b.page.getByRole("heading", { name: "You win!" })), 35_000)) && (await b.page.getByLabel("Final standings").locator("li").count()) === 3);
     check("bomb: my wrong guess can be sent to James", await shown(a.page.getByRole("button", { name: /zzqx”.*should count/ })));
     await b.page.getByText("The Plays of the Game").click();
-    check("bomb: the Plays of the Game come at the end", (await b.page.getByText("Play of the Game:").count()) === 2);
+    check("bomb: the Plays of the Game come at the end", (await b.page.getByText("Play of the Game:").count()) === 1);
     await shot(b.page, "bomb-over");
     small.push(...await smallTargets(b.page)); low.push(...await lowContrast(b.page));
     check("bomb: tap targets", !small.length, [...new Set(small)].join(" | "));
@@ -458,6 +462,32 @@ try {
     check("bomb: leaving a match asks twice", await seen(b.page.getByText("TAP AGAIN TO LEAVE")));
     check("bomb: no errors", ![a, b, c].some((q) => q.errors.length), [a, b, c].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b, c].map((q) => q.close()));
+  });
+
+  test("bomb slow", async () => {
+    const relay = fakeRelay(500), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a);
+    const b = await friend(relay, "Berke", { path: `?room=${code}` }); await sit(b);
+    await b.page.getByTestId("code").waitFor();
+    await a.page.getByRole("button", { name: "All off" }).click();
+    await a.page.getByRole("button", { name: /F1/ }).click();
+    await a.page.getByRole("button", { name: "Start the show" }).click();
+    await holding(a.page).waitFor({ timeout: 25_000 });
+    const [x, y] = options(await question(a.page));
+    await say(a.page, x);
+    await holding(b.page).waitFor();
+    const quick = async (text, want) => {
+      await b.page.locator("#answer").fill(text);
+      return b.page.evaluate((w) => new Promise((ok) => {
+        const t = performance.now(), look = () => document.body.innerText.includes(w) ? ok(Math.round(performance.now() - t)) : performance.now() - t > 3000 ? ok(9999) : requestAnimationFrame(look);
+        document.querySelector("#answer").form.requestSubmit();
+        look();
+      }), want);
+    };
+    const ms = [await quick("zzqx", "“zzqx”? Nope"), await quick(x, "ALREADY SAID"), await quick(y, `✅ ${y}!`)];
+    check("bomb: over a slow relay (1 s there and back) the verdict is there at once", Math.max(...ms) < 150, `${ms.join(" ")} ms`);
+    check("...and the host agrees", (await shown(holding(a.page))) && await shown(a.page.getByLabel("Already said").getByText(y)));
+    check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
+    await Promise.all([a, b].map((q) => q.close()));
   });
 
   test("bomb host leaves", async () => {
@@ -478,13 +508,13 @@ try {
     check("...the others follow and the match goes on", (await shown(c.page.getByText("gone quiet…").or(c.page.getByLabel("out", { exact: true })), 8000)) && await Promise.any([b, c].map((q) => holding(q.page).waitFor({ timeout: 30_000 }))).then(() => true, () => false));
     check("...the old host is out, and it ends when only one is left", await shown(c.page.getByLabel("out", { exact: true }), 10_000));
     await b.close();
-    check("...even for the last one standing", await shown(c.page.getByRole("heading", { name: "You win!" }), 40_000));
+    check("...even for the last one standing", await shown(c.page.getByRole("heading", { name: "You win!" }), 60_000));
     check("bomb: no errors when hosts leave", ![b, c].some((q) => q.errors.length), [b, c].flatMap((q) => q.errors).join(" | "));
     await c.close();
   });
 
   test("bomb voice", async () => {
-    if (!readdirSync("dist/assets").some((f) => /\.(mp3|wav)$/.test(f))) return; // no recordings in this build: nothing to hear
+    if (!readdirSync(join(DIST, "assets")).some((f) => /\.(m4a|mp3|wav)$/.test(f))) return; // no recordings in this build: nothing to hear
     const relay = fakeRelay(), init = () => {
       Math.random = () => 0.001;
       localStorage["mattillion:sound"] = "on";
@@ -494,6 +524,9 @@ try {
     };
     const [a, b, c] = [await friend(relay, "James", { init }), await friend(relay, "Berke", { init }), await friend(relay, "Sanad", { init })], code = await hostLobby(a);
     for (const q of [b, c]) { await q.page.getByLabel("Lobby code").fill(code); await sit(q); await q.page.getByTestId("code").waitFor(); }
+    await c.page.getByRole("button", { name: "Sound on. Tap to mute" }).click();
+    await c.page.getByRole("button", { name: /Your sound is off/ }).click();
+    check("bomb: with the sound off D.Va's button says so, and turns on both", (await shown(c.page.getByRole("button", { name: "Sound on. Tap to mute" }))) && await shown(c.page.getByRole("button", { name: /mute her/ })));
     await c.page.getByRole("button", { name: /mute her/ }).click();
     await a.page.getByLabel("Lives", { exact: true }).selectOption("2");
     await a.page.getByRole("button", { name: "Start the show" }).click();
@@ -554,11 +587,19 @@ try {
     await holding(a.page).waitFor({ timeout: 25_000 });
     const p = await question(a.page), [x, y] = options(p);
     check("bomb: only prompts from those categories", p.category === "F1", p.category);
-    await say(a.page, "zzqx"); await a.page.getByText("Keep guessing!").waitFor(); await say(a.page, x);
+    const z = options(p)[2];
+    await say(a.page, "zzqx"); await a.page.getByText("Keep guessing!").waitFor(); await say(a.page, "zzqy"); await a.page.getByText("“zzqy”?").first().waitFor(); await say(a.page, x);
     await holding(b.page).waitFor(); await shot(b.page, "bomb-fuse"); await say(b.page, y);
-    check("bomb: back at someone who whiffed on it: a fresh prompt", (await shown(a.page.getByText("FRESH PROMPT"))) && await shown(b.page.getByText("James already whiffed on that one.")));
+    check("bomb: wrong twice, then right: the same prompt when it's back", (await shown(holding(a.page))) && (await question(a.page)).id === p.id && !(await a.page.getByText("FRESH PROMPT").count()));
+    check("bomb: a lost life, and the same prompt for the next player", (await shown(b.page.getByText("Same prompt! You're up next…"), 30_000)) && await shown(holding(b.page)));
+    await a.page.locator("#answer").fill("typed for the old prompt");
+    await say(b.page, z);
+    check("bomb: back at the one who lost a life on it: a fresh prompt", (await shown(a.page.getByText("FRESH PROMPT"))) && await shown(b.page.getByText("James already lost a life on that one.")));
+    check("bomb: the old prompt is crossed out", await shown(b.page.locator("s", { hasText: p.prompt })));
     await shot(a.page, "bomb-fresh");
-    check("...on both screens", (await shown(a.page.getByText("NEW PROMPT · #2"), 8000)) && await shown(b.page.getByText("NEW PROMPT · #2")));
+    check("...on both screens, and what was typed for the old one is gone", (await shown(a.page.getByText("NEW PROMPT · #2"), 8000)) && await shown(b.page.getByText("NEW PROMPT · #2")) && (await a.page.locator("#answer").inputValue()) === "");
+    await a.page.locator("#answer").fill("zzqx2"); await a.page.locator("#answer").press("Enter");
+    check("bomb: Enter while reading throws when the fuse is lit", (await shown(a.page.getByText("Ready!"))) && await shown(a.page.getByText("“zzqx2”?"), 8000));
     const wrong = await friend(relay, "Josh", { path: "?room=ZZZZ" }); await sit(wrong);
     check("bomb: a wrong code says so", await shown(wrong.page.getByText("Nobody's answering"), 15_000));
     await Promise.all([a, b, wrong].map((q) => q.close()));
