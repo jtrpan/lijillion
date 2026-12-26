@@ -12734,139 +12734,6 @@
       "zqxjv"
     ]
   },
-  "pokemon-wings": {
-    "accept": [
-      "Charizard",
-      "Pidgey",
-      "Butterfree",
-      "Mothim",
-      "mega pinsir",
-      "staravia",
-      "xatu",
-      "wingull",
-      "oricorio",
-      "vullaby",
-      "mega charizard y",
-      "hydregon",
-      "unfezant",
-      "noctowl",
-      "swoobat",
-      "mantine",
-      "vikavolt",
-      "beautifly",
-      "spritzee"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Doduo",
-      "Snorlax",
-      "James",
-      "table",
-      "zqxjv",
-      "wooper",
-      "bidoof",
-      "onix",
-      "magnemite",
-      "ditto"
-    ]
-  },
-  "pokemon-tail": {
-    "accept": [
-      "Pikachu",
-      "Charmander",
-      "Squirtle",
-      "Skitty",
-      "litten",
-      "raboot",
-      "lycanroc",
-      "dratini",
-      "heliolisk",
-      "zangoose",
-      "chikorita",
-      "manectric",
-      "cubone",
-      "seviper",
-      "drampa",
-      "cinderace",
-      "purrloin",
-      "tepig",
-      "palkia",
-      "sandslash",
-      "houndoom",
-      "wartortle",
-      "arcenine"
-    ],
-    "reject": [
-      "Voltorb",
-      "Jynx",
-      "Diglett",
-      "Machamp",
-      "James",
-      "table",
-      "zqxjv",
-      "electrode",
-      "trubbish",
-      "claydol",
-      "bronzor",
-      "mr mime",
-      "Magneton",
-      "Slaking"
-    ]
-  },
-  "pokemon-arms": {
-    "accept": [
-      "Machamp",
-      "Pikachu",
-      "Charizard",
-      "Cofagrigus",
-      "meowth",
-      "croagunk",
-      "abomasnow",
-      "throh",
-      "hitmontop",
-      "togetic",
-      "drilbur",
-      "cacturne",
-      "magmar",
-      "kecleon",
-      "scrafty",
-      "incineroar",
-      "falinks",
-      "sirfetchd",
-      "gothitelle",
-      "porygon z",
-      "froslass",
-      "muk",
-      "volbeat",
-      "ludicolo",
-      "ursaring",
-      "mime jr",
-      "deoxys"
-    ],
-    "reject": [
-      "Ekans",
-      "Voltorb",
-      "Magikarp",
-      "Pidgey",
-      "James",
-      "table",
-      "zqxjv",
-      "milotic",
-      "koffing",
-      "luvdisc",
-      "ponyta",
-      "lapras",
-      "metapod",
-      "Seaking",
-      "Porygon",
-      "Azurill",
-      "Vanillish",
-      "Sinistea",
-      "Pawmi",
-      "Poltchageist"
-    ]
-  },
   "pokemon-no-limbs": {
     "accept": [
       "Magikarp",
@@ -12998,113 +12865,6 @@
       "mudkip",
       "Nidorina",
       "Slaking"
-    ]
-  },
-  "pokemon-beak": {
-    "accept": [
-      "Pidgey",
-      "Psyduck",
-      "Piplup",
-      "Spritzee",
-      "dracozolt",
-      "arctozolt",
-      "staravia",
-      "xatu",
-      "decidueye",
-      "mandibuzz",
-      "lugia",
-      "swellow",
-      "dodrio",
-      "pidove",
-      "iron bundle",
-      "trumbeak",
-      "farfetched",
-      "flamigo",
-      "kilowattrel"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charizard",
-      "Zubat",
-      "Butterfree",
-      "James",
-      "table",
-      "zqxjv",
-      "mudkip",
-      "onix",
-      "snorlax",
-      "ditto",
-      "lucario"
-    ]
-  },
-  "pokemon-shell": {
-    "accept": [
-      "Squirtle",
-      "Blastoise",
-      "Torterra",
-      "Clamperl",
-      "slowking",
-      "binacle",
-      "tapu fini",
-      "kabuto",
-      "shelgon",
-      "dwebble",
-      "wartortle",
-      "terapagos",
-      "pupitar",
-      "omastar",
-      "mega blastoise",
-      "chesnaught",
-      "tirtoga"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charizard",
-      "Ditto",
-      "Gengar",
-      "James",
-      "table",
-      "zqxjv",
-      "pidgey",
-      "lucario",
-      "ponyta",
-      "jynx",
-      "gastly"
-    ]
-  },
-  "pokemon-flower": {
-    "accept": [
-      "Venusaur",
-      "Vileplume",
-      "Bellossom",
-      "Comfey",
-      "victreebel",
-      "weepinbell",
-      "bellsprout",
-      "gossifleur",
-      "lurantis",
-      "cradily",
-      "steenee",
-      "mega venusaur",
-      "glimmora",
-      "cherrim",
-      "floragato",
-      "maractus",
-      "shaymin sky",
-      "lilligant"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Machamp",
-      "Gengar",
-      "James",
-      "table",
-      "zqxjv",
-      "onix",
-      "mew",
-      "pidgey",
-      "lucario"
     ]
   },
   "pokemon-on-fire": {
@@ -13430,88 +13190,6 @@
       "abra",
       "gastly",
       "pidgey"
-    ]
-  },
-  "pokemon-tiny": {
-    "accept": [
-      "Eevee",
-      "Caterpie",
-      "Diglett",
-      "Joltik",
-      "gimmighoul roaming",
-      "pumpkaboo small"
-    ],
-    "reject": [
-      "Charizard",
-      "Snorlax",
-      "Machamp",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv",
-      "Pawmo"
-    ]
-  },
-  "pokemon-giant": {
-    "accept": [
-      "Onix",
-      "Gyarados",
-      "Wailord",
-      "Xurkitree",
-      "ultra necrozma",
-      "dudunsparce three segment",
-      "eternamax eternatus",
-      "hoopa unbound"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charmander",
-      "Eevee",
-      "Squirtle",
-      "James",
-      "table",
-      "zqxjv",
-      "Dunsparce"
-    ]
-  },
-  "pokemon-light": {
-    "accept": [
-      "Gastly",
-      "Haunter",
-      "Diglett",
-      "Flabébé"
-    ],
-    "reject": [
-      "Snorlax",
-      "Charizard",
-      "Machamp",
-      "Geodude",
-      "James",
-      "table",
-      "zqxjv",
-      "Poltchageist"
-    ]
-  },
-  "pokemon-heavy": {
-    "accept": [
-      "Groudon",
-      "Metagross",
-      "Giratina",
-      "Mudsdale",
-      "zygarde complete",
-      "hoopa unbound",
-      "calyrex ice rider",
-      "crowned zamazenta",
-      "crowned shield zamazenta"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charizard",
-      "Machamp",
-      "Onix",
-      "James",
-      "table",
-      "zqxjv"
     ]
   },
   "pokemon-mega": {
@@ -33994,6 +33672,140 @@
       "pulse",
       "thermite",
       "lion"
+    ]
+  },
+  "siege-event": {
+    "accept": [
+      "outbreak",
+      "rainbow is magic",
+      "golden gun",
+      "mad house",
+      "mute protocol",
+      "money heist",
+      "showdown",
+      "redacted"
+    ],
+    "reject": [
+      "thermite",
+      "thunt",
+      "capture the flag"
+    ]
+  },
+  "siege-big-gun": {
+    "accept": [
+      "6p41",
+      "417",
+      "csrx",
+      "dp27",
+      "g8",
+      "alda",
+      "lmg e",
+      "ar 15"
+    ],
+    "reject": [
+      "mp5",
+      "ak12",
+      "m870"
+    ]
+  },
+  "siege-wall-breaker": {
+    "accept": [
+      "thermite",
+      "hibana",
+      "ash",
+      "sledge",
+      "ace",
+      "buck",
+      "maverick",
+      "fuze"
+    ],
+    "reject": [
+      "thatcher",
+      "twitch",
+      "glaz"
+    ]
+  },
+  "csgo-map": {
+    "accept": [
+      "dust 2",
+      "mirage",
+      "inferno",
+      "nuke",
+      "office",
+      "cobble",
+      "aztec",
+      "747"
+    ],
+    "reject": [
+      "erangel",
+      "haven",
+      "skull town"
+    ]
+  },
+  "csgo-gun": {
+    "accept": [
+      "ak",
+      "awp",
+      "m4a1s",
+      "deagle",
+      "p90",
+      "scout",
+      "negev",
+      "zeus"
+    ],
+    "reject": [
+      "knife",
+      "vandal",
+      "operator"
+    ]
+  },
+  "pubg-gun": {
+    "accept": [
+      "m416",
+      "akm",
+      "kar98",
+      "awm",
+      "ump",
+      "scar",
+      "groza",
+      "flare gun"
+    ],
+    "reject": [
+      "pan",
+      "smoke",
+      "ray gun"
+    ]
+  },
+  "roblox-game": {
+    "accept": [
+      "adopt me",
+      "brookhaven",
+      "jailbreak",
+      "mm2",
+      "doors",
+      "grow a garden",
+      "public bathroom simulator"
+    ],
+    "reject": [
+      "minecraft",
+      "fortnite",
+      "among us"
+    ]
+  },
+  "apex-hop-up": {
+    "accept": [
+      "turbocharger",
+      "hammerpoint",
+      "skullpiercer",
+      "disruptor",
+      "selectfire",
+      "anvil",
+      "shatter caps"
+    ],
+    "reject": [
+      "purple mag",
+      "digi threat",
+      "kraber"
     ]
   }
 }
