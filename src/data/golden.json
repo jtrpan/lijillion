@@ -31569,5 +31569,107 @@
       "gold",
       "v bucks"
     ]
+  },
+  "ow-voice-actor": {
+    "accept": [
+      "matt mercer",
+      "charlet chung",
+      "lilypichu",
+      "jennifer hale",
+      "metzen",
+      "liam o'brien",
+      "tashinga bepete"
+    ],
+    "reject": [
+      "troy baker",
+      "tracer",
+      "tom cruise"
+    ]
+  },
+  "ow-null-sector": {
+    "accept": [
+      "bastion",
+      "nulltrooper",
+      "or14",
+      "slicer",
+      "eradicator",
+      "detonator",
+      "stalker",
+      "bombardment"
+    ],
+    "reject": [
+      "zenyatta",
+      "orisa",
+      "dva"
+    ]
+  },
+  "apex-mode": {
+    "accept": [
+      "trios",
+      "duos",
+      "ranked",
+      "arenas",
+      "control",
+      "gun run",
+      "tdm",
+      "shadowfall",
+      "winter express"
+    ],
+    "reject": [
+      "gambit",
+      "domination",
+      "wraith"
+    ]
+  },
+  "siege-site-chalet": {
+    "accept": [
+      "garage",
+      "bar",
+      "kitchen",
+      "master bedroom",
+      "wine cellar",
+      "gaming",
+      "office",
+      "trophy room"
+    ],
+    "reject": [
+      "library",
+      "church",
+      "dorms"
+    ]
+  },
+  "siege-site-villa": {
+    "accept": [
+      "kitchen",
+      "trophy",
+      "aviator",
+      "games room",
+      "dining",
+      "statuary",
+      "living room",
+      "art storage"
+    ],
+    "reject": [
+      "vault",
+      "church",
+      "cctv"
+    ]
+  },
+  "siege-site-coastline": {
+    "accept": [
+      "blue bar",
+      "sunrise bar",
+      "kitchen",
+      "penthouse",
+      "theater",
+      "hookah",
+      "billiards",
+      "service entrance"
+    ],
+    "reject": [
+      "pool",
+      "church",
+      "garage"
+    ]
   }
 }
