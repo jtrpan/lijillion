@@ -112,7 +112,7 @@ try {
     await shot(page, "should-count");
     await claims.first().click();
     await page.clock.runFor(300);
-    check("...and sending it says so", await seen(page.getByRole("button", { name: /Sent!|Copied/ })));
+    check("...and sending it says so", await seen(page.getByRole("button", { name: /Sent!/ })));
     await close();
   });
   test("sizes", async () => {
@@ -498,6 +498,9 @@ try {
     };
     const [a, b, c] = [await friend(relay, "James", { init }), await friend(relay, "Berke", { init }), await friend(relay, "Sanad", { init })], code = await hostLobby(a);
     for (const q of [b, c]) { await q.page.getByLabel("Lobby code").fill(code); await sit(q); await q.page.getByTestId("code").waitFor(); }
+    await c.page.getByRole("button", { name: "Sound on. Tap to mute" }).click();
+    await c.page.getByRole("button", { name: /Your sound is off/ }).click();
+    check("bomb: with the sound off D.Va's button says so, and turns on both", (await shown(c.page.getByRole("button", { name: "Sound on. Tap to mute" }))) && await shown(c.page.getByRole("button", { name: /mute her/ })));
     await c.page.getByRole("button", { name: /mute her/ }).click();
     await a.page.getByLabel("Lives", { exact: true }).selectOption("2");
     await a.page.getByRole("button", { name: "Start the show" }).click();

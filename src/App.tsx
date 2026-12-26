@@ -98,6 +98,12 @@ export default function App() {
   const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : 0;
   const badge = run ? (run.mode === "daily" ? run.label : "Practice") : view.name === "party" ? "Nerf This!" : undefined;
 
+  const flipSound = () => {
+    setSound(!sound);
+    if (sound) stopSong(), hush();
+    setSoundState(!sound);
+  };
+
   return (
     <div className="relative isolate min-h-dvh">
       {view.name === "party" ? <Stage /> : <Backdrop heat={heat / MAX_POINTS} />}
@@ -107,11 +113,7 @@ export default function App() {
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
         <button
-          onClick={() => {
-            setSound(!sound);
-            if (sound) stopSong(), hush();
-            setSoundState(!sound);
-          }}
+          onClick={flipSound}
           aria-pressed={sound}
           aria-label={sound ? "Sound on. Tap to mute" : "Sound off. Tap to turn on"}
           className="grid size-11 place-items-center rounded-full bg-white/10 text-lg ring-1 ring-white/15 hover:bg-white/20"
@@ -141,7 +143,7 @@ export default function App() {
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}
-        {view.name === "party" && <Party invite={invite} onExit={home} onLive={setInMatch} />}
+        {view.name === "party" && <Party invite={invite} onExit={home} onLive={setInMatch} sound={sound} onSound={flipSound} />}
         {view.name === "stats" && <Stats dives={dives} today={today} onBack={home} />}
       </main>
     </div>

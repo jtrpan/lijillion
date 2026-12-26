@@ -66,7 +66,7 @@ export interface Room {
   ends: number;
   /** Categories the host has switched off. */
   off: string[];
-  q?: { n: number; id: string; prompt: string; category: string; hint?: string; need: number; got: number; /** Who lost a life on it. */ missed: string[] };
+  q?: { n: number; id: string; prompt: string; category: string; hint?: string; need: number; got: number; /** Who lost a life on it. */ missed: string[]; /** How many answers it has. */ all?: number; /** Somebody guessed wrong or repeated one. */ slip?: boolean };
   said: { who: string; text: string; tier: Tier; k: string }[];
   asked: string[];
   events: Ev[];
@@ -122,10 +122,11 @@ export function start(r: Room, f: Fuse, now: number, rand = Math.random) {
 }
 
 /** Put a question on the table. While it goes well it goes round and round (James, 2026-12-26): 20 right answers, or four times round
- *  a big table, but never more than 70% of what it has (its list must be loaded), so the last ones aren't impossible. */
+ *  a big table, but never more than 70% of what it has (its list must be loaded), so the last ones aren't impossible.
+ *  Without a single wrong guess there's no limit (Matt's idea): it goes on until the first one, or until everything's been said. */
 export function ask(r: Room, p: Prompt) {
-  const need = Math.max(3, Math.min(Math.max(20, 4 * alive(r).length), Math.floor(validAnswers(p).length * 0.7)));
-  r.q = { n: r.asked.length + 1, id: p.id, prompt: p.prompt, category: p.category, hint: p.hint, need, got: 0, missed: [] };
+  const all = validAnswers(p).length, need = Math.max(3, Math.min(Math.max(20, 4 * alive(r).length), Math.floor(all * 0.7)));
+  r.q = { n: r.asked.length + 1, id: p.id, prompt: p.prompt, category: p.category, hint: p.hint, need, all, got: 0, missed: [] };
   r.asked = [...r.asked, p.id];
   r.said = [];
 }
@@ -170,15 +171,28 @@ export function late(o: Outcome, last: Prompt | undefined, now: Prompt): Outcome
   return { ...o, message: `That was for the last question. Now it's: ${now.prompt}.` };
 }
 
+/** Enough of this prompt: a new one, with the fuse as it is. */
+function clear(r: Room, f: Fuse, id: string, now: number, message?: string) {
+  event(r, { kind: "cleared", who: id, message });
+  f.left = f.ends - now;
+  swap(r, f, SWAP, now);
+}
+/** A wrong or repeated answer. Past the limit it ends the streak, and whoever has it gets a new prompt. */
+function slip(r: Room, f: Fuse, id: string, now: number) {
+  const q = r.q!, streak = q.got >= q.need && !q.slip && !q.missed.length;
+  q.slip = true;
+  if (streak) r.turn++, clear(r, f, id, now, `🔥 ${q.got} in a row without one wrong guess!`);
+}
+
 /** One judged answer from `id`. Only the one holding the bomb is heard. A wrong or repeated answer costs nothing but time. */
 export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, now: number) {
   const s = seat(r, id);
   if (r.phase !== "round" || !r.q || !s || r.holder !== id || r.turn !== turn) return;
   const text = o.matched ?? o.input;
   if (o.retry) return event(r, { kind: "ask", who: id, text: o.input, message: o.message });
-  if (o.tier === "miss") return event(r, { kind: "miss", who: id, text: o.input, message: o.message });
+  if (o.tier === "miss") return event(r, { kind: "miss", who: id, text: o.input, message: o.message }), slip(r, f, id, now);
   const k = key(text);
-  if (r.said.some((x) => x.k === k)) return event(r, { kind: "repeat", who: id, text });
+  if (r.said.some((x) => x.k === k)) return event(r, { kind: "repeat", who: id, text }), slip(r, f, id, now);
   r.said = [...r.said, { who: id, text, tier: o.tier, k }];
   s.last = { text, tier: o.tier };
   s.score += o.points;
@@ -193,10 +207,9 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   r.turn++;
   r.since = now;
   f.ends = Math.max(f.ends, now + r.rules.minTurn * 1000);
-  if (++r.q.got < r.q.need) return fresh(r, f, now);
-  event(r, { kind: "cleared", who: id });
-  f.left = f.ends - now;
-  swap(r, f, SWAP, now);
+  const q = r.q, none = ++q.got >= (q.all ?? Infinity);
+  if (!none && (q.got < q.need || (!q.slip && !q.missed.length))) return fresh(r, f, now);
+  clear(r, f, id, now, none ? "🔥 You said every single answer!" : undefined);
 }
 
 /** The clock. True when something changed. */

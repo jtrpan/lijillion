@@ -29,7 +29,8 @@ export function lineFor(e: Ev, r: Room, me: string, luck = Math.random()): Say |
   if (e.kind === "pop") return { lines: ["nerfthis"], big: true };
   if (e.kind === "out") return { lines: ["gg"], big: true };
   if (e.kind === "win") return { lines: [own ? "imnumberone" : "lovedva"], big: true };
-  if (e.kind === "heart" && own) return { lines: ["levelup"] };
+  if (e.kind === "heart" && own) return { lines: ["levelup"], big: true };
+  if (r.events.some((x) => x.kind === "heart" && x.seq === e.seq + 1)) return; // "Level up!" is next: don't talk over it
   if (e.kind === "pass" && own && (e.points ?? 0) >= 60) return { lines: ["isthiseasymode", "nohacksrequired"] };
   if ((e.kind === "miss" || e.kind === "repeat") && !own) {
     const n = whiffs(e, r);

@@ -401,7 +401,7 @@ test("Nerf This!: Krillion's Puffer Party rules, a whole match", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver"), names = ["Lewis Hamilton", "Max Verstappen", "Fernando Alonso", "Charles Leclerc", "Lando Norris", "Carlos Sainz", "George Russell", "Oscar Piastri"];
   const say = (id: string, text: string, now: number) => answer(r, f, id, r.turn, judge(p, text), now);
   const hi = (now: number) => r.seats.forEach((s) => (s.seen = now));
-  const show = () => { f.deal = false; ask(r, p); r.q!.need = 8; f.ready = true; }; // what the host's browser does (8 answers: a short question)
+  const show = () => { f.deal = false; ask(r, p); Object.assign(r.q!, { need: 8, slip: true }); f.ready = true; }; // what the host's browser does (8 answers, and somebody has guessed wrong)
   start(r, f, 0);
   assert.equal(r.phase, "lobby", "nobody plays alone");
   for (const id of ["a", "b", "c"]) join(r, id, id.toUpperCase(), "x", 0);
@@ -493,6 +493,33 @@ test("Nerf This!: a question goes round and round, but never asks for more than 
   assert.deepEqual([need("f1-driver", 2), need("lol-champion", 8), need("f1-driver", 8), need("apex-recon", 8)], [20, 32, 29, 4]);
 });
 
+test("Nerf This!: with no wrong guess at all, a prompt goes on past its limit (Matt's idea)", () => {
+  const p = get("f1-driver"), names = p.answers.filter((a) => a.tier !== "miss").map((a) => a.text);
+  const play = () => {
+    const r = newRoom("KRLP", "a"), f = newFuse();
+    for (const id of ["a", "b"]) join(r, id, id, "x", 0);
+    start(r, f, 0, () => 0);
+    ask(r, p);
+    Object.assign(r, { phase: "round" });
+    Object.assign(r.q!, { need: 3 });
+    Object.assign(f, { ends: 20_000, deal: false });
+    return { r, f, say: (text: string) => answer(r, f, r.holder, r.turn, judge(p, text), 5000) };
+  };
+  const clean = play();
+  for (const n of names.slice(0, 5)) clean.say(n);
+  assert.deepEqual([clean.r.phase, clean.r.q!.got], ["round", 5], "3 was the limit");
+  const who = clean.r.holder;
+  clean.say("zzqx");
+  assert.deepEqual([clean.r.phase, clean.r.events.at(-1)!.kind, clean.r.holder, clean.f.deal], ["swap", "cleared", who, true], "the first wrong guess ends the streak: a new prompt for the same player");
+  const slip = play();
+  for (const n of ["zzqx", ...names.slice(0, 3)]) slip.say(n);
+  assert.deepEqual([slip.r.phase, slip.r.events.at(-1)!.kind], ["swap", "cleared"], "one wrong guess before that: the normal limit");
+  const all = play();
+  all.r.q!.all = 4;
+  for (const n of names.slice(0, 4)) all.say(n);
+  assert.deepEqual([all.r.phase, all.r.events.at(-1)!.kind], ["swap", "cleared"], "nothing left to say: a new prompt");
+});
+
 test("Nerf This!: someone who vanishes is out, and the newest host's room wins", () => {
   const r = newRoom("KRLP", "a"), f = newFuse();
   for (const id of ["a", "b", "c"]) join(r, id, id, "x", 0);
@@ -534,6 +561,8 @@ test("Nerf This!: one D.Va line at a time, with quiet in between, and the roasts
   assert.ok(lineFor(r.events[3], r, "a", 0)!.lines.includes("nicetry"));
   assert.ok(lineFor(r.events[4], r, "a", 0.9)!.lines.includes("theyrecooked"));
   assert.equal(lineFor(r.events[4], r, "b", 0), undefined, "she never roasts you for your own guess");
+  const up = { events: [{ ...ev(1, "pass"), points: 85 }, ev(2, "heart")] } as Room;
+  assert.deepEqual(up.events.map((e) => lineFor(e, up, "b", 0)), [undefined, { lines: ["levelup"], big: true }], "a life beats the line for the answer that earned it");
 });
 
 test("relay packets survive being cut up or glued together", () => {

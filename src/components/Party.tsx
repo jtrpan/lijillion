@@ -29,7 +29,7 @@ const setLink = (code?: string) => history.replaceState(null, "", code ? `?room=
 const INPUT = "min-w-0 rounded-2xl bg-white/10 px-4 py-3 text-lg font-bold ring-1 ring-white/20 placeholder:text-ink/60 focus:bg-white/15";
 
 /** Online multiplayer, the rules of Krillion's Puffer Party: name an answer to throw the bomb to the next player before it blows up. */
-export function Party({ invite, onExit, onLive }: { invite: string; onExit: () => void; onLive: (live: boolean) => void }) {
+export function Party({ invite, onExit, onLive, sound, onSound }: { invite: string; onExit: () => void; onLive: (live: boolean) => void; sound: boolean; onSound: () => void }) {
   const [, redraw] = useState(0);
   const [s, setS] = useState<Session>();
   const mine = useRef<Session>(undefined);
@@ -66,17 +66,23 @@ export function Party({ invite, onExit, onLive }: { invite: string; onExit: () =
       {s.lost && <p role="status" className="animate-pulse text-center font-bold text-yellow-200">Lost the host. Reconnecting…</p>}
       {live(s.room) ? <Match s={s} room={s.room} heard={heard} /> : <Lobby s={s} room={s.room} heard={heard} onExit={onExit} />}
       <Chat s={s} room={s.room} />
-      {hasVoice && <VoiceSwitch />}
+      {hasVoice && <VoiceSwitch sound={sound} onSound={onSound} />}
     </div>
   );
 }
 
 /** D.Va's voice on this device only: everybody picks for themselves. */
-function VoiceSwitch() {
-  const [on, setOn] = useState(voiceOn);
+function VoiceSwitch({ sound, onSound }: { sound: boolean; onSound: () => void }) {
+  const [voice, setOn] = useState(voiceOn), on = voice && sound;
+  const flip = () => {
+    if (!sound) onSound(); // the game's sound is off, so she is too: one tap turns on both
+    setVoice(!on);
+    setOn(!on);
+    warmVoice();
+  };
   return (
-    <button aria-pressed={on} onClick={() => (setVoice(!on), setOn(!on))} className="mx-auto flex min-h-11 items-center gap-2 rounded-full bg-black/50 px-4 text-sm font-bold ring-1 ring-white/20 hover:bg-black/70">
-      {on ? "🎙️ D.Va's voice is on. Tap to mute her" : "🤐 D.Va's voice is off. Tap to turn on"}
+    <button aria-pressed={on} onClick={flip} className="mx-auto flex min-h-11 items-center gap-2 rounded-full bg-black/50 px-4 text-sm font-bold ring-1 ring-white/20 hover:bg-black/70">
+      {on ? "🎙️ D.Va's voice is on. Tap to mute her" : sound ? "🤐 D.Va's voice is off. Tap to turn on" : "🔇 Your sound is off, so no D.Va. Tap to turn it on"}
     </button>
   );
 }
@@ -119,7 +125,7 @@ function Door({ invite, onEnter, onExit }: { invite: string; onEnter: (code: str
       <ul className="list-disc space-y-1 pl-5 text-ink/85">
         <li>Online, 2 to {MAX_SEATS} players. One of you hosts, the rest join with the code or the link.</li>
         <li>D.Va's mech is about to self-destruct. Name an answer to boost it over to the next player before it blows up on you. The countdown is a different length every time.</li>
-        <li>When the mech blows up, the next player gets the same prompt. A new one comes when it's back at someone who lost a life on it, when two of you have, or after about 20 right answers. Wrong guesses only cost time. You get a few seconds to read it before it starts.</li>
+        <li>When the mech blows up, the next player gets the same prompt. A new one comes when it's back at someone who lost a life on it, when two of you have, or after about 20 right answers (with no wrong guess at all it just keeps going). Wrong guesses only cost time. You get a few seconds to read it before it starts.</li>
         <li>Rarer answers fill your bar. A full bar is an extra life.</li>
         <li>No repeats on the same question. Last one alive wins.</li>
       </ul>
@@ -365,7 +371,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       ) : swap ? (
         <div key={room.turn} className="animate-pop rounded-3xl bg-black/70 px-5 py-6 text-center ring-2 ring-white/25" role="status">
           <p className="font-arena text-3xl">{end?.kind === "cleared" ? "✅ CLEARED! 통과!" : end?.kind === "fresh" ? "🔄 FRESH PROMPT" : end?.kind === "out" ? "💀 GG! 탈락!" : "💥 AIGO! 아이고!"}</p>
-          <p className="mt-2 text-xl font-bold">{end?.kind === "cleared" ? "Enough answers for that one." : end?.kind === "fresh" ? `${name(end.who)} already lost a life on that one.` : `${name(end?.who)} ${end?.kind === "out" ? (end.who === me.id ? "are out." : "is out.") : end?.who === me.id ? "lose a life." : "loses a life."}`}</p>
+          <p className="mt-2 text-xl font-bold">{end?.kind === "cleared" ? end.message ?? "Enough answers for that one." : end?.kind === "fresh" ? `${name(end.who)} already lost a life on that one.` : `${name(end?.who)} ${end?.kind === "out" ? (end.who === me.id ? "are out." : "is out.") : end?.who === me.id ? "lose a life." : "loses a life."}`}</p>
           {same ? <p className="mt-3 text-2xl leading-tight font-black">{room.q?.prompt}</p> : end && <p className="mt-3 text-sm text-ink/65"><s>{promptById(end.q)?.prompt}</s></p>}
           <p className="mt-1 animate-pulse font-black text-yellow-200">{same ? `Same prompt! ${mine ? "You're" : `${holder?.name ?? "Somebody"} is`} up next…` : "New prompt coming up…"}</p>
         </div>
@@ -373,7 +379,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
         <div key={room.q.n} className={`q-card rounded-3xl bg-black/65 ${reading ? "q-new" : ""}`}>
           <div className="q-bar rounded-t-[1.35rem] flex items-center justify-between gap-2 px-4 py-1.5 font-black text-black">
             <span>{reading ? `NEW PROMPT · #${room.q.n} · 새 문제` : `PROMPT #${room.q.n}`}</span>
-            {reading ? <span className="font-arena text-xl tabular-nums" role="timer" aria-label={`${secs} seconds to read`}>{secs}</span> : <span className="text-sm tabular-nums">{room.q.got}/{room.q.need} answers</span>}
+            {reading ? <span className="font-arena text-xl tabular-nums" role="timer" aria-label={`${secs} seconds to read`}>{secs}</span> : <span className="text-sm tabular-nums">{room.q.got >= room.q.need ? `🔥 ${room.q.got} answers and going` : `${room.q.got}/${room.q.need} answers`}</span>}
           </div>
           {reading && <div aria-hidden className="q-drain h-1.5" style={{ animationDuration: `${room.rules.read}s` }} />}
           <div className="jumbo rounded-b-[1.35rem] px-5 py-4 short:py-2">
