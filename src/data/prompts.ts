@@ -362,7 +362,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Up", tier: "rare", points: 60,
         note: "Up, Karina's solo. Of course you know it." },
       { text: "Spark", tier: "rare", points: 60, note: "Spark, Winter's solo. Headshot." },
-      { text: "Whole Different Animal", aliases: ["WDA"], tier: "rare", points: 60,
+      { text: "Whole Different Animal", aliases: ["WDA", "WDA (Whole Different Animal)"], tier: "rare", points: 60,
         note: "The one with G-Dragon on it. Out 18 days before the Lemonade album." },
       { text: "Forever", aliases: ["Yaksok"], tier: "rare", points: 60,
         note: "A remake: Yoo Young-jin sang it first, on SM's winter album back in 2000." },
