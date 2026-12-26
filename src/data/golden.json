@@ -31025,5 +31025,106 @@
       "killa",
       "customs"
     ]
+  },
+  "destiny-activity": {
+    "accept": [
+      "raid",
+      "crucible",
+      "gambit",
+      "nightfall",
+      "menagerie",
+      "onslaught",
+      "blind well",
+      "corridors of time"
+    ],
+    "reject": [
+      "last wish",
+      "gjallarhorn",
+      "tower"
+    ]
+  },
+  "fortnite-gun": {
+    "accept": [
+      "pump",
+      "scar",
+      "rpg",
+      "minigun",
+      "heavy sniper",
+      "drum gun",
+      "deagle",
+      "zapotron"
+    ],
+    "reject": [
+      "pickaxe",
+      "medkit",
+      "golden gun"
+    ]
+  },
+  "apex-close-gun": {
+    "accept": [
+      "r99",
+      "peacekeeper",
+      "mozambique",
+      "eva 8",
+      "car",
+      "mastiff",
+      "volt",
+      "prowler"
+    ],
+    "reject": [
+      "wingman",
+      "kraber",
+      "flatline"
+    ]
+  },
+  "apex-far-gun": {
+    "accept": [
+      "kraber",
+      "longbow",
+      "g7",
+      "charge rifle",
+      "triple take",
+      "sentinel",
+      "30 30",
+      "bocek"
+    ],
+    "reject": [
+      "wingman",
+      "r99",
+      "spitfire"
+    ]
+  },
+  "civ5-era": {
+    "accept": [
+      "ancient",
+      "classical",
+      "medieval",
+      "renaissance",
+      "industrial",
+      "modern",
+      "atomic",
+      "information",
+      "future"
+    ],
+    "reject": [
+      "stone age",
+      "victorian",
+      "dark ages"
+    ]
+  },
+  "csgo-grenade": {
+    "accept": [
+      "flash",
+      "smoke",
+      "he",
+      "molotov",
+      "incendiary",
+      "decoy"
+    ],
+    "reject": [
+      "semtex",
+      "frost mine",
+      "awp"
+    ]
   }
 }
