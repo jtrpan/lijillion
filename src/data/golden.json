@@ -14107,110 +14107,6 @@
       "zqxjv"
     ]
   },
-  "lol-tail": {
-    "accept": [
-      "Ahri",
-      "Renekton",
-      "Wukong",
-      "Skarner",
-      "Cassio",
-      "Khaz",
-      "K6",
-      "Nida",
-      "Rek",
-      "Seju",
-      "Monkey",
-      "Galio"
-    ],
-    "reject": [
-      "Garen",
-      "Jinx",
-      "Lux",
-      "Darius",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-horns": {
-    "accept": [
-      "Alistar",
-      "Ornn",
-      "Aatrox",
-      "Soraka",
-      "Evelynn",
-      "Ivern",
-      "Bard",
-      "Lissandra",
-      "Nunu",
-      "Willump",
-      "Karth",
-      "Seju",
-      "Tryn"
-    ],
-    "reject": [
-      "Garen",
-      "Jinx",
-      "Lux",
-      "Darius",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-hidden-face": {
-    "accept": [
-      "Jhin",
-      "Zed",
-      "Shen",
-      "Kennen",
-      "Rammus",
-      "Sejuani",
-      "Olaf",
-      "Morde",
-      "Trynd",
-      "J4",
-      "Ziggs",
-      "Fid",
-      "Jihn",
-      "Karth",
-      "Seju",
-      "Tryn",
-      "Vik"
-    ],
-    "reject": [
-      "Garen",
-      "Jinx",
-      "Lux",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-beard": {
-    "accept": [
-      "Braum",
-      "Gragas",
-      "Gangplank",
-      "Lucian",
-      "Akshan",
-      "Rengar",
-      "Tryn",
-      "Vik",
-      "Monkey",
-      "Yas"
-    ],
-    "reject": [
-      "Ahri",
-      "Jinx",
-      "Lux",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "lol-gun": {
     "accept": [
       "Jinx",
@@ -14250,48 +14146,6 @@
       "zqxjv"
     ]
   },
-  "lol-staff": {
-    "accept": [
-      "Nidalee",
-      "Pantheon",
-      "Lux",
-      "Karthus",
-      "Nasus",
-      "Fid",
-      "Karth",
-      "Nida",
-      "Vik",
-      "Monkey"
-    ],
-    "reject": [
-      "Garen",
-      "Yasuo",
-      "Jinx",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-axe": {
-    "accept": [
-      "Darius",
-      "Draven",
-      "Olaf",
-      "Sion",
-      "Hecarim",
-      "Seju"
-    ],
-    "reject": [
-      "Ahri",
-      "Yasuo",
-      "Jinx",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "lol-white-hair": {
     "accept": [
       "Ashe",
@@ -14307,48 +14161,6 @@
       "Garen",
       "Yasuo",
       "Jinx",
-      "Miss Fortune",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-red-hair": {
-    "accept": [
-      "Katarina",
-      "Miss Fortune",
-      "Vi",
-      "Zyra",
-      "Neeko",
-      "Lillia",
-      "Heimerdinger",
-      "Ornn"
-    ],
-    "reject": [
-      "Garen",
-      "Yasuo",
-      "Ashe",
-      "Jinx",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "lol-blue-hair": {
-    "accept": [
-      "Jinx",
-      "Sona",
-      "Gwen",
-      "Vex",
-      "Akali",
-      "Zoe",
-      "Evelynn",
-      "Jinks"
-    ],
-    "reject": [
-      "Garen",
-      "Yasuo",
-      "Katarina",
       "Miss Fortune",
       "James",
       "table",
@@ -34511,6 +34323,136 @@
       "mp5",
       "m870",
       "r4c"
+    ]
+  },
+  "destiny-raid-encounter": {
+    "accept": [
+      "atheon",
+      "templar",
+      "oracles",
+      "verity",
+      "riven",
+      "rhulk",
+      "totems",
+      "shuro chi",
+      "caretaker",
+      "gorgons",
+      "crypt security",
+      "aksis",
+      "iatros"
+    ],
+    "reject": [
+      "caiatl",
+      "dul incaru",
+      "sparrow",
+      "last wish"
+    ]
+  },
+  "destiny-endgame-exotic": {
+    "accept": [
+      "vex mythoclast",
+      "1k",
+      "divinity",
+      "touch of malice",
+      "anarchy",
+      "gjallarhorn",
+      "buried bloodline",
+      "euphony",
+      "whirling ovation"
+    ],
+    "reject": [
+      "thunderlord",
+      "sunshot",
+      "riskrunner",
+      "always on time"
+    ]
+  },
+  "destiny-dungeon-boss": {
+    "accept": [
+      "caiatl",
+      "dul incaru",
+      "kell echo",
+      "vorgeth",
+      "avarokk",
+      "persys",
+      "simmumah",
+      "kerrev",
+      "asterion"
+    ],
+    "reject": [
+      "atheon",
+      "oryx",
+      "riven",
+      "shaxx"
+    ]
+  },
+  "destiny-title": {
+    "accept": [
+      "rivensbane",
+      "conqueror",
+      "dredgen",
+      "unbroken",
+      "kingslayer",
+      "godslayer",
+      "star baker",
+      "iron lord",
+      "slayer baron"
+    ],
+    "reject": [
+      "guardian",
+      "hunter",
+      "titan main"
+    ]
+  },
+  "destiny-grenade": {
+    "accept": [
+      "vortex",
+      "fusion grenade",
+      "grapple",
+      "pulse grenade",
+      "skip",
+      "healing grenade",
+      "tripmine",
+      "hailfire spike"
+    ],
+    "reject": [
+      "nova bomb",
+      "golden gun",
+      "smoke bomb"
+    ]
+  },
+  "destiny-melee": {
+    "accept": [
+      "shoulder charge",
+      "throwing knife",
+      "throwing hammer",
+      "smoke bomb",
+      "incinerator snap",
+      "combination blow",
+      "phantom surge"
+    ],
+    "reject": [
+      "nova bomb",
+      "golden gun",
+      "vortex grenade"
+    ]
+  },
+  "destiny-keyword": {
+    "accept": [
+      "radiant",
+      "jolt",
+      "scorch",
+      "devour",
+      "weaken",
+      "freeze",
+      "suspend",
+      "volatile",
+      "bolt charge"
+    ],
+    "reject": [
+      "nova bomb",
+      "gjallarhorn",
+      "orb of power"
     ]
   }
 }
