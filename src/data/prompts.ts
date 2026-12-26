@@ -6111,7 +6111,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Shawarma Palace", aliases: ["Shawarma"], tier: "deep-cut", points: 85,
         note: "Paolo, 2026: \"SHAWARMA PALACE IS NOT THAT FAR\"" },
       { text: "Rideau Street McDonald's", aliases: ["McDonald's on Rideau", "Rideau McDonald's", "McDonald's"], tier: "deep-cut", points: 85,
-        note: "Closed in 2023. A guy once pulled a baby raccoon out of his coat here, mid-brawl." },
+        note: "A guy once pulled a baby raccoon out of his sweater here, mid-brawl. The new one from 2025 honours him." },
       { text: "Human Rights Monument", aliases: ["Canadian Tribute to Human Rights", "Tribute to Human Rights"], tier: "deep-cut", points: 85,
         note: "On Elgin, opened by the Dalai Lama in 1990. Where every protest starts." },
       { text: "Champlain statue", aliases: ["Samuel de Champlain statue", "Statue of Champlain"], tier: "deep-cut", points: 85,
