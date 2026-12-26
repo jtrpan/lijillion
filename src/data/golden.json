@@ -13107,117 +13107,6 @@
       "lucario"
     ]
   },
-  "pokemon-tusks": {
-    "accept": [
-      "Mamoswine",
-      "Donphan",
-      "Walrein",
-      "Sealeo",
-      "hippowdon",
-      "cufant",
-      "granbull",
-      "seviper",
-      "spheal",
-      "emboar",
-      "fraxure",
-      "copperajah",
-      "piloswine",
-      "greedent",
-      "axew",
-      "raikou"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Gengar",
-      "Eevee",
-      "James",
-      "table",
-      "zqxjv",
-      "ditto",
-      "mew",
-      "ponyta",
-      "abra",
-      "koffing"
-    ]
-  },
-  "pokemon-mustache": {
-    "accept": [
-      "Alakazam",
-      "Kadabra",
-      "Probopass",
-      "barboach",
-      "delibird",
-      "magikarp",
-      "shiftry",
-      "gogoat",
-      "garganacl",
-      "swalot",
-      "wo-chien",
-      "grimmsnarl",
-      "greavard",
-      "houndstone",
-      "walrein",
-      "drampa",
-      "landorus",
-      "wyrdeer",
-      "mr rime",
-      "whiscash",
-      "stoutland"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Gengar",
-      "Ditto",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "ekans",
-      "gastly"
-    ]
-  },
-  "pokemon-antennae": {
-    "accept": [
-      "Butterfree",
-      "Dragonite",
-      "Beedrill",
-      "Surskit",
-      "venomoth",
-      "vespiquen",
-      "volcarona",
-      "whirlipede",
-      "slither wing",
-      "iron moth",
-      "venipede",
-      "cutiefly",
-      "masquerain",
-      "ledian",
-      "kricketot",
-      "goodra",
-      "electivire",
-      "manaphy",
-      "mothim",
-      "magnezone",
-      "pheromosa",
-      "durant",
-      "mega heracross"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Gengar",
-      "Ditto",
-      "James",
-      "table",
-      "zqxjv",
-      "snorlax",
-      "ponyta",
-      "onix",
-      "Porygon"
-    ]
-  },
   "pokemon-on-fire": {
     "accept": [
       "Charmander",
@@ -13247,115 +13136,6 @@
       "onix",
       "wooper",
       "machop"
-    ]
-  },
-  "pokemon-holds": {
-    "accept": [
-      "Cubone",
-      "Farfetch’d",
-      "Farfetch'd",
-      "Alakazam",
-      "Gurdurr",
-      "falinks",
-      "escavalier",
-      "sableye",
-      "mega sableye",
-      "comfey",
-      "gimmighoul",
-      "zacian",
-      "zamazenta",
-      "okidogi",
-      "cramorant",
-      "bombirdier",
-      "greedent",
-      "skwovet",
-      "timburr",
-      "yamask",
-      "conkeldurr",
-      "delibird",
-      "rillaboom",
-      "klefki",
-      "farfetched",
-      "chansey",
-      "flabebe",
-      "roserade",
-      "tinkaton"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Gengar",
-      "Ditto",
-      "James",
-      "table",
-      "zqxjv",
-      "ekans",
-      "onix",
-      "magikarp",
-      "Polteageist"
-    ]
-  },
-  "pokemon-heads": {
-    "accept": [
-      "Dodrio",
-      "Doduo",
-      "Dugtrio",
-      "Girafarig",
-      "mega kangaskhan",
-      "wugtrio",
-      "exeggutor alola",
-      "klang",
-      "vanilluxe",
-      "falinks",
-      "zweilous",
-      "binacle",
-      "weezing galar",
-      "combee",
-      "farigiraf"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Charizard",
-      "Onix",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "ditto",
-      "snorlax",
-      "abra",
-      "Vanillite"
-    ]
-  },
-  "pokemon-one-eye": {
-    "accept": [
-      "Magnemite",
-      "Unown",
-      "Dusclops",
-      "Sigilyph",
-      "trevenant",
-      "sandy shocks",
-      "beldum",
-      "melmetal",
-      "runerigus",
-      "honedge",
-      "rolycoly",
-      "duskull",
-      "litwick"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Charizard",
-      "Gengar",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "ditto",
-      "abra",
-      "ponyta"
     ]
   },
   "pokemon-cat": {
@@ -14125,40 +13905,6 @@
       "Electrike"
     ]
   },
-  "pokemon-color-brown": {
-    "accept": [
-      "Eevee",
-      "Geodude",
-      "Diglett",
-      "Bibarel",
-      "linoone",
-      "evee",
-      "bidoof",
-      "ursaring",
-      "stantler",
-      "nuzleaf",
-      "kangaskhan",
-      "mamoswine",
-      "sandile",
-      "teddiursa",
-      "mudbray",
-      "pidgeot"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Jigglypuff",
-      "Gengar",
-      "James",
-      "table",
-      "zqxjv",
-      "blastoise",
-      "bulbasaur",
-      "lapras",
-      "Seaking",
-      "Electrike"
-    ]
-  },
   "pokemon-color-white": {
     "accept": [
       "Togepi",
@@ -14240,39 +13986,6 @@
       "squirtle",
       "chansey",
       "Gothita"
-    ]
-  },
-  "pokemon-color-gray": {
-    "accept": [
-      "Onix",
-      "Machamp",
-      "Geodude",
-      "Klinklang",
-      "giratina",
-      "honedge",
-      "lycanroc",
-      "donphan",
-      "aggron",
-      "graveler",
-      "magneton",
-      "mightyena",
-      "skarmory",
-      "aerodactyl",
-      "minccino",
-      "duraludon",
-      "steelix",
-      "pidove"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charmander",
-      "Bulbasaur",
-      "Jigglypuff",
-      "James",
-      "table",
-      "zqxjv",
-      "squirtle",
-      "Seaking"
     ]
   },
   "pokemon-tiny": {
@@ -34927,6 +34640,152 @@
       "Table",
       "James",
       "zqxjv"
+    ]
+  },
+  "marathon-runner": {
+    "accept": [
+      "assassin",
+      "destroyer",
+      "vandal",
+      "triage",
+      "recon",
+      "thief",
+      "rook",
+      "sentinel",
+      "bishop",
+      "glitch"
+    ],
+    "reject": [
+      "durandal",
+      "titan",
+      "warlock",
+      "hunter",
+      "oni"
+    ]
+  },
+  "marathon-gun": {
+    "accept": [
+      "m77",
+      "longshot",
+      "br33",
+      "magnum",
+      "flamethrower",
+      "copperhead",
+      "salt wages",
+      "zeus",
+      "biotoxic disinjector",
+      "wstr",
+      "drrvish"
+    ],
+    "reject": [
+      "gjallarhorn",
+      "ak47",
+      "needler",
+      "traxus"
+    ]
+  },
+  "marathon-ability": {
+    "accept": [
+      "active camo",
+      "med drone",
+      "grapple",
+      "riot barricade",
+      "echo pulse",
+      "shareware",
+      "power slide",
+      "zenith blade"
+    ],
+    "reject": [
+      "nano boost",
+      "golden gun",
+      "assassin",
+      "claymore"
+    ]
+  },
+  "marathon-enemy": {
+    "accept": [
+      "tick",
+      "ticks",
+      "ghost",
+      "compiler",
+      "tick queen",
+      "scorch warden",
+      "husk",
+      "ghost commander",
+      "rocket drone"
+    ],
+    "reject": [
+      "assassin",
+      "pfhor",
+      "taken",
+      "runner"
+    ]
+  },
+  "marathon-place": {
+    "accept": [
+      "perimeter",
+      "dire marsh",
+      "outpost",
+      "cryo archive",
+      "hauler",
+      "pinwheel",
+      "algae ponds",
+      "steerage",
+      "dorms"
+    ],
+    "reject": [
+      "kings canyon",
+      "traxus",
+      "moon",
+      "durandal"
+    ]
+  },
+  "marathon-faction": {
+    "accept": [
+      "cyberacme",
+      "traxus",
+      "nucaloric",
+      "mida",
+      "arachne",
+      "sekiguchi",
+      "oni"
+    ],
+    "reject": [
+      "uesc",
+      "vanguard",
+      "bungie"
+    ]
+  },
+  "marathon-consumable": {
+    "accept": [
+      "patch kit",
+      "shield charge",
+      "self revive",
+      "cardio kick",
+      "panacea",
+      "mercy kit",
+      "debug"
+    ],
+    "reject": [
+      "claymore",
+      "longshot",
+      "rook"
+    ]
+  },
+  "marathon-equipment": {
+    "accept": [
+      "frag",
+      "claymore",
+      "emp grenade",
+      "bubble shield",
+      "trap pack",
+      "flechette",
+      "ammo crate"
+    ],
+    "reject": [
+      "patch kit",
+      "molotov",
+      "longshot"
     ]
   }
 }
