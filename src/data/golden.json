@@ -13765,24 +13765,6 @@
       "zqxjv"
     ]
   },
-  "pokemon-bug-move": {
-    "accept": [
-      "String Shot",
-      "X-Scissor",
-      "Bug Bite",
-      "Fell Stinger"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv",
-      "Spin Out"
-    ]
-  },
   "pokemon-ghost-move": {
     "accept": [
       "Shadow Ball",
@@ -13887,74 +13869,6 @@
       "table",
       "zqxjv",
       "Headbutt"
-    ]
-  },
-  "pokemon-ice-move": {
-    "accept": [
-      "Ice Beam",
-      "Blizzard",
-      "Ice Punch",
-      "Chilly Reception"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-dragon-move": {
-    "accept": [
-      "Dragon Claw",
-      "Dragon Breath",
-      "Dragon Rage",
-      "Order Up"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-dark-move": {
-    "accept": [
-      "Bite",
-      "Crunch",
-      "Dark Pulse",
-      "Topsy-Turvy"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-fairy-move": {
-    "accept": [
-      "Moonblast",
-      "Dazzling Gleam",
-      "Play Rough",
-      "Decorate"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
     ]
   },
   "lol-shurima": {
@@ -14782,79 +14696,6 @@
       "Sinrunner Blanchy",
       "Mummy",
       "Rider"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-windfury": {
-    "accept": [
-      "Zapp Slywick",
-      "Zapp",
-      "Crackling Cyclone",
-      "Cyclone",
-      "Bonker",
-      "Sin'dorei Straight Shot"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-venomous": {
-    "accept": [
-      "Maexxna",
-      "Deadly Spore",
-      "Mannoroth",
-      "Tide Oracle Morgl",
-      "Morgl",
-      "Belcher",
-      "Spore"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-avenge": {
-    "accept": [
-      "Bird Buddy",
-      "Mechano-Tank",
-      "Palescale Crocolisk",
-      "Impatient Doomsayer",
-      "Tony"
-    ],
-    "reject": [
-      "Alleycat",
-      "Murozond",
-      "Teemo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "hsbg-blood-gem": {
-    "accept": [
-      "Razorfen Geomancer",
-      "Geomancer",
-      "Roadboar",
-      "Bristleback Brute",
-      "Bongo Bopper",
-      "Piper",
-      "Prophet"
     ],
     "reject": [
       "Alleycat",
@@ -34396,6 +34237,160 @@
       "infinity edge",
       "warmogs",
       "tear"
+    ]
+  },
+  "valorant-real-name": {
+    "accept": [
+      "sunwoo han",
+      "sabine",
+      "klara",
+      "jamie",
+      "amir",
+      "vincent fabron",
+      "sasha",
+      "hazal",
+      "adrijan"
+    ],
+    "reject": [
+      "jett",
+      "viper",
+      "paolo"
+    ]
+  },
+  "valorant-radiant": {
+    "accept": [
+      "jett",
+      "reyna",
+      "sage",
+      "phoenix",
+      "neon",
+      "yoru",
+      "clove",
+      "hush"
+    ],
+    "reject": [
+      "killjoy",
+      "kayo",
+      "cypher",
+      "brimstone"
+    ]
+  },
+  "valorant-woman": {
+    "accept": [
+      "jett",
+      "sage",
+      "viper",
+      "killjoy",
+      "raze",
+      "skye",
+      "deadlock",
+      "hush"
+    ],
+    "reject": [
+      "clove",
+      "omen",
+      "phoenix"
+    ]
+  },
+  "valorant-map-country": {
+    "accept": [
+      "italy",
+      "japan",
+      "usa",
+      "morocco",
+      "india",
+      "portugal",
+      "russia",
+      "france",
+      "norway",
+      "bhutan"
+    ],
+    "reject": [
+      "brazil",
+      "canada",
+      "germany"
+    ]
+  },
+  "valorant-rank": {
+    "accept": [
+      "iron",
+      "bronze",
+      "plat",
+      "diamond",
+      "ascendant",
+      "immortal",
+      "radiant"
+    ],
+    "reject": [
+      "challenger",
+      "master",
+      "champion"
+    ]
+  },
+  "civ5-luxury": {
+    "accept": [
+      "gold",
+      "silk",
+      "ivory",
+      "salt",
+      "whales",
+      "truffles",
+      "nutmeg",
+      "cocoa"
+    ],
+    "reject": [
+      "oil",
+      "horses",
+      "coffee",
+      "tea"
+    ]
+  },
+  "civ5-resource": {
+    "accept": [
+      "iron",
+      "horses",
+      "oil",
+      "coal",
+      "uranium",
+      "wheat",
+      "aluminium",
+      "bison"
+    ],
+    "reject": [
+      "silk",
+      "wine",
+      "wood"
+    ]
+  },
+  "civ5-religion": {
+    "accept": [
+      "christianity",
+      "islam",
+      "buddhism",
+      "hinduism",
+      "shinto",
+      "tengriism"
+    ],
+    "reject": [
+      "pagan",
+      "scientology",
+      "atheism"
+    ]
+  },
+  "civ5-policy": {
+    "accept": [
+      "tradition",
+      "liberty",
+      "honor",
+      "freedom",
+      "order",
+      "rationalism",
+      "aesthetics"
+    ],
+    "reject": [
+      "oligarchy",
+      "science",
+      "tourism"
     ]
   }
 }
