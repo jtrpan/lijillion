@@ -16488,86 +16488,6 @@
       "Kukui"
     ]
   },
-  "smash-mario-fighter": {
-    "accept": [
-      "Mario",
-      "Luigi",
-      "Bowser",
-      "Peach",
-      "Yoshi",
-      "Donkey Kong",
-      "DK",
-      "Wario",
-      "Diddy Kong",
-      "Diddy",
-      "Rosalina & Luma",
-      "Rosalina",
-      "Bowser Jr.",
-      "Bowser Junior",
-      "Daisy",
-      "Dr. Mario",
-      "Doc",
-      "King K. Rool",
-      "K Rool",
-      "Piranha Plant",
-      "koopalings",
-      "larry",
-      "ludwig",
-      "iggy",
-      "lemmy",
-      "wendy",
-      "roy",
-      "morton",
-      "luma",
-      "plant"
-    ],
-    "reject": [
-      "Link",
-      "Pikachu",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "smash-pokemon-fighter": {
-    "accept": [
-      "Pikachu",
-      "Jigglypuff",
-      "Puff",
-      "Charizard",
-      "Mewtwo",
-      "Lucario",
-      "Greninja",
-      "Pichu",
-      "Squirtle",
-      "Incineroar",
-      "Pokémon Trainer",
-      "Pokemon Trainer",
-      "PT",
-      "Ivysaur",
-      "trainer",
-      "zard",
-      "Gren",
-      "Incin",
-      "Ivy",
-      "Jiggly",
-      "Mew two",
-      "Mew2",
-      "Pika",
-      "Jiggs",
-      "M2",
-      "Mew 2"
-    ],
-    "reject": [
-      "Mario",
-      "Link",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "smash-zelda-fighter": {
     "accept": [
       "Link",
@@ -16606,167 +16526,6 @@
       "tingle",
       "midna",
       "Impa"
-    ]
-  },
-  "smash-fire-emblem-fighter": {
-    "accept": [
-      "Marth",
-      "Ike",
-      "Roy",
-      "Lucina",
-      "Robin",
-      "Byleth",
-      "Chrom",
-      "Corrin"
-    ],
-    "reject": [
-      "Mario",
-      "Pikachu",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "smash-third-party-fighter": {
-    "accept": [
-      "Sonic",
-      "Snake",
-      "Pac-Man",
-      "Pacman",
-      "Cloud",
-      "Mega Man",
-      "Megaman",
-      "Ryu",
-      "Steve",
-      "Minecraft Steve",
-      "Sephiroth",
-      "Joker",
-      "Sora",
-      "Bayonetta",
-      "Bayo",
-      "Ken",
-      "Banjo & Kazooie",
-      "Banjo",
-      "Kazuya",
-      "Simon",
-      "Richter",
-      "Hero",
-      "Terry",
-      "solid snake",
-      "simon belmont",
-      "banjo kazooie",
-      "alex",
-      "erdrick",
-      "cloud strife",
-      "eight",
-      "enderman",
-      "ken masters"
-    ],
-    "reject": [
-      "Mario",
-      "Pikachu",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "smash-64-fighter": {
-    "accept": [
-      "Mario",
-      "Pikachu",
-      "Link",
-      "Kirby",
-      "Donkey Kong",
-      "DK",
-      "Samus",
-      "Fox",
-      "Yoshi",
-      "Luigi",
-      "Captain Falcon",
-      "Falcon",
-      "Jigglypuff",
-      "Puff",
-      "Ness",
-      "fox mccloud",
-      "C Falcon",
-      "Douglas Jay Falcon",
-      "Jiggs",
-      "Pika",
-      "Purin",
-      "Samus Aran",
-      "C. Falcon",
-      "Cpt Falcon",
-      "Jiggly"
-    ],
-    "reject": [
-      "Bowser",
-      "Marth",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv",
-      "falco"
-    ]
-  },
-  "smash-melee-fighter": {
-    "accept": [
-      "Fox",
-      "Marth",
-      "Falco",
-      "Captain Falcon",
-      "Falcon",
-      "Sheik",
-      "Peach",
-      "Jigglypuff",
-      "Puff",
-      "Samus",
-      "Pikachu",
-      "Mario",
-      "Link",
-      "Ice Climbers",
-      "ICs",
-      "Ganondorf",
-      "Ganon",
-      "Luigi",
-      "Yoshi",
-      "Donkey Kong",
-      "DK",
-      "Roy",
-      "Bowser",
-      "Zelda",
-      "Dr. Mario",
-      "Doc",
-      "Mewtwo",
-      "Kirby",
-      "Ness",
-      "Young Link",
-      "Pichu",
-      "Mr. Game & Watch",
-      "Game & Watch",
-      "Game and Watch",
-      "GnW",
-      "G&W",
-      "C Falcon",
-      "Jiggs",
-      "Jiggly",
-      "Icies",
-      "Popo",
-      "Nana",
-      "YL",
-      "Y Link",
-      "M2",
-      "Pika",
-      "Mew2"
-    ],
-    "reject": [
-      "Sonic",
-      "Snake",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
     ]
   },
   "dnd-abjuration-spell": {
@@ -29255,13 +29014,6 @@
     ],
     "reject": []
   },
-  "smash-assist-trophy": {
-    "accept": [
-      "ghost",
-      "wright"
-    ],
-    "reject": []
-  },
   "mk8-driver": {
     "accept": [
       "koopalings",
@@ -30886,20 +30638,6 @@
       "Nightmare Amalgam"
     ],
     "reject": []
-  },
-  "smash-pokeball": {
-    "accept": [
-      "Snorlax",
-      "Latias",
-      "Pyukumuku",
-      "Alolan Vulpix"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charizard",
-      "Celebi",
-      "Jirachi"
-    ]
   },
   "hsbg-murloc": {
     "accept": [
@@ -34231,6 +33969,133 @@
       "loki",
       "ymir",
       "zeus"
+    ]
+  },
+  "ow-hitscan": {
+    "accept": [
+      "widow",
+      "cassidy",
+      "soldier 76",
+      "tracer",
+      "ashe",
+      "reaper",
+      "dva",
+      "juno"
+    ],
+    "reject": [
+      "hanzo",
+      "pharah",
+      "genji",
+      "zarya"
+    ]
+  },
+  "ow-young-hero": {
+    "accept": [
+      "dva",
+      "kiriko",
+      "brig",
+      "juno",
+      "orisa",
+      "illari",
+      "hammond",
+      "echo"
+    ],
+    "reject": [
+      "tracer",
+      "ana",
+      "reinhardt",
+      "mercy"
+    ]
+  },
+  "ow-invincible": {
+    "accept": [
+      "ice block",
+      "wraith form",
+      "fade",
+      "suzu",
+      "recall",
+      "transcendence",
+      "rez",
+      "duplicate"
+    ],
+    "reject": [
+      "fortify",
+      "nano boost",
+      "lamp"
+    ]
+  },
+  "ow-rank": {
+    "accept": [
+      "bronze",
+      "silver",
+      "gold",
+      "plat",
+      "emerald",
+      "diamond",
+      "masters",
+      "gm",
+      "champion",
+      "top 500"
+    ],
+    "reject": [
+      "iron",
+      "challenger",
+      "radiant"
+    ]
+  },
+  "marathon-boss": {
+    "accept": [
+      "tick queen",
+      "compiler",
+      "scorch warden",
+      "rocket drone",
+      "tranquility"
+    ],
+    "reject": [
+      "recruit",
+      "atheon"
+    ]
+  },
+  "marathon-status": {
+    "accept": [
+      "emp",
+      "toxin",
+      "overheat",
+      "frost",
+      "hack",
+      "immobilize"
+    ],
+    "reject": [
+      "jolt",
+      "ignite"
+    ]
+  },
+  "marathon-light-gun": {
+    "accept": [
+      "m77",
+      "overrun",
+      "br33",
+      "copperhead",
+      "kkv"
+    ],
+    "reject": [
+      "longshot",
+      "bully",
+      "v75"
+    ]
+  },
+  "marathon-volt-gun": {
+    "accept": [
+      "volt thrower",
+      "v75",
+      "flamethrower",
+      "zeus",
+      "v11 punch"
+    ],
+    "reject": [
+      "m77",
+      "ares",
+      "longshot"
     ]
   }
 }
