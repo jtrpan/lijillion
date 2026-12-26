@@ -13748,59 +13748,6 @@
       "zqxjv"
     ]
   },
-  "pokemon-rock-move": {
-    "accept": [
-      "Rock Throw",
-      "Rock Slide",
-      "Stone Edge",
-      "Salt Cure"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-ghost-move": {
-    "accept": [
-      "Shadow Ball",
-      "Lick",
-      "Night Shade",
-      "Trick-or-Treat",
-      "Trick or Treat"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv",
-      "Barrage"
-    ]
-  },
-  "pokemon-steel-move": {
-    "accept": [
-      "Iron Tail",
-      "Metal Claw",
-      "Flash Cannon",
-      "Gigaton Hammer"
-    ],
-    "reject": [
-      "Ember",
-      "Surf",
-      "Tackle",
-      "Pikachu",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "pokemon-water-move": {
     "accept": [
       "Water Gun",
@@ -16275,83 +16222,6 @@
       "ghast"
     ]
   },
-  "minecraft-undead-mob": {
-    "accept": [
-      "Zombie",
-      "Skeleton",
-      "Drowned",
-      "Husk",
-      "Wither",
-      "Phantom",
-      "Stray",
-      "Wither Skeleton",
-      "Zombie Villager",
-      "Zombified Piglin",
-      "Zombie Pigman",
-      "Skeleton Horse",
-      "Zombie Horse",
-      "Bogged",
-      "Zombie Nautilus",
-      "Parched",
-      "Zoglin",
-      "baby zombie"
-    ],
-    "reject": [
-      "Creeper",
-      "Cow",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "minecraft-water-mob": {
-    "accept": [
-      "Squid",
-      "Dolphin",
-      "Salmon",
-      "Cod",
-      "Fish",
-      "Pufferfish",
-      "Axolotl",
-      "Turtle",
-      "Guardian",
-      "Drowned",
-      "Tropical Fish",
-      "Glow Squid",
-      "Frog",
-      "Elder Guardian",
-      "Nautilus",
-      "Zombie Nautilus",
-      "Tadpole",
-      "sea turtle",
-      "clownfish",
-      "dolfin",
-      "squids",
-      "elder guardians",
-      "axolotol",
-      "puffer",
-      "tadpoles",
-      "frogs",
-      "fishes",
-      "dolphins",
-      "glow squids",
-      "guardians"
-    ],
-    "reject": [
-      "Creeper",
-      "Cow",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv",
-      "pig",
-      "villager",
-      "spider",
-      "ghast",
-      "bat"
-    ]
-  },
   "minecraft-structure": {
     "accept": [
       "Village",
@@ -16443,155 +16313,6 @@
     "reject": [
       "Creeper",
       "Cobblestone",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "minecraft-effect": {
-    "accept": [
-      "Poison",
-      "Speed",
-      "Swiftness",
-      "Invisibility",
-      "Regeneration",
-      "Regen",
-      "Strength",
-      "Night Vision",
-      "Fire Resistance",
-      "Fire Res",
-      "Slowness",
-      "Jump Boost",
-      "Haste",
-      "Water Breathing",
-      "Wither",
-      "Nausea",
-      "Blindness",
-      "Hunger",
-      "Weakness",
-      "Resistance",
-      "Absorption",
-      "Mining Fatigue",
-      "Levitation",
-      "Slow Falling",
-      "Instant Health",
-      "Healing",
-      "Instant Damage",
-      "Harming",
-      "Bad Omen",
-      "Hero of the Village",
-      "Darkness",
-      "Saturation",
-      "Glowing",
-      "Conduit Power",
-      "Health Boost",
-      "Infested",
-      "Oozing",
-      "Weaving",
-      "Wind Charged",
-      "Raid Omen",
-      "Dolphin's Grace",
-      "unluck",
-      "invis",
-      "leaping"
-    ],
-    "reject": [
-      "Creeper",
-      "Diamond",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "minecraft-potion": {
-    "accept": [
-      "Potion of Healing",
-      "Health Potion",
-      "Health",
-      "Splash Potion of Healing",
-      "Instant Health",
-      "Potion of Invisibility",
-      "Potion of Strength",
-      "Potion of Swiftness",
-      "Speed Potion",
-      "Speed",
-      "Potion of Fire Resistance",
-      "Fire Res",
-      "Potion of Night Vision",
-      "Potion of Poison",
-      "Potion of Regeneration",
-      "Regen Potion",
-      "Regen",
-      "Potion of Water Breathing",
-      "Potion of Leaping",
-      "Jump Boost",
-      "Jump Potion",
-      "Potion of Harming",
-      "Instant Damage",
-      "Potion of Slowness",
-      "Potion of Weakness",
-      "Weakness",
-      "Potion of Slow Falling",
-      "Splash Potion",
-      "Lingering Potion",
-      "Awkward Potion",
-      "Awkward",
-      "Mundane Potion",
-      "Mundane",
-      "Thick Potion",
-      "Thick",
-      "Potion of Luck",
-      "Luck",
-      "Potion of Decay",
-      "Potion of Infestation",
-      "Potion of Oozing",
-      "Potion of Weaving",
-      "Potion of Wind Charging",
-      "Potion of the Turtle Master",
-      "Turtle Master",
-      "water bottle",
-      "decay",
-      "weaving",
-      "infested",
-      "invis"
-    ],
-    "reject": [
-      "Creeper",
-      "Diamond",
-      "Garen",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "minecraft-villager-job": {
-    "accept": [
-      "Farmer",
-      "Librarian",
-      "Butcher",
-      "Fisherman",
-      "Fisher",
-      "Cleric",
-      "Priest",
-      "Armorer",
-      "Armourer",
-      "Weaponsmith",
-      "Blacksmith",
-      "Toolsmith",
-      "Cartographer",
-      "Shepherd",
-      "Fletcher",
-      "Leatherworker",
-      "Mason",
-      "Stone Mason",
-      "Nitwit",
-      "unemployed"
-    ],
-    "reject": [
-      "Creeper",
-      "Diamond",
       "Garen",
       "James",
       "table",
@@ -34391,6 +34112,138 @@
       "oligarchy",
       "science",
       "tourism"
+    ]
+  },
+  "fortnite-place": {
+    "accept": [
+      "tilted",
+      "pleasant park",
+      "retail",
+      "salty springs",
+      "moisty mire",
+      "dusty depot",
+      "neo tilted",
+      "starry suburbs"
+    ],
+    "reject": [
+      "skull town",
+      "erangel",
+      "durr burger"
+    ]
+  },
+  "fortnite-heal": {
+    "accept": [
+      "medkit",
+      "minis",
+      "chug jug",
+      "slurp",
+      "campfire",
+      "mushroom",
+      "bandage bazooka",
+      "klomberry"
+    ],
+    "reject": [
+      "pistol",
+      "launch pad",
+      "patch kit"
+    ]
+  },
+  "tarkov-boss": {
+    "accept": [
+      "killa",
+      "tagilla",
+      "reshala",
+      "glukhar",
+      "the goons",
+      "sanitar",
+      "santa",
+      "povodyr"
+    ],
+    "reject": [
+      "prapor",
+      "fence",
+      "tarkov"
+    ]
+  },
+  "tarkov-map": {
+    "accept": [
+      "customs",
+      "factory",
+      "woods",
+      "labs",
+      "streets",
+      "interchange",
+      "icebreaker",
+      "end of the line"
+    ],
+    "reject": [
+      "suburbs",
+      "erangel",
+      "dust 2"
+    ]
+  },
+  "tarkov-trader": {
+    "accept": [
+      "prapor",
+      "therapist",
+      "fence",
+      "mechanic",
+      "jaeger",
+      "btr driver"
+    ],
+    "reject": [
+      "killa",
+      "customs"
+    ]
+  },
+  "for-honor-hero": {
+    "accept": [
+      "warden",
+      "orochi",
+      "raider",
+      "lawbringer",
+      "shugoki",
+      "jiang jun",
+      "pirate",
+      "arakure"
+    ],
+    "reject": [
+      "knight",
+      "samurai",
+      "genji"
+    ]
+  },
+  "battlefield-game": {
+    "accept": [
+      "bf1",
+      "battlefield 4",
+      "2042",
+      "bf5",
+      "bad company 2",
+      "hardline",
+      "1942",
+      "battlefield online"
+    ],
+    "reject": [
+      "call of duty",
+      "halo",
+      "battlefield 7"
+    ]
+  },
+  "pubg-map": {
+    "accept": [
+      "erangel",
+      "miramar",
+      "sanhok",
+      "vikendi",
+      "taego",
+      "rondo",
+      "camp jackal"
+    ],
+    "reject": [
+      "tilted towers",
+      "dust 2",
+      "verdansk"
     ]
   }
 }
