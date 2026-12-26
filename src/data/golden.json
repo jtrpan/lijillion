@@ -3239,50 +3239,6 @@
       "Ivory Tower"
     ]
   },
-  "reach-vehicle": {
-    "accept": [
-      "Warthog",
-      "Hog",
-      "Banshee",
-      "Ghost",
-      "Scorpion",
-      "Mongoose",
-      "Falcon",
-      "Wraith",
-      "Revenant",
-      "Sabre",
-      "Saber",
-      "Rocket Warthog",
-      "Gauss Warthog",
-      "Gauss Hog",
-      "Troop Transport Warthog",
-      "Forklift",
-      "Cart",
-      "Tractor",
-      "Spade",
-      "Mongose",
-      "Revenent",
-      "Truck",
-      "Civilian truck",
-      "Civilian Truck"
-    ],
-    "reject": [
-      "Hornet",
-      "Mantis",
-      "Mammoth",
-      "Elephant",
-      "Chopper",
-      "Prowler",
-      "Spectre",
-      "Scarab",
-      "Gungoose",
-      "Razorback",
-      "Shade",
-      "James",
-      "table",
-      "zxkqv"
-    ]
-  },
   "reach-weapon": {
     "accept": [
       "Assault Rifle",
@@ -8181,7 +8137,9 @@
       "rust monster",
       "wolves",
       "ghosts",
-      "cube"
+      "cube",
+      "time warden",
+      "timelost"
     ],
     "reject": [
       "Beholder",
@@ -20586,97 +20544,6 @@
       "Gore Magala"
     ]
   },
-  "mhw-endemic-life": {
-    "accept": [
-      "Paratoad",
-      "vigorwasp",
-      "Wiggler",
-      "Tsuchinoko",
-      "Cactuar",
-      "Moly",
-      "Goldspring Macaque",
-      "penguin",
-      "Bristly Crake",
-      "King Marlin",
-      "Gunpowderfish",
-      "Great Goldenfish",
-      "Scavantula",
-      "dung beetle",
-      "Emperor Hopper",
-      "flash fly",
-      "butterfly",
-      "parexus",
-      "bunny",
-      "gecko"
-    ],
-    "reject": [
-      "Aptonoth",
-      "Jagras",
-      "Palico",
-      "Antidobra",
-      "Wirebug",
-      "Spiribird"
-    ]
-  },
-  "mhw-tool": {
-    "accept": [
-      "Ghillie",
-      "temporal",
-      "Rocksteady",
-      "Health Booster",
-      "glider mantle",
-      "Affinity Booster",
-      "Assassins Hood",
-      "Bandit Mantle",
-      "Apothecary",
-      "Waterproof Mantle",
-      "immunity mantle",
-      "Cleanser"
-    ],
-    "reject": [
-      "Flash Pod",
-      "Vigorwasp Spray",
-      "Powercharm",
-      "Barrel Bomb",
-      "Petalace"
-    ]
-  },
-  "mhw-locale": {
-    "accept": [
-      "Ancient Forest",
-      "rotten vale",
-      "Astera",
-      "Seliana",
-      "Guiding Lands",
-      "hoarfrost",
-      "El Dorado",
-      "Castle Schrade",
-      "Wildspire",
-      "Everstream",
-      "Secluded Valley",
-      "Confluence of Fates",
-      "coral highlands",
-      "Origin Isle",
-      "Coral",
-      "Elders",
-      "Guiding",
-      "rotten veil",
-      "caverns",
-      "gathering hub",
-      "celestial pursuit",
-      "canteen",
-      "smithy",
-      "training area",
-      "tradeyard"
-    ],
-    "reject": [
-      "Shrine Ruins",
-      "Kamura Village",
-      "Windward Plains",
-      "Rathalos",
-      "Val Habar"
-    ]
-  },
   "mhr-monster": {
     "accept": [
       "Magnamalo",
@@ -20729,96 +20596,6 @@
       "Kelbi",
       "Brachydios",
       "Palamute"
-    ]
-  },
-  "mhr-new-monster": {
-    "accept": [
-      "Magnamalo",
-      "Malzeno",
-      "Primordial Malzeno",
-      "Bishaten",
-      "Aknosom",
-      "Bombadgy",
-      "Tetranadon",
-      "goss",
-      "Izuchi",
-      "Rachnoid",
-      "Pyrantula",
-      "Risen Chameleos",
-      "Apex Diablos",
-      "Aurora Somnacanth",
-      "palamute",
-      "Lunagaron",
-      "Risen Valstrax",
-      "Scorned Mag",
-      "Violet Mizu"
-    ],
-    "reject": [
-      "Espinas",
-      "Rathalos",
-      "Khezu",
-      "Mizutsune",
-      "Shagaru Magala",
-      "Nergigante",
-      "Flaming Espinas"
-    ]
-  },
-  "mhr-endemic-life": {
-    "accept": [
-      "Wirebug",
-      "great wirebug",
-      "Spiribird",
-      "Prism Spiribird",
-      "Escuregot",
-      "Stinkmink",
-      "Fortune Owl",
-      "Snow-Faced Fox",
-      "Monksnail",
-      "Quetzalcobra",
-      "blast toad",
-      "Antidobra",
-      "Cutterfly",
-      "Gustcrab",
-      "puppet spider",
-      "Clothfly"
-    ],
-    "reject": [
-      "Palamute",
-      "Palico",
-      "Izuchi",
-      "Nitrotoad",
-      "Cactuar",
-      "Tsuchinoko"
-    ]
-  },
-  "mhr-locale": {
-    "accept": [
-      "Kamura",
-      "Shrine Ruins",
-      "Elgado",
-      "Citadel",
-      "Frost Islands",
-      "sandy plains",
-      "Red Stronghold",
-      "Yawning Abyss",
-      "Lava Caverns",
-      "Infernal Springs",
-      "Forlorn Arena",
-      "jungle",
-      "Flooded Forest",
-      "Shrine",
-      "Frost",
-      "Lava",
-      "Flooded",
-      "Sandy",
-      "Coral"
-    ],
-    "reject": [
-      "Ancient Forest",
-      "Astera",
-      "Hoarfrost Reach",
-      "Magnamalo",
-      "Scarlet Forest"
     ]
   },
   "bg3-location": {
@@ -22761,153 +22538,6 @@
       "CN Tower",
       "Niagara Falls",
       "Leaning Tower of Pisa"
-    ]
-  },
-  "reach-medal": {
-    "accept": [
-      "double kill",
-      "tripple kill",
-      "killtacular",
-      "bulltrue",
-      "broseidon",
-      "mmmm brains",
-      "steaktacular",
-      "hells jerome",
-      "pull",
-      "second gunman",
-      "splatter spree",
-      "killionaire",
-      "Killtac",
-      "Sticky",
-      "Melee"
-    ],
-    "reject": [
-      "quadra kill",
-      "penta kill",
-      "no scope",
-      "recon",
-      "collateral",
-      "ace",
-      "victory"
-    ]
-  },
-  "reach-rank": {
-    "accept": [
-      "captain",
-      "sargeant",
-      "general grade 4",
-      "nova",
-      "Lieutenant Colonel",
-      "warrant officer 3",
-      "mythic",
-      "recruit",
-      "field marshal",
-      "inheritor",
-      "forerunner",
-      "lt colonel grade 2",
-      "Sarge",
-      "Capt",
-      "Col",
-      "Maj",
-      "Gen",
-      "WO",
-      "Ltc",
-      "Lt Col Grade 1"
-    ],
-    "reject": [
-      "lieutenant",
-      "gold",
-      "onyx",
-      "admiral",
-      "spartan",
-      "major grade 7",
-      "diamond"
-    ]
-  },
-  "reach-enemy": {
-    "accept": [
-      "grunt",
-      "elites",
-      "guta",
-      "skirmisher",
-      "elite zealot",
-      "unggoy",
-      "hunters",
-      "drone",
-      "grunt ultra",
-      "ultra elite",
-      "jackal sniper",
-      "brute chieftan",
-      "Lekgolo",
-      "Murmillo",
-      "Brute Chief",
-      "Skirms"
-    ],
-    "reject": [
-      "flood",
-      "moa",
-      "prometheans",
-      "spartan",
-      "banshee",
-      "marine",
-      "scarab"
-    ]
-  },
-  "reach-skull": {
-    "accept": [
-      "grunt birthday party",
-      "birthday party",
-      "iron",
-      "iron skull",
-      "black eye",
-      "famine",
-      "mythic",
-      "tilt",
-      "cowbell",
-      "catch",
-      "thunderstorm",
-      "tough luck",
-      "i would have been your daddy",
-      "fog"
-    ],
-    "reject": [
-      "envy",
-      "sputnik",
-      "bandana",
-      "recession",
-      "boom",
-      "anger"
-    ]
-  },
-  "reach-gametype": {
-    "accept": [
-      "slayer",
-      "swat",
-      "ctf",
-      "infection",
-      "zombies",
-      "odd ball",
-      "griffball",
-      "btb",
-      "invasion",
-      "firefight",
-      "living dead",
-      "rocket race",
-      "king of the hill",
-      "Pro",
-      "Juggs",
-      "Zombie",
-      "Chess",
-      "Lone Wolves"
-    ],
-    "reject": [
-      "vip",
-      "forge",
-      "warzone",
-      "battle royale",
-      "regicide",
-      "breakout",
-      "search and destroy"
     ]
   },
   "mk8-track": {
@@ -29427,7 +29057,9 @@
       "panda",
       "robed man",
       "phillipa's father",
-      "cube"
+      "cube",
+      "time warden",
+      "timelost"
     ],
     "reject": [
       "Oryx",
@@ -29564,7 +29196,8 @@
       "insulted garrick",
       "chased a shade",
       "had to pick",
-      "roomed with spaceius"
+      "roomed with spaceius",
+      "set the clock"
     ],
     "reject": [
       "cast wish"
@@ -29588,7 +29221,8 @@
       "got stabbed",
       "killed the merrows",
       "loaned 2 gold",
-      "amber"
+      "amber",
+      "figured out the clock face"
     ],
     "reject": [
       "tamed a dragon"
