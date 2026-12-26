@@ -287,7 +287,8 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   };
   heard.current = (e) => {
     const own = e.who === me.id;
-    if (e.kind === "cleared" || e.kind === "fresh" || e.kind === "pop" || (own && ["pass", "miss", "repeat"].includes(e.kind))) write(""); // what was typed for the old question goes too
+    if (e.kind === "cleared" || e.kind === "fresh" || e.kind === "pop") write(""); // what was typed for the old question goes too
+    if (own && e.kind === "ask") setText((t) => t || (e.text ?? "")); // "check your spelling": back in the box, unless they've typed on
     if (e.kind === "pass") playSound({ tier: e.tier, points: e.points, input: e.text } as Outcome);
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
     if (e.kind === "heart") play("ding");
@@ -297,7 +298,8 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       if (own) navigator.vibrate?.([200, 80, 300]);
     }
   };
-  const fire = () => s.act({ do: "answer", text: text.trim(), turn: room.turn });
+  // The box empties at once, not when the verdict is back: whatever they type meanwhile is theirs to keep.
+  const fire = () => (write(""), s.act({ do: "answer", text: text.trim(), turn: room.turn }));
   useEffect(() => {
     warmVoice();
     if (room.phase === "countdown") say({ lines: ["gameon"], big: true });
@@ -362,7 +364,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       ) : swap ? (
         <div key={room.turn} className="animate-pop rounded-3xl bg-black/70 px-5 py-6 text-center ring-2 ring-white/25" role="status">
           <p className="font-arena text-3xl">{end?.kind === "cleared" ? "✅ CLEARED! 통과!" : end?.kind === "fresh" ? "🔄 FRESH PROMPT" : end?.kind === "out" ? "💀 GG! 탈락!" : "💥 AIGO! 아이고!"}</p>
-          <p className="mt-2 text-xl font-bold">{end?.kind === "cleared" ? "Enough answers for that one." : end?.kind === "fresh" ? `${name(end.who)} already whiffed on that one.` : `${name(end?.who)} ${end?.kind === "out" ? (end.who === me.id ? "are out." : "is out.") : end?.who === me.id ? "lose a life." : "loses a life."}`}</p>
+          <p className="mt-2 text-xl font-bold">{end?.kind === "cleared" ? "Enough answers for that one." : end?.kind === "fresh" ? `${name(end.who)} already whiffed twice on that one.` : `${name(end?.who)} ${end?.kind === "out" ? (end.who === me.id ? "are out." : "is out.") : end?.who === me.id ? "lose a life." : "loses a life."}`}</p>
           {end && <p className="mt-3 text-sm text-ink/65"><s>{promptById(end.q)?.prompt}</s></p>}
           <p className="mt-1 animate-pulse font-black text-yellow-200">New prompt coming up…</p>
         </div>
@@ -405,7 +407,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
         <p className="text-center font-bold text-ink/70">{me.playing ? "You're out. Enjoy the show." : "You're watching. You're in the next match."}</p>
       )}
       <p aria-live="polite" className="min-h-5 text-sm text-ink/75">
-        {round && (nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "화이팅! Go go go!" : ""))}
+        {round && (s.sending ? <span className="font-bold">⏳ “{s.sending}”…</span> : nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "화이팅! Go go go!" : ""))}
         {reading && "It hasn't started yet. Read, and type your answer."}
       </p>
 
@@ -431,6 +433,9 @@ function Arena({ s, room, now, mine, boom, pass }: { s: Session; room: Room; now
   };
   const round = room.phase === "round", h = seats.findIndex((x) => x.id === room.holder), who = seats[h];
   const left = round && room.ends ? Math.min(1, Math.max(0, room.ends - now) / 30_000) : 1, heat = 1 - left; // 30 s: the longest fuse
+  // Faster and faster by playback rate: changing the duration mid-swing made it jump.
+  const bomb = useRef<HTMLSpanElement>(null);
+  useEffect(() => bomb.current?.getAnimations()[0]?.updatePlaybackRate(1 / (1 - heat * 0.75)));
   const typing = round && who ? (who.id === s.me.id ? mine : s.typing[who.id]) : "";
   return (
     <div className={`arena relative mx-auto w-full max-w-lg ${small ? "h-[28rem]" : n > 4 ? "h-96" : "h-80"}`}>
@@ -455,7 +460,7 @@ function Arena({ s, room, now, mine, boom, pass }: { s: Session; room: Room; now
       {h >= 0 && !boom && (
         <div className="bomb-path" style={{ ...at(h), translate: `${parseFloat(at(h).left) > 52 ? -105 : 5}% -100%` }} role="img" aria-label={`${who.name} has the bomb`}>
           <span key={room.turn} className="bomb-throw">
-            <span className="bomb" style={{ "--heat": heat, animationDuration: `${(1 - heat * 0.75).toFixed(1)}s` } as CSSProperties}><Mech /></span>
+            <span ref={bomb} className="bomb" style={{ "--heat": heat } as CSSProperties}><Mech /></span>
           </span>
         </div>
       )}

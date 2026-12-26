@@ -167,7 +167,7 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   const text = o.matched ?? o.input;
   if (o.retry) return event(r, { kind: "ask", who: id, text: o.input, message: o.message });
   if (o.tier === "miss") {
-    if (!r.q.missed.includes(id)) r.q.missed.push(id);
+    r.q.missed.push(id);
     return event(r, { kind: "miss", who: id, text: o.input, message: o.message });
   }
   const k = key(text);
@@ -186,9 +186,9 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   r.turn++;
   r.since = now;
   f.ends = Math.max(f.ends, now + r.rules.minTurn * 1000);
-  // Enough answers, or it's back at someone who already guessed wrong on it: nobody has to struggle with the same one twice.
+  // Enough answers, or it's back at someone who guessed wrong on it twice or more. One slip, then right, keeps it (the group, 2026-12-26).
   if (++r.q.got >= r.q.need) event(r, { kind: "cleared", who: id });
-  else if (r.q.missed.includes(r.holder)) event(r, { kind: "fresh", who: r.holder });
+  else if (r.q.missed.filter((x) => x === r.holder).length >= 2) event(r, { kind: "fresh", who: r.holder });
   else return;
   f.left = f.ends - now;
   swap(r, f, SWAP, now);

@@ -484,7 +484,7 @@ try {
   });
 
   test("bomb voice", async () => {
-    if (!readdirSync("dist/assets").some((f) => /\.(mp3|wav)$/.test(f))) return; // no recordings in this build: nothing to hear
+    if (!readdirSync(join(DIST, "assets")).some((f) => /\.(m4a|mp3|wav)$/.test(f))) return; // no recordings in this build: nothing to hear
     const relay = fakeRelay(), init = () => {
       Math.random = () => 0.001;
       localStorage["mattillion:sound"] = "on";
@@ -554,9 +554,9 @@ try {
     await holding(a.page).waitFor({ timeout: 25_000 });
     const p = await question(a.page), [x, y] = options(p);
     check("bomb: only prompts from those categories", p.category === "F1", p.category);
-    await say(a.page, "zzqx"); await a.page.getByText("Keep guessing!").waitFor(); await say(a.page, x);
+    await say(a.page, "zzqx"); await a.page.getByText("Keep guessing!").waitFor(); await say(a.page, "zzqy"); await a.page.getByText("“zzqy”?").first().waitFor(); await say(a.page, x);
     await holding(b.page).waitFor(); await shot(b.page, "bomb-fuse"); await say(b.page, y);
-    check("bomb: back at someone who whiffed on it: a fresh prompt", (await shown(a.page.getByText("FRESH PROMPT"))) && await shown(b.page.getByText("James already whiffed on that one.")));
+    check("bomb: back at someone who whiffed on it twice: a fresh prompt", (await shown(a.page.getByText("FRESH PROMPT"))) && await shown(b.page.getByText("James already whiffed twice on that one.")));
     await shot(a.page, "bomb-fresh");
     check("...on both screens", (await shown(a.page.getByText("NEW PROMPT · #2"), 8000)) && await shown(b.page.getByText("NEW PROMPT · #2")));
     const wrong = await friend(relay, "Josh", { path: "?room=ZZZZ" }); await sit(wrong);

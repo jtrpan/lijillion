@@ -457,7 +457,7 @@ test("Nerf This!: Krillion's Puffer Party rules, a whole match", () => {
   assert.ok(r.seats.every((s) => s.alive && s.lives === 2 && !s.score) && r.seats.length === 4, "play again: everyone's back in");
 });
 
-test("Nerf This!: whiff on a prompt, and it's a new one when the bomb comes back to you", () => {
+test("Nerf This!: whiff twice on a prompt, and it's a new one when the bomb comes back to you; one slip keeps it", () => {
   const r = newRoom("KRLP", "a"), f = newFuse(), p = get("f1-driver");
   for (const id of ["a", "b"]) join(r, id, id, "x", 0);
   start(r, f, 0, () => 0);
@@ -465,7 +465,9 @@ test("Nerf This!: whiff on a prompt, and it's a new one when the bomb comes back
   Object.assign(r, { phase: "round" });
   Object.assign(f, { ends: 20_000, deal: false });
   const say = (id: string, text: string) => answer(r, f, id, r.turn, judge(p, text), 5000);
-  say("a", "zzqx"); say("a", "Lewis Hamilton");
+  say("a", "zzqx"); say("a", "Lewis Hamilton"); say("b", "Oscar Piastri");
+  assert.deepEqual([r.phase, r.holder], ["round", "a"], "wrong once, then right: the same prompt stays");
+  say("a", "zzqy"); say("a", "Charles Leclerc");
   assert.deepEqual([r.phase, r.holder], ["round", "b"], "b hasn't tried it yet");
   say("b", "Lando Norris");
   assert.deepEqual([r.phase, r.holder, r.events.at(-1)!.kind, r.events.at(-1)!.who, f.deal, f.left], ["swap", "a", "fresh", "a", true, 15_000]);

@@ -119,7 +119,10 @@ export class Session {
     const a = { n: ++this.n, act, at: Date.now() };
     this.acts.push(a);
     this.net?.send({ t: "act", n: a.n, act });
+    this.changed();
   }
+  /** My answer that the host hasn't judged yet: through a relay that takes up to a second. */
+  get sending() { return this.acts.map((a) => a.act).findLast((a) => a.do === "answer" && a.turn === this.room?.turn)?.text; }
   /** Show everyone what I'm typing, a few times a second. */
   type(text: string) {
     clearTimeout(this.typeTimer);
