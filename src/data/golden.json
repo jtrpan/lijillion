@@ -32908,7 +32908,9 @@
       "cyrus",
       "skrolk",
       "the farmer",
-      "holmes"
+      "holmes",
+      "jester",
+      "the panda"
     ],
     "reject": [
       "Strahd",
@@ -33037,7 +33039,9 @@
       "roper",
       "hatman",
       "diajosh",
-      "hooded man"
+      "hooded man",
+      "the jester",
+      "panda"
     ],
     "reject": [
       "Oryx",
@@ -33139,7 +33143,9 @@
       "killed the cow",
       "ferryman",
       "wheelbarrow",
-      "mating call"
+      "mating call",
+      "played cards with a panda",
+      "got fates gambit"
     ],
     "reject": [
       "stole a dragon"
@@ -33156,7 +33162,8 @@
       "monetary",
       "threatened a tpk",
       "hatman",
-      "eat eat eat"
+      "eat eat eat",
+      "played cards with the jester"
     ],
     "reject": [
       "cast wish"
@@ -33172,7 +33179,8 @@
       "poisoned by masla",
       "robe of stars",
       "custodian",
-      "lent aurelin money"
+      "lent aurelin money",
+      "played cards with the jester"
     ],
     "reject": [
       "tamed a dragon"
@@ -33288,7 +33296,8 @@
       "ring trial",
       "bird statue",
       "died in the maze",
-      "captured masla"
+      "captured masla",
+      "played cards with a panda"
     ],
     "reject": [
       "drove a car"
