@@ -5228,52 +5228,6 @@
       "milk"
     ]
   },
-  "pokemon-gen2": {
-    "accept": [
-      "Togepi",
-      "Lugia",
-      "Totodile",
-      "Dunsparce",
-      "Cyndaquil"
-    ],
-    "reject": [
-      "Pikachu",
-      "Mudkip",
-      "Azurill",
-      "Cursola",
-      "Dudunsparce"
-    ]
-  },
-  "pokemon-gen3": {
-    "accept": [
-      "Mudkip",
-      "Torchic",
-      "Rayquaza",
-      "Feebas",
-      "Milotic"
-    ],
-    "reject": [
-      "Pikachu",
-      "Lugia",
-      "Electrode",
-      "Seaking"
-    ]
-  },
-  "pokemon-gen4": {
-    "accept": [
-      "Piplup",
-      "Lucario",
-      "Garchomp",
-      "Chatot",
-      "Arceus"
-    ],
-    "reject": [
-      "Pikachu",
-      "Mudkip",
-      "Magneton",
-      "Porygon"
-    ]
-  },
   "pokemon-move": {
     "accept": [
       "Thunderbolt",
@@ -12182,49 +12136,6 @@
       "zqxjv"
     ]
   },
-  "pokemon-fire-move": {
-    "accept": [
-      "Flamethrower",
-      "Ember",
-      "Fire Blast",
-      "Fire Punch",
-      "Fire Spin",
-      "Sunny Day",
-      "Flare Blitz",
-      "Overheat",
-      "Heat Wave",
-      "Will-O-Wisp",
-      "Flame Wheel",
-      "Fire Fang",
-      "Sacred Fire",
-      "Eruption",
-      "Flame Charge",
-      "Blast Burn",
-      "Lava Plume",
-      "Blaze Kick",
-      "Inferno",
-      "Incinerate",
-      "Mystical Fire",
-      "Heat Crash",
-      "Magma Storm",
-      "Pyro Ball",
-      "Torch Song",
-      "Bitter Blade",
-      "Armor Cannon",
-      "Burn Up",
-      "V-create"
-    ],
-    "reject": [
-      "Thunderbolt",
-      "Surf",
-      "Hydro Pump",
-      "Earthquake",
-      "James",
-      "table",
-      "zqxjv",
-      "Overdrive"
-    ]
-  },
   "pokemon-healing-item": {
     "accept": [
       "Potion",
@@ -12720,40 +12631,6 @@
       "pidgey"
     ]
   },
-  "pokemon-mega": {
-    "accept": [
-      "Charizard",
-      "Mewtwo",
-      "Blastoise",
-      "Audino"
-    ],
-    "reject": [
-      "Pikachu",
-      "Eevee",
-      "Ditto",
-      "Arcanine",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-baby": {
-    "accept": [
-      "Pichu",
-      "Togepi",
-      "Munchlax",
-      "Wynaut"
-    ],
-    "reject": [
-      "Charizard",
-      "Pikachu",
-      "Eevee",
-      "Machamp",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
   "pokemon-eeveelution": {
     "accept": [
       "Vaporeon",
@@ -12770,61 +12647,6 @@
       "Pikachu",
       "Charizard",
       "Meowth",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-fossil": {
-    "accept": [
-      "Aerodactyl",
-      "Kabuto",
-      "Omanyte",
-      "Cradily"
-    ],
-    "reject": [
-      "Charizard",
-      "Pikachu",
-      "Eevee",
-      "Machamp",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-ultra-beast": {
-    "accept": [
-      "Buzzwole",
-      "Nihilego",
-      "Kartana",
-      "Blacephalon",
-      "ub-01",
-      "ub-01 symbiont",
-      "ub adhesive",
-      "ub burst"
-    ],
-    "reject": [
-      "Charizard",
-      "Pikachu",
-      "Lunala",
-      "Solgaleo",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-paradox": {
-    "accept": [
-      "Koraidon",
-      "Miraidon",
-      "Great Tusk",
-      "Iron Bundle"
-    ],
-    "reject": [
-      "Charizard",
-      "Pikachu",
-      "Donphan",
-      "Tinkaton",
       "James",
       "table",
       "zqxjv"
@@ -14898,94 +14720,6 @@
       "James",
       "table",
       "zqxjv"
-    ]
-  },
-  "pokemon-elite-four": {
-    "accept": [
-      "Lance",
-      "Lorelei",
-      "Agatha",
-      "Bruno",
-      "Karen",
-      "Koga",
-      "Will",
-      "Flint",
-      "Larry",
-      "Sidney",
-      "Phoebe",
-      "Glacia",
-      "Drake",
-      "Lucian",
-      "Aaron",
-      "Bertha",
-      "Caitlin",
-      "Rika",
-      "Poppy",
-      "Malva",
-      "Acerola",
-      "Shauntal",
-      "Marshal",
-      "Siebold",
-      "Wikstrom",
-      "Drasna",
-      "Hala",
-      "Olivia",
-      "Kahili",
-      "Molayne",
-      "Hassel",
-      "Drayton",
-      "Lacey",
-      "Crispin",
-      "Amarys",
-      "Grimsley",
-      "marshall",
-      "prima"
-    ],
-    "reject": [
-      "Pikachu",
-      "Brock",
-      "Team Rocket",
-      "James",
-      "table",
-      "zqxjv"
-    ]
-  },
-  "pokemon-champion": {
-    "accept": [
-      "Cynthia",
-      "Lance",
-      "Ash Ketchum",
-      "Ash",
-      "Red",
-      "Blue",
-      "Green",
-      "Gary",
-      "Steven Stone",
-      "Steven",
-      "Leon",
-      "Iris",
-      "Alder",
-      "Diantha",
-      "Wallace",
-      "Nemona",
-      "Geeta",
-      "Trace",
-      "Kieran",
-      "Selene",
-      "Elio",
-      "Drake",
-      "Peony",
-      "Mustard",
-      "gary oak"
-    ],
-    "reject": [
-      "Pikachu",
-      "Brock",
-      "Team Rocket",
-      "James",
-      "table",
-      "zqxjv",
-      "Kukui"
     ]
   },
   "smash-zelda-fighter": {
