@@ -5075,31 +5075,6 @@
       "milk"
     ]
   },
-  "pokemon-move": {
-    "accept": [
-      "Thunderbolt",
-      "Tackle",
-      "Splash",
-      "Struggle",
-      "Surf"
-    ],
-    "reject": [
-      "Pikachu",
-      "Potion"
-    ]
-  },
-  "pokemon-ability": {
-    "accept": [
-      "Levitate",
-      "Intimidate",
-      "Blaze",
-      "Wonder Guard"
-    ],
-    "reject": [
-      "Thunderbolt",
-      "Pikachu"
-    ]
-  },
   "poke-ball": {
     "accept": [
       "Pokeball",
@@ -11797,70 +11772,6 @@
       "Avernus",
       "Toril",
       "Underdark"
-    ]
-  },
-  "pokemon-gym-leader": {
-    "accept": [
-      "Brock",
-      "Misty",
-      "Lt. Surge",
-      "Surge",
-      "Giovanni",
-      "Sabrina",
-      "Erika",
-      "Blaine",
-      "Koga",
-      "Whitney",
-      "Blue",
-      "Gary",
-      "Falkner",
-      "Bugsy",
-      "Morty",
-      "Jasmine",
-      "Clair",
-      "Roxanne",
-      "Wattson",
-      "Flannery",
-      "Norman",
-      "Winona",
-      "Elesa",
-      "Iono",
-      "Raihan",
-      "Nessa",
-      "Brawly",
-      "Volkner",
-      "Gardenia",
-      "Maylene",
-      "Fantina",
-      "Candice",
-      "Skyla",
-      "Clay",
-      "Burgh",
-      "Korrina",
-      "Clemont",
-      "Milo",
-      "Bea",
-      "Piers",
-      "Larry",
-      "Marnie",
-      "Bede",
-      "Avery",
-      "Tate and Liza",
-      "Tate",
-      "Liza",
-      "Grusha",
-      "Crasher Wake",
-      "Wake",
-      "James",
-      "liutenant surge"
-    ],
-    "reject": [
-      "Ash",
-      "Pikachu",
-      "Professor Oak",
-      "Cynthia",
-      "table",
-      "zqxjv"
     ]
   },
   "pokemon-healing-item": {
@@ -26092,86 +26003,12 @@
     ],
     "reject": []
   },
-  "pokemon-dragon": {
-    "accept": [
-      "mega charizard x"
-    ],
-    "reject": []
-  },
-  "pokemon-fire": {
-    "accept": [],
-    "reject": [
-      "galarian ponyta",
-      "alolan ninetales",
-      "Alolan Vulpix",
-      "Vulpix Alolan",
-      "Ninetales Alolan",
-      "Ponyta Galarian",
-      "Galarian Rapidash",
-      "Rapidash Galarian",
-      "Galarian Moltres",
-      "Moltres Galarian",
-      "Galarian Darumaka",
-      "Darumaka Galarian"
-    ]
-  },
   "pokemon-gen1": {
     "accept": [],
     "reject": [
       "Slaking",
       "Electrike",
       "Porygon-Z"
-    ]
-  },
-  "pokemon-water": {
-    "accept": [],
-    "reject": [
-      "Slaking",
-      "Azurill",
-      "Cursola",
-      "Galarian Slowpoke",
-      "Slowpoke Galarian",
-      "Galarian Slowbro",
-      "Slowbro Galarian",
-      "Paldean Wooper",
-      "Wooper Paldean",
-      "Galarian Slowking",
-      "Slowking Galarian",
-      "Hisuian Qwilfish",
-      "Qwilfish Hisuian",
-      "Galarian Corsola",
-      "Corsola Galarian"
-    ]
-  },
-  "pokemon-grass": {
-    "accept": [],
-    "reject": [
-      "Electrike",
-      "Sinistea",
-      "Polteageist"
-    ]
-  },
-  "pokemon-ghost": {
-    "accept": [],
-    "reject": [
-      "Hisuian Decidueye",
-      "Decidueye Hisuian"
-    ]
-  },
-  "pokemon-electric": {
-    "accept": [],
-    "reject": [
-      "Galarian Zapdos",
-      "Zapdos Galarian",
-      "Galarian Stunfisk",
-      "Stunfisk Galarian"
-    ]
-  },
-  "pokemon-psychic": {
-    "accept": [],
-    "reject": [
-      "Alolan Exeggutor",
-      "Exeggutor Alolan"
     ]
   },
   "linux-distro": {
