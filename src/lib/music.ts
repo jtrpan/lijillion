@@ -82,6 +82,9 @@ const BY_CATEGORY: Record<string, Music[]> = {
   "Rainbow Six Siege": [T("Paul Haslinger", "Rainbow Six Siege Main Theme")],
   "D&D": [T("Lorne Balfe", "Dungeons and Dragons")],
 };
+/** Nerf This!: K-pop in the lobby, and for the winner the song LE SSERAFIM made with Overwatch. */
+export const LOBBY_SONGS = [T("K/DA", "POP/STARS"), T("BLACKPINK", "DDU-DU DDU-DU"), T("BABYMONSTER", "DRIP"), T("aespa", "Supernova")];
+export const WIN_SONG = T("LE SSERAFIM", "Perfect Night");
 /** A background theme for a prompt (none for music prompts: their song plays after the shot). */
 export function themeFor(p: { id: string; category: string; music?: Music }): Music | undefined {
   if (p.music) return;

@@ -1,13 +1,13 @@
-// One player's seat in a Pass the Bomb lobby. The first browser hosts: it runs the rules (party.ts), judges the answers and
+// One player's seat in a Nerf This! lobby. The first browser hosts: it runs the rules (party.ts), judges the answers and
 // sends everyone the whole Room after every change. If the host goes quiet, the next player's browser takes over from its
 // own copy, so a locked phone doesn't end the match.
 import type { Prompt } from "../data/prompts.ts";
 import { offPacks, packPool, PLAYABLE, promptById, rememberPlayed, shuffle, unplayed } from "./daily.ts";
 import { logGuess } from "./guesslog.ts";
-import { loadLists, prepare } from "./lists-browser.ts";
+import { isReady, loadLists, prepare } from "./lists-browser.ts";
 import { connect, randomId, type Msg, type Net } from "./net.ts";
-import { answer, ask, GONE, heir, join, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
-import { judge, liveCheck, TIERS } from "./scoring.ts";
+import { answer, ask, GONE, heir, join, LAG, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
+import { judge, key, liveCheck, TIERS, type Outcome } from "./scoring.ts";
 
 export type Act =
   | { do: "answer"; text: string; turn: number }
@@ -52,7 +52,7 @@ export class Session {
   private fuse = newFuse();
   private deck: Prompt[] = [];
   private dealing = 0;
-  private acts: { n: number; act: Act; at: number }[] = [];
+  private acts: { n: number; act: Act; at: number; o?: Outcome }[] = [];
   private n = Date.now();
   private lastSeq = -1;
   private skew = 0;
@@ -64,6 +64,7 @@ export class Session {
   private typedAt = 0;
   private typeTimer = 0;
   private typeSeen: Record<string, number> = {};
+  private warmed = "";
   private timer: number;
   private changed: () => void;
   private onEvent: (e: Ev, room: Room) => void;
@@ -116,9 +117,24 @@ export class Session {
   // ── what a player can do ──
   act(act: Act) {
     if (this.hosting) return void this.handle(this.me.id, act);
-    const a = { n: ++this.n, act, at: Date.now() };
+    const a = { n: ++this.n, act, at: Date.now(), o: this.guess(act) };
     this.acts.push(a);
     this.net?.send({ t: "act", n: a.n, act });
+    this.changed();
+  }
+  /** My own browser's verdict, so nobody waits for the host's (up to a second through a relay). The host's is the one that counts. */
+  private guess(act: Act): Outcome | undefined {
+    const p = act.do === "answer" && this.room?.q && promptById(this.room.q.id);
+    if (!p || !isReady(p)) return;
+    const o = judge(p, act.text, { canRetry: true });
+    return o.retry || (o.tier === "miss" && p.live) ? undefined : o; // those need the host
+  }
+  /** My answer that the host hasn't judged yet, and what my own browser makes of it. */
+  get sending() {
+    const a = this.acts.findLast((x) => x.act.do === "answer" && x.act.turn === this.room?.turn);
+    if (a?.act.do !== "answer") return;
+    const name = a.o && (a.o.matched ?? a.o.input);
+    return { text: a.act.text, o: a.o, said: !!name && !!this.room?.said.some((x) => x.k === key(name)) };
   }
   /** Show everyone what I'm typing, a few times a second. */
   type(text: string) {
@@ -157,8 +173,10 @@ export class Session {
 
   // ── hosting ──
   private shuffleDeck() {
-    const on = packPool(this.room?.off), pool = on.length ? on : PLAYABLE, fresh = unplayed(pool), asked = this.room?.asked ?? [];
-    this.deck = [...shuffle(pool.filter((p) => !fresh.includes(p))), ...shuffle(fresh)].filter((p) => !asked.includes(p.id)); // dealt from the end
+    const on = packPool(this.room?.off), pool = on.length ? on : PLAYABLE, asked = this.room?.asked ?? [];
+    const left = pool.filter((p) => !asked.includes(p.id)), some = left.length ? left : pool.filter((p) => p.id !== asked.at(-1)); // a small category goes round again
+    const deal = some.length ? some : pool, fresh = unplayed(deal);
+    this.deck = [...shuffle(deal.filter((p) => !fresh.includes(p))), ...shuffle(fresh)]; // dealt from the end
   }
   private push() {
     const r = this.room!;
@@ -281,7 +299,7 @@ export class Session {
       if (e.kind === "pass" || e.kind === "pop") this.typing = { ...this.typing, [e.who]: "" };
       const p = promptById(e.q);
       if (e.who === this.me.id && p && e.text && (e.kind === "pass" || e.kind === "miss" || e.kind === "ask")) {
-        logGuess("Pass the Bomb", `Q${r.q?.n ?? ""}`, p.prompt, e.text, { id: p.id, input: e.text, tier: e.tier ?? "miss", points: e.points ?? 0, matched: e.matched, message: "", retry: e.kind === "ask" });
+        logGuess("Nerf This!", `Q${r.q?.n ?? ""}`, p.prompt, e.text, { id: p.id, input: e.text, tier: e.tier ?? "miss", points: e.points ?? 0, matched: e.matched, message: "", retry: e.kind === "ask" });
         if (e.kind === "miss" && !this.misses.some((m) => m.q === p.id && m.text === e.text)) this.misses = [...this.misses, { q: p.id, text: e.text }].slice(-6);
       }
       this.onEvent(e, r);
@@ -289,6 +307,11 @@ export class Session {
     this.lastSeq = Math.max(this.lastSeq, r.events.at(-1)?.seq ?? 0);
     if (r.phase === "countdown") this.misses = [];
     if (r.phase === "read" && r.q) rememberPlayed([r.q.id]);
+    const p = !this.hosting && r.q && promptById(r.q.id);
+    if (p && this.warmed !== p.id) {
+      this.warmed = p.id;
+      void prepare(p, true).catch(() => undefined); // to judge my own answers at once; not the huge lists, they'd freeze a phone
+    }
     this.changed();
   }
   private beat() {
@@ -300,7 +323,7 @@ export class Session {
       if (r && this.hosting) for (const s of r.seats) s.seen += gap;
     }
     if (r && this.hosting) {
-      const changed = tick(r, this.fuse, now);
+      const changed = tick(r, this.fuse, now, Math.random, LAG);
       if (this.fuse.deal) void this.deal();
       if (changed || now - this.sentAt > 2000) this.push();
       return;

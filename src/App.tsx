@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Archive } from "./components/Archive.tsx";
 import { Backdrop } from "./components/Lijiang.tsx";
 import { GameScreen, type Run } from "./components/GameScreen.tsx";
+import { Stage } from "./components/Dva.tsx";
 import { Party } from "./components/Party.tsx";
 import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
@@ -11,6 +12,7 @@ import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
 import { stopSong } from "./lib/music.ts";
 import { cleanCode } from "./lib/session.ts";
 import { setSound, soundOn } from "./lib/sound.ts";
+import { hush } from "./lib/voice.ts";
 import { smooth } from "./components/ui.tsx";
 
 type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
@@ -19,7 +21,7 @@ export default function App() {
   // An invite link (?room=KRLP) opens on the lobby's door.
   const [invite, setInvite] = useState(() => cleanCode(new URLSearchParams(location.search).get("room") ?? ""));
   const [view, setView] = useState<View>(invite.length === 4 ? { name: "party" } : { name: "start" });
-  const [inMatch, setInMatch] = useState(false); // a live Pass the Bomb match
+  const [inMatch, setInMatch] = useState(false); // a live Nerf This! match
   const [dives, setDives] = useState(loadDives);
   const [sound, setSoundState] = useState(soundOn);
   const [livePoints, setLivePoints] = useState(0);
@@ -93,23 +95,25 @@ export default function App() {
   };
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
-  const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : view.name === "party" ? 200 : 0;
-  const badge = run ? (run.mode === "daily" ? run.label : "Practice") : view.name === "party" ? "Pass the Bomb" : undefined;
+  const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : 0;
+  const badge = run ? (run.mode === "daily" ? run.label : "Practice") : view.name === "party" ? "Nerf This!" : undefined;
+
+  const flipSound = () => {
+    setSound(!sound);
+    if (sound) stopSong(), hush();
+    setSoundState(!sound);
+  };
 
   return (
     <div className="relative isolate min-h-dvh">
-      <Backdrop heat={heat / MAX_POINTS} />
+      {view.name === "party" ? <Stage /> : <Backdrop heat={heat / MAX_POINTS} />}
       <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 py-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] short:py-1.5">
         <button onClick={logo} className={`min-h-11 font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" || inMatch ? "Leave this match" : "Lijillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJILLION"}
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
         <button
-          onClick={() => {
-            setSound(!sound);
-            if (sound) stopSong();
-            setSoundState(!sound);
-          }}
+          onClick={flipSound}
           aria-pressed={sound}
           aria-label={sound ? "Sound on. Tap to mute" : "Sound off. Tap to turn on"}
           className="grid size-11 place-items-center rounded-full bg-white/10 text-lg ring-1 ring-white/15 hover:bg-white/20"
@@ -139,7 +143,7 @@ export default function App() {
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}
-        {view.name === "party" && <Party invite={invite} onExit={home} onLive={setInMatch} />}
+        {view.name === "party" && <Party invite={invite} onExit={home} onLive={setInMatch} sound={sound} onSound={flipSound} />}
         {view.name === "stats" && <Stats dives={dives} today={today} onBack={home} />}
       </main>
     </div>
