@@ -4664,7 +4664,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Descent of Dragons", aliases: ["DoD"], tier: "rare", points: 60,
         note: "December 2019. Galakrond and more dragons than any deck could need." },
       { text: "Mean Streets of Gadgetzan", aliases: ["MSoG"], tier: "rare", points: 60,
-        note: "December 2016. Three crime families and one pirate parrot too many." },
+        note: "December 2016. Three crime families, and Patches, an eyeball pirate who charged out of every deck." },
       { text: "Rise of Shadows", aliases: ["RoS"], tier: "rare", points: 60,
         note: "April 2019. Five villains steal a flying city. Alex played \"a ton of bomb warrior\"." },
       { text: "Saviors of Uldum", tier: "rare", points: 60,
