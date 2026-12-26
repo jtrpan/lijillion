@@ -13271,38 +13271,6 @@
       "Slaking"
     ]
   },
-  "pokemon-rodent": {
-    "accept": [
-      "Pikachu",
-      "Rattata",
-      "Raichu",
-      "Togedemaru",
-      "shaymin",
-      "sandslash",
-      "excadrill",
-      "watchog",
-      "pawmo",
-      "marill",
-      "dedenne",
-      "chespin",
-      "greedent",
-      "skwovet",
-      "plusle",
-      "raticate"
-    ],
-    "reject": [
-      "Magikarp",
-      "Growlithe",
-      "Psyduck",
-      "Machamp",
-      "James",
-      "table",
-      "zqxjv",
-      "onix",
-      "lapras",
-      "gastly"
-    ]
-  },
   "pokemon-monkey": {
     "accept": [
       "Mankey",
@@ -13492,39 +13460,6 @@
       "pidgey"
     ]
   },
-  "pokemon-farm": {
-    "accept": [
-      "Miltank",
-      "Mareep",
-      "Torchic",
-      "Oinkologne",
-      "glastrier",
-      "spectrier",
-      "lechonk",
-      "skiddo",
-      "ducklett",
-      "tepig",
-      "flaaffy",
-      "grumpig",
-      "mudbray",
-      "tauros",
-      "dubwool",
-      "bouffalant"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charizard",
-      "Gengar",
-      "Squirtle",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "abra",
-      "onix",
-      "gastly"
-    ]
-  },
   "pokemon-dinosaur": {
     "accept": [
       "Charizard",
@@ -13621,48 +13556,6 @@
       "abra",
       "gastly",
       "pidgey"
-    ]
-  },
-  "pokemon-object": {
-    "accept": [
-      "Voltorb",
-      "Magnemite",
-      "Klefki",
-      "Trubbish",
-      "rotom wash",
-      "iron thorns",
-      "pawniard",
-      "bisharp",
-      "necrozma",
-      "miraidon",
-      "genesect",
-      "glimmora",
-      "glimmet",
-      "bronzong",
-      "gholdengo",
-      "aegislash",
-      "carbink",
-      "revavroom",
-      "polteageist",
-      "lampent",
-      "stakataka",
-      "golett",
-      "minior",
-      "chandelure"
-    ],
-    "reject": [
-      "Pikachu",
-      "Growlithe",
-      "Psyduck",
-      "Squirtle",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "eevee",
-      "pidgey",
-      "arcanine",
-      "Electrike"
     ]
   },
   "pokemon-color-red": {
@@ -13762,184 +13655,6 @@
       "zqxjv",
       "lapras",
       "mudkip"
-    ]
-  },
-  "pokemon-color-green": {
-    "accept": [
-      "Bulbasaur",
-      "Caterpie",
-      "Scyther",
-      "Cacnea",
-      "drampa",
-      "chespin",
-      "rillaboom",
-      "sewaddle",
-      "tropius",
-      "gulpin",
-      "breloom",
-      "snivy",
-      "spinarak",
-      "dustox",
-      "sceptile",
-      "flygon"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charmander",
-      "Jigglypuff",
-      "Squirtle",
-      "James",
-      "table",
-      "zqxjv",
-      "gengar",
-      "lapras",
-      "mudkip",
-      "Electrode",
-      "Sinistea",
-      "Polteageist"
-    ]
-  },
-  "pokemon-color-pink": {
-    "accept": [
-      "Jigglypuff",
-      "Clefairy",
-      "Mew",
-      "Munna",
-      "jellicent",
-      "swirlix",
-      "bounsweet",
-      "steenee",
-      "tsareena",
-      "comfey",
-      "frillish",
-      "musharna",
-      "happiny",
-      "miltank",
-      "skitty",
-      "tinkaton",
-      "snubbull",
-      "lickitung",
-      "corsola",
-      "cherubi",
-      "hoppip",
-      "wigglytuff"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Bulbasaur",
-      "Charizard",
-      "James",
-      "table",
-      "zqxjv",
-      "arcanine",
-      "Cursola"
-    ]
-  },
-  "pokemon-color-purple": {
-    "accept": [
-      "Gengar",
-      "Mewtwo",
-      "Ekans",
-      "Swalot",
-      "whirlipede",
-      "scolipede",
-      "mareanie",
-      "sneasler",
-      "glimmora",
-      "shuppet",
-      "scolopede",
-      "crobat",
-      "skuntank",
-      "gligar",
-      "drifblim",
-      "toxtricity",
-      "goomy",
-      "nidoking",
-      "noivern",
-      "muk"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Bulbasaur",
-      "Charizard",
-      "James",
-      "table",
-      "zqxjv",
-      "arcanine",
-      "Nidorina",
-      "Poltchageist"
-    ]
-  },
-  "pokemon-color-orange": {
-    "accept": [
-      "Charmander",
-      "Charizard",
-      "Dragonite",
-      "Buizel",
-      "castform",
-      "lycanroc dusk",
-      "sizzlipede",
-      "klawf",
-      "arcanine",
-      "floatzel",
-      "combusken",
-      "rapidash",
-      "krabby",
-      "tepig",
-      "crustle",
-      "magmortar",
-      "pumpkaboo"
-    ],
-    "reject": [
-      "Squirtle",
-      "Bulbasaur",
-      "Gengar",
-      "Jigglypuff",
-      "James",
-      "table",
-      "zqxjv",
-      "lapras",
-      "Slaking",
-      "Electrike"
-    ]
-  },
-  "pokemon-color-white": {
-    "accept": [
-      "Togepi",
-      "Mewtwo",
-      "Seel",
-      "Swanna",
-      "hisuian braviary",
-      "nacli",
-      "jirachi",
-      "white kyurem",
-      "indeedee",
-      "absol",
-      "dewgong",
-      "cubchoo",
-      "gardevoir",
-      "reshiram",
-      "alcremie",
-      "castform",
-      "dubwool",
-      "alolan vulpix",
-      "wingull",
-      "togekiss"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charmander",
-      "Bulbasaur",
-      "Squirtle",
-      "James",
-      "table",
-      "zqxjv",
-      "Slaking",
-      "Electrike",
-      "Latios",
-      "Polteageist"
     ]
   },
   "pokemon-color-black": {
@@ -34786,6 +34501,162 @@
       "patch kit",
       "molotov",
       "longshot"
+    ]
+  },
+  "ow-ult-line": {
+    "accept": [
+      "its high noon",
+      "nerf this",
+      "ryujin no ken wo kurae",
+      "justice rains from above",
+      "die die die",
+      "hammer down",
+      "experience tranquility",
+      "break it down",
+      "apagando las luces",
+      "ogon po gotovnosti",
+      "het universum zingt voor mij",
+      "light them up"
+    ],
+    "reject": [
+      "drop the beat",
+      "for the horde",
+      "avengers assemble",
+      "genji"
+    ]
+  },
+  "ow-no-headshot": {
+    "accept": [
+      "rein",
+      "winston",
+      "junkrat",
+      "moira",
+      "symmetra",
+      "pharah",
+      "zarya",
+      "brig",
+      "ana",
+      "sigma",
+      "mei",
+      "venture"
+    ],
+    "reject": [
+      "widowmaker",
+      "hanzo",
+      "cassidy",
+      "tracer"
+    ]
+  },
+  "ow-no-reload": {
+    "accept": [
+      "reinhardt",
+      "dva",
+      "brigitte",
+      "hanzo",
+      "moira",
+      "orisa",
+      "sigma",
+      "vendetta"
+    ],
+    "reject": [
+      "zenyatta",
+      "winston",
+      "soldier 76",
+      "ana"
+    ]
+  },
+  "ow-breakable": {
+    "accept": [
+      "torb turret",
+      "ice wall",
+      "riptire",
+      "bob",
+      "lamp",
+      "teleporter",
+      "venom mine",
+      "bongo",
+      "tree of life",
+      "anchor drone"
+    ],
+    "reject": [
+      "reinhardt shield",
+      "dva",
+      "health pack",
+      "payload"
+    ]
+  },
+  "ow-shield-hero": {
+    "accept": [
+      "zenyatta",
+      "zarya",
+      "symmetra",
+      "sigma",
+      "ball",
+      "juno",
+      "echo",
+      "domina"
+    ],
+    "reject": [
+      "tracer",
+      "reinhardt",
+      "genji"
+    ]
+  },
+  "ow-armor-hero": {
+    "accept": [
+      "rein",
+      "dva",
+      "winston",
+      "orisa",
+      "bastion",
+      "torb",
+      "brig",
+      "mauga",
+      "vendetta"
+    ],
+    "reject": [
+      "roadhog",
+      "doomfist",
+      "ana",
+      "mercy"
+    ]
+  },
+  "ow-late-hero": {
+    "accept": [
+      "ana",
+      "sombra",
+      "orisa",
+      "doomfist",
+      "moira",
+      "brig",
+      "hammond",
+      "ashe",
+      "baptiste",
+      "sigma",
+      "echo"
+    ],
+    "reject": [
+      "genji",
+      "sojourn",
+      "junker queen",
+      "kiriko"
+    ]
+  },
+  "ow-animal": {
+    "accept": [
+      "winston",
+      "hamster",
+      "jetpack cat",
+      "ganymede",
+      "murphy",
+      "mitzi",
+      "llama",
+      "arturito"
+    ],
+    "reject": [
+      "orisa",
+      "roadhog",
+      "tracer"
     ]
   }
 }
