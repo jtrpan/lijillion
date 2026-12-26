@@ -2821,7 +2821,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Tarik", aliases: ["Tarik Celik"], tier: "rare", points: 60,
         note: "MVP when Cloud9 won the Boston Major in 2018. Now everybody's Valorant watch party." },
       { text: "TenZ", tier: "rare", points: 60,
-        note: "Canadian. Quit pro play in 2021 to stream, got loaned to Sentinels, and won Masters Reykjavík." },
+        note: "Canadian. Won Masters Reykjavík on loan, retired in 2024, then came back to play for T1 in November 2026." },
       { text: "Masayoshi", aliases: ["John Cable"], tier: "deep-cut", points: 85,
         note: "John Cable. Joined OfflineTV in 2021 with QuarterJade, in every sense." },
       { text: "QuarterJade", aliases: ["Jodi", "Jodi Lee"], tier: "deep-cut", points: 85,
