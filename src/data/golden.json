@@ -13335,100 +13335,6 @@
       "abra"
     ]
   },
-  "pokemon-rabbit": {
-    "accept": [
-      "Scorbunny",
-      "Buneary",
-      "Cinderace",
-      "Diggersby",
-      "nidoran female",
-      "raboot",
-      "azumarill",
-      "mega lopunny",
-      "audino",
-      "whismur",
-      "plusle",
-      "nidorina"
-    ],
-    "reject": [
-      "Squirtle",
-      "Growlithe",
-      "Psyduck",
-      "Meowth",
-      "James",
-      "table",
-      "zqxjv",
-      "onix",
-      "lapras",
-      "gastly",
-      "Azurill"
-    ]
-  },
-  "pokemon-snake": {
-    "accept": [
-      "Ekans",
-      "Arbok",
-      "Onix",
-      "Silicobra",
-      "tynamo",
-      "eternatus",
-      "origin giratina",
-      "wugtrio",
-      "wiglett",
-      "servine",
-      "seviper",
-      "sandaconda",
-      "dudunsparce",
-      "gorebyss",
-      "eelektross",
-      "giratina origin",
-      "mega rayquaza",
-      "dratini"
-    ],
-    "reject": [
-      "Pikachu",
-      "Squirtle",
-      "Growlithe",
-      "Psyduck",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "abra",
-      "machop",
-      "pidgey"
-    ]
-  },
-  "pokemon-turtle": {
-    "accept": [
-      "Squirtle",
-      "Blastoise",
-      "Turtwig",
-      "Carracosta",
-      "chesnaught",
-      "avalugg",
-      "tirtouga",
-      "drednaw",
-      "terapagos",
-      "shuckle",
-      "torterra",
-      "mega blastoise",
-      "turtonator"
-    ],
-    "reject": [
-      "Pikachu",
-      "Growlithe",
-      "Psyduck",
-      "Charizard",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "abra",
-      "machop",
-      "pidgey"
-    ]
-  },
   "pokemon-horse": {
     "accept": [
       "Ponyta",
@@ -13493,38 +13399,6 @@
       "pidgey"
     ]
   },
-  "pokemon-frog": {
-    "accept": [
-      "Greninja",
-      "Froakie",
-      "Bulbasaur",
-      "Bellibolt",
-      "salandit",
-      "salazzle",
-      "charmander",
-      "ash greninja",
-      "toxicroak",
-      "palpitoad",
-      "quagsire",
-      "frogadier",
-      "politoed",
-      "ivysaur",
-      "clodsire"
-    ],
-    "reject": [
-      "Pikachu",
-      "Growlithe",
-      "Psyduck",
-      "Gengar",
-      "James",
-      "table",
-      "zqxjv",
-      "mew",
-      "abra",
-      "gastly",
-      "pidgey"
-    ]
-  },
   "pokemon-food": {
     "accept": [
       "Vanillite",
@@ -13556,151 +13430,6 @@
       "abra",
       "gastly",
       "pidgey"
-    ]
-  },
-  "pokemon-color-red": {
-    "accept": [
-      "Charizard",
-      "Charmeleon",
-      "Magikarp",
-      "Crawdaunt",
-      "scovillain",
-      "shuckle",
-      "scizor",
-      "kricketune",
-      "latias",
-      "groudon",
-      "octillery",
-      "darumaka",
-      "pansear",
-      "fuecoco"
-    ],
-    "reject": [
-      "Squirtle",
-      "Bulbasaur",
-      "Psyduck",
-      "Gengar",
-      "James",
-      "table",
-      "zqxjv",
-      "lapras",
-      "pikachu",
-      "Porygon",
-      "Slaking",
-      "Electrike",
-      "Latios"
-    ]
-  },
-  "pokemon-color-blue": {
-    "accept": [
-      "Squirtle",
-      "Blastoise",
-      "Totodile",
-      "Quagsire",
-      "nidoran female",
-      "mantine",
-      "tapu fini",
-      "golbat",
-      "chewtle",
-      "swampert",
-      "popplio",
-      "azurill",
-      "gible",
-      "croagunk",
-      "mega lucario",
-      "phione",
-      "tangrowth",
-      "seismitoad"
-    ],
-    "reject": [
-      "Charmander",
-      "Psyduck",
-      "Eevee",
-      "Jigglypuff",
-      "James",
-      "table",
-      "zqxjv",
-      "pikachu",
-      "Nidorino",
-      "Magneton",
-      "Latias"
-    ]
-  },
-  "pokemon-color-yellow": {
-    "accept": [
-      "Pikachu",
-      "Psyduck",
-      "Jolteon",
-      "Chingling",
-      "gmax pikachu",
-      "electabuzz",
-      "boltund",
-      "combee",
-      "shuckle",
-      "pichu",
-      "heliolisk",
-      "sunflora",
-      "makuhita",
-      "drowzee",
-      "galvantula",
-      "dedenne"
-    ],
-    "reject": [
-      "Squirtle",
-      "Gengar",
-      "Jigglypuff",
-      "Mewtwo",
-      "James",
-      "table",
-      "zqxjv",
-      "lapras",
-      "mudkip"
-    ]
-  },
-  "pokemon-color-black": {
-    "accept": [
-      "Umbreon",
-      "Snorlax",
-      "Houndoom",
-      "Murkrow",
-      "hydreigon",
-      "deino",
-      "pangoro",
-      "pancham",
-      "grimmsnarl",
-      "alolan marowak",
-      "mandibuzz",
-      "ceruledge",
-      "oinkologne",
-      "lechonk",
-      "volbeat",
-      "black kyurem",
-      "runerigus",
-      "houndour",
-      "banette",
-      "guzzlord",
-      "spectrier",
-      "zoroark",
-      "necrozma",
-      "mega charizard x",
-      "bisharp",
-      "krookodile",
-      "honchkrow",
-      "varoom",
-      "yveltal",
-      "zebstrika"
-    ],
-    "reject": [
-      "Pikachu",
-      "Charmander",
-      "Bulbasaur",
-      "Jigglypuff",
-      "James",
-      "table",
-      "zqxjv",
-      "squirtle",
-      "chansey",
-      "Gothita"
     ]
   },
   "pokemon-tiny": {
@@ -34657,6 +34386,131 @@
       "orisa",
       "roadhog",
       "tracer"
+    ]
+  },
+  "siege-slow": {
+    "accept": [
+      "rook",
+      "doc",
+      "fuze",
+      "monty",
+      "tachanka",
+      "thatcher",
+      "mute",
+      "kaid",
+      "osa",
+      "aruni"
+    ],
+    "reject": [
+      "ash",
+      "jager",
+      "smoke",
+      "caveira"
+    ]
+  },
+  "siege-launch-operator": {
+    "accept": [
+      "ash",
+      "sledge",
+      "thermite",
+      "rook",
+      "tachanka",
+      "twitch",
+      "iq",
+      "pulse",
+      "glaz"
+    ],
+    "reject": [
+      "buck",
+      "hibana",
+      "valkyrie",
+      "caveira"
+    ]
+  },
+  "siege-bomb-room": {
+    "accept": [
+      "kitchen",
+      "cctv",
+      "cash room",
+      "church",
+      "kids bedroom",
+      "garage",
+      "armory",
+      "dining hall",
+      "bird room",
+      "hookah lounge",
+      "penthouse"
+    ],
+    "reject": [
+      "oregon",
+      "thermite",
+      "roof",
+      "helicopter"
+    ]
+  },
+  "siege-shotgun": {
+    "accept": [
+      "m870",
+      "spas 12",
+      "bosg",
+      "acs12",
+      "super shorty",
+      "glaive 12",
+      "tcsg"
+    ],
+    "reject": [
+      "mp5",
+      "r4c",
+      "deagle"
+    ]
+  },
+  "siege-assault-rifle": {
+    "accept": [
+      "r4c",
+      "ak12",
+      "m4",
+      "famas",
+      "l85",
+      "aug",
+      "pcx-33",
+      "scar"
+    ],
+    "reject": [
+      "mp5",
+      "m870",
+      "deagle"
+    ]
+  },
+  "siege-smg": {
+    "accept": [
+      "mp5",
+      "p90",
+      "smg 11",
+      "ump",
+      "scorpion",
+      "vector",
+      "uzk50gi"
+    ],
+    "reject": [
+      "ak12",
+      "m870",
+      "deagle"
+    ]
+  },
+  "siege-pistol": {
+    "accept": [
+      "deagle",
+      "p9",
+      "1911",
+      "luison",
+      "bailiff",
+      "five seven",
+      "vendetta"
+    ],
+    "reject": [
+      "mp5",
+      "m870",
+      "r4c"
     ]
   }
 }
