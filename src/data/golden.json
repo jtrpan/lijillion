@@ -24195,43 +24195,6 @@
       "search and destroy"
     ]
   },
-  "mk-game": {
-    "accept": [
-      "mario kart wii",
-      "mk8",
-      "double dash",
-      "mario kart ds",
-      "mario kart world",
-      "super circuit",
-      "mario kart 64",
-      "mario kart 7",
-      "home circuit",
-      "mario kart arcade gp dx",
-      "mario kart snes",
-      "tour",
-      "MKT",
-      "MKSC",
-      "7",
-      "8",
-      "Mario cart wii",
-      "N64",
-      "SNES",
-      "GameCube",
-      "Mario Cart 64",
-      "Mario Cart 8",
-      "Mario Cart Double Dash"
-    ],
-    "reject": [
-      "diddy kong racing",
-      "mario party",
-      "mario kart 6",
-      "mario kart",
-      "crash team racing",
-      "sonic racing",
-      "mario kart 10",
-      "super mario 64"
-    ]
-  },
   "mk8-track": {
     "accept": [
       "rainbow road",
@@ -24261,201 +24224,6 @@
       "crown city",
       "princess peach",
       "choco island"
-    ]
-  },
-  "mk64-track": {
-    "accept": [
-      "rainbow road",
-      "moo moo farm",
-      "royal raceway",
-      "yoshi valley",
-      "dk jungle parkway",
-      "toads turnpike",
-      "block fort",
-      "kalimari desert",
-      "sherbert land",
-      "frappe snowland",
-      "bowser castle",
-      "skyscraper",
-      "Banshee",
-      "Moo Moo",
-      "Frappe",
-      "Choco",
-      "Big Doughnut",
-      "Jungle"
-    ],
-    "reject": [
-      "moo moo meadows",
-      "baby park",
-      "coconut mall",
-      "peach gardens",
-      "cheep cheep beach",
-      "peach's castle",
-      "maple treeway"
-    ]
-  },
-  "mkds-track": {
-    "accept": [
-      "waluigi pinball",
-      "luigis mansion",
-      "rainbow road",
-      "figure 8 circuit",
-      "tick tock clock",
-      "airship fortress",
-      "baby park",
-      "delfino square",
-      "moo moo farm",
-      "twilight house",
-      "shroom ridge",
-      "dk pass",
-      "bowsers castle",
-      "Airship",
-      "DKs Pass"
-    ],
-    "reject": [
-      "coconut mall",
-      "moo moo meadows",
-      "maple treeway",
-      "mount wario",
-      "grumble volcano",
-      "toad harbor",
-      "koopa cape"
-    ]
-  },
-  "mkworld-track": {
-    "accept": [
-      "rainbow road",
-      "crown city",
-      "boo cinema",
-      "dk spaceport",
-      "moo moo meadows",
-      "airship fortress",
-      "great question block ruins",
-      "toads factory",
-      "dry bones burnout",
-      "sky high sundae",
-      "wario shipyard",
-      "ghost valley 2",
-      "big donut",
-      "MBC",
-      "Moo Moo",
-      "Airship",
-      "Choco",
-      "Acorn",
-      "Sundae",
-      "DK's Pass",
-      "Burnout",
-      "Question mark ruins"
-    ],
-    "reject": [
-      "coconut mall",
-      "baby park",
-      "waluigi pinball",
-      "yoshi valley",
-      "mount wario",
-      "maple treeway",
-      "luigi raceway"
-    ]
-  },
-  "mkworld-driver": {
-    "accept": [
-      "mario",
-      "cow",
-      "princess peach",
-      "dk",
-      "shy guy",
-      "king boo",
-      "goomba",
-      "dolphin",
-      "peepa",
-      "bowser jr",
-      "rocky wrench",
-      "para biddybud",
-      "chargin chuck",
-      "conkdor",
-      "Jr",
-      "Swooper",
-      "Rosa",
-      "Bone",
-      "Baby Rosa"
-    ],
-    "reject": [
-      "diddy kong",
-      "funky kong",
-      "dry bowser",
-      "boo",
-      "link",
-      "king k rool",
-      "petey piranha"
-    ]
-  },
-  "mkwii-vehicle": {
-    "accept": [
-      "mach bike",
-      "flame runner",
-      "bowser bike",
-      "spear",
-      "blue falcon",
-      "wario bike",
-      "bullet bike",
-      "standard kart",
-      "tiny titan",
-      "sugarscoot",
-      "phantom",
-      "mini beast",
-      "honeycoupe",
-      "torpedo",
-      "Mach",
-      "Bullet",
-      "Spear Bike",
-      "Dolphin",
-      "Classic",
-      "Standard",
-      "Falcon",
-      "Star",
-      "Bubble"
-    ],
-    "reject": [
-      "biddybuggy",
-      "pipe frame",
-      "master cycle",
-      "mr scooty",
-      "badwagon",
-      "egg 1",
-      "cloud 9"
-    ]
-  },
-  "mk-battle-course": {
-    "accept": [
-      "block fort",
-      "big donut",
-      "double deck",
-      "skyscraper",
-      "pipe plaza",
-      "luigis mansion",
-      "cookie land",
-      "chain chomp roulette",
-      "battle stadium",
-      "twilight house",
-      "tilt a kart",
-      "wuhu town",
-      "funky stadium",
-      "Donut",
-      "Double Decker",
-      "Funky",
-      "Wuhu",
-      "Lunar",
-      "big doughnut",
-      "wuhu island"
-    ],
-    "reject": [
-      "rainbow road",
-      "coconut mall",
-      "baby park",
-      "royal raceway",
-      "final destination",
-      "nuketown",
-      "peach gardens"
     ]
   },
   "hs-keyword": {
@@ -34096,6 +33864,136 @@
       "m77",
       "ares",
       "longshot"
+    ]
+  },
+  "destiny-event": {
+    "accept": [
+      "iron banner",
+      "trials",
+      "dawning",
+      "festival of the lost",
+      "solstice",
+      "srl",
+      "guardian games",
+      "queens wrath"
+    ],
+    "reject": [
+      "last wish",
+      "gambit",
+      "crucible"
+    ]
+  },
+  "destiny-weapon-type": {
+    "accept": [
+      "hand cannon",
+      "shotgun",
+      "sniper",
+      "smg",
+      "bow",
+      "glaive",
+      "lfr",
+      "trace rifle"
+    ],
+    "reject": [
+      "crossbow",
+      "thunderlord",
+      "knife"
+    ]
+  },
+  "destiny-stat": {
+    "accept": [
+      "super",
+      "health",
+      "grenade",
+      "melee",
+      "mobility",
+      "resilience",
+      "strength"
+    ],
+    "reject": [
+      "charisma",
+      "dexterity",
+      "light"
+    ]
+  },
+  "destiny-class-ability": {
+    "accept": [
+      "triple jump",
+      "rift",
+      "barricade",
+      "dodge",
+      "blink",
+      "thruster",
+      "phoenix dive",
+      "acrobats dodge"
+    ],
+    "reject": [
+      "nova bomb",
+      "snare bomb",
+      "glimmer"
+    ]
+  },
+  "marathon-heavy-gun": {
+    "accept": [
+      "bully",
+      "magnum",
+      "impact",
+      "repeater",
+      "twin tap",
+      "maverick"
+    ],
+    "reject": [
+      "m77",
+      "longshot",
+      "v75"
+    ]
+  },
+  "marathon-unique-gun": {
+    "accept": [
+      "the boss",
+      "salt wages",
+      "quicksight",
+      "final inferno",
+      "snake bite",
+      "drrvish"
+    ],
+    "reject": [
+      "m77",
+      "gjallarhorn",
+      "longshot"
+    ]
+  },
+  "siege-rank": {
+    "accept": [
+      "copper",
+      "bronze",
+      "silver",
+      "gold",
+      "plat",
+      "emerald",
+      "diamond",
+      "champion"
+    ],
+    "reject": [
+      "iron",
+      "radiant",
+      "master"
+    ]
+  },
+  "siege-camera-operator": {
+    "accept": [
+      "valk",
+      "echo",
+      "twitch",
+      "maestro",
+      "zero",
+      "mozzie",
+      "skopos"
+    ],
+    "reject": [
+      "pulse",
+      "thermite",
+      "lion"
     ]
   }
 }
