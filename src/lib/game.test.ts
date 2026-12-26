@@ -478,7 +478,9 @@ test("Nerf This!: wrong guesses never change the prompt; two lost lives do", () 
   hi(20_000); tick(r, f, 20_000);
   hi(23_000); tick(r, f, 23_000, () => 0);
   assert.deepEqual([r.phase, r.holder, r.asked.length], ["round", "b", 1], "a lost a life, b gets the same one");
-  hi(43_000); tick(r, f, 43_000);
+  hi(43_000);
+  assert.ok(!tick(r, f, 43_999, () => 0, 1000), "b isn't the host: a second for the answer to get here");
+  tick(r, f, 44_000, () => 0, 1000);
   assert.deepEqual([r.phase, r.holder, f.deal, r.seats.map((s) => s.lives)], ["swap", "c", true, [1, 1, 2]], "two lost a life on it: a new prompt");
 });
 

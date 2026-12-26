@@ -6,6 +6,8 @@ import { key, validAnswers } from "./match.ts";
 import { judge, type Outcome } from "./scoring.ts";
 
 export const COUNTDOWN = 3000, SWAP = 3000, FREEZE = 2200, MAX_SEATS = 16, GONE = 15_000;
+/** An answer from another browser needs up to a second to get here: the mech waits that long, so nobody loses a life to lag. */
+export const LAG = 1000;
 const FUSE = [20_000, 30_000] as const;
 
 /** What the host can change in the lobby: [label, choices]. */
@@ -212,8 +214,8 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   clear(r, f, id, now, none ? "🔥 You said every single answer!" : undefined);
 }
 
-/** The clock. True when something changed. */
-export function tick(r: Room, f: Fuse, now: number, rand = Math.random): boolean {
+/** The clock. True when something changed. `lag`: how much longer to wait for a holder who isn't the host. */
+export function tick(r: Room, f: Fuse, now: number, rand = Math.random, lag = 0): boolean {
   let changed = false;
   for (const s of [...r.seats]) {
     if (s.id === r.host) s.seen = now;
@@ -234,7 +236,7 @@ export function tick(r: Room, f: Fuse, now: number, rand = Math.random): boolean
     return true;
   }
   const s = seat(r, r.holder);
-  if (r.phase !== "round" || now < f.ends || !s) return changed;
+  if (r.phase !== "round" || !s || now < f.ends + (s.id === r.host ? 0 : lag)) return changed;
   s.lives--;
   r.q?.missed.push(s.id);
   event(r, { kind: "pop", who: s.id });

@@ -360,14 +360,14 @@ try {
   });
 
   // ── Nerf This!: several browsers in one lobby, over a stand-in for the public relays ──
-  function fakeRelay() {
+  function fakeRelay(delay = 0) {
     const subs = new Set();
     return { subs, plug: (ctx) => ctx.routeWebSocket(/\/mqtt$/, (ws) => {
       ws.onMessage((m) => {
         const type = m[0] >> 4;
         if (type === 1) ws.send(Buffer.from([0x20, 2, 0, 0]));
         if (type === 8) subs.add(ws), ws.send(Buffer.from([0x90, 3, 0, 1, 0]));
-        if (type === 3) for (const s of subs) s.send(m);
+        if (type === 3) setTimeout(() => { for (const s of subs) s.send(m); }, delay);
         if (type === 12) ws.send(Buffer.from([0xd0, 0]));
       });
       ws.onClose(() => subs.delete(ws));
@@ -462,6 +462,32 @@ try {
     check("bomb: leaving a match asks twice", await seen(b.page.getByText("TAP AGAIN TO LEAVE")));
     check("bomb: no errors", ![a, b, c].some((q) => q.errors.length), [a, b, c].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b, c].map((q) => q.close()));
+  });
+
+  test("bomb slow", async () => {
+    const relay = fakeRelay(500), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a);
+    const b = await friend(relay, "Berke", { path: `?room=${code}` }); await sit(b);
+    await b.page.getByTestId("code").waitFor();
+    await a.page.getByRole("button", { name: "All off" }).click();
+    await a.page.getByRole("button", { name: /F1/ }).click();
+    await a.page.getByRole("button", { name: "Start the show" }).click();
+    await holding(a.page).waitFor({ timeout: 25_000 });
+    const [x, y] = options(await question(a.page));
+    await say(a.page, x);
+    await holding(b.page).waitFor();
+    const quick = async (text, want) => {
+      await b.page.locator("#answer").fill(text);
+      return b.page.evaluate((w) => new Promise((ok) => {
+        const t = performance.now(), look = () => document.body.innerText.includes(w) ? ok(Math.round(performance.now() - t)) : performance.now() - t > 3000 ? ok(9999) : requestAnimationFrame(look);
+        document.querySelector("#answer").form.requestSubmit();
+        look();
+      }), want);
+    };
+    const ms = [await quick("zzqx", "“zzqx”? Nope"), await quick(x, "ALREADY SAID"), await quick(y, `✅ ${y}!`)];
+    check("bomb: over a slow relay (1 s there and back) the verdict is there at once", Math.max(...ms) < 150, `${ms.join(" ")} ms`);
+    check("...and the host agrees", (await shown(holding(a.page))) && await shown(a.page.getByLabel("Already said").getByText(y)));
+    check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
+    await Promise.all([a, b].map((q) => q.close()));
   });
 
   test("bomb host leaves", async () => {

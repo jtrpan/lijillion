@@ -343,6 +343,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     repeat: `🔁 ALREADY SAID: “${last.text}”${said ? `, by ${said.who === me.id ? "you" : name(said.who)}` : ""}.${last.who === me.id ? " Keep guessing!" : ""}`,
     ask: `${name(last.who)}: “${last.text}”? ${last.message ?? ""}`,
   }[last.kind as "pass" | "miss" | "repeat" | "ask"];
+  const sending = s.sending;
   const swap = room.phase === "swap", boom = swap && (end?.kind === "pop" || end?.kind === "out");
   const same = boom && !!end && stays(room, end.q);
   const color = COLORS[((room.q?.n ?? 1) - 1) % COLORS.length];
@@ -414,7 +415,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
         <p className="text-center font-bold text-ink/70">{me.playing ? "You're out. Enjoy the show." : "You're watching. You're in the next match."}</p>
       )}
       <p aria-live="polite" className="min-h-5 text-sm text-ink/75">
-        {round && (s.sending ? <span className="font-bold">⏳ “{s.sending}”…</span> : nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "화이팅! Go go go!" : ""))}
+        {round && (sending ? <Sending {...sending} /> : nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "화이팅! Go go go!" : ""))}
         {reading && "It hasn't started yet. Read, and type your answer."}
       </p>
 
@@ -428,6 +429,13 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       )}
     </div>
   );
+}
+
+/** My answer on its way to the host: right or wrong straight away, when this browser knows. */
+function Sending({ text, o, said }: NonNullable<Session["sending"]>) {
+  if (!o) return <span className="font-bold">⏳ “{text}”…</span>;
+  if (o.points && !said) return <span className="block rounded-2xl bg-green-300 px-4 py-2 text-lg leading-snug font-black text-black">✅ {o.matched}! +{o.points}</span>;
+  return <span className="block rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{said ? `🔁 ALREADY SAID: “${text}”.` : `“${text}”? Nope.`} Keep guessing!</span>;
 }
 
 /** Everyone in a circle, you at the bottom, and the mech flying from one to the next. */
