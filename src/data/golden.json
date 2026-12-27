@@ -780,7 +780,6 @@
     "reject": [
       "Infinity Blade",
       "Raidriar",
-      "Queen Elowen",
       "Fireball",
       "Garrick",
       "Ren",
@@ -7726,8 +7725,7 @@
     "reject": [
       "Waterdeep",
       "Baldur's Gate",
-      "Neverwinter",
-      "Roanoke"
+      "Neverwinter"
     ]
   },
   "campaign-creature": {
@@ -7822,8 +7820,7 @@
     "reject": [
       "Harpers",
       "Zhentarim",
-      "Red Wizards",
-      "House Aldren"
+      "Red Wizards"
     ]
   },
   "berke-roast": {
@@ -22126,6 +22123,149 @@
       "camel"
     ]
   },
+  "garrick-moment": {
+    "accept": [
+      "Threw DiaJosh in the water",
+      "Cast Zone of Truth",
+      "Hit someone with his hammer",
+      "Took General Tao's vow",
+      "Got kicked out of the Eon Concord",
+      "Wanted DiaJosh dead",
+      "Told Grubble a joke",
+      "Banished Wuxia"
+    ],
+    "reject": [
+      "got married",
+      "bought a horse"
+    ]
+  },
+  "campaign-quote": {
+    "accept": [
+      "TOBU KILL",
+      "EAT EAT EAT",
+      "Do not turn around",
+      "LALALALALA",
+      "Keep going east",
+      "I don't give a shit",
+      "I'm sorry, they had my family",
+      "Pick one"
+    ],
+    "reject": [
+      "to be or not to be",
+      "winter is coming"
+    ]
+  },
+  "campaign-crossover": {
+    "accept": [
+      "Destiny",
+      "Hearthstone",
+      "Zhonya's Hourglass",
+      "McDonald's",
+      "A glock",
+      "Josh",
+      "Fentanyl",
+      "Slenderman"
+    ],
+    "reject": [
+      "harry potter",
+      "pikachu"
+    ]
+  },
+  "ren-aurelin-attempt": {
+    "accept": [
+      "Holding her hand",
+      "Asking for a hug",
+      "Offering her a Fenta-Fuel",
+      "Begging for a heal",
+      "Sitting next to her",
+      "Telling her to help in the kitchen",
+      "Introducing his girlfriend",
+      "Petting her horse"
+    ],
+    "reject": [
+      "proposed in space",
+      "bought her a castle"
+    ]
+  },
+  "campaign-verity-vision": {
+    "accept": [
+      "Aurelin's wedding",
+      "DiaJosh",
+      "Ren as a monster",
+      "The Hatman",
+      "Garrick executing a man",
+      "Aurelin and Raidriar's joust",
+      "Shiori's shrine",
+      "Ren eating a soldier"
+    ],
+    "reject": [
+      "a dragon egg",
+      "old betsy"
+    ]
+  },
+  "old-betsy": {
+    "accept": [
+      "Ren milked her",
+      "She got slaughtered",
+      "Spaceius dressed her as a bush",
+      "We gave her to the pigmen",
+      "A farmer gave her to us",
+      "Ren tried to hand her over alive",
+      "She walked through the Pigmen Forest",
+      "She got spanked"
+    ],
+    "reject": [
+      "she flew",
+      "became mayor"
+    ]
+  },
+  "outpost-find": {
+    "accept": [
+      "A pocket watch",
+      "A lockbox",
+      "A spyglass",
+      "A bell",
+      "A medical kit",
+      "Gold",
+      "The commander's orders",
+      "A spell scroll"
+    ],
+    "reject": [
+      "sombrero",
+      "a horse"
+    ]
+  },
+  "campaign-npc-gift": {
+    "accept": [
+      "Wuxia's Hourglass",
+      "Tracking coins",
+      "Old Betsy",
+      "Poisoned tea",
+      "Potion of Fire Breath",
+      "Wuxia's bell",
+      "Takeda's portrait",
+      "A map"
+    ],
+    "reject": [
+      "a car",
+      "fenta fuel"
+    ]
+  },
+  "bathhouse-ledger": {
+    "accept": [
+      "Lucy",
+      "Cindy",
+      "Fred",
+      "Sleezy",
+      "Rodrick",
+      "Yushin",
+      "Bastion"
+    ],
+    "reject": [
+      "old betsy",
+      "skrolk"
+    ]
+  },
   "f1-champion": {
     "accept": [
       "hamilton",
@@ -27029,8 +27169,7 @@
       "village elder"
     ],
     "reject": [
-      "Strahd",
-      "Annabelle"
+      "Strahd"
     ]
   },
   "spaceius-spell": {
@@ -28630,27 +28769,6 @@
     ],
     "reject": [
       "Fireball"
-    ]
-  },
-  "infinity-blade": {
-    "accept": [
-      "Dodge",
-      "Epic Games",
-      "Donald Mustard",
-      "Galath",
-      "gems",
-      "armor",
-      "magic",
-      "combo",
-      "iphone",
-      "dual wield",
-      "ausar the vile",
-      "isaline",
-      "troy baker",
-      "super move"
-    ],
-    "reject": [
-      "Fortnite"
     ]
   },
   "zero-sugar-drink": {

@@ -129,17 +129,6 @@ export default {
     const r = await wide({ cats: ["Cuts of beef", "Cuts of pork", "Smoked meat", "Edible fungi", "Leaf vegetables", "Condiments", "Salumi", "Hot sauces"], pages: ["List of vegetables", "List of culinary fruits", "List of sausages", "List of sauces", "List of types of seafood"] })();
     return { ...r, source: `${r.source} + our cheese and herb lists`, tiers: flat("deep-cut", unique([...r.tiers["deep-cut"], ...listFile("CHEESES"), ...listFile("SPICES_AND_HERBS")]).filter((n) => !/ice-cream|Company|Foods$|Sauces and Snacks|Gourmet|^(Ro-Tel|Salumeria|Salumi|Le Snak|Nali Sauce)$/i.test(n))) };
   },
-  // "Anything from the series": every page on the Infinity Blade wiki.
-  INFINITY_BLADE: async () => {
-    const names = [];
-    for (let from = ""; from !== undefined;) {
-      const r = await get(`https://infinityblade.fandom.com/api.php?action=query&list=allpages&aplimit=500&apfilterredir=nonredirects&format=json&apfrom=${encodeURIComponent(from)}`);
-      names.push(...r.query.allpages.map((p) => noParen(p.title)));
-      from = r.continue?.apcontinue;
-    }
-    const ok = unique(names).filter((n) => !/ in Infinity Blade|^Archives|Wiki|\/|^(Goals|Mods|Keys|Currency|Codex|Dice|Box|Cardboard|Fortnite|Official Podcasts)$/.test(n));
-    return { source: "Infinity Blade Wiki: every article", tiers: flat("deep-cut", ok.filter((n) => !isCommonWord(n))), exact: ok.filter((n) => isCommonWord(n)) };
-  },
   OTTAWA_SPORTS_TEAMS: wide({ cats: ["Sports clubs and teams in Ottawa", "Ice hockey teams in Ottawa", "Soccer clubs in Ottawa", "Defunct sports clubs and teams in Ottawa"], drop: /^Ottawa (Senators|67's|Lynx)$/ }),
   // Songs and albums that redirect to their artist aren't the artist.
   YG_ARTISTS: wide({ cats: ["YG Entertainment artists"], drop: /discography|^(Rosario|Rain Song|Time and Fallen Leaves|My Type|Awesome Phone Song|Oddatelier|103%|You and I|Blue Rose|4:44|PSY [Ff]rom [Tt]he PSYcho World!|Final Love Song|Roses are rosie|Be with Me|Chiquita|P\.K|YG Treasure Box)$/ }),
