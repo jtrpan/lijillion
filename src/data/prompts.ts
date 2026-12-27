@@ -18566,6 +18566,8 @@ export const PROMPTS: Prompt[] = [
         funFact: "Dwight's cousin. He's played by Michael Schur, one of the show's writers." },
       { text: "Ben Franklin", aliases: ["Benjamin Franklin"], tier: "deep-cut", points: 85,
         note: "The educational impersonator Jim hired for Phyllis's bachelorette party. Dwight still had questions." },
+      { text: "Hunter Raymond", aliases: ["Hunter"], tier: "deep-cut", points: 85,
+        note: "Jan's assistant, and a musician. 'That One Night' was about a lot more than one night." },
     ],
   },
 
@@ -18577,7 +18579,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["Friends wiki (friends.fandom.com), Category:Characters, retrieved 2026-12-17"],
     alsoValid: "FRIENDS_CHARACTERS",
     headByHand: true,
-    listAliases: {"Will":"Will Colbert","Chip":"Chip Matthews","Chandler's Dad":"Charles Bing","Chandler's Mom":"Nora Tyler Bing","Susie Underpants":"Susie Moss"},
+    listAliases: {"Will":"Will Colbert","Chip":"Chip Matthews","Chandler's Dad":"Charles Bing","Chandler's Mom":"Nora Tyler Bing","Susie Underpants":"Susie Moss","Crap Bag":"Mike Hannigan"},
     answers: [
       { text: "Regina Phalange", aliases: ["Regina"], tier: "rare", points: 60,
         note: "Phoebe's fake name for absolutely every occasion. The plane has a left phalange, too." },
@@ -19039,7 +19041,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata (from The Simpsons), plus a few it misses.",
     sources: ["Wikidata (query.wikidata.org): Simpsons characters, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "SIMPSONS_CHARACTERS",
-    listAliases: {"Patty":"Patty Bouvier","Gil":"Gil Gunderson","Jasper":"Jasper Beardsley","Ms. Hoover":"Elizabeth Hoover","Miss Hoover":"Elizabeth Hoover","Bob":"Sideshow Bob","Ralph":"Ralph Wiggum","Skinner":"Principal Skinner","Willie":"Groundskeeper Willie","Abe":"Grampa Simpson","Grampa Abe":"Grampa Simpson","Chalmers":"Superintendent Chalmers","Captain McCallister":"Sea Captain","McCallister":"Sea Captain","Professor Lombardo":"Lombardo","Snake":"Snake Jailbird","Rod":"Rod Flanders","Ling":"Ling Bouvier","Seymour":"Principal Skinner","Seymour Skinner":"Principal Skinner","Herb":"Herbert Powell","Grandpa":"Grampa Simpson","Rod and Todd":"Rod Flanders","Ralphie":"Ralph Wiggum","Bart's teacher":"Edna Krabappel","Martin":"Martin Prince","Lenny and Carl":"Lenny Leonard","Francesca":"Francesca Terwilliger","Skinner's Mom":"Agnes Skinner","Skinner's Mother":"Agnes Skinner","Old Gil":"Gil Gunderson"},
+    listAliases: {"Patty":"Patty Bouvier","Gil":"Gil Gunderson","Jasper":"Jasper Beardsley","Ms. Hoover":"Elizabeth Hoover","Miss Hoover":"Elizabeth Hoover","Bob":"Sideshow Bob","Ralph":"Ralph Wiggum","Skinner":"Principal Skinner","Willie":"Groundskeeper Willie","Abe":"Grampa Simpson","Grampa Abe":"Grampa Simpson","Chalmers":"Superintendent Chalmers","Captain McCallister":"Sea Captain","McCallister":"Sea Captain","Professor Lombardo":"Lombardo","Snake":"Snake Jailbird","Rod":"Rod Flanders","Ling":"Ling Bouvier","Seymour":"Principal Skinner","Seymour Skinner":"Principal Skinner","Herb":"Herbert Powell","Grandpa":"Grampa Simpson","Rod and Todd":"Rod Flanders","Ralphie":"Ralph Wiggum","Bart's teacher":"Edna Krabappel","Martin":"Martin Prince","Lenny and Carl":"Lenny Leonard","Francesca":"Francesca Terwilliger","Skinner's Mom":"Agnes Skinner","Skinner's Mother":"Agnes Skinner","Old Gil":"Gil Gunderson","Bleeding Gums":"Bleeding Gums Murphy"},
     answers: [
       { text: "Homer Simpson", aliases: ["Homer", "Mr Plow", "Homer J Simpson"], tier: "plankton", points: 10,
         note: "D'oh. Nuclear safety inspector, which explains the fish." },
@@ -19652,7 +19654,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Characters on Wikidata from the show or the books, plus the Game of Thrones fan wiki's full cast.",
     sources: ["Wikidata (query.wikidata.org): Game of Thrones characters, ranked by sitelinks, retrieved 2026-12-12", "Game of Thrones Wiki (gameofthrones.fandom.com): Individuals from Game of Thrones"],
     alsoValid: "GOT_CHARACTERS",
-    listAliases: {"The Mountain":"Gregor Clegane","Mountain":"Gregor Clegane","Viserys":"Viserys Targaryen","Septa Unella":"Unella","Maester Pycelle":"Pycelle","Grand Maester Pycelle":"Pycelle","Dunk":"Duncan the Tall","Ser Duncan":"Duncan the Tall","Egg":"Aegon V Targaryen","The Spider":"Varys","Meera":"Meera Reed","Beric":"Beric Dondarrion","Dolorous Edd":"Eddison Tollett","Edd":"Eddison Tollett","Eddison":"Eddison Tollett","Eddison Tollet":"Eddison Tollett","Cat":"Catelyn Stark","Lancel":"Lancel Lannister","Hizdahr":"Hizdahr zo Loraq","Dickon":"Dickon Tarly","Bran the Broken":"Bran Stark","Faceless man":"Jaqen H'ghar","Lord Royce":"Yohn Royce","Lord Commander Mormont":"Jeor Mormont"},
+    listAliases: {"The Mountain":"Gregor Clegane","Mountain":"Gregor Clegane","Viserys":"Viserys Targaryen","Septa Unella":"Unella","Maester Pycelle":"Pycelle","Grand Maester Pycelle":"Pycelle","Dunk":"Duncan the Tall","Ser Duncan":"Duncan the Tall","Egg":"Aegon V Targaryen","The Spider":"Varys","Meera":"Meera Reed","Beric":"Beric Dondarrion","Dolorous Edd":"Eddison Tollett","Edd":"Eddison Tollett","Eddison":"Eddison Tollett","Eddison Tollet":"Eddison Tollett","Cat":"Catelyn Stark","Lancel":"Lancel Lannister","Hizdahr":"Hizdahr zo Loraq","Dickon":"Dickon Tarly","Bran the Broken":"Bran Stark","Faceless man":"Jaqen H'ghar","Lord Royce":"Yohn Royce","Lord Commander Mormont":"Jeor Mormont","Shame nun":"Unella"},
     answers: [
       { text: "Ghost", aliases: ["Jon's direwolf"], tier: "rare", points: 60,
         note: "Jon's direwolf. Lost an ear for him, and Jon left without a pat. We saw that, Jon." },
@@ -19719,7 +19721,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Canadian singers, rappers, players, DJs and bands on Wikidata (pages in 15+ languages), plus a few it misses.",
     sources: ["Wikidata (query.wikidata.org): Canadian musicians and bands, ranked by sitelinks, retrieved 2026-12-12"],
     alsoValid: "CANADIAN_MUSICIANS",
-    listAliases: {"BTO":"Bachman–Turner Overdrive","Sam Roberts Band":"Sam Roberts"},
+    listAliases: {"BTO":"Bachman–Turner Overdrive","Sam Roberts Band":"Sam Roberts","Alanis":"Alanis Morissette"},
     answers: [
       { text: "Arkells", tier: "deep-cut", points: 85,
         note: "From Hamilton. Will play your city, your arena and probably your cousin's wedding." },
@@ -20257,6 +20259,8 @@ export const PROMPTS: Prompt[] = [
         note: "Legal in Canada, but Italian. Whiff." },
       { text: "Hawaiian pizza", tier: "one-in-a-krillion", points: 100,
         funFact: "Invented in Chatham, Ontario, in 1962 by a restaurant owner named Sam Panopoulos." },
+      { text: "Double-double", aliases: ["Double double"], tier: "deep-cut", points: 85,
+        note: "Two cream, two sugar. It got into the Canadian Oxford Dictionary in 2004, right before the deadline." },
     ],
   },
 
@@ -20524,7 +20528,7 @@ export const PROMPTS: Prompt[] = [
     alsoValid: "ASSASSINS_CREED_GAMES",
     headByHand: true,
     answers: [
-      { text: "Assassin's Creed Black Flag Resynced", aliases: ["Black Flag Resynced", "AC Black Flag Resynced"], tier: "deep-cut", points: 85,
+      { text: "Assassin's Creed Black Flag Resynced", aliases: ["Black Flag Resynced", "AC Black Flag Resynced", "Resynced"], tier: "deep-cut", points: 85,
         note: "The Black Flag remake, out since July 2026. Same shanties, better water." },
       { text: "Assassin's Creed The Ezio Collection", aliases: ["The Ezio Collection", "Ezio Collection", "AC The Ezio Collection"], tier: "deep-cut", points: 85,
         note: "Three Ezio games in one. The faces got worse somehow. There's a famous one." },
@@ -20705,7 +20709,7 @@ export const PROMPTS: Prompt[] = [
         note: "Chrissy, wake up. I don't like this." },
       { text: "Jason Carver", aliases: ["Jason"], tier: "deep-cut", points: 85,
         note: "Basketball captain with a speech ready. Nobody has ever been so confident and so wrong." },
-      { text: "Dr. Owens", aliases: ["Sam Owens"], tier: "deep-cut", points: 85,
+      { text: "Dr. Owens", aliases: ["Sam Owens", "Owens"], tier: "deep-cut", points: 85,
         note: "The nice government doctor. We waited three seasons for the twist, and he was just nice." },
       { text: "Dmitri Antonov", aliases: ["Enzo", "Dmitri"], tier: "deep-cut", points: 85,
         note: "'Enzo'. A prison guard who took a bribe and ended up fighting a monster with a sword." },
@@ -21096,6 +21100,8 @@ export const PROMPTS: Prompt[] = [
         note: "That's a whole pizza, not a topping. Whiff." },
       { text: "Corn", aliases: ["Sweet corn"], tier: "one-in-a-krillion", points: 100,
         funFact: "In China, Pizza Hut put corn on its pizzas to fit local tastes, along with crab sticks and tuna." },
+      { text: "Pastırma", aliases: ["Pastirma", "Basturma"], tier: "deep-cut", points: 85,
+        note: "Spiced, air-dried beef. Berke's side of the pizza, and you can smell it from the elevator." },
     ],
   },
 
