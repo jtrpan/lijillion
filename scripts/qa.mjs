@@ -1,10 +1,11 @@
 // Browser QA of the production build: node scripts/qa.mjs [--shots <dir>] [--only <text>] [--dist <dir>] [--port <n>] [--heavy]   (after `npx vite build`; ~75 s)
 // --heavy adds the slow-phone check of the 225k-game list (+30 s). Needs Playwright with Chromium installed globally (not a dependency of the game): NODE_PATH="$(npm root -g)" node scripts/qa.mjs
 import { spawn } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { crc32, deflateSync } from "node:zlib";
 import "../src/lib/lists-node.ts";
 import { diveFor, PLAYABLE } from "../src/lib/daily.ts";
 import { INTRO_MESSAGE } from "../src/data/prompts.ts";
@@ -39,17 +40,24 @@ async function run({ name, fn }) {
   console.log(`      ${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`);
 }
 
+/** A plain 64 x 64 PNG in one colour. */
+const square = (rgb) => {
+  const part = (type, data) => { const b = Buffer.concat([Buffer.from(type), data]), n = Buffer.alloc(4), c = Buffer.alloc(4); n.writeUInt32BE(data.length); c.writeUInt32BE(crc32(b)); return Buffer.concat([n, b, c]); };
+  const head = Buffer.from([0, 0, 0, 64, 0, 0, 0, 64, 8, 2, 0, 0, 0]), row = Buffer.from([0, ...Array(64).fill(rgb).flat()]);
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part("IHDR", head), part("IDAT", deflateSync(Buffer.concat(Array(64).fill(row)))), part("IEND", Buffer.alloc(0))]);
+};
+
 /** A fresh player: `at` = the faked local clock, `save` = localStorage before the first visit. */
-async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}, sw = false, init, path = "", ...opts } = {}) {
+async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}, sw = false, init, path = "", base = BASE, ...opts } = {}) {
   const ctx = await browser.newContext({ viewport: { width: SIZES[size][0], height: SIZES[size][1] }, hasTouch: size !== "desktop", serviceWorkers: sw ? "allow" : "block", permissions: ["clipboard-read", "clipboard-write"], ...opts });
   const page = await ctx.newPage(), errors = [], outside = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  ctx.on("request", (r) => /^(data|blob):/.test(r.url()) || r.url().startsWith(BASE) || outside.push(r.url()));
+  ctx.on("request", (r) => /^(data|blob):/.test(r.url()) || r.url().startsWith(base) || outside.push(r.url()));
   if (init) await page.addInitScript(init);
   await page.addInitScript((s) => { try { if (!sessionStorage.qa) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.qa = 1; } catch { /* storage blocked */ } }, save);
   if (at) await page.clock.install({ time: new Date(at) });
-  await page.goto(BASE + path);
+  await page.goto(base + path);
   await page.getByRole("button", { name: "Practice" }).waitFor();
   return { ctx, page, errors, outside, close: () => ctx.close() };
 }
@@ -296,12 +304,12 @@ try {
   test("keyboard", async () => {
     const { page, close } = await player({ size: "desktop" });
     const stops = [], unseen = [];
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 9; i++) {
       await page.keyboard.press("Tab");
       const [name, ring] = await page.evaluate(() => { const e = document.activeElement; return [(e.getAttribute("aria-label") ?? e.textContent).trim().slice(0, 16), getComputedStyle(e).outlineStyle !== "none" && parseFloat(getComputedStyle(e).outlineWidth) >= 2]; });
       stops.push(name); if (!ring) unseen.push(name);
     }
-    check("Tab goes header → Queue Up → rope → climber → modes → packs, always with a visible ring", !unseen.length && /Queue/.test(stops[2]) && /rope/.test(stops[3]) && /Practice/.test(stops[5]), stops.join(", "));
+    check("Tab goes header → Queue Up → modes → packs, always with a visible ring", !unseen.length && /Queue/.test(stops[2]) && /Practice/.test(stops[3]), stops.join(", "));
     await page.getByRole("button", { name: "Queue Up" }).focus();
     await page.keyboard.press("Enter");
     for (let i = 0; i < 7; i++) {
@@ -629,31 +637,59 @@ try {
     await close();
   });
 
-  test("heroes", async () => {
+  test("flyers", async () => {
     const { page, errors, close } = await player();
-    await page.getByRole("radio", { name: "Dusk" }).click(); await page.getByRole("radio", { name: "Green rope" }).click();
-    await page.reload();
-    const on = (name) => page.getByRole("radio", { name }).isChecked();
-    await page.getByRole("radio", { name: "Dusk" }).waitFor();
-    check("heroes: climber and rope are remembered", (await on("Dusk")) && (await on("Green rope")) && !(await on("Orange rope")));
+    check("no hero select on the start screen", !(await page.getByRole("radio").count()) && !(await page.getByText(/hero select/i).count()));
     await page.clock.runFor(17_000);
-    check("heroes: one flyer at a time", (await page.locator(".flyer").count()) === 1);
+    check("one flyer at a time", (await page.locator(".flyer").count()) === 1);
     await queue(page);
     const p = await current(page), secs = (sel) => page.evaluate((s) => Math.max(...document.getAnimations().filter((a) => a.effect.target?.closest(s)).map((a) => a.effect.getComputedTiming().endTime)) / 1000, sel);
-    check("heroes: on the rope during a question", (await page.locator(".rappel-round img").first().getAttribute("src")).length > 20 && (await page.locator(".ropes").evaluate((e) => getComputedStyle(e).getPropertyValue("--rope"))) === "#5fe08a");
+    check("the rope is there", await page.locator(".ropes .rope").isVisible());
+    if (!existsSync(join(ROOT, "src/sprites/climb-attacker.png"))) check("nobody on it until the attacker is drawn", !(await page.locator(".rappel").count()));
     check("drone feed: under a second", (await secs(".drone")) < 1, String(await secs(".drone")));
-    await say(page, p.answers.find((a) => a.tier === "deep-cut")?.text ?? good(p));
-    await page.locator(".rappel-up").waitFor({ state: "attached" });
+    const wipe = p.answers.find((a) => a.tier === "deep-cut");
+    await say(page, wipe?.text ?? good(p));
+    await page.locator(".breach").waitFor({ state: "attached" });
     check("breach: the boards are gone within a second", (await secs(".breach")) <= 1, String(await secs(".breach")));
-    if (p.answers.some((a) => a.tier === "deep-cut")) check("flyers: a squad on a Team Wipe", (await page.locator(".flyer").count()) >= 4, String(await page.locator(".flyer").count()));
-    await page.clock.runFor(2000); await next(page); await current(page);
-    await page.clock.runFor(26_000);
-    const hangs = (pose) => page.locator(`.rappel-slip[data-pose=${pose}]`).waitFor({ state: "attached", timeout: 3000 }).then(() => true, () => false);
-    check("heroes: a whiff slips", await hangs("slip"));
-    await page.clock.runFor(2000);
-    check("...and catches", await hangs("climb"));
-    check("heroes: no errors", !errors.length, errors.join(" | "));
+    if (wipe) check("a squad on a Team Wipe", (await page.locator(".flyer").count()) >= 4, String(await page.locator(".flyer").count()));
+    check("no errors", !errors.length, errors.join(" | "));
     await close();
+  });
+
+  // The climber, with throwaway pictures: a copy of the game gets them and is built, so they never touch src/sprites.
+  test("climber", async () => {
+    const copy = mkdtempSync(join(tmpdir(), "lijillion-climber-")), at = `http://localhost:${PORT + 1}/`;
+    let served;
+    try {
+      for (const f of ["src", "scripts", "public", "index.html", "package.json", "tsconfig.json", "vite.config.ts"]) cpSync(join(ROOT, f), join(copy, f), { recursive: true });
+      symlinkSync(join(ROOT, "node_modules"), join(copy, "node_modules"));
+      const art = join(copy, "src/sprites");
+      for (const f of readdirSync(art)) if (/-attacker/i.test(f)) rmSync(join(art, f));
+      for (const [f, rgb] of [["climb-attacker", [200, 60, 60]], ["climb-attacker-2", [60, 200, 60]], ["slip-attacker", [60, 60, 200]]]) writeFileSync(join(art, `${f}.png`), square(rgb));
+      const vite = join(copy, "node_modules/vite/bin/vite.js");
+      await new Promise((ok, no) => spawn(process.execPath, [vite, "build"], { cwd: copy, stdio: "ignore" }).on("exit", (c) => (c ? no(new Error("the copy didn't build")) : ok())));
+      served = spawn(process.execPath, [vite, "preview", "--port", String(PORT + 1), "--strictPort", "--bypass-lock"], { cwd: copy, stdio: "ignore" });
+      for (let i = 0; i < 50 && !(await fetch(at).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200));
+      const { page, errors, close } = await player({ base: at });
+      const src = (sel) => page.locator(`${sel} img`).evaluateAll((e) => e.map((x) => x.src)), hangs = (sel) => page.locator(sel).waitFor({ state: "attached", timeout: 3000 }).then(() => true, () => false);
+      await queue(page);
+      const p = await current(page), [still] = await src(".rappel-round");
+      check("climber: on the rope during a question", !!still && (await page.locator(".rappel-round img").first().evaluate((i) => i.naturalWidth)) === 64);
+      await say(page, p.answers.find((a) => a.tier === "deep-cut" || a.tier === "rare").text);
+      check("...climbs on a hit, both frames", (await hangs(".rappel-up[data-pose=climb]")) && (await src(".rappel-up")).length === 2);
+      await page.clock.runFor(2000);
+      check("...cheers after a Headshot or better (not drawn: the climb picture)", (await hangs(".rappel-up[data-pose=cheer]")) && (await src(".rappel-up"))[0] === still);
+      await next(page); await current(page);
+      await page.clock.runFor(26_000);
+      check("...slips on a whiff", (await hangs(".rappel-slip[data-pose=slip]")) && (await src(".rappel-slip"))[0] !== still);
+      await page.clock.runFor(2000);
+      check("...and catches", (await hangs(".rappel-slip[data-pose=climb]")) && (await src(".rappel-slip"))[0] === still);
+      check("climber: no errors", !errors.length, errors.join(" | "));
+      await close();
+    } finally {
+      served?.kill();
+      rmSync(copy, { recursive: true, force: true });
+    }
   });
 
   test("motion", async () => {
@@ -818,6 +854,7 @@ try {
     await close();
   }, true);
 
+  if (!tests.length) check(`a check called "${ONLY}"`, false);
   // Four at a time; the ones that load the machine or stop the server go alone.
   // The bomb tests come after the rest, together: their relay lives in this process, and the others' heavy work would hold up its messages.
   const bomb = (t) => t.name.startsWith("bomb");

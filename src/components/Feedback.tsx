@@ -6,7 +6,7 @@ import { CAPPED, key, type Outcome } from "../lib/scoring.ts";
 import { soundOn, souls } from "../lib/sound.ts";
 import { Breach } from "./Breach.tsx";
 import { Celebrate } from "./Celebrate.tsx";
-import { CardRope, Climber } from "./Hero.tsx";
+import { Climber } from "./Hero.tsx";
 import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge, TierIcon } from "./ui.tsx";
 
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
@@ -94,7 +94,7 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
   return (
     <section aria-live="polite" className={`panel relative isolate space-y-4 rounded-3xl bg-[#0a1322]/88 p-5 ${SHAKE[outcome.tier] ?? ""}`}>
       <Breach tier={outcome.tier} />
-      <CardRope />
+      <div aria-hidden className="card-rope"><i className="rope" /></div>
       <Overlay>
         {outcome.input && <div aria-hidden className={outcome.points ? "shot" : "shot shot-post"} />}
         {outcome.points > 0 && (

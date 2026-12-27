@@ -29,10 +29,9 @@ Leave `key`, `ui` and `tick` alone: they play constantly.
 
 | # | What | File |
 | --- | --- | --- |
-| 1 | One hero on the rope: hands on the middle line, feet to the right | `climb-NAME.png` |
-| 2 | The same hero cheering, slipping, and a portrait | `cheer-`, `slip-`, `face-NAME.png` |
+| 1 | The Siege attacker on the rope: hands on the middle line, feet to the right | `climb-attacker.png` |
+| 2 | The attacker cheering, and slipping | `cheer-attacker.png`, `slip-attacker.png` |
 | 3 | Two or three heroes who can fly | `fly-NAME.png` |
-| 4 | A second climbing and flying frame | `climb-NAME-2.png`, `fly-NAME-2.png` |
-| 5 | A hero for everybody in the group | as in 1 |
+| 4 | A second climbing and flying frame | `climb-attacker-2.png`, `fly-NAME-2.png` |
 
 No need to draw backgrounds, answer icons or the logo.

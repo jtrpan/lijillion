@@ -26,12 +26,13 @@ import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isC
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
 
 test("a drawing's file name says who it is and what they're doing", () => {
-  const files = ["fly-pharah-2", "fly-pharah", "climb-soldier-76", "cheer-soldier-76-3", "cheer-soldier-76", "cheer-soldier-76-2", "face-nobody", "sketch"];
-  const { heroes, flyers } = readSprites(Object.fromEntries([...files.map((f) => [`../sprites/${f}.png`, f]), ["../sprites/climb-Ana.PNG", "ana"]]));
-  assert.deepEqual(flyers, [{ id: "pharah", frames: ["fly-pharah", "fly-pharah-2"] }]);
-  assert.deepEqual(heroes.map((h) => h.id), ["ana", "soldier-76"]); // a face alone can't be picked
-  assert.deepEqual(pose(heroes[1], "cheer"), ["cheer-soldier-76", "cheer-soldier-76-2", "cheer-soldier-76-3"]);
-  assert.deepEqual(pose(heroes[1], "slip"), ["climb-soldier-76"]); // not drawn yet
+  const read = (...files: string[]) => readSprites(Object.fromEntries(files.map((f) => [`../sprites/${f}`, f])));
+  const { climber, flyers } = read("fly-pharah-2.png", "fly-pharah.png", "fly-soldier-76.png", "cheer-attacker-3.png", "cheer-attacker.PNG", "cheer-attacker-2.png", "climb-attacker.png", "climb-somebody.png", "sketch.png");
+  assert.deepEqual(flyers, [{ id: "pharah", frames: ["fly-pharah.png", "fly-pharah-2.png"] }, { id: "soldier-76", frames: ["fly-soldier-76.png"] }]);
+  assert.deepEqual(pose(climber!, "climb"), ["climb-attacker.png"]);
+  assert.deepEqual(pose(climber!, "cheer"), ["cheer-attacker.PNG", "cheer-attacker-2.png", "cheer-attacker-3.png"]);
+  assert.deepEqual(pose(climber!, "slip"), ["climb-attacker.png"]); // not drawn yet
+  assert.equal(read("cheer-attacker.png").climber, undefined); // nobody on the rope without the climb picture
 });
 
 test("prompt bank follows the rules", () => {

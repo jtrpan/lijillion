@@ -24,7 +24,7 @@ function wake() {
 if (typeof document !== "undefined") for (const e of ["touchend", "click", "keydown"]) document.addEventListener(e, wake, { capture: true, passive: true });
 
 // Every button clicks the moment it's touched, not when the finger lifts.
-if (typeof document !== "undefined") document.addEventListener("pointerdown", (e) => e.target instanceof Element && e.target.closest("button:enabled, summary, [type=radio]") && play("ui"), { capture: true, passive: true });
+if (typeof document !== "undefined") document.addEventListener("pointerdown", (e) => e.target instanceof Element && e.target.closest("button:enabled, summary") && play("ui"), { capture: true, passive: true });
 
 export const soundOn = () => on;
 /** The one audio output, for D.Va's lines (undefined with the sound off). */
@@ -177,12 +177,13 @@ const SOUNDS = {
 
 /** Recordings that replace a sound, by name (filled by sfx.ts); "say-NAME" is a voice line on top of it. */
 export const recorded = new Map<string, { clip: AudioBuffer; from: number; length: number; gain: number }[]>();
-function recording(name: string, delay = 0) {
+function recording(name: string, delay = 0, volume = 1, speed = 1) {
   const takes = recorded.get(name);
   if (!takes || !on || !ctx) return false;
   const { clip, from, length, gain } = takes[Math.floor(Math.random() * takes.length)], src = ctx.createBufferSource(), g = ctx.createGain();
   src.buffer = clip;
-  g.gain.value = gain * 0.8;
+  g.gain.value = gain * 0.8 * volume;
+  src.playbackRate.value = speed;
   src.connect(g).connect(output(ctx).bus);
   src.start(ctx.currentTime + delay, from, length);
   return true;
@@ -199,17 +200,21 @@ export const smash = (size: number) => { if (!recording("smash", 0.16)) sound(sp
 
 /** How many souls an answer lets out: they fly into the score (Feedback.tsx) and each one chimes as it lands. */
 export const souls = (points: number) => Math.min(14, Math.max(2, Math.round(points / 7)));
-/** Up the zipline: wind, the whirr of the cable, and the souls landing, one after another up the scale. */
-export const climb = (points: number) =>
+/** Up the zipline: wind, the whirr of the cable, and the souls landing, one after another up the scale. Recordings: "rappel" is the cable, "souls" is one soul landing. */
+export function climb(points: number) {
+  const n = souls(points), lands = (i: number) => 0.92 + i * 0.05;
+  const zip = recording("rappel", 0.3);
+  // Each a touch higher than the last, and quiet: up to 14 of them overlap.
+  const chimes = Array.from({ length: n }, (_, i) => recording("souls", lands(i), 0.35, 1 + i * 0.04)).some(Boolean);
   sound([
     { w: "noise", f: 260, to: 700 + points * 18, d: 1.5, at: 0.3, g: 0.08 + points / 900, a: 0.6, echo: 0.3 },
-    { w: "noise", f: 1500, to: 3400, d: 1, at: 0.3, g: 0.07, a: 0.25, q: 9 },
-    { w: "sawtooth", f: 130, to: 390, d: 1, at: 0.3, g: 0.016, a: 0.25, echo: 0.3 },
-    ...Array.from({ length: souls(points) }, (_, i): Layer[] => {
-      const f = SCALE[Math.min(i, SCALE.length - 1)] * 2, at = 0.92 + i * 0.05;
+    ...(zip ? [] : [{ w: "noise", f: 1500, to: 3400, d: 1, at: 0.3, g: 0.07, a: 0.25, q: 9 }, { w: "sawtooth", f: 130, to: 390, d: 1, at: 0.3, g: 0.016, a: 0.25, echo: 0.3 }] satisfies Layer[]),
+    ...Array.from({ length: chimes ? 0 : n }, (_, i): Layer[] => {
+      const f = SCALE[Math.min(i, SCALE.length - 1)] * 2, at = lands(i);
       return [{ w: "sine", f, to: f * 1.02, d: 0.32, at, g: 0.05, a: 0.002, echo: 0.9 }, { w: "triangle", f: f / 2, d: 0.12, at, g: 0.03, a: 0.002 }];
     }).flat(),
   ]);
+}
 
 /** Crowd roar, swelling and fading. `size` 0–1. */
 export const cheer = (size = 1) => sound([{ w: "noise", f: 900, d: 1.2 + size * 1.8, g: 0.07 + size * 0.1, a: 0.35, q: 0.6, echo: 0.4 }]);
