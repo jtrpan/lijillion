@@ -213,10 +213,10 @@ try {
     await page.getByRole("button", { expanded: false }).nth(4).click();
     const tester = page.getByPlaceholder("Try any answer");
     await tester.fill("parliament hill");
-    check("recap search judges any answer", /\+\d+/.test(await page.getByRole("status").innerText()));
+    check("recap search judges any answer", await seen(page.getByRole("status").filter({ hasText: /\+\d+/ })));
     const asked = PLAYABLE.find((p) => p.id === ids[4]), hidden = asked.answers.flatMap((a) => (a.tier === "miss" ? [] : (a.aliases ?? []).map((x) => [x, a.text]))).filter(([x, t]) => !key(t).includes(key(x))).slice(0, 5);
     let lost = "";
-    for (const [x, t] of hidden) { await tester.fill(x); if (!(await page.locator("ul.overflow-y-auto").innerText()).includes(t)) lost += `${x} `; }
+    for (const [x, t] of hidden) { await tester.fill(x); if (!(await seen(page.locator("ul.overflow-y-auto", { hasText: t })))) lost += `${x} `; }
     check("recap search lists the answer a nickname counts as", hidden.length > 0 && !lost, lost || `${hidden.length} tried`);
     await page.getByRole("button", { name: "Come back tomorrow" }).click();
     check("start screen says done", await seen(page.getByText("Match #1 · done")));
@@ -753,7 +753,7 @@ try {
     await page.getByRole("button", { name: "Queue Up" }).or(page.getByRole("button", { name: "See today" })).waitFor();
     check("...and offline it's still the new build", await page.evaluate(() => window.build === 2));
     server.kill("SIGCONT");
-    check("offline/update: no page errors", !errors.filter((e) => !/Failed to load|ERR_|cannot parse response|Load failed|access control checks|connection was lost/i.test(e)).length, errors.join(" | "));
+    check("offline/update: no page errors", !errors.filter((e) => !/Failed to load|ERR_|cannot parse response|Load failed|access control checks|connection was lost|not a valid JavaScript MIME type/i.test(e)).length, errors.join(" | ")); // each engine's words for "the old build's file is gone"
     await close();
   }, true);
 
