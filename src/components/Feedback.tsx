@@ -94,7 +94,6 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
   return (
     <section aria-live="polite" className={`panel relative isolate space-y-4 rounded-3xl bg-[#0a1322]/88 p-5 ${SHAKE[outcome.tier] ?? ""}`}>
       <Breach tier={outcome.tier} />
-      <div aria-hidden className="card-rope"><i className="rope" /></div>
       <Overlay>
         {outcome.input && <div aria-hidden className={outcome.points ? "shot" : "shot shot-post"} />}
         {outcome.points > 0 && (
@@ -124,7 +123,8 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
       <div className="animate-pop">
         <TierBadge tier={outcome.tier} big />
       </div>
-      <div className="flex items-center justify-between">
+      <div className="card-row flex items-center justify-between">
+        <div aria-hidden className="card-rope"><i className="rope" /></div>
         <p className={`animate-rise-in font-arena text-5xl leading-none whitespace-nowrap tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
           +{outcome.points} pts
         </p>

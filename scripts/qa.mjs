@@ -651,6 +651,8 @@ try {
     await say(page, wipe?.text ?? good(p));
     await page.locator(".breach").waitFor({ state: "attached" });
     check("breach: the boards are gone within a second", (await secs(".breach")) <= 1, String(await secs(".breach")));
+    const edge = (sel, side) => page.locator(sel).first().evaluate((e, s) => e.getBoundingClientRect()[s], side);
+    check("the card's rope keeps off the text", (await edge(".card-rope .rope", "top")) >= (await edge("section:has(> .card-row) > p", "bottom")) && (await edge(".card-rope .rope", "bottom")) <= (await edge(".card-row + p", "top")));
     if (wipe) check("a squad on a Team Wipe", (await page.locator(".flyer").count()) >= 4, String(await page.locator(".flyer").count()));
     check("no errors", !errors.length, errors.join(" | "));
     await close();

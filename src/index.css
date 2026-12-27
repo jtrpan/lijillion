@@ -70,8 +70,10 @@ input:focus-visible { outline-offset: 1px; }
 .ropes, .card-rope, .breach { margin: 0; } /* not a line in the list they sit in */
 .ropes { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .ropes .rope { top: 0; bottom: 60px; right: 97.5px; }
-.card-rope { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; mask-image: linear-gradient(#000 40%, transparent 72%); }
-.card-rope .rope { top: 0; bottom: 0; right: 81.5px; }
+/* Beside the badge and the points only: never over the question above or the text below. */
+.card-row { position: relative; }
+.card-rope { position: absolute; inset: -68px 0 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(transparent, #000 25% 70%, transparent); }
+.card-rope .rope { top: 0; bottom: 0; right: 61.5px; }
 .glass { display: none; }
 .rappel { width: 128px; height: 128px; pointer-events: none; transform-origin: 50% -140px; animation: sway 3.4s ease-in-out infinite alternate; }
 @keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
@@ -89,6 +91,7 @@ input:focus-visible { outline-offset: 1px; }
   .glass { display: block; position: absolute; top: 0; bottom: 0; left: calc(50% + 330px); width: 64px; overflow: hidden; border-inline: 3px solid #1d3a5c; opacity: 0.92; }
   .glass i { position: absolute; inset: auto 0 0; height: 420lvh; background: linear-gradient(#1d3a5c 0 4px, transparent 4px) 0 0 / 100% 92px, linear-gradient(90deg, transparent 27px, #1d3a5c 27px 30px, transparent 30px), linear-gradient(115deg, #163252 0 38%, #2a5f86 38% 46%, #163252 46% 54%, #21507a 54% 58%, #12294a 58%) 0 0 / 100% 184px; will-change: transform; transform: translateY(calc(var(--h) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
   .card-rope { display: none; }
+  .card-row { position: static; }
   .rappel-round, .rappel-card { position: absolute; margin: 0; left: calc(50% + 376px); right: auto; bottom: auto; top: 150px; }
 }
 
