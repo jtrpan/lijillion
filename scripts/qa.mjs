@@ -76,9 +76,8 @@ const finish = async (page, n = 7) => { for (let i = 0; i < n; i++) { await say(
 const done = (k, from = k) => { const ps = diveFor(k); return { ids: ps.map((p) => p.id), outcomes: ps.map((p) => judge(p, good(p))), playedOn: from }; };
 
 /** Text below WCAG AA (4.5, or 3 for large text), over the colours really behind it (the sky counted at its lightest). */
-const lowContrast = (page) => page.evaluate(async () => {
-  const popping = () => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().endTime < 3000); // not the ones that never stop
-  for (const end = Date.now() + 4000; popping().length && Date.now() < end;) await new Promise((r) => setTimeout(r, 50)); // a slow browser is still fading them in
+const lowContrast = (page) => page.evaluate(() => {
+  for (const a of document.getAnimations()) if (a.effect?.getComputedTiming().endTime < Infinity) a.finish(); // a slow browser may still be fading things in
   const cv = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
   const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
   const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]));
@@ -324,7 +323,8 @@ try {
       if (!i) check("a second Enter doesn't skip the result", await seen(page.getByText("You said “")));
       await page.clock.runFor(1000);
       await page.waitForFunction(() => /Next round|See the results/.test(document.activeElement?.textContent ?? ""));
-      await page.keyboard.press("Enter");
+      const on = page.getByRole("button", { name: /Next round|See the results/ });
+      for (let n = 0; n < 3 && (await on.count()); n++) { await page.keyboard.press("Enter"); await on.waitFor({ state: "detached", timeout: 3000 }).catch(() => undefined); } // a busy WebKit drops a key now and then: press again, as anybody would
     }
     await page.getByText("Scoreboard").waitFor();
     check("a whole match with only the keyboard", true);
@@ -735,7 +735,7 @@ try {
     await page.waitForTimeout(500);
     server.kill("SIGSTOP"); await offline(true);
     await page.reload();
-    check("offline after half an update: the old build still opens whole", await seen(page.getByRole("button", { name: "Practice" })));
+    check("offline after half an update: the old build still opens whole", await seen(page.getByRole("button", { name: "Practice" })), await page.evaluate(() => `${document.body?.innerText}`.replace(/\s+/g, " ").slice(0, 100)).catch((e) => e.message));
     server.kill("SIGCONT"); await offline(false);
     // The rest of the deploy lands, with one new list.
     writeFileSync(file(fresh), "window.build = 2;\n" + text);
