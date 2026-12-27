@@ -533,7 +533,9 @@
       "Wunderwaffe",
       "Magnum",
       "Browning",
-      "MG42"
+      "MG42",
+      "zap gun",
+      "mustang and sally"
     ],
     "reject": [
       "MSMC",
@@ -577,7 +579,8 @@
       "Silo",
       "Hazard",
       "Radiaton",
-      "Discovey"
+      "Discovey",
+      "berlin"
     ],
     "reject": [
       "Raid",
