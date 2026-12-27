@@ -4988,7 +4988,10 @@
       "Hugo",
       "Lemon Drop Shot",
       "Grog",
-      "Canadian"
+      "Canadian",
+      "paralyzer",
+      "shaft",
+      "vegas bomb"
     ],
     "reject": [
       "Beer",
@@ -5067,7 +5070,9 @@
       "honey oat",
       "oatmeal",
       "potato",
-      "Miche"
+      "Miche",
+      "semmel",
+      "laugenstange"
     ],
     "reject": [
       "Butter",
@@ -5317,7 +5322,8 @@
       "Department Q",
       "Untamed",
       "Little House on the Prairie",
-      "Top Boy"
+      "Top Boy",
+      "sweet home"
     ],
     "reject": [
       "Breaking Bad",
