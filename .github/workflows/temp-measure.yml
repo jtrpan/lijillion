@@ -36,4 +36,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: dists, path: out }
       - run: npm install --global playwright@1.63.0 && playwright install --with-deps webkit
-      - run: export NODE_PATH="$(npm root -g)"; for i in 1 2; do for p in 1 2 3; do node scripts/qa.mjs --browser webkit --dist out/new --port 441$p --only ${{ matrix.what }} 2>&1 | sed "s#^#${{ matrix.what }} $i.$p #" & done; wait; done
+      - run: export NODE_PATH="$(npm root -g)"; for i in 1 2; do for p in 1 2 3; do node scripts/qa.mjs --browser webkit --dist out/new --port 441$p --only ${{ matrix.what }} 2>&1 | sed "s/^/${{ matrix.what }} $i.$p /" & done; wait; done
