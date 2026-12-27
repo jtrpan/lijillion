@@ -20351,7 +20351,16 @@
       "spring",
       "chrysanthemum",
       "centipede",
-      "bamboo"
+      "bamboo",
+      "god of wealth",
+      "pot of gold",
+      "fisherman",
+      "clown",
+      "toad",
+      "emperor",
+      "honor tile",
+      "scholar",
+      "longevity"
     ],
     "reject": [
       "blue dragon",
@@ -20389,7 +20398,16 @@
       "tenhou",
       "chicken hand",
       "gang shang kai hua",
-      "haitei"
+      "haitei",
+      "reversible tiles",
+      "tile hog",
+      "mixed straight",
+      "upper tiles",
+      "short straight",
+      "mixed triple chow",
+      "no honors",
+      "edge wait",
+      "seven shifted pairs"
     ],
     "reject": [
       "royal flush",
@@ -20422,7 +20440,16 @@
       "fang pao",
       "charleston",
       "the charleston",
-      "seven pairs"
+      "seven pairs",
+      "safe tile",
+      "shanten",
+      "yakitori",
+      "joker swap",
+      "tsumogiri",
+      "kanchan",
+      "suit",
+      "abortive draw",
+      "replacement tile"
     ],
     "reject": [
       "checkmate",
@@ -31349,7 +31376,13 @@
       "winterberg",
       "oyster bay",
       "empires border",
-      "kasserine"
+      "kasserine",
+      "south coast",
+      "northwest",
+      "ensk region",
+      "campinovka",
+      "klondike",
+      "sand river"
     ],
     "reject": [
       "dust 2",
@@ -31375,7 +31408,9 @@
       "mig 29",
       "t-90",
       "amraam",
-      "chinese tank shell"
+      "chinese tank shell",
+      "finback",
+      "da7"
     ],
     "reject": [
       "sherman",
@@ -31404,7 +31439,11 @@
       "east germany",
       "thailand",
       "turkey",
-      "lithuania"
+      "lithuania",
+      "the philippines",
+      "kazakhstan",
+      "cuba",
+      "singapore"
     ],
     "reject": [
       "wakanda",
@@ -31429,7 +31468,10 @@
       "dragonhunter",
       "firebrand",
       "willbender",
-      "evoker"
+      "evoker",
+      "soul beast",
+      "virtuoso",
+      "troubadour"
     ],
     "reject": [
       "paladin",
@@ -31452,7 +31494,11 @@
       "centaurs",
       "dwarves",
       "frog people",
-      "largos"
+      "largos",
+      "naga",
+      "choya",
+      "kryptis",
+      "kappa"
     ],
     "reject": [
       "elf",
