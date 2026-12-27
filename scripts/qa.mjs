@@ -729,12 +729,14 @@ try {
     check("offline: reload and a whole match, with answers from lazy lists", lazy > 0, `${lazy} list answers`);
     server.kill("SIGCONT");
     await offline(false);
+    // Files land whole, as on GitHub Pages: a server that reads index.html mid-write answers with an empty page, and the game would keep that one for offline.
+    const put = (f, text) => { writeFileSync(`${f}.new`, text); renameSync(`${f}.new`, f); };
     // A deploy caught halfway: the page names a new main bundle that isn't there yet, and the old one is gone.
     const html = readFileSync(join(site, "index.html"), "utf8"), main = html.match(/assets\/(index-[^"]+\.js)/)[1], fresh = "index-NEWBUILD.js";
     const bank = html.match(/assets\/(bank-[^"]+\.js)/)[1], file = (f) => join(site, "assets", f), text = readFileSync(file(main), "utf8");
     renameSync(file(bank), file("bank-NEWBUILD.js"));
     rmSync(file(main));
-    writeFileSync(join(site, "index.html"), html.replace(main, fresh).replace(bank, "bank-NEWBUILD.js"));
+    put(join(site, "index.html"), html.replace(main, fresh).replace(bank, "bank-NEWBUILD.js"));
     check("after a deploy, a tab opened before it still gets its own scripts", await page.evaluate((f) => fetch(f).then(async (r) => r.ok && !/html/.test(r.headers.get("content-type"))), `./assets/${bank}`));
     await page.reload();
     await page.waitForTimeout(500);
@@ -743,13 +745,13 @@ try {
     check("offline after half an update: the old build still opens whole", await seen(page.getByRole("button", { name: "Practice" })), await page.evaluate(() => `${document.body?.innerText}`.replace(/\s+/g, " ").slice(0, 100)).catch((e) => e.message));
     server.kill("SIGCONT"); await offline(false);
     // The rest of the deploy lands, with one new list.
-    writeFileSync(file(fresh), "window.build = 2;\n" + text);
-    writeFileSync(file("answers/BRAND_NEW.json.js"), "//new001\nexport default {}");
+    put(file(fresh), "window.build = 2;\n" + text);
+    put(file("answers/BRAND_NEW.json.js"), "//new001\nexport default {}");
     const mf = JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8").replaceAll(main, fresh));
     const changed = Object.values(mf).find((f) => f.file.endsWith("/F1_DRIVERS.json.js")); // same name, new content
-    writeFileSync(join(site, changed.file), readFileSync(join(site, changed.file), "utf8").replace(/.*/, "//build002") + "\n//build 2");
+    put(join(site, changed.file), readFileSync(join(site, changed.file), "utf8").replace(/.*/, "//build002") + "\n//build 2");
     changed.v = "build002";
-    writeFileSync(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js", v: "new001" } }));
+    put(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js", v: "new001" } }));
     await page.reload();
     await page.getByRole("button", { name: "Practice" }).waitFor();
     check("an installed player gets the new build on the next open", await page.evaluate(() => window.build === 2));
