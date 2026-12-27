@@ -26,4 +26,6 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit && npx vite build
       - run: npm install --global playwright@1.63.0 && playwright install --with-deps ${{ matrix.browser }} # not a dependency of the game
+      - if: matrix.browser == 'firefox' # it plays the voice lines (AAC) with the system's ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: NODE_PATH="$(npm root -g)" node scripts/qa.mjs --browser ${{ matrix.browser }} --heavy

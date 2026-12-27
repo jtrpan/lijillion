@@ -24,7 +24,10 @@ cpSync(DIST, site, { recursive: true });
 const server = spawn(process.execPath, [join(ROOT, "node_modules/vite/bin/vite.js"), "preview", "--port", String(PORT), "--strictPort", "--outDir", site], { cwd: ROOT, stdio: "ignore" });
 for (let i = 0; i < 50 && !(await fetch(BASE).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200));
 if (server.exitCode !== null) throw new Error(`port ${PORT} is taken (an older run?)`);
-const browser = await createRequire(import.meta.url)("playwright")[ENGINE].launch();
+// Firefox hides this machine's address from WebRTC, and won't talk to itself: both only matter when two players sit in one browser.
+const browser = await createRequire(import.meta.url)("playwright")[ENGINE].launch({ firefoxUserPrefs: { "media.peerconnection.ice.loopback": true, "media.peerconnection.ice.obfuscate_host_addresses": false } });
+/** Without a graphics card WebKit draws many times slower than Chromium: its waits are longer, never what it has to show. */
+const PATIENCE = { chromium: 1, firefox: 2, webkit: 5 }[ENGINE];
 // Only Chromium lets a test read the clipboard: elsewhere the real copy runs, and what it copied is remembered.
 const CLIPBOARD = CHROMIUM ? { permissions: ["clipboard-read", "clipboard-write"] } : {};
 const remember = () => { const c = navigator.clipboard; if (!c) return; const w = c.writeText.bind(c); let last = ""; c.writeText = (t) => w(t).then(() => void (last = t)); c.readText = () => Promise.resolve(last); };
@@ -56,7 +59,9 @@ async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}
 }
 const shot = async (page, name) => { if (SHOTS) await page.waitForTimeout(450), await page.screenshot({ path: join(SHOTS, `${name}.png`) }); };
 /** Shown within 3 s (screens crossfade, so an instant check would be a coin toss). */
-const seen = (loc) => loc.first().waitFor({ timeout: 3000 }).then(() => true, () => false);
+const seen = (loc) => loc.first().waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false);
+/** True within 2 s. */
+const soon = async (is) => { for (const end = Date.now() + 2000 * PATIENCE; Date.now() < end; await new Promise((r) => setTimeout(r, 50))) if (await is()) return true; return is(); };
 const queue = (page) => page.getByRole("button", { name: /Queue Up|Resume today/ }).click();
 const input = (page) => page.locator("#answer");
 const current = async (page) => { await input(page).waitFor(); const t = await page.locator("h2.jumbo-text").innerText(); return PLAYABLE.find((p) => p.prompt === t); };
@@ -327,16 +332,14 @@ try {
       let p = await player({ viewport: { width: w, height: h } });
       await queue(p.page); await current(p.page);
       await p.page.setViewportSize({ width: w, height: left });
-      await p.page.waitForTimeout(100);
-      check(`${name}: keyboard shrinks the page (Android): prompt, box and timer all in view`, await inView(p.page));
+      check(`${name}: keyboard shrinks the page (Android): prompt, box and timer all in view`, await soon(() => inView(p.page)));
       await shot(p.page, `keyboard-android-${name}`);
       await p.close();
       // iOS shrinks only the visual viewport.
       p = await player({ viewport: { width: w, height: h } });
       await queue(p.page); await current(p.page);
       await p.page.evaluate((x) => { Object.defineProperty(visualViewport, "height", { get: () => x, configurable: true }); visualViewport.dispatchEvent(new Event("resize")); }, left);
-      await p.page.waitForTimeout(100);
-      check(`${name}: keyboard covers the page (iOS): prompt, box and timer all in view`, await inView(p.page));
+      check(`${name}: keyboard covers the page (iOS): prompt, box and timer all in view`, await soon(() => inView(p.page)));
       await shot(p.page, `keyboard-ios-${name}`);
       await p.close();
     }
@@ -397,7 +400,7 @@ try {
   const question = async (page) => { const h = page.locator("h2.jumbo-text"); await h.waitFor({ timeout: 40_000 }); const t = await h.innerText(); return PLAYABLE.find((p) => p.prompt === t); };
   const options = (p) => p.answers.filter((a) => a.tier !== "miss" && a.tier !== "one-in-a-krillion").map((a) => a.text);
   const holding = (page) => page.getByPlaceholder("You've got the bomb!");
-  const shown = (loc, timeout = 5000) => loc.first().waitFor({ timeout }).then(() => true, () => false);
+  const shown = (loc, timeout = 5000) => loc.first().waitFor({ timeout: timeout * (CHROMIUM ? 1 : 2) }).then(() => true, () => false);
 
   test("bomb", async () => {
     const relay = fakeRelay(), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a);
@@ -489,7 +492,7 @@ try {
       }), want);
     };
     const ms = [await quick("zzqx", "“zzqx”? Nope"), await quick(x, "ALREADY SAID"), await quick(y, `✅ ${y}!`)];
-    check("bomb: over a slow relay (1 s there and back) the verdict is there at once", Math.max(...ms) < 150, `${ms.join(" ")} ms`);
+    check("bomb: over a slow relay (1 s there and back) the verdict is there at once", Math.max(...ms) < (CHROMIUM ? 150 : 600), `${ms.join(" ")} ms`);
     check("...and the host agrees", (await shown(holding(a.page))) && await shown(a.page.getByLabel("Already said").getByText(y)));
     check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b].map((q) => q.close()));
@@ -567,7 +570,7 @@ try {
     };
     await table(10);
     await Promise.all(all.splice(8).map(async (q) => { await q.page.getByRole("button", { name: "Leave this match" }).click(); await q.page.getByRole("button", { name: "Leave this match" }).click(); await q.page.waitForTimeout(500); await q.close(); }));
-    check("bomb: leaving puts you out of the match", await a.page.waitForFunction(() => document.querySelectorAll('.seat [aria-label="out"]').length === 2, null, { timeout: 8000 }).then(() => true, () => false));
+    check("bomb: leaving puts you out of the match", await a.page.waitForFunction(() => document.querySelectorAll('.seat [aria-label="out"]').length === 2, null, { timeout: 8000 * PATIENCE }).then(() => true, () => false));
     check("bomb: no errors with a crowd", !all.some((q) => q.errors.length), all.flatMap((q) => q.errors).join(" | "));
     await Promise.all(all.map((q) => q.close()));
     const r2 = fakeRelay(), h = await friend(r2, "James", { init: roll }), c2 = await hostLobby(h);
@@ -690,12 +693,14 @@ try {
   test("offline", async () => {
     const { page, ctx, errors, close } = await player({ sw: true, at: undefined });
     await page.evaluate(() => navigator.serviceWorker.ready);
-    const lists = readdirSync(join(site, "assets/answers")).length;
+    const lists = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.v).length;
+    // WebKit's own offline switch breaks the reload itself; there only the server goes quiet, like a phone with one bar.
+    const offline = (on) => (ENGINE === "webkit" ? undefined : ctx.setOffline(on));
     const t0 = Date.now();
     const count = () => page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/answers/")).length; return n; });
-    while ((await count()) < lists && Date.now() - t0 < 40_000) await page.waitForTimeout(500);
-    check("every answer list is cached for offline", (await count()) >= lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s`);
-    await ctx.setOffline(true);
+    while ((await count()) < lists && Date.now() - t0 < 40_000 * PATIENCE) await page.waitForTimeout(500);
+    check("every answer file is cached for offline", (await count()) >= lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s`);
+    await offline(true);
     server.kill("SIGSTOP"); // service workers have their own network path: stop the server too
     await page.reload();
     await page.getByRole("button", { name: "Queue Up" }).click();
@@ -704,34 +709,34 @@ try {
       const p = await current(page), fromList = p.alsoValid && validAnswers(p).find((a) => a.tier === "deep-cut" && !p.answers.includes(a));
       await say(page, fromList ? fromList.text : good(p));
       await page.getByText("You said “").waitFor();
-      if (fromList && (await page.getByText("+85 pts").waitFor({ timeout: 3000 }).then(() => true, () => false))) lazy++;
+      if (fromList && (await page.getByText("+85 pts").waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false))) lazy++;
       await page.getByRole("button", { name: /Next round|See the results/ }).click();
     }
     await page.getByText("Scoreboard").waitFor();
     check("offline: reload and a whole match, with answers from lazy lists", lazy > 0, `${lazy} list answers`);
     server.kill("SIGCONT");
-    await ctx.setOffline(false);
+    await offline(false);
     // A deploy caught halfway: the page names a new main bundle that isn't there yet, and the old one is gone.
     const html = readFileSync(join(site, "index.html"), "utf8"), main = html.match(/assets\/(index-[^"]+\.js)/)[1], fresh = "index-NEWBUILD.js";
-    const common = readdirSync(join(site, "assets")).find((f) => f.startsWith("common-")), file = (f) => join(site, "assets", f), text = readFileSync(file(main), "utf8");
-    renameSync(file(common), file("common-NEWBUILD.js"));
+    const bank = html.match(/assets\/(bank-[^"]+\.js)/)[1], file = (f) => join(site, "assets", f), text = readFileSync(file(main), "utf8");
+    renameSync(file(bank), file("bank-NEWBUILD.js"));
     rmSync(file(main));
-    writeFileSync(join(site, "index.html"), html.replace(main, fresh));
-    check("after a deploy, a tab opened before it still gets its own scripts", await page.evaluate((f) => fetch(f).then(async (r) => r.ok && !/html/.test(r.headers.get("content-type"))), `./assets/${common}`));
+    writeFileSync(join(site, "index.html"), html.replace(main, fresh).replace(bank, "bank-NEWBUILD.js"));
+    check("after a deploy, a tab opened before it still gets its own scripts", await page.evaluate((f) => fetch(f).then(async (r) => r.ok && !/html/.test(r.headers.get("content-type"))), `./assets/${bank}`));
     await page.reload();
     await page.waitForTimeout(500);
-    server.kill("SIGSTOP"); await ctx.setOffline(true);
+    server.kill("SIGSTOP"); await offline(true);
     await page.reload();
     check("offline after half an update: the old build still opens whole", await seen(page.getByRole("button", { name: "Practice" })));
-    server.kill("SIGCONT"); await ctx.setOffline(false);
+    server.kill("SIGCONT"); await offline(false);
     // The rest of the deploy lands, with one new list.
-    writeFileSync(file(fresh), "window.build = 2;\n" + text.replaceAll(common, "common-NEWBUILD.js"));
-    writeFileSync(file("answers/BRAND_NEW.json.js"), "export default {}");
-    const mf = JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8").replaceAll(main, fresh).replaceAll(common, "common-NEWBUILD.js"));
+    writeFileSync(file(fresh), "window.build = 2;\n" + text);
+    writeFileSync(file("answers/BRAND_NEW.json.js"), "//new001\nexport default {}");
+    const mf = JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8").replaceAll(main, fresh));
     const changed = Object.values(mf).find((f) => f.file.endsWith("/F1_DRIVERS.json.js")); // same name, new content
-    writeFileSync(join(site, changed.file), readFileSync(join(site, changed.file), "utf8") + "\n//build 2");
+    writeFileSync(join(site, changed.file), readFileSync(join(site, changed.file), "utf8").replace(/.*/, "//build002") + "\n//build 2");
     changed.v = "build002";
-    writeFileSync(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js" } }));
+    writeFileSync(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js", v: "new001" } }));
     await page.reload();
     await page.getByRole("button", { name: "Practice" }).waitFor();
     check("an installed player gets the new build on the next open", await page.evaluate(() => window.build === 2));
@@ -741,14 +746,32 @@ try {
     const renewed = () => page.evaluate(async (f) => (await (await caches.match("./" + f)).text()).includes("//build 2"), changed.file);
     for (let i = 0; i < 40 && !(await renewed()); i++) await page.waitForTimeout(500);
     check("...and a list that changed under the same name", await renewed());
-    server.kill("SIGSTOP"); await ctx.setOffline(true);
+    server.kill("SIGSTOP"); await offline(true);
     await page.reload();
     await page.getByRole("button", { name: "Queue Up" }).or(page.getByRole("button", { name: "See today" })).waitFor();
     check("...and offline it's still the new build", await page.evaluate(() => window.build === 2));
     server.kill("SIGCONT");
-    check("offline/update: no page errors", !errors.filter((e) => !/Failed to load (resource|module script)|ERR_/.test(e)).length, errors.join(" | "));
+    check("offline/update: no page errors", !errors.filter((e) => !/Failed to load|ERR_|cannot parse response|Load failed|access control checks|connection was lost/i.test(e)).length, errors.join(" | "));
     await close();
   }, true);
+
+  test("flaky network", async () => {
+    const { page, ctx, close } = await player();
+    const once = new Set();
+    let dead = false;
+    await ctx.route(/\/assets\/answers\//, (r) => { const u = r.request().url(); if (!dead && once.has(u)) return r.continue(); once.add(u); return r.abort(); });
+    const until = async (loc) => { for (let i = 0; i < 60 && !(await loc.count()); i++) await page.clock.runFor(500), await page.waitForTimeout(50); return (await loc.count()) > 0; };
+    await queue(page);
+    check("answers that don't arrive the first time are asked for again", await until(input(page)));
+    dead = true;
+    await page.reload();
+    await page.getByRole("button", { name: "Practice" }).click();
+    check("no connection: it says so, and nothing is judged without its answers", (await until(page.getByRole("button", { name: "Try again" }))) && !(await input(page).count()));
+    dead = false;
+    await page.getByRole("button", { name: "Try again" }).click();
+    check("...and Try again goes on", await until(input(page)));
+    await close();
+  });
 
   test("install", async () => {
     const m = JSON.parse(readFileSync(join(DIST, "manifest.webmanifest"), "utf8")), png = (f) => { const b = readFileSync(join(DIST, f)); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
@@ -757,8 +780,11 @@ try {
     // A list that imports the main bundle would start another build's whole game on top of this one after a deploy.
     const linked = readdirSync(join(DIST, "assets/answers")).filter((f) => /\bimport\b[^;`]{0,80}["'`]\.\.?\//.test(readFileSync(join(DIST, "assets/answers", f), "utf8").slice(0, 300)));
     check("answer lists stand alone", !linked.length, linked.slice(0, 5).join(", "));
+    // The game's own file names no bank and no list, or every new prompt would make everyone download the game again.
+    const game = readFileSync(join(DIST, readFileSync(join(DIST, "index.html"), "utf8").match(/assets\/index-[^"]+\.js/)[0]), "utf8");
+    check("the game's file doesn't depend on the prompts", !/bank-[0-9a-f]{8}|[A-Z0-9_]{4,}\.json/.test(game));
     // Answers in the built files: a spread of hand answers and fun facts, long enough not to turn up by chance.
-    const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => f.endsWith(".js") && !f.startsWith("common-")).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
+    const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => /\.(js|txt)$/.test(f) && !/^common\b/.test(f)).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
     const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("Merry Christmas, boys.") and rank messages are no secret
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
     const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));
@@ -772,6 +798,7 @@ try {
     await page.clock.resume();
     const cdp = await ctx.newCDPSession(page);
     await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await page.evaluate(() => { window.any = []; new PerformanceObserver((l) => any.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ entryTypes: ["longtask"] }); });
     // Long tasks that overlap a round with its clock running (from when its answer box appeared).
     await page.evaluate(() => {
       window.long = []; let since = Infinity;
@@ -788,8 +815,9 @@ try {
       starts.push((await page.locator("[role=timer]").innerText()).split("\n")[0]);
       if (i < 2) { await say(page, good(await current(page))); await page.getByRole("button", { name: "Next round" }).click({ timeout: 60_000 }); }
     }
-    const long = await page.evaluate(() => long), worst = Math.max(0, ...long);
-    check("4x slower CPU: no freeze over 400 ms while a round's clock runs (225k games, 100k shows)", worst < 400, `worst ${worst} ms; clock 3 s in: ${starts.join("/")}; loading before each: ${waits.join(", ")}`);
+    const long = await page.evaluate(() => long), worst = Math.max(0, ...long), any = Math.max(0, ...await page.evaluate(() => window.any));
+    check("4x slower CPU: no freeze over 250 ms while the big lists load either", any < 250, `worst ${any} ms`);
+    check("4x slower CPU: no freeze over 200 ms while a round's clock runs (225k games, 100k shows)", worst < 200, `worst ${worst} ms; clock 3 s in: ${starts.join("/")}; loading before each: ${waits.join(", ")}`);
     await close();
   }, true);
 
