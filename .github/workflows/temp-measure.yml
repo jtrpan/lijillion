@@ -1,0 +1,60 @@
+name: Temp measurements
+on:
+  push:
+    branches: [claude/faster-lijillion-xzvzm1]
+permissions:
+  contents: read
+concurrency:
+  group: temp-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: |
+          npm ci
+          npx vite build --outDir /tmp/out/new && node ci-temp/touch-five.mjs src/data/prompts.ts && npx vite build --outDir /tmp/out/new2
+          git worktree add /tmp/main origin/main && ln -s $PWD/node_modules /tmp/main/node_modules && cd /tmp/main
+          npx vite build --outDir /tmp/out/main && node $GITHUB_WORKSPACE/ci-temp/touch-five.mjs src/data/prompts.ts && npx vite build --outDir /tmp/out/main2
+      - uses: actions/upload-artifact@v4
+        with: { name: dists, path: /tmp/out, retention-days: 1 }
+  measure:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dists, path: out }
+      - run: npm install --global playwright@1.63.0 && playwright install --with-deps chromium
+      - run: export NODE_PATH="$(npm root -g)"; node ci-temp/measure.mjs main out/main out/main2 4401; node ci-temp/measure.mjs branch out/new out/new2 4402
+  fps:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dists, path: out }
+      - run: npm install --global playwright@1.63.0 && playwright install --with-deps ${{ matrix.browser }}
+      - run: NODE_PATH="$(npm root -g)" node ci-temp/fps.mjs ${{ matrix.browser }} out/new
+  old:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { image: [v1.22.2-focal, v1.27.1-focal, v1.32.3-jammy, v1.40.0-jammy] }
+    container: mcr.microsoft.com/playwright:${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dists, path: out }
+      - run: v=${{ matrix.image }}; v=${v#v}; mkdir /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm install playwright@${v%-*} >/dev/null && HOME=/root node $GITHUB_WORKSPACE/ci-temp/old.mjs main=$GITHUB_WORKSPACE/out/main branch=$GITHUB_WORKSPACE/out/new
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "shots-${{ matrix.image }}", path: /tmp/pw/shots, retention-days: 3 }
