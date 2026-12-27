@@ -32987,5 +32987,104 @@
       "sundial",
       "initiative"
     ]
+  },
+  "campaign-sound": {
+    "accept": [
+      "moo",
+      "bell",
+      "squeal",
+      "giggle",
+      "dmc",
+      "eat eat eat",
+      "static",
+      "whistle",
+      "mating call",
+      "ticking",
+      "boom",
+      "tobu kill"
+    ],
+    "reject": [
+      "annabelle",
+      "fart",
+      "gelatinous cube"
+    ]
+  },
+  "campaign-body-part": {
+    "accept": [
+      "hands",
+      "chest",
+      "bald",
+      "ass",
+      "tusk",
+      "udder",
+      "iron stomach",
+      "left arm",
+      "biceps",
+      "ferryman's jaw",
+      "void eyes"
+    ],
+    "reject": [
+      "annabelle",
+      "lance",
+      "kidney"
+    ]
+  },
+  "campaign-liquid": {
+    "accept": [
+      "fentanyl",
+      "milk",
+      "poison",
+      "waterskin",
+      "puke",
+      "hot spring",
+      "amniotic fluid",
+      "magma",
+      "soup",
+      "lake",
+      "injector"
+    ],
+    "reject": [
+      "annabelle",
+      "mercury",
+      "maple syrup"
+    ]
+  },
+  "campaign-boom": {
+    "accept": [
+      "nuke",
+      "library",
+      "lauriel",
+      "matt",
+      "cannons",
+      "spaceius's hand",
+      "burnout",
+      "rings",
+      "campfire",
+      "athel loren"
+    ],
+    "reject": [
+      "annabelle",
+      "diajosh",
+      "old betsy"
+    ]
+  },
+  "campaign-raid-verity": {
+    "accept": [
+      "brazier",
+      "inferno",
+      "deluge",
+      "ruby",
+      "no dms",
+      "flawless",
+      "wedding",
+      "garrick can read",
+      "spreadsheet",
+      "cold harbor",
+      "doors"
+    ],
+    "reject": [
+      "annabelle",
+      "tarrasque"
+    ]
   }
 }
