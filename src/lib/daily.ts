@@ -58,7 +58,7 @@ export const gameOf = (category: string) => GAME[category] ?? category;
 function pickCategories(categories: string[], rand: () => number): string[] {
   const left = [...new Set(categories)].sort(), out: string[] = [];
   while (out.length < DIVE_LENGTH && left.length) {
-    const tiers = ([1, 2, 3, 0] as (0 | 1 | 2 | 3)[]).filter((t) => left.some((c) => tierOf(c) === t));
+    const tiers = ([1, 2, 3, 4, 0] as (0 | 1 | 2 | 3 | 4)[]).filter((t) => left.some((c) => tierOf(c) === t));
     let r = rand() * tiers.reduce<number>((n, t) => n + TIER_SHARE[t], 0), tier = tiers[tiers.length - 1];
     for (const t of tiers) if ((r -= TIER_SHARE[t]) < 0) { tier = t; break; }
     const inTier = left.filter((c) => tierOf(c) === tier), c = inTier[Math.floor(rand() * inTier.length)];
@@ -76,8 +76,9 @@ export const PACKS: [string, string[]][] = [
   ["⚔️ League & TFT", ["League of Legends", "LoL Esports", "TFT"]],
   ["🌌 Destiny 2", ["Destiny 2"]],
   ["🟡 Pokémon", ["Pokémon"]],
-  ["🃏 Hearthstone & Battlegrounds", ["Hearthstone", "Battlegrounds"]],
+  ["🃏 Hearthstone", ["Hearthstone", "Battlegrounds"]],
   ["🔺 Apex Legends", ["Apex Legends"]],
+  ["🏃 Marathon", ["Marathon"]],
   ["🛡️ Rainbow Six Siege", ["Rainbow Six Siege"]],
   ["🔫 Valorant", ["Valorant"]],
   ["💣 Black Ops", ["Black Ops"]],
@@ -92,6 +93,11 @@ export const PACKS: [string, string[]][] = [
   ["👾 StarCraft II", ["StarCraft II"]],
   ["🌧️ Risk of Rain 2", ["Risk of Rain 2"]],
   ["🪂 Helldivers 2", ["Helldivers 2"]],
+  ["🗡️ For Honor", ["For Honor"]],
+  ["🧨 Counter-Strike", ["Counter-Strike"]],
+  ["🚜 World of Tanks", ["World of Tanks"]],
+  ["✈️ War Thunder", ["War Thunder"]],
+  ["🐢 Guild Wars", ["Guild Wars"]],
   ["🎮 Other games", ["Games"]],
   ["♟️ Board games", ["Board Games"]],
   ["🏎️ F1", ["F1"]],
@@ -108,7 +114,8 @@ export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.ca
 const PACK_STORE = "mattillion:off-packs";
 /** Packs renamed or split since 22 Dec 2026: a pack switched off under its old name stays off. */
 const GAME_PACKS = PACKS.slice(0, PACKS.findIndex(([n]) => n === "🎮 Other games") + 1).map(([n]) => n);
-const OLD_PACKS: Record<string, string[]> = { "🎮 Games": GAME_PACKS, "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"], "🎥 Streamers": [] };
+const OLD_PACKS: Record<string, string[]> = { "🎮 Games": GAME_PACKS, "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"], "🎥 Streamers": [],
+  "🃏 Hearthstone & Battlegrounds": ["🃏 Hearthstone"] };
 export function offPacks(): string[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");

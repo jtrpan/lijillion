@@ -1,9 +1,8 @@
 // Inside the games Matt plays most on Steam (his library, 2026-12-18): every page of the game wiki's category, all Bar
 // Down; the head is hand-tiered in prompts.ts.
-import { flat, get } from "../lib.mjs";
-import { both, cats, unique } from "./inside.mjs";
+import { both, cats } from "./inside.mjs";
 
-const CIV = "https://civilization.fandom.com", SNAP = "https://marvelsnap.fandom.com", BLOONS = "https://bloons.fandom.com";
+const CIV = "https://civilization.fandom.com", BLOONS = "https://bloons.fandom.com";
 const ROR = "https://riskofrain2.wiki.gg", STS = "https://slaythespire.wiki.gg", BG3 = "https://bg3.wiki/w";
 const HK = "https://humankind.fandom.com", HD = "https://helldivers.wiki.gg", BH = "https://brawlhalla.wiki.gg";
 /** The category's own page, translations ("Commando/fr") and non-Latin titles. */
@@ -20,14 +19,6 @@ const without = (re, list) => async () => {
   const r = await list(), kept = r.tiers["deep-cut"].filter((n) => !re.test(n));
   return { ...r, tiers: { "deep-cut": kept }, aliases: Object.fromEntries(Object.entries(r.aliases ?? {}).filter(([, n]) => kept.includes(n))) };
 };
-/** snap.fan's card or location grid (the Snap wiki is missing Thor, Wong…), plus the wiki's own pages. */
-const snapFan = (what, attr, wikiCats) => async () => {
-  const html = await get(`https://snap.fan/${what}/`, { text: true });
-  const fan = [...html.matchAll(new RegExp(`data-${attr}-name="([^"]+)"`, "g"))].map((m) => m[1].replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&"));
-  if (fan.length < 50) throw new Error(`snap.fan ${what}: only ${fan.length}`);
-  const wiki = (await cats(SNAP, wikiCats, { drop: JUNK })()).tiers["deep-cut"];
-  return { source: `snap.fan/${what}/ (${fan.length}) + marvelsnap.fandom.com: ${wikiCats.map((c) => `Category:${c}`).join(" + ")}`, tiers: flat("deep-cut", unique([...fan, ...wiki])) };
-};
 /** Short forms are the normal names here ("Sub", "Spain", "Pedro", "Vera"): the common-word guard steps aside. */
 const nick = (list) => async () => ({ ...(await list()), shortForms: "nicknames" });
 /** Minus aliases the filter drops ("Dart Monkey Paragon" made "Dart Monkey" an upgrade). */
@@ -38,8 +29,6 @@ export default {
   CIV5_CIVS: nick(cats(CIV, ["Civilizations (Civ5)"], { drop: JUNK, aliases: pick(CIVS) })),
   CIV5_LEADERS: nick(cats(CIV, ["Leaders (Civ5)"], { drop: JUNK, aliases: pick(LEADERS) })),
   CIV5_WONDERS: cats(CIV, ["Wonders (Civ5)"], { drop: JUNK }),
-  SNAP_CARDS: snapFan("cards", "card", ["Cards", "Card"]),
-  SNAP_LOCATIONS: snapFan("locations", "location", ["Locations"]),
   // Powers (Pontoon, Tech Bot…), a hero and an upgrade sit in the wiki's Towers category too.
   BTD6_TOWERS: nick(without(drop("Banana Farmer|Cave Monkey|Dungeon Statue|Pontoon|Portable Lake|Portrait|Tech Bot|Geraldo|Ice Tower|Primary Monkeys|Military Monkeys|Magic Monkeys|Support Monkeys|Monkey Academy"), both(BLOONS, "Towers", "Bloons TD 6", { also: /\(BTD6\)$/ }))),
   BTD6_HEROES: nick(without(JUNK, both(BLOONS, "Heroes", "Bloons TD 6", { also: /\(BTD6\)$/ }))),

@@ -40,8 +40,8 @@ function numbers(w: string[]): string[] {
 }
 
 const PLAIN = /^[a-z0-9]+(?: [a-z0-9]+)*$/;
-/** Normalised words: case, accents, punctuation, a leading "the/a/an", number words and II–XX don't matter. */
-export function norm(s: string): string {
+/** norm() before number words turn into digits: "Dark Zero" is still the word that sits inside "DarkZero". */
+function words(s: string): string[] {
   const plain = /^[\x00-\x7f]*$/.test(s) ? s.toLowerCase() : s
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
@@ -58,8 +58,15 @@ export function norm(s: string): string {
     .trim();
   let w = t ? t.split(" ") : []; // the "a" of "A. J. Burnett" isn't an article
   if (w.length > 1 && /^(the|a|an)$/.test(w[0]) && !(w[0] === "a" && w[1].length === 1)) w = w.slice(1);
-  return numbers(w).join(" ");
+  return w;
 }
+/** Normalised words: case, accents, punctuation, a leading "the/a/an", number words and II–XX don't matter. */
+export const norm = (s: string) => numbers(words(s)).join(" ");
+/** Letters only, number words left as words ("zerohour"), or "" when there is no number word in it. */
+const spelled = (s: string) => {
+  const w = words(s);
+  return w.length > 1 && w.some((t) => UNITS.includes(t) || Object.hasOwn(TENS, t) || Object.hasOwn(ORDINALS, t)) ? w.join("") : "";
+};
 /** Comparison key: like norm(), and spaces don't matter either. */
 export const key = (s: string) => norm(s).replace(/ /g, "");
 
@@ -119,6 +126,8 @@ interface Entry {
 }
 interface Index {
   exact: Map<string, Entry>;
+  /** Names with a number word, letters only: "zerohour" is "Zero Hour", which is "0 hour" everywhere else. */
+  spelt: Map<string, Entry>;
   stems: Map<string, Entry | null>; bare: Map<string, Entry | null>;
   byFirst: Map<string, Entry[]>;
   /** Entries that typo, part-of-name and nickname matching look at (everything but the exact-only ones). */
@@ -151,12 +160,16 @@ export function index(p: Prompt): Index {
   const list = getList(p.alsoValid);
   const hit = built.get(p);
   if (hit && hit.list === list && hit.common === hasCommon()) return hit.ix; // built before its list or the common words came in: build again
-  const exact = new Map<string, Entry>();
+  const exact = new Map<string, Entry>(), spelt = new Map<string, Entry>();
   // ponytail: past 10k names (225k games, 17k swimmers) an obscure name only matches exactly; typo-fixing would always find *some* game
   // ("Sonos" → "Sono") and scanning them all is too slow. The famous head keeps typo and partial matching.
   const huge = !!list && TIER_ORDER.reduce((n, t) => n + ((list[t] as string[] | undefined)?.length ?? 0), 0) > 10_000;
   const add = (s: string, a: Answer, how: How, n = norm(s), k = n.replace(/ /g, "")) => {
-    if (k && !exact.has(k)) exact.set(k, { a, k, w: n.split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) });
+    if (!k || exact.has(k)) return;
+    const e: Entry = { a, k, w: n.split(" "), how, ...(huge && how !== "exact" && how !== "alias" && a.tier === "deep-cut" ? { x: true } : {}) };
+    exact.set(k, e);
+    const sp = /\d/.test(k) && !/\d/.test(s) ? spelled(s) : "";
+    if (sp && !spelt.has(sp)) spelt.set(sp, e);
   };
   for (const a of p.answers) [a.text, ...(a.aliases ?? [])].forEach((s, i) => add(s, a, i ? "alias" : "exact"));
   const byName = new Map<string, Answer>();
@@ -257,7 +270,7 @@ export function index(p: Prompt): Index {
         if (b) bare.set(b, other === undefined || other?.a === a ? { a, k: key(t), w: norm(t).split(" "), how: "alias" } : null);
       }
   const answers = [...new Set([...exact.values()].map((e) => e.a))];
-  const ix = { exact, stems, bare, byFirst, loose, byWord, answers };
+  const ix = { exact, spelt, stems, bare, byFirst, loose, byWord, answers };
   built.set(p, { list, common: hasCommon(), ix });
   return ix;
 }
@@ -271,6 +284,28 @@ export type Match =
 /** Same letters, one neighbouring pair swapped ("teh" / "the"): forgiven inside a longer name even on short words. */
 const swapped = (a: string, b: string) => a.length === b.length && a.length >= 3 && [...a].sort().join() === [...b].sort().join();
 const digits = (k: string) => (k.match(/\d+/g) ?? []).join(",");
+
+/** NHL players one letter away from another NHL player: typed in full, that's who was meant, not a typo of the other one. */
+const REAL = new Set(["justin faulk", "tom sestito", "tim sestito", "don maloney", "dan maloney", "don blackburn", "dan blackburn",
+  "rob flockhart", "ron flockhart", "rik wilson"]);
+
+/**
+ * "Alec Manoah" is Alek Manoah and "Effiel Tower" the Eiffel Tower: when every other word is right, and one of those is a
+ * real name-sized word, the last word may have one typo even in 3 or 4 letters, or two when it's the right letters in the
+ * wrong order. Not two of any kind: that made Darryl Sittler a Darryl Sutter and Michael Bunting a Michael Benning.
+ * Never the first letter, never a number, and a real word typed on purpose only next to a name that isn't one
+ * ("Alec" beside "Manoah" is a typo, "Ford" beside "James" is another man).
+ */
+function oddWord(want: string[], got: string[]): number {
+  if (REAL.has(got.join(" "))) return 99;
+  const off = want.flatMap((w, i) => (w === got[i] ? [] : [i]));
+  const sure = want.filter((w, i) => i !== off[0] && w.length >= 5);
+  if (off.length !== 1 || !sure.length) return 99;
+  const w = want[off[0]], g = got[off[0]];
+  if (w[0] !== g[0] || w.length < 3 || g.length < 3 || /\d/.test(w + g) || (isCommon(g) && sure.every(isCommon))) return 99;
+  const d = distance(w, g, 2);
+  return d === 1 || (d === 2 && w.length >= 6 && swapped(w, g)) ? d : 99;
+}
 
 /** Best typo match. Same first letter, same numbers, per-word budgets, and a unique winner, or nothing. */
 function fuzzy(ix: Index, ik: string, iw: string[]): Match {
@@ -288,6 +323,7 @@ function fuzzy(ix: Index, ik: string, iw: string[]): Match {
         const di = distance(e.w[i], iw[i], budget(e.w[i].length));
         d += di > budget(e.w[i].length) && !(di === 1 && swapped(e.w[i], iw[i])) ? 99 : di;
       }
+      if (d > max) d = oddWord(e.w, iw);
     } else d = distance(e.k, ik, max);
     if (e.w.length !== iw.length && d > 1) continue; // a missing/extra space plus at most one letter
     if (d > max) continue;
@@ -352,6 +388,10 @@ const SURE: How[] = ["exact", "alias", "list", "listAlias", "stem"];
 // Only titles and forms: any other word in front makes a different real thing ("Matthew Tkachuk", "Texas Rangers",
 // "Utada Hikaru", "Old Spice": the golden set caught 14 of those when any 2 words counted).
 const TITLE = /^(princess|prince|fire lord|lord|lady|king|queen|uncle|aunt|auntie|avatar|general|admiral|commander|captain|colonel|lieutenant|sergeant|officer|detective|agent|chief|master|professor|doctor|dr|mr|mrs|ms|miss|sir|dame|saint|st|father|mother|brother|sister|grandpa|grandma|coach|principal|president|senator|sheriff|emperor|empress|mega|shiny|alolan|galarian|hisuian|paldean|gigantamax)$/;
+/** On prompts about everyday things (`nouns`), a word for how the thing looks or how old it is changes nothing:
+ *  "antique mirror" is a mirror and "fake plant" a plant. Never a colour, a food word or a brand: those make other things. */
+const LOOKS = /^(antique|vintage|retro|old|wooden|wood|metal|framed|decorative|fake|faux|signed|autographed|custom|homemade|big|large|giant|huge|small|little|tiny|mini|spare|extra)$/;
+const GAME = / (?:(?:video|card|board|party|drinking|racing) )?game$/;
 /**
  * "Princess Azula", "Uncle Iroh", "Fire Lord Ozai", "Mega Charizard": a title or form IN FRONT of an answer counts.
  * The name has to come last, so "Zuko's uncle" is no Zuko (James: you need to know his name). `sure`: the rest must
@@ -361,11 +401,12 @@ function lead(p: Prompt, input: string, sure: boolean): Match | undefined {
   const w = norm(input).split(" ");
   for (let d = 1; d <= 2 && d < w.length; d++) {
     const head = w.slice(0, d).join(" ");
-    if (!TITLE.test(head)) continue;
+    const looks = !!p.nouns && w.slice(0, d).every((x) => LOOKS.test(x));
+    if (!TITLE.test(head) && !looks) continue;
     const h = match(p, head, false);
     if (h.kind === "hit" && h.a.tier !== "miss" && SURE.includes(h.how)) return;
     const r = match(p, w.slice(d).join(" "), false);
-    if (r.kind === "hit" && (sure ? SURE.includes(r.how) : r.how !== "partial")) return r;
+    if (r.kind === "hit" && (sure || looks ? SURE.includes(r.how) : r.how !== "partial")) return r;
   }
 }
 
@@ -373,7 +414,8 @@ export function match(p: Prompt, input: string, extra = true): Match {
   const ix = index(p);
   const k = key(input);
   if (!k) return { kind: "none" };
-  const e = ix.exact.get(k);
+  // "Dark Zero" = "DarkZero" and "zerohour" = "Zero Hour": a number word glued to its neighbour is the same name.
+  const e = ix.exact.get(k) ?? ix.spelt.get(k) ?? ix.exact.get(spelled(input));
   if (e) return { kind: "hit", a: e.a, how: e.how };
   const l = extra ? lead(p, input, true) : undefined;
   if (l) return l;
@@ -391,6 +433,12 @@ export function match(p: Prompt, input: string, extra = true): Match {
   if (ni.kind !== "none") return ni;
   const f = fuzzy(ix, k, iw);
   if (f.kind !== "none") return f;
+  // "Twister game" on a prompt that asks for a game is Twister. Exact forms only, and never on the 225k-game list, where
+  // some game is always called that.
+  if (extra && ix.answers.length < 10_000 && /\bgames?\b/i.test(p.prompt) && GAME.test(norm(input))) {
+    const g = match(p, norm(input).replace(GAME, ""), false);
+    if (g.kind === "hit" && SURE.includes(g.how)) return g;
+  }
   // Last resort, after a typo fix of the whole thing failed: extra words + a typo ("Princess Azulla").
   const l2 = extra && lead(p, input, false);
   if (l2) return l2;
