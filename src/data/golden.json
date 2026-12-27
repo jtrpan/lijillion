@@ -7720,7 +7720,12 @@
       "grubble's bridge",
       "hot spring",
       "the river",
-      "tent"
+      "tent",
+      "the meridian",
+      "drunken koi",
+      "imperial office",
+      "general taos chicken",
+      "trade market"
     ],
     "reject": [
       "Waterdeep",
@@ -7794,7 +7799,12 @@
       "vending machine",
       "throne",
       "tusks",
-      "warhammer"
+      "warhammer",
+      "jadeback hide",
+      "heart of the jadeback",
+      "antitoxin",
+      "acid flask",
+      "potion of water breathing"
     ],
     "reject": [
       "Bag of Holding",
@@ -31997,6 +32007,131 @@
       "raidriar",
       "grubble",
       "pikachu"
+    ]
+  },
+  "campaign-world-event": {
+    "accept": [
+      "blue dragon",
+      "rat king",
+      "lich",
+      "earthquake",
+      "diajosh",
+      "akio",
+      "murloc holmes",
+      "ferryman",
+      "hatman",
+      "beach",
+      "tome",
+      "nuke",
+      "beheading",
+      "three armies",
+      "demons",
+      "vats",
+      "queen's heir",
+      "resurrection",
+      "lost city"
+    ],
+    "reject": [
+      "Fall of Cadia",
+      "The Red War",
+      "Old Betsy",
+      "Tarrasque"
+    ]
+  },
+  "campaign-nexum-session": {
+    "accept": [
+      "raidriar",
+      "shade",
+      "reaver",
+      "hexbinder",
+      "cyrus",
+      "pegasus",
+      "cannonballs",
+      "vergil",
+      "butcher",
+      "cliff",
+      "bombs",
+      "scout",
+      "come fight me you coward"
+    ],
+    "reject": [
+      "Old Betsy",
+      "Tobu",
+      "Wuxia",
+      "Fenta-Fuel"
+    ]
+  },
+  "campaign-animal": {
+    "accept": [
+      "horse",
+      "chester",
+      "cow",
+      "boar",
+      "octopus",
+      "owl",
+      "raven",
+      "rat",
+      "panda",
+      "frog",
+      "wolves",
+      "dog",
+      "koi",
+      "chicken",
+      "parrot",
+      "dinosaur",
+      "pegasus"
+    ],
+    "reject": [
+      "Elephant",
+      "Shark",
+      "Penguin",
+      "Goldfinch"
+    ]
+  },
+  "campaign-jinhai-port": {
+    "accept": [
+      "docks",
+      "harbour",
+      "sewers",
+      "guild hall",
+      "butcher shop",
+      "brothel",
+      "drunken koi",
+      "meridian",
+      "market",
+      "apothecary",
+      "teahouse",
+      "warehouse",
+      "general tao's chicken",
+      "jail"
+    ],
+    "reject": [
+      "Clock tower",
+      "Bathhouse",
+      "Moonlight Chamber",
+      "McDonald's"
+    ]
+  },
+  "campaign-eaten": {
+    "accept": [
+      "fenta",
+      "tea",
+      "barley tea",
+      "jade tea",
+      "milk",
+      "skeleton",
+      "nexum agent",
+      "antidote",
+      "snacks",
+      "breakfast",
+      "people",
+      "feast"
+    ],
+    "reject": [
+      "McDonald's",
+      "Sombrero",
+      "Pizza",
+      "DiaJosh"
     ]
   }
 }
