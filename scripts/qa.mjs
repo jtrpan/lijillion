@@ -32,6 +32,9 @@ const PATIENCE = { chromium: 1, firefox: 2, webkit: 5 }[ENGINE];
 const CLIPBOARD = CHROMIUM ? { permissions: ["clipboard-read", "clipboard-write"] } : {};
 const remember = () => { const c = navigator.clipboard; if (!c) return; const w = c.writeText.bind(c); let last = ""; c.writeText = (t) => w(t).then(() => void (last = t)); c.readText = () => Promise.resolve(last); };
 
+/** WebKit's Linux drawing code (ThreadedCompositor; iPhones and Macs don't have it) crashes in about one match in four with Team Wipes, set off by the card's shake: off there. */
+const steady = (page) => ENGINE === "webkit" && page.addInitScript(() => addEventListener("DOMContentLoaded", () => document.head.append(Object.assign(document.createElement("style"), { textContent: ".shake, .shake-small, .shake-big { animation: none !important; will-change: auto !important; }" }))));
+
 let failed = 0;
 const check = (name, ok, detail = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail && (!ok || detail.length < 140) ? `  [${detail}]` : ""}`); };
 const tests = [];
@@ -53,6 +56,7 @@ async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   ctx.on("request", (r) => /^(data|blob):/.test(r.url()) || r.url().startsWith(BASE) || outside.push(r.url()));
   if (!CHROMIUM) await page.addInitScript(remember);
+  await steady(page);
   if (init) await page.addInitScript(init);
   await page.addInitScript((s) => { try { if (!sessionStorage.qa) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.qa = 1; } catch { /* storage blocked */ } }, save);
   if (at) await page.clock.install({ time: new Date(at) });
@@ -393,6 +397,7 @@ try {
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     if (relay) await relay.plug(ctx);
     if (!CHROMIUM) await page.addInitScript(remember);
+    await steady(page);
     if (!rtc) await page.addInitScript(() => { delete window.RTCPeerConnection; });
     if (init) await page.addInitScript(init);
     await page.goto(BASE + path);

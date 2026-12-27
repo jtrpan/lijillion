@@ -32,6 +32,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - Nerf This! (online): `src/lib/party.ts` rules on one Room object, `session.ts` hosting/joining/taking over, `net.ts` relays + WebRTC, `components/Party.tsx`.
 - `src/lib/game.test.ts`: the build gate. `scripts/qa.mjs`: the browser checks; `.github/workflows/browsers.yml` runs them in Chrome's, Firefox's and Safari's
   engines on every pull request (`node scripts/qa.mjs --browser firefox|webkit`; WebKit on Linux isn't an iPhone: keyboard, sound and home screen still need one).
+  WebKit's Linux build crashes now and then when a card shakes (a null pointer in its own ThreadedCompositor; `dmesg` shows it), so the checks switch the shake off there.
 - **How a build is split** (`answers()` in vite.config.ts, 2026-12-27): dev reads prompts.ts whole; a build cuts it into `assets/bank-<hash>.js` (questions, settings and every
   answer file's version, no answers) and `assets/answers/<category>.txt`, next to the lists' `<NAME>.json.js`. So changing an answer changes one small file and
   the bank, never the game's own file. `src/lib/files-built.ts` reads them (`files.ts` in dev), `lists-browser.ts` decides when: `prepare(p)` before a round, `prepareRest()`
