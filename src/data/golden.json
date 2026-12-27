@@ -16530,48 +16530,6 @@
       "A national wonder"
     ]
   },
-  "snap-card": {
-    "accept": [
-      "Spider-Man",
-      "Thanos",
-      "Jennifer Kale",
-      "Hulkling",
-      "Galactus",
-      "Cap",
-      "Devil Dino",
-      "Doom",
-      "Nico",
-      "Ronan",
-      "Bucky",
-      "Negasonic",
-      "Ravonna",
-      "Spider-Gwen",
-      "Hope",
-      "Miles",
-      "Spider-Man (Miles Morales)"
-    ],
-    "reject": [
-      "Batman",
-      "Superman",
-      "Pikachu"
-    ]
-  },
-  "snap-location": {
-    "accept": [
-      "Wakanda",
-      "Asgard",
-      "Murderworld",
-      "Sakaar",
-      "Xandar",
-      "Lamentis",
-      "Sanctum"
-    ],
-    "reject": [
-      "Gotham",
-      "Metropolis",
-      "Hogwarts"
-    ]
-  },
   "btd6-tower": {
     "accept": [
       "Dart Monkey",

@@ -382,6 +382,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Fortnite, Tarkov, PUBG and Battlefield prompts are cut: do not add them back. For Honor and Counter-Strike keep three easy prompts
   each, in categories of their own. New: World of Tanks (2), War Thunder (2), Guild Wars (3). At most three prompts per tier-4 game,
   none that only a regular could answer. No prompts about games the group does not play.
+- **2026-12-27**: The two Marvel Snap prompts are cut, with their lists. Slay the Spire, Risk of Rain 2, Brawlhalla and poker stay
+  (James: "leave brawlhalla and slay the spire", "leave ror2 and poker").
 - **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
   dropped ideas and doubts in `docs/lanes/*.md`, now only in git history). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle
