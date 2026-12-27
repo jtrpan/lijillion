@@ -376,6 +376,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   fresh sets of answers from pages nobody had tuned for: misses 278 → 70 of 563, 211 → 85 of 352, 263 → 115 of 421 on the first try (games since cut included), then
   the real ones were added. New matching rules in docs/MATCHING_DESIGN.md. His limit: an answer nobody could ever type isn't worth
   adding (Troy Baker as the voice of Siris).
+- **2026-12-27**: roblox-game is cut (James: "None of us play roblox"). Do not add it back.
 - **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
   dropped ideas and doubts in `docs/lanes/*.md`, now only in git history). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle
