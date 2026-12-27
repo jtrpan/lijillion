@@ -143,8 +143,8 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
       <Climber className="rappel-round" />
       <div className="jumbo panel mt-3 rounded-3xl bg-[#0a1322]/85 px-5 py-6 short:mt-2 short:py-3">
         <div aria-hidden className="drone" style={{ "--static": `url(${fuzz()})` } as CSSProperties}><i /><b className="short:hidden">Drone {label.split("/")[0]}</b></div>
-        <h2 className="jumbo-text text-4xl leading-[1.08] text-balance sm:text-5xl short:text-3xl">{prompt.prompt}</h2>
-        {prompt.hint && <p className="mt-2 text-ink/65">{prompt.hint}</p>}
+        <h2 className="jumbo-text text-4xl leading-[1.08] text-balance sm:text-5xl short:text-2xl">{prompt.prompt}</h2>
+        {prompt.hint && <p className="mt-2 text-ink/65 short:mt-1 short:text-sm">{prompt.hint}</p>}
         {left > 0 && left < 5000 && <div aria-hidden className="overtime"><b>Overtime!</b><i /></div>}
       </div>
       <label htmlFor="answer" className="sr-only">

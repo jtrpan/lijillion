@@ -679,7 +679,7 @@ try {
     check("breach: the boards are gone within a second", (await secs(".breach")) <= 1, String(await secs(".breach")));
     const edge = (sel, side) => page.locator(sel).first().evaluate((e, s) => e.getBoundingClientRect()[s], side);
     check("the card's rope keeps off the text", (await edge(".card-rope .rope", "top")) >= (await edge("section:has(> .card-row) > p", "bottom")) && (await edge(".card-rope .rope", "bottom")) <= (await edge(".card-row + p", "top")));
-    if (wipe) check("a squad on a Team Wipe", (await page.locator(".flyer").count()) >= 4, String(await page.locator(".flyer").count()));
+    if (wipe) check("a squad on a Team Wipe", await soon(async () => (await page.locator(".flyer").count()) >= 4), String(await page.locator(".flyer").count()));
     check("no errors", !errors.length, errors.join(" | "));
     await close();
   });
@@ -699,19 +699,29 @@ try {
       served = spawn(process.execPath, [vite, "preview", "--port", String(PORT + 1), "--strictPort", "--bypass-lock"], { cwd: copy, stdio: "ignore" });
       for (let i = 0; i < 50 && !(await fetch(at).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200));
       const { page, errors, close } = await player({ base: at });
-      const src = (sel) => page.locator(`${sel} img`).evaluateAll((e) => e.map((x) => x.src)), hangs = (sel) => page.locator(sel).waitFor({ state: "attached", timeout: 3000 }).then(() => true, () => false);
+      const src = (sel) => page.locator(`${sel} img`).evaluateAll((e) => e.map((x) => x.src));
+      // Every pose the climber takes, with its pictures, as it happens: a pose lasts 1.5 s, and a slow engine would look after it is over.
+      await page.evaluate(() => {
+        const seen = (window.poses = []), note = (el) => el.classList?.contains("rappel") && seen.push({ kind: el.className, pose: el.dataset.pose, srcs: [...el.querySelectorAll("img")].map((i) => i.src) });
+        new MutationObserver((ms) => ms.forEach((m) => { note(m.target.closest?.(".rappel") ?? m.target); m.addedNodes.forEach((n) => n.nodeType === 1 && (note(n), n.querySelectorAll(".rappel").forEach(note))); })).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-pose", "class"] });
+      });
+      /** The pictures of the first `kind` climber seen in `pose` since `from`, or undefined. */
+      const posed = async (kind, pose, from = 0) => { let got; await soon(async () => (got = await page.evaluate(([k, p, f]) => window.poses.slice(f).find((x) => x.kind.includes(k) && x.pose === p)?.srcs, [kind, pose, from]))); return got; };
+      const mark = () => page.evaluate(() => window.poses.length);
       await queue(page);
       const p = await current(page), [still] = await src(".rappel-round");
       check("climber: on the rope during a question", !!still && (await page.locator(".rappel-round img").first().evaluate((i) => i.naturalWidth)) === 64);
       await say(page, p.answers.find((a) => a.tier === "deep-cut" || a.tier === "rare").text);
-      check("...climbs on a hit, both frames", (await hangs(".rappel-up[data-pose=climb]")) && (await src(".rappel-up")).length === 2);
+      check("...climbs on a hit, both frames", (await posed("rappel-up", "climb"))?.length === 2);
       await page.clock.runFor(2000);
-      check("...cheers after a Headshot or better (not drawn: the climb picture)", (await hangs(".rappel-up[data-pose=cheer]")) && (await src(".rappel-up"))[0] === still);
+      check("...cheers after a Headshot or better (not drawn: the climb picture)", (await posed("rappel-up", "cheer"))?.[0] === still);
       await next(page); await current(page);
+      const whiff = await mark();
       await page.clock.runFor(26_000);
-      check("...slips on a whiff", (await hangs(".rappel-slip[data-pose=slip]")) && (await src(".rappel-slip"))[0] !== still);
+      const slip = await posed("rappel-slip", "slip", whiff);
+      check("...slips on a whiff", !!slip && slip[0] !== still);
       await page.clock.runFor(2000);
-      check("...and catches", (await hangs(".rappel-slip[data-pose=climb]")) && (await src(".rappel-slip"))[0] === still);
+      check("...and catches", (await posed("rappel-slip", "climb", whiff))?.[0] === still);
       check("climber: no errors", !errors.length, errors.join(" | "));
       await close();
     } finally {
