@@ -32,6 +32,9 @@ const PATIENCE = { chromium: 1, firefox: 2, webkit: 5 }[ENGINE];
 const CLIPBOARD = CHROMIUM ? { permissions: ["clipboard-read", "clipboard-write"] } : {};
 const remember = () => { const c = navigator.clipboard; if (!c) return; const w = c.writeText.bind(c); let last = ""; c.writeText = (t) => w(t).then(() => void (last = t)); c.readText = () => Promise.resolve(last); };
 
+/** WebKit's Linux drawing code (ThreadedCompositor; iPhones and Macs don't have it) crashes in about one match in four with Team Wipes, set off by the card's shake: off there. */
+const steady = (page) => ENGINE === "webkit" && page.addInitScript(() => addEventListener("DOMContentLoaded", () => document.head.append(Object.assign(document.createElement("style"), { textContent: ".shake, .shake-small, .shake-big { animation: none !important; will-change: auto !important; }" }))));
+
 let failed = 0;
 const check = (name, ok, detail = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail && (!ok || detail.length < 140) ? `  [${detail}]` : ""}`); };
 const tests = [];
@@ -53,6 +56,7 @@ async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   ctx.on("request", (r) => /^(data|blob):/.test(r.url()) || r.url().startsWith(BASE) || outside.push(r.url()));
   if (!CHROMIUM) await page.addInitScript(remember);
+  await steady(page);
   if (init) await page.addInitScript(init);
   await page.addInitScript((s) => { try { if (!sessionStorage.qa) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.qa = 1; } catch { /* storage blocked */ } }, save);
   if (at) await page.clock.install({ time: new Date(at) });
@@ -393,6 +397,7 @@ try {
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     if (relay) await relay.plug(ctx);
     if (!CHROMIUM) await page.addInitScript(remember);
+    await steady(page);
     if (!rtc) await page.addInitScript(() => { delete window.RTCPeerConnection; });
     if (init) await page.addInitScript(init);
     await page.goto(BASE + path);
@@ -724,12 +729,14 @@ try {
     check("offline: reload and a whole match, with answers from lazy lists", lazy > 0, `${lazy} list answers`);
     server.kill("SIGCONT");
     await offline(false);
+    // Files land whole, as on GitHub Pages: a server that reads index.html mid-write answers with an empty page, and the game would keep that one for offline.
+    const put = (f, text) => { writeFileSync(`${f}.new`, text); renameSync(`${f}.new`, f); };
     // A deploy caught halfway: the page names a new main bundle that isn't there yet, and the old one is gone.
     const html = readFileSync(join(site, "index.html"), "utf8"), main = html.match(/assets\/(index-[^"]+\.js)/)[1], fresh = "index-NEWBUILD.js";
     const bank = html.match(/assets\/(bank-[^"]+\.js)/)[1], file = (f) => join(site, "assets", f), text = readFileSync(file(main), "utf8");
     renameSync(file(bank), file("bank-NEWBUILD.js"));
     rmSync(file(main));
-    writeFileSync(join(site, "index.html"), html.replace(main, fresh).replace(bank, "bank-NEWBUILD.js"));
+    put(join(site, "index.html"), html.replace(main, fresh).replace(bank, "bank-NEWBUILD.js"));
     check("after a deploy, a tab opened before it still gets its own scripts", await page.evaluate((f) => fetch(f).then(async (r) => r.ok && !/html/.test(r.headers.get("content-type"))), `./assets/${bank}`));
     await page.reload();
     await page.waitForTimeout(500);
@@ -738,13 +745,13 @@ try {
     check("offline after half an update: the old build still opens whole", await seen(page.getByRole("button", { name: "Practice" })), await page.evaluate(() => `${document.body?.innerText}`.replace(/\s+/g, " ").slice(0, 100)).catch((e) => e.message));
     server.kill("SIGCONT"); await offline(false);
     // The rest of the deploy lands, with one new list.
-    writeFileSync(file(fresh), "window.build = 2;\n" + text);
-    writeFileSync(file("answers/BRAND_NEW.json.js"), "//new001\nexport default {}");
+    put(file(fresh), "window.build = 2;\n" + text);
+    put(file("answers/BRAND_NEW.json.js"), "//new001\nexport default {}");
     const mf = JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8").replaceAll(main, fresh));
     const changed = Object.values(mf).find((f) => f.file.endsWith("/F1_DRIVERS.json.js")); // same name, new content
-    writeFileSync(join(site, changed.file), readFileSync(join(site, changed.file), "utf8").replace(/.*/, "//build002") + "\n//build 2");
+    put(join(site, changed.file), readFileSync(join(site, changed.file), "utf8").replace(/.*/, "//build002") + "\n//build 2");
     changed.v = "build002";
-    writeFileSync(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js", v: "new001" } }));
+    put(join(site, "asset-manifest.json"), JSON.stringify({ ...mf, new: { file: "assets/answers/BRAND_NEW.json.js", v: "new001" } }));
     await page.reload();
     await page.getByRole("button", { name: "Practice" }).waitFor();
     check("an installed player gets the new build on the next open", await page.evaluate(() => window.build === 2));
