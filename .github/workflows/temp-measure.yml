@@ -42,7 +42,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: dists, path: out }
       - run: npm install --global playwright@1.63.0 && playwright install --with-deps ${{ matrix.browser }}
-      - run: NODE_PATH="$(npm root -g)" node ci-temp/fps.mjs ${{ matrix.browser }} out/new
+      - run: NODE_PATH="$(npm root -g)" node ci-temp/smooth.mjs ${{ matrix.browser }} main=out/main branch=out/new
   diag:
     needs: build
     runs-on: ubuntu-latest
