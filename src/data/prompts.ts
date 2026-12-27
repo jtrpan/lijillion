@@ -31014,7 +31014,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Any edition.",
     sources: ["D&D 5e SRD (Open5e) + Forgotten Realms Wiki: Category:Fire spells, retrieved 2026-12-17"],
     alsoValid: "DND_FIRE_SPELLS",
-    listAliases: {"Delayed Fireball":"Delayed Blast Fireball"},
+    listAliases: {"Delayed Fireball":"Delayed Blast Fireball","Summon Dragon":"Summon Draconic Spirit"},
     answers: [
       { text: "Fireball", tier: "plankton", points: 10,
         note: "8d6, a twenty-foot ball, and it doesn't ask who's in it." },
@@ -35041,6 +35041,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Spells where you pick the damage type count too.",
     sources: ["dnd5e.wikidot.com spell lists, open5e.com SRD, Forgotten Realms Wiki, retrieved 2026-12-17"],
     alsoValid: "DND_COLD_SPELLS",
+    listAliases: {"Summon Dragon":"Summon Draconic Spirit"},
     answers: [
       { text: "Cone of Cold", tier: "plankton", points: 10,
         note: "8d8. If it kills you, you're a statue." },
@@ -35094,6 +35095,8 @@ export const PROMPTS: Prompt[] = [
         note: "1d8 of any element, and eights explode. New in 2024." },
       { text: "Snilloc's Snowball Swarm", aliases: ["Snowball Swarm", "Snilloc's snowball"], tier: "one-in-a-krillion", points: 100,
         funFact: "It's a snowball fight, but the snowballs can kill you." },
+      { text: "Conjure Elemental", tier: "deep-cut", points: 85,
+        note: "2024: call the water one and it's 8d8 cold, and you can't get out of the puddle." },
     ],
   },
 
@@ -35104,6 +35107,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Spells where you pick the damage type count too.",
     sources: ["dnd2024.wikidot.com spell pages (2024 Player's Handbook, Heroes of Faerun), retrieved 2026-12-23","dnd5e.wikidot.com spell lists, open5e.com SRD, Forgotten Realms Wiki, retrieved 2026-12-17"],
     alsoValid: "DND_LIGHTNING_SPELLS",
+    listAliases: {"Summon Dragon":"Summon Draconic Spirit"},
     answers: [
       { text: "Lightning Bolt", tier: "plankton", points: 10,
         note: "8d6 in a line a hundred feet long. Fireball's thin brother." },
@@ -35169,6 +35173,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Spells where you pick the damage type count too.",
     sources: ["dnd5e.wikidot.com spell lists, open5e.com SRD, Forgotten Realms Wiki, retrieved 2026-12-17"],
     alsoValid: "DND_ACID_SPELLS",
+    listAliases: {"Summon Dragon":"Summon Draconic Spirit"},
     answers: [
       { text: "Acid Splash", tier: "plankton", points: 10,
         note: "1d6 acid, on two people if they stand together." },
@@ -35226,6 +35231,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Spells where you pick the damage type count too.",
     sources: ["dnd5e.wikidot.com spell lists, open5e.com SRD, Forgotten Realms Wiki, retrieved 2026-12-17"],
     alsoValid: "DND_POISON_SPELLS",
+    listAliases: {"Summon Dragon":"Summon Draconic Spirit"},
     answers: [
       { text: "Poison Spray", tier: "plankton", points: 10,
         note: "1d12, the biggest cantrip die, and half the monsters don't care." },
@@ -35448,6 +35454,10 @@ export const PROMPTS: Prompt[] = [
         note: "2026, level 8. Half lightning, half thunder, and you're in the middle." },
       { text: "Thunder Step", tier: "one-in-a-krillion", points: 100,
         funFact: "You teleport away, and the place where you stood goes boom. You can take one friend with you." },
+      { text: "Conjure Elemental", tier: "deep-cut", points: 85,
+        note: "2024: call the earth one and it's 8d8 thunder. It holds you there and does it again." },
+      { text: "Sorcerous Burst", tier: "deep-cut", points: 85,
+        note: "1d8 of whatever element you say, thunder included. Eights roll again. New in 2024." },
     ],
   },
 
@@ -37492,7 +37502,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Items or equipment.",
     sources: ["Risk of Rain 2 Wiki (riskofrain2.wiki.gg): Category:Items + Category:Equipment, retrieved 2026-12-18"],
     alsoValid: "ROR2_ITEMS",
-    listAliases: {"ATG":"AtG Missile Mk. 1","ATG Missile":"AtG Missile Mk. 1","Behemoth":"Brilliant Behemoth","Preon":"Preon Accumulator","Lens Maker's Glasses":"Lens-Maker's Glasses","Glasses":"Lens-Maker's Glasses","Syringe":"Soldier's Syringe","Goat Hoof":"Paul's Goat Hoof","Hoof":"Paul's Goat Hoof","Clover":"57 Leaf Clover","Fungus":"Bustling Fungus","Dios":"Dio's Best Friend","Tesla Coil":"Unstable Tesla Coil","Tesla":"Unstable Tesla Coil","Knurl":"Titanic Knurl","Scythe":"Harvester's Scythe","Feather":"Hopoo Feather","Brooch":"Topaz Brooch","Wisp":"Will-o'-the-wisp","Quail":"Wax Quail","Polyp":"Squid Polyp","Fireworks":"Bundle of Fireworks","Bands":"Runald's Band","Backup Drones":"The Back-up","Shrimp":"Plasma Shrimp"},
+    listAliases: {"ATG":"AtG Missile Mk. 1","ATG Missile":"AtG Missile Mk. 1","Behemoth":"Brilliant Behemoth","Preon":"Preon Accumulator","Lens Maker's Glasses":"Lens-Maker's Glasses","Glasses":"Lens-Maker's Glasses","Syringe":"Soldier's Syringe","Goat Hoof":"Paul's Goat Hoof","Hoof":"Paul's Goat Hoof","Clover":"57 Leaf Clover","Fungus":"Bustling Fungus","Dios":"Dio's Best Friend","Tesla Coil":"Unstable Tesla Coil","Tesla":"Unstable Tesla Coil","Knurl":"Titanic Knurl","Scythe":"Harvester's Scythe","Feather":"Hopoo Feather","Brooch":"Topaz Brooch","Wisp":"Will-o'-the-wisp","Quail":"Wax Quail","Polyp":"Squid Polyp","Fireworks":"Bundle of Fireworks","Bands":"Runald's Band","Backup Drones":"The Back-up","Shrimp":"Plasma Shrimp","Steak":"Bison Steak"},
     answers: [
       { text: "Soldier's Syringe", tier: "plankton", points: 10,
         note: "15% faster attacks each. Twenty of them and your mouse gives up." },
@@ -37788,7 +37798,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Anything you call down. Model numbers optional.",
     sources: ["Helldivers Wiki (helldivers.wiki.gg): Category:Stratagems (model codes dropped: A/MG-43 → Machine Gun Sentry), retrieved 2026-12-18"],
     alsoValid: "HD2_STRATAGEMS",
-    listAliases: {"120":"Orbital 120mm HE Barrage","380":"Orbital 380mm HE Barrage","EAT":"Expendable Anti-Tank","Railcannon":"Orbital Railcannon Strike","Guard Dog Rover":"Rover","Mech":"Patriot Exosuit","Wasp":"W.A.S.P. Launcher","Fast Recon Vehicle":"FRV","Bastion":"Bastion MK XVI","HMG":"Heavy Machine Gun","AMR":"Anti-Materiel Rifle","MG":"Machine Gun","Quasar":"Quasar Cannon","Laser":"Orbital Laser","Precision Strike":"Orbital Precision Strike","Airstrike":"Eagle Airstrike","Napalm":"Eagle Napalm Airstrike","Cluster Bomb":"Eagle Cluster Bomb","Strafing Run":"Eagle Strafing Run","Gatling":"Orbital Gatling Barrage","Walking Barrage":"Orbital Walking Barrage","110":"Eagle 110mm Rocket Pods","Smoke":"Eagle Smoke Strike","Airburst":"Orbital Airburst Strike","SOS":"SoS Beacon","Patriot":"Patriot Exosuit","Tank":"Bastion MK XVI","Tesla":"Tesla Tower","Mortar":"Mortar Sentry","Mines":"Anti-Personnel Minefield","Flag":"One True Flag","Car":"FRV","Jeep":"FRV"},
+    listAliases: {"110":"Eagle 110mm Rocket Pods","120":"Orbital 120mm HE Barrage","380":"Orbital 380mm HE Barrage","EAT":"Expendable Anti-Tank","Railcannon":"Orbital Railcannon Strike","Guard Dog Rover":"Rover","Mech":"Patriot Exosuit","Wasp":"W.A.S.P. Launcher","Fast Recon Vehicle":"FRV","Bastion":"Bastion MK XVI","HMG":"Heavy Machine Gun","AMR":"Anti-Materiel Rifle","MG":"Machine Gun","Quasar":"Quasar Cannon","Laser":"Orbital Laser","Precision Strike":"Orbital Precision Strike","Airstrike":"Eagle Airstrike","Napalm":"Eagle Napalm Airstrike","Cluster Bomb":"Eagle Cluster Bomb","Strafing Run":"Eagle Strafing Run","Gatling":"Orbital Gatling Barrage","Walking Barrage":"Orbital Walking Barrage","Smoke":"Eagle Smoke Strike","Airburst":"Orbital Airburst Strike","SOS":"SoS Beacon","Patriot":"Patriot Exosuit","Tank":"Bastion MK XVI","Tesla":"Tesla Tower","Mortar":"Mortar Sentry","Mines":"Anti-Personnel Minefield","Flag":"One True Flag","Car":"FRV","Jeep":"FRV","110mm":"Eagle 110mm Rocket Pods","110mm rocket pods":"Eagle 110mm Rocket Pods","EMS":"Orbital EMS Strike"},
     answers: [
       { text: "Reinforce", tier: "plankton", points: 10,
         note: "Up, down, right, left, up. You've just been thrown at a Bile Titan." },
@@ -43109,7 +43119,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Every card name in the shared decks: the base deck, Exiles & Partisans, Squires & Disciples, and Homeland's frog cards. Quests, characters and hirelings don't count.",
     sources: ["Leder Card Library (cards.ledergames.com), the publisher's card database: every card tagged with a shared deck, retrieved 2026-12-22"],
     alsoValid: "ROOT_CARDS",
-    listAliases: {"Favor of Mice":"Favor of the Mice","Favor of Foxes":"Favor of the Foxes","Favor of Rabbits":"Favor of the Rabbits","League of Adventurers":"League of Adventurous Mice"},
+    listAliases: {"Favor of Mice":"Favor of the Mice","Favor of Foxes":"Favor of the Foxes","Favor of Rabbits":"Favor of the Rabbits","League of Adventurers":"League of Adventurous Mice","Partisans":"Fox Partisans"},
     headByHand: true,
     answers: [
       { text: "Ambush", aliases: ["Ambush Card"], tier: "plankton", points: 10,
@@ -43704,7 +43714,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["Helldivers Wiki (helldivers.wiki.gg): Primary Weapons, Secondary Weapons, Throwables, Support Weapons, retrieved 2026-12-22","Weapon tables from the game's own tables (github.com/helldivers-2/json)","Helldivers Wiki (helldivers.wiki.gg): BE-3 Hive (trivia)"],
     alsoValid: "HD2_WEAPONS",
     headByHand: true,
-    listAliases: {"Nade Pistol":"Grenade Pistol","Breaker Shotgun":"Breaker","Incendiary Breaker":"Breaker Incendiary","GP":"Grenade Pistol","MG":"Machine Gun","Flag":"One True Flag","Axe":"Combat Hatchet","Grenade":"Frag","Nade":"Frag","Halo SMG":"M7S SMG"},
+    listAliases: {"Nade Pistol":"Grenade Pistol","Breaker Shotgun":"Breaker","Incendiary Breaker":"Breaker Incendiary","GP":"Grenade Pistol","MG":"Machine Gun","Flag":"One True Flag","Axe":"Combat Hatchet","Grenade":"Frag","Nade":"Frag","Halo SMG":"M7S SMG","Shotgun M90A":"M90A Shotgun","M90A":"M90A Shotgun"},
     answers: [
       { text: "Liberator", tier: "plankton", points: 10,
         note: "The one you start with. It's fine. It's always been fine." },
@@ -46300,7 +46310,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["dnd5e.wikidot.com (2014 rules) and dnd2024.wikidot.com (2024 rules): every magic item table, retrieved 2026-12-23","open5e.com: System Reference Documents 5.1 and 5.2, retrieved 2026-12-23","Forgotten Realms Wiki: Category:Magic items, retrieved 2026-12-23"],
     alsoValid: "DND_MAGIC_ITEMS",
     headByHand: true,
-    listAliases: {"BoH":"Bag of Holding","Broomstick":"Broom of Flying","Wand of War Mage":"Wand of the War Mage","Fire Resistance Potion":"Potion of Resistance","Wish Ring":"Ring of Three Wishes","Fireball Wand":"Wand of Fireballs","Lightning Wand":"Wand of Lightning Bolts","Haste potion":"Potion of Speed"},
+    listAliases: {"BoH":"Bag of Holding","Broomstick":"Broom of Flying","Wand of War Mage":"Wand of the War Mage","Fire Resistance Potion":"Potion of Resistance","Wish Ring":"Ring of Three Wishes","Fireball Wand":"Wand of Fireballs","Lightning Wand":"Wand of Lightning Bolts","Haste potion":"Potion of Speed","Black Dragon Scale Mail":"Dragon Scale Mail","Blue Dragon Scale Mail":"Dragon Scale Mail","Brass Dragon Scale Mail":"Dragon Scale Mail","Bronze Dragon Scale Mail":"Dragon Scale Mail","Copper Dragon Scale Mail":"Dragon Scale Mail","Gold Dragon Scale Mail":"Dragon Scale Mail","Green Dragon Scale Mail":"Dragon Scale Mail","Red Dragon Scale Mail":"Dragon Scale Mail","Silver Dragon Scale Mail":"Dragon Scale Mail","White Dragon Scale Mail":"Dragon Scale Mail","Potion of Cloud Giant Strength":"Potion of Giant Strength","Potion of Fire Giant Strength":"Potion of Giant Strength","Potion of Frost Giant Strength":"Potion of Giant Strength","Potion of Hill Giant Strength":"Potion of Giant Strength","Potion of Stone Giant Strength":"Potion of Giant Strength","Potion of Storm Giant Strength":"Potion of Giant Strength","Belt of Cloud Giant Strength":"Belt of Giant Strength","Potion of Acid Resistance":"Potion of Resistance","Potion of Cold Resistance":"Potion of Resistance","Potion of Fire Resistance":"Potion of Resistance","Potion of Force Resistance":"Potion of Resistance","Potion of Lightning Resistance":"Potion of Resistance","Potion of Necrotic Resistance":"Potion of Resistance","Potion of Poison Resistance":"Potion of Resistance","Potion of Psychic Resistance":"Potion of Resistance","Potion of Radiant Resistance":"Potion of Resistance","Potion of Thunder Resistance":"Potion of Resistance","Silver Raven":"Figurine of Wondrous Power","Onyx Dog":"Figurine of Wondrous Power","Ebony Fly":"Figurine of Wondrous Power","Bronze Griffon":"Figurine of Wondrous Power","Golden Lions":"Figurine of Wondrous Power","Ivory Goats":"Figurine of Wondrous Power","Marble Elephant":"Figurine of Wondrous Power","Obsidian Steed":"Figurine of Wondrous Power","Serpentine Owl":"Figurine of Wondrous Power","Swan Boat":"Quaal's Feather Token","Scroll of Fireball":"Spell Scroll"},
     answers: [
       { text: "Bag of Holding", tier: "plankton", points: 10,
         note: "500 pounds of stuff in a bag that weighs 15." },
