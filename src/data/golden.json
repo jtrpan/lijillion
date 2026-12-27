@@ -32259,5 +32259,128 @@
       "Percy",
       "Chimera"
     ]
+  },
+  "campaign-good-roll": {
+    "accept": [
+      "garrick nat 20",
+      "ren crit",
+      "wise boar",
+      "survival",
+      "eldritch blast",
+      "glock",
+      "merrow",
+      "raidriar",
+      "custodian",
+      "phan",
+      "weather",
+      "death save",
+      "spaceius getting crit",
+      "reaver"
+    ],
+    "reject": [
+      "spyglass",
+      "piston door",
+      "scaffolding",
+      "tobu"
+    ]
+  },
+  "campaign-trick": {
+    "accept": [
+      "fake faint",
+      "masla",
+      "butcher",
+      "nexum outfit",
+      "cow bush",
+      "barley tea",
+      "tracking coins",
+      "mating calls",
+      "sirens",
+      "decoy",
+      "eavesdropping",
+      "stables",
+      "moonstone",
+      "hatman",
+      "handshake",
+      "audit"
+    ],
+    "reject": [
+      "merrows",
+      "lamppost",
+      "general tao",
+      "tarrasque"
+    ]
+  },
+  "campaign-boat-trip": {
+    "accept": [
+      "octopus",
+      "sirens",
+      "pirates",
+      "fenta fuel",
+      "merrows",
+      "lalalala",
+      "east",
+      "compass",
+      "blunderbuss",
+      "captain's log",
+      "liquor",
+      "tpk",
+      "parrot",
+      "loose items",
+      "flaming sphere"
+    ],
+    "reject": [
+      "wuxia",
+      "jadeback boar",
+      "grubble",
+      "tobu"
+    ]
+  },
+  "campaign-thousand-steps": {
+    "accept": [
+      "eon concord",
+      "brother gack",
+      "screecher",
+      "throne",
+      "blind pilgrim",
+      "rope",
+      "giant birds",
+      "lucy",
+      "tracking coins",
+      "sombrero",
+      "avatar",
+      "teapot",
+      "fire breath",
+      "koi",
+      "story time",
+      "don't turn around"
+    ],
+    "reject": [
+      "tobu",
+      "old betsy",
+      "clock tower",
+      "octopus"
+    ]
+  },
+  "campaign-blade-hunter": {
+    "accept": [
+      "raidriar",
+      "takeda",
+      "nexum",
+      "general tao",
+      "eon concord",
+      "emperor",
+      "cowboys",
+      "brann",
+      "stranger",
+      "lucy",
+      "avatar"
+    ],
+    "reject": [
+      "general shen",
+      "toad noble",
+      "old betsy",
+      "captain tentacle",
+      "tarrasque"
+    ]
   }
 }
