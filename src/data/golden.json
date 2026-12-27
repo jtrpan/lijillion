@@ -32382,5 +32382,123 @@
       "captain tentacle",
       "tarrasque"
     ]
+  },
+  "campaign-weapon": {
+    "accept": [
+      "infinity blade",
+      "greataxe",
+      "lance",
+      "hammer",
+      "crossbow",
+      "glock",
+      "truke",
+      "meltdown",
+      "cannons",
+      "tobu's axe",
+      "scythe",
+      "daggers",
+      "blunderbuss",
+      "ren's teeth",
+      "javelin",
+      "masla's poison",
+      "tusks"
+    ],
+    "reject": [
+      "eldritch blast",
+      "fireball",
+      "vending machine",
+      "aurelin"
+    ]
+  },
+  "campaign-gross": {
+    "accept": [
+      "milking the cow",
+      "ren biting people",
+      "abomination",
+      "pigmen",
+      "food for the cauldron",
+      "nina throwing up",
+      "seasoning",
+      "chicken fried rice",
+      "ferryman",
+      "toad",
+      "sewers",
+      "sniffa",
+      "spanking the cow",
+      "gelatinous cube"
+    ],
+    "reject": [
+      "infinity blade",
+      "takeda",
+      "brother gack"
+    ]
+  },
+  "campaign-left-behind": {
+    "accept": [
+      "diajosh",
+      "old betsy",
+      "fenta-fuel",
+      "tracking coins",
+      "teapot",
+      "camping gear",
+      "bedroll",
+      "ren's pants",
+      "xavier",
+      "lauriel",
+      "liquor",
+      "the fifth question",
+      "memories",
+      "flawless"
+    ],
+    "reject": [
+      "infinity blade",
+      "raidriar",
+      "aurelin's lance"
+    ]
+  },
+  "campaign-nexum-deed": {
+    "accept": [
+      "poisoned us",
+      "killed the stablekeeper",
+      "kidnapped akio's family",
+      "tracking coins",
+      "ambushed raidriar",
+      "shot diajosh",
+      "blew up aurelin",
+      "attacked the village",
+      "rigged the bridge",
+      "killed their own scout",
+      "stole documents",
+      "ran away"
+    ],
+    "reject": [
+      "bombed a library",
+      "killed takeda",
+      "stole the infinity blade"
+    ]
+  },
+  "campaign-broken": {
+    "accept": [
+      "vending machine",
+      "pods",
+      "praetorian",
+      "mirror",
+      "pocket watch",
+      "bridge",
+      "ren's heart",
+      "scaffolding",
+      "wheelbarrow",
+      "hourglass",
+      "nina's chains",
+      "palace",
+      "watchtower",
+      "memory banks",
+      "timeline"
+    ],
+    "reject": [
+      "piston door",
+      "infinity blade",
+      "ninth bell"
+    ]
   }
 }
