@@ -11,7 +11,7 @@ import { Climber, Rope } from "./Hero.tsx";
 import { RoundTracker } from "./Lijiang.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
-import { BTN_PRIMARY, Chip, Overlay, smooth } from "./ui.tsx";
+import { BTN_PRIMARY, Chip, Fit, Overlay, smooth } from "./ui.tsx";
 
 export interface Run {
   mode: "daily" | "unlimited";
@@ -254,7 +254,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
 
   return (
     <div className="space-y-5 short:space-y-2">
-      {!run.outcomes.length && <Overlay><div aria-hidden className="captured entering"><small>Lijiang Tower · climb it</small>{ZONES[0].name}</div></Overlay>}
+      {!run.outcomes.length && <Overlay><div aria-hidden className="captured entering"><small>Lijiang Tower · climb it</small><Fit>{ZONES[0].name}</Fit></div></Overlay>}
       <Rope points={points} />
       <RoundTracker outcomes={outcomes} rounds={run.prompts.length} current={i} points={points} />
       <div>

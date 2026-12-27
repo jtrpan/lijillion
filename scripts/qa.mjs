@@ -174,6 +174,7 @@ try {
       check(`${size}: the answer box is on screen every round`, fits.every(Boolean));
       await page.getByText("Scoreboard").waitFor();
       await look("recap");
+      check(`${size}: the big Victory/Defeat word fits the screen, whatever the font`, await page.locator(".verdict .fit").evaluate((e) => { const r = e.getBoundingClientRect(); return e.scrollWidth <= e.clientWidth + 1 && r.left >= -1 && r.right <= innerWidth + 1; }));
       await page.getByRole("button", { expanded: false }).first().click();
       await look("recap-row");
       await page.getByRole("button", { name: "Come back tomorrow" }).click();
@@ -674,12 +675,14 @@ try {
     if (!existsSync(join(ROOT, "src/sprites/climb-attacker.png"))) check("nobody on it until the attacker is drawn", !(await page.locator(".rappel").count()));
     check("drone feed: under a second", (await secs(".drone")) < 1, String(await secs(".drone")));
     const wipe = p.answers.find((a) => a.tier === "deep-cut");
+    // The squad is gone in about four seconds, so count the most flyers seen at once rather than look afterwards.
+    await page.evaluate(() => { window.most = 0; new MutationObserver(() => (window.most = Math.max(window.most, document.querySelectorAll(".flyer").length))).observe(document.body, { childList: true, subtree: true }); });
     await say(page, wipe?.text ?? good(p));
     await page.locator(".breach").waitFor({ state: "attached" });
     check("breach: the boards are gone within a second", (await secs(".breach")) <= 1, String(await secs(".breach")));
     const edge = (sel, side) => page.locator(sel).first().evaluate((e, s) => e.getBoundingClientRect()[s], side);
     check("the card's rope keeps off the text", (await edge(".card-rope .rope", "top")) >= (await edge("section:has(> .card-row) > p", "bottom")) && (await edge(".card-rope .rope", "bottom")) <= (await edge(".card-row + p", "top")));
-    if (wipe) check("a squad on a Team Wipe", await soon(async () => (await page.locator(".flyer").count()) >= 4), String(await page.locator(".flyer").count()));
+    if (wipe) check("a squad on a Team Wipe", await soon(() => page.evaluate(() => window.most >= 4)), String(await page.evaluate(() => window.most)));
     check("no errors", !errors.length, errors.join(" | "));
     await close();
   });

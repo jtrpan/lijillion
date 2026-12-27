@@ -6,7 +6,7 @@ import { Celebrate } from "./Celebrate.tsx";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
 import type { Run } from "./GameScreen.tsx";
-import { BTN_GHOST, BTN_PRIMARY, Chip, Icon, TierIcon } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, Chip, Fit, Icon, TierIcon } from "./ui.tsx";
 
 const ORDER: Tier[] = ["one-in-a-krillion", "deep-cut", "rare", "schooler", "too-clever", "plankton"];
 /** Tier colour for points and labels (the icon and name are always there too, so colour is never the only cue). */
@@ -302,7 +302,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
     <div className="space-y-7">
       {pts >= 351 && <Celebrate bursts={pts >= 450 ? 8 : 4} lanterns flash={pts >= 450} />}
       <header className="panel rounded-3xl bg-[#0a1322]/85 px-4 py-5 text-center">
-        <p className={`verdict ${won(pts) ? "" : "verdict-lost"}`}>{won(pts) ? "Victory!" : "Defeat"}</p>
+        <p className={`verdict ${won(pts) ? "" : "verdict-lost"}`}><Fit>{won(pts) ? "Victory!" : "Defeat"}</Fit></p>
         <p className="text-xs font-bold tracking-[.3em] text-ink/55 uppercase">{daily ? `${run.label} · Final` : "Practice · Final"}</p>
         <p className="glow-text mt-1 font-arena text-8xl leading-none tabular-nums">
           {pts}

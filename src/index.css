@@ -14,7 +14,7 @@
 
 @theme {
   /* The HUD: a heavy condensed italic that phones and computers already have, so there is nothing to download. */
-  --font-arena: "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", system-ui, sans-serif;
+  --font-arena: "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Ubuntu Condensed", "DejaVu Sans Condensed", system-ui, sans-serif;
   --font-sign: "Bungee", ui-rounded, system-ui, sans-serif;
   --radius-xl: 3px; --radius-2xl: 4px; --radius-3xl: 5px;
   --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -267,11 +267,11 @@ input:focus-visible { outline-offset: 1px; }
 .goal-call { position: fixed; inset: 0; z-index: 46; will-change: transform, opacity; display: grid; place-items: center; text-align: center; pointer-events: none; font-family: var(--font-arena); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(3rem, 16vw, 8rem); line-height: 1; color: #fff; text-shadow: 0 0 16px rgb(169 220 255 / 0.9), 0 5px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
 .goal-call[data-tier="one-in-a-krillion"] { color: #ffe28a; text-shadow: 0 0 18px rgb(227 24 55 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); animation-duration: 2.4s; }
 .goal-call[data-tier="deep-cut"] { color: #e3d4ff; text-shadow: 0 0 16px rgb(167 139 250 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); }
-.goal-call span { position: relative; padding: 0.12em 0.5em; }
+.goal-call > span { position: relative; padding: 0.12em 0.5em; }
 @media (min-width: 640px) { .goal-call { font-size: clamp(4rem, 10vw, 8.5rem); white-space: nowrap; } }
-.goal-call span::before { content: ""; position: absolute; inset: 0 -100vw; z-index: -1; transform: skewX(-14deg); background: linear-gradient(90deg, transparent, rgb(10 60 100 / 0.85) 30% 70%, transparent); }
-.goal-call[data-tier="deep-cut"] span::before { background: linear-gradient(90deg, transparent, rgb(75 35 140 / 0.88) 30% 70%, transparent); }
-.goal-call[data-tier="one-in-a-krillion"] span::before { background: linear-gradient(90deg, transparent, rgb(150 25 45 / 0.92) 30% 70%, transparent); }
+.goal-call > span::before { content: ""; position: absolute; inset: 0 -100vw; z-index: -1; transform: skewX(-14deg); background: linear-gradient(90deg, transparent, rgb(10 60 100 / 0.85) 30% 70%, transparent); }
+.goal-call[data-tier="deep-cut"] > span::before { background: linear-gradient(90deg, transparent, rgb(75 35 140 / 0.88) 30% 70%, transparent); }
+.goal-call[data-tier="one-in-a-krillion"] > span::before { background: linear-gradient(90deg, transparent, rgb(150 25 45 / 0.92) 30% 70%, transparent); }
 @keyframes slam { from { transform: scale(3) rotate(-6deg); opacity: 0; } 18% { transform: scale(1) rotate(-6deg); opacity: 1; } 75% { opacity: 1; } to { transform: scale(0.9) rotate(-6deg); opacity: 0; } }
 
 /* After the boards go. */
@@ -344,6 +344,8 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes pulse-ring { 0% { transform: scale(0.98, 0.9); opacity: 0.9; } 70%, 100% { transform: scale(1.06, 1.32); opacity: 0; } }
 
 /* Scoreboard ticker. */
+/* Fit (ui.tsx): big words shrink to the room they have instead of running off the screen. */
+.fit { display: inline-block; max-width: 100%; overflow-wrap: normal; }
 .ticker { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ticker > span { display: inline-block; padding-left: 100%; animation: ticker 22s linear infinite; }
 @keyframes ticker { to { transform: translateX(-100%); } }

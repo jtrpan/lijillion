@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { createPortal, flushSync } from "react-dom";
 import type { Tier } from "../data/prompts.ts";
 import { TIERS } from "../lib/scoring.ts";
@@ -75,3 +75,29 @@ export const smooth = (change: () => void) => {
 
 /** Full-screen effects live on <body>: an animated (transformed) parent would otherwise trap position:fixed inside it. */
 export const Overlay = ({ children }: { children: ReactNode }) => createPortal(children, document.body);
+
+/**
+ * Big title text that shrinks only when one of its words is wider than the room it has (never grows). The look asks for a narrow font
+ * (index.css --font-arena) that not every phone has, and in a wide one "VICTORY!" ran off the screen. `room`: how wide it may be, if not its parent's width.
+ */
+export function Fit({ children, room }: { children: ReactNode; room?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      const full = parseFloat(getComputedStyle(el).fontSize);
+      for (let i = 0, size = full; i < 3 && el.scrollWidth > el.clientWidth + 1; i++) {
+        size = Math.max(full * 0.45, size * (el.clientWidth / el.scrollWidth) * 0.97);
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    document.fonts?.ready.then(fit, () => undefined);
+    const watch = new ResizeObserver(fit);
+    if (el.parentElement) watch.observe(el.parentElement);
+    return () => watch.disconnect();
+  }, [children]);
+  return <span ref={ref} className="fit" style={room ? { maxWidth: room } : undefined}>{children}</span>;
+}

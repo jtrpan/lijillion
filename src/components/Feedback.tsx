@@ -7,7 +7,7 @@ import { soundOn, souls } from "../lib/sound.ts";
 import { Breach } from "./Breach.tsx";
 import { Celebrate } from "./Celebrate.tsx";
 import { Climber } from "./Hero.tsx";
-import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge, TierIcon } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, Fit, Overlay, TierBadge, TierIcon } from "./ui.tsx";
 
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
 
@@ -102,17 +102,17 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
           </svg>
         )}
         {outcome.points > 0 && <Souls points={outcome.points} />}
-        {captured && <div aria-hidden className={`captured ${call || outcome.tier === "one-in-a-krillion" ? "captured-late" : ""}`}><small>Point captured</small>{captured}</div>}
+        {captured && <div aria-hidden className={`captured ${call || outcome.tier === "one-in-a-krillion" ? "captured-late" : ""}`}><small>Point captured</small><Fit>{captured}</Fit></div>}
         {call && (
           <div aria-hidden className="goal-call goal-call-late" data-tier={outcome.tier}>
-            <span>{call}</span>
+            <span><Fit room="calc(100vw - 2.5rem)">{call}</Fit></span>
           </div>
         )}
         {outcome.tier === "one-in-a-krillion" && (
           <>
             <div aria-hidden className="potg">
               <i /><i /><i />
-              <p><TierIcon tier="one-in-a-krillion" tint /><small>Play of the game</small>{outcome.matched ?? outcome.input}</p>
+              <p><TierIcon tier="one-in-a-krillion" tint /><small>Play of the game</small><Fit room="calc(100vw - 3rem)">{outcome.matched ?? outcome.input}</Fit></p>
             </div>
             <Celebrate bursts={6} flash />
           </>

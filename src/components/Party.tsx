@@ -14,7 +14,7 @@ import { ShouldCount, TopAnswer } from "./Feedback.tsx";
 import { playSound } from "./GameScreen.tsx";
 import { Packs } from "./StartScreen.tsx";
 import { useNow } from "./Timer.tsx";
-import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, Overlay, TierBadge } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, Fit, Overlay, TierBadge } from "./ui.tsx";
 
 const FACES = ["🐰", "🎮", "🎤", "💖", "🐯", "🐻", "🦊", "🐱", "🦍", "🐹", "🐸", "🐲", "🐡", "👻"];
 const store = (k: string, v?: string) => {
@@ -360,7 +360,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       <Overlay>
         {myTurn && <div aria-hidden className="danger-vignette" />}
         {boom && <div key={`b${room.turn}`} aria-hidden className="boom-flash" />}
-        {(boom || reading) && <div key={room.phase + room.turn} aria-hidden className="goal-call" data-tier={boom ? "" : "one-in-a-krillion"}>{boom ? "NERF THIS!" : "NEW PROMPT!"}</div>}
+        {(boom || reading) && <div key={room.phase + room.turn} aria-hidden className="goal-call" data-tier={boom ? "" : "one-in-a-krillion"}><div><Fit room="calc(100vw - 2.5rem)">{boom ? "NERF THIS!" : "NEW PROMPT!"}</Fit></div></div>}
       </Overlay>
 
       {!swap && (
