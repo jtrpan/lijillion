@@ -54741,8 +54741,8 @@ export const PROMPTS: Prompt[] = [
         note: "Gin's evil twin, with ice and a slice." },
       { text: "The Aftermatch", aliases: ["Aftermatch", "The Aftermath", "Aftermath"], tier: "deep-cut", points: 85,
         note: "Spelled like that on the wheel. The slice is a picture of nothing left standing." },
-      { text: "Getting pelted with the grass block", aliases: ["Grass block", "The grass block", "Pelted with the grass block", "Grass block pelting", "Minecraft grass block", "Pelted with a grass block"], tier: "one-in-a-krillion", points: 100,
-        funFact: "Paolo, August 2026: \"HEAR ME OUT, Punishment is getting pelted with the grass block one\". Nobody replied, so it's still on the table." },
+      { text: "Getting pelted with the grass block", aliases: ["Grass block", "The grass block", "Pelted with the grass block", "Grass block pelting", "Minecraft grass block", "Pelted with a grass block", "Grass block cookie", "Crumbl cookie", "Cookie", "Cookies", "Minecraft cookie", "Getting pelted with cookies"], tier: "one-in-a-krillion", points: 100,
+        funFact: "Paolo, August 2026, under a post about Crumbl's Minecraft cookies: \"HEAR ME OUT, Punishment is getting pelted with the grass block one\". Nobody replied, so it's still on the table." },
     ],
   },
 
