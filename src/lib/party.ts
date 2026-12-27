@@ -8,6 +8,8 @@ import { judge, type Outcome } from "./scoring.ts";
 export const COUNTDOWN = 3000, SWAP = 3000, FREEZE = 2200, MAX_SEATS = 16, GONE = 15_000;
 /** An answer from another browser needs up to a second to get here: the mech waits that long, so nobody loses a life to lag. */
 export const LAG = 1000;
+/** ...and at the very latest, when it knows that a guess is still on its way or hasn't heard from its holder. */
+export const LATEST = 5000;
 const FUSE = [20_000, 30_000] as const;
 
 /** What the host can change in the lobby: [label, choices]. */
@@ -73,6 +75,8 @@ export interface Room {
   asked: string[];
   events: Ev[];
   chat: { seq: number; name: string; text: string }[];
+  /** The host that keeps an answer to a turn it hasn't come to yet (older versions throw it away). */
+  early?: string;
 }
 /** The host's own clockwork. */
 export interface Fuse {

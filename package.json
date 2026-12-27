@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite --host",
     "edit": "vite --open /editor.html",
-    "test": "node --test src/lib/game.test.ts",
+    "test": "node --test --test-force-exit src/lib/game.test.ts src/lib/session.test.ts",
     "validate-prompts": "node --test src/lib/game.test.ts",
     "build": "npm test && tsc --noEmit && vite build",
     "preview": "vite preview --host",

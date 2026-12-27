@@ -154,14 +154,15 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--c) * 1px); } }
 
 /* Nerf This! The mech swells and shakes faster as the fuse gets shorter; the cord round the table burns down with it. No numbers. */
-.bomb { display: block; will-change: transform; animation: bomb 1s ease-in-out infinite; filter: drop-shadow(0 0 calc(6px + 14px * var(--heat)) color-mix(in srgb, #ff3b3b calc(var(--heat) * 100%), #ff4fa3)); }
+.bomb { --heat: 0; display: block; will-change: transform; animation: bomb 1s ease-in-out infinite; }
+.bomb::before { content: ""; position: absolute; z-index: -1; inset: -40%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, #ff3b3b calc(var(--heat) * 100%), #ff4fa3) 30%, transparent); opacity: calc(0.45 + 0.5 * var(--heat)); } /* not a filter: that's drawn again on every frame */
 @keyframes bomb { 0%, 100% { transform: scale(calc(1 + 0.35 * var(--heat))) rotate(-12deg); } 50% { transform: scale(calc(1.18 + 0.5 * var(--heat))) rotate(12deg); } }
 /* It slides from seat to seat while the inner part flies an arc. */
 .bomb-path { position: absolute; z-index: 5; width: 3.4rem; height: 3.4rem; transition: left 0.5s ease-in-out, top 0.5s ease-in-out, translate 0.5s ease-in-out; pointer-events: none; }
 .bomb-throw { display: block; animation: throw 0.5s ease-in-out; }
 @keyframes throw { 50% { transform: translateY(-46px) scale(1.7) rotate(200deg); } to { transform: rotate(360deg); } }
 .arena-ring { position: absolute; inset: 16% 13% 20%; border-radius: 50%; border: 2px dashed rgb(95 227 255 / 0.4); background: radial-gradient(closest-side, rgb(255 79 163 / 0.3), transparent); }
-.arena-fuse { position: absolute; inset: 16% 13% 20%; border-radius: 50%; opacity: 0.6; border: 4px solid color-mix(in srgb, #ff3b3b, #5fe3ff calc(var(--left) * 160%)); mask: conic-gradient(#000 calc(var(--left) * 1turn), transparent 0); }
+.arena-fuse { position: absolute; top: 16%; left: 13%; width: 74%; height: 64%; opacity: 0.6; } /* drawn by Cord (Party.tsx) */
 .seat { position: absolute; translate: -50% -42%; display: flex; flex-direction: column; align-items: center; transition: scale 0.3s, opacity 0.3s; }
 .seat-face { display: grid; place-items: center; border-radius: 50%; border: 4px solid transparent; background: linear-gradient(#131b2c, #131b2c) padding-box, conic-gradient(var(--color-gold) var(--meter), #3a455c 0) border-box; }
 .seat-hot { scale: 1.14; z-index: 2; }

@@ -501,8 +501,10 @@ try {
         look();
       }), want);
     };
-    const ms = [await quick("zzqx", "“zzqx”? Nope"), await quick(x, "ALREADY SAID"), await quick(y, `✅ ${y}!`)];
+    const ms = [await quick("zzqx", "“zzqx”?"), await quick(x, "ALREADY SAID"), await quick(y, `✅ ${y}!`)];
+    const flown = await b.page.getByLabel("James has the bomb").count();
     check("bomb: over a slow relay (1 s there and back) the verdict is there at once", Math.max(...ms) < (CHROMIUM ? 150 : 600), `${ms.join(" ")} ms`);
+    check("...and the mech has flown on already", flown === 1);
     check("...and the host agrees", (await shown(holding(a.page))) && await shown(a.page.getByLabel("Already said").getByText(y)));
     check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b].map((q) => q.close()));
