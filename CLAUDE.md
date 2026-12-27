@@ -105,7 +105,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Later the same day: Discord exported (Lijiang Tower = main group server, DMON = James+Matt). Added
   raid-late-excuse (replaced placeholder-late), matt-dm-item, matt-catchphrase. 82 prompts. Leads: FRIEND_FINDS.md §D.
 - **2026-12-08**: Full Lijiang Tower read finished (Gemini did 12 chunks; 24 Claude subagents did the rest). 1,049
-  finds merged in ~/Documents/Personal/Mattillion-lore/ALL_FINDS.txt; count.py there counts mentions in the raw export.
+  finds merged in ~/Documents/Personal/Projects/Lijillion/lore/ALL_FINDS.txt; count.py there counts mentions in the raw export.
   Batch 4: 87 prompts (was 80; the "82" above was a miscount) (alex-catchphrase, discord-emote, fantasy-baseball-team, matt-main, matt-roast, group-restaurant,
   group-copypasta, + raid-late-excuse excuses). Unbuilt leads + questions: FRIEND_FINDS.md §E. DMON (James+Matt
   server, 200k msgs) is still unread. 
@@ -205,7 +205,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   (codex 0287bb4 + copilot 4137874): 188/380 ticked; codex lane 30 left, open lane 10 left (no complete public source),
   gemini lane 101 (Codex top-down after its own lane, Copilot bottom-up; Gemini CLI personal login is dead),
   friend-group 51 (Claude only, private data; later, when usage allows).
-  Claude's helper scripts: ~/Documents/Personal/Projects/Mattillion-tools (ship.sh = test-gated commit+push).
+  Claude's helper scripts: ~/Documents/Personal/Projects/Lijillion/tools (ship.sh = test-gated commit+push).
 - **2026-12-17**: Third merge (codex 331328a + copilot 8172010), reviewed and fixed (docs/REBUILD_LOG.md in git history, last section): then 12 leftovers from wiki categories: 304/380
   ticked. Codex and Copilot are out of quota until January, so the 25 public leftovers are Claude's too. After removing a
   sitelink cutoff, always list the answers that got RARER in a replay, not only the ones that became a miss.

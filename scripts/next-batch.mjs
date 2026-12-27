@@ -7,7 +7,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { PROMPTS } from "../src/data/prompts.ts";
 
-const BOOKMARK = process.env.BOOKMARK ?? `${homedir()}/Documents/Personal/Mattillion-lore/checker-bookmark.json`;
+const BOOKMARK = process.env.BOOKMARK ?? `${homedir()}/Documents/Personal/Projects/Lijillion/lore/checker-bookmark.json`;
 const mark = existsSync(BOOKMARK) ? JSON.parse(readFileSync(BOOKMARK, "utf8")) : { lap: 1, done: {} };
 const keep = () => writeFileSync(BOOKMARK, JSON.stringify(mark, null, 1) + "\n");
 const left = () => PROMPTS.filter((p) => !p.placeholder && !mark.done[p.id]);
