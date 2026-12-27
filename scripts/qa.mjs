@@ -447,6 +447,7 @@ try {
     await b.page.locator("#answer").fill(x); // typed ahead
     await say(a.page, x);
     check("bomb: a good answer throws it on", await shown(holding(b.page)));
+    check("...and the host's own table shows it too", await shown(a.page.locator(".seat").getByText(x)));
     check("...and typing ahead survives the pass", (await b.page.locator("#answer").inputValue()) === x);
     await b.page.locator("#answer").press("Enter");
     check("bomb: a repeat doesn't count", (await shown(b.page.getByText(/ALREADY SAID.*by James/))) && (await holding(b.page).count()) === 1);

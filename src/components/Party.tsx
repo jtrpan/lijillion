@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
 import { packPool, promptById } from "../lib/daily.ts";
 import { hasAnswers, loadAnswers } from "../lib/lists-browser.ts";
-import { here, live, MAX_SEATS, RULES, stays, type Ev, type Room, type Rule, type Seat } from "../lib/party.ts";
+import { here, live, MAX_SEATS, RULES, stays, type Ev, type Room, type Rule } from "../lib/party.ts";
 import { TIERS, type Outcome } from "../lib/scoring.ts";
 import { cleanCode, newCode, newId, savedSeat, Session } from "../lib/session.ts";
 import { findSong, LOBBY_SONGS, playSong, stopSong, WIN_SONG, type Music, type Track } from "../lib/music.ts";
@@ -523,7 +523,8 @@ function Arena({ s, room, mine, boom, pass }: { s: Session; room: Room; mine: st
       </div>
       <ul aria-label="Players">
         {seats.map((x, i) => (
-          <Player key={x.id} x={x} me={x.id === s.me.id} hot={i === h && !boom} boom={x.id === boom} small={small} need={room.rules.heart} gone={room.now - x.seen > 6000} {...at(i)} />
+          <Player key={x.id} name={x.id === s.me.id ? "You" : x.name} face={x.face} alive={x.alive} lives={x.lives} meter={x.meter} hot={i === h && !boom} boom={x.id === boom} small={small} need={room.rules.heart} {...at(i)}
+            note={room.now - x.seen > 6000 ? "gone quiet…" : x.last && x.alive ? `${TIERS[x.last.tier].icon} ${x.last.text}` : ""} />
         ))}
       </ul>
       {h >= 0 && !boom && (
@@ -537,16 +538,17 @@ function Arena({ s, room, mine, boom, pass }: { s: Session; room: Room; mine: st
   );
 }
 
-const Player = memo(function Player({ x, me, hot, boom, small, need, gone, left, top }: { x: Seat; me: boolean; hot: boolean; boom: boolean; small: boolean; need: number; gone: boolean; left: string; top: string }) {
+/** Only plain values: the host's seats change in place, so a seat itself always looks the same to memo. */
+const Player = memo(function Player({ name, face, alive, lives, meter, note, hot, boom, small, need, left, top }: { name: string; face: string; alive: boolean; lives: number; meter: number; note: string; hot: boolean; boom: boolean; small: boolean; need: number; left: string; top: string }) {
   return (
-    <li className={`seat ${hot ? "seat-hot" : ""} ${boom ? "seat-boom" : ""} ${x.alive || boom ? "" : "opacity-60 grayscale"} ${small ? "w-19" : "w-24"}`} style={{ left, top }} data-bomb={hot || undefined}>
+    <li className={`seat ${hot ? "seat-hot" : ""} ${boom ? "seat-boom" : ""} ${alive || boom ? "" : "opacity-60 grayscale"} ${small ? "w-19" : "w-24"}`} style={{ left, top }} data-bomb={hot || undefined}>
       {/* the gold ring around the face fills up towards an extra life */}
-      <span className={`seat-face ${small ? "size-11 text-2xl" : "size-16 text-4xl"}`} style={{ "--meter": `${(100 * x.meter) / need}%` } as CSSProperties} role="img" aria-label={`${x.meter} of ${need} points to an extra life`}>
-        <span aria-hidden>{boom ? "💥" : x.alive ? x.face : "💀"}</span>
+      <span className={`seat-face ${small ? "size-11 text-2xl" : "size-16 text-4xl"}`} style={{ "--meter": `${(100 * meter) / need}%` } as CSSProperties} role="img" aria-label={`${meter} of ${need} points to an extra life`}>
+        <span aria-hidden>{boom ? "💥" : alive ? face : "💀"}</span>
       </span>
-      <b className={`mt-1 max-w-full truncate rounded-full ${small ? "px-1 text-xs" : "px-2 text-sm"} ${hot ? "bg-[#c2185b] text-white" : "bg-[#0c1220]/90"}`}>{me ? "You" : x.name}</b>
-      <span className="text-xs" aria-label={x.alive ? `${x.lives} lives` : "out"}>{x.alive ? (x.lives > 3 || small ? `💖×${x.lives}` : "💖".repeat(x.lives)) : "out"}</span>
-      {!small && <span className="h-4 max-w-full truncate text-xs text-ink/75">{gone ? "gone quiet…" : x.last && x.alive ? `${TIERS[x.last.tier].icon} ${x.last.text}` : ""}</span>}
+      <b className={`mt-1 max-w-full truncate rounded-full ${small ? "px-1 text-xs" : "px-2 text-sm"} ${hot ? "bg-[#c2185b] text-white" : "bg-[#0c1220]/90"}`}>{name}</b>
+      <span className="text-xs" aria-label={alive ? `${lives} lives` : "out"}>{alive ? (lives > 3 || small ? `💖×${lives}` : "💖".repeat(lives)) : "out"}</span>
+      {!small && <span className="h-4 max-w-full truncate text-xs text-ink/75">{note}</span>}
     </li>
   );
 });
