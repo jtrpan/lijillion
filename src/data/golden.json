@@ -16299,7 +16299,10 @@
       "Swim to Survive+",
       "Parent and Tot 1",
       "Preschool 1",
-      "Adult 1"
+      "Adult 1",
+      "distinction",
+      "diploma",
+      "wading pool attendant"
     ],
     "reject": [
       "Gold Medallion",
@@ -26621,7 +26624,8 @@
       "Bearcat",
       "Natter",
       "Go 229",
-      "BV 141"
+      "BV 141",
+      "salamander"
     ],
     "reject": [
       "F-16",
@@ -26847,7 +26851,8 @@
       "IJN Musashi",
       "HMS Lion",
       "Clemenceau",
-      "Sovetsky Soyuz"
+      "Sovetsky Soyuz",
+      "asahi"
     ],
     "reject": [
       "Titanic",
@@ -26964,7 +26969,8 @@
       "TT",
       "PPD",
       "Schwarzlose M1907",
-      "StG"
+      "StG",
+      "rpzb 54"
     ],
     "reject": [
       "AK-47",
