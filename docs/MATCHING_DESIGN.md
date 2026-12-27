@@ -95,10 +95,11 @@ fail the build. A second check fails if more than 150 exact hits pile up (lists 
 ## Performance (Node on a laptop; a mid-range phone is roughly 5–10× slower)
 - Judging (464,261 calls): p50 0.002 ms, p95 0.002 ms, max 2 ms. `npm test` fails if any prompt averages more
   than 2 ms per answer.
-- Index build (first call per prompt): p50 0.09 ms, p95 0.9 ms, max 21 ms (the 2,000-name swimmer list). It runs
-  behind the loading screen.
-- Downloads: the main bundle went from 311 KB to 185 KB gzipped once lists moved into their own chunks; each list is
-  fetched only for a game that deals it, and the service worker keeps it for offline play.
+- Index build (first call per prompt): p50 0.09 ms, p95 0.9 ms, but the biggest lists take their time: 1.3 s for video-game (225,000 names), 0.5 s for
+  tv-show. So `indexing()` is a generator, and the browser runs it in 6 ms slices (`slices.ts`), with the next rounds built while one is played. `index()`
+  runs the same steps in one go (tests, scripts).
+- Downloads (gzipped, 2026-12-27): 0.2 MB to the start screen; then only the categories and lists a game deals (a category is 25 KB on average, the
+  biggest 130 KB). The service worker saves the rest in the background for offline play (about 9 MB).
 
 ## Measured against the old engine (commit 71edc15)
 Adversarial scan (`scripts/eval.mjs`, 287 James inputs + 2,000 common words × 203 playable prompts):

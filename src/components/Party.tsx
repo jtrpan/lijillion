@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { packPool, promptById } from "../lib/daily.ts";
+import { hasAnswers, loadAnswers } from "../lib/lists-browser.ts";
 import { here, live, MAX_SEATS, RULES, stays, type Ev, type Room, type Rule, type Seat } from "../lib/party.ts";
 import { TIERS, type Outcome } from "../lib/scoring.ts";
 import { cleanCode, newCode, newId, savedSeat, Session } from "../lib/session.ts";
@@ -240,6 +241,8 @@ function Lobby({ s, room, heard, onExit }: { s: Session; room: Room; heard: Hear
 
 function Results({ s, room }: { s: Session; room: Room }) {
   const ranked = room.seats.filter((x) => x.place).sort((a, b) => a.place - b.place), won = ranked[0];
+  const [, loaded] = useState(false);
+  useEffect(() => void loadAnswers(room.asked.flatMap((id) => promptById(id) ?? [])).then(() => loaded(true), () => loaded(true)), [room.asked.length]); // came in halfway: not every question's answers are here
   return (
     <div className="space-y-5 text-center">
       <Celebrate bursts={7} />
@@ -262,7 +265,7 @@ function Results({ s, room }: { s: Session; room: Room }) {
         <ol className="mt-3 space-y-4">
           {room.asked.map((id) => {
             const p = promptById(id);
-            return p && (
+            return p && hasAnswers(p) && (
               <li key={id}>
                 <p className="font-bold">{p.prompt}</p>
                 <TopAnswer prompt={p} className="mt-2" />

@@ -11,6 +11,7 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preload" href="/src/assets/Bungee-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <title>Lijillion</title>
     <!-- The game's home is jtrpan.ca/lijillion/. The old address goes there, but only if that page answers, so nobody is left with a dead link. -->
     <script>
@@ -23,7 +24,20 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- React replaces what's inside. Seen only when the game takes a while to arrive. -->
+    <div id="root"><p id="boot" style="margin: 40vh 1.5rem 0; text-align: center; font: 700 1.1rem system-ui, sans-serif">Loading Lijillion…</p></div>
+    <script>
+      // It can't start, or it broke halfway: say so. That used to be a black page.
+      (function () {
+        var root = document.getElementById("root");
+        var stuck = function () {
+          if (root.children.length && !document.getElementById("boot")) return;
+          root.innerHTML = '<p style="margin: 40vh 1.5rem 0; text-align: center; font: 700 1.1rem/1.5 system-ui, sans-serif">Lijillion couldn\'t start. Check your connection and <a href="" style="text-decoration: underline">try again</a>.<br><br>Still nothing? Update your browser: the game needs Safari 15.4, Chrome 105, Firefox 104 or anything newer.</p>';
+        };
+        addEventListener("error", function () { setTimeout(stuck, 50); }, true); // a file that didn't arrive, or that this browser can't run
+        setTimeout(stuck, 20000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Only the code is searched for class names: the prompts and lists are full of words that look like some ("table", "hidden", "ring"). */
+@import "tailwindcss" source(none);
+@source "./**/*.{ts,tsx}";
+@source not "./data";
 
 /* Phones in landscape (and other short screens): the round screen tightens up so the answer box stays in view. */
 @custom-variant short {
@@ -7,7 +10,7 @@
 }
 
 /* Bungee (SIL Open Font License, src/assets/Bungee-OFL.txt): neon-sign lettering for titles and big-play calls. */
-@font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.woff2") format("woff2"); font-display: swap; }
 
 @theme {
   --font-arena: "Bungee", ui-rounded, system-ui, sans-serif;
@@ -197,9 +200,12 @@ input:focus-visible { outline-offset: 1px; }
 .drop-letter { display: inline-block; animation: drop-in 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
 @keyframes drop-in { from { transform: translateY(-90px) rotate(-12deg); opacity: 0; } }
 
-/* Queue Up: a slow glowing pulse so it's the obvious thing to press. */
-.pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(227 24 55 / 0.6), 0 0 28px rgb(227 24 55 / 0.4); } 70%, 100% { box-shadow: 0 0 0 18px rgb(227 24 55 / 0), 0 0 28px rgb(227 24 55 / 0.4); } }
+/* Queue Up: a slow glowing pulse so it's the obvious thing to press. Round the button, not on it: only a ready-made ring moves, so nothing is repainted
+   on every frame (an animated box-shadow halved Safari's frame rate). */
+.pulse-ring { position: relative; }
+.pulse-ring::before { content: ""; position: absolute; inset: 0; border-radius: 1rem; pointer-events: none; will-change: transform, opacity; box-shadow: 0 0 0 5px rgb(227 24 55 / 0.7); animation: pulse-ring 2.2s ease-out infinite; }
+.pulse-ring > * { position: relative; }
+@keyframes pulse-ring { 0% { transform: scale(0.98, 0.9); opacity: 0.9; } 70%, 100% { transform: scale(1.06, 1.32); opacity: 0; } }
 
 /* Scoreboard ticker. */
 .ticker { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -212,9 +218,9 @@ input:focus-visible { outline-offset: 1px; }
 
 /* Now playing: a little equaliser. */
 .eq { display: flex; gap: 3px; align-items: flex-end; height: 18px; }
-.eq i { width: 4px; background: var(--color-gold); border-radius: 2px; animation: eq 0.9s ease-in-out infinite; }
+.eq i { width: 4px; height: 18px; background: var(--color-gold); border-radius: 2px; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
 .eq i:nth-child(2) { animation-delay: -0.3s; } .eq i:nth-child(3) { animation-delay: -0.6s; } .eq i:nth-child(4) { animation-delay: -0.15s; }
-@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+@keyframes eq { 0%, 100% { transform: scaleY(0.22); } 50% { transform: none; } }
 
 /* Recap tower chart: each lantern floats up from the ground, one after another, and settles with a little overshoot. */
 .pin-in { transform: translate(-50%, -50%); animation: pin-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) var(--d, 0s) both; will-change: transform, opacity; }

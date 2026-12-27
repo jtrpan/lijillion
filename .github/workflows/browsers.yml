@@ -1,0 +1,31 @@
+# The browser checks (scripts/qa.mjs) in Chrome's, Firefox's and Safari's engines, on every pull request.
+# WebKit on Linux is Safari's engine, but not an iPhone: the phone's keyboard, audio and home-screen app still need a real one.
+name: Browser checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit && npx vite build
+      - run: npm install --global playwright@1.63.0 && playwright install --with-deps ${{ matrix.browser }} # not a dependency of the game
+      - if: matrix.browser == 'firefox' # it needs the system's ffmpeg for the voice lines (AAC), and somewhere to play them
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg pulseaudio && pulseaudio --start --exit-idle-time=-1
+      - run: NODE_PATH="$(npm root -g)" node scripts/qa.mjs --browser ${{ matrix.browser }} --heavy

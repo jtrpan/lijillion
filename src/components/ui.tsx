@@ -5,7 +5,7 @@ import { TIERS } from "../lib/scoring.ts";
 
 const BTN =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold transition active:scale-[.97] disabled:opacity-40 disabled:active:scale-100";
-export const BTN_PRIMARY = `${BTN} shine bg-gradient-to-b from-sens to-[#9e0c22] text-white ring-1 ring-gold/50 shadow-[0_0_28px_rgba(227,24,55,.4)] hover:brightness-110`;
+export const BTN_PRIMARY = `${BTN} shine bg-linear-to-b from-sens to-[#9e0c22] text-white ring-1 ring-gold/50 shadow-[0_0_28px_rgba(227,24,55,.4)] hover:brightness-110`;
 export const BTN_GHOST = `${BTN} bg-white/8 ring-1 ring-white/15 hover:bg-white/15`;
 export const CARD = "rounded-3xl bg-[#0c1220]/90 p-5 ring-1 ring-white/10";
 
@@ -52,7 +52,7 @@ export function TierBadge({ tier, big }: { tier: Tier; big?: boolean }) {
 }
 
 const CHIP: Record<string, string> = {
-  "K-pop": "bg-gradient-to-r from-bm/20 to-ae/20 text-pink-100 ring-pink-300/40",
+  "K-pop": "bg-linear-to-r from-bm/20 to-ae/20 text-pink-100 ring-pink-300/40",
 };
 export const Chip = ({ category }: { category: string }) => (
   <span className={`rounded-full px-3 py-1 text-xs font-bold tracking-wider uppercase ring-1 ${CHIP[category] ?? "bg-ice/10 text-sky-100 ring-ice/40"}`}>
