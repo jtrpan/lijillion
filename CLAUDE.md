@@ -369,6 +369,10 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   "Matt" (34). Landscape/short screens: `short:` variant (max-height 500px) compacts the round screen.
   Renamed **Lijillion** (James picked it over Bastillion/Squadillion/Aegillion); the setting stays Lijiang Tower, and
   "Lijiang Tower" in prompts.ts sources/hints is the Discord server. Repo, URL path and localStorage keys stay `mattillion`.
+- **Standing rule, which games get prompts** (James, 2026-12-27): a game being mentioned in the group's chat does not mean the
+  group plays it. Never add prompts for a game that isn't in the bank without asking James first. Fortnite, Tarkov, PUBG,
+  Battlefield, Roblox and Marvel Snap are out and don't come back. Monster Hunter, Baldur's Gate 3, StarCraft II, For Honor,
+  Counter-Strike, World of Tanks, War Thunder and Guild Wars stay at three prompts each at most.
 - **2026-12-27**: **Niche answers count** (James: "the MOST frustrating thing as a player is inputting a really really good niche answer
   that isnt accepted"). All 218 public prompts with hand-written lists read against real sources; most were complete sets, 60 of the ones that stayed were topped up
   (+996 answers, +2,483 nicknames), and racing-game got a list (RACING_GAMES 1,476: names read off
