@@ -155,6 +155,7 @@ try {
         if (!(await noSideScroll(page))) wide += name + " ";
       };
       await look("start");
+      check(`${size}: the menu line fits the screen and its emoji isn't see-through`, await page.locator("header p", { hasText: "China 2027 awaits" }).first().evaluate((p) => { const r = p.getBoundingClientRect(), emoji = p.lastElementChild; return r.left >= -1 && r.right <= innerWidth + 1 && p.scrollWidth <= p.clientWidth + 1 && getComputedStyle(emoji).color !== "rgba(0, 0, 0, 0)"; }));
       await page.locator("summary").evaluateAll((s) => s.forEach((x) => x.click()));
       await look("start-open");
       await queue(page);
@@ -886,7 +887,7 @@ try {
     check("the game's file doesn't depend on the prompts", !/bank-[0-9a-f]{8}|[A-Z0-9_]{4,}\.json/.test(game));
     // Answers in the built files: a spread of hand answers and fun facts, long enough not to turn up by chance.
     const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => /\.(js|txt)$/.test(f) && !/^common\b/.test(f)).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
-    const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("Merry Christmas, boys.") and rank messages are no secret
+    const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("China 2027 awaits") and rank messages are no secret
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
     const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));
     const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/answers"), 60)])];

@@ -327,7 +327,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Checked and left: Fatebringer (Legendary), TFT "Galaxy"/"Fate" short forms and Gjally (no source), Cats/Buds/Oil/B's
   (not on Wikipedia), Hearthstone hero names on hearthstone-class, Grim Reaper/Death Machine on bo1-killstreak.
 - **2026-12-20**: James renamed the game **Lijiang Tower** (logo, tab, manifest, share text, top rank "Lijiang Legend",
-  tagline "Merry Christmas, boys."; URL path and localStorage keys stay `mattillion`). New intro text is James's.
+  tagline "Merry Christmas, boys.", since Dec 28 James's "Happy New Year soon! China 2027 awaits 😎", "Happy New Year!" from Jan 1; URL path and localStorage keys stay `mattillion`). New intro text is James's.
   Cut korean-food / thai-food / vietnamese-food (James: no Matt hook); japanese-food stays. **Every prompt needs a group hook**
   (since 2026-12-22: anyone in the group, not just Matt) before effort goes into it. `wide()` can walk a category tree (`trees:`). D&D spells + dnd5e.wikidot table;
   D&D monsters + Wikipedia's per-edition monster lists. HSBG: a made-up word only one minion has is its name (Tethys, Blanchy).
