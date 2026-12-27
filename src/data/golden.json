@@ -31223,6 +31223,180 @@
       "awp"
     ]
   },
+  "wot-nation": {
+    "accept": [
+      "ussr",
+      "russia",
+      "germany",
+      "america",
+      "britain",
+      "france",
+      "japan",
+      "china",
+      "sweden",
+      "poland",
+      "italy",
+      "czech republic"
+    ],
+    "reject": [
+      "israel",
+      "canada",
+      "finland",
+      "australia"
+    ]
+  },
+  "wot-map": {
+    "accept": [
+      "himmelsdorf",
+      "himmelsdorff",
+      "prokhorovka",
+      "malinovka",
+      "ensk",
+      "mines",
+      "karelia",
+      "murovanka",
+      "ruinberg",
+      "paris",
+      "berlin",
+      "fishermans bay",
+      "widepark",
+      "winterberg",
+      "oyster bay",
+      "empires border",
+      "kasserine"
+    ],
+    "reject": [
+      "dust 2",
+      "inferno",
+      "erangel",
+      "stormwind"
+    ]
+  },
+  "wt-leak": {
+    "accept": [
+      "challenger 2",
+      "leclerc",
+      "f16",
+      "f-15",
+      "eurofighter",
+      "typhoon",
+      "apache",
+      "bradley",
+      "nighthawk",
+      "f117",
+      "harrier",
+      "su57",
+      "mig 29",
+      "t-90",
+      "amraam",
+      "chinese tank shell"
+    ],
+    "reject": [
+      "sherman",
+      "panzer",
+      "titanic",
+      "minecraft"
+    ]
+  },
+  "wt-country": {
+    "accept": [
+      "usa",
+      "russia",
+      "ussr",
+      "germany",
+      "uk",
+      "japan",
+      "france",
+      "italy",
+      "china",
+      "sweden",
+      "israel",
+      "canada",
+      "finland",
+      "poland",
+      "holland",
+      "east germany",
+      "thailand",
+      "turkey",
+      "lithuania"
+    ],
+    "reject": [
+      "wakanda",
+      "gondor",
+      "atlantis",
+      "mongolia"
+    ]
+  },
+  "gw-profession": {
+    "accept": [
+      "warrior",
+      "necro",
+      "ele",
+      "mesmer",
+      "thief",
+      "engi",
+      "monk",
+      "ritualist",
+      "paragon",
+      "dervish",
+      "reaper",
+      "dragonhunter",
+      "firebrand",
+      "willbender",
+      "evoker"
+    ],
+    "reject": [
+      "paladin",
+      "demon hunter",
+      "shaman",
+      "bard"
+    ]
+  },
+  "gw2-race": {
+    "accept": [
+      "human",
+      "charr",
+      "norn",
+      "asura",
+      "sylvari",
+      "quaggan",
+      "quaggans",
+      "skritt",
+      "tengu",
+      "centaurs",
+      "dwarves",
+      "frog people",
+      "largos"
+    ],
+    "reject": [
+      "elf",
+      "orc",
+      "khajiit",
+      "hobbit"
+    ]
+  },
+  "gw2-mount": {
+    "accept": [
+      "raptor",
+      "griffon",
+      "griffin",
+      "skyscale",
+      "springer",
+      "bunny",
+      "skimmer",
+      "jackal",
+      "beetle",
+      "warclaw",
+      "siege turtle",
+      "turtle"
+    ],
+    "reject": [
+      "horse",
+      "chocobo",
+      "nimbus cloud",
+      "camel"
+    ]
+  },
   "destiny-villain": {
     "accept": [
       "witness",
