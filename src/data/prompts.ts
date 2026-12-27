@@ -28275,7 +28275,7 @@ export const PROMPTS: Prompt[] = [
         note: "Stützle, and Dany Heatley, born in Freiburg. Boop." },
       { text: "Russia", tier: "schooler", points: 30,
         note: "22: Yashin, Gonchar, Volchenkov..." },
-      { text: "Czechia", aliases: ["Czech Republic", "Czechoslovakia"], tier: "schooler", points: 30,
+      { text: "Czechia", aliases: ["Czech Republic", "Czechoslovakia", "Czech"], tier: "schooler", points: 30,
         note: "23: Havlat, Bonk, Prospal..." },
       { text: "Finland", tier: "schooler", points: 30,
         note: "14: Salo, Ruutu..." },
