@@ -32774,5 +32774,123 @@
       "akio",
       "tobu"
     ]
+  },
+  "shiori-moment": {
+    "accept": [
+      "possession",
+      "seduced ren",
+      "pick one",
+      "healing bite",
+      "hot spring",
+      "butcher",
+      "friendzoned",
+      "giggled",
+      "silly automaton",
+      "vanished",
+      "girlfriend",
+      "biceps",
+      "underwater",
+      "voice in his head"
+    ],
+    "reject": [
+      "killed akio",
+      "milked a cow",
+      "shook hands with the hatman"
+    ]
+  },
+  "campaign-deal": {
+    "accept": [
+      "tao",
+      "soul vow",
+      "old betsy",
+      "grubble",
+      "lucy",
+      "pirates",
+      "frog",
+      "rat",
+      "shareholder",
+      "xavier",
+      "ferryman",
+      "spare me",
+      "2 gold",
+      "octopus",
+      "stay good",
+      "nina",
+      "handshake"
+    ],
+    "reject": [
+      "annabelle",
+      "sirens",
+      "gavel"
+    ]
+  },
+  "campaign-aegis-hearing": {
+    "accept": [
+      "councilman",
+      "casualties",
+      "grand wizard",
+      "embezzlement",
+      "budget",
+      "missing son",
+      "audit",
+      "lying",
+      "delays",
+      "crowd",
+      "gavel",
+      "safety",
+      "super soldiers"
+    ],
+    "reject": [
+      "skrolk",
+      "truke",
+      "shiori",
+      "rat ogre"
+    ]
+  },
+  "campaign-horse": {
+    "accept": [
+      "chester",
+      "sunshine",
+      "hatman",
+      "bath",
+      "almost eaten",
+      "lucy",
+      "loan",
+      "masla",
+      "stablekeeper",
+      "robot horse",
+      "wolves",
+      "petted"
+    ],
+    "reject": [
+      "annabelle",
+      "octopus",
+      "raidriar"
+    ]
+  },
+  "campaign-ritual-tour": {
+    "accept": [
+      "forest",
+      "tomb",
+      "bells",
+      "lost city",
+      "library",
+      "dont look back",
+      "skeleton",
+      "ren biting",
+      "knight",
+      "mist",
+      "chains",
+      "terracotta army",
+      "earthquake",
+      "floating letters",
+      "who held this sword"
+    ],
+    "reject": [
+      "pigmen",
+      "shiori",
+      "gavel",
+      "golden throne"
+    ]
   }
 }
