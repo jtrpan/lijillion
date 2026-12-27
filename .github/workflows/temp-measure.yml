@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix: { what: [keyboard, offline, sizes], n: [1, 2] }
+      matrix: { what: [offline], n: [1, 2, 3, 4, 5, 6] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,4 +36,4 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: dists, path: out }
       - run: npm install --global playwright@1.63.0 && playwright install --with-deps webkit
-      - run: export NODE_PATH="$(npm root -g)"; for i in 1 2; do for p in 1 2 3; do node scripts/qa.mjs --browser webkit --dist out/new --port 441$p --only ${{ matrix.what }} 2>&1 | sed "s/^/${{ matrix.what }} $i.$p /" & done; wait; done
+      - run: export NODE_PATH="$(npm root -g)"; for i in 1 2; do for p in 1 2; do sleep 6; node scripts/qa.mjs --browser webkit --dist out/new --port 441$p --only ${{ matrix.what }} 2>&1 | sed "s/^/${{ matrix.what }} $i.$p /" & done; wait; done
