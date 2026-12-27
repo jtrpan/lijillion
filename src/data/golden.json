@@ -32143,5 +32143,116 @@
       "Pizza",
       "DiaJosh"
     ]
+  },
+  "campaign-bad-roll": {
+    "accept": [
+      "pants",
+      "double nat 1",
+      "spyglass",
+      "fake fainting",
+      "warding maneuver",
+      "piston door",
+      "sirens",
+      "tracking coins",
+      "parkour",
+      "persuasion",
+      "pigmen forest",
+      "death saves"
+    ],
+    "reject": [
+      "Old Betsy",
+      "Tobu",
+      "Nina",
+      "Hourglass"
+    ]
+  },
+  "campaign-quest": {
+    "accept": [
+      "jadeback boar",
+      "infinity blade",
+      "escort lucy",
+      "rust monsters",
+      "nina",
+      "find takeda",
+      "night work",
+      "gardening",
+      "demon queen",
+      "undead",
+      "the raid",
+      "mirror"
+    ],
+    "reject": [
+      "Fenta-Fuel",
+      "The Hatman",
+      "Tobu",
+      "Tea"
+    ]
+  },
+  "campaign-argument": {
+    "accept": [
+      "masla",
+      "diajosh",
+      "old betsy",
+      "lauriel",
+      "xavier",
+      "hints",
+      "moonlight chamber",
+      "fenta-fuel",
+      "ten more minutes",
+      "toad noble",
+      "amputation"
+    ],
+    "reject": [
+      "Tobu",
+      "Parkour",
+      "Chimera",
+      "Captain Tentacle"
+    ]
+  },
+  "campaign-bells-battle": {
+    "accept": [
+      "akio",
+      "tobu kill",
+      "ninth bell",
+      "poisoned tea",
+      "wuxia",
+      "reaver",
+      "shades",
+      "wheelbarrow",
+      "eat eat eat",
+      "1 hp",
+      "window",
+      "apothecary",
+      "antidote",
+      "zhonyas"
+    ],
+    "reject": [
+      "Old Betsy",
+      "Masla",
+      "Grubble",
+      "Raidriar"
+    ]
+  },
+  "campaign-lost-city": {
+    "accept": [
+      "clock tower",
+      "palace",
+      "shiori",
+      "bathhouse",
+      "direwolves",
+      "soldiers of infinity",
+      "ferryman",
+      "11:55",
+      "lamppost",
+      "hourglass",
+      "waterfall",
+      "ledger"
+    ],
+    "reject": [
+      "Tobu",
+      "Masla",
+      "Percy",
+      "Chimera"
+    ]
   }
 }
