@@ -356,10 +356,11 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Internal names kept: tier ids, `michigans` in careerStats/localStorage, CSS tokens `font-arena`/`sens`/`ice`, `party` view.
   Headless walk-through: CDP over Node's built-in WebSocket (no puppeteer), Emulation.setDeviceMetricsOverride for phone size.
 - **2026-12-22 (night)**: **Group-wide** (James): the game is for everybody now, not just Matt. Daily match = weighted
-  random by game tier (`CATEGORY_TIERS` + `TIER_SHARE` in prompts.ts; `pickCategories` in daily.ts): tier 1 Overwatch,
-  Deadlock, F1 · tier 2 Destiny 2, Siege, League (+esports), Apex · tier 3 Gigantic, Smite, MH World/Rise, BG3, CoD,
-  Valorant, Halo, Smash, Mario Kart, Hearthstone/BG, Pokémon, D&D + group, Root, Catan · everything else misc (Matt's stuff
-  stays). 7 different games per match (`gameOf` folds LoL+esports, HS+BG, NHL+Sens, D&D+campaign...); each category
+  random by game tier (`CATEGORY_TIERS` + `TIER_SHARE` in prompts.ts; `pickCategories` in daily.ts). James's ranking since
+  2026-12-27: tier 1 Overwatch, Deadlock, Siege, F1, Friend Group, Our Campaign · tier 2 Destiny 2, League (+esports), Apex,
+  Marathon · tier 3 Halo, Mario Kart, Smash (they grew up on those), Valorant, Pokémon, CoD, Hearthstone/BG, Smite, D&D,
+  Root/Catan, TFT, Civ V · tier 4 (rarely played: three of the group or fewer) Monster Hunter, BG3, StarCraft II, For Honor,
+  Counter-Strike, World of Tanks, War Thunder, Guild Wars, about 1 match in 14 between them · everything else misc (Matt's stuff stays). 7 different games per match (`gameOf` folds LoL+esports, HS+BG, NHL+Sens, D&D+campaign...); each category
   rotates its prompts (a pass's first third never repeats the last pass's end); the 60-day swap prefers the same category,
   else a weighted pick. Cycles/THEME/GROUP-first dealing are gone. Over a year: ~2.2 tier-1 rounds a match, but Deadlock
   has 4 prompts, OW 11, F1 10: **tier 1 needs dozens more prompts each** (then tier-3 games with none yet: Gigantic,
@@ -368,6 +369,28 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   "Matt" (34). Landscape/short screens: `short:` variant (max-height 500px) compacts the round screen.
   Renamed **Lijillion** (James picked it over Bastillion/Squadillion/Aegillion); the setting stays Lijiang Tower, and
   "Lijiang Tower" in prompts.ts sources/hints is the Discord server. Repo, URL path and localStorage keys stay `mattillion`.
+- **Standing rule, which games get prompts** (James, 2026-12-27): a game being mentioned in the group's chat does not mean the
+  group plays it. Never add prompts for a game that isn't in the bank without asking James first. Fortnite, Tarkov, PUBG,
+  Battlefield, Roblox and Marvel Snap are out and don't come back. Monster Hunter, Baldur's Gate 3, StarCraft II, For Honor,
+  Counter-Strike, World of Tanks, War Thunder and Guild Wars stay at three prompts each at most.
+- **2026-12-27**: **Niche answers count** (James: "the MOST frustrating thing as a player is inputting a really really good niche answer
+  that isnt accepted"). All 218 public prompts with hand-written lists read against real sources; most were complete sets, 60 of the ones that stayed were topped up
+  (+996 answers, +2,483 nicknames), and racing-game got a list (RACING_GAMES 1,476: names read off
+  published lists by hand, no script rebuilds it). The group's own rejected guesses count (Alec Manoah, Reeves, Ashe, AK74...). Three
+  fresh sets of answers from pages nobody had tuned for: misses 278 → 70 of 563, 211 → 85 of 352, 263 → 115 of 421 on the first try (games since cut included), then
+  the real ones were added. New matching rules in docs/MATCHING_DESIGN.md. His limit: an answer nobody could ever type isn't worth
+  adding (Troy Baker as the voice of Siris).
+- **2026-12-27**: roblox-game is cut (James: "None of us play roblox"). Do not add it back.
+- **2026-12-27**: **Rarely played games stay small** (James: "Only keep For Honor and CS. But this level of 'rarely played' (<=3 group
+  member players) should be small. Monster Hunter, BG3, Starcraft, For Honor, World of Tanks, War Thunder, Guild Wars, etc"). All 19
+  Fortnite, Tarkov, PUBG and Battlefield prompts are cut: do not add them back. For Honor and Counter-Strike keep three easy prompts
+  each, in categories of their own. New: World of Tanks (2), War Thunder (2), Guild Wars (3). At most three prompts per tier-4 game,
+  none that only a regular could answer. No prompts about games the group does not play.
+- **2026-12-27**: The two Marvel Snap prompts are cut, with their lists. Slay the Spire, Risk of Rain 2, Brawlhalla and poker stay
+  (James: "leave brawlhalla and slay the spire", "leave ror2 and poker").
+- **2026-12-27**: Three mahjong prompts in Board Games (James: "you can add mahjong"): a tile, a winning hand, a word from the table.
+  Hong Kong, Chinese, Japanese, American and Singaporean play all count, by their English, Chinese and Japanese names. The pack
+  "Hearthstone & Battlegrounds" is called "Hearthstone" now (James) and still covers both; `OLD_PACKS` carries the old name over.
 - **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
   dropped ideas and doubts in `docs/lanes/*.md`, now only in git history). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle
