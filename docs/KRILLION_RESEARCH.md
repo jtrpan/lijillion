@@ -1,6 +1,6 @@
 # Krillion research: how it accepts answers and assigns rarity
 
-Research date: 2026-12-10 (Krillion Daily Dive #148). Written for the Mattillion answer-engine rebuild (docs/PLAN.md, Phase 1).
+Research date: 2026-12-10 (Krillion Daily Dive #148). Written for the Mattillion answer-engine rebuild (docs/PLAN.md Phase 1, now only in git history).
 Everything here is either cited (URL) or marked **inference**. No Krillion answer lists or prompts were copied into Mattillion:
 this doc gives aggregate statistics, at most ~5 example answers per studied prompt, and refers to prompts by short topic labels.
 

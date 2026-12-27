@@ -99,7 +99,7 @@ Adversarial scan (`scripts/eval.mjs`, 287 James inputs + 2,000 common words × 2
 | Common words that scored by accident | 2,219 | 0 |
 | Judge latency p95 | 0.19 ms | 0.002 ms |
 
-Golden-set false-reject and false-accept rates are in `docs/AUDIT.md`.
+Golden-set false-reject and false-accept rates were in `docs/AUDIT.md` (removed; see git history).
 
 ## Exact-only names (`exact` in a list file, Dec 2026)
 Some real names are too many or too word-like to typo-match: every IMDb series down to 20 votes, every page on the
