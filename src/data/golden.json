@@ -32570,5 +32570,101 @@
       "infinity blade",
       "ninth bell"
     ]
+  },
+  "campaign-raid-shrine": {
+    "accept": [
+      "pillars",
+      "percy",
+      "four suns",
+      "bird",
+      "skull",
+      "ghosts",
+      "spaceius dying",
+      "tarrasque",
+      "stopwatch",
+      "robe of stars"
+    ],
+    "reject": [
+      "the custodian",
+      "jester",
+      "octopus",
+      "piston door"
+    ]
+  },
+  "campaign-raid-maze": {
+    "accept": [
+      "cards",
+      "jester",
+      "panda",
+      "chimera",
+      "tentacles",
+      "fog",
+      "jumping puzzle",
+      "deck of fate",
+      "tavern",
+      "gelatinous cube"
+    ],
+    "reject": [
+      "custodian",
+      "percy",
+      "grubble"
+    ]
+  },
+  "campaign-raid-clock": {
+    "accept": [
+      "custodian",
+      "scythe",
+      "shield",
+      "zombies",
+      "chronosphere",
+      "spiders",
+      "time warden",
+      "stacks",
+      "gears",
+      "same time"
+    ],
+    "reject": [
+      "jester",
+      "percy",
+      "fenta fuel"
+    ]
+  },
+  "campaign-saved": {
+    "accept": [
+      "healing potion",
+      "fenta fuel",
+      "garrick",
+      "antidote",
+      "diajosh",
+      "long rest",
+      "zhonyas",
+      "tea",
+      "rope",
+      "lalalalala",
+      "mordekaiser"
+    ],
+    "reject": [
+      "piston door",
+      "vending machine",
+      "raidriar"
+    ]
+  },
+  "raidriar-moment": {
+    "accept": [
+      "pegasus",
+      "cannons",
+      "hired lucy",
+      "bribed the pirates",
+      "lost a joust",
+      "threw braedan off a cliff",
+      "owl",
+      "flying horse",
+      "promised to stay good"
+    ],
+    "reject": [
+      "body double",
+      "wedding",
+      "milked a cow"
+    ]
   }
 }
