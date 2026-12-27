@@ -73,7 +73,9 @@ const finish = async (page, n = 7) => { for (let i = 0; i < n; i++) { await say(
 const done = (k, from = k) => { const ps = diveFor(k); return { ids: ps.map((p) => p.id), outcomes: ps.map((p) => judge(p, good(p))), playedOn: from }; };
 
 /** Text below WCAG AA (4.5, or 3 for large text), over the colours really behind it (the sky counted at its lightest). */
-const lowContrast = (page) => page.evaluate(() => {
+const lowContrast = (page) => page.evaluate(async () => {
+  const popping = () => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().endTime < 3000); // not the ones that never stop
+  for (const end = Date.now() + 4000; popping().length && Date.now() < end;) await new Promise((r) => setTimeout(r, 50)); // a slow browser is still fading them in
   const cv = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
   const rgba = (c) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
   const over = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]));

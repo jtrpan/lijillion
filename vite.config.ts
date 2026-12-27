@@ -102,4 +102,5 @@ function answers(): Plugin {
 // base "./" = relative asset paths, so the same build works on Vercel, Netlify or a GitHub Pages sub-path.
 // promptEditor: dev-only (`npm run edit`), serves the /__editor API behind editor.html.
 // asset-manifest.json: what the service worker saves for offline play.
-export default defineConfig({ base: "./", build: { manifest: "asset-manifest.json" }, plugins: [answers(), react(), tailwindcss(), promptEditor()] });
+// target: Vite's own default (Safari 16.4, Chrome 111, Firefox 114) left older ones with see-through cards and buttons, though the game itself runs there.
+export default defineConfig({ base: "./", build: { manifest: "asset-manifest.json", target: ["safari15.4", "chrome105", "edge105", "firefox104"] }, plugins: [answers(), react(), tailwindcss(), promptEditor()] });

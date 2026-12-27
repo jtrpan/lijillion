@@ -6,7 +6,7 @@ const turn = () => new Promise<void>((go) => (waiting.push(go), door.port2.postM
 const rest = (ms: number) => new Promise<void>((go) => setTimeout(go, ms));
 
 /** How fast a job goes: with `light` nobody is waiting for it (a later round, while this one is played), so it leaves most of the time to the game. */
-export interface Pace { light: boolean }
+export interface Pace { readonly light: boolean }
 const SLICE = 6; // ms: a 60 fps frame has 16
 
 export class Slices {

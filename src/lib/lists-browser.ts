@@ -9,17 +9,21 @@ import { Slices, type Pace } from "./slices.ts";
 /** Its answers are in. In dev always; a build loads them per category. */
 export const hasAnswers = (p: Prompt) => !!p.answers;
 
-/** One download per file at a time, retried when it fails (a deploy, a flaky phone connection). */
-const loading = new Map<string, Promise<void>>();
-function once(what: string, load: () => Promise<void>) {
+/** One download per file at a time, retried when it fails (a deploy, a flaky phone connection), and in a hurry as soon as one of those waiting for it is. */
+const loading = new Map<string, { waiting: Pace[]; done: Promise<void> }>();
+function once(what: string, pace: Pace, load: (s: Slices) => Promise<void>): Promise<void> {
+  const busy = loading.get(what);
+  if (busy) return busy.waiting.push(pace), busy.done;
+  const waiting = [pace], s = new Slices({ get light() { return waiting.every((p) => p.light); } });
   const retry = async () => {
     for (let i = 0; ; i++) {
-      try { return await load(); }
+      try { return await load(s); }
       catch (e) { if (i >= 2) throw e; await new Promise((r) => setTimeout(r, 800 * (i + 1))); }
     }
   };
-  if (!loading.has(what)) loading.set(what, retry().finally(() => loading.delete(what)));
-  return loading.get(what)!;
+  const done = retry().finally(() => loading.delete(what));
+  loading.set(what, { waiting, done });
+  return done;
 }
 
 let common = false;
@@ -27,17 +31,17 @@ let common = false;
  *  real answers wrong, so callers must not carry on silently. */
 export async function loadLists(prompts: Prompt[], pace: Pace = { light: false }) {
   const lists = () => Promise.all([...new Set(prompts.map((p) => p.alsoValid).filter((n): n is string => !!n && !hasList(n)))]
-    .map((n) => once(n, async () => registerList(await readList(n, new Slices(pace))))));
-  const words = common ? undefined : once("common", async () => { setCommon(await readCommon(new Slices(pace))); common = true; }).catch(() => undefined);
+    .map((n) => once(n, pace, async (s) => registerList(await readList(n, s)))));
+  const words = common ? undefined : once("common", pace, async (s) => { setCommon(await readCommon(s)); common = true; }).catch(() => undefined);
   await Promise.all([words, lists(), loadAnswers(prompts, pace)]);
   await lists(); // a tab older than the last deploy gets the newest answers, and those can name another list
 }
 /** Only the hand answers: enough to show the Play of the Game. */
 export async function loadAnswers(prompts: Prompt[], pace: Pace = { light: false }) {
-  await Promise.all([...new Set(prompts.filter((p) => !hasAnswers(p)).map((p) => p.category))].map((c) => once(c, async () => {
-    for (const [id, body] of await readAnswers(c, new Slices(pace))) {
+  await Promise.all([...new Set(prompts.filter((p) => !hasAnswers(p)).map((p) => p.category))].map((c) => once(c, pace, async (s) => {
+    for (const [id, body] of await readAnswers(c, s)) {
       const p = promptById(id);
-      if (p && !hasAnswers(p)) Object.assign(p, body);
+      if (p && !hasAnswers(p)) Object.assign(p, { alsoValid: undefined }, body);
     }
   })));
   const lost = prompts.find((p) => !hasAnswers(p));
@@ -46,7 +50,7 @@ export async function loadAnswers(prompts: Prompt[], pace: Pace = { light: false
 
 const ready = new WeakSet<Prompt>();
 export const isReady = (p: Prompt) => ready.has(p);
-const jobs = new Map<Prompt, { pace: Pace; done: Promise<void> }>();
+const jobs = new Map<Prompt, { pace: { light: boolean }; done: Promise<void> }>();
 /** Load one prompt's answers and build its index before the clock starts, in slices, so nothing freezes. `light`: nobody is
  *  waiting for it yet, so it takes it easy, until somebody asks without `light`. */
 export function prepare(p: Prompt, light = false): Promise<void> {

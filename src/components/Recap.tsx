@@ -108,7 +108,7 @@ function TowerChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
         return (
           <span
             key={i}
-            className={`pin-in absolute grid size-7 place-items-center rounded-[40%] bg-gradient-to-b from-[#7a1020] to-[#3a0810] text-xs font-black text-white ring-2 ${RING[tier]}`}
+            className={`pin-in absolute grid size-7 place-items-center rounded-[40%] bg-linear-to-b from-[#7a1020] to-[#3a0810] text-xs font-black text-white ring-2 ${RING[tier]}`}
             style={{ left: left(at[i].x), top: `${at[i].y}%`, "--d": `${0.35 + i * 0.22}s` } as CSSProperties}
             title={`Round ${i + 1}: ${TIERS[tier].label}`}
           >

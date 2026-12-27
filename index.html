@@ -24,15 +24,17 @@
     </script>
   </head>
   <body>
-    <!-- React replaces what's inside. Seen only when the game takes a while, or can't start at all (that used to be a black page). -->
-    <div id="root"><p id="boot" role="status" style="margin: 40vh 1.5rem 0; text-align: center; font: 700 1.1rem system-ui, sans-serif">Loading Lijillion…</p></div>
+    <!-- React replaces what's inside. Seen only when the game takes a while to arrive. -->
+    <div id="root"><p id="boot" style="margin: 40vh 1.5rem 0; text-align: center; font: 700 1.1rem system-ui, sans-serif">Loading Lijillion…</p></div>
     <script>
+      // It can't start, or it broke halfway: say so. That used to be a black page.
       (function () {
-        var boot = document.getElementById("boot");
+        var root = document.getElementById("root");
         var stuck = function () {
-          if (document.getElementById("boot")) boot.innerHTML = 'Lijillion couldn\'t start. Check your connection and <a href="" style="text-decoration: underline">try again</a>.<br><br>Still nothing? Update your browser: the game needs Safari 16.4, Chrome 111, Firefox 128 or anything newer.';
+          if (root.children.length && !document.getElementById("boot")) return;
+          root.innerHTML = '<p style="margin: 40vh 1.5rem 0; text-align: center; font: 700 1.1rem/1.5 system-ui, sans-serif">Lijillion couldn\'t start. Check your connection and <a href="" style="text-decoration: underline">try again</a>.<br><br>Still nothing? Update your browser: the game needs Safari 15.4, Chrome 105, Firefox 104 or anything newer.</p>';
         };
-        addEventListener("error", stuck, true); // a script that didn't arrive, or that this browser can't read
+        addEventListener("error", function () { setTimeout(stuck, 50); }, true); // a file that didn't arrive, or that this browser can't run
         setTimeout(stuck, 20000);
       })();
     </script>
