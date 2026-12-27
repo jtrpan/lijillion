@@ -61,6 +61,21 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg pulseaudio && pulseaudio --start --exit-idle-time=-1
       - run: NODE_PATH="$(npm root -g)" timeout 200 node ci-temp/diag.mjs ${{ matrix.browser }} out/new || true
       - run: NODE_PATH="$(npm root -g)" timeout 420 node ci-temp/upgrade.mjs ${{ matrix.browser }} out/main out/new
+  keys:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { dist: [main, new], n: [1, 2] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: dists, path: out }
+      - run: npm install --global playwright@1.63.0 && playwright install --with-deps webkit
+      - run: export NODE_PATH="$(npm root -g)"; for i in 1 2 3; do for p in 1 2 3; do node scripts/qa.mjs --browser webkit --dist out/${{ matrix.dist }} --port 441$p --only keyboard 2>&1 | sed "s/^/${{ matrix.dist }} $i.$p /" & done; wait; done
   old:
     needs: build
     runs-on: ubuntu-latest

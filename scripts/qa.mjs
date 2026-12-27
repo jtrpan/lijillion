@@ -38,7 +38,10 @@ const tests = [];
 const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : name !== "heavy" || (CHROMIUM && process.argv.includes("--heavy"))) && tests.push({ name, fn, alone }));
 async function run({ name, fn }) {
   const t = Date.now();
-  try { await fn(); } catch (e) { check(`${name}: finished`, false, String(e.message).split("\n").slice(0, 6).join(" ")); }
+  try { await fn(); } catch (e) {
+    check(`${name}: finished`, false, String(e.message).split("\n").slice(0, 6).join(" "));
+    for (const page of browser.contexts().flatMap((c) => c.pages())) console.log(`      on screen: ${await page.evaluate(() => `${document.activeElement?.tagName} · ${document.querySelector("main, #root")?.innerText}`.replace(/\s+/g, " ").slice(0, 300)).catch((x) => x.message.slice(0, 80))}`); // tests beside it have pages open too
+  }
   console.log(`      ${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`);
 }
 
