@@ -32892,5 +32892,100 @@
       "gavel",
       "golden throne"
     ]
+  },
+  "campaign-masla": {
+    "accept": [
+      "tea",
+      "coins",
+      "spy",
+      "teapot",
+      "his mom",
+      "shackles",
+      "stablekeeper",
+      "spaceius's tattoo",
+      "he lied",
+      "chickens"
+    ],
+    "reject": [
+      "shiori",
+      "hatman",
+      "annabelle"
+    ]
+  },
+  "wuxia-moment": {
+    "accept": [
+      "takeda",
+      "made tea",
+      "rang a bell",
+      "hourglass",
+      "banished",
+      "101",
+      "breakfast",
+      "healed ren",
+      "slowest runner",
+      "bathroom"
+    ],
+    "reject": [
+      "nina",
+      "married",
+      "annabelle"
+    ]
+  },
+  "campaign-fall": {
+    "accept": [
+      "diajosh",
+      "vending machine",
+      "octopus",
+      "scout",
+      "pants",
+      "the bomb",
+      "rope",
+      "nuke",
+      "piston door",
+      "drawer"
+    ],
+    "reject": [
+      "raidriar",
+      "wuxia",
+      "old betsy"
+    ]
+  },
+  "campaign-reading": {
+    "accept": [
+      "ledger",
+      "captains log",
+      "orders",
+      "quest board",
+      "carry upward",
+      "mirror",
+      "map",
+      "wanted poster",
+      "item description",
+      "lockers"
+    ],
+    "reject": [
+      "sealed archive",
+      "menu",
+      "newspaper"
+    ]
+  },
+  "campaign-time": {
+    "accept": [
+      "clock tower",
+      "zhonya's",
+      "stopwatch",
+      "rewind",
+      "3:17",
+      "percy",
+      "time travel",
+      "the lost city",
+      "villagers",
+      "medkit"
+    ],
+    "reject": [
+      "birthday",
+      "sundial",
+      "initiative"
+    ]
   }
 }
