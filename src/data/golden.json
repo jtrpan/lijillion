@@ -32666,5 +32666,113 @@
       "wedding",
       "milked a cow"
     ]
+  },
+  "campaign-boar-hunt": {
+    "accept": [
+      "boar",
+      "tree",
+      "squeal",
+      "mating calls",
+      "sombrero",
+      "tusks",
+      "lucy",
+      "jade tea",
+      "murder suspect",
+      "synchronised swimming",
+      "snacks",
+      "spaceius"
+    ],
+    "reject": [
+      "masla",
+      "akio",
+      "chimera"
+    ]
+  },
+  "campaign-keeper-visions": {
+    "accept": [
+      "keeper",
+      "black beacon",
+      "undead army",
+      "demon queen",
+      "elves",
+      "golems",
+      "rise when called",
+      "five keys",
+      "blood",
+      "turan",
+      "desert scout",
+      "no doors"
+    ],
+    "reject": [
+      "skrolk",
+      "gnomeo",
+      "finance director"
+    ]
+  },
+  "campaign-nina": {
+    "accept": [
+      "nina",
+      "demon",
+      "chains",
+      "vomit",
+      "head turning",
+      "crowbar",
+      "dog bowls",
+      "mirror",
+      "tsunami",
+      "akio",
+      "frost",
+      "mcdonalds"
+    ],
+    "reject": [
+      "phillipa",
+      "spaceius",
+      "masla",
+      "wuxia"
+    ]
+  },
+  "campaign-takeda": {
+    "accept": [
+      "wuxia",
+      "shen",
+      "tournament",
+      "stranger",
+      "bells",
+      "three banners",
+      "underdog",
+      "dragons",
+      "portrait",
+      "meetings",
+      "his mother",
+      "stormy night"
+    ],
+    "reject": [
+      "akio",
+      "masla",
+      "tobu",
+      "percy"
+    ]
+  },
+  "campaign-hatman-road": {
+    "accept": [
+      "hatman",
+      "slenderman",
+      "handshake",
+      "pants",
+      "bomb",
+      "butcher",
+      "crossbow",
+      "holding hands",
+      "exhaustion",
+      "heroism",
+      "xavier",
+      "vesper"
+    ],
+    "reject": [
+      "masla",
+      "wuxia",
+      "akio",
+      "tobu"
+    ]
   }
 }
