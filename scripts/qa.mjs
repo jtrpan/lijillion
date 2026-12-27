@@ -887,7 +887,7 @@ try {
     check("the game's file doesn't depend on the prompts", !/bank-[0-9a-f]{8}|[A-Z0-9_]{4,}\.json/.test(game));
     // Answers in the built files: a spread of hand answers and fun facts, long enough not to turn up by chance.
     const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => /\.(js|txt)$/.test(f) && !/^common\b/.test(f)).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
-    const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("China 2027 awaits") and rank messages are no secret
+    const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx", "components/Climb.tsx"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("China 2027 awaits"), the tower's zone names ("Control Center") and rank messages are no secret
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
     const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));
     const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/answers"), 60)])];
