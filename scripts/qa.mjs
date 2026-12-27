@@ -438,6 +438,8 @@ try {
     check("...and nobody has to answer yet", !(await holding(a.page).count()) && (await a.page.getByPlaceholder("Read it first…").count()) === 1);
     await holding(a.page).waitFor({ timeout: 20_000 });
     check("bomb: everyone sees who has it", (await shown(a.page.getByText("You have the bomb!"))) && (await shown(b.page.getByText("James has the bomb", { exact: true }))));
+    const cord = await b.page.evaluate(() => { const c = document.querySelector(".arena-fuse"), g = c.getContext("2d"), r = 2 * Math.min(2, devicePixelRatio); return [0.02, 0.3, 0.55, 0.75, 0.95].map((f) => g.getImageData(c.width / 2 + (c.width / 2 - r) * Math.sin(f * 2 * Math.PI), c.height / 2 - (c.height / 2 - r) * Math.cos(f * 2 * Math.PI), 1, 1).data[3] > 100); });
+    check("bomb: with 20 of 30 seconds left the cord burns two thirds of the way round, clockwise from the top", cord.join() === "true,true,true,false,false", cord.join());
     const p = await question(b.page), [x, y] = options(p);
     check("bomb: same question for everyone", !!p && (await question(c.page)).id === p.id);
     await a.page.locator("#answer").pressSequentially("zzq");
@@ -447,6 +449,7 @@ try {
     await b.page.locator("#answer").fill(x); // typed ahead
     await say(a.page, x);
     check("bomb: a good answer throws it on", await shown(holding(b.page)));
+    check("...and the host's own table shows it too", await shown(a.page.locator(".seat").getByText(x)));
     check("...and typing ahead survives the pass", (await b.page.locator("#answer").inputValue()) === x);
     await b.page.locator("#answer").press("Enter");
     check("bomb: a repeat doesn't count", (await shown(b.page.getByText(/ALREADY SAID.*by James/))) && (await holding(b.page).count()) === 1);
@@ -501,8 +504,10 @@ try {
         look();
       }), want);
     };
-    const ms = [await quick("zzqx", "“zzqx”? Nope"), await quick(x, "ALREADY SAID"), await quick(y, `✅ ${y}!`)];
+    const ms = [await quick("zzqx", "“zzqx”?"), await quick(x, "ALREADY SAID"), await quick(y, `✅ ${y}!`)];
+    const flown = await b.page.getByLabel("James has the bomb").count();
     check("bomb: over a slow relay (1 s there and back) the verdict is there at once", Math.max(...ms) < (CHROMIUM ? 150 : 600), `${ms.join(" ")} ms`);
+    check("...and the mech has flown on already", flown === 1);
     check("...and the host agrees", (await shown(holding(a.page))) && await shown(a.page.getByLabel("Already said").getByText(y)));
     check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b].map((q) => q.close()));

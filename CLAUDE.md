@@ -400,6 +400,10 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - **2026-12-27**: **Faster** (James: "Optimizations, smoothness, lag, support for different browsers"). First visit 1.35 MB → 0.2 MB, an update of five prompts 1.45 MB → 0.17 MB, longest
   freeze on the biggest list 6.9 s → 0.15 s (browser slowed down 4×), same verdicts as before on 1.7 million answers. Oldest browsers it's checked in: Safari 15.4's engine, Chrome 107,
   Firefox 105; anything older gets a message instead of an empty page. Animate `transform` and `opacity` only: an animated box-shadow halved Safari's frame rate.
+- **2026-12-27**: **Nerf This! without the wait** (James: "reports from friends that Nerf This is still laggy"). The mech used to wait for a trip to the host and back on every screen. Now every
+  browser shows an answer on its way by the same rules (`foresee()` in session.ts) and the host's copy replaces it. The host keeps an answer that comes before its turn (`early`), takes guesses in the
+  order they were made (`after`), and waits up to 5 s for one sent before its holder's fuse was out (`done`). Older versions know none of these fields: a match must work with old and new mixed, so
+  **new fields only, never a changed one**. Only the holder's typing is sent, and what the clock moves (`Cord`, `useSecs`) redraws itself, never the whole match. `src/lib/session.test.ts` plays the real code over a bad line.
 - **2026-12-27**: Three mahjong prompts in Board Games (James: "you can add mahjong"): a tile, a winning hand, a word from the table.
   Hong Kong, Chinese, Japanese, American and Singaporean play all count, by their English, Chinese and Japanese names. The pack
   "Hearthstone & Battlegrounds" is called "Hearthstone" now (James) and still covers both; `OLD_PACKS` carries the old name over.
