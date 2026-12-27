@@ -136,18 +136,19 @@ export const DAILY_DIVES: Record<string, string[]> = {
  * How often each category comes up in the daily match (and Practice). Each round first draws a tier by TIER_SHARE,
  * then a category in that tier at random; a match never has two rounds from the same game. Unlisted = "misc" (0).
  */
-export const CATEGORY_TIERS: Record<string, 1 | 2 | 3> = {
-  // Tier 1: the group's main games, and F1
-  Overwatch: 1, Deadlock: 1, F1: 1,
-  // Tier 2
-  "Destiny 2": 2, "Rainbow Six Siege": 2, "League of Legends": 2, "LoL Esports": 2, "Apex Legends": 2,
-  // Tier 3: group games, games everybody has played, the campaign and the group
-  Smite: 3, "Monster Hunter": 3, "Baldur's Gate 3": 3,
-  "Black Ops": 3, Valorant: 3, "Halo Reach": 3, "Smash Bros": 3, "Mario Kart": 3, Hearthstone: 3, Battlegrounds: 3, "Pokémon": 3,
-  "D&D": 3, "Our Campaign": 3, "Friend Group": 3, "Board Games": 3,
+export const CATEGORY_TIERS: Record<string, 1 | 2 | 3 | 4> = {
+  // James, 2026-12-27. Tier 1: the group's main games, F1, the group and the campaign
+  Overwatch: 1, Deadlock: 1, "Rainbow Six Siege": 1, F1: 1, "Friend Group": 1, "Our Campaign": 1,
+  // Tier 2: Destiny 2 stays below Overwatch, Deadlock and Siege
+  "Destiny 2": 2, "League of Legends": 2, "LoL Esports": 2, "Apex Legends": 2, Marathon: 2,
+  // Tier 3: games they've played; Halo, Mario Kart and Smash since they were kids
+  Smite: 3, "Black Ops": 3, Valorant: 3, "Halo Reach": 3, "Smash Bros": 3, "Mario Kart": 3, Hearthstone: 3, Battlegrounds: 3, "Pokémon": 3,
+  "D&D": 3, "Board Games": 3, TFT: 3, "Civilization V": 3,
+  // Tier 4: super rare, never removed
+  "Monster Hunter": 4, "Baldur's Gate 3": 4, "StarCraft II": 4,
 };
 /** Share of rounds per tier (0 = misc: everything else). A tier with nothing left to deal is skipped. */
-export const TIER_SHARE: Record<0 | 1 | 2 | 3, number> = { 1: 0.35, 2: 0.22, 3: 0.23, 0: 0.2 };
+export const TIER_SHARE: Record<0 | 1 | 2 | 3 | 4, number> = { 1: 0.4, 2: 0.2, 3: 0.24, 4: 0.005, 0: 0.155 };
 
 /** Feedback lines. {a} becomes whatever the player typed. One is picked at random. */
 export const ROASTS = {
@@ -54919,7 +54920,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-runner",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a runner shell in Marathon",
     hint: "Bungie's 2026 shooter. The bodies you can play as, up to season 3.",
     rules: "The nine shells in the game as of December 2026 (Symbiosis). The series names (Void, Locus, Glitch...) count for their shell.",
@@ -54952,7 +54953,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-gun",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a gun in Marathon",
     hint: "The letters and numbers don't matter. The named special versions count too.",
     rules: "Every gun on the wiki's Weapons page (December 2026). A unique weapon counts for the gun it's a modified version of.",
@@ -55033,7 +55034,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-ability",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a runner's ability in Marathon",
     hint: "Primes, tacticals and traits, from any shell.",
     rules: "The prime, tactical and trait abilities of all nine shells (December 2026). Cores don't count.",
@@ -55114,7 +55115,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-enemy",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name an enemy in Marathon that isn't a player",
     hint: "UESC robots, wildlife, and whatever is going on at night.",
     rules: "PvE enemies on the wiki's Hostiles page (December 2026), bosses included. Plants and explosive barrels don't count.",
@@ -55175,7 +55176,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-place",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a place on a Marathon map",
     hint: "The named areas on any map, or one of the maps.",
     rules: "The maps, plus every point of interest on the wiki's pages for Perimeter, Dire Marsh, Outpost and Cryo Archive.",
@@ -55252,7 +55253,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-faction",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a Marathon faction you do contracts for",
     hint: "The ones you gain reputation with. Their contact's name counts too.",
     rules: "The six contract factions. An agent (Oni, Gaius, Vulcan...) counts for their faction.",
@@ -55277,7 +55278,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-consumable",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name something you use on YOURSELF in Marathon",
     hint: "Heals, shields, drugs and other questionable injections.",
     rules: "The wiki's Consumables page (December 2026). The Inferior and Advanced versions count as the normal one.",
@@ -55310,7 +55311,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-equipment",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a Marathon grenade, mine or gadget",
     hint: "Things you throw, plant or drop.",
     rules: "The wiki's Equipment page (December 2026). The better and worse crates count as one.",
@@ -58878,7 +58879,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-boss",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a BOSS in Marathon",
     hint: "Wardens, queens and things from the Anomaly.",
     rules: "Enemies marked Boss on the wiki's Hostiles page (December 2026).",
@@ -58909,7 +58910,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-status",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a status effect that ruins your day in Marathon",
     hint: "The hazardous ones, for the body or the computer in your head.",
     rules: "The hazardous effects named on the wiki's Consumables page: the ones Mechanic's Kits and OS Debugs remove.",
@@ -58932,7 +58933,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-light-gun",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a Marathon gun that uses LIGHT rounds",
     hint: "The ammo everybody runs out of.",
     rules: "Guns with Light Rounds on the wiki's Weapons page (December 2026).",
@@ -58969,7 +58970,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-volt-gun",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a Marathon gun that runs on VOLT",
     hint: "Batteries, not bullets.",
     rules: "Guns fed by Volt Batteries or Volt Cells on the wiki's Weapons page (December 2026).",
@@ -59172,7 +59173,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-heavy-gun",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a Marathon gun that uses HEAVY rounds",
     hint: "Slower, louder, ruder.",
     rules: "Guns with Heavy Rounds on the wiki's Weapons page (December 2026).",
@@ -59203,7 +59204,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-unique-gun",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a special NAMED gun in Marathon",
     hint: "A unique version of a normal gun, with its own name.",
     rules: "The Unique Weapons on the wiki (December 2026).",
@@ -60191,7 +60192,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-rarity",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a loot RARITY in Marathon",
     hint: "From grey junk to things you'd leave a friend for.",
     rules: "The six rarities on the wiki (December 2026).",
@@ -60218,7 +60219,7 @@ export const PROMPTS: Prompt[] = [
 
   {
     id: "marathon-ammo",
-    category: "Games",
+    category: "Marathon",
     prompt: "Name a type of AMMO in Marathon",
     hint: "What you ran out of.",
     rules: "The ammo types on the wiki's Ammunition page (December 2026).",

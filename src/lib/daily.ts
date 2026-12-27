@@ -58,7 +58,7 @@ export const gameOf = (category: string) => GAME[category] ?? category;
 function pickCategories(categories: string[], rand: () => number): string[] {
   const left = [...new Set(categories)].sort(), out: string[] = [];
   while (out.length < DIVE_LENGTH && left.length) {
-    const tiers = ([1, 2, 3, 0] as (0 | 1 | 2 | 3)[]).filter((t) => left.some((c) => tierOf(c) === t));
+    const tiers = ([1, 2, 3, 4, 0] as (0 | 1 | 2 | 3 | 4)[]).filter((t) => left.some((c) => tierOf(c) === t));
     let r = rand() * tiers.reduce<number>((n, t) => n + TIER_SHARE[t], 0), tier = tiers[tiers.length - 1];
     for (const t of tiers) if ((r -= TIER_SHARE[t]) < 0) { tier = t; break; }
     const inTier = left.filter((c) => tierOf(c) === tier), c = inTier[Math.floor(rand() * inTier.length)];
@@ -78,6 +78,7 @@ export const PACKS: [string, string[]][] = [
   ["🟡 Pokémon", ["Pokémon"]],
   ["🃏 Hearthstone & Battlegrounds", ["Hearthstone", "Battlegrounds"]],
   ["🔺 Apex Legends", ["Apex Legends"]],
+  ["🏃 Marathon", ["Marathon"]],
   ["🛡️ Rainbow Six Siege", ["Rainbow Six Siege"]],
   ["🔫 Valorant", ["Valorant"]],
   ["💣 Black Ops", ["Black Ops"]],

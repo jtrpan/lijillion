@@ -356,10 +356,11 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Internal names kept: tier ids, `michigans` in careerStats/localStorage, CSS tokens `font-arena`/`sens`/`ice`, `party` view.
   Headless walk-through: CDP over Node's built-in WebSocket (no puppeteer), Emulation.setDeviceMetricsOverride for phone size.
 - **2026-12-22 (night)**: **Group-wide** (James): the game is for everybody now, not just Matt. Daily match = weighted
-  random by game tier (`CATEGORY_TIERS` + `TIER_SHARE` in prompts.ts; `pickCategories` in daily.ts): tier 1 Overwatch,
-  Deadlock, F1 · tier 2 Destiny 2, Siege, League (+esports), Apex · tier 3 Gigantic, Smite, MH World/Rise, BG3, CoD,
-  Valorant, Halo, Smash, Mario Kart, Hearthstone/BG, Pokémon, D&D + group, Root, Catan · everything else misc (Matt's stuff
-  stays). 7 different games per match (`gameOf` folds LoL+esports, HS+BG, NHL+Sens, D&D+campaign...); each category
+  random by game tier (`CATEGORY_TIERS` + `TIER_SHARE` in prompts.ts; `pickCategories` in daily.ts). James's ranking since
+  2026-12-27: tier 1 Overwatch, Deadlock, Siege, F1, Friend Group, Our Campaign · tier 2 Destiny 2, League (+esports), Apex,
+  Marathon · tier 3 Halo, Mario Kart, Smash (they grew up on those), Valorant, Pokémon, CoD, Hearthstone/BG, Smite, D&D,
+  Root/Catan, TFT, Civ V · tier 4 (super rare, never removed) Monster Hunter, BG3, StarCraft II, about 5 times in 200 matches
+  between them · everything else misc (Matt's stuff stays). 7 different games per match (`gameOf` folds LoL+esports, HS+BG, NHL+Sens, D&D+campaign...); each category
   rotates its prompts (a pass's first third never repeats the last pass's end); the 60-day swap prefers the same category,
   else a weighted pick. Cycles/THEME/GROUP-first dealing are gone. Over a year: ~2.2 tier-1 rounds a match, but Deadlock
   has 4 prompts, OW 11, F1 10: **tier 1 needs dozens more prompts each** (then tier-3 games with none yet: Gigantic,
