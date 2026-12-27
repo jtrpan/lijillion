@@ -438,6 +438,8 @@ try {
     check("...and nobody has to answer yet", !(await holding(a.page).count()) && (await a.page.getByPlaceholder("Read it first…").count()) === 1);
     await holding(a.page).waitFor({ timeout: 20_000 });
     check("bomb: everyone sees who has it", (await shown(a.page.getByText("You have the bomb!"))) && (await shown(b.page.getByText("James has the bomb", { exact: true }))));
+    const cord = await b.page.evaluate(() => { const c = document.querySelector(".arena-fuse"), g = c.getContext("2d"), r = 2 * Math.min(2, devicePixelRatio); return [0.02, 0.3, 0.55, 0.75, 0.95].map((f) => g.getImageData(c.width / 2 + (c.width / 2 - r) * Math.sin(f * 2 * Math.PI), c.height / 2 - (c.height / 2 - r) * Math.cos(f * 2 * Math.PI), 1, 1).data[3] > 100); });
+    check("bomb: with 20 of 30 seconds left the cord burns two thirds of the way round, clockwise from the top", cord.join() === "true,true,true,false,false", cord.join());
     const p = await question(b.page), [x, y] = options(p);
     check("bomb: same question for everyone", !!p && (await question(c.page)).id === p.id);
     await a.page.locator("#answer").pressSequentially("zzq");
