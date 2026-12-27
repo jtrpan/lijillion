@@ -24,7 +24,7 @@ function wake() {
 if (typeof document !== "undefined") for (const e of ["touchend", "click", "keydown"]) document.addEventListener(e, wake, { capture: true, passive: true });
 
 // Every button clicks the moment it's touched, not when the finger lifts.
-if (typeof document !== "undefined") document.addEventListener("pointerdown", (e) => e.target instanceof Element && e.target.closest("button:enabled, summary") && play("ui"), { capture: true, passive: true });
+if (typeof document !== "undefined") document.addEventListener("pointerdown", (e) => e.target instanceof Element && e.target.closest("button:enabled, summary, [type=radio]") && play("ui"), { capture: true, passive: true });
 
 export const soundOn = () => on;
 /** The one audio output, for D.Va's lines (undefined with the sound off). */
@@ -130,6 +130,13 @@ const mark = (at = 0, g = 1): Layer[] => [
 /** The headshot's metal ring. */
 const ring = (f: number, at = 0, g = 1): Layer[] => [1, 1.5, 2.76, 4.07].map((k, i) => ({ w: "sine", f: f * k, d: 0.6 / (1 + i * 0.6), at, g: (0.1 * g) / (1 + i * 0.7), a: 0.001, echo: 0.6 }));
 
+/** Boards breaking: a crack, a thump, and bits landing. */
+const splinter = (size: number): Layer[] => [
+  { w: "noise", f: 1900, to: 420, d: 0.1 + size * 0.14, at: 0.16, g: 0.16 + size * 0.22, a: 0.001, q: 0.7, echo: size * 0.4 },
+  { w: "triangle", f: 190, to: 50, d: 0.12 + size * 0.2, at: 0.16, g: 0.12 + size * 0.2, a: 0.002 },
+  ...Array.from({ length: Math.round(1 + size * 5) }, (_, i): Layer => ({ w: "noise", f: 900 + Math.random() * 1600, d: 0.035, at: 0.27 + i * 0.06 + Math.random() * 0.04, g: 0.05 + size * 0.06, a: 0.001, q: 4 })),
+];
+
 const SOUNDS = {
   ui: () => [{ w: "triangle", f: 1150, to: 820, d: 0.045, g: 0.06, a: 0.001 }, { w: "noise", f: 6000, d: 0.012, g: 0.06, a: 0.001 }],
   key: () => [{ w: "noise", f: 2600 + Math.random() * 1400, d: 0.022, g: 0.24, a: 0.001, q: 2 }],
@@ -159,6 +166,9 @@ const SOUNDS = {
   capture: () => [...pluck(SCALE[3], 1.35, 0.09, 0.9), ...pluck(SCALE[5], 1.47, 0.09, 0.9), ...pluck(SCALE[8], 1.6, 0.1, 1.8), ...drum(1.6, 0.26)],
   // Two big answers in a row: it catches fire.
   fire: () => [{ w: "noise", f: 260, to: 2600, d: 0.75, at: 0.55, g: 0.3, a: 0.25, q: 0.7, echo: 0.4 }, { w: "sawtooth", f: 98, to: 294, d: 0.7, at: 0.55, g: 0.05, a: 0.2, echo: 0.4 }, ...drum(1.15, 0.3)],
+  // A whiff: the rope runs, and catches.
+  slip: () => [{ w: "noise", f: 2600, to: 700, d: 0.3, at: 0.2, g: 0.12, a: 0.04, q: 5 }, { w: "triangle", f: 210, to: 90, d: 0.16, at: 0.5, g: 0.16 }, { w: "noise", f: 1200, d: 0.05, at: 0.5, g: 0.16, a: 0.001 }],
+  smash: () => splinter(0.6),
   // The last five seconds: an alarm horn.
   overtime: () => [0, 0.22].flatMap((at): Layer[] => [{ w: "sawtooth", f: 294, d: 0.17, at, g: 0.05, a: 0.01, echo: 0.4 }, { w: "square", f: 147, d: 0.17, at, g: 0.04, a: 0.01 }]),
   victory: () => [...drum(0, 0.34), ...drum(0.55, 0.36), ...[[0, 3, 5, 0, 0.2], [3, 5, 8, 0.27, 0.2], [4, 6, 9, 0.55, 1.7]].flatMap(([a, b, c, at, d]) => [a, b, c].flatMap((n): Layer[] => [{ w: "sawtooth", f: SCALE[n], d, at, g: 0.03, a: 0.02, echo: 0.7 }, { w: "triangle", f: SCALE[n] / 2, d, at, g: 0.06, a: 0.02, echo: 0.5 }]))],
@@ -183,6 +193,9 @@ export function play(kind: keyof typeof SOUNDS, line = true) {
   if (!recording(kind, delay)) sound(SOUNDS[kind]());
   if (line) recording(`say-${kind}`, delay + 0.15);
 }
+
+/** The boards over the result, `size` 0-1. */
+export const smash = (size: number) => { if (!recording("smash", 0.16)) sound(splinter(size)); };
 
 /** How many souls an answer lets out: they fly into the score (Feedback.tsx) and each one chimes as it lands. */
 export const souls = (points: number) => Math.min(14, Math.max(2, Math.round(points / 7)));

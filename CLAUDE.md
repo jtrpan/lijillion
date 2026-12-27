@@ -380,3 +380,6 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Overtime, `.potg` intro, Victory/Defeat at 151, `won()`/`onFire()` in scoring.ts), **the world is Deadlock** (noir city, ziplines, souls, the eye at the top).
   Bungee (`font-sign`) is only the logo. All art and sounds are original. James's recordings go in `src/sfx/` (names in its README), what to
   draw and record is in `docs/DRAW_AND_RECORD.md`.
+  Round three: James's pixel art goes in `src/sprites/` (README there; `readSprites()` in lib/sprites.ts sorts it by file name, `Hero.tsx` shows it:
+  Climber, Rope, HeroSelect). **He draws the heroes himself: never draw a game's characters.** `sprites/plain/` = stand-ins. `Breach.tsx` = the boards
+  over a result (force by tier), `.drone` = static behind a new question, `Flyers` in Climb.tsx (one at a time, five on a Team Wipe).

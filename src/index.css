@@ -54,6 +54,85 @@ input:focus-visible { outline-offset: 1px; }
 .tag { font-family: var(--font-arena); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
 .panel { border-left: 4px solid var(--color-go); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 30px rgb(0 0 0 / 0.4); }
 
+/* ── Heroes ── pixel art from src/sprites, scaled up crisp; frames take turns. */
+.sprite { position: relative; display: block; flex: none; }
+.sprite img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.sprite img + img { opacity: 0; }
+.sprite-2 img { animation: frame-2 0.36s step-end infinite; animation-delay: calc(var(--i) * 0.18s - 0.36s); }
+.sprite-3 img { animation: frame-3 0.45s step-end infinite; animation-delay: calc(var(--i) * 0.15s - 0.45s); }
+.sprite-4 img { animation: frame-4 0.52s step-end infinite; animation-delay: calc(var(--i) * 0.13s - 0.52s); }
+@keyframes frame-2 { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes frame-3 { 0% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+@keyframes frame-4 { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+
+/* The climb: a rope down the side of the tower, and whoever is on it. */
+.rope { position: absolute; width: 5px; margin-left: -2.5px; border-radius: 3px; background: repeating-linear-gradient(-40deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 6px), var(--rope); }
+.ropes, .card-rope, .breach { margin: 0; } /* not a line in the list they sit in */
+.ropes { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.ropes .rope { top: 0; bottom: 60px; right: 97.5px; }
+.card-rope { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; mask-image: linear-gradient(#000 40%, transparent 72%); }
+.card-rope .rope { top: 0; bottom: 0; right: 81.5px; }
+.glass { display: none; }
+.rappel { width: 128px; height: 128px; pointer-events: none; transform-origin: 50% -140px; animation: sway 3.4s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+.rappel-round { position: fixed; z-index: -1; right: 36px; bottom: 4px; }
+.rappel-card { position: relative; z-index: -1; margin: -30px 0 -22px; }
+.rappel-up > * { animation: rappel 1.05s 0.42s cubic-bezier(0.3, 0, 0.15, 1) both; }
+@keyframes rappel { from { transform: translateY(var(--rise)); } 22% { transform: translate(14px, calc(var(--rise) * 0.8)) rotate(5deg); } 48% { transform: translateY(calc(var(--rise) * 0.42)); } 68% { transform: translate(12px, calc(var(--rise) * 0.14)) rotate(4deg); } to { transform: none; } }
+.rappel-slip > * { animation: rappel-slip 1.15s 0.3s cubic-bezier(0.3, 0, 0.3, 1) both; }
+@keyframes rappel-slip { 26% { transform: translateY(46px) rotate(-9deg); } 40% { transform: translateY(34px) rotate(7deg); } 58% { transform: translateY(38px) rotate(-3deg); } 72% { transform: translateY(34px); } }
+.rappel-in > * { animation: rappel-in 0.4s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+@keyframes rappel-in { from { transform: translateY(-70px); opacity: 0; } }
+@media (max-height: 500px) { .rappel-round, .ropes { display: none; } }
+:root[data-short] :is(.rappel-round, .ropes) { display: none; }
+/* Room beside the panels: the climber hangs there, by a wall of glass that slides past. */
+@media (min-width: 1120px) {
+  .ropes .rope { right: auto; bottom: 0; left: calc(50% + 440px); }
+  .glass { display: block; position: absolute; top: 0; bottom: 0; left: calc(50% + 330px); width: 64px; overflow: hidden; border-inline: 3px solid #1d3a5c; opacity: 0.92; }
+  .glass i { position: absolute; inset: auto 0 0; height: 420lvh; background: linear-gradient(#1d3a5c 0 4px, transparent 4px) 0 0 / 100% 92px, linear-gradient(90deg, transparent 27px, #1d3a5c 27px 30px, transparent 30px), linear-gradient(115deg, #163252 0 38%, #2a5f86 38% 46%, #163252 46% 54%, #21507a 54% 58%, #12294a 58%) 0 0 / 100% 184px; will-change: transform; transform: translateY(calc(var(--h) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
+  .card-rope { display: none; }
+  .rappel-round, .rappel-card { position: absolute; margin: 0; left: calc(50% + 376px); right: auto; bottom: auto; top: 150px; }
+}
+.hero-stage { position: relative; display: grid; place-items: center; width: 128px; height: 148px; flex: none; overflow: hidden; border-radius: 3px; background: linear-gradient(115deg, #163252 0 40%, #235279 40% 52%, #163252 52%); }
+.hero-stage .rope { top: 0; bottom: 0; left: 50%; }
+.hero-pick { position: relative; transform: skewX(-9deg); overflow: hidden; border-radius: 3px; background: #22324d; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); transition: scale 0.12s; }
+.hero-pick > .sprite { transform: skewX(9deg); }
+.hero-pick:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 4px; }
+.hero-pick:has(:checked) { scale: 1.1; background: #3a5a86; box-shadow: 0 0 0 3px #f99e1a; }
+.rope-pick { position: relative; cursor: pointer; width: 44px; height: 44px; }
+.rope-pick::before { content: ""; position: absolute; inset: 9px; transform: skewX(-9deg); border-radius: 3px; background: repeating-linear-gradient(-40deg, rgb(0 0 0 / 0.3) 0 3px, transparent 3px 9px), var(--rope); }
+.rope-pick:checked::before { box-shadow: 0 0 0 3px #0c1626, 0 0 0 6px #fff; }
+
+/* Flyers cross behind the tower. */
+.flyer { position: absolute; left: -140px; will-change: transform; animation: fly-by linear both; }
+@keyframes fly-by { to { transform: translate(calc(100vw + 280px), -7vh); } }
+.flyer-left { left: auto; right: -140px; animation-name: fly-by-left; }
+@keyframes fly-by-left { to { transform: translate(calc(-100vw - 280px), -7vh); } }
+
+/* Breach: boards over the result, smashed by the hit at 0.18 s. The outer box keeps flying wood off the page's edges. */
+.breach { position: absolute; z-index: 5; inset: -30vh -50vw -3.5rem; overflow: hidden; pointer-events: none; }
+.breach > div { position: absolute; inset: 30vh 50vw 3.5rem; }
+.breach-dark { position: absolute; inset: 0 0 0 -4px; background: #0d1626; animation: unveil 0.16s 0.18s ease-out both; }
+@keyframes unveil { to { opacity: 0; } }
+.board { position: absolute; width: 53%; height: 21.5%; rotate: var(--tilt); will-change: transform; background: radial-gradient(circle at 6% 50%, #20242e 0 3px, transparent 4px), radial-gradient(circle at 94% 50%, #20242e 0 3px, transparent 4px), repeating-linear-gradient(2deg, transparent 0 9px, rgb(40 20 6 / 0.35) 9px 10px, transparent 10px 17px), linear-gradient(#a8703c, #74481f); border-block: 1px solid #c98d52; border-bottom-color: #3d230c; animation: board 0.72s 0.18s cubic-bezier(0.15, 0.6, 0.4, 1) both; }
+@keyframes board { 38% { transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * 0.55)); opacity: 1; animation-timing-function: ease-in; } to { transform: translate(calc(var(--x) * 1.5), calc(var(--y) + var(--fall))) rotate(var(--r)); opacity: 0; } }
+.breach-loose .board { animation: board-loose 0.55s ease-in both; animation-delay: calc(0.1s + var(--d)); }
+@keyframes board-loose { 25% { transform: rotate(2deg); } to { transform: translateY(300px) rotate(var(--r)); opacity: 0; } }
+.splinter { position: absolute; left: 50%; top: 45%; width: 26px; height: 7px; clip-path: polygon(0 40%, 70% 0, 100% 60%, 30% 100%); background: #d59a5c; will-change: transform; animation: splinter 0.7s 0.18s cubic-bezier(0.1, 0.7, 0.4, 1) both; }
+@keyframes splinter { from { transform: none; opacity: 0; } 5% { opacity: 1; } 60% { opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+.breach-ring { position: absolute; left: 50%; top: 45%; width: 200px; height: 200px; margin: -100px; border-radius: 50%; border: 7px solid #ffe0a8; will-change: transform; animation: breach-ring 0.45s 0.18s ease-out both; }
+@keyframes breach-ring { from { transform: scale(0.1); opacity: 1; } to { transform: scale(calc(var(--size) * 2.6)); opacity: 0; } }
+
+/* A new question comes in over a drone's camera: static and a frame, always behind the words. */
+.drone { position: absolute; inset: 0; z-index: -1; overflow: hidden; animation: drone 0.75s ease-in both; }
+@keyframes drone { 55% { opacity: 0.8; } to { opacity: 0; } }
+.drone i { position: absolute; inset: -64px; background: var(--static); image-rendering: pixelated; animation: static 0.25s steps(1) 3; }
+@keyframes static { 0% { transform: none; } 20% { transform: translate(37px, -51px); } 40% { transform: translate(-44px, 23px); } 60% { transform: translate(18px, 47px); } 80% { transform: translate(-29px, -38px); } }
+.drone::before { content: ""; position: absolute; inset: 0 0 auto; height: 34%; background: linear-gradient(transparent, rgb(127 251 216 / 0.22), transparent); animation: sweep 0.7s linear both; }
+@keyframes sweep { from { transform: translateY(-100%); } to { transform: translateY(300%); } }
+.drone::after { content: ""; position: absolute; inset: 7px; border: 2px solid #7ffbd8; mask: conic-gradient(#000 0 0) 0 0 / 18px 18px no-repeat, conic-gradient(#000 0 0) 100% 0 / 18px 18px no-repeat, conic-gradient(#000 0 0) 0 100% / 18px 18px no-repeat, conic-gradient(#000 0 0) 100% 100% / 18px 18px no-repeat; }
+.drone b { position: absolute; right: 16px; bottom: 9px; font: italic 800 0.85rem/1 var(--font-arena); text-transform: uppercase; color: #7ffbd8; }
+
 /* Kill feed: you, what you did it with, and who you got. */
 .killfeed { font-family: var(--font-arena); font-size: 1.2rem; display: inline-flex; max-width: 100%; align-items: stretch; transform: skewX(-9deg); font-weight: 800; line-height: 1.2; animation: feed 0.35s 0.15s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
 .killfeed > * { padding: 0.4rem 0.75rem; }
@@ -88,10 +167,10 @@ input:focus-visible { outline-offset: 1px; }
 
 /* Play of the Game: three slabs sweep in, the answer gets its name card, and they sweep out. */
 .potg { position: fixed; inset: 0; z-index: 48; overflow: hidden; pointer-events: none; }
-.potg > i { position: absolute; inset: -5% -30%; will-change: transform; animation: slab 2.3s cubic-bezier(0.3, 0, 0.1, 1) both; }
-.potg > i:nth-child(1) { background: #f4f7fb; } .potg > i:nth-child(2) { background: #f99e1a; animation-delay: 0.06s; } .potg > i:nth-child(3) { background: linear-gradient(168deg, #f4f7fb 0 13%, #f99e1a 13% 19%, transparent 19% 80%, #f99e1a 80% 87%, #f4f7fb 87%), linear-gradient(100deg, #0b1730, #1f467e); animation-delay: 0.12s; }
+.potg > i { position: absolute; inset: -5% -30%; will-change: transform; animation: slab 2.3s 0.5s cubic-bezier(0.3, 0, 0.1, 1) both; }
+.potg > i:nth-child(1) { background: #f4f7fb; } .potg > i:nth-child(2) { background: #f99e1a; animation-delay: 0.56s; } .potg > i:nth-child(3) { background: linear-gradient(168deg, #f4f7fb 0 13%, #f99e1a 13% 19%, transparent 19% 80%, #f99e1a 80% 87%, #f4f7fb 87%), linear-gradient(100deg, #0b1730, #1f467e); animation-delay: 0.62s; }
 @keyframes slab { from { transform: translateX(-135%) skewX(-14deg); } 20%, 78% { transform: skewX(-14deg); } to { transform: translateX(135%) skewX(-14deg); } }
-.potg > p { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 1.5rem; text-align: center; font: italic 800 min(clamp(2.8rem, 13vw, 7rem), 17vh)/0.98 var(--font-arena); text-transform: uppercase; overflow-wrap: anywhere; color: #fff; animation: potg-name 1.75s 0.38s cubic-bezier(0.1, 0.9, 0.2, 1) both; }
+.potg > p { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 1.5rem; text-align: center; font: italic 800 min(clamp(2.8rem, 13vw, 7rem), 17vh)/0.98 var(--font-arena); text-transform: uppercase; overflow-wrap: anywhere; color: #fff; animation: potg-name 1.75s 0.88s cubic-bezier(0.1, 0.9, 0.2, 1) both; }
 .potg svg { margin: 0 auto 0.1em; }
 .potg small { display: block; font-size: 0.5em; color: #ffb938; }
 @keyframes potg-name { from { transform: translateX(-70px); opacity: 0; } 15% { transform: translateX(-8px); opacity: 1; } 85% { transform: translateX(8px); opacity: 1; } to { transform: translateX(90px); opacity: 0; } }
@@ -176,9 +255,8 @@ input:focus-visible { outline-offset: 1px; }
 .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); animation: glint 4.5s ease-in-out infinite; pointer-events: none; }
 @keyframes glint { 70%, to { transform: translateX(120%); } }
 
-.jumbo { position: relative; overflow: hidden; }
-.jumbo-text { font-family: var(--font-arena); font-weight: 800; font-style: italic; animation: led-on 0.4s steps(4) both; }
-@keyframes led-on { from { opacity: 0; } }
+.jumbo { position: relative; isolation: isolate; overflow: hidden; }
+.jumbo-text { font-family: var(--font-arena); font-weight: 800; font-style: italic; }
 
 /* Last five seconds: the edges glow red with the heartbeat. */
 .danger-vignette { position: fixed; inset: 0; z-index: 30; pointer-events: none; will-change: opacity; box-shadow: inset 0 0 120px 20px rgb(227 24 55 / 0.55); animation: beat 1s ease-in-out infinite; }
@@ -200,6 +278,9 @@ input:focus-visible { outline-offset: 1px; }
 .goal-call[data-tier="deep-cut"] span::before { background: linear-gradient(90deg, transparent, rgb(75 35 140 / 0.88) 30% 70%, transparent); }
 .goal-call[data-tier="one-in-a-krillion"] span::before { background: linear-gradient(90deg, transparent, rgb(150 25 45 / 0.92) 30% 70%, transparent); }
 @keyframes slam { from { transform: scale(3) rotate(-6deg); opacity: 0; } 18% { transform: scale(1) rotate(-6deg); opacity: 1; } 75% { opacity: 1; } to { transform: scale(0.9) rotate(-6deg); opacity: 0; } }
+
+/* After the boards go. */
+.goal-call-late { animation-delay: 0.3s; animation-fill-mode: both; }
 
 /* Screen shake, stronger for bigger plays. */
 .shake-small, .shake, .shake-big { will-change: transform; }
@@ -301,8 +382,8 @@ input:focus-visible { outline-offset: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake, .air, .rush, .hitmark, .captured, .soul, .potg, .on-fire::before { display: none; }
+  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake, .air, .rush, .hitmark, .captured, .soul, .potg, .on-fire::before, .breach, .drone, .flyer { display: none; }
   .ticker > span { padding-left: 0; }
   .ring-drain { animation: none !important; }
-  .climb-layer, .sky, .climb-bar { transition-delay: 0s !important; }
+  .climb-layer, .sky, .climb-bar, .glass i { transition-delay: 0s !important; }
 }

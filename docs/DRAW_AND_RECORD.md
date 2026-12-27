@@ -23,17 +23,16 @@ Voice Memos files work as they are. Silence is skipped and volume evened out. Ex
 
 Leave `key`, `ui` and `tick` alone: they play constantly.
 
-## Draw (transparent PNG; each needs a little code to place it)
+## Draw (drop into `src/sprites/`; the README there has the file names)
 
-| # | What | Size | Notes |
-| --- | --- | --- | --- |
-| 1 | A climber, seen from the side: climbing, cheering, slipping | 3 images, 800 x 1000 px | Same size and same spot on the canvas in all three |
-| 2 | Night Market: a cook at a stall | 1000 x 1000 px | Warm lantern light |
-| 3 | Garden: someone asleep under a blossom tree | 1000 x 1000 px | Pink and green |
-| 4 | Control Center: a small robot | 1000 x 1000 px | Blue light; floating is fine |
-| 5 | The Summit: your version of the great eye behind the spire, or a dragon curled round it | 1000 x 1400 px | Leave the middle open for the spire |
-| 6 | Nerf This!: a mech, calm and about to blow | 2 images, 1200 x 1200 px | Your own design; same pose in both |
-| 7 | The rest of the D&D party as climbers | as in 1 | One each, so everybody can pick theirs |
+64 x 64 px pixel art, transparent, facing right. They show up with no code change.
 
-Bold shapes, a light outline (the background is dark), little detail: on a phone they are about 2 cm tall.
+| # | What | File |
+| --- | --- | --- |
+| 1 | One hero on the rope: hands on the middle line, feet to the right | `climb-NAME.png` |
+| 2 | The same hero cheering, slipping, and a portrait | `cheer-`, `slip-`, `face-NAME.png` |
+| 3 | Two or three heroes who can fly | `fly-NAME.png` |
+| 4 | A second climbing and flying frame | `climb-NAME-2.png`, `fly-NAME-2.png` |
+| 5 | A hero for everybody in the group | as in 1 |
+
 No need to draw backgrounds, answer icons or the logo.

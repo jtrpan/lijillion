@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { isReady, loadLists, prepare } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
 import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, onFire, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
-import { cheer, climb, play, soundOn } from "../lib/sound.ts";
+import { cheer, climb, play, smash, soundOn } from "../lib/sound.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
+import { Climber, Rope } from "./Hero.tsx";
 import { RoundTracker } from "./Lijiang.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
@@ -18,6 +19,19 @@ export interface Run {
   label: string;
   prompts: Prompt[];
   outcomes: Outcome[];
+}
+
+/** Static for the drone feed: one small picture, made once. */
+let snow = "";
+function fuzz() {
+  if (snow) return snow;
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  c.width = c.height = 128;
+  if (!g) return snow;
+  const px = g.createImageData(128, 128);
+  for (let i = 0; i < px.data.length; i += 4) px.data.set([150, 220, 210, Math.random() * 110], i);
+  g.putImageData(px, 0, 0);
+  return (snow = c.toDataURL());
 }
 
 /**
@@ -108,6 +122,7 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
 
   return (
     <form
+      className="relative"
       onSubmit={(e) => {
         e.preventDefault();
         if (text.trim()) shoot();
@@ -125,7 +140,9 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
           <div aria-hidden className="danger-vignette" />
         </Overlay>
       )}
+      <Climber className="rappel-round" />
       <div className="jumbo panel mt-3 rounded-3xl bg-[#0a1322]/85 px-5 py-6 short:mt-2 short:py-3">
+        <div aria-hidden className="drone" style={{ "--static": `url(${fuzz()})` } as CSSProperties}><i /><b className="short:hidden">Drone {label.split("/")[0]}</b></div>
         <h2 className="jumbo-text text-4xl leading-[1.08] text-balance sm:text-5xl short:text-3xl">{prompt.prompt}</h2>
         {prompt.hint && <p className="mt-2 text-ink/65">{prompt.hint}</p>}
         {left > 0 && left < 5000 && <div aria-hidden className="overtime"><b>Overtime!</b><i /></div>}
@@ -186,6 +203,8 @@ export function playSound(o: Outcome) {
   else if (o.tier === "rare") (play("ding"), cheer(0.3));
   else if (o.points) play("hit");
   else play(o.input ? "whiff" : "buzzer");
+  if (o.points) smash(o.points / 100);
+  else play("slip");
 }
 
 export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; onDone: (os: Outcome[]) => void }) {
@@ -236,6 +255,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   return (
     <div className="space-y-5 short:space-y-2">
       {!run.outcomes.length && <Overlay><div aria-hidden className="captured entering"><small>Lijiang Tower · climb it</small>{ZONES[0].name}</div></Overlay>}
+      <Rope points={points} />
       <RoundTracker outcomes={outcomes} rounds={run.prompts.length} current={i} points={points} />
       <div>
         {revealing ? (

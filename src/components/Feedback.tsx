@@ -4,7 +4,9 @@ import type { Prompt } from "../data/prompts.ts";
 import { findSong, playSong, stopSong, type Track } from "../lib/music.ts";
 import { CAPPED, key, type Outcome } from "../lib/scoring.ts";
 import { soundOn, souls } from "../lib/sound.ts";
+import { Breach } from "./Breach.tsx";
 import { Celebrate } from "./Celebrate.tsx";
+import { CardRope, Climber } from "./Hero.tsx";
 import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge, TierIcon } from "./ui.tsx";
 
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
@@ -90,7 +92,9 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
   const call = CALL[outcome.tier];
 
   return (
-    <section aria-live="polite" className={`panel space-y-4 rounded-3xl bg-[#0a1322]/88 p-5 ${SHAKE[outcome.tier] ?? ""}`}>
+    <section aria-live="polite" className={`panel relative isolate space-y-4 rounded-3xl bg-[#0a1322]/88 p-5 ${SHAKE[outcome.tier] ?? ""}`}>
+      <Breach tier={outcome.tier} />
+      <CardRope />
       <Overlay>
         {outcome.input && <div aria-hidden className={outcome.points ? "shot" : "shot shot-post"} />}
         {outcome.points > 0 && (
@@ -101,7 +105,7 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
         {outcome.points > 0 && <Souls points={outcome.points} />}
         {captured && <div aria-hidden className={`captured ${call || outcome.tier === "one-in-a-krillion" ? "captured-late" : ""}`}><small>Point captured</small>{captured}</div>}
         {call && (
-          <div aria-hidden className="goal-call" data-tier={outcome.tier}>
+          <div aria-hidden className="goal-call goal-call-late" data-tier={outcome.tier}>
             <span>{call}</span>
           </div>
         )}
@@ -120,9 +124,12 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
       <div className="animate-pop">
         <TierBadge tier={outcome.tier} big />
       </div>
-      <p className={`animate-rise-in font-arena text-5xl leading-none tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
-        +{outcome.points} pts
-      </p>
+      <div className="flex items-center justify-between">
+        <p className={`animate-rise-in font-arena text-5xl leading-none whitespace-nowrap tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
+          +{outcome.points} pts
+        </p>
+        <Climber points={outcome.points} className="rappel-card" />
+      </div>
       <p className="text-xl leading-snug">{outcome.message}</p>
       {outcome.input && (
         <div>

@@ -3,6 +3,7 @@ import { useState, type CSSProperties } from "react";
 import { LOGGING, sendFeedback } from "../lib/guesslog.ts";
 import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
+import { HeroSelect } from "./Hero.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Icon, TierBadge } from "./ui.tsx";
 
@@ -185,6 +186,8 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           {record?.outcomes.length ? "Resume today's match" : "Queue Up"}
         </button>
       )}
+
+      <HeroSelect />
 
       <Ticker dives={dives} today={today} />
 

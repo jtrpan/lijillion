@@ -1,5 +1,6 @@
-import { memo, useState, type CSSProperties } from "react";
-import { MAX_POINTS } from "../lib/scoring.ts";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { MAX_POINTS, TIERS } from "../lib/scoring.ts";
+import { FLYERS, Sprite } from "./Hero.tsx";
 import { roof } from "./Lijiang.tsx";
 
 // Krillion sinks, Lijillion climbs: every point lifts the camera a metre up the tower, through the map's three points and out the top.
@@ -232,6 +233,35 @@ const Air = memo(({ zone }: { zone: number }) => (
   </div>
 ));
 
+/** Somebody flies past behind the tower now and then, one at a time; a Team Wipe sends a whole squad. */
+interface Flight { id: number; frames: string[]; left: boolean; size: number; style: CSSProperties }
+let flights = 0;
+const flight = (squad = 0): Flight => {
+  const n = flights++, left = squad ? flights % 2 === 0 : Math.random() < 0.5;
+  return {
+    id: n, left, frames: FLYERS[squad ? n % FLYERS.length : Math.floor(Math.random() * FLYERS.length)].frames, size: squad ? 64 * (1 + (squad % 2)) : 128,
+    style: { top: `${squad ? 8 + squad * 14 : 14 + Math.random() * 60}%`, animationDuration: `${squad ? 3.2 + (squad % 3) * 0.6 : 9 + Math.random() * 4}s`, animationDelay: `${squad * 0.22}s` },
+  };
+};
+const Flyers = memo(({ points }: { points: number }) => {
+  const [up, setUp] = useState<Flight[]>([]), last = useRef(points);
+  const still = !FLYERS.length || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    if (!still && points - last.current === TIERS["deep-cut"].points) setUp([1, 2, 3, 4, 5].map(flight));
+    last.current = points;
+  }, [points, still]);
+  useEffect(() => {
+    if (still || up.length) return;
+    const t = setTimeout(() => setUp([flight()]), 5000 + Math.random() * 11000);
+    return () => clearTimeout(t);
+  }, [still, up]);
+  return up.map((f) => (
+    <div key={f.id} className={`flyer ${f.left ? "flyer-left" : ""}`} style={f.style} onAnimationEnd={(e) => e.target === e.currentTarget && setUp((all) => all.filter((x) => x !== f))}>
+      <Sprite frames={f.frames} size={f.size} flip={f.left} />
+    </div>
+  ));
+});
+
 /** Lines rushing past while the camera climbs. */
 function Rush({ points }: { points: number }) {
   const [last, setLast] = useState(points), [gain, setGain] = useState(0);
@@ -251,6 +281,7 @@ export function Climb({ points, wide }: { points: number; wide?: boolean }) {
     <div aria-hidden className={`climb ${wide ? "climb-wide" : ""}`} style={{ "--h": h } as CSSProperties}>
       {ZONES.map((z, i) => <div key={z.name} className={`sky sky-${i}`} style={{ opacity: i <= zone ? 1 : 0 }} />)}
       <div className="climb-layer" style={{ "--far": 0.35 } as CSSProperties}><Far /></div>
+      <Flyers points={points} />
       <div className="climb-layer climb-near" style={{ "--far": 1 } as CSSProperties}><Near /></div>
       <Air zone={zone} />
       <Rush points={points} />

@@ -296,12 +296,12 @@ try {
   test("keyboard", async () => {
     const { page, close } = await player({ size: "desktop" });
     const stops = [], unseen = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 11; i++) {
       await page.keyboard.press("Tab");
       const [name, ring] = await page.evaluate(() => { const e = document.activeElement; return [(e.getAttribute("aria-label") ?? e.textContent).trim().slice(0, 16), getComputedStyle(e).outlineStyle !== "none" && parseFloat(getComputedStyle(e).outlineWidth) >= 2]; });
       stops.push(name); if (!ring) unseen.push(name);
     }
-    check("Tab goes header → Queue Up → modes → packs, always with a visible ring", !unseen.length && /Queue/.test(stops[2]) && /Practice/.test(stops[3]), stops.join(", "));
+    check("Tab goes header → Queue Up → rope → climber → modes → packs, always with a visible ring", !unseen.length && /Queue/.test(stops[2]) && /rope/.test(stops[3]) && /Practice/.test(stops[5]), stops.join(", "));
     await page.getByRole("button", { name: "Queue Up" }).focus();
     await page.keyboard.press("Enter");
     for (let i = 0; i < 7; i++) {
@@ -629,6 +629,33 @@ try {
     await close();
   });
 
+  test("heroes", async () => {
+    const { page, errors, close } = await player();
+    await page.getByRole("radio", { name: "Dusk" }).click(); await page.getByRole("radio", { name: "Green rope" }).click();
+    await page.reload();
+    const on = (name) => page.getByRole("radio", { name }).isChecked();
+    await page.getByRole("radio", { name: "Dusk" }).waitFor();
+    check("heroes: climber and rope are remembered", (await on("Dusk")) && (await on("Green rope")) && !(await on("Orange rope")));
+    await page.clock.runFor(17_000);
+    check("heroes: one flyer at a time", (await page.locator(".flyer").count()) === 1);
+    await queue(page);
+    const p = await current(page), secs = (sel) => page.evaluate((s) => Math.max(...document.getAnimations().filter((a) => a.effect.target?.closest(s)).map((a) => a.effect.getComputedTiming().endTime)) / 1000, sel);
+    check("heroes: on the rope during a question", (await page.locator(".rappel-round img").first().getAttribute("src")).length > 20 && (await page.locator(".ropes").evaluate((e) => getComputedStyle(e).getPropertyValue("--rope"))) === "#5fe08a");
+    check("drone feed: under a second", (await secs(".drone")) < 1, String(await secs(".drone")));
+    await say(page, p.answers.find((a) => a.tier === "deep-cut")?.text ?? good(p));
+    await page.locator(".rappel-up").waitFor({ state: "attached" });
+    check("breach: the boards are gone within a second", (await secs(".breach")) <= 1, String(await secs(".breach")));
+    if (p.answers.some((a) => a.tier === "deep-cut")) check("flyers: a squad on a Team Wipe", (await page.locator(".flyer").count()) >= 4, String(await page.locator(".flyer").count()));
+    await page.clock.runFor(2000); await next(page); await current(page);
+    await page.clock.runFor(26_000);
+    const hangs = (pose) => page.locator(`.rappel-slip[data-pose=${pose}]`).waitFor({ state: "attached", timeout: 3000 }).then(() => true, () => false);
+    check("heroes: a whiff slips", await hangs("slip"));
+    await page.clock.runFor(2000);
+    check("...and catches", await hangs("climb"));
+    check("heroes: no errors", !errors.length, errors.join(" | "));
+    await close();
+  });
+
   test("motion", async () => {
     const { page, close } = await player({ reducedMotion: "reduce", save: { "mattillion:dives": JSON.stringify({ "2026-12-24": done("2026-12-24") }) }, init: () => { window.vt = 0; const f = document.startViewTransition; document.startViewTransition = function (c) { vt++; return f.call(document, c); }; } });
     const moving = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect.getComputedTiming().duration > 20 && (a.effect.target?.checkVisibility() ?? true)).map((a) => a.animationName ?? a.transitionProperty));
@@ -638,7 +665,7 @@ try {
     const p = await current(page);
     await say(page, p.answers.find((a) => a.tier === "one-in-a-krillion").text);
     await page.getByText("You said “").waitFor();
-    check("reduced motion: no fireworks, shake, call or view transitions", !(await moving()).length && !(await page.locator(".spark").first().isVisible()) && !(await page.locator(".goal-call").isVisible()) && (await page.evaluate(() => vt)) === 0);
+    check("reduced motion: no fireworks, shake, call or view transitions", !(await moving()).length && !(await page.locator(".spark").first().isVisible()) && !(await page.locator(".goal-call").isVisible()) && !(await page.locator(".breach").isVisible()) && !(await page.locator(".flyer").count()) && (await page.evaluate(() => vt)) === 0);
     check("reduced motion: points don't count up", (await page.getByText(/^\+\d+ pts$/).innerText()).toLowerCase() === "+100 pts");
     await close();
   });
