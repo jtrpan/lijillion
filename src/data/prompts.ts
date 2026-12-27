@@ -44487,7 +44487,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Arcane Golem", tier: "rare", points: 60,
         note: "It hits you, and then you get a free mana crystal." },
       { text: "Warsong Commander", tier: "rare", points: 60,
-        note: "Gave Charge to everybody, until one patch in 2015." },
+        note: "Gave small minions Charge, lost it in 2015, and these days the card has it back." },
       { text: "Stormwind Knight", tier: "rare", points: 60,
         note: "Four mana for two damage right now. Thanks, I guess." },
       { text: "Druid of the Claw", tier: "rare", points: 60,
