@@ -414,7 +414,7 @@ export const _dev = { build, ww2, operations, catTree, members, milTree, fight, 
 const DB = "DBpedia (dbpedia.org)", MW = "Military Wiki (military-history.fandom.com)";
 const opName = (t) => (/^(Operation|Unternehmen|Fall|Plan|Case|Aktion|Project|Exercise|Convoy|Dervish)\b/.test(t) ? t : `Operation ${t}`);
 // Not exported: the battle and operation lists (ww2(), operationList(), WW1 and Napoleonic). DBpedia's "part of the war" also returns prison camps,
-// people, books and bombed cities, so they need more filtering before they can be a prompt. See docs/lanes/interests.md.
+// people, books and bombed cities, so they need more filtering before they can be a prompt. Notes were in docs/lanes/interests.md (git history).
 export default {
   TANKS: tanks,
   WW2_PLANES: planes,

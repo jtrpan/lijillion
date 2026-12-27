@@ -363,7 +363,7 @@ test("a save from the live version (Dec 2026) still reads: streak and career", (
 });
 
 test("a big list doesn't hand out Team Wipes: unranked names are Headshots at most, ranked ones only past the known half", () => {
-  assert.equal(judge(get("infinity-blade"), "Zuorsara").tier, "rare"); // a wiki's A-Z dump
+  assert.equal(judge(get("esports-org"), "Taipei Berserkers").tier, "rare"); // an A-Z dump
   assert.equal(judge(get("dnd-spell"), "Zuth").tier, "rare");
   assert.equal(judge(get("f1-podium-no-win"), "Dorino Serafini").tier, "deep-cut"); // best known first: he's near the end
   for (const p of PLAYABLE) {

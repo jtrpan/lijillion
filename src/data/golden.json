@@ -32,7 +32,9 @@
       "lifes 2 short",
       "Goblin Fire",
       "Good Day",
-      "WDA"
+      "WDA",
+      "Get Going",
+      "Shaking"
     ],
     "reject": [
       "Psycho",
@@ -778,7 +780,6 @@
     "reject": [
       "Infinity Blade",
       "Raidriar",
-      "Queen Elowen",
       "Fireball",
       "Garrick",
       "Ren",
@@ -1899,7 +1900,12 @@
       "Jurin",
       "Chisa",
       "Hinata",
-      "Harvey"
+      "Harvey",
+      "Shoo",
+      "Yukika",
+      "Coco",
+      "Juri Takahashi",
+      "Hiichan"
     ],
     "reject": [
       "Jennie",
@@ -2173,7 +2179,9 @@
       "Caulfield",
       "LVD",
       "Shushei's Mana Jug",
-      "LDR"
+      "LDR",
+      "Lord Doms",
+      "Zeke"
     ],
     "reject": [
       "Trinity Force",
@@ -7712,13 +7720,17 @@
       "grubble's bridge",
       "hot spring",
       "the river",
-      "tent"
+      "tent",
+      "the meridian",
+      "drunken koi",
+      "imperial office",
+      "general taos chicken",
+      "trade market"
     ],
     "reject": [
       "Waterdeep",
       "Baldur's Gate",
-      "Neverwinter",
-      "Roanoke"
+      "Neverwinter"
     ]
   },
   "campaign-creature": {
@@ -7787,7 +7799,12 @@
       "vending machine",
       "throne",
       "tusks",
-      "warhammer"
+      "warhammer",
+      "jadeback hide",
+      "heart of the jadeback",
+      "antitoxin",
+      "acid flask",
+      "potion of water breathing"
     ],
     "reject": [
       "Bag of Holding",
@@ -7813,8 +7830,7 @@
     "reject": [
       "Harpers",
       "Zhentarim",
-      "Red Wizards",
-      "House Aldren"
+      "Red Wizards"
     ]
   },
   "berke-roast": {
@@ -9987,7 +10003,8 @@
       "Rora Lee",
       "chiquitita",
       "Asa",
-      "Enami Asa"
+      "Enami Asa",
+      "Ahyeon Jung"
     ],
     "reject": [
       "Jennie",
@@ -16247,7 +16264,10 @@
       "mop",
       "hose",
       "Polo",
-      "Chlorine test kit"
+      "Chlorine test kit",
+      "quad bike",
+      "spinal collar",
+      "rash guard"
     ],
     "reject": [
       "Bikini",
@@ -16292,7 +16312,10 @@
       "Swim to Survive+",
       "Parent and Tot 1",
       "Preschool 1",
-      "Adult 1"
+      "Adult 1",
+      "distinction",
+      "diploma",
+      "wading pool attendant"
     ],
     "reject": [
       "Gold Medallion",
@@ -16391,7 +16414,14 @@
       "Cortisone cream",
       "Blister pads",
       "Accident report form",
-      "Barf bag"
+      "Barf bag",
+      "headlamp",
+      "forceps",
+      "gravol",
+      "nail clippers",
+      "condoms",
+      "pulse oximeter",
+      "bandana"
     ],
     "reject": [
       "Chainsaw",
@@ -22116,6 +22146,153 @@
       "camel"
     ]
   },
+  "garrick-moment": {
+    "accept": [
+      "Threw DiaJosh in the water",
+      "Cast Zone of Truth",
+      "Hit someone with his hammer",
+      "Took General Tao's vow",
+      "Got kicked out of the Eon Concord",
+      "Wanted DiaJosh dead",
+      "Told Grubble a joke",
+      "Banished Wuxia",
+      "bless",
+      "played cards with the jester"
+    ],
+    "reject": [
+      "got married",
+      "bought a horse"
+    ]
+  },
+  "campaign-quote": {
+    "accept": [
+      "TOBU KILL",
+      "EAT EAT EAT",
+      "Do not turn around",
+      "LALALALALA",
+      "Keep going east",
+      "I don't give a shit",
+      "I'm sorry, they had my family",
+      "Pick one",
+      "nothing goes to waste",
+      "halt who goes there"
+    ],
+    "reject": [
+      "to be or not to be",
+      "winter is coming"
+    ]
+  },
+  "campaign-crossover": {
+    "accept": [
+      "Destiny",
+      "Hearthstone",
+      "Zhonya's Hourglass",
+      "McDonald's",
+      "A glock",
+      "Josh",
+      "Fentanyl",
+      "Slenderman"
+    ],
+    "reject": [
+      "harry potter",
+      "pikachu"
+    ]
+  },
+  "ren-aurelin-attempt": {
+    "accept": [
+      "Holding her hand",
+      "Asking for a hug",
+      "Offering her a Fenta-Fuel",
+      "Begging for a heal",
+      "Sitting next to her",
+      "Telling her to help in the kitchen",
+      "Introducing his girlfriend",
+      "Petting her horse"
+    ],
+    "reject": [
+      "proposed in space",
+      "bought her a castle"
+    ]
+  },
+  "campaign-verity-vision": {
+    "accept": [
+      "Aurelin's wedding",
+      "DiaJosh",
+      "Ren as a monster",
+      "The Hatman",
+      "Garrick executing a man",
+      "Aurelin and Raidriar's joust",
+      "Shiori's shrine",
+      "Ren eating a soldier"
+    ],
+    "reject": [
+      "a dragon egg",
+      "old betsy"
+    ]
+  },
+  "old-betsy": {
+    "accept": [
+      "Ren milked her",
+      "She got slaughtered",
+      "Spaceius dressed her as a bush",
+      "We gave her to the pigmen",
+      "A farmer gave her to us",
+      "Ren tried to hand her over alive",
+      "She walked through the Pigmen Forest",
+      "She got spanked"
+    ],
+    "reject": [
+      "she flew",
+      "became mayor"
+    ]
+  },
+  "outpost-find": {
+    "accept": [
+      "A pocket watch",
+      "A lockbox",
+      "A spyglass",
+      "A bell",
+      "A medical kit",
+      "Gold",
+      "The commander's orders",
+      "A spell scroll"
+    ],
+    "reject": [
+      "sombrero",
+      "a horse"
+    ]
+  },
+  "campaign-npc-gift": {
+    "accept": [
+      "Wuxia's Hourglass",
+      "Tracking coins",
+      "Old Betsy",
+      "Poisoned tea",
+      "Potion of Fire Breath",
+      "Wuxia's bell",
+      "Takeda's portrait",
+      "A map"
+    ],
+    "reject": [
+      "a car",
+      "fenta fuel"
+    ]
+  },
+  "bathhouse-ledger": {
+    "accept": [
+      "Lucy",
+      "Cindy",
+      "Fred",
+      "Sleezy",
+      "Rodrick",
+      "Yushin",
+      "Bastion"
+    ],
+    "reject": [
+      "old betsy",
+      "skrolk"
+    ]
+  },
   "f1-champion": {
     "accept": [
       "hamilton",
@@ -26471,7 +26648,8 @@
       "Bearcat",
       "Natter",
       "Go 229",
-      "BV 141"
+      "BV 141",
+      "salamander"
     ],
     "reject": [
       "F-16",
@@ -26697,7 +26875,8 @@
       "IJN Musashi",
       "HMS Lion",
       "Clemenceau",
-      "Sovetsky Soyuz"
+      "Sovetsky Soyuz",
+      "asahi"
     ],
     "reject": [
       "Titanic",
@@ -26814,7 +26993,8 @@
       "TT",
       "PPD",
       "Schwarzlose M1907",
-      "StG"
+      "StG",
+      "rpzb 54"
     ],
     "reject": [
       "AK-47",
@@ -27019,8 +27199,7 @@
       "village elder"
     ],
     "reject": [
-      "Strahd",
-      "Annabelle"
+      "Strahd"
     ]
   },
   "spaceius-spell": {
@@ -27923,7 +28102,8 @@
       "halifax trip first of many",
       "happiness over money",
       "pegging",
-      "onlyfans"
+      "onlyfans",
+      "3 of us in relationships"
     ],
     "reject": [
       "berke is toxic",
@@ -28612,27 +28792,14 @@
       "temporal stasis",
       "true strike",
       "time loop",
-      "freeze time"
+      "freeze time",
+      "astral projection",
+      "imprisonment",
+      "rewind time",
+      "time stasis"
     ],
     "reject": [
       "Fireball"
-    ]
-  },
-  "infinity-blade": {
-    "accept": [
-      "Dodge",
-      "Epic Games",
-      "Donald Mustard",
-      "Galath",
-      "gems",
-      "armor",
-      "magic",
-      "combo",
-      "iphone",
-      "dual wield"
-    ],
-    "reject": [
-      "Fortnite"
     ]
   },
   "zero-sugar-drink": {
@@ -28668,7 +28835,9 @@
       "Gfuel",
       "gamersupps",
       "cream soda zero",
-      "vanilla coke zero"
+      "vanilla coke zero",
+      "propel",
+      "diet tonic water"
     ],
     "reject": [
       "Orange juice",
@@ -28716,7 +28885,9 @@
       "White claw",
       "rose",
       "gluhwein",
-      "malort"
+      "malort",
+      "ice wine",
+      "gose"
     ],
     "reject": [
       "Margarita",
@@ -28756,7 +28927,8 @@
       "junktopia",
       "quixort",
       "roomerang",
-      "dodo re mi"
+      "dodo re mi",
+      "fakin' it xl"
     ],
     "reject": [
       "Cards against humanity",
@@ -28794,7 +28966,14 @@
       "gang beasts",
       "dale and dawson",
       "Backrooms",
-      "gorilla tag"
+      "gorilla tag",
+      "pratfall",
+      "cheese rolling",
+      "crab game",
+      "goat simulator",
+      "ultimate chicken horse",
+      "golf it",
+      "jackbox"
     ],
     "reject": [
       "League of Legends",
@@ -28844,7 +29023,12 @@
       "tug of war",
       "Jenga",
       "asshole",
-      "bop it"
+      "bop it",
+      "quarters",
+      "simon says",
+      "hangman",
+      "karaoke",
+      "mario kart"
     ],
     "reject": [
       "Chess",
@@ -28905,7 +29089,10 @@
       "ts pmo",
       "gurt",
       "lava chicken",
-      "espressona signora"
+      "espressona signora",
+      "big back",
+      "blud",
+      "sixseven"
     ],
     "reject": [
       "Doge",
@@ -31730,6 +31917,347 @@
       "pool",
       "church",
       "garage"
+    ]
+  },
+  "phillipa-spell": {
+    "accept": [
+      "fire bolt",
+      "mending",
+      "healing word",
+      "web",
+      "identify",
+      "acid arrow"
+    ],
+    "reject": [
+      "eldritch blast",
+      "fireball",
+      "zone of truth",
+      "dominate person",
+      "hold person",
+      "guidance"
+    ]
+  },
+  "campaign-died": {
+    "accept": [
+      "akio",
+      "boar",
+      "old betsy",
+      "spaceius",
+      "the stablekeeper",
+      "shade",
+      "general shen",
+      "praetorian",
+      "test subjects"
+    ],
+    "reject": [
+      "diajosh",
+      "takeda",
+      "wuxia",
+      "the abomination",
+      "raidriar",
+      "lucy",
+      "shiori",
+      "grubble"
+    ]
+  },
+  "campaign-aegis-facility": {
+    "accept": [
+      "diajosh",
+      "fenta fuel",
+      "piston door",
+      "vending machine",
+      "pods",
+      "moonlight chamber",
+      "red virus",
+      "levers",
+      "barrels"
+    ],
+    "reject": [
+      "the infinity blade",
+      "wuxia",
+      "grubble",
+      "raidriar",
+      "pigmen",
+      "sombrero",
+      "old betsy"
+    ]
+  },
+  "campaign-pigmen-forest": {
+    "accept": [
+      "pigmen",
+      "old betsy",
+      "lauriel",
+      "tripwire",
+      "abomination",
+      "wheelbarrow",
+      "cauldron",
+      "hooded figure"
+    ],
+    "reject": [
+      "grubble",
+      "tobu",
+      "sirens",
+      "the hatman",
+      "boar",
+      "diajosh's body",
+      "mcdonald's"
+    ]
+  },
+  "campaign-skrolk-flashback": {
+    "accept": [
+      "skrolk",
+      "truke",
+      "glock",
+      "gnomeo",
+      "netanyahu",
+      "rat ogre",
+      "king vonathon",
+      "the meltdown",
+      "horn"
+    ],
+    "reject": [
+      "wuxia",
+      "infinity blade",
+      "diajosh",
+      "raidriar",
+      "grubble",
+      "pikachu"
+    ]
+  },
+  "campaign-world-event": {
+    "accept": [
+      "blue dragon",
+      "rat king",
+      "lich",
+      "earthquake",
+      "diajosh",
+      "akio",
+      "murloc holmes",
+      "ferryman",
+      "hatman",
+      "beach",
+      "tome",
+      "nuke",
+      "beheading",
+      "three armies",
+      "demons",
+      "vats",
+      "queen's heir",
+      "resurrection",
+      "lost city"
+    ],
+    "reject": [
+      "Fall of Cadia",
+      "The Red War",
+      "Old Betsy",
+      "Tarrasque"
+    ]
+  },
+  "campaign-nexum-session": {
+    "accept": [
+      "raidriar",
+      "shade",
+      "reaver",
+      "hexbinder",
+      "cyrus",
+      "pegasus",
+      "cannonballs",
+      "vergil",
+      "butcher",
+      "cliff",
+      "bombs",
+      "scout",
+      "come fight me you coward"
+    ],
+    "reject": [
+      "Old Betsy",
+      "Tobu",
+      "Wuxia",
+      "Fenta-Fuel"
+    ]
+  },
+  "campaign-animal": {
+    "accept": [
+      "horse",
+      "chester",
+      "cow",
+      "boar",
+      "octopus",
+      "owl",
+      "raven",
+      "rat",
+      "panda",
+      "frog",
+      "wolves",
+      "dog",
+      "koi",
+      "chicken",
+      "parrot",
+      "dinosaur",
+      "pegasus"
+    ],
+    "reject": [
+      "Elephant",
+      "Shark",
+      "Penguin",
+      "Goldfinch"
+    ]
+  },
+  "campaign-jinhai-port": {
+    "accept": [
+      "docks",
+      "harbour",
+      "sewers",
+      "guild hall",
+      "butcher shop",
+      "brothel",
+      "drunken koi",
+      "meridian",
+      "market",
+      "apothecary",
+      "teahouse",
+      "warehouse",
+      "general tao's chicken",
+      "jail"
+    ],
+    "reject": [
+      "Clock tower",
+      "Bathhouse",
+      "Moonlight Chamber",
+      "McDonald's"
+    ]
+  },
+  "campaign-eaten": {
+    "accept": [
+      "fenta",
+      "tea",
+      "barley tea",
+      "jade tea",
+      "milk",
+      "skeleton",
+      "nexum agent",
+      "antidote",
+      "snacks",
+      "breakfast",
+      "people",
+      "feast"
+    ],
+    "reject": [
+      "McDonald's",
+      "Sombrero",
+      "Pizza",
+      "DiaJosh"
+    ]
+  },
+  "campaign-bad-roll": {
+    "accept": [
+      "pants",
+      "double nat 1",
+      "spyglass",
+      "fake fainting",
+      "warding maneuver",
+      "piston door",
+      "sirens",
+      "tracking coins",
+      "parkour",
+      "persuasion",
+      "pigmen forest",
+      "death saves"
+    ],
+    "reject": [
+      "Old Betsy",
+      "Tobu",
+      "Nina",
+      "Hourglass"
+    ]
+  },
+  "campaign-quest": {
+    "accept": [
+      "jadeback boar",
+      "infinity blade",
+      "escort lucy",
+      "rust monsters",
+      "nina",
+      "find takeda",
+      "night work",
+      "gardening",
+      "demon queen",
+      "undead",
+      "the raid",
+      "mirror"
+    ],
+    "reject": [
+      "Fenta-Fuel",
+      "The Hatman",
+      "Tobu",
+      "Tea"
+    ]
+  },
+  "campaign-argument": {
+    "accept": [
+      "masla",
+      "diajosh",
+      "old betsy",
+      "lauriel",
+      "xavier",
+      "hints",
+      "moonlight chamber",
+      "fenta-fuel",
+      "ten more minutes",
+      "toad noble",
+      "amputation"
+    ],
+    "reject": [
+      "Tobu",
+      "Parkour",
+      "Chimera",
+      "Captain Tentacle"
+    ]
+  },
+  "campaign-bells-battle": {
+    "accept": [
+      "akio",
+      "tobu kill",
+      "ninth bell",
+      "poisoned tea",
+      "wuxia",
+      "reaver",
+      "shades",
+      "wheelbarrow",
+      "eat eat eat",
+      "1 hp",
+      "window",
+      "apothecary",
+      "antidote",
+      "zhonyas"
+    ],
+    "reject": [
+      "Old Betsy",
+      "Masla",
+      "Grubble",
+      "Raidriar"
+    ]
+  },
+  "campaign-lost-city": {
+    "accept": [
+      "clock tower",
+      "palace",
+      "shiori",
+      "bathhouse",
+      "direwolves",
+      "soldiers of infinity",
+      "ferryman",
+      "11:55",
+      "lamppost",
+      "hourglass",
+      "waterfall",
+      "ledger"
+    ],
+    "reject": [
+      "Tobu",
+      "Masla",
+      "Percy",
+      "Chimera"
     ]
   }
 }

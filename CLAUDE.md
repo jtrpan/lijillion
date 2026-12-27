@@ -105,7 +105,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Later the same day: Discord exported (Lijiang Tower = main group server, DMON = James+Matt). Added
   raid-late-excuse (replaced placeholder-late), matt-dm-item, matt-catchphrase. 82 prompts. Leads: FRIEND_FINDS.md §D.
 - **2026-12-08**: Full Lijiang Tower read finished (Gemini did 12 chunks; 24 Claude subagents did the rest). 1,049
-  finds merged in ~/Documents/Personal/Mattillion-lore/ALL_FINDS.txt; count.py there counts mentions in the raw export.
+  finds merged in ~/Documents/Personal/Projects/Lijillion/lore/ALL_FINDS.txt; count.py there counts mentions in the raw export.
   Batch 4: 87 prompts (was 80; the "82" above was a miscount) (alex-catchphrase, discord-emote, fantasy-baseball-team, matt-main, matt-roast, group-restaurant,
   group-copypasta, + raid-late-excuse excuses). Unbuilt leads + questions: FRIEND_FINDS.md §E. DMON (James+Matt
   server, 200k msgs) is still unread. 
@@ -123,7 +123,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   and is not to be mined further without James.
 - **2026-12-10 → 12-12**: Rebuilt the answer engine (match.ts: same-first-letter typos, unique winner, common-word
   guards, "Which one?" for ambiguous partials, correction cap at Snipe; old engine had 3.9% false rejects, 2.0% false
-  accepts, 620 James-test accidents; new: 0/0/0 on the golden set, which isn't held-out: see docs/AUDIT.md). Lists
+  accepts, 620 James-test accidents; new: 0/0/0 on the golden set, which isn't held-out: see docs/AUDIT.md in git history). Lists
   moved to one lazy-loaded JSON each with provenance. Bank 98 → 424 prompts (421 playable, 259 with golden cases):
   34 NHL franchises, films by studio/director/franchise, TV, Pokémon, Hearthstone, geography, characters, closed lists.
   Drafts were written with scratch generators (gen*.py) and merged with scripts/merge.mjs after check.mjs.
@@ -148,7 +148,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   (`.github/workflows/pages.yml`: every push to main deploys; CI only runs `vite build`). Private notes
   (FRIEND_FINDS/FRIEND_PROMPTS/PROMPT_BANK) are gitignored. Launch week checked with a faked clock (Sneak Peek → Game #1
   at midnight, streaks, archive, offline): fine; fixed one real bug: adding prompts reshuffled every future dive, so
-  `freshDive()` now skips anything played in the last 60 days. Held-out accuracy test (docs/AUDIT.md): ~0.5% real
+  `freshDive()` now skips anything played in the last 60 days. Held-out accuracy test (docs/AUDIT.md, in git history): ~0.5% real
   errors, fixed (Battlegrounds short names, penalty traps on hockey-slang). Editor shows each prompt's generated list
   heads (click to override). 9 new group prompts (Paolo/Josh nicknames, energy drinks, where bad players get sent,
   fight tier list, Halifax moments, every D&D character, Discord names, 2025 bingo card): 433 prompts (430 playable).
@@ -194,8 +194,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   non-exact match, hand answers included).
 - **2026-12-13 (evening)**: James: every prompt's answers must come from FETCHED data, complete, with all forms and
   aliases ("if you can think of one real answer it rejects, the prompt is broken"). Bank cut to 380 (no geography,
-  nature, movies, cars, tennis, golf, airlines; K-pop is girls only). The rebuild is split into lanes in
-  docs/REBUILD_ANSWERS.md, worked by other AI tools per AGENTS.md (GEMINI.md links to it) in their own git worktrees:
+  nature, movies, cars, tennis, golf, airlines; K-pop is girls only). The rebuild is split into lanes
+  (docs/REBUILD_ANSWERS.md, AGENTS.md, GEMINI.md: now only in git history), worked by other AI tools in their own git worktrees:
   ../Mattillion-codex (codex/answers), -gemini, -cursor, -copilot. They never push main; Claude reviews and merges
   (first merge done: codex 17 commits + gemini 2). Claude did: NHL trophies/stats/draft (records + stats APIs, new
   scripts/sources/sports.mjs), MLB awards (MLB Stats API), Deezer songs helper (TWICE widened to every song, BABYMONSTER,
@@ -205,8 +205,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   (codex 0287bb4 + copilot 4137874): 188/380 ticked; codex lane 30 left, open lane 10 left (no complete public source),
   gemini lane 101 (Codex top-down after its own lane, Copilot bottom-up; Gemini CLI personal login is dead),
   friend-group 51 (Claude only, private data; later, when usage allows).
-  Claude's helper scripts: ~/Documents/Personal/Projects/Mattillion-tools (ship.sh = test-gated commit+push).
-- **2026-12-17**: Third merge (codex 331328a + copilot 8172010), reviewed and fixed (docs/REBUILD_LOG.md, last section): then 12 leftovers from wiki categories: 304/380
+  Claude's helper scripts: ~/Documents/Personal/Projects/Lijillion/tools (ship.sh = test-gated commit+push).
+- **2026-12-17**: Third merge (codex 331328a + copilot 8172010), reviewed and fixed (docs/REBUILD_LOG.md in git history, last section): then 12 leftovers from wiki categories: 304/380
   ticked. Codex and Copilot are out of quota until January, so the 25 public leftovers are Claude's too. After removing a
   sitelink cutoff, always list the answers that got RARER in a replay, not only the ones that became a miss.
 - **Still open**: no placeholder prompts are left; the cooking premise may be wrong (barely any Matt cooking in the chat). Answers must be short and nameable: matching is exact-ish, so long phrases rarely score.
@@ -369,11 +369,11 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Renamed **Lijillion** (James picked it over Bastillion/Squadillion/Aegillion); the setting stays Lijiang Tower, and
   "Lijiang Tower" in prompts.ts sources/hints is the Discord server. Repo, URL path and localStorage keys stay `mattillion`.
 - **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
-  dropped ideas and doubts in `docs/lanes/*.md`). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
+  dropped ideas and doubts in `docs/lanes/*.md`, now only in git history). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle
   started a second copy of the game mid-match). Prompts are for the whole group: write "Matt", not "you". Held back with
   `placeholder: true` for James: paolo-nickname, josh-nickname, bingo-2025, quran-surah (combat tier names next to surahs).
-  Later: matches of Jan 8-21 tested again (`docs/lanes/january.md`): ~3% of blind answers were wrongly missed, fixed. All-type Battlegrounds minions count on
+  Later: matches of Jan 8-21 tested again (`docs/lanes/january.md`, in git history): ~3% of blind answers were wrongly missed, fixed. All-type Battlegrounds minions count on
   type prompts. match.ts: aliases of a list's `exact` names count, typed in full only. `hearthstone.mjs` needs /usr/share/dict/words (it stops without it).
 - **2026-12-27**: New look. Every point climbs Lijiang Tower (`Climb.tsx`; transforms and opacity only, so it stays near 60 fps on a phone).
   James wants more Overwatch and Deadlock: **the HUD is Overwatch** (slanted `.btn`/`.panel`, system condensed italic `font-arena`, kill feed, On Fire,
