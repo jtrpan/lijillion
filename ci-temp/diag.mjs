@@ -2,10 +2,11 @@ import { createRequire } from "node:module"; import { serve } from "./server.mjs
 const [engine, dir] = process.argv.slice(2); const s = await serve(4600); s.root = resolve(dir);
 const clip = readdirSync(resolve(dir, "assets")).find((f) => f.endsWith(".m4a"));
 const prefs = { "media.peerconnection.ice.loopback": true, "media.peerconnection.ice.obfuscate_host_addresses": false };
-for (const [name, firefoxUserPrefs] of [["qa prefs", prefs], ["plain", {}], ["more prefs", { ...prefs, "media.peerconnection.ice.default_address_only": false, "media.navigator.permission.disabled": true, "media.peerconnection.ice.no_host": false }]]) {
+for (const [name, firefoxUserPrefs] of [["qa prefs", prefs], ["no processes", { ...prefs, "network.process.enabled": false, "media.peerconnection.mtransport_process": false }], ["no proxy", { ...prefs, "network.proxy.type": 0, "media.peerconnection.ice.proxy_only": false, "media.peerconnection.ice.proxy_only_if_behind_proxy": false }]]) {
   const browser = await createRequire(import.meta.url)("playwright")[engine].launch({ firefoxUserPrefs });
   const page = await (await browser.newContext()).newPage(), q = await (await browser.newContext()).newPage();
   for (const x of [page, q]) await x.goto("http://localhost:4600/");
+  await page.mouse.click(5, 5);
   console.log(`${engine} ${browser.version()} ${name} audio:`, await page.evaluate(async (u) => {
     const c = new AudioContext(), t0 = c.currentTime; await Promise.race([c.resume(), new Promise((r) => setTimeout(r, 2000))]);
     const d = await fetch(u).then((r) => r.arrayBuffer()).then((b) => c.decodeAudioData(b)).then((b) => `decoded ${b.duration.toFixed(2)} s`, (e) => `can't decode: ${e.message}`);

@@ -498,7 +498,7 @@ try {
     check("...and the host agrees", (await shown(holding(a.page))) && await shown(a.page.getByLabel("Already said").getByText(y)));
     check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b].map((q) => q.close()));
-  });
+  }, !CHROMIUM); // timed: the others beside it slow the heavier engines down
 
   test("bomb host leaves", async () => {
     const relay = fakeRelay(), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a);
@@ -585,7 +585,10 @@ try {
   test("bomb direct", async () => {
     const relay = fakeRelay(), a = await friend(relay, "James", { rtc: true, init: roll }), code = await hostLobby(a);
     const b = await friend(relay, "Berke", { path: `?room=${code}`, rtc: true }); await sit(b);
-    check("bomb: a direct link to the host opens", await shown(b.page.locator("[data-link=direct]"), 15_000));
+    // Playwright's Firefox finds no network address of its own on a test machine, so no page in it can have a direct link; the relay carries this match.
+    const network = CHROMIUM || await b.page.evaluate(async () => { const c = new RTCPeerConnection(); c.createDataChannel("x"); await c.setLocalDescription(); for (let i = 0; i < 30 && !/a=candidate/.test(c.localDescription.sdp); i++) await new Promise((r) => setTimeout(r, 100)); return /a=candidate/.test(c.localDescription.sdp); });
+    if (network) check("bomb: a direct link to the host opens", await shown(b.page.locator("[data-link=direct]"), 15_000));
+    else console.log("SKIP  bomb: a direct link to the host opens  [this browser has no network for WebRTC here]");
     // Categories: the host switches, everyone sees it, and the match keeps to them.
     const chip = (q, n) => q.page.getByRole("button", { name: n });
     await a.page.getByRole("button", { name: "All off" }).click();
