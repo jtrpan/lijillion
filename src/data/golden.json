@@ -28072,7 +28072,8 @@
       "halifax trip first of many",
       "happiness over money",
       "pegging",
-      "onlyfans"
+      "onlyfans",
+      "3 of us in relationships"
     ],
     "reject": [
       "berke is toxic",
@@ -31866,6 +31867,111 @@
       "pool",
       "church",
       "garage"
+    ]
+  },
+  "phillipa-spell": {
+    "accept": [
+      "fire bolt",
+      "mending",
+      "healing word",
+      "web",
+      "identify",
+      "acid arrow"
+    ],
+    "reject": [
+      "eldritch blast",
+      "fireball",
+      "zone of truth",
+      "dominate person",
+      "hold person",
+      "guidance"
+    ]
+  },
+  "campaign-died": {
+    "accept": [
+      "akio",
+      "boar",
+      "old betsy",
+      "spaceius",
+      "the stablekeeper",
+      "shade",
+      "general shen",
+      "praetorian",
+      "test subjects"
+    ],
+    "reject": [
+      "diajosh",
+      "takeda",
+      "wuxia",
+      "the abomination",
+      "raidriar",
+      "lucy",
+      "shiori",
+      "grubble"
+    ]
+  },
+  "campaign-aegis-facility": {
+    "accept": [
+      "diajosh",
+      "fenta fuel",
+      "piston door",
+      "vending machine",
+      "pods",
+      "moonlight chamber",
+      "red virus",
+      "levers",
+      "barrels"
+    ],
+    "reject": [
+      "the infinity blade",
+      "wuxia",
+      "grubble",
+      "raidriar",
+      "pigmen",
+      "sombrero",
+      "old betsy"
+    ]
+  },
+  "campaign-pigmen-forest": {
+    "accept": [
+      "pigmen",
+      "old betsy",
+      "lauriel",
+      "tripwire",
+      "abomination",
+      "wheelbarrow",
+      "cauldron",
+      "hooded figure"
+    ],
+    "reject": [
+      "grubble",
+      "tobu",
+      "sirens",
+      "the hatman",
+      "boar",
+      "diajosh's body",
+      "mcdonald's"
+    ]
+  },
+  "campaign-skrolk-flashback": {
+    "accept": [
+      "skrolk",
+      "truke",
+      "glock",
+      "gnomeo",
+      "netanyahu",
+      "rat ogre",
+      "king vonathon",
+      "the meltdown",
+      "horn"
+    ],
+    "reject": [
+      "wuxia",
+      "infinity blade",
+      "diajosh",
+      "raidriar",
+      "grubble",
+      "pikachu"
     ]
   }
 }
