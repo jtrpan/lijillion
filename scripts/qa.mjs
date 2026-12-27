@@ -501,7 +501,7 @@ try {
     check("...and the host agrees", (await shown(holding(a.page))) && await shown(a.page.getByLabel("Already said").getByText(y)));
     check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b].map((q) => q.close()));
-  }, !CHROMIUM); // timed: the others beside it slow the heavier engines down
+  }, true); // alone: it's timed, and the others beside it slow it down
 
   test("bomb host leaves", async () => {
     const relay = fakeRelay(), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a);
