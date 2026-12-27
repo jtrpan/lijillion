@@ -16848,7 +16848,9 @@
       "4x100 metre freestyle relay",
       "4x200 metre freestyle relay",
       "4x100 metre medley relay",
-      "Open water swim"
+      "Open water swim",
+      "400m free relay",
+      "800m freestyle relay"
     ],
     "reject": [
       "Plunge for distance",
