@@ -53842,7 +53842,7 @@ export const PROMPTS: Prompt[] = [
         note: "Grapes picked frozen. Of course Canada is good at it." },
       { text: "Sour beer", aliases: ["Gose", "Lambic beer"], tier: "deep-cut", points: 85,
         note: "They let it go sour on purpose, and then charge you more." },
-      { text: "Hard lemonade", aliases: ["Hooch", "Alcopop", "Alcopops"], tier: "deep-cut", points: 85,
+      { text: "Hard lemonade", aliases: ["Hooch"], tier: "deep-cut", points: 85,
         note: "Lemonade for people who've had a day." },
       { text: "Galliano", tier: "deep-cut", points: 85,
         note: "Yellow, vanilla, in a bottle too tall for the shelf." },
