@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
-import { isReady, loadLists, prepare } from "../lib/lists-browser.ts";
+import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
 import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
@@ -194,9 +194,9 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   const [attempt, setAttempt] = useState(0);
   const i = revealing ? outcomes.length - 1 : outcomes.length;
   const prompt = run.prompts[i];
-  // No waiting for all 7 lists: this round waits only for its own (never judged without it); the rest load behind it.
+  // No waiting for all 7: this round waits only for its own answers (never judged without them); the rest get ready behind it.
   const ready = isReady(prompt);
-  useEffect(() => void loadLists(run.prompts).catch(() => undefined), [run.prompts]);
+  useEffect(() => void prepareRest(run.prompts.slice(run.outcomes.length)), [run.prompts]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (ready) return;
     setFailed(false);
@@ -249,7 +249,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
           failed ? (
             <div className="space-y-3 py-16 text-center">
               <p className="text-ink/80">Couldn't load today's answers. Check your connection.</p>
-              <button className={BTN_PRIMARY} onClick={() => setAttempt((a) => a + 1)}>Try again</button>
+              <button className={BTN_PRIMARY} onClick={() => (attempt ? location.reload() : setAttempt(1))}>Try again</button>
             </div>
           ) : (
             <p className="py-16 text-center text-ink/60">Loading into Lijiang…</p>

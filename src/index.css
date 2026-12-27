@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Only the code is searched for class names: the prompts and lists are full of words that look like some ("table", "hidden", "ring"). */
+@import "tailwindcss" source(none);
+@source "./**/*.{ts,tsx}";
+@source not "./data";
 
 /* Phones in landscape (and other short screens): the round screen tightens up so the answer box stays in view. */
 @custom-variant short {
@@ -7,7 +10,7 @@
 }
 
 /* Bungee (SIL Open Font License, src/assets/Bungee-OFL.txt): neon-sign lettering for titles and big-play calls. */
-@font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.woff2") format("woff2"); font-display: swap; }
 
 @theme {
   --font-arena: "Bungee", ui-rounded, system-ui, sans-serif;

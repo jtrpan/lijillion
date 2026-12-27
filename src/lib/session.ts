@@ -203,6 +203,8 @@ export class Session {
         if (!ok()) return;
         ask(r, p);
         this.fuse.ready = true;
+        const next = this.deck.at(-1);
+        if (next) void prepare(next, true).catch(() => undefined); // so the one after it comes up at once
         return;
       } catch {
         await new Promise((done) => setTimeout(done, 1000)); // offline for a moment: try the next one
@@ -245,7 +247,10 @@ export class Session {
         const o = judge(p, text, { canRetry: !again });
         if (o.tier === "miss" && !o.retry && p.live)
           void liveCheck(p, text).then((l) => { if (this.hosting) answer(r, this.fuse, id, act.turn, l ?? o, Date.now()), this.push(); });
-        else answer(r, this.fuse, id, act.turn, late(o, promptById(r.asked.at(-2) ?? ""), p), Date.now());
+        else {
+          const last = promptById(r.asked.at(-2) ?? "");
+          answer(r, this.fuse, id, act.turn, late(o, last && isReady(last) ? last : undefined, p), Date.now());
+        }
       }
     }
     this.push();
@@ -310,7 +315,7 @@ export class Session {
     const p = !this.hosting && r.q && promptById(r.q.id);
     if (p && this.warmed !== p.id) {
       this.warmed = p.id;
-      void prepare(p, true).catch(() => undefined); // to judge my own answers at once; not the huge lists, they'd freeze a phone
+      void prepare(p, true).catch(() => undefined); // to judge my own answers at once
     }
     this.changed();
   }
