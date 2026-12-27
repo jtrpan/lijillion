@@ -1,4 +1,5 @@
-// Browser QA of the production build: node scripts/qa.mjs [--shots <dir>] [--only <text>] [--dist <dir>] [--port <n>] [--heavy]   (after `npx vite build`; ~75 s)
+// Browser QA of the production build: node scripts/qa.mjs [--shots <dir>] [--only <text>] [--dist <dir>] [--port <n>] [--heavy] [--browser firefox|webkit]   (after `npx vite build`; ~75 s)
+// --browser: Firefox, or WebKit (Safari's engine; close to an iPhone, but not one). .github/workflows/browsers.yml runs all three on every pull request.
 // --heavy adds the slow-phone check of the 225k-game list (+30 s). Needs Playwright with Chromium installed globally (not a dependency of the game): NODE_PATH="$(npm root -g)" node scripts/qa.mjs
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
@@ -10,10 +11,9 @@ import { diveFor, PLAYABLE } from "../src/lib/daily.ts";
 import { INTRO_MESSAGE } from "../src/data/prompts.ts";
 import { judge, key, validAnswers } from "../src/lib/scoring.ts";
 
-const { chromium } = createRequire(import.meta.url)("playwright");
 const ROOT = resolve(import.meta.dirname, "..");
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : undefined; };
-const DIST = resolve(arg("--dist") ?? join(ROOT, "dist")), SHOTS = arg("--shots"), ONLY = arg("--only"), PORT = Number(arg("--port") ?? 4391);
+const DIST = resolve(arg("--dist") ?? join(ROOT, "dist")), SHOTS = arg("--shots"), ONLY = arg("--only"), PORT = Number(arg("--port") ?? 4391), ENGINE = arg("--browser") ?? "chromium", CHROMIUM = ENGINE === "chromium";
 const BASE = `http://localhost:${PORT}/`;
 const SIZES = { se: [375, 667], iphone15: [393, 852], landscape: [852, 393], desktop: [1280, 800] };
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -24,12 +24,15 @@ cpSync(DIST, site, { recursive: true });
 const server = spawn(process.execPath, [join(ROOT, "node_modules/vite/bin/vite.js"), "preview", "--port", String(PORT), "--strictPort", "--outDir", site], { cwd: ROOT, stdio: "ignore" });
 for (let i = 0; i < 50 && !(await fetch(BASE).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200));
 if (server.exitCode !== null) throw new Error(`port ${PORT} is taken (an older run?)`);
-const browser = await chromium.launch();
+const browser = await createRequire(import.meta.url)("playwright")[ENGINE].launch();
+// Only Chromium lets a test read the clipboard: elsewhere the real copy runs, and what it copied is remembered.
+const CLIPBOARD = CHROMIUM ? { permissions: ["clipboard-read", "clipboard-write"] } : {};
+const remember = () => { const c = navigator.clipboard; if (!c) return; const w = c.writeText.bind(c); let last = ""; c.writeText = (t) => w(t).then(() => void (last = t)); c.readText = () => Promise.resolve(last); };
 
 let failed = 0;
 const check = (name, ok, detail = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail && (!ok || detail.length < 140) ? `  [${detail}]` : ""}`); };
 const tests = [];
-const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : name !== "heavy" || process.argv.includes("--heavy")) && tests.push({ name, fn, alone }));
+const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : name !== "heavy" || (CHROMIUM && process.argv.includes("--heavy"))) && tests.push({ name, fn, alone }));
 async function run({ name, fn }) {
   const t = Date.now();
   try { await fn(); } catch (e) { check(`${name}: finished`, false, String(e.message).split("\n").slice(0, 6).join(" ")); }
@@ -38,11 +41,12 @@ async function run({ name, fn }) {
 
 /** A fresh player: `at` = the faked local clock, `save` = localStorage before the first visit. */
 async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}, sw = false, init, path = "", ...opts } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: SIZES[size][0], height: SIZES[size][1] }, hasTouch: size !== "desktop", serviceWorkers: sw ? "allow" : "block", permissions: ["clipboard-read", "clipboard-write"], ...opts });
+  const ctx = await browser.newContext({ viewport: { width: SIZES[size][0], height: SIZES[size][1] }, hasTouch: size !== "desktop", serviceWorkers: sw ? "allow" : "block", ...CLIPBOARD, ...opts });
   const page = await ctx.newPage(), errors = [], outside = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   ctx.on("request", (r) => /^(data|blob):/.test(r.url()) || r.url().startsWith(BASE) || outside.push(r.url()));
+  if (!CHROMIUM) await page.addInitScript(remember);
   if (init) await page.addInitScript(init);
   await page.addInitScript((s) => { try { if (!sessionStorage.qa) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.qa = 1; } catch { /* storage blocked */ } }, save);
   if (at) await page.clock.install({ time: new Date(at) });
@@ -375,11 +379,12 @@ try {
   }
   const roll = () => { Math.random = () => 0.001; }; // the shortest fuse (20 s), the first seat starts
   async function friend(relay, name, { path = "", init, size, rtc = false } = {}) {
-    const ctx = await browser.newContext({ viewport: { width: SIZES[size ?? "iphone15"][0], height: SIZES[size ?? "iphone15"][1] }, serviceWorkers: "block", permissions: ["clipboard-read", "clipboard-write"] });
+    const ctx = await browser.newContext({ viewport: { width: SIZES[size ?? "iphone15"][0], height: SIZES[size ?? "iphone15"][1] }, serviceWorkers: "block", ...CLIPBOARD });
     const page = await ctx.newPage(), errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     if (relay) await relay.plug(ctx);
+    if (!CHROMIUM) await page.addInitScript(remember);
     if (!rtc) await page.addInitScript(() => { delete window.RTCPeerConnection; });
     if (init) await page.addInitScript(init);
     await page.goto(BASE + path);
