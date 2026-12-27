@@ -537,7 +537,8 @@
       "Browning",
       "MG42",
       "zap gun",
-      "mustang and sally"
+      "mustang and sally",
+      "ak74"
     ],
     "reject": [
       "MSMC",
@@ -3943,7 +3944,21 @@
       "Headphones",
       "Ring doorbell",
       "Barometer",
-      "Bull skull"
+      "Bull skull",
+      "antique mirror",
+      "fake plant",
+      "big clock",
+      "light switch",
+      "tickets",
+      "dress",
+      "letter board",
+      "tile",
+      "camera",
+      "wooden forks",
+      "display shelf",
+      "tassel garland",
+      "retro cameras",
+      "gazelle head"
     ],
     "reject": [
       "Sofa",
@@ -4398,7 +4413,8 @@
       "Mats",
       "Wayne Train",
       "Reavo",
-      "Stolie"
+      "Stolie",
+      "reeves"
     ],
     "reject": [
       "Gretzky",
@@ -5957,7 +5973,8 @@
       "GTA 4",
       "GTA 6",
       "Chinatown Wars",
-      "London 1969"
+      "London 1969",
+      "gtv 5"
     ],
     "reject": [
       "Saints Row",
@@ -6494,7 +6511,9 @@
       "The Cheechoo Train",
       "Seto",
       "Patty Marleau",
-      "Heater"
+      "Heater",
+      "reeves",
+      "ryan reeves"
     ],
     "reject": [
       "Crosby",
@@ -6756,7 +6775,8 @@
       "Toph's Mom",
       "Foo Foo",
       "The Owl",
-      "Twinkletoes"
+      "Twinkletoes",
+      "jun"
     ],
     "reject": [
       "Neytiri",
@@ -10340,7 +10360,8 @@
       "Aurora",
       "Trundle",
       "Seju",
-      "Tryn"
+      "Tryn",
+      "sejuona"
     ],
     "reject": [
       "Garen",
@@ -11145,7 +11166,8 @@
       "thatch",
       "Hib",
       "Cap",
-      "Grid"
+      "Grid",
+      "ashe"
     ],
     "reject": [
       "Jäger",
@@ -11685,7 +11707,8 @@
       "burn heals",
       "Canari Bread",
       "Mental Herb",
-      "Poke Flute"
+      "Poke Flute",
+      "healing potion"
     ],
     "reject": [
       "Poké Ball",
@@ -12490,7 +12513,8 @@
       "Synchronized Souls",
       "Forever Forward",
       "Plated",
-      "Crushers"
+      "Crushers",
+      "slightly magical boots"
     ],
     "reject": [
       "Infinity Edge",
@@ -12715,7 +12739,8 @@
       "g7 rifle",
       "spitfire machine gun",
       "r301 rifle",
-      "alternator gun"
+      "alternator gun",
+      "carbine"
     ],
     "reject": [
       "Wingman",
@@ -17203,7 +17228,8 @@
       "w7m",
       "black dragons",
       "yakult brothers",
-      "kungarna"
+      "kungarna",
+      "dark zero"
     ],
     "reject": [
       "McDonald's",
@@ -19358,7 +19384,8 @@
       "iq",
       "mav",
       "Doki",
-      "Fisher"
+      "Fisher",
+      "alib"
     ],
     "reject": [
       "montagne",
@@ -19772,7 +19799,8 @@
       "Infinite Ammo",
       "Over Armor",
       "Hop-Up Booster",
-      "Corrupted Attachment"
+      "Corrupted Attachment",
+      "bronze hcog"
     ],
     "reject": [
       "wingman",
@@ -21542,7 +21570,8 @@
       "War Mage",
       "Order Cleric",
       "Open Palm",
-      "Dragon Sorcerer"
+      "Dragon Sorcerer",
+      "order"
     ],
     "reject": [
       "Barbarian",
@@ -24535,7 +24564,10 @@
       "jose bautista",
       "tony batista",
       "juan guzman",
-      "devon white"
+      "devon white",
+      "alec manoah",
+      "vlad guerrero",
+      "vladimir"
     ],
     "reject": [
       "mcgriff",
@@ -25974,7 +26006,8 @@
       "Garlic cheese",
       "mEHple Nanaimo",
       "Slice of Canada",
-      "Birthday cake"
+      "Birthday cake",
+      "original"
     ],
     "reject": [
       "Glazed",
@@ -26404,7 +26437,9 @@
       "spiral staircase",
       "cistern",
       "scullery",
-      "dining room"
+      "dining room",
+      "kings room",
+      "king's chamber"
     ],
     "reject": [
       "princess",
@@ -28842,7 +28877,15 @@
       "cream soda zero",
       "vanilla coke zero",
       "propel",
-      "diet tonic water"
+      "diet tonic water",
+      "bucked up",
+      "waterloo",
+      "mello yello zero",
+      "squirt zero",
+      "celsius essentials",
+      "zoa energy",
+      "nocco",
+      "c4 smart"
     ],
     "reject": [
       "Orange juice",
@@ -28892,7 +28935,19 @@
       "gluhwein",
       "malort",
       "ice wine",
-      "gose"
+      "gose",
+      "sour",
+      "svedka",
+      "lucano",
+      "crème de noyaux",
+      "suze",
+      "skrewball",
+      "cocchi americano",
+      "martini & rossi",
+      "five farms",
+      "créme de cassis",
+      "gran classico",
+      "bulleit rye"
     ],
     "reject": [
       "Margarita",
@@ -29033,7 +29088,20 @@
       "simon says",
       "hangman",
       "karaoke",
-      "mario kart"
+      "mario kart",
+      "twister game",
+      "mafia game",
+      "ride the bus",
+      "stack cup",
+      "the chameleon",
+      "thread the needle",
+      "kanjam",
+      "sticky notes",
+      "sporcle",
+      "virtual talent show",
+      "quelf",
+      "shot roulette",
+      "don’t say yes"
     ],
     "reject": [
       "Chess",
@@ -29097,7 +29165,18 @@
       "espressona signora",
       "big back",
       "blud",
-      "sixseven"
+      "sixseven",
+      "adrian explain our friend group",
+      "speed",
+      "goblin mode",
+      "touch grass",
+      "aura check",
+      "gigachad",
+      "flex",
+      "karen",
+      "not the mosquito again",
+      "savage",
+      "slay"
     ],
     "reject": [
       "Doge",
@@ -29714,7 +29793,10 @@
       "skip",
       "healing grenade",
       "tripmine",
-      "hailfire spike"
+      "hailfire spike",
+      "magnetic",
+      "spike",
+      "wall"
     ],
     "reject": [
       "nova bomb",
@@ -29748,7 +29830,9 @@
       "freeze",
       "suspend",
       "volatile",
-      "bolt charge"
+      "bolt charge",
+      "armor charge",
+      "diamond lance"
     ],
     "reject": [
       "nova bomb",
@@ -30522,7 +30606,9 @@
       "solstice",
       "srl",
       "guardian games",
-      "queens wrath"
+      "queens wrath",
+      "age of triumph",
+      "bungie 30th anniversary"
     ],
     "reject": [
       "last wish",
@@ -30652,7 +30738,11 @@
       "mute protocol",
       "money heist",
       "showdown",
-      "redacted"
+      "redacted",
+      "road to si",
+      "telly",
+      "arcade",
+      "winter snow brawl"
     ],
     "reject": [
       "thermite",
@@ -30669,7 +30759,8 @@
       "g8",
       "alda",
       "lmg e",
-      "ar 15"
+      "ar 15",
+      "cams"
     ],
     "reject": [
       "mp5",
@@ -30703,7 +30794,16 @@
       "office",
       "cobble",
       "aztec",
-      "747"
+      "747",
+      "tuscan",
+      "shortdust",
+      "stmarc",
+      "baggage",
+      "blacksite",
+      "edin",
+      "port",
+      "season",
+      "de_cbble"
     ],
     "reject": [
       "erangel",
@@ -31128,7 +31228,19 @@
       "f1 25",
       "assetto corsa",
       "trackmania",
-      "daytona usa"
+      "daytona usa",
+      "project gotham racing",
+      "carmageddon",
+      "lego 2k drive",
+      "driver",
+      "le mans ultimate",
+      "raceroom racing experience",
+      "sega rally championship",
+      "outrun 2006",
+      "grand prix legends",
+      "best forklift operator",
+      "crashy laps",
+      "micro machines 2: turbo tournament"
     ],
     "reject": [
       "rocket league",
@@ -31287,7 +31399,14 @@
       "menagerie",
       "onslaught",
       "blind well",
-      "corridors of time"
+      "corridors of time",
+      "grandmaster nightfall",
+      "sparrow racing league",
+      "rift",
+      "momentum control",
+      "exotic mission",
+      "contest of elders",
+      "fireteam ops"
     ],
     "reject": [
       "last wish",
@@ -31371,7 +31490,10 @@
       "he",
       "molotov",
       "incendiary",
-      "decoy"
+      "decoy",
+      "tactical awareness grenade",
+      "snowball",
+      "diversion device"
     ],
     "reject": [
       "semtex",
@@ -31389,7 +31511,16 @@
       "uldren",
       "rhulk",
       "quria",
-      "kelgorath"
+      "kelgorath",
+      "the undying mind",
+      "siva",
+      "xol",
+      "gahlran",
+      "caiatl",
+      "the subjugator",
+      "alak-hul",
+      "draksis",
+      "clovis bray"
     ],
     "reject": [
       "cayde",
@@ -31680,7 +31811,8 @@
       "gym",
       "bedroom",
       "arsenal",
-      "stage"
+      "stage",
+      "master bedroom"
     ],
     "reject": [
       "garage",
@@ -31697,7 +31829,8 @@
       "dining hall",
       "meeting hall",
       "supply",
-      "tower"
+      "tower",
+      "kids bedroom"
     ],
     "reject": [
       "attic",
@@ -31814,7 +31947,18 @@
       "strange coins",
       "enhancement core",
       "motes of light",
-      "herealways piece"
+      "herealways piece",
+      "crucible marks",
+      "exotic shard",
+      "datalattice",
+      "etheric spiral",
+      "neutral element",
+      "runestone",
+      "dark fragments",
+      "deepsight harmonizer",
+      "tincture of queensfoil",
+      "rigid synthcord",
+      "unstable charge of light"
     ],
     "reject": [
       "orbs",
@@ -31830,7 +31974,9 @@
       "jennifer hale",
       "metzen",
       "liam o'brien",
-      "tashinga bepete"
+      "tashinga bepete",
+      "chloe hollings",
+      "chloé hollings"
     ],
     "reject": [
       "troy baker",
@@ -31865,7 +32011,16 @@
       "gun run",
       "tdm",
       "shadowfall",
-      "winter express"
+      "winter express",
+      "pubs",
+      "quads",
+      "straight shot",
+      "king's canyon after dark",
+      "war games",
+      "killing time",
+      "wildcard",
+      "launch royale",
+      "launch"
     ],
     "reject": [
       "gambit",

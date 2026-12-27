@@ -369,6 +369,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   "Matt" (34). Landscape/short screens: `short:` variant (max-height 500px) compacts the round screen.
   Renamed **Lijillion** (James picked it over Bastillion/Squadillion/Aegillion); the setting stays Lijiang Tower, and
   "Lijiang Tower" in prompts.ts sources/hints is the Discord server. Repo, URL path and localStorage keys stay `mattillion`.
+- **2026-12-27**: **Niche answers count** (James: "the MOST frustrating thing as a player is inputting a really really good niche answer
+  that isnt accepted"). All 218 public prompts with hand-written lists read against real sources; most were complete sets, 60 of the ones that stayed were topped up
+  (+996 answers, +2,483 nicknames), and racing-game got a list (RACING_GAMES 1,476: names read off
+  published lists by hand, no script rebuilds it). The group's own rejected guesses count (Alec Manoah, Reeves, Ashe, AK74...). Three
+  fresh sets of answers from pages nobody had tuned for: misses 278 → 70 of 563, 211 → 85 of 352, 263 → 115 of 421 on the first try (games since cut included), then
+  the real ones were added. New matching rules in docs/MATCHING_DESIGN.md. His limit: an answer nobody could ever type isn't worth
+  adding (Troy Baker as the voice of Siris).
 - **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
   dropped ideas and doubts in `docs/lanes/*.md`, now only in git history). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle
