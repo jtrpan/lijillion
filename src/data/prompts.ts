@@ -17630,7 +17630,7 @@ export const PROMPTS: Prompt[] = [
         note: "A British loaf with slashes across the top. Your grandma also wore some." },
       { text: "Panini", aliases: ["Panino", "Sandwich"], tier: "miss", points: 0,
         note: "That's the whole sandwich. We only wanted the outside." },
-      { text: "Laugenstange", aliases: ["Laugenbrötchen", "Laugenbrotchen", "Lye roll", "Pretzel bun", "Pretzel roll", "Laugensemmel"], tier: "deep-cut", points: 85,
+      { text: "Laugenstange", aliases: ["Laugenbrötchen", "Laugenbrotchen", "Lye roll", "Pretzel roll", "Laugensemmel"], tier: "deep-cut", points: 85,
         note: "A pretzel that gave up on the shape. Dipped in lye, like drain cleaner, and delicious." },
       { text: "Semmel", aliases: ["Brötchen", "Brotchen", "Kaisersemmel"], tier: "deep-cut", points: 85,
         note: "The Bavarian word for a bread roll. Ask for a Brötchen in Munich and they'll know you're new." },
