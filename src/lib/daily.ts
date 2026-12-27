@@ -76,7 +76,7 @@ export const PACKS: [string, string[]][] = [
   ["⚔️ League & TFT", ["League of Legends", "LoL Esports", "TFT"]],
   ["🌌 Destiny 2", ["Destiny 2"]],
   ["🟡 Pokémon", ["Pokémon"]],
-  ["🃏 Hearthstone & Battlegrounds", ["Hearthstone", "Battlegrounds"]],
+  ["🃏 Hearthstone", ["Hearthstone", "Battlegrounds"]],
   ["🔺 Apex Legends", ["Apex Legends"]],
   ["🏃 Marathon", ["Marathon"]],
   ["🛡️ Rainbow Six Siege", ["Rainbow Six Siege"]],
@@ -114,7 +114,8 @@ export const packOf = (p: Prompt) => PACKS.find(([, cats]) => cats.includes(p.ca
 const PACK_STORE = "mattillion:off-packs";
 /** Packs renamed or split since 22 Dec 2026: a pack switched off under its old name stays off. */
 const GAME_PACKS = PACKS.slice(0, PACKS.findIndex(([n]) => n === "🎮 Other games") + 1).map(([n]) => n);
-const OLD_PACKS: Record<string, string[]> = { "🎮 Games": GAME_PACKS, "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"], "🎥 Streamers": [] };
+const OLD_PACKS: Record<string, string[]> = { "🎮 Games": GAME_PACKS, "🏒 Sports": ["🏆 Sports", "🏎️ F1"], "🎵 Music": ["🎸 Music"], "🎥 Streamers": [],
+  "🃏 Hearthstone & Battlegrounds": ["🃏 Hearthstone"] };
 export function offPacks(): string[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(PACK_STORE) ?? "[]");

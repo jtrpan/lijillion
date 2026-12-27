@@ -263,10 +263,10 @@ test("words every JavaScript object knows are just words", () => {
 });
 
 test("a pack switched off under its old name stays off", () => {
-  const store: Record<string, string> = { "mattillion:off-packs": JSON.stringify(["🏒 Sports", "🎵 Music", "🎤 K-pop"]) };
+  const store: Record<string, string> = { "mattillion:off-packs": JSON.stringify(["🏒 Sports", "🎵 Music", "🎤 K-pop", "🃏 Hearthstone & Battlegrounds"]) };
   Object.assign(globalThis, { localStorage: { getItem: (k: string) => store[k] ?? null } });
   try {
-    assert.deepEqual(offPacks(), ["🏆 Sports", "🏎️ F1", "🎸 Music", "🎤 K-pop"]);
+    assert.deepEqual(offPacks(), ["🏆 Sports", "🏎️ F1", "🎸 Music", "🎤 K-pop", "🃏 Hearthstone"]);
     assert.ok(offPacks().every((n) => PACKS.some(([p]) => p === n)));
   } finally {
     Reflect.deleteProperty(globalThis, "localStorage");
