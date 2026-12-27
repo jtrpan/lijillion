@@ -359,8 +359,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   random by game tier (`CATEGORY_TIERS` + `TIER_SHARE` in prompts.ts; `pickCategories` in daily.ts). James's ranking since
   2026-12-27: tier 1 Overwatch, Deadlock, Siege, F1, Friend Group, Our Campaign · tier 2 Destiny 2, League (+esports), Apex,
   Marathon · tier 3 Halo, Mario Kart, Smash (they grew up on those), Valorant, Pokémon, CoD, Hearthstone/BG, Smite, D&D,
-  Root/Catan, TFT, Civ V · tier 4 (super rare, never removed) Monster Hunter, BG3, StarCraft II, about 5 times in 200 matches
-  between them · everything else misc (Matt's stuff stays). 7 different games per match (`gameOf` folds LoL+esports, HS+BG, NHL+Sens, D&D+campaign...); each category
+  Root/Catan, TFT, Civ V · tier 4 (rarely played: three of the group or fewer) Monster Hunter, BG3, StarCraft II, For Honor,
+  Counter-Strike, about 1 match in 14 between them · everything else misc (Matt's stuff stays). 7 different games per match (`gameOf` folds LoL+esports, HS+BG, NHL+Sens, D&D+campaign...); each category
   rotates its prompts (a pass's first third never repeats the last pass's end); the 60-day swap prefers the same category,
   else a weighted pick. Cycles/THEME/GROUP-first dealing are gone. Over a year: ~2.2 tier-1 rounds a match, but Deadlock
   has 4 prompts, OW 11, F1 10: **tier 1 needs dozens more prompts each** (then tier-3 games with none yet: Gigantic,
@@ -377,6 +377,11 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   the real ones were added. New matching rules in docs/MATCHING_DESIGN.md. His limit: an answer nobody could ever type isn't worth
   adding (Troy Baker as the voice of Siris).
 - **2026-12-27**: roblox-game is cut (James: "None of us play roblox"). Do not add it back.
+- **2026-12-27**: **Rarely played games stay small** (James: "Only keep For Honor and CS. But this level of 'rarely played' (<=3 group
+  member players) should be small. Monster Hunter, BG3, Starcraft, For Honor, World of Tanks, War Thunder, Guild Wars, etc"). All 19
+  Fortnite, Tarkov, PUBG and Battlefield prompts are cut: do not add them back. For Honor and Counter-Strike keep three easy prompts
+  each, in categories of their own. At most three prompts per tier-4 game,
+  none that only a regular could answer. No prompts about games the group does not play.
 - **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
   dropped ideas and doubts in `docs/lanes/*.md`, now only in git history). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle

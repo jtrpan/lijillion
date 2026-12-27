@@ -93,6 +93,8 @@ export const PACKS: [string, string[]][] = [
   ["👾 StarCraft II", ["StarCraft II"]],
   ["🌧️ Risk of Rain 2", ["Risk of Rain 2"]],
   ["🪂 Helldivers 2", ["Helldivers 2"]],
+  ["🗡️ For Honor", ["For Honor"]],
+  ["🧨 Counter-Strike", ["Counter-Strike"]],
   ["🎮 Other games", ["Games"]],
   ["♟️ Board games", ["Board Games"]],
   ["🏎️ F1", ["F1"]],

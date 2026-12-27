@@ -30244,88 +30244,6 @@
       "tourism"
     ]
   },
-  "fortnite-place": {
-    "accept": [
-      "tilted",
-      "pleasant park",
-      "retail",
-      "salty springs",
-      "moisty mire",
-      "dusty depot",
-      "neo tilted",
-      "starry suburbs"
-    ],
-    "reject": [
-      "skull town",
-      "erangel",
-      "durr burger"
-    ]
-  },
-  "fortnite-heal": {
-    "accept": [
-      "medkit",
-      "minis",
-      "chug jug",
-      "slurp",
-      "campfire",
-      "mushroom",
-      "bandage bazooka",
-      "klomberry"
-    ],
-    "reject": [
-      "pistol",
-      "launch pad",
-      "patch kit"
-    ]
-  },
-  "tarkov-boss": {
-    "accept": [
-      "killa",
-      "tagilla",
-      "reshala",
-      "glukhar",
-      "the goons",
-      "sanitar",
-      "santa",
-      "povodyr"
-    ],
-    "reject": [
-      "prapor",
-      "fence",
-      "tarkov"
-    ]
-  },
-  "tarkov-map": {
-    "accept": [
-      "customs",
-      "factory",
-      "woods",
-      "labs",
-      "streets",
-      "interchange",
-      "icebreaker",
-      "end of the line"
-    ],
-    "reject": [
-      "suburbs",
-      "erangel",
-      "dust 2"
-    ]
-  },
-  "tarkov-trader": {
-    "accept": [
-      "prapor",
-      "therapist",
-      "fence",
-      "mechanic",
-      "jaeger",
-      "btr driver"
-    ],
-    "reject": [
-      "killa",
-      "customs"
-    ]
-  },
   "for-honor-hero": {
     "accept": [
       "warden",
@@ -30341,39 +30259,6 @@
       "knight",
       "samurai",
       "genji"
-    ]
-  },
-  "battlefield-game": {
-    "accept": [
-      "bf1",
-      "battlefield 4",
-      "2042",
-      "bf5",
-      "bad company 2",
-      "hardline",
-      "1942",
-      "battlefield online"
-    ],
-    "reject": [
-      "call of duty",
-      "halo",
-      "battlefield 7"
-    ]
-  },
-  "pubg-map": {
-    "accept": [
-      "erangel",
-      "miramar",
-      "sanhok",
-      "vikendi",
-      "taego",
-      "rondo",
-      "camp jackal"
-    ],
-    "reject": [
-      "tilted towers",
-      "dust 2",
-      "verdansk"
     ]
   },
   "smite-jungler": {
@@ -30828,23 +30713,6 @@
       "operator"
     ]
   },
-  "pubg-gun": {
-    "accept": [
-      "m416",
-      "akm",
-      "kar98",
-      "awm",
-      "ump",
-      "scar",
-      "groza",
-      "flare gun"
-    ],
-    "reject": [
-      "pan",
-      "smoke",
-      "ray gun"
-    ]
-  },
   "apex-hop-up": {
     "accept": [
       "turbocharger",
@@ -31026,39 +30894,6 @@
       "arrows"
     ]
   },
-  "fortnite-vehicle": {
-    "accept": [
-      "shopping cart",
-      "plane",
-      "baller",
-      "choppa",
-      "brute",
-      "boar",
-      "boat",
-      "delorean"
-    ],
-    "reject": [
-      "tilted towers",
-      "chug jug",
-      "horse armor"
-    ]
-  },
-  "tarkov-loot": {
-    "accept": [
-      "gpu",
-      "ledx",
-      "bitcoin",
-      "red keycard",
-      "kappa",
-      "moonshine",
-      "teapot"
-    ],
-    "reject": [
-      "ak47",
-      "killa",
-      "customs"
-    ]
-  },
   "for-honor-mode": {
     "accept": [
       "duel",
@@ -31167,23 +31002,6 @@
       "killjoy",
       "chamber",
       "neon"
-    ]
-  },
-  "pubg-vehicle": {
-    "accept": [
-      "uaz",
-      "dacia",
-      "motorcycle",
-      "buggy",
-      "boat",
-      "mirado",
-      "jet ski",
-      "helicopter"
-    ],
-    "reject": [
-      "tank",
-      "horse",
-      "erangel"
     ]
   },
   "apex-creature": {
@@ -31311,69 +31129,6 @@
       "tiandi"
     ]
   },
-  "for-honor-viking": {
-    "accept": [
-      "raider",
-      "berserker",
-      "valk",
-      "warlord",
-      "shaman",
-      "varangian guard"
-    ],
-    "reject": [
-      "warden",
-      "orochi"
-    ]
-  },
-  "for-honor-samurai": {
-    "accept": [
-      "orochi",
-      "kensei",
-      "shugoki",
-      "shinobi",
-      "hitokiri",
-      "arakure"
-    ],
-    "reject": [
-      "warden",
-      "raider",
-      "tiandi"
-    ]
-  },
-  "battlefield-map": {
-    "accept": [
-      "metro",
-      "locker",
-      "shanghai",
-      "caspian border",
-      "karkand",
-      "sinai",
-      "zavod",
-      "kaleidoscope"
-    ],
-    "reject": [
-      "dust 2",
-      "erangel",
-      "nuketown"
-    ]
-  },
-  "tarkov-faction": {
-    "accept": [
-      "usec",
-      "bear",
-      "scavs",
-      "rogues",
-      "raiders",
-      "cultists",
-      "black division",
-      "morana"
-    ],
-    "reject": [
-      "prapor",
-      "killa",
-      "customs"
-    ]
-  },
   "destiny-activity": {
     "accept": [
       "raid",
@@ -31396,23 +31151,6 @@
       "last wish",
       "gjallarhorn",
       "tower"
-    ]
-  },
-  "fortnite-gun": {
-    "accept": [
-      "pump",
-      "scar",
-      "rpg",
-      "minigun",
-      "heavy sniper",
-      "drum gun",
-      "deagle",
-      "zapotron"
-    ],
-    "reject": [
-      "pickaxe",
-      "medkit",
-      "golden gun"
     ]
   },
   "apex-close-gun": {
@@ -31562,68 +31300,6 @@
       "killjoy"
     ]
   },
-  "for-honor-wu-lin": {
-    "accept": [
-      "shaolin",
-      "tiandi",
-      "nuxia",
-      "jiang jun",
-      "zhanhu",
-      "juren"
-    ],
-    "reject": [
-      "orochi",
-      "shinobi",
-      "warden"
-    ]
-  },
-  "for-honor-outlander": {
-    "accept": [
-      "pirate",
-      "medjay",
-      "ocelotl",
-      "afeera",
-      "khatun",
-      "virtuosa"
-    ],
-    "reject": [
-      "raider",
-      "zhanhu"
-    ]
-  },
-  "csgo-major-winner": {
-    "accept": [
-      "astralis",
-      "navi",
-      "faze",
-      "fnatic",
-      "vitality",
-      "cloud9",
-      "gambit",
-      "ldlc"
-    ],
-    "reject": [
-      "g2",
-      "liquid",
-      "tsm"
-    ]
-  },
-  "fortnite-boss": {
-    "accept": [
-      "midas",
-      "meowscles",
-      "darth vader",
-      "peter griffin",
-      "brutus",
-      "storm king",
-      "highcards"
-    ],
-    "reject": [
-      "pikachu",
-      "shaxx",
-      "goku"
-    ]
-  },
   "ow-subrole": {
     "accept": [
       "flanker",
@@ -31718,72 +31394,6 @@
       "kiriko",
       "mercy",
       "ana"
-    ]
-  },
-  "tarkov-gun": {
-    "accept": [
-      "m4",
-      "ak",
-      "mosin",
-      "mp5",
-      "vector",
-      "ppsh",
-      "hk416",
-      "ak 50"
-    ],
-    "reject": [
-      "awp",
-      "needler",
-      "killa"
-    ]
-  },
-  "tarkov-med": {
-    "accept": [
-      "salewa",
-      "ifak",
-      "ai2",
-      "morphine",
-      "grizzly",
-      "ibuprofen",
-      "vaseline"
-    ],
-    "reject": [
-      "ledx",
-      "medigel",
-      "bandaid"
-    ]
-  },
-  "battlefield-class": {
-    "accept": [
-      "assault",
-      "medic",
-      "engineer",
-      "support",
-      "recon",
-      "pilot",
-      "enforcer"
-    ],
-    "reject": [
-      "wizard",
-      "tank buster",
-      "healer"
-    ]
-  },
-  "fortnite-ltm": {
-    "accept": [
-      "50v50",
-      "playground",
-      "team rumble",
-      "solid gold",
-      "floor is lava",
-      "impostors",
-      "zero build",
-      "fog of war"
-    ],
-    "reject": [
-      "solos",
-      "dust 2",
-      "gambit"
     ]
   },
   "siege-site-clubhouse": {
