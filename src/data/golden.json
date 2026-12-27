@@ -16264,7 +16264,10 @@
       "mop",
       "hose",
       "Polo",
-      "Chlorine test kit"
+      "Chlorine test kit",
+      "quad bike",
+      "spinal collar",
+      "rash guard"
     ],
     "reject": [
       "Bikini",
@@ -16411,7 +16414,14 @@
       "Cortisone cream",
       "Blister pads",
       "Accident report form",
-      "Barf bag"
+      "Barf bag",
+      "headlamp",
+      "forceps",
+      "gravol",
+      "nail clippers",
+      "condoms",
+      "pulse oximeter",
+      "bandana"
     ],
     "reject": [
       "Chainsaw",
