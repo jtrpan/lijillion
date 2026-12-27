@@ -95,18 +95,23 @@ export async function connect(code: string, me: string, onMsg: (m: Msg) => void)
   const secret = await crypto.subtle.importKey("raw", await hash(`lijillion key ${code}`), "AES-GCM", false, ["encrypt", "decrypt"]);
   const topic = "lijillion/" + [...new Uint8Array(await hash(`lijillion room ${code}`))].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
   const links = new Map<string, { pc: RTCPeerConnection; ch?: RTCDataChannel }>();
-  const seen = new Set<string>();
+  const seen = new Set<string>(), sealed = new Set<string>();
+  const once = (set: Set<string>, x: string) => {
+    if (set.has(x)) return false;
+    set.add(x);
+    if (set.size > 600) for (const y of [...set].slice(0, 300)) set.delete(y);
+    return true;
+  };
 
   const take = (json: string) => {
     let m: Msg & { id: string; to?: string; sdp?: RTCSessionDescriptionInit };
     try { m = JSON.parse(json); } catch { return; }
-    if (typeof m?.id !== "string" || typeof m.from !== "string" || m.from === me || (m.to && m.to !== me) || seen.has(m.id)) return;
-    seen.add(m.id);
-    if (seen.size > 600) for (const x of [...seen].slice(0, 300)) seen.delete(x);
+    if (typeof m?.id !== "string" || typeof m.from !== "string" || m.from === me || (m.to && m.to !== me) || !once(seen, m.id)) return;
     if (m.t === "rtc") void shake(m.from, m.sdp).catch(() => undefined);
     else onMsg(m);
   };
   const relays = RELAYS.map((url) => relay(url, topic, (b) => {
+    if (!once(sealed, b.slice(0, 12).join())) return; // the other relay's copy, or my own coming back: not worth unscrambling
     crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, secret, b.slice(12)).then((d) => take(dec.decode(d)), () => undefined); // not ours: someone else's junk
   }));
   const isOpen = (peer: string) => { const l = links.get(peer); return l?.ch?.readyState === "open" && l.pc.connectionState === "connected"; };
@@ -115,7 +120,10 @@ export async function connect(code: string, me: string, onMsg: (m: Msg) => void)
     for (const [peer, l] of links) if (isOpen(peer)) try { l.ch!.send(json); } catch { /* the relay has it too */ }
     const iv = crypto.getRandomValues(new Uint8Array(12));
     void crypto.subtle.encrypt({ name: "AES-GCM", iv }, secret, enc.encode(json)).then((c) => {
-      const b = new Uint8Array([...iv, ...new Uint8Array(c)]);
+      const b = new Uint8Array(12 + c.byteLength);
+      b.set(iv);
+      b.set(new Uint8Array(c), 12);
+      once(sealed, iv.join());
       for (const r of relays) r.send(b);
     });
   };

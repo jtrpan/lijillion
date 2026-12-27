@@ -1,7 +1,7 @@
-import { type CSSProperties, useEffect, useMemo, useState } from "react";
+import { type CSSProperties, useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { Prompt, Tier } from "../data/prompts.ts";
-import { loadLists } from "../lib/lists-browser.ts";
-import { CAPPED, judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
+import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
+import { CAPPED, judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, search, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
@@ -108,7 +108,7 @@ function TowerChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
         return (
           <span
             key={i}
-            className={`pin-in absolute grid size-7 place-items-center rounded-[40%] bg-gradient-to-b from-[#7a1020] to-[#3a0810] text-xs font-black text-white ring-2 ${RING[tier]}`}
+            className={`pin-in absolute grid size-7 place-items-center rounded-[40%] bg-linear-to-b from-[#7a1020] to-[#3a0810] text-xs font-black text-white ring-2 ${RING[tier]}`}
             style={{ left: left(at[i].x), top: `${at[i].y}%`, "--d": `${0.35 + i * 0.22}s` } as CSSProperties}
             title={`Round ${i + 1}: ${TIERS[tier].label}`}
           >
@@ -121,15 +121,19 @@ function TowerChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
 }
 
 // ── Scoreboard row: tap for every answer, a search that scores anything, and the Play of the Game.
-function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; failed: boolean }) {
-  const [q, setQ] = useState("");
+function Explorer({ prompt }: { prompt: Prompt }) {
+  // Reopening a finished game skips GameScreen, so the answers may not be in yet.
+  const [ready, setReady] = useState(() => isReady(prompt));
+  const [failed, setFailed] = useState(false);
+  useEffect(() => void (ready || prepare(prompt).then(() => setReady(true), () => setFailed(true))), [prompt]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [typed, setQ] = useState("");
+  const q = useDeferredValue(typed); // the box keeps up with the typing, however long the list takes
   const [only, setOnly] = useState<Tier | "all">("all");
   const [shown, setShown] = useState(100);
-  const all = useMemo(
-    () => (ready ? validAnswers(prompt) : prompt.answers.filter((a) => a.tier !== "miss")).slice().sort((a, b) => TIERS[b.tier].points - TIERS[a.tier].points),
-    [prompt, ready],
-  );
-  const counts = useMemo(() => Object.fromEntries(ORDER.map((t) => [t, all.filter((a) => a.tier === t).length])), [all]);
+  const { all, counts } = useMemo(() => {
+    const by = ORDER.map((t) => [t, (ready ? validAnswers(prompt) : prompt.answers ?? []).filter((a) => a.tier === t)] as const);
+    return { all: by.flatMap(([, l]) => l), counts: Object.fromEntries(by.map(([t, l]) => [t, l.length])) };
+  }, [prompt, ready]);
   const verdict = useMemo(() => (ready && key(q) ? judge(prompt, q) : undefined), [prompt, q, ready]);
   // A Twitch miss gets the same live check as in the game.
   const [live, setLive] = useState<Outcome | "checking">();
@@ -145,14 +149,16 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
   const v = live && live !== "checking" ? live : verdict;
   const k = key(q);
   const searching = k !== "";
-  const keys = useMemo(() => (searching ? all.map((a) => [a.text, ...(a.aliases ?? [])].map(key).join("|")) : []), [all, searching]); // once, not per letter: 225k games
   // The answer the judge matched is always listed, whatever nickname or typo found it.
-  const list = all.filter((a, i) => (only === "all" || a.tier === only) && (!searching || a.text === v?.matched || keys[i].includes(k)));
+  const list = useMemo(() => {
+    const found = searching && ready ? search(prompt, k) : undefined;
+    return all.filter((a) => (only === "all" || a.tier === only) && (!found || a.text === v?.matched || found.has(a)));
+  }, [all, only, k, v?.matched]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="space-y-3 pt-3">
       <input
-        value={q}
+        value={typed}
         onChange={(e) => {
           setQ(e.target.value);
           setShown(100);
@@ -221,7 +227,7 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
   );
 }
 
-function BoxScore({ run, ready, failed }: { run: Run; ready: boolean; failed: boolean }) {
+function BoxScore({ run }: { run: Run }) {
   const [open, setOpen] = useState<number>();
   return (
     <section aria-labelledby="boxscore">
@@ -260,7 +266,7 @@ function BoxScore({ run, ready, failed }: { run: Run; ready: boolean; failed: bo
                   </div>
                   {o?.message && <p className="mt-2 text-sm text-ink/75">{o.message}</p>}
                   {o?.capped && <p className="mt-1 text-sm text-ink/75">{CAPPED}</p>}
-                  <Explorer prompt={p} ready={ready} failed={failed} />
+                  <Explorer prompt={p} />
                 </div>
               )}
             </li>
@@ -289,10 +295,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
   const rank = rankFor(pts);
   const share = shareText(run.label, run.outcomes);
   const [copied, setCopied] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-  // Reopening a finished game skips GameScreen, so the big answer lists may not be loaded yet.
-  useEffect(() => void loadLists(run.prompts).then(() => setReady(true), () => setFailed(true)), [run.prompts]);
+  useEffect(() => void prepareRest(run.prompts), [run.prompts]); // so that a tapped round opens at once
   const daily = run.mode === "daily";
 
   return (
@@ -334,7 +337,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
       </div>
       <p className="-mt-5 text-center text-xs text-ink/65">The copied result has no answers, so no spoilers.</p>
 
-      <BoxScore run={run} ready={ready} failed={failed} />
+      <BoxScore run={run} />
 
       <section aria-labelledby="ranks">
         <h3 id="ranks" className="mb-2 text-xs font-bold tracking-[.2em] text-ink/55 uppercase">

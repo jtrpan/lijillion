@@ -1,65 +1,106 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig, minifySync, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 // @ts-ignore: plain-JS dev tool, no types needed
 import promptEditor from "./scripts/prompt-editor.mjs";
+import { answersFile } from "./src/lib/files-built.ts";
 import { unveil } from "./src/lib/veil.ts";
 
-const VEIL = fileURLToPath(new URL("./src/lib/veil.ts", import.meta.url));
+const at = (f: string) => fileURLToPath(new URL(f, import.meta.url));
+const VEIL = at("./src/lib/veil.ts"), BANK = at("./src/data/prompts.ts"), LISTS = at("./src/data/lists/"), COMMON = at("./src/data/common.json");
+const sha = (s: string) => createHash("sha1").update(s).digest("hex");
+const js = JSON.stringify;
 
-/** Adds a version to each answer list in asset-manifest.json: the lists keep their names, so this is how sw.js sees which ones changed. */
-function listVersions(): Plugin {
-  return { name: "lijillion-list-versions", apply: "build", writeBundle({ dir }) {
-    const file = `${dir}/asset-manifest.json`, m = JSON.parse(readFileSync(file, "utf8")) as Record<string, { file: string; v?: string }>;
-    for (const f of Object.values(m)) if (f.file.startsWith("assets/answers/")) {
-      const js = readFileSync(`${dir}/${f.file}`, "utf8");
-      if (/^\s*import\b/.test(js)) throw new Error(`${f.file} imports another file: see veilAnswers() for why it must stand alone`);
-      f.v = createHash("sha1").update(js).digest("hex").slice(0, 8);
-    }
-    writeFileSync(file, JSON.stringify(m));
-  } };
-}
-
-/** Production builds ship the prompt bank and the answer lists veiled (see src/lib/veil.ts), so the bundle doesn't spoil answers. */
-function veilAnswers(): Plugin {
-  // The lists carry their own copy of unveil(). Importing it would point them at the main bundle, and a list from another
-  // build (a deploy during a match, an old cached copy) would then start that build's whole game on top of the running one.
-  const own = stripTypeScriptTypes(readFileSync(VEIL, "utf8")).replace("export const", "const");
-  const wrap = (json: string, exports: string, code = `import { unveil } from ${JSON.stringify(VEIL)};`) => `${code}\nconst d = JSON.parse(unveil(${JSON.stringify(unveil(json))}));\n${exports}`;
+/**
+ * Production builds ship the answers veiled (src/lib/veil.ts), so the files don't spoil them, and in parts, so an update only downloads
+ * what it changed and the first screen waits for none of them:
+ *   assets/index-<hash>.js    the game; the same file until the code changes
+ *   assets/bank-<hash>.js     every prompt's id, category, text and list name, the texts and schedules of prompts.ts, and the version of every file below
+ *   assets/answers/<category>.txt    the rest of that category's prompts, answers included
+ *   assets/answers/<LIST>.json.js    a generated list
+ *   assets/answers/common.txt    the words that are never autocorrected
+ * The answer files keep their names from build to build (a tab opened before a deploy still finds them), so they start with their
+ * version: "//1a2b3c". After that a line is one piece: veiled JSON, in quotes. Big lists are cut up, so a phone can read them a bit at a time.
+ * The lists are scripts too, because that is how builds before 27 Dec 2026 load them, in tabs still open. They stand alone:
+ * importing the game's own files would start another build's whole game on top of the running one.
+ */
+function answers(): Plugin {
+  const veiled = (x: unknown) => js(unveil(js(x)));
+  const file = (lines: string[], head = "", tail = "") => { const text = `${head}${lines.join("\n")}\n${tail}`, v = sha(text).slice(0, 6); return { v, text: `//${v}\n${text}` }; };
+  type List = { name: string; shortForms?: string; tiers: Record<string, string[]>; exact?: string[]; aliases?: Record<string, string> };
+  const cut = <T,>(l: T[], n = 1500) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, (i + 1) * n));
+  const pieces = ({ name, shortForms, tiers, exact = [], aliases = {} }: List) => [
+    { name, shortForms, tiers: {} }, // where it came from (source, date, query) stays in src/data/lists
+    ...Object.entries(tiers).flatMap(([t, names]) => cut(names).map((x) => ({ tiers: { [t]: x } }))),
+    ...cut(exact).map((x) => ({ exact: x })),
+    ...cut(Object.entries(aliases)).map((x) => ({ aliases: Object.fromEntries(x) })),
+  ];
+  type Raw = { id: string; category: string; prompt: string; alsoValid?: string; placeholder?: boolean; sources?: unknown; rules?: unknown };
+  let bank = "", names: string[] = [], out = new Map<string, { v: string; text: string }>();
+  const unused = new Set<string>();
   return {
-    name: "lijillion-veil",
+    name: "lijillion-answers",
     apply: "build",
     enforce: "pre",
-    // Lists become virtual modules ("\0veil:…"), so Vite's JSON plugin never sees the veiled text.
-    async resolveId(source, importer) {
-      if (!/\/data\/lists\/[^/]+\.json$/.test(source)) return;
-      const r = await this.resolve(source, importer, { skipSelf: true });
-      return r && "\0veil:" + r.id + ".js"; // must not end in .json
-    },
-    load(id) {
-      if (id.startsWith("\0veil:")) return wrap(readFileSync(id.slice(6, -3), "utf8"), "export default d;", own);
-    },
-    async transform(_code, id) {
-      const file = id.split("?")[0];
-      if (!file.endsWith("/src/data/prompts.ts")) return;
-      const m = await import(pathToFileURL(file).href + "?veil=" + Date.now());
+    async buildStart() {
+      const m = await import(pathToFileURL(BANK).href + "?build=" + Date.now());
+      out = new Map();
+      names = Object.keys(m);
       // Held-back prompts (placeholder: true) are never dealt, so their text doesn't ship either. Nor do `sources` and `rules`:
       // the game never shows them, only whoever edits the file does.
-      type Raw = { placeholder?: boolean; sources?: unknown; rules?: unknown };
-      const bank = { ...m, PROMPTS: m.PROMPTS.filter((p: Raw) => !p.placeholder).map(({ sources: _s, rules: _r, ...p }: Raw) => p) };
-      return wrap(JSON.stringify(bank), Object.keys(m).map((n) => `export const ${n} = d.${n};`).join("\n"));
+      const prompts = (m.PROMPTS as Raw[]).filter((p) => !p.placeholder), files: Record<string, string[]> = {};
+      const same = new Map<string, string>();
+      for (const { id, category, sources: _s, rules: _r, ...body } of prompts) {
+        const f = answersFile(category);
+        if ((same.get(f) ?? category) !== category) throw new Error(`"${category}" and "${same.get(f)}" would share ${f}`);
+        same.set(f, category);
+        (files[f] ??= []).push(veiled([id, body]));
+      }
+      for (const f in files) out.set(f, file(files[f]));
+      out.set("common.txt", file([veiled(JSON.parse(readFileSync(COMMON, "utf8")))]));
+      const used = new Set(prompts.map((p) => p.alsoValid));
+      const head = `${minifySync("veil.js", stripTypeScriptTypes(readFileSync(VEIL, "utf8")).replaceAll("export const", "const")).code}\nexport default[\n`;
+      for (const f of readdirSync(LISTS)) {
+        const list = JSON.parse(readFileSync(LISTS + f, "utf8")) as List;
+        out.set(`${f}.js`, file(pieces(list).map((x) => veiled(x) + ","), head, "].map(s=>JSON.parse(unveil(s))).reduce(join,{})\n"));
+        if (!used.has(list.name)) unused.add(`${f}.js`); // no prompt asks for it: there for older tabs, not saved for offline play
+      }
+      const light = { ...m, PROMPTS: prompts.map(({ id, category, prompt, alsoValid }) => ({ id, category, prompt, alsoValid })) };
+      const versions = Object.fromEntries([...out].filter(([f]) => !unused.has(f)).map(([f, { v }]) => [f, v]));
+      bank = `globalThis.lijillion={bank:${veiled(light)},files:${js(versions)}};\n`;
+    },
+    // Dev reads src/data directly; a build reads the files above.
+    async resolveId(source, importer) {
+      if (source === "./files.ts" && importer?.endsWith("/lists-browser.ts")) return this.resolve("./files-built.ts", importer, { skipSelf: true });
+    },
+    load(id) {
+      if (id.split("?")[0] === BANK) return `import { unveil } from ${js(VEIL)};\ndeclare const lijillion: { bank: string };\nconst d = JSON.parse(unveil(lijillion.bank));\n${names.map((n) => `export const ${n} = d.${n};`).join("\n")}`;
+    },
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: `assets/bank-${sha(bank).slice(0, 8)}.js`, source: bank });
+      for (const [f, { text }] of out) this.emitFile({ type: "asset", fileName: `assets/answers/${f}`, source: text });
+      // For a tab opened before 27 Dec 2026 that hasn't started a game yet. Delete this line in January.
+      this.emitFile({ type: "asset", fileName: "assets/common-DM_eSMMP.js", source: `export default ${readFileSync(COMMON, "utf8")}` });
+    },
+    // The bank runs first (module scripts keep their order), and both download at once. The game's own file never names it, or every new prompt would rename the game too.
+    transformIndexHtml: { order: "post", handler: (html) => html.replace(/<script type="module"/, `<script type="module" crossorigin src="./assets/bank-${sha(bank).slice(0, 8)}.js"></script>\n    $&`) },
+    /** asset-manifest.json: every file sw.js saves for offline play, with the version of the ones whose names never change. */
+    writeBundle({ dir }) {
+      const path = `${dir}/asset-manifest.json`;
+      type Entry = { file: string; css?: string[]; assets?: string[]; v?: string };
+      const built = Object.values(JSON.parse(readFileSync(path, "utf8")) as Record<string, Entry>).map(({ file, css, assets }): Entry => ({ file, css, assets }));
+      const all = [...built, ...[...out].filter(([f]) => !unused.has(f)).map(([f, { v }]): Entry => ({ file: `assets/answers/${f}`, v }))];
+      writeFileSync(path, js({ ...all }));
     },
   };
 }
 
 // base "./" = relative asset paths, so the same build works on Vercel, Netlify or a GitHub Pages sub-path.
 // promptEditor: dev-only (`npm run edit`), serves the /__editor API behind editor.html.
-// asset-manifest.json lists every chunk, so the service worker can precache all answer lists for offline play.
-// Answer lists keep the same file name across deploys (no content hash): a tab or installed app opened before a deploy
-// still finds them. With hashed names it got a 404, and the game quietly judged with the hand answers only.
-export default defineConfig({ base: "./", build: { manifest: "asset-manifest.json", rollupOptions: { output: {
-  chunkFileNames: (c) => (c.facadeModuleId?.startsWith("\0veil:") ? "assets/answers/[name].js" : "assets/[name]-[hash].js") } } }, plugins: [veilAnswers(), listVersions(), react(), tailwindcss(), promptEditor()] });
+// asset-manifest.json: what the service worker saves for offline play.
+// target: Vite's own default (Safari 16.4, Chrome 111, Firefox 114) left older ones with see-through cards and buttons, though the game itself runs there.
+export default defineConfig({ base: "./", build: { manifest: "asset-manifest.json", target: ["safari15.4", "chrome105", "edge105", "firefox104"] }, plugins: [answers(), react(), tailwindcss(), promptEditor()] });

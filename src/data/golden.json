@@ -32774,5 +32774,424 @@
       "akio",
       "tobu"
     ]
+  },
+  "shiori-moment": {
+    "accept": [
+      "possession",
+      "seduced ren",
+      "pick one",
+      "healing bite",
+      "hot spring",
+      "butcher",
+      "friendzoned",
+      "giggled",
+      "silly automaton",
+      "vanished",
+      "girlfriend",
+      "biceps",
+      "underwater",
+      "voice in his head"
+    ],
+    "reject": [
+      "killed akio",
+      "milked a cow",
+      "shook hands with the hatman"
+    ]
+  },
+  "campaign-deal": {
+    "accept": [
+      "tao",
+      "soul vow",
+      "old betsy",
+      "grubble",
+      "lucy",
+      "pirates",
+      "frog",
+      "rat",
+      "shareholder",
+      "xavier",
+      "ferryman",
+      "spare me",
+      "2 gold",
+      "octopus",
+      "stay good",
+      "nina",
+      "handshake"
+    ],
+    "reject": [
+      "annabelle",
+      "sirens",
+      "gavel"
+    ]
+  },
+  "campaign-aegis-hearing": {
+    "accept": [
+      "councilman",
+      "casualties",
+      "grand wizard",
+      "embezzlement",
+      "budget",
+      "missing son",
+      "audit",
+      "lying",
+      "delays",
+      "crowd",
+      "gavel",
+      "safety",
+      "super soldiers"
+    ],
+    "reject": [
+      "skrolk",
+      "truke",
+      "shiori",
+      "rat ogre"
+    ]
+  },
+  "campaign-horse": {
+    "accept": [
+      "chester",
+      "sunshine",
+      "hatman",
+      "bath",
+      "almost eaten",
+      "lucy",
+      "loan",
+      "masla",
+      "stablekeeper",
+      "robot horse",
+      "wolves",
+      "petted"
+    ],
+    "reject": [
+      "annabelle",
+      "octopus",
+      "raidriar"
+    ]
+  },
+  "campaign-ritual-tour": {
+    "accept": [
+      "forest",
+      "tomb",
+      "bells",
+      "lost city",
+      "library",
+      "dont look back",
+      "skeleton",
+      "ren biting",
+      "knight",
+      "mist",
+      "chains",
+      "terracotta army",
+      "earthquake",
+      "floating letters",
+      "who held this sword"
+    ],
+    "reject": [
+      "pigmen",
+      "shiori",
+      "gavel",
+      "golden throne"
+    ]
+  },
+  "campaign-masla": {
+    "accept": [
+      "tea",
+      "coins",
+      "spy",
+      "teapot",
+      "his mom",
+      "shackles",
+      "stablekeeper",
+      "spaceius's tattoo",
+      "he lied",
+      "chickens"
+    ],
+    "reject": [
+      "shiori",
+      "hatman",
+      "annabelle"
+    ]
+  },
+  "wuxia-moment": {
+    "accept": [
+      "takeda",
+      "made tea",
+      "rang a bell",
+      "hourglass",
+      "banished",
+      "101",
+      "breakfast",
+      "healed ren",
+      "slowest runner",
+      "bathroom"
+    ],
+    "reject": [
+      "nina",
+      "married",
+      "annabelle"
+    ]
+  },
+  "campaign-fall": {
+    "accept": [
+      "diajosh",
+      "vending machine",
+      "octopus",
+      "scout",
+      "pants",
+      "the bomb",
+      "rope",
+      "nuke",
+      "piston door",
+      "drawer"
+    ],
+    "reject": [
+      "raidriar",
+      "wuxia",
+      "old betsy"
+    ]
+  },
+  "campaign-reading": {
+    "accept": [
+      "ledger",
+      "captains log",
+      "orders",
+      "quest board",
+      "carry upward",
+      "mirror",
+      "map",
+      "wanted poster",
+      "item description",
+      "lockers"
+    ],
+    "reject": [
+      "sealed archive",
+      "menu",
+      "newspaper"
+    ]
+  },
+  "campaign-time": {
+    "accept": [
+      "clock tower",
+      "zhonya's",
+      "stopwatch",
+      "rewind",
+      "3:17",
+      "percy",
+      "time travel",
+      "the lost city",
+      "villagers",
+      "medkit"
+    ],
+    "reject": [
+      "birthday",
+      "sundial",
+      "initiative"
+    ]
+  },
+  "campaign-sound": {
+    "accept": [
+      "moo",
+      "bell",
+      "squeal",
+      "giggle",
+      "dmc",
+      "eat eat eat",
+      "static",
+      "whistle",
+      "mating call",
+      "ticking",
+      "boom",
+      "tobu kill"
+    ],
+    "reject": [
+      "annabelle",
+      "fart",
+      "gelatinous cube"
+    ]
+  },
+  "campaign-body-part": {
+    "accept": [
+      "hands",
+      "chest",
+      "bald",
+      "ass",
+      "tusk",
+      "udder",
+      "iron stomach",
+      "left arm",
+      "biceps",
+      "ferryman's jaw",
+      "void eyes"
+    ],
+    "reject": [
+      "annabelle",
+      "lance",
+      "kidney"
+    ]
+  },
+  "campaign-liquid": {
+    "accept": [
+      "fentanyl",
+      "milk",
+      "poison",
+      "waterskin",
+      "puke",
+      "hot spring",
+      "amniotic fluid",
+      "magma",
+      "soup",
+      "lake",
+      "injector"
+    ],
+    "reject": [
+      "annabelle",
+      "mercury",
+      "maple syrup"
+    ]
+  },
+  "campaign-boom": {
+    "accept": [
+      "nuke",
+      "library",
+      "lauriel",
+      "matt",
+      "cannons",
+      "spaceius's hand",
+      "burnout",
+      "rings",
+      "campfire",
+      "athel loren"
+    ],
+    "reject": [
+      "annabelle",
+      "diajosh",
+      "old betsy"
+    ]
+  },
+  "campaign-raid-verity": {
+    "accept": [
+      "brazier",
+      "inferno",
+      "deluge",
+      "ruby",
+      "no dms",
+      "flawless",
+      "wedding",
+      "garrick can read",
+      "spreadsheet",
+      "cold harbor",
+      "doors"
+    ],
+    "reject": [
+      "annabelle",
+      "tarrasque"
+    ]
+  },
+  "campaign-clothes": {
+    "accept": [
+      "hat",
+      "pants",
+      "sombrero",
+      "cloak",
+      "shirtless",
+      "kimono",
+      "necklace",
+      "watch",
+      "chef hat",
+      "dress",
+      "robe",
+      "goggles",
+      "camouflage"
+    ],
+    "reject": [
+      "annabelle",
+      "blindfold",
+      "bikini"
+    ]
+  },
+  "campaign-locked": {
+    "accept": [
+      "masla",
+      "nina",
+      "lockbox",
+      "the archive",
+      "tomb",
+      "boar",
+      "warehouse",
+      "spaceius",
+      "scroll",
+      "drawer",
+      "shade",
+      "pods"
+    ],
+    "reject": [
+      "annabelle",
+      "piston door",
+      "grubble"
+    ]
+  },
+  "campaign-money": {
+    "accept": [
+      "horse",
+      "fent",
+      "toll",
+      "lucy",
+      "info",
+      "needles",
+      "bodies",
+      "sombrero",
+      "acid",
+      "bribe",
+      "tea",
+      "expedition"
+    ],
+    "reject": [
+      "annabelle",
+      "infinity blade",
+      "ferrari"
+    ]
+  },
+  "campaign-number": {
+    "accept": [
+      "twenty",
+      "nat 20",
+      "fifty five",
+      "3:17",
+      "11:55",
+      "a hundred",
+      "one thousand",
+      "0%",
+      "nine",
+      "90 minutes",
+      "1.5",
+      "101",
+      "one"
+    ],
+    "reject": [
+      "annabelle",
+      "69",
+      "13",
+      "99",
+      "500"
+    ]
+  },
+  "campaign-colour": {
+    "accept": [
+      "gray",
+      "golden",
+      "violet",
+      "teal",
+      "maroon",
+      "jade",
+      "colorless",
+      "blond",
+      "amber",
+      "ivory"
+    ],
+    "reject": [
+      "annabelle",
+      "plaid",
+      "rainbow"
+    ]
   }
 }

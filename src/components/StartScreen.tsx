@@ -160,7 +160,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
             </span>
           ))}
         </h1>
-        <p className="mt-1 bg-gradient-to-r from-go to-gold bg-clip-text font-arena text-3xl text-transparent">Merry Christmas, boys.</p>
+        <p className="mt-1 bg-linear-to-r from-go to-gold bg-clip-text font-arena text-3xl text-transparent">Merry Christmas, boys.</p>
         <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = body shot. Obscure = team wipe.</p>
       </header>
 
@@ -181,9 +181,11 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           </button>
         </section>
       ) : (
-        <button className={`${BTN_PRIMARY} pulse-ring w-full py-4 text-4xl!`} onClick={onDaily}>
-          {record?.outcomes.length ? "Resume today's match" : "Queue Up"}
-        </button>
+        <div className="pulse-ring">
+          <button className={`${BTN_PRIMARY} w-full py-4 text-4xl!`} onClick={onDaily}>
+            {record?.outcomes.length ? "Resume today's match" : "Queue Up"}
+          </button>
+        </div>
       )}
 
       <Ticker dives={dives} today={today} />

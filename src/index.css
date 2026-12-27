@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Only the code is searched for class names: the prompts and lists are full of words that look like some ("table", "hidden", "ring"). */
+@import "tailwindcss" source(none);
+@source "./**/*.{ts,tsx}";
+@source not "./data";
 
 /* Phones in landscape (and other short screens): the round screen tightens up so the answer box stays in view. */
 @custom-variant short {
@@ -7,7 +10,7 @@
 }
 
 /* Bungee (SIL Open Font License, src/assets/Bungee-OFL.txt): neon-sign lettering for titles and big-play calls. */
-@font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.woff2") format("woff2"); font-display: swap; }
 
 @theme {
   /* The HUD: a heavy condensed italic that phones and computers already have, so there is nothing to download. */
@@ -285,14 +288,15 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes drain { from { stroke-dashoffset: 0; } to { stroke-dashoffset: calc(var(--c) * 1px); } }
 
 /* Nerf This! The mech swells and shakes faster as the fuse gets shorter; the cord round the table burns down with it. No numbers. */
-.bomb { display: block; will-change: transform; animation: bomb 1s ease-in-out infinite; filter: drop-shadow(0 0 calc(6px + 14px * var(--heat)) color-mix(in srgb, #ff3b3b calc(var(--heat) * 100%), #ff4fa3)); }
+.bomb { --heat: 0; display: block; will-change: transform; animation: bomb 1s ease-in-out infinite; }
+.bomb::before { content: ""; position: absolute; z-index: -1; inset: -40%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, #ff3b3b calc(var(--heat) * 100%), #ff4fa3) 30%, transparent); opacity: calc(0.45 + 0.5 * var(--heat)); } /* not a filter: that's drawn again on every frame */
 @keyframes bomb { 0%, 100% { transform: scale(calc(1 + 0.35 * var(--heat))) rotate(-12deg); } 50% { transform: scale(calc(1.18 + 0.5 * var(--heat))) rotate(12deg); } }
 /* It slides from seat to seat while the inner part flies an arc. */
 .bomb-path { position: absolute; z-index: 5; width: 3.4rem; height: 3.4rem; transition: left 0.5s ease-in-out, top 0.5s ease-in-out, translate 0.5s ease-in-out; pointer-events: none; }
 .bomb-throw { display: block; animation: throw 0.5s ease-in-out; }
 @keyframes throw { 50% { transform: translateY(-46px) scale(1.7) rotate(200deg); } to { transform: rotate(360deg); } }
 .arena-ring { position: absolute; inset: 16% 13% 20%; border-radius: 50%; border: 2px dashed rgb(95 227 255 / 0.4); background: radial-gradient(closest-side, rgb(255 79 163 / 0.3), transparent); }
-.arena-fuse { position: absolute; inset: 16% 13% 20%; border-radius: 50%; opacity: 0.6; border: 4px solid color-mix(in srgb, #ff3b3b, #5fe3ff calc(var(--left) * 160%)); mask: conic-gradient(#000 calc(var(--left) * 1turn), transparent 0); }
+.arena-fuse { position: absolute; top: 16%; left: 13%; width: 74%; height: 64%; opacity: 0.6; } /* drawn by Cord (Party.tsx) */
 .seat { position: absolute; translate: -50% -42%; display: flex; flex-direction: column; align-items: center; transition: scale 0.3s, opacity 0.3s; }
 .seat-face { display: grid; place-items: center; border-radius: 50%; border: 4px solid transparent; background: linear-gradient(#131b2c, #131b2c) padding-box, conic-gradient(var(--color-gold) var(--meter), #3a455c 0) border-box; }
 .seat-hot { scale: 1.14; z-index: 2; }
@@ -332,9 +336,12 @@ input:focus-visible { outline-offset: 1px; }
 .drop-letter { display: inline-block; animation: drop-in 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
 @keyframes drop-in { from { transform: translateY(-90px) rotate(-12deg); opacity: 0; } }
 
-/* Queue Up: a slow glowing pulse so it's the obvious thing to press. */
-.pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(249 158 26 / 0.6), 0 0 28px rgb(249 158 26 / 0.4); } 70%, 100% { box-shadow: 0 0 0 18px rgb(249 158 26 / 0), 0 0 28px rgb(249 158 26 / 0.4); } }
+/* Queue Up: a slow glowing pulse so it's the obvious thing to press. Round the button, not on it: only a ready-made ring moves, so nothing is repainted
+   on every frame (an animated box-shadow halved Safari's frame rate). */
+.pulse-ring { position: relative; border-radius: 3px; box-shadow: 0 0 28px rgb(249 158 26 / 0.4); }
+.pulse-ring::before { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none; will-change: transform, opacity; box-shadow: 0 0 0 5px rgb(249 158 26 / 0.6); animation: pulse-ring 2.2s ease-out infinite; }
+.pulse-ring > * { position: relative; }
+@keyframes pulse-ring { 0% { transform: scale(0.98, 0.9); opacity: 0.9; } 70%, 100% { transform: scale(1.06, 1.32); opacity: 0; } }
 
 /* Scoreboard ticker. */
 .ticker { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -347,9 +354,9 @@ input:focus-visible { outline-offset: 1px; }
 
 /* Now playing: a little equaliser. */
 .eq { display: flex; gap: 3px; align-items: flex-end; height: 18px; }
-.eq i { width: 4px; background: var(--color-gold); border-radius: 2px; animation: eq 0.9s ease-in-out infinite; }
+.eq i { width: 4px; height: 18px; background: var(--color-gold); border-radius: 2px; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
 .eq i:nth-child(2) { animation-delay: -0.3s; } .eq i:nth-child(3) { animation-delay: -0.6s; } .eq i:nth-child(4) { animation-delay: -0.15s; }
-@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+@keyframes eq { 0%, 100% { transform: scaleY(0.22); } 50% { transform: none; } }
 
 /* Recap tower chart: each lantern floats up from the ground, one after another, and settles with a little overshoot. */
 .pin-in { transform: translate(-50%, -50%); animation: pin-in 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) var(--d, 0s) both; will-change: transform, opacity; }

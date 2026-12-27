@@ -9,6 +9,7 @@ import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
 import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, rememberPlayed, saveDive, streak } from "./lib/daily.ts";
 import { total, won, type Outcome } from "./lib/scoring.ts";
+import { prepare } from "./lib/lists-browser.ts";
 import { stopSong } from "./lib/music.ts";
 import { cleanCode } from "./lib/session.ts";
 import { ambience, play, setSound, soundOn } from "./lib/sound.ts";
@@ -87,6 +88,16 @@ export default function App() {
     if (!over) play("queue");
     go(over ? { name: "recap", run } : { name: "play", run });
   };
+
+  // The first round of today's match gets ready behind the start screen, so Queue Up starts it at once.
+  useEffect(() => {
+    if (view.name !== "start" || isComplete(dives[today])) return;
+    const t = setTimeout(() => {
+      const rec = dives[today], p = rec ? promptById(rec.ids[rec.outcomes.length]) : freshDive(today, dives)[0];
+      if (p) prepare(p, true).catch(() => undefined);
+    }, 600);
+    return () => clearTimeout(t);
+  }, [view.name, today]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const playUnlimited = () => {
     play("queue");

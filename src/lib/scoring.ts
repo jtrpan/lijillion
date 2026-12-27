@@ -1,7 +1,7 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { index, key, match, type How } from "./match.ts";
 
-export { distance, key, norm, validAnswers } from "./match.ts";
+export { distance, key, norm, search, validAnswers } from "./match.ts";
 
 export const SECONDS = 25;
 export const MAX_POINTS = 700;

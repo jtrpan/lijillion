@@ -45,7 +45,7 @@ export function Stats({ dives, today, onBack }: { dives: Dives; today: string; o
                 <li key={t} className="grid grid-cols-[9.5rem_1fr_2rem] items-center gap-2 text-sm">
                   <TierBadge tier={t} />
                   <span className="h-3 overflow-hidden rounded-full bg-white/10" aria-hidden>
-                    <span className="block h-full rounded-full bg-gradient-to-r from-go to-gold" style={{ width: `${(n / shots) * 100}%` }} />
+                    <span className="block h-full rounded-full bg-linear-to-r from-go to-gold" style={{ width: `${(n / shots) * 100}%` }} />
                   </span>
                   <span className="text-right tabular-nums">{n}</span>
                 </li>

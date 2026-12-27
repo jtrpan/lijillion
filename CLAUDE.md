@@ -30,9 +30,18 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - `src/lib/validate.ts`: bank rules shared by the tests and scripts/check.mjs. `src/lib/lists*.ts`: list registry + loaders.
 - `src/lib/daily.ts`: date keys, dive selection, localStorage records, streaks.
 - Nerf This! (online): `src/lib/party.ts` rules on one Room object, `session.ts` hosting/joining/taking over, `net.ts` relays + WebRTC, `components/Party.tsx`.
-- `src/lib/game.test.ts`: the build gate.
+- `src/lib/game.test.ts`: the build gate. `scripts/qa.mjs`: the browser checks; `.github/workflows/browsers.yml` runs them in Chrome's, Firefox's and Safari's
+  engines on every pull request (`node scripts/qa.mjs --browser firefox|webkit`; WebKit on Linux isn't an iPhone: keyboard, sound and home screen still need one).
+  WebKit's Linux build crashes now and then when a card shakes (a null pointer in its own ThreadedCompositor; `dmesg` shows it), so the checks switch the shake off there.
+- **How a build is split** (`answers()` in vite.config.ts, 2026-12-27): dev reads prompts.ts whole; a build cuts it into `assets/bank-<hash>.js` (questions, settings and every
+  answer file's version, no answers) and `assets/answers/<category>.txt`, next to the lists' `<NAME>.json.js`. So changing an answer changes one small file and
+  the bank, never the game's own file. `src/lib/files-built.ts` reads them (`files.ts` in dev), `lists-browser.ts` decides when: `prepare(p)` before a round, `prepareRest()`
+  behind it. **In a build `p.answers` is undefined until its category is loaded**: check `hasAnswers(p)`, or `await loadAnswers([p])`.
+- **Nothing may freeze the screen**: indexes are built and files read in 6 ms slices (`slices.ts`). In `indexing()` (match.ts) every loop over a whole list needs a `yield`.
+  `scripts/qa.mjs --only heavy --heavy` measures it on a browser slowed down four times.
 - `docs/`: AUDIT (old engine), MATCHING_DESIGN, KRILLION_RESEARCH, MATT_FACTS_NEEDED, PLAN.
-- `public/sw.js`: tiny network-first service worker (offline after first visit).
+- `public/sw.js`: small service worker: the page comes from the network first, files with a version in their name or address from the cache; saves everything
+  for offline play after the first visit, and later only what changed (`asset-manifest.json`).
 
 ## Rules for prompt content
 - **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Nerf This!:
@@ -388,6 +397,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   none that only a regular could answer. No prompts about games the group does not play.
 - **2026-12-27**: The two Marvel Snap prompts are cut, with their lists. Slay the Spire, Risk of Rain 2, Brawlhalla and poker stay
   (James: "leave brawlhalla and slay the spire", "leave ror2 and poker").
+- **2026-12-27**: **Faster** (James: "Optimizations, smoothness, lag, support for different browsers"). First visit 1.35 MB → 0.2 MB, an update of five prompts 1.45 MB → 0.17 MB, longest
+  freeze on the biggest list 6.9 s → 0.15 s (browser slowed down 4×), same verdicts as before on 1.7 million answers. Oldest browsers it's checked in: Safari 15.4's engine, Chrome 107,
+  Firefox 105; anything older gets a message instead of an empty page. Animate `transform` and `opacity` only: an animated box-shadow halved Safari's frame rate.
+- **2026-12-27**: **Nerf This! without the wait** (James: "reports from friends that Nerf This is still laggy"). The mech used to wait for a trip to the host and back on every screen. Now every
+  browser shows an answer on its way by the same rules (`foresee()` in session.ts) and the host's copy replaces it. The host keeps an answer that comes before its turn (`early`), takes guesses in the
+  order they were made (`after`), and waits up to 5 s for one sent before its holder's fuse was out (`done`). Older versions know none of these fields: a match must work with old and new mixed, so
+  **new fields only, never a changed one**. Only the holder's typing is sent, and what the clock moves (`Cord`, `useSecs`) redraws itself, never the whole match. `src/lib/session.test.ts` plays the real code over a bad line.
 - **2026-12-27**: Three mahjong prompts in Board Games (James: "you can add mahjong"): a tile, a winning hand, a word from the table.
   Hong Kong, Chinese, Japanese, American and Singaporean play all count, by their English, Chinese and Japanese names. The pack
   "Hearthstone & Battlegrounds" is called "Hearthstone" now (James) and still covers both; `OLD_PACKS` carries the old name over.

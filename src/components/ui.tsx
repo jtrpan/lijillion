@@ -52,7 +52,7 @@ export function TierBadge({ tier, big }: { tier: Tier; big?: boolean }) {
 }
 
 const CHIP: Record<string, string> = {
-  "K-pop": "bg-gradient-to-r from-bm/20 to-ae/20 text-pink-100 ring-pink-300/40",
+  "K-pop": "bg-linear-to-r from-bm/20 to-ae/20 text-pink-100 ring-pink-300/40",
 };
 export const Chip = ({ category }: { category: string }) => (
   <span className={`inline-block -skew-x-9 rounded-[3px] px-3 py-1 text-xs font-bold tracking-wider uppercase ring-1 ${CHIP[category] ?? "bg-ice/10 text-sky-100 ring-ice/40"}`}>
