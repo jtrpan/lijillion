@@ -25,7 +25,7 @@ function tidy(clip: AudioBuffer) {
 }
 type Clip = ReturnType<typeof tidy>;
 const loaded = new Map<string, Promise<Clip>>();
-const load = (c: AudioContext, url: string) => {
+export const load = (c: AudioContext, url: string) => {
   if (!loaded.has(url)) {
     const p = fetch(url).then((r) => r.arrayBuffer()).then((b) => c.decodeAudioData(b)).then(tidy);
     p.catch(() => loaded.delete(url));

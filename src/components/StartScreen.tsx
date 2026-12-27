@@ -3,7 +3,6 @@ import { useState, type CSSProperties } from "react";
 import { LOGGING, sendFeedback } from "../lib/guesslog.ts";
 import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
-import { Tower } from "./Lijiang.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, TierBadge } from "./ui.tsx";
 
@@ -86,6 +85,18 @@ function Ticker({ dives, today }: { dives: Dives; today: string }) {
   );
 }
 
+const NAV = {
+  loop: "M7 8a4 4 0 1 0 0 8c4 0 6-8 10-8a4 4 0 1 1 0 8c-4 0-6-8-10-8z",
+  days: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4",
+  mech: "M12 3l2.4 5.2L20 7l-2 5 4 3-5 1.3 0 5-5-3-5 3 0-5L2 15l4-3-2-5 5.6 1.2z",
+  cup: "M7 4h10v5a5 5 0 0 1-10 0zM7 5H3c0 4 2 6 4.5 6M17 5h4c0 4-2 6-4.5 6M12 14v4M8 21h8M10 18h4",
+};
+const Icon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d={d} />
+  </svg>
+);
+
 /** A little snow over the town in December and January (it's a Christmas present). */
 function Snow() {
   const m = new Date().getMonth();
@@ -143,8 +154,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
   return (
     <div className="space-y-7 text-center">
       <Snow />
-      <header className="pt-4">
-        <Tower className="mx-auto h-40 animate-bob drop-shadow-[0_0_22px_rgba(242,193,78,.45)]" />
+      <header className="pt-[24vh] short:pt-4">
         <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Lijillion">
           {["LIJILLION"].map((w, j) => (
             <span key={w} className="block">
@@ -178,7 +188,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
         </section>
       ) : (
         <button className={`${BTN_PRIMARY} pulse-ring w-full py-5 font-arena text-2xl font-normal`} onClick={onDaily}>
-          {record?.outcomes.length ? "Resume today's match 🏮" : "Queue Up 🏮"}
+          {record?.outcomes.length ? "Resume today's match" : "Queue Up"}
         </button>
       )}
 
@@ -192,16 +202,16 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
 
       <div className="grid grid-cols-2 gap-2">
         <button className={`${BTN_GHOST} disabled:opacity-40`} disabled={none} onClick={onUnlimited}>
-          ♾️ Practice
+          <Icon d={NAV.loop} /> Practice
         </button>
         <button className={BTN_GHOST} onClick={onArchive}>
-          🗓️ Archive
+          <Icon d={NAV.days} /> Archive
         </button>
         <button className={BTN_GHOST} onClick={onParty}>
-          💥 Nerf This!
+          <Icon d={NAV.mech} /> Nerf This!
         </button>
         <button className={BTN_GHOST} onClick={onStats}>
-          🏆 Career Profile
+          <Icon d={NAV.cup} /> Career Profile
         </button>
       </div>
 

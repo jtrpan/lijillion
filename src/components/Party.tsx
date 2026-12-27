@@ -297,7 +297,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     if (own && e.kind === "ask") setText((t) => t || (e.text ?? "")); // "check your spelling": back in the box, unless they've typed on
     if (e.kind === "pass") playSound({ tier: e.tier, points: e.points, input: e.text } as Outcome);
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
-    if (e.kind === "heart") play("ding");
+    if (e.kind === "heart") play("ding", false);
     if (e.kind === "pop") {
       play("boom");
       cheer(0.6);

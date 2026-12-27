@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Archive } from "./components/Archive.tsx";
-import { Backdrop } from "./components/Lijiang.tsx";
+import { Climb } from "./components/Climb.tsx";
 import { GameScreen, type Run } from "./components/GameScreen.tsx";
 import { Stage } from "./components/Dva.tsx";
 import { Party } from "./components/Party.tsx";
@@ -8,10 +8,11 @@ import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
 import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, rememberPlayed, saveDive, streak } from "./lib/daily.ts";
-import { MAX_POINTS, total, type Outcome } from "./lib/scoring.ts";
+import { total, type Outcome } from "./lib/scoring.ts";
 import { stopSong } from "./lib/music.ts";
 import { cleanCode } from "./lib/session.ts";
-import { setSound, soundOn } from "./lib/sound.ts";
+import { ambience, play, setSound, soundOn } from "./lib/sound.ts";
+import { warmSfx } from "./lib/sfx.ts";
 import { hush } from "./lib/voice.ts";
 import { smooth } from "./components/ui.tsx";
 
@@ -52,6 +53,11 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [view.name]);
 
+  // A quiet tune on the menus; the rounds have their own themes.
+  useEffect(() => (sound ? warmSfx() : undefined), [sound]);
+  const menu = sound && ["start", "archive", "stats"].includes(view.name);
+  useEffect(() => (menu ? ambience() : undefined), [menu]);
+
   const go = (v: View) => smooth(() => setView(v));
   const home = () => (setInvite(""), go({ name: "start" }));
   // Mid-game the logo asks twice, so a stray tap can't end a game. In the daily game the round you leave on is a miss (like a reload).
@@ -78,10 +84,12 @@ export default function App() {
     // A half-played match can be finished already if its last prompts have since left the bank.
     const over = isComplete(rec) || (outcomes.length > 0 && outcomes.length >= prompts.length);
     if (over && !isComplete(rec)) setDives(saveDive(k, { ...rec!, ids: prompts.map((p) => p.id), outcomes }));
+    if (!over) play("queue");
     go(over ? { name: "recap", run } : { name: "play", run });
   };
 
   const playUnlimited = () => {
+    play("queue");
     setLivePoints(0);
     const prompts = pickSeven(Math.random);
     rememberPlayed(prompts.map((p) => p.id));
@@ -95,7 +103,7 @@ export default function App() {
   };
 
   const run = view.name === "play" || view.name === "recap" ? view.run : undefined;
-  const heat = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : 0;
+  const height = view.name === "play" ? livePoints : view.name === "recap" ? total(view.run.outcomes) : 0;
   const badge = run ? (run.mode === "daily" ? run.label : "Practice") : view.name === "party" ? "Nerf This!" : undefined;
 
   const flipSound = () => {
@@ -106,7 +114,7 @@ export default function App() {
 
   return (
     <div className="relative isolate min-h-dvh">
-      {view.name === "party" ? <Stage /> : <Backdrop heat={heat / MAX_POINTS} />}
+      {view.name === "party" ? <Stage /> : <Climb points={height} wide={view.name !== "play" && view.name !== "recap"} />}
       <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 py-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] short:py-1.5">
         <button onClick={logo} className={`min-h-11 font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" || inMatch ? "Leave this match" : "Lijillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJILLION"}

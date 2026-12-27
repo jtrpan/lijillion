@@ -264,7 +264,7 @@ try {
     await page.clock.fastForward(3_000);
     await page.getByText("You said “").waitFor();
     const got = (await saved(page))["2026-12-25"].outcomes[1].points; // the clock is faked: an animation would still be on its first frame
-    check("the points shown are the points scored, from the first frame", (await page.getByText(`+${got} pts`).count()) === 1 && (await page.getByRole("img", { name: /^Round 2 of 7/ }).innerText()).trim().endsWith(String(got)));
+    check("the points shown are the points scored, from the first frame", (await page.getByText(`+${got} pts`).count()) === 1 && (await page.getByRole("img", { name: /^Round 2 of 7/ }).innerText()).match(/height\s*(\d+)/i)?.[1] === String(got), `${got}: ${JSON.stringify(await page.getByRole("img", { name: /^Round 2 of 7/ }).innerText())}`);
     check("an answer typed but not sent in time still counts", (await saved(page))["2026-12-25"].outcomes[1].points > 0);
     await next(page);
     await current(page);

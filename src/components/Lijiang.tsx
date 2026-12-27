@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
-import { TIERS, type Outcome } from "../lib/scoring.ts";
+import { MAX_POINTS, type Outcome } from "../lib/scoring.ts";
+import { ZONES, zoneAt } from "./Climb.tsx";
+import { TierIcon } from "./ui.tsx";
 
 // Lijiang Tower at night, drawn from scratch (no game art): a pagoda tower, rooftops with upturned eaves, lantern strings.
 const NIGHT = "#07091a", GOLD = "#f2c14e", RED = "#ff4d3d";
 
 /** A roof with upturned eaves sitting on y, `w` wide at the eaves. */
-const roof = (cx: number, y: number, w: number, h: number) => {
+export const roof = (cx: number, y: number, w: number, h: number) => {
   const l = cx - w / 2, r = cx + w / 2;
   return `M${l - 5} ${y - 3}Q${l} ${y + 1} ${l + 6} ${y}L${r - 6} ${y}Q${r} ${y + 1} ${r + 5} ${y - 3}L${cx + w * 0.22} ${y - h}L${cx - w * 0.22} ${y - h}Z`;
 };
@@ -45,117 +47,37 @@ export const Tower = ({ className = "", style }: { className?: string; style?: C
   </svg>
 );
 
-// [x, width, height, pagoda roof?]: the town around the tower (the tower stands at x 250–350).
-const TOWN: [number, number, number, boolean][] = [
-  [0, 60, 40, true], [62, 40, 72, false], [104, 70, 52, true], [176, 44, 92, false], [222, 40, 44, true],
-  [358, 52, 50, true], [412, 44, 86, false], [458, 70, 58, true], [530, 40, 76, false], [572, 58, 42, true],
-];
-// Lantern strings between rooftops: [x1, y1, x2, y2].
-const STRINGS = [[20, 118, 130, 106], [196, 66, 240, 114], [370, 108, 430, 72], [478, 100, 590, 116]];
-const along = ([x1, y1, x2, y2]: number[], t: number) => {
-  const cx = (x1 + x2) / 2, cy = Math.max(y1, y2) + 14;
-  return [(1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2, (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t * t * y2];
-};
-
-/** The town at night: the tower in the middle, rooftops and lit windows either side (the town repeats out to the edges), lantern strings between. */
-function Skyline({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="-185 0 1000 160" className={className} aria-hidden>
-      {[-630, 0, 630].map((dx) => (
-        <g key={dx} transform={`translate(${dx} 0)`}>
-          <Town />
-        </g>
-      ))}
-      <g transform="translate(250 0)">
-        <TowerShape />
-      </g>
-    </svg>
-  );
-}
-
-function Town() {
-  return (
-    <>
-      {TOWN.map(([x, w, h, roofed]) => (
-        <g key={x}>
-          <rect x={x} y={160 - h} width={w} height={h} fill={NIGHT} />
-          {roofed ? (
-            <path d={roof(x + w / 2, 160 - h, w, 10)} fill={NIGHT} />
-          ) : (
-            Array.from({ length: Math.floor((h - 8) / 10) * Math.floor((w - 6) / 8) }, (_, k) => {
-              const cols = Math.floor((w - 6) / 8), r = Math.floor(k / cols), c = k % cols;
-              return (r * 7 + c * 3 + x) % 5 < 2 ? <rect key={k} x={x + 5 + c * 8} y={160 - h + 6 + r * 10} width="3" height="4" fill={GOLD} opacity=".55" /> : null;
-            })
-          )}
-        </g>
-      ))}
-      {STRINGS.map((s) => {
-        const [cx, cy] = [(s[0] + s[2]) / 2, Math.max(s[1], s[3]) + 14];
-        return (
-          <g key={s[0]}>
-            <path d={`M${s[0]} ${s[1]}Q${cx} ${cy} ${s[2]} ${s[3]}`} stroke={GOLD} strokeOpacity=".3" fill="none" />
-            {[1, 2, 3, 4, 5].map((k) => {
-              const [x, y] = along(s, k / 6);
-              return <circle key={k} cx={x} cy={y + 3} r="2.6" fill={RED} className="lantern-glow" />;
-            })}
-          </g>
-        );
-      })}
-    </>
-  );
-}
-
-/** Full-screen night over Lijiang: stars, sky lanterns drifting up, the town below. `heat` (0–1) warms the sky behind it. */
-export function Backdrop({ heat }: { heat: number }) {
-  return (
-    <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden bg-[linear-gradient(180deg,#060818_0%,#120f30_45%,#2a1030_78%,#07091a_100%)]">
-      {Array.from({ length: 40 }, (_, i) => (
-        <span key={i} className="star" style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 55}%`, animationDelay: `${-((i * 1.7) % 6)}s`, animationDuration: `${3 + (i % 4)}s` }} />
-      ))}
-      {Array.from({ length: 7 }, (_, i) => (
-        <span
-          key={i}
-          className="sky-lantern drift"
-          style={{ left: `${8 + ((i * 29) % 84)}%`, animationDuration: `${34 + (i % 4) * 7}s`, animationDelay: `${-i * 6.5}s`, "--drift": `${(i % 2 ? 1 : -1) * 40}px`, scale: `${0.6 + (i % 3) * 0.2}` } as CSSProperties}
-        />
-      ))}
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,#e31837,transparent_60%)] transition-opacity duration-[2500ms]"
-        style={{ opacity: Math.min(1, heat) * 0.5 }}
-      />
-      <Skyline className="absolute bottom-0 left-1/2 w-[max(100vw,1100px)] max-w-none -translate-x-1/2 opacity-95" />
-      <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#05070c]/90 to-transparent" />
-    </div>
-  );
-}
-
-/** Kill feed strip: one light per round, then the score. */
+/** One light per round, the score, and how far up the tower it has carried you. */
 export function RoundTracker({ outcomes, rounds, current, points }: { outcomes: Outcome[]; rounds: number; current: number; points: number }) {
+  const zone = zoneAt(points);
   return (
-    <div
-      role="img"
-      aria-label={`Round ${Math.min(current + 1, rounds)} of ${rounds}, ${points} points`}
-      className="vt-hud flex items-center justify-between gap-3 rounded-2xl bg-black/60 px-3 py-2 ring-1 ring-white/10"
-    >
-      <ol className="flex gap-1.5">
-        {Array.from({ length: rounds }, (_, i) => {
-          const o = outcomes[i];
-          return (
-            <li
-              key={i}
-              className={`grid size-7 place-items-center rounded-full text-sm ring-1 ${
-                o ? "bg-white/10 ring-white/20" : i === current ? "animate-pulse bg-sens/30 ring-sens" : "ring-white/15"
-              }`}
-            >
-              {o ? TIERS[o.tier].icon : ""}
-            </li>
-          );
-        })}
-      </ol>
-      <span className="font-mono text-xl font-black text-gold tabular-nums">
-        <span className="mr-2 font-sans text-[10px] font-bold tracking-widest text-ink/60 uppercase">Total</span>
-        {points}
-      </span>
+    <div role="img" aria-label={`Round ${Math.min(current + 1, rounds)} of ${rounds}, ${points} points, ${ZONES[zone].name}`} className="vt-hud rounded-2xl bg-[#070a14]/85 px-3 py-2 ring-1 ring-white/10">
+      <div className="flex items-center justify-between gap-3">
+        <ol className="flex gap-1.5">
+          {Array.from({ length: rounds }, (_, i) => {
+            const o = outcomes[i];
+            return (
+              <li key={i} className={`grid size-7 -skew-x-6 place-items-center rounded-md text-sm ring-1 ${o ? "bg-white/10 ring-white/20" : i === current ? "animate-pulse bg-sens/30 ring-sens" : "ring-white/15"}`}>
+                {o && <TierIcon tier={o.tier} tint />}
+              </li>
+            );
+          })}
+        </ol>
+        <span className="font-arena text-xl text-gold tabular-nums">
+          <span className="mr-2 font-sans text-[10px] font-bold tracking-widest text-ink/60 uppercase">Height</span>
+          {points}
+        </span>
+      </div>
+      <div className="mt-2 short:hidden">
+        <div className="relative h-1.5 rounded-full bg-white/12">
+          <span className="climb-bar" style={{ transform: `scaleX(${Math.min(1, points / MAX_POINTS)})` }} />
+          {ZONES.slice(1).map((z, i) => <i key={z.at} className={`absolute top-1/2 size-2.5 -translate-1/2 rotate-45 ring-1 ring-white/40 ${i < zone ? "bg-gold" : "bg-[#141a2c]"}`} style={{ left: `${(z.at / MAX_POINTS) * 100}%` }} />)}
+        </div>
+        <p className="mt-1.5 flex justify-between text-[11px] font-bold tracking-wider text-ink/70 uppercase">
+          <span className="text-gold">{ZONES[zone].name}</span>
+          {ZONES[zone + 1] && <span>{ZONES[zone + 1].name} in {ZONES[zone + 1].at - points} m</span>}
+        </p>
+      </div>
     </div>
   );
 }

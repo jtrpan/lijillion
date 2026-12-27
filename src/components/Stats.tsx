@@ -1,7 +1,6 @@
 import type { Tier } from "../data/prompts.ts";
 import { careerStats, diveLabel, promptById, type Dives } from "../lib/daily.ts";
-import { TIERS } from "../lib/scoring.ts";
-import { BTN_GHOST, CARD, TierBadge } from "./ui.tsx";
+import { BTN_GHOST, CARD, TierBadge, TierIcon } from "./ui.tsx";
 
 const ORDER: Tier[] = ["one-in-a-krillion", "deep-cut", "rare", "schooler", "too-clever", "plankton", "miss"];
 
@@ -58,7 +57,7 @@ export function Stats({ dives, today, onBack }: { dives: Dives; today: string; o
 
       {s.michigans.length > 0 && (
         <section className={`${CARD} space-y-2 ring-yellow-300/40`}>
-          <h3 className="font-black">{TIERS["one-in-a-krillion"].icon} Your Plays of the Game</h3>
+          <h3 className="font-black"><TierIcon tier={"one-in-a-krillion"} /> Your Plays of the Game</h3>
           <ul className="space-y-1.5 text-sm">
             {s.michigans.map((m) => (
               <li key={m.k + m.id}>

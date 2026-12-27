@@ -2,10 +2,10 @@ import { sendFeedback } from "../lib/guesslog.ts";
 import { useEffect, useRef, useState } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { findSong, playSong, stopSong, type Track } from "../lib/music.ts";
-import { CAPPED, key, TIERS, type Outcome } from "../lib/scoring.ts";
+import { CAPPED, key, type Outcome } from "../lib/scoring.ts";
 import { soundOn } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
-import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge, TierIcon } from "./ui.tsx";
 
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
 
@@ -14,7 +14,7 @@ export function TopAnswer({ prompt, className = "" }: { prompt: Prompt; classNam
   const top = topAnswer(prompt);
   return (
     <div className={`rounded-2xl bg-yellow-400/10 p-3 ring-1 ring-yellow-300/30 ${className}`}>
-      <p className="text-sm font-black text-yellow-100">{TIERS["one-in-a-krillion"].icon} Play of the Game: {top.text}</p>
+      <p className="text-sm font-black text-yellow-100"><TierIcon tier="one-in-a-krillion" tint /> Play of the Game: {top.text}</p>
       <p className="mt-1 text-sm text-ink/85">{top.funFact}</p>
     </div>
   );
@@ -62,7 +62,7 @@ const CALL: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "P
 const SHAKE: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "shake-big", "deep-cut": "shake", rare: "shake-small" };
 
 /** After each round: the play and points. The Play of the Game stays secret until the recap. */
-export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; outcome: Outcome; last: boolean; onNext: () => void }) {
+export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: Prompt; outcome: Outcome; last: boolean; /** The part of the tower this answer reached. */ captured?: string; onNext: () => void }) {
   const [ready, setReady] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -78,12 +78,18 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
   const call = CALL[outcome.tier];
 
   return (
-    <section aria-live="polite" className={`space-y-5 ${SHAKE[outcome.tier] ?? ""}`}>
+    <section aria-live="polite" className={`space-y-5 rounded-3xl bg-[#070a14]/80 p-5 ring-1 ring-white/12 ${SHAKE[outcome.tier] ?? ""}`}>
       <Overlay>
         {outcome.input && <div aria-hidden className={outcome.points ? "shot" : "shot shot-post"} />}
+        {outcome.points > 0 && (
+          <svg aria-hidden viewBox="-50 -50 100 100" className="hitmark" data-tier={outcome.tier}>
+            <path d="M-34-34L-14-14M34-34L14-14M-34 34L-14 14M34 34L14 14" />
+          </svg>
+        )}
+        {captured && <div aria-hidden className={`captured ${call ? "captured-late" : ""}`}><small>Point captured</small>{captured}</div>}
         {call && (
           <div aria-hidden className="goal-call" data-tier={outcome.tier}>
-            {call}
+            <span>{call}</span>
           </div>
         )}
         {outcome.tier === "one-in-a-krillion" && <Celebrate bursts={6} flash />}
@@ -111,7 +117,7 @@ export function Feedback({ prompt, outcome, last, onNext }: { prompt: Prompt; ou
       {outcome.tier === "one-in-a-krillion" ? (
         <TopAnswer prompt={prompt} />
       ) : (
-        <p className="text-sm text-ink/60">{TIERS["one-in-a-krillion"].icon} The Play of the Game stays secret until the match ends.</p>
+        <p className="text-sm text-ink/60"><TierIcon tier="one-in-a-krillion" tint /> The Play of the Game stays secret until the match ends.</p>
       )}
       {track && (
         <a href={track.link} target="_blank" rel="noreferrer" className="now-playing flex items-center gap-3 rounded-2xl bg-white/8 px-4 py-3 text-left ring-1 ring-white/15 hover:bg-white/12">

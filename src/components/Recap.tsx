@@ -6,7 +6,7 @@ import { Celebrate } from "./Celebrate.tsx";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
 import type { Run } from "./GameScreen.tsx";
-import { BTN_GHOST, BTN_PRIMARY, Chip } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, Chip, TierIcon } from "./ui.tsx";
 
 const ORDER: Tier[] = ["one-in-a-krillion", "deep-cut", "rare", "schooler", "too-clever", "plankton"];
 /** Tier colour for points and labels (the icon and name are always there too, so colour is never the only cue). */
@@ -168,7 +168,7 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
       {v && (
         <p role="status" className={`rounded-xl bg-white/5 px-4 py-2.5 text-sm ring-1 ring-white/10 ${TEXT[v.tier]}`}>
           <b>
-            {TIERS[v.tier].icon} {TIERS[v.tier].label} · +{v.points}
+            <TierIcon tier={v.tier} /> {TIERS[v.tier].label} · +{v.points}
           </b>
           <span className="text-ink/70">
             {v.tier === "miss" ? (live === "checking" ? " · checking Twitch…" : prompt.answers.find((a) => a.text === v.matched)?.note ? ` · ${prompt.answers.find((a) => a.text === v.matched)!.note}` : " · not on the list") : v.matched && key(v.matched) !== key(q) ? ` · counts as ${v.matched}${v.capped ? `. ${CAPPED}` : ""}` : ""}
@@ -190,7 +190,7 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
               }}
               className={`relative min-h-9 rounded-lg px-2.5 text-xs after:absolute after:-inset-1 font-bold ring-1 transition ${only === t ? "bg-white/15 ring-white/40" : "ring-white/10 hover:bg-white/5"} ${t === "all" ? "text-ink" : TEXT[t]}`}
             >
-              {t === "all" ? "All" : `${TIERS[t].icon} ${TIERS[t].label}`} <span className="opacity-80 tabular-nums">{n.toLocaleString("en")}</span>
+              {t === "all" ? "All" : <><TierIcon tier={t} /> {TIERS[t].label}</>} <span className="opacity-80 tabular-nums">{n.toLocaleString("en")}</span>
             </button>
           );
         })}
@@ -201,7 +201,7 @@ function Explorer({ prompt, ready, failed }: { prompt: Prompt; ready: boolean; f
             <div className="flex items-baseline justify-between gap-3">
               <span className={a.tier === "one-in-a-krillion" ? "font-black text-yellow-100" : ""}>
                 <span aria-hidden className="mr-1.5">
-                  {TIERS[a.tier].icon}
+                  <TierIcon tier={a.tier} />
                 </span>
                 {a.text}
               </span>
@@ -244,7 +244,7 @@ function BoxScore({ run, ready, failed }: { run: Run; ready: boolean; failed: bo
                 </span>
                 <span className={`flex items-center gap-2 font-arena text-lg ${TEXT[tier]}`}>
                   <span aria-hidden className="font-sans text-base">
-                    {TIERS[tier].icon}
+                    <TierIcon tier={tier} />
                   </span>
                   {o?.points ?? 0}
                   <span aria-hidden className={`font-sans text-xs text-ink/65 transition ${isOpen ? "rotate-45" : ""}`}>

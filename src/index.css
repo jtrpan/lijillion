@@ -44,15 +44,59 @@ input:focus-visible { outline-offset: 1px; }
 /* Sign lettering: white with a lantern-red halo. */
 .glow-text { text-shadow: 0 0 18px rgb(227 24 55 / 0.65), 0 0 2px rgb(255 255 255 / 0.8); }
 
-/* The night sky: stars twinkling, sky lanterns drifting up past the tower. */
-.star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: 0.25; animation: twinkle ease-in-out infinite; }
-@keyframes twinkle { 50% { opacity: 0.9; box-shadow: 0 0 6px 1px rgb(255 255 255 / 0.6); } }
+/* Sky lanterns drifting up past the tower. */
 .sky-lantern { position: absolute; width: 14px; height: 18px; border-radius: 40% 40% 45% 45%; background: radial-gradient(circle at 50% 60%, #ffd27a, #ff7a2f 55%, #c41d2a); box-shadow: 0 0 14px 4px rgb(255 140 50 / 0.45); will-change: transform; }
 .sky-lantern.drift { bottom: 20%; opacity: 0.55; animation: rise linear infinite; }
 .sky-lantern.rise { bottom: -30px; animation: rise linear forwards; }
 @keyframes rise { to { transform: translate(var(--drift), -115vh); opacity: 0.15; } }
-.lantern-glow { filter: drop-shadow(0 0 3px #ff4d3d); }
 .top-lantern { filter: drop-shadow(0 0 5px #ff2a3d); }
+
+/* The climb: each layer is one transform, moved by --h (0 = the street, 1 = above the tower); far things move less. */
+.climb { position: fixed; inset: 0; z-index: -10; overflow: hidden; background: #07091a; }
+.climb-layer { position: absolute; inset: 0; will-change: transform; transform: translateY(calc(var(--h) * var(--far) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
+.climb-svg { position: absolute; bottom: 0; left: 50%; translate: -50% 0; max-width: none; animation: hover 7s ease-in-out infinite alternate; }
+@keyframes hover { from { transform: translateY(0); } to { transform: translateY(1.4lvh); } }
+.sky { position: absolute; inset: 0; transition: opacity 2.4s ease 0.3s; }
+.sky-0 { background: linear-gradient(#0a0b26, #1d1440 45%, #4a1740 80%, #6b2331); }
+.sky-1 { background: linear-gradient(#081a35, #0d3350 50%, #17515a 85%, #2a5f58); }
+.sky-2 { background: linear-gradient(#050a24, #0a1c4d 55%, #133a78); }
+.sky-3 { background: radial-gradient(120% 45% at 50% 108%, #2f8fd6, rgb(30 70 150 / 0.6) 40%, transparent 75%), linear-gradient(#010208, #050a22); }
+.climb-shade { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 42%, rgb(5 7 12 / 0.62), rgb(5 7 12 / 0.15) 78%, transparent); }
+.air { position: absolute; inset: 0; animation: fade-in 2s ease both; }
+@keyframes fade-in { from { opacity: 0; } }
+.petal { position: absolute; top: -20px; width: 10px; height: 7px; border-radius: 80% 10% 80% 10%; background: #ffb3cf; opacity: 0.8; animation: petal linear infinite; will-change: transform; }
+@keyframes petal { to { transform: translate(var(--drift), 110vh) rotate(900deg); } }
+.streak { position: absolute; top: -90px; width: 2px; height: 70px; border-radius: 2px; background: linear-gradient(transparent, #5fe3ff); opacity: 0.55; animation: fall linear infinite; will-change: transform; }
+.dust { position: absolute; top: -8px; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.7; animation: fall linear infinite; will-change: transform; }
+@keyframes fall { to { transform: translateY(125vh); } }
+.rush { position: absolute; inset: 0; }
+.rush i { position: absolute; top: -45vh; width: 2px; height: 38vh; background: linear-gradient(transparent, rgb(255 255 255 / 0.7)); animation: rush 0.6s cubic-bezier(0.4, 0, 0.7, 1) 2 both; will-change: transform; }
+@keyframes rush { to { transform: translateY(190vh); } }
+.climb-bar { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #ff4d3d, #f2c14e 45%, #5fe3ff); transform-origin: left; transition: transform 1.2s cubic-bezier(0.22, 0.9, 0.24, 1) 0.35s; }
+
+/* From across town: the whole tower fits the screen, its spire just under the header. A match flies in from here. */
+.climb-near { transform-origin: 50% 100%; }
+.climb-wide .climb-near { transform: scale(0.222); }
+.climb-wide .climb-shade { background: radial-gradient(80% 38% at 50% 62%, rgb(5 7 12 / 0.72), rgb(5 7 12 / 0.2) 80%, transparent); }
+
+/* A wrong guess: the box shakes and flashes red (two names, so the next one starts it again). */
+.nope-0 { animation: nope-0 0.32s; } .nope-1 { animation: nope-1 0.32s; }
+.nope-0 input { animation: nope-red-0 0.5s; } .nope-1 input { animation: nope-red-1 0.5s; }
+@keyframes nope-0 { 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(3px); } }
+@keyframes nope-1 { 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(3px); } }
+@keyframes nope-red-0 { from { background-color: rgb(227 24 55 / 0.7); } }
+@keyframes nope-red-1 { from { background-color: rgb(227 24 55 / 0.7); } }
+
+/* A hit: the marker snaps in, in the play's colour. */
+.hitmark { position: fixed; z-index: 45; left: 50%; top: 42%; width: 130px; height: 130px; margin: -65px; pointer-events: none; fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; animation: hitmark 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.hitmark[data-tier="rare"] { stroke: #ff5a4d; } .hitmark[data-tier="deep-cut"] { stroke: #c4a6ff; } .hitmark[data-tier="one-in-a-krillion"] { stroke: #ffe28a; }
+@keyframes hitmark { from { transform: scale(2.2); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 65% { opacity: 1; } to { transform: scale(0.85); opacity: 0; } }
+
+/* A new part of the tower. */
+.captured { position: fixed; z-index: 46; left: 0; right: 0; top: 17%; padding: 0.7rem 1rem; pointer-events: none; text-align: center; font-family: var(--font-arena); font-size: clamp(1.5rem, 7vw, 3rem); line-height: 1.1; color: #fff; background: linear-gradient(90deg, transparent, rgb(20 90 140 / 0.92) 22%, rgb(20 90 140 / 0.92) 78%, transparent); animation: captured 2.3s 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.captured-late { animation-delay: 1.5s; }
+.captured small { display: block; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #a9ecff; }
+@keyframes captured { from { transform: translateX(-60%) skewX(-14deg); opacity: 0; } 18% { transform: none; opacity: 1; } 80% { transform: none; opacity: 1; } to { transform: translateX(45%) skewX(-14deg); opacity: 0; } }
 
 /* Play of the Game: one red-gold flash. */
 .potg-flash { position: fixed; inset: 0; z-index: 40; pointer-events: none; background: radial-gradient(ellipse at top, rgb(242 193 78 / 0.45), rgb(227 24 55 / 0.25) 40%, transparent 70%); animation: flash 0.5s ease-in-out 4 alternate both; }
@@ -89,6 +133,11 @@ input:focus-visible { outline-offset: 1px; }
 .goal-call { position: fixed; inset: 0; z-index: 46; will-change: transform, opacity; display: grid; place-items: center; text-align: center; pointer-events: none; font-family: var(--font-arena); font-weight: 400; font-size: clamp(2.6rem, 13vw, 7rem); letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 16px rgb(169 220 255 / 0.9), 0 5px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
 .goal-call[data-tier="one-in-a-krillion"] { color: #ffe28a; text-shadow: 0 0 18px rgb(227 24 55 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); animation-duration: 2.4s; }
 .goal-call[data-tier="deep-cut"] { color: #e3d4ff; text-shadow: 0 0 16px rgb(167 139 250 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); }
+.goal-call span { position: relative; padding: 0.12em 0.5em; }
+@media (min-width: 640px) { .goal-call { font-size: clamp(3rem, 7vw, 6rem); white-space: nowrap; } }
+.goal-call span::before { content: ""; position: absolute; inset: 0 -100vw; z-index: -1; transform: skewX(-14deg); background: linear-gradient(90deg, transparent, rgb(10 60 100 / 0.85) 30% 70%, transparent); }
+.goal-call[data-tier="deep-cut"] span::before { background: linear-gradient(90deg, transparent, rgb(75 35 140 / 0.88) 30% 70%, transparent); }
+.goal-call[data-tier="one-in-a-krillion"] span::before { background: linear-gradient(90deg, transparent, rgb(150 25 45 / 0.92) 30% 70%, transparent); }
 @keyframes slam { from { transform: scale(3) rotate(-6deg); opacity: 0; } 18% { transform: scale(1) rotate(-6deg); opacity: 1; } 75% { opacity: 1; } to { transform: scale(0.9) rotate(-6deg); opacity: 0; } }
 
 /* Screen shake, stronger for bigger plays. */
@@ -186,7 +235,8 @@ input:focus-visible { outline-offset: 1px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake { display: none; }
+  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake, .air, .rush, .hitmark, .captured { display: none; }
   .ticker > span { padding-left: 0; }
   .ring-drain { animation: none !important; }
+  .climb-layer, .sky, .climb-bar { transition-delay: 0s !important; }
 }

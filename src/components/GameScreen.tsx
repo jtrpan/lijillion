@@ -5,7 +5,8 @@ import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
 import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
-import { cheer, play, soundOn } from "../lib/sound.ts";
+import { cheer, climb, play, soundOn } from "../lib/sound.ts";
+import { ZONES, zoneAt } from "./Climb.tsx";
 import { RoundTracker } from "./Lijiang.tsx";
 import { Feedback } from "./Feedback.tsx";
 import { Timer, useNow } from "./Timer.tsx";
@@ -27,6 +28,7 @@ export interface Run {
 function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; seconds: number; label: string; match: string; onSubmit: (o: Outcome) => void }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
+  const [nopes, setNopes] = useState(0); // wrong guesses so far: each one shakes the box
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
@@ -96,6 +98,8 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
     if (o.tier === "miss") {
       missed(o);
       setText("");
+      setNopes((n) => n + 1);
+      play("nope");
       return setHint(`${o.message} Keep shooting!`);
     }
     send(o);
@@ -120,19 +124,19 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
           <div aria-hidden className="danger-vignette" />
         </Overlay>
       )}
-      <div className="jumbo mt-3 rounded-3xl bg-black/55 px-5 py-6 ring-1 ring-white/15 short:mt-2 short:py-3">
+      <div className="jumbo mt-3 rounded-3xl bg-[#070a14]/80 px-5 py-6 ring-1 ring-white/15 short:mt-2 short:py-3">
         <h2 className="jumbo-text text-3xl leading-tight font-black text-balance sm:text-4xl short:text-2xl">{prompt.prompt}</h2>
         {prompt.hint && <p className="mt-2 text-ink/65">{prompt.hint}</p>}
       </div>
       <label htmlFor="answer" className="sr-only">
         Your answer
       </label>
-      <div className="mt-6 flex gap-2 short:mt-3">
+      <div className={`mt-6 flex gap-2 short:mt-3 ${nopes ? `nope-${nopes % 2}` : ""}`}>
         <input
           id="answer"
           autoFocus
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => (setText(e.target.value), play("key"))}
           aria-describedby={hint ? "spelling" : undefined}
           autoComplete="off"
           autoCorrect="off"
@@ -141,7 +145,7 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
           enterKeyHint="go"
           maxLength={80}
           placeholder="Type your answer…"
-          className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-4 text-2xl font-bold short:py-2 short:text-xl ring-1 ring-white/20 placeholder:text-ink/60 focus:bg-white/15"
+          className="min-w-0 flex-1 rounded-2xl bg-[#232b45]/95 px-4 py-4 text-2xl font-bold short:py-2 short:text-xl ring-1 ring-white/20 placeholder:text-ink/60 focus:bg-[#2b3453]"
         />
         <button className={BTN_PRIMARY} disabled={!text.trim() || checkingUi}>
           {checkingUi ? "…" : "Shoot"}
@@ -150,11 +154,11 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
       {checkingUi ? (
         <p role="status" className="mt-2 text-xs font-bold text-ink/60">Not on the list: checking Twitch…</p>
       ) : hint ? (
-        <p id="spelling" role="alert" className="mt-2 font-bold text-yellow-200">
+        <p id="spelling" role="alert" className="mt-2 rounded-xl bg-[#070a14]/85 px-3 py-2 font-bold text-yellow-200">
           {hint}
         </p>
       ) : (
-        <p className="mt-2 text-xs text-ink/60">Enter to shoot · wrong answers just cost time · first hit counts</p>
+        <p className="mt-2 w-fit rounded-lg bg-[#070a14]/75 px-2 py-1 text-xs text-ink/75">Enter to shoot · wrong answers just cost time · first hit counts</p>
       )}
       {theme && (
         <a href={theme.link} target="_blank" rel="noreferrer" tabIndex={-1} className="mt-3 flex min-h-11 items-center gap-2 text-xs text-ink/65 hover:text-ink/80">
@@ -173,10 +177,10 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   );
 }
 
-/** A gong and the crowd for the Play of the Game, the headshot ding for a Team Wipe or Headshot, a hit for the rest; a whiff or the buzzer for a miss. */
+/** A gong and the crowd for the Play of the Game, four kills for a Team Wipe, the headshot ding, a hit for the rest; a whiff or the buzzer for a miss. */
 export function playSound(o: Outcome) {
   if (o.tier === "one-in-a-krillion") (play("gong"), cheer(1));
-  else if (o.tier === "deep-cut") (play("ding"), cheer(0.7));
+  else if (o.tier === "deep-cut") (play("wipe"), cheer(0.7));
   else if (o.tier === "rare") (play("ding"), cheer(0.3));
   else if (o.points) play("hit");
   else play(o.input ? "whiff" : "buzzer");
@@ -217,6 +221,8 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   const submit = (o: Outcome) => {
     playSound(o);
     const next = [...outcomes, o];
+    if (o.points) climb(o.points);
+    if (zoneAt(total(next)) > zoneAt(points)) play("capture");
     smooth(() => {
       setOutcomes(next);
       setRevealing(true);
@@ -234,6 +240,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             prompt={prompt}
             outcome={outcomes[i]}
             last={outcomes.length >= run.prompts.length}
+            captured={zoneAt(points) > zoneAt(points - outcomes[i].points) ? ZONES[zoneAt(points)].name : undefined}
             onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : smooth(() => setRevealing(false)))}
           />
         ) : ready ? (
