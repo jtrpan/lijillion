@@ -537,7 +537,8 @@
       "Browning",
       "MG42",
       "zap gun",
-      "mustang and sally"
+      "mustang and sally",
+      "ak74"
     ],
     "reject": [
       "MSMC",
@@ -3342,7 +3343,8 @@
       "Patrick Roy",
       "James",
       "table",
-      "qzxvkj"
+      "qzxvkj",
+      "Justin Faulk"
     ]
   },
   "siege-map": {
@@ -3942,7 +3944,21 @@
       "Headphones",
       "Ring doorbell",
       "Barometer",
-      "Bull skull"
+      "Bull skull",
+      "antique mirror",
+      "fake plant",
+      "big clock",
+      "light switch",
+      "tickets",
+      "dress",
+      "letter board",
+      "tile",
+      "camera",
+      "wooden forks",
+      "display shelf",
+      "tassel garland",
+      "retro cameras",
+      "gazelle head"
     ],
     "reject": [
       "Sofa",
@@ -4397,7 +4413,8 @@
       "Mats",
       "Wayne Train",
       "Reavo",
-      "Stolie"
+      "Stolie",
+      "reeves"
     ],
     "reject": [
       "Gretzky",
@@ -4409,7 +4426,8 @@
       "Drake",
       "David Ayres",
       "Lars Eller",
-      "Shea Weber"
+      "Shea Weber",
+      "Don Maloney"
     ]
   },
   "nhl-goalie": {
@@ -5284,7 +5302,8 @@
       "Alfredsson",
       "Connor McDavid",
       "Sidney Crosby",
-      "Jarome Iginla"
+      "Jarome Iginla",
+      "Tim Sestito"
     ]
   },
   "flames-player": {
@@ -5553,7 +5572,8 @@
       "John Tavares",
       "Martin Brodeur",
       "Marty Turco",
-      "Ovechkin"
+      "Ovechkin",
+      "Dan Maloney"
     ]
   },
   "blackhawks-player": {
@@ -5604,7 +5624,8 @@
       "Gretzky",
       "Patrick Roy",
       "Joe Sakic",
-      "Mario Lemieux"
+      "Mario Lemieux",
+      "Rik Wilson"
     ]
   },
   "office-character": {
@@ -5952,7 +5973,8 @@
       "GTA 4",
       "GTA 6",
       "Chinatown Wars",
-      "London 1969"
+      "London 1969",
+      "gtv 5"
     ],
     "reject": [
       "Saints Row",
@@ -6489,7 +6511,9 @@
       "The Cheechoo Train",
       "Seto",
       "Patty Marleau",
-      "Heater"
+      "Heater",
+      "reeves",
+      "ryan reeves"
     ],
     "reject": [
       "Crosby",
@@ -6751,7 +6775,8 @@
       "Toph's Mom",
       "Foo Foo",
       "The Owl",
-      "Twinkletoes"
+      "Twinkletoes",
+      "jun"
     ],
     "reject": [
       "Neytiri",
@@ -10338,7 +10363,8 @@
       "Aurora",
       "Trundle",
       "Seju",
-      "Tryn"
+      "Tryn",
+      "sejuona"
     ],
     "reject": [
       "Garen",
@@ -11143,7 +11169,8 @@
       "thatch",
       "Hib",
       "Cap",
-      "Grid"
+      "Grid",
+      "ashe"
     ],
     "reject": [
       "Jäger",
@@ -11683,7 +11710,8 @@
       "burn heals",
       "Canari Bread",
       "Mental Herb",
-      "Poke Flute"
+      "Poke Flute",
+      "healing potion"
     ],
     "reject": [
       "Poké Ball",
@@ -12488,7 +12516,8 @@
       "Synchronized Souls",
       "Forever Forward",
       "Plated",
-      "Crushers"
+      "Crushers",
+      "slightly magical boots"
     ],
     "reject": [
       "Infinity Edge",
@@ -12713,7 +12742,8 @@
       "g7 rifle",
       "spitfire machine gun",
       "r301 rifle",
-      "alternator gun"
+      "alternator gun",
+      "carbine"
     ],
     "reject": [
       "Wingman",
@@ -16503,48 +16533,6 @@
       "A national wonder"
     ]
   },
-  "snap-card": {
-    "accept": [
-      "Spider-Man",
-      "Thanos",
-      "Jennifer Kale",
-      "Hulkling",
-      "Galactus",
-      "Cap",
-      "Devil Dino",
-      "Doom",
-      "Nico",
-      "Ronan",
-      "Bucky",
-      "Negasonic",
-      "Ravonna",
-      "Spider-Gwen",
-      "Hope",
-      "Miles",
-      "Spider-Man (Miles Morales)"
-    ],
-    "reject": [
-      "Batman",
-      "Superman",
-      "Pikachu"
-    ]
-  },
-  "snap-location": {
-    "accept": [
-      "Wakanda",
-      "Asgard",
-      "Murderworld",
-      "Sakaar",
-      "Xandar",
-      "Lamentis",
-      "Sanctum"
-    ],
-    "reject": [
-      "Gotham",
-      "Metropolis",
-      "Hogwarts"
-    ]
-  },
   "btd6-tower": {
     "accept": [
       "Dart Monkey",
@@ -17201,7 +17189,8 @@
       "w7m",
       "black dragons",
       "yakult brothers",
-      "kungarna"
+      "kungarna",
+      "dark zero"
     ],
     "reject": [
       "McDonald's",
@@ -19356,7 +19345,8 @@
       "iq",
       "mav",
       "Doki",
-      "Fisher"
+      "Fisher",
+      "alib"
     ],
     "reject": [
       "montagne",
@@ -19770,7 +19760,8 @@
       "Infinite Ammo",
       "Over Armor",
       "Hop-Up Booster",
-      "Corrupted Attachment"
+      "Corrupted Attachment",
+      "bronze hcog"
     ],
     "reject": [
       "wingman",
@@ -20329,6 +20320,115 @@
       "Catan Texas",
       "Pandemic",
       "Risk"
+    ]
+  },
+  "mahjong-tile": {
+    "accept": [
+      "red dragon",
+      "east",
+      "hong zhong",
+      "chun",
+      "fa cai",
+      "white dragon",
+      "haku",
+      "bai ban",
+      "one bamboo",
+      "1 bam",
+      "bird",
+      "yao ji",
+      "5 dots",
+      "five of dots",
+      "nine circles",
+      "san tong",
+      "ba wan",
+      "3 man",
+      "8 crak",
+      "iipin",
+      "north wind",
+      "joker",
+      "flower",
+      "red five",
+      "spring",
+      "chrysanthemum",
+      "centipede",
+      "bamboo"
+    ],
+    "reject": [
+      "blue dragon",
+      "ace of spades",
+      "10 dots",
+      "king",
+      "ninja"
+    ]
+  },
+  "mahjong-hand": {
+    "accept": [
+      "thirteen orphans",
+      "13 orphans",
+      "shi san yao",
+      "kokushi musou",
+      "pong pong hu",
+      "dui dui hu",
+      "toitoi",
+      "qing yi se",
+      "full flush",
+      "half flush",
+      "seven pairs",
+      "qi dui",
+      "big three dragons",
+      "da san yuan",
+      "ping hu",
+      "pinfu",
+      "tanyao",
+      "riichi",
+      "zi mo",
+      "nine gates",
+      "all green",
+      "heavenly hand",
+      "tian hu",
+      "tenhou",
+      "chicken hand",
+      "gang shang kai hua",
+      "haitei"
+    ],
+    "reject": [
+      "royal flush",
+      "full house",
+      "checkmate",
+      "two pair"
+    ]
+  },
+  "mahjong-word": {
+    "accept": [
+      "pong",
+      "pung",
+      "chow",
+      "chi",
+      "kong",
+      "mahjong",
+      "mah jongg",
+      "hu",
+      "riichi",
+      "ron",
+      "tsumo",
+      "zi mo",
+      "tenpai",
+      "dora",
+      "furiten",
+      "dealer",
+      "eyes",
+      "yakuman",
+      "dian pao",
+      "fang pao",
+      "charleston",
+      "the charleston",
+      "seven pairs"
+    ],
+    "reject": [
+      "checkmate",
+      "uno",
+      "touchdown",
+      "goalie"
     ]
   },
   "plateup-appliance": {
@@ -21540,7 +21640,8 @@
       "War Mage",
       "Order Cleric",
       "Open Palm",
-      "Dragon Sorcerer"
+      "Dragon Sorcerer",
+      "order"
     ],
     "reject": [
       "Barbarian",
@@ -24540,7 +24641,10 @@
       "jose bautista",
       "tony batista",
       "juan guzman",
-      "devon white"
+      "devon white",
+      "alec manoah",
+      "vlad guerrero",
+      "vladimir"
     ],
     "reject": [
       "mcgriff",
@@ -25979,7 +26083,8 @@
       "Garlic cheese",
       "mEHple Nanaimo",
       "Slice of Canada",
-      "Birthday cake"
+      "Birthday cake",
+      "original"
     ],
     "reject": [
       "Glazed",
@@ -26409,7 +26514,9 @@
       "spiral staircase",
       "cistern",
       "scullery",
-      "dining room"
+      "dining room",
+      "kings room",
+      "king's chamber"
     ],
     "reject": [
       "princess",
@@ -28855,7 +28962,15 @@
       "cream soda zero",
       "vanilla coke zero",
       "propel",
-      "diet tonic water"
+      "diet tonic water",
+      "bucked up",
+      "waterloo",
+      "mello yello zero",
+      "squirt zero",
+      "celsius essentials",
+      "zoa energy",
+      "nocco",
+      "c4 smart"
     ],
     "reject": [
       "Orange juice",
@@ -28905,7 +29020,19 @@
       "gluhwein",
       "malort",
       "ice wine",
-      "gose"
+      "gose",
+      "sour",
+      "svedka",
+      "lucano",
+      "crème de noyaux",
+      "suze",
+      "skrewball",
+      "cocchi americano",
+      "martini & rossi",
+      "five farms",
+      "créme de cassis",
+      "gran classico",
+      "bulleit rye"
     ],
     "reject": [
       "Margarita",
@@ -29047,7 +29174,20 @@
       "simon says",
       "hangman",
       "karaoke",
-      "mario kart"
+      "mario kart",
+      "twister game",
+      "mafia game",
+      "ride the bus",
+      "stack cup",
+      "the chameleon",
+      "thread the needle",
+      "kanjam",
+      "sticky notes",
+      "sporcle",
+      "virtual talent show",
+      "quelf",
+      "shot roulette",
+      "don’t say yes"
     ],
     "reject": [
       "Chess",
@@ -29111,7 +29251,18 @@
       "espressona signora",
       "big back",
       "blud",
-      "sixseven"
+      "sixseven",
+      "adrian explain our friend group",
+      "speed",
+      "goblin mode",
+      "touch grass",
+      "aura check",
+      "gigachad",
+      "flex",
+      "karen",
+      "not the mosquito again",
+      "savage",
+      "slay"
     ],
     "reject": [
       "Doge",
@@ -29728,7 +29879,10 @@
       "skip",
       "healing grenade",
       "tripmine",
-      "hailfire spike"
+      "hailfire spike",
+      "magnetic",
+      "spike",
+      "wall"
     ],
     "reject": [
       "nova bomb",
@@ -29762,7 +29916,9 @@
       "freeze",
       "suspend",
       "volatile",
-      "bolt charge"
+      "bolt charge",
+      "armor charge",
+      "diamond lance"
     ],
     "reject": [
       "nova bomb",
@@ -30174,88 +30330,6 @@
       "tourism"
     ]
   },
-  "fortnite-place": {
-    "accept": [
-      "tilted",
-      "pleasant park",
-      "retail",
-      "salty springs",
-      "moisty mire",
-      "dusty depot",
-      "neo tilted",
-      "starry suburbs"
-    ],
-    "reject": [
-      "skull town",
-      "erangel",
-      "durr burger"
-    ]
-  },
-  "fortnite-heal": {
-    "accept": [
-      "medkit",
-      "minis",
-      "chug jug",
-      "slurp",
-      "campfire",
-      "mushroom",
-      "bandage bazooka",
-      "klomberry"
-    ],
-    "reject": [
-      "pistol",
-      "launch pad",
-      "patch kit"
-    ]
-  },
-  "tarkov-boss": {
-    "accept": [
-      "killa",
-      "tagilla",
-      "reshala",
-      "glukhar",
-      "the goons",
-      "sanitar",
-      "santa",
-      "povodyr"
-    ],
-    "reject": [
-      "prapor",
-      "fence",
-      "tarkov"
-    ]
-  },
-  "tarkov-map": {
-    "accept": [
-      "customs",
-      "factory",
-      "woods",
-      "labs",
-      "streets",
-      "interchange",
-      "icebreaker",
-      "end of the line"
-    ],
-    "reject": [
-      "suburbs",
-      "erangel",
-      "dust 2"
-    ]
-  },
-  "tarkov-trader": {
-    "accept": [
-      "prapor",
-      "therapist",
-      "fence",
-      "mechanic",
-      "jaeger",
-      "btr driver"
-    ],
-    "reject": [
-      "killa",
-      "customs"
-    ]
-  },
   "for-honor-hero": {
     "accept": [
       "warden",
@@ -30271,39 +30345,6 @@
       "knight",
       "samurai",
       "genji"
-    ]
-  },
-  "battlefield-game": {
-    "accept": [
-      "bf1",
-      "battlefield 4",
-      "2042",
-      "bf5",
-      "bad company 2",
-      "hardline",
-      "1942",
-      "battlefield online"
-    ],
-    "reject": [
-      "call of duty",
-      "halo",
-      "battlefield 7"
-    ]
-  },
-  "pubg-map": {
-    "accept": [
-      "erangel",
-      "miramar",
-      "sanhok",
-      "vikendi",
-      "taego",
-      "rondo",
-      "camp jackal"
-    ],
-    "reject": [
-      "tilted towers",
-      "dust 2",
-      "verdansk"
     ]
   },
   "smite-jungler": {
@@ -30536,7 +30577,9 @@
       "solstice",
       "srl",
       "guardian games",
-      "queens wrath"
+      "queens wrath",
+      "age of triumph",
+      "bungie 30th anniversary"
     ],
     "reject": [
       "last wish",
@@ -30666,7 +30709,11 @@
       "mute protocol",
       "money heist",
       "showdown",
-      "redacted"
+      "redacted",
+      "road to si",
+      "telly",
+      "arcade",
+      "winter snow brawl"
     ],
     "reject": [
       "thermite",
@@ -30683,7 +30730,8 @@
       "g8",
       "alda",
       "lmg e",
-      "ar 15"
+      "ar 15",
+      "cams"
     ],
     "reject": [
       "mp5",
@@ -30717,7 +30765,16 @@
       "office",
       "cobble",
       "aztec",
-      "747"
+      "747",
+      "tuscan",
+      "shortdust",
+      "stmarc",
+      "baggage",
+      "blacksite",
+      "edin",
+      "port",
+      "season",
+      "de_cbble"
     ],
     "reject": [
       "erangel",
@@ -30740,39 +30797,6 @@
       "knife",
       "vandal",
       "operator"
-    ]
-  },
-  "pubg-gun": {
-    "accept": [
-      "m416",
-      "akm",
-      "kar98",
-      "awm",
-      "ump",
-      "scar",
-      "groza",
-      "flare gun"
-    ],
-    "reject": [
-      "pan",
-      "smoke",
-      "ray gun"
-    ]
-  },
-  "roblox-game": {
-    "accept": [
-      "adopt me",
-      "brookhaven",
-      "jailbreak",
-      "mm2",
-      "doors",
-      "grow a garden",
-      "public bathroom simulator"
-    ],
-    "reject": [
-      "minecraft",
-      "fortnite",
-      "among us"
     ]
   },
   "apex-hop-up": {
@@ -30956,39 +30980,6 @@
       "arrows"
     ]
   },
-  "fortnite-vehicle": {
-    "accept": [
-      "shopping cart",
-      "plane",
-      "baller",
-      "choppa",
-      "brute",
-      "boar",
-      "boat",
-      "delorean"
-    ],
-    "reject": [
-      "tilted towers",
-      "chug jug",
-      "horse armor"
-    ]
-  },
-  "tarkov-loot": {
-    "accept": [
-      "gpu",
-      "ledx",
-      "bitcoin",
-      "red keycard",
-      "kappa",
-      "moonshine",
-      "teapot"
-    ],
-    "reject": [
-      "ak47",
-      "killa",
-      "customs"
-    ]
-  },
   "for-honor-mode": {
     "accept": [
       "duel",
@@ -31099,23 +31090,6 @@
       "neon"
     ]
   },
-  "pubg-vehicle": {
-    "accept": [
-      "uaz",
-      "dacia",
-      "motorcycle",
-      "buggy",
-      "boat",
-      "mirado",
-      "jet ski",
-      "helicopter"
-    ],
-    "reject": [
-      "tank",
-      "horse",
-      "erangel"
-    ]
-  },
   "apex-creature": {
     "accept": [
       "prowler",
@@ -31142,7 +31116,19 @@
       "f1 25",
       "assetto corsa",
       "trackmania",
-      "daytona usa"
+      "daytona usa",
+      "project gotham racing",
+      "carmageddon",
+      "lego 2k drive",
+      "driver",
+      "le mans ultimate",
+      "raceroom racing experience",
+      "sega rally championship",
+      "outrun 2006",
+      "grand prix legends",
+      "best forklift operator",
+      "crashy laps",
+      "micro machines 2: turbo tournament"
     ],
     "reject": [
       "rocket league",
@@ -31229,69 +31215,6 @@
       "tiandi"
     ]
   },
-  "for-honor-viking": {
-    "accept": [
-      "raider",
-      "berserker",
-      "valk",
-      "warlord",
-      "shaman",
-      "varangian guard"
-    ],
-    "reject": [
-      "warden",
-      "orochi"
-    ]
-  },
-  "for-honor-samurai": {
-    "accept": [
-      "orochi",
-      "kensei",
-      "shugoki",
-      "shinobi",
-      "hitokiri",
-      "arakure"
-    ],
-    "reject": [
-      "warden",
-      "raider",
-      "tiandi"
-    ]
-  },
-  "battlefield-map": {
-    "accept": [
-      "metro",
-      "locker",
-      "shanghai",
-      "caspian border",
-      "karkand",
-      "sinai",
-      "zavod",
-      "kaleidoscope"
-    ],
-    "reject": [
-      "dust 2",
-      "erangel",
-      "nuketown"
-    ]
-  },
-  "tarkov-faction": {
-    "accept": [
-      "usec",
-      "bear",
-      "scavs",
-      "rogues",
-      "raiders",
-      "cultists",
-      "black division",
-      "morana"
-    ],
-    "reject": [
-      "prapor",
-      "killa",
-      "customs"
-    ]
-  },
   "destiny-activity": {
     "accept": [
       "raid",
@@ -31301,29 +31224,19 @@
       "menagerie",
       "onslaught",
       "blind well",
-      "corridors of time"
+      "corridors of time",
+      "grandmaster nightfall",
+      "sparrow racing league",
+      "rift",
+      "momentum control",
+      "exotic mission",
+      "contest of elders",
+      "fireteam ops"
     ],
     "reject": [
       "last wish",
       "gjallarhorn",
       "tower"
-    ]
-  },
-  "fortnite-gun": {
-    "accept": [
-      "pump",
-      "scar",
-      "rpg",
-      "minigun",
-      "heavy sniper",
-      "drum gun",
-      "deagle",
-      "zapotron"
-    ],
-    "reject": [
-      "pickaxe",
-      "medkit",
-      "golden gun"
     ]
   },
   "apex-close-gun": {
@@ -31385,12 +31298,189 @@
       "he",
       "molotov",
       "incendiary",
-      "decoy"
+      "decoy",
+      "tactical awareness grenade",
+      "snowball",
+      "diversion device"
     ],
     "reject": [
       "semtex",
       "frost mine",
       "awp"
+    ]
+  },
+  "wot-nation": {
+    "accept": [
+      "ussr",
+      "russia",
+      "germany",
+      "america",
+      "britain",
+      "france",
+      "japan",
+      "china",
+      "sweden",
+      "poland",
+      "italy",
+      "czech republic"
+    ],
+    "reject": [
+      "israel",
+      "canada",
+      "finland",
+      "australia"
+    ]
+  },
+  "wot-map": {
+    "accept": [
+      "himmelsdorf",
+      "himmelsdorff",
+      "prokhorovka",
+      "malinovka",
+      "ensk",
+      "mines",
+      "karelia",
+      "murovanka",
+      "ruinberg",
+      "paris",
+      "berlin",
+      "fishermans bay",
+      "widepark",
+      "winterberg",
+      "oyster bay",
+      "empires border",
+      "kasserine"
+    ],
+    "reject": [
+      "dust 2",
+      "inferno",
+      "erangel",
+      "stormwind"
+    ]
+  },
+  "wt-leak": {
+    "accept": [
+      "challenger 2",
+      "leclerc",
+      "f16",
+      "f-15",
+      "eurofighter",
+      "typhoon",
+      "apache",
+      "bradley",
+      "nighthawk",
+      "f117",
+      "harrier",
+      "su57",
+      "mig 29",
+      "t-90",
+      "amraam",
+      "chinese tank shell"
+    ],
+    "reject": [
+      "sherman",
+      "panzer",
+      "titanic",
+      "minecraft"
+    ]
+  },
+  "wt-country": {
+    "accept": [
+      "usa",
+      "russia",
+      "ussr",
+      "germany",
+      "uk",
+      "japan",
+      "france",
+      "italy",
+      "china",
+      "sweden",
+      "israel",
+      "canada",
+      "finland",
+      "poland",
+      "holland",
+      "east germany",
+      "thailand",
+      "turkey",
+      "lithuania"
+    ],
+    "reject": [
+      "wakanda",
+      "gondor",
+      "atlantis",
+      "mongolia"
+    ]
+  },
+  "gw-profession": {
+    "accept": [
+      "warrior",
+      "necro",
+      "ele",
+      "mesmer",
+      "thief",
+      "engi",
+      "monk",
+      "ritualist",
+      "paragon",
+      "dervish",
+      "reaper",
+      "dragonhunter",
+      "firebrand",
+      "willbender",
+      "evoker"
+    ],
+    "reject": [
+      "paladin",
+      "demon hunter",
+      "shaman",
+      "bard"
+    ]
+  },
+  "gw2-race": {
+    "accept": [
+      "human",
+      "charr",
+      "norn",
+      "asura",
+      "sylvari",
+      "quaggan",
+      "quaggans",
+      "skritt",
+      "tengu",
+      "centaurs",
+      "dwarves",
+      "frog people",
+      "largos"
+    ],
+    "reject": [
+      "elf",
+      "orc",
+      "khajiit",
+      "hobbit"
+    ]
+  },
+  "gw2-mount": {
+    "accept": [
+      "raptor",
+      "griffon",
+      "griffin",
+      "skyscale",
+      "springer",
+      "bunny",
+      "skimmer",
+      "jackal",
+      "beetle",
+      "warclaw",
+      "siege turtle",
+      "turtle"
+    ],
+    "reject": [
+      "horse",
+      "chocobo",
+      "nimbus cloud",
+      "camel"
     ]
   },
   "destiny-villain": {
@@ -31403,7 +31493,16 @@
       "uldren",
       "rhulk",
       "quria",
-      "kelgorath"
+      "kelgorath",
+      "the undying mind",
+      "siva",
+      "xol",
+      "gahlran",
+      "caiatl",
+      "the subjugator",
+      "alak-hul",
+      "draksis",
+      "clovis bray"
     ],
     "reject": [
       "cayde",
@@ -31459,68 +31558,6 @@
       "sage",
       "raze",
       "killjoy"
-    ]
-  },
-  "for-honor-wu-lin": {
-    "accept": [
-      "shaolin",
-      "tiandi",
-      "nuxia",
-      "jiang jun",
-      "zhanhu",
-      "juren"
-    ],
-    "reject": [
-      "orochi",
-      "shinobi",
-      "warden"
-    ]
-  },
-  "for-honor-outlander": {
-    "accept": [
-      "pirate",
-      "medjay",
-      "ocelotl",
-      "afeera",
-      "khatun",
-      "virtuosa"
-    ],
-    "reject": [
-      "raider",
-      "zhanhu"
-    ]
-  },
-  "csgo-major-winner": {
-    "accept": [
-      "astralis",
-      "navi",
-      "faze",
-      "fnatic",
-      "vitality",
-      "cloud9",
-      "gambit",
-      "ldlc"
-    ],
-    "reject": [
-      "g2",
-      "liquid",
-      "tsm"
-    ]
-  },
-  "fortnite-boss": {
-    "accept": [
-      "midas",
-      "meowscles",
-      "darth vader",
-      "peter griffin",
-      "brutus",
-      "storm king",
-      "highcards"
-    ],
-    "reject": [
-      "pikachu",
-      "shaxx",
-      "goku"
     ]
   },
   "ow-subrole": {
@@ -31619,72 +31656,6 @@
       "ana"
     ]
   },
-  "tarkov-gun": {
-    "accept": [
-      "m4",
-      "ak",
-      "mosin",
-      "mp5",
-      "vector",
-      "ppsh",
-      "hk416",
-      "ak 50"
-    ],
-    "reject": [
-      "awp",
-      "needler",
-      "killa"
-    ]
-  },
-  "tarkov-med": {
-    "accept": [
-      "salewa",
-      "ifak",
-      "ai2",
-      "morphine",
-      "grizzly",
-      "ibuprofen",
-      "vaseline"
-    ],
-    "reject": [
-      "ledx",
-      "medigel",
-      "bandaid"
-    ]
-  },
-  "battlefield-class": {
-    "accept": [
-      "assault",
-      "medic",
-      "engineer",
-      "support",
-      "recon",
-      "pilot",
-      "enforcer"
-    ],
-    "reject": [
-      "wizard",
-      "tank buster",
-      "healer"
-    ]
-  },
-  "fortnite-ltm": {
-    "accept": [
-      "50v50",
-      "playground",
-      "team rumble",
-      "solid gold",
-      "floor is lava",
-      "impostors",
-      "zero build",
-      "fog of war"
-    ],
-    "reject": [
-      "solos",
-      "dust 2",
-      "gambit"
-    ]
-  },
   "siege-site-clubhouse": {
     "accept": [
       "cctv",
@@ -31694,7 +31665,8 @@
       "gym",
       "bedroom",
       "arsenal",
-      "stage"
+      "stage",
+      "master bedroom"
     ],
     "reject": [
       "garage",
@@ -31711,7 +31683,8 @@
       "dining hall",
       "meeting hall",
       "supply",
-      "tower"
+      "tower",
+      "kids bedroom"
     ],
     "reject": [
       "attic",
@@ -31828,7 +31801,18 @@
       "strange coins",
       "enhancement core",
       "motes of light",
-      "herealways piece"
+      "herealways piece",
+      "crucible marks",
+      "exotic shard",
+      "datalattice",
+      "etheric spiral",
+      "neutral element",
+      "runestone",
+      "dark fragments",
+      "deepsight harmonizer",
+      "tincture of queensfoil",
+      "rigid synthcord",
+      "unstable charge of light"
     ],
     "reject": [
       "orbs",
@@ -31844,7 +31828,9 @@
       "jennifer hale",
       "metzen",
       "liam o'brien",
-      "tashinga bepete"
+      "tashinga bepete",
+      "chloe hollings",
+      "chloé hollings"
     ],
     "reject": [
       "troy baker",
@@ -31879,7 +31865,16 @@
       "gun run",
       "tdm",
       "shadowfall",
-      "winter express"
+      "winter express",
+      "pubs",
+      "quads",
+      "straight shot",
+      "king's canyon after dark",
+      "war games",
+      "killing time",
+      "wildcard",
+      "launch royale",
+      "launch"
     ],
     "reject": [
       "gambit",

@@ -25,7 +25,8 @@ host, and keeps Matt's games in localStorage. The cost is that answers ship to t
 2. `&` → "and", `+` → "plus", `#` → "sharp" ("C#" = "C sharp").
 3. Apostrophes and dots join letters ("Kai'Sa" = "Kaisa", "A.J." = "AJ"); every other non-letter/digit is a space.
 4. A leading "the", "a" or "an" is dropped when more words follow ("The Weeknd" = "Weeknd", but "A" stays "a").
-5. Number words become digits ("twenty one" = "21", "first" = "1st"); Roman numerals II–XX after another word
+5. Number words become digits ("twenty one" = "21", "first" = "1st"), and a number word glued to its neighbour is the
+   same name (`spelt`: "Dark Zero" = "DarkZero", "zerohour" = "Zero Hour"); Roman numerals II–XX after another word
    become digits ("Jarvan IV" = "Jarvan 4"). A lone numeral stays a word ("Malcolm X", "Xi").
 6. `key` = normalised words without spaces ("Spiderman" = "Spider-Man" = "spider man").
 7. English plurals fold word by word (apples, cherries, boxes) when the folded form points at exactly one answer.
@@ -57,10 +58,19 @@ host, and keeps Matt's games in localStorage. The cost is that answers ship to t
    - A missing or extra space costs at most one more letter.
    - The input is not a common English word or first name (`src/data/common.json`: wordfreq Zipf ≥ 3.5, 14,840 words,
      plus the James list). A real word typed on purpose is never "corrected" into another.
+   - One odd word (`oddWord`): when every other word is exactly right and one of those has 5+ letters, the last word may
+     have one typo even in 3 or 4 letters ("Alec Manoah" = Alek Manoah), or two if it's a 6+ letter word with the right
+     letters in the wrong order ("Effiel Tower"). Never two of any other kind: that turned Darryl Sittler into Darryl Sutter.
+     Real NHL players one letter apart (`REAL`: Justin Faulk and Justin Falk, the Sestitos, the Maloneys) are never fixed into
+     each other.
    - **Unique winner**: two different answers equally close = ambiguous (→ "Check your spelling!").
 4. **Part of a name** (`partial`): the input is a run of whole words inside a longer answer and at least half its
    length ("Bronze Dragon" → "Adult Bronze Dragon", "Brannstrom" → "Erik Brannstrom"). A single word must be 5+
    letters, not a common word, and point at exactly one answer; the words left over may not contain digits.
+
+Extra words that change nothing are dropped before giving up (`lead` and `GAME`): a title in front of a character ("Uncle
+Iroh"), a word for looks or age in front of an everyday thing on `nouns` prompts ("antique mirror", "fake plant"; never a
+colour or a food word), and "game" behind a game when the prompt asks for one ("Twister game", not on the 225k-game list).
 
 No phonetic matching: the first-letter rule plus the unique-winner rule already settle the cases a Soundex/Metaphone
 tie-breaker would, and phonetic codes are what make Karen ≈ Garen. Add one only if the golden set shows real
