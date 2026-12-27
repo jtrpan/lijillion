@@ -33086,5 +33086,112 @@
       "annabelle",
       "tarrasque"
     ]
+  },
+  "campaign-clothes": {
+    "accept": [
+      "hat",
+      "pants",
+      "sombrero",
+      "cloak",
+      "shirtless",
+      "kimono",
+      "necklace",
+      "watch",
+      "chef hat",
+      "dress",
+      "robe",
+      "goggles",
+      "camouflage"
+    ],
+    "reject": [
+      "annabelle",
+      "blindfold",
+      "bikini"
+    ]
+  },
+  "campaign-locked": {
+    "accept": [
+      "masla",
+      "nina",
+      "lockbox",
+      "the archive",
+      "tomb",
+      "boar",
+      "warehouse",
+      "spaceius",
+      "scroll",
+      "drawer",
+      "shade",
+      "pods"
+    ],
+    "reject": [
+      "annabelle",
+      "piston door",
+      "grubble"
+    ]
+  },
+  "campaign-money": {
+    "accept": [
+      "horse",
+      "fent",
+      "toll",
+      "lucy",
+      "info",
+      "needles",
+      "bodies",
+      "sombrero",
+      "acid",
+      "bribe",
+      "tea",
+      "expedition"
+    ],
+    "reject": [
+      "annabelle",
+      "infinity blade",
+      "ferrari"
+    ]
+  },
+  "campaign-number": {
+    "accept": [
+      "twenty",
+      "nat 20",
+      "fifty five",
+      "3:17",
+      "11:55",
+      "a hundred",
+      "one thousand",
+      "0%",
+      "nine",
+      "90 minutes",
+      "1.5",
+      "101",
+      "one"
+    ],
+    "reject": [
+      "annabelle",
+      "69",
+      "13",
+      "99",
+      "500"
+    ]
+  },
+  "campaign-colour": {
+    "accept": [
+      "gray",
+      "golden",
+      "violet",
+      "teal",
+      "maroon",
+      "jade",
+      "colorless",
+      "blond",
+      "amber",
+      "ivory"
+    ],
+    "reject": [
+      "annabelle",
+      "plaid",
+      "rainbow"
+    ]
   }
 }
