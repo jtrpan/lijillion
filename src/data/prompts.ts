@@ -21923,7 +21923,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Buffalo Sabres", aliases: ["Sabres", "Buffalo"], tier: "deep-cut", points: 85,
         note: "Braedan, March 2024: \"Buffalo basically traded for a handicap sticker in exchange for mittlestadt\"." },
       { text: "Los Angeles Kings", aliases: ["Kings", "LA Kings", "LA"], tier: "miss", points: 0,
-        note: "Not one mention in ten years. Whiff." },
+        note: "Never by name. Two complaints about \"LA\" trades in ten years, and that's it. Whiff." },
       { text: "Minnesota Wild", aliases: ["Wild", "Minnesota"], tier: "one-in-a-krillion", points: 100,
         funFact: "Braedan has brought up Minnesota once. September 2023, inside a made-up Kaprizov trade." },
     ],
@@ -21981,6 +21981,8 @@ export const PROMPTS: Prompt[] = [
         funFact: "The only mention is about hockey: \"cant believe dobson pulled a ricciardo\"." },
       { text: "Jack Doohan", aliases: ["Doohan"], tier: "deep-cut", points: 85,
         note: "October 2025, reading the standings: \"The real shit here is Doohan being 5th still\"." },
+      { text: "Ayrton Senna", aliases: ["Senna"], tier: "deep-cut", points: 85,
+        note: "One mention, October 2025: \"why is bearman racing like prime senna?\"" },
     ],
   },
   {
@@ -22404,7 +22406,7 @@ export const PROMPTS: Prompt[] = [
     hint: "The boys' fuel, 2016-2026.",
     sources: ["Lijiang Tower export (Dec 2026)"],
     answers: [
-      { text: "Monster", aliases: ["Monster Energy", "White Monster", "Monster Ultra", "Zero Ultra", "Monster Zero Ultra"], tier: "plankton", points: 10,
+      { text: "Monster", aliases: ["Monster Energy", "White Monster", "Monster Ultra", "Zero Ultra", "Monster Zero Ultra", "Java Monster"], tier: "plankton", points: 10,
         note: "Alex, April 2023: \"I have found the final boss of Java monster\". Paolo: \"fucking heart atttack and diarrhea in a can\"." },
       { text: "Red Bull", aliases: ["Redbull"], tier: "plankton", points: 10,
         note: "Berke, Jan 2026: \"I'm already on a red bull and cappuccino\". Alex: \"How much sleep u on\". Berke: \"0\"." },
@@ -22432,6 +22434,8 @@ export const PROMPTS: Prompt[] = [
         note: "Jamie, July 2026: \"when will Bucked up return\". Alex, a month earlier: \"bro is getting half a can of bucked up\"." },
       { text: "Gamer Supps", aliases: ["GamerSupps", "Gamer Supp"], tier: "deep-cut", points: 85,
         note: "The entire review, July 2021: \"I got sick from gamer supps\"." },
+      { text: "Lucozade", aliases: ["Cola Lucozade"], tier: "deep-cut", points: 85,
+        note: "Alex, Nov 2023: \"You ever see cola lucozade you better mfing get it\". Two messages, both that night." },
     ],
   },
 
