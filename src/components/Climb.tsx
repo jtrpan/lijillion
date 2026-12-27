@@ -206,8 +206,9 @@ const Near = memo(() => (
 ));
 
 /** Behind it, and slower: the city, the hills, the stars, and what waits at the top. */
+// Only as wide as the screen, cut from the middle (the same picture): at 260lvh it was five phone screens of drawing, most of it never seen.
 const Far = memo(() => (
-  <svg viewBox="-130 -220 260 220" className="climb-svg" style={{ height: "220lvh", width: "260lvh" }}>
+  <svg viewBox="-130 -220 260 220" preserveAspectRatio="xMidYMax slice" className="climb-svg" style={{ height: "220lvh", width: "min(260lvh, 100vw)" }}>
     {range(120).map((i) => <circle key={i} cx={((i * 73) % 260) - 130} cy={-50 - ((i * 47) % 168)} r={0.12 + (i % 4) * 0.08} fill="#fff" opacity={0.3 + (i % 5) * 0.14} />)}
     <path d="M-130 0V-44L-104-66L-84-50L-60-78L-38-54L-20-64L0-48L26-72L46-52L70-74L92-50L112-62L130-46V0Z" fill="#0e2426" />
     <path d="M-130 0V-30L-108-44L-82-30L-52-50L-26-34L4-46L34-32L62-50L96-32L130-42V0Z" fill="#0a191c" />

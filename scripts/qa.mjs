@@ -288,9 +288,9 @@ try {
     check("time runs out after a wrong guess: a whiff, and the guess isn't the answer", late.points === 0 && late.input === "" && !(await page.getByText("You said").count()), JSON.stringify(late.input));
     await next(page);
     let p = await current(page);
-    await page.clock.fastForward(23_500);
+    // Typed, never sent, and the time runs out. Typed first: the clock also runs in real time, and a slow engine could miss a moment near the end.
     await input(page).fill(good(p));
-    await page.clock.fastForward(3_000);
+    await page.clock.fastForward(26_500);
     await page.getByText("You said “").waitFor();
     const got = (await saved(page))["2026-12-25"].outcomes[1].points; // the clock is faked: an animation would still be on its first frame
     check("the points shown are the points scored, from the first frame", (await page.getByText(`+${got} pts`).count()) === 1 && (await page.getByRole("img", { name: /^Round 2 of 7/ }).innerText()).match(/height\s*(\d+)/i)?.[1] === String(got), `${got}: ${JSON.stringify(await page.getByRole("img", { name: /^Round 2 of 7/ }).innerText())}`);

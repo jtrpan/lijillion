@@ -95,7 +95,9 @@ export function Fit({ children, room }: { children: ReactNode; room?: string }) 
     };
     fit();
     document.fonts?.ready.then(fit, () => undefined);
-    const watch = new ResizeObserver(fit);
+    // Only a change of width: shrinking the text changes the parent's height, and refitting on that would never stop.
+    let width = el.parentElement?.clientWidth;
+    const watch = new ResizeObserver(() => { const w = el.parentElement?.clientWidth; if (w !== width) (width = w), fit(); });
     if (el.parentElement) watch.observe(el.parentElement);
     return () => watch.disconnect();
   }, [children]);
