@@ -20259,8 +20259,6 @@ export const PROMPTS: Prompt[] = [
         note: "Legal in Canada, but Italian. Whiff." },
       { text: "Hawaiian pizza", tier: "one-in-a-krillion", points: 100,
         funFact: "Invented in Chatham, Ontario, in 1962 by a restaurant owner named Sam Panopoulos." },
-      { text: "Double-double", aliases: ["Double double"], tier: "deep-cut", points: 85,
-        note: "Two cream, two sugar. It got into the Canadian Oxford Dictionary in 2004, right before the deadline." },
     ],
   },
 
