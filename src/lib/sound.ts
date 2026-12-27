@@ -157,6 +157,12 @@ const SOUNDS = {
   start: () => [...[0, 1, 3, 4, 5].flatMap((n, i) => pluck(SCALE[n], i * 0.085, 0.075, i === 4 ? 1.1 : 0.45)), ...drum(0.34, 0.24)],
   // A new part of the tower.
   capture: () => [...pluck(SCALE[3], 1.35, 0.09, 0.9), ...pluck(SCALE[5], 1.47, 0.09, 0.9), ...pluck(SCALE[8], 1.6, 0.1, 1.8), ...drum(1.6, 0.26)],
+  // Two big answers in a row: it catches fire.
+  fire: () => [{ w: "noise", f: 260, to: 2600, d: 0.75, at: 0.55, g: 0.3, a: 0.25, q: 0.7, echo: 0.4 }, { w: "sawtooth", f: 98, to: 294, d: 0.7, at: 0.55, g: 0.05, a: 0.2, echo: 0.4 }, ...drum(1.15, 0.3)],
+  // The last five seconds: an alarm horn.
+  overtime: () => [0, 0.22].flatMap((at): Layer[] => [{ w: "sawtooth", f: 294, d: 0.17, at, g: 0.05, a: 0.01, echo: 0.4 }, { w: "square", f: 147, d: 0.17, at, g: 0.04, a: 0.01 }]),
+  victory: () => [...drum(0, 0.34), ...drum(0.55, 0.36), ...[[0, 3, 5, 0, 0.2], [3, 5, 8, 0.27, 0.2], [4, 6, 9, 0.55, 1.7]].flatMap(([a, b, c, at, d]) => [a, b, c].flatMap((n): Layer[] => [{ w: "sawtooth", f: SCALE[n], d, at, g: 0.03, a: 0.02, echo: 0.7 }, { w: "triangle", f: SCALE[n] / 2, d, at, g: 0.06, a: 0.02, echo: 0.5 }]))],
+  defeat: () => [...drum(0, 0.3), ...[[196, 0], [175, 0.35], [147, 0.7]].flatMap(([f, at]): Layer[] => [{ w: "sawtooth", f, d: at ? 0.9 : 0.4, at, g: 0.04, a: 0.03, echo: 0.6 }, { w: "sine", f: f / 2, d: 0.9, at, g: 0.13, echo: 0.4 }])],
 } satisfies Record<string, () => Layer[]>;
 
 /** Recordings that replace a sound, by name (filled by sfx.ts); "say-NAME" is a voice line on top of it. */
@@ -178,11 +184,18 @@ export function play(kind: keyof typeof SOUNDS, line = true) {
   if (line) recording(`say-${kind}`, delay + 0.15);
 }
 
-/** Going up the tower: wind, and one note up the scale per 15 points or so. */
+/** How many souls an answer lets out: they fly into the score (Feedback.tsx) and each one chimes as it lands. */
+export const souls = (points: number) => Math.min(14, Math.max(2, Math.round(points / 7)));
+/** Up the zipline: wind, the whirr of the cable, and the souls landing, one after another up the scale. */
 export const climb = (points: number) =>
   sound([
     { w: "noise", f: 260, to: 700 + points * 18, d: 1.5, at: 0.3, g: 0.08 + points / 900, a: 0.6, echo: 0.3 },
-    ...Array.from({ length: Math.max(1, Math.round(points / 15)) }, (_, i) => pluck(SCALE[Math.min(i + 2, SCALE.length - 1)], 0.42 + i * 0.1, 0.045, 0.5)).flat(),
+    { w: "noise", f: 1500, to: 3400, d: 1, at: 0.3, g: 0.07, a: 0.25, q: 9 },
+    { w: "sawtooth", f: 130, to: 390, d: 1, at: 0.3, g: 0.016, a: 0.25, echo: 0.3 },
+    ...Array.from({ length: souls(points) }, (_, i): Layer[] => {
+      const f = SCALE[Math.min(i, SCALE.length - 1)] * 2, at = 0.92 + i * 0.05;
+      return [{ w: "sine", f, to: f * 1.02, d: 0.32, at, g: 0.05, a: 0.002, echo: 0.9 }, { w: "triangle", f: f / 2, d: 0.12, at, g: 0.03, a: 0.002 }];
+    }).flat(),
   ]);
 
 /** Crowd roar, swelling and fading. `size` 0–1. */

@@ -375,3 +375,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   `placeholder: true` for James: paolo-nickname, josh-nickname, bingo-2025, quran-surah (combat tier names next to surahs).
   Later: matches of Jan 8-21 tested again (`docs/lanes/january.md`): ~3% of blind answers were wrongly missed, fixed. All-type Battlegrounds minions count on
   type prompts. match.ts: aliases of a list's `exact` names count, typed in full only. `hearthstone.mjs` needs /usr/share/dict/words (it stops without it).
+- **2026-12-27**: New look. Every point climbs Lijiang Tower (`Climb.tsx`; transforms and opacity only, so it stays near 60 fps on a phone).
+  James wants more Overwatch and Deadlock: **the HUD is Overwatch** (slanted `.btn`/`.panel`, system condensed italic `font-arena`, kill feed, On Fire,
+  Overtime, `.potg` intro, Victory/Defeat at 151, `won()`/`onFire()` in scoring.ts), **the world is Deadlock** (noir city, ziplines, souls, the eye at the top).
+  Bungee (`font-sign`) is only the logo. All art and sounds are original. James's recordings go in `src/sfx/` (names in its README), what to
+  draw and record is in `docs/DRAW_AND_RECORD.md`.

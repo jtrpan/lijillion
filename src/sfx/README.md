@@ -17,6 +17,9 @@ Silence at the start and end is skipped and the volume is evened out. More takes
 | `capture` | reaching a new part of the tower (starts about 1.4 s after the answer) | 0.5-1.5 s |
 | `tick` | each of the last 5 seconds | under 0.4 s |
 | `buzzer` | time's up | 0.5-1 s |
+| `overtime` | five seconds left | 0.3-0.6 s |
+| `fire` | two Headshots or better in a row (keep the first half second quiet) | 1-1.5 s |
+| `victory` / `defeat` | the end of a match (151 points or more wins) | 1-2 s |
 | `whiff` | a round that ends on a wrong answer | 0.3 s |
 | `boom` | Nerf This!: the mech blows up | 1-2 s |
 

@@ -18,12 +18,15 @@ const BASE = `http://localhost:${PORT}/`;
 const SIZES = { se: [375, 667], iphone15: [393, 852], landscape: [852, 393], desktop: [1280, 800] };
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
+// --bypass-lock: several runs side by side are fine, each has its own port and copy.
 // Served from a copy, so the update test can "deploy" a new build into it.
 const site = mkdtempSync(join(tmpdir(), "lijillion-qa-"));
 cpSync(DIST, site, { recursive: true });
-const server = spawn(process.execPath, [join(ROOT, "node_modules/vite/bin/vite.js"), "preview", "--port", String(PORT), "--strictPort", "--outDir", site], { cwd: ROOT, stdio: "ignore" });
+const server = spawn(process.execPath, [join(ROOT, "node_modules/vite/bin/vite.js"), "preview", "--port", String(PORT), "--strictPort", "--bypass-lock", "--outDir", site], { cwd: ROOT, stdio: ["ignore", "ignore", "pipe"] });
+let why = "";
+server.stderr.on("data", (d) => (why += d));
 for (let i = 0; i < 50 && !(await fetch(BASE).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200));
-if (server.exitCode !== null) throw new Error(`port ${PORT} is taken (an older run?)`);
+if (server.exitCode !== null) throw new Error(`the test server on port ${PORT} stopped: ${why}`);
 const browser = await chromium.launch();
 
 let failed = 0;
@@ -636,7 +639,7 @@ try {
     await say(page, p.answers.find((a) => a.tier === "one-in-a-krillion").text);
     await page.getByText("You said “").waitFor();
     check("reduced motion: no fireworks, shake, call or view transitions", !(await moving()).length && !(await page.locator(".spark").first().isVisible()) && !(await page.locator(".goal-call").isVisible()) && (await page.evaluate(() => vt)) === 0);
-    check("reduced motion: points don't count up", (await page.getByText(/^\+\d+ pts$/).innerText()) === "+100 pts");
+    check("reduced motion: points don't count up", (await page.getByText(/^\+\d+ pts$/).innerText()).toLowerCase() === "+100 pts");
     await close();
   });
 

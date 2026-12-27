@@ -3,7 +3,7 @@ import type { Prompt } from "../data/prompts.ts";
 import { isReady, loadLists, prepare } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
-import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
+import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, onFire, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { cheer, climb, play, soundOn } from "../lib/sound.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
@@ -77,6 +77,7 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   const secs = Math.ceil(left / 1000);
   useEffect(() => {
     if (secs <= 5 && secs > 0) play("tick");
+    if (secs === 5) play("overtime");
   }, [secs]);
   const shoot = async () => {
     if (checking.current) return;
@@ -124,9 +125,10 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
           <div aria-hidden className="danger-vignette" />
         </Overlay>
       )}
-      <div className="jumbo mt-3 rounded-3xl bg-[#070a14]/80 px-5 py-6 ring-1 ring-white/15 short:mt-2 short:py-3">
-        <h2 className="jumbo-text text-3xl leading-tight font-black text-balance sm:text-4xl short:text-2xl">{prompt.prompt}</h2>
+      <div className="jumbo panel mt-3 rounded-3xl bg-[#0a1322]/85 px-5 py-6 short:mt-2 short:py-3">
+        <h2 className="jumbo-text text-4xl leading-[1.08] text-balance sm:text-5xl short:text-3xl">{prompt.prompt}</h2>
         {prompt.hint && <p className="mt-2 text-ink/65">{prompt.hint}</p>}
+        {left > 0 && left < 5000 && <div aria-hidden className="overtime"><b>Overtime!</b><i /></div>}
       </div>
       <label htmlFor="answer" className="sr-only">
         Your answer
@@ -144,8 +146,8 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
           spellCheck={false}
           enterKeyHint="go"
           maxLength={80}
-          placeholder="Type your answer…"
-          className="min-w-0 flex-1 rounded-2xl bg-[#232b45]/95 px-4 py-4 text-2xl font-bold short:py-2 short:text-xl ring-1 ring-white/20 placeholder:text-ink/60 focus:bg-[#2b3453]"
+          placeholder="Your answer…"
+          className="min-w-0 flex-1 rounded-[3px] bg-[#eef3fa] px-4 py-4 text-2xl font-bold text-[#101a2c] caret-[#f06414] placeholder:text-[#4c5a72] short:py-2 short:text-xl"
         />
         <button className={BTN_PRIMARY} disabled={!text.trim() || checkingUi}>
           {checkingUi ? "…" : "Shoot"}
@@ -223,6 +225,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
     const next = [...outcomes, o];
     if (o.points) climb(o.points);
     if (zoneAt(total(next)) > zoneAt(points)) play("capture");
+    if (onFire(next) && !onFire(outcomes)) play("fire");
     smooth(() => {
       setOutcomes(next);
       setRevealing(true);
@@ -232,6 +235,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
 
   return (
     <div className="space-y-5 short:space-y-2">
+      {!run.outcomes.length && <Overlay><div aria-hidden className="captured entering"><small>Lijiang Tower · climb it</small>{ZONES[0].name}</div></Overlay>}
       <RoundTracker outcomes={outcomes} rounds={run.prompts.length} current={i} points={points} />
       <div>
         {revealing ? (

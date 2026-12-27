@@ -4,7 +4,7 @@ import { LOGGING, sendFeedback } from "../lib/guesslog.ts";
 import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
 import { useNow } from "./Timer.tsx";
-import { BTN_GHOST, BTN_PRIMARY, CARD, TierBadge } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, CARD, Icon, TierBadge } from "./ui.tsx";
 
 const LEGEND = Object.keys(TIERS) as Tier[];
 
@@ -18,7 +18,7 @@ export function Packs({ off, save, title, note, open }: { off: string[]; save?: 
   return (
     <details className={`${CARD} text-left`} open={open}>
       <summary className="-my-2 cursor-pointer py-2 text-lg font-black">
-        🎛️ {title} <span className="text-sm font-bold text-ink/60">{note}{!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
+        {title} <span className="text-sm font-bold text-ink/60">{note}{!off.length ? "all on" : n ? `${n} prompts` : "none on"}</span>
       </summary>
       <div className="mt-3 flex flex-wrap gap-2">
         {ALL_PACKS.map((name) => {
@@ -52,7 +52,7 @@ function SuggestionBox() {
   const field = "w-full rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/20 placeholder:text-ink/60 focus:bg-white/15";
   return (
     <details className={`${CARD} text-left`}>
-      <summary className="-my-2 cursor-pointer py-2 text-lg font-black">💡 Suggestion box</summary>
+      <summary className="-my-2 cursor-pointer py-2 text-lg font-black">Suggestion box</summary>
       <form
         className="mt-3 space-y-2"
         onSubmit={async (e) => {
@@ -76,10 +76,10 @@ function SuggestionBox() {
 function Ticker({ dives, today }: { dives: Dives; today: string }) {
   const s = careerStats(dives, today);
   const items = s.played
-    ? [`🏮 ${s.played} match${s.played > 1 ? "es" : ""} played`, `🏆 Best ${s.best?.points} pts`, `📊 Average ${s.average}`, `🎆 ${s.michigans.length} Play${s.michigans.length === 1 ? "" : "s"} of the Game`, `🔥 Streak ${s.streak}`, `⭐ Best streak ${s.bestStreak}`]
-    : ["🏮 Welcome to Lijillion", "7 rounds a day", "Rarest answer wins", "Find the Play of the Game 🎆", "No Googling!!"];
+    ? [`${s.played} match${s.played > 1 ? "es" : ""} played`, `Best ${s.best?.points} pts`, `Average ${s.average}`, `${s.michigans.length} Play${s.michigans.length === 1 ? "" : "s"} of the Game`, `Streak ${s.streak}`, `Best streak ${s.bestStreak}`]
+    : ["Welcome to Lijillion", "7 rounds a day", "Rarest answer wins", "Find the Play of the Game", "No Googling!!"];
   return (
-    <div className="ticker rounded-xl bg-black/60 py-2 font-arena text-sm tracking-wider text-gold ring-1 ring-white/10" aria-label={items.join(", ")}>
+    <div className="ticker rounded-xl bg-black/60 py-1.5 font-arena text-xl tracking-wide text-gold ring-1 ring-white/10" aria-label={items.join(", ")}>
       <span aria-hidden>{items.join("   •   ")}</span>
     </div>
   );
@@ -91,12 +91,6 @@ const NAV = {
   mech: "M12 3l2.4 5.2L20 7l-2 5 4 3-5 1.3 0 5-5-3-5 3 0-5L2 15l4-3-2-5 5.6 1.2z",
   cup: "M7 4h10v5a5 5 0 0 1-10 0zM7 5H3c0 4 2 6 4.5 6M17 5h4c0 4-2 6-4.5 6M12 14v4M8 21h8M10 18h4",
 };
-const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" className="size-5 shrink-0 text-gold" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d={d} />
-  </svg>
-);
-
 /** A little snow over the town in December and January (it's a Christmas present). */
 function Snow() {
   const m = new Date().getMonth();
@@ -155,7 +149,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
     <div className="space-y-7 text-center">
       <Snow />
       <header className="pt-[24vh] short:pt-4">
-        <h1 className="glow-text mt-2 font-arena text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Lijillion">
+        <h1 className="glow-text mt-2 font-sign text-[2.6rem] tracking-[.06em] min-[400px]:text-5xl sm:text-7xl" aria-label="Lijillion">
           {["LIJILLION"].map((w, j) => (
             <span key={w} className="block">
               {[...w].map((c, i) => (
@@ -166,7 +160,7 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
             </span>
           ))}
         </h1>
-        <p className="mt-1 bg-gradient-to-r from-sens to-gold bg-clip-text text-2xl font-black text-transparent">Merry Christmas, boys.</p>
+        <p className="mt-1 bg-gradient-to-r from-go to-gold bg-clip-text font-arena text-3xl text-transparent">Merry Christmas, boys.</p>
         <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = body shot. Obscure = team wipe.</p>
       </header>
 
@@ -187,31 +181,31 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
           </button>
         </section>
       ) : (
-        <button className={`${BTN_PRIMARY} pulse-ring w-full py-5 font-arena text-2xl font-normal`} onClick={onDaily}>
+        <button className={`${BTN_PRIMARY} pulse-ring w-full py-4 text-4xl!`} onClick={onDaily}>
           {record?.outcomes.length ? "Resume today's match" : "Queue Up"}
         </button>
       )}
 
       <Ticker dives={dives} today={today} />
 
-      {soundOff && <p className="text-sm text-ink/65">🔊 Turn the sound on (top right) for the gong.</p>}
-      {LOGGING && <p className="text-sm text-ink/65">📝 James can see what you guess.</p>}
+      {soundOff && <p className="text-sm text-ink/65">Turn the sound on (top right) for the gong.</p>}
+      {LOGGING && <p className="text-sm text-ink/65">James can see what you guess.</p>}
       <p className="text-sm text-ink/65">
-        {label} · {prettyDate(today)} · {streak > 0 ? `🔥 ${streak}-day streak` : "start a streak today"}
+        {label} · {prettyDate(today)} · {streak > 0 ? `${streak}-day streak` : "start a streak today"}
       </p>
 
       <div className="grid grid-cols-2 gap-2">
         <button className={`${BTN_GHOST} disabled:opacity-40`} disabled={none} onClick={onUnlimited}>
-          <Icon d={NAV.loop} /> Practice
+          <Icon d={NAV.loop} className="size-5 text-gold" /> Practice
         </button>
         <button className={BTN_GHOST} onClick={onArchive}>
-          <Icon d={NAV.days} /> Archive
+          <Icon d={NAV.days} className="size-5 text-gold" /> Archive
         </button>
         <button className={BTN_GHOST} onClick={onParty}>
-          <Icon d={NAV.mech} /> Nerf This!
+          <Icon d={NAV.mech} className="size-5 text-gold" /> Nerf This!
         </button>
         <button className={BTN_GHOST} onClick={onStats}>
-          <Icon d={NAV.cup} /> Career Profile
+          <Icon d={NAV.cup} className="size-5 text-gold" /> Career Profile
         </button>
       </div>
 
@@ -223,12 +217,13 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
         <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/85">
           <li>One match a day: 7 rounds (prompts), 25 seconds each.</li>
           <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>
-          <li>Rarer answer = bigger play = more points. Perfect match: 700.</li>
+          <li>Rarer answer = bigger play = more points. Perfect match: 700. Every point is a soul, and every soul lifts you a metre up the tower.</li>
+          <li>Two Headshots or better in a row and you're on fire. 151 points is a win.</li>
           <li>Each prompt has one secret answer that scores Play of the Game. You see them all after the last round.</li>
           <li>Practice: play forever, your streak stays safe. Pick your categories to play only the ones you want.</li>
           <li>Nerf This!: online with the group. One of you hosts, the rest join by link. D.Va's mech is about to blow: name an answer to boost it to the next player before it blows up.</li>
         </ul>
-        <p className="mt-4 font-black">The kill feed (worst to best)</p>
+        <p className="mt-4 font-black">Every play (worst to best)</p>
         <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {LEGEND.map((t) => (
             <li key={t} className="text-sm">

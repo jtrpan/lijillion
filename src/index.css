@@ -10,12 +10,16 @@
 @font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.ttf") format("truetype"); font-display: swap; }
 
 @theme {
-  --font-arena: "Bungee", ui-rounded, system-ui, sans-serif;
+  /* The HUD: a heavy condensed italic that phones and computers already have, so there is nothing to download. */
+  --font-arena: "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", system-ui, sans-serif;
+  --font-sign: "Bungee", ui-rounded, system-ui, sans-serif;
+  --radius-xl: 3px; --radius-2xl: 4px; --radius-3xl: 5px;
   --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-ink: #f2f6fc;
   --color-glow: #f2c14e;
   --color-gold: #f2c14e;
   --color-sens: #e31837;
+  --color-go: #f99e1a;
   --color-ice: #a9dcff;
   --color-bm: #ff4d8d;
   --color-ae: #b69cff;
@@ -41,6 +45,57 @@ body { color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
 input:focus-visible { outline-offset: 1px; }
 
+/* ── The HUD ── slanted, bold, orange on navy. Shapes lean 9 degrees; upright letters inside them lean along. */
+.font-arena { font-weight: 800; font-style: italic; text-transform: uppercase; font-synthesis: style weight; }
+.btn { transform: skewX(-9deg); font-family: var(--font-arena); font-weight: 800; letter-spacing: 0.03em; line-height: 1.05; text-transform: uppercase; }
+.btn-go { --a: #ffb938; --b: #f5821f; color: #131a28; background: linear-gradient(var(--a), var(--b)); box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18), 0 0 26px rgb(249 158 26 / 0.32); }
+.btn-alt { background: #22324d; box-shadow: inset 3px 0 0 #5fc4ff, inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.btn-alt:hover { background: #2d4166; }
+.tag { font-family: var(--font-arena); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+.panel { border-left: 4px solid var(--color-go); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 30px rgb(0 0 0 / 0.4); }
+
+/* Kill feed: you, what you did it with, and who you got. */
+.killfeed { font-family: var(--font-arena); font-size: 1.2rem; display: inline-flex; max-width: 100%; align-items: stretch; transform: skewX(-9deg); font-weight: 800; line-height: 1.2; animation: feed 0.35s 0.15s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.killfeed > * { padding: 0.4rem 0.75rem; }
+.killfeed > span { background: #1d6fb8; }
+.killfeed > svg { box-sizing: content-box; width: 1.4em; height: 1.4em; align-self: center; padding: 0.2rem 0.6rem; }
+.killfeed > b { min-width: 0; overflow-wrap: anywhere; background: #b3202f; }
+.killfeed-miss > b { background: #3b465a; }
+@keyframes feed { from { transform: translateX(60px) skewX(-9deg); opacity: 0; } }
+
+/* Two big answers in a row: the score panel burns. */
+.on-fire { border-left-color: #ff5a1f; }
+.on-fire::before { content: ""; position: absolute; z-index: -1; inset: -16px -6px 30%; border-radius: 8px; background: radial-gradient(60% 100% at 18% 100%, #ff7a1f, transparent 70%), radial-gradient(45% 90% at 52% 100%, #ffb52e, transparent 70%), radial-gradient(55% 100% at 84% 100%, #ff5a1f, transparent 70%); transform-origin: 50% 100%; will-change: transform, opacity; animation: burn 0.5s ease-in-out infinite alternate; }
+.on-fire::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #0a1322; }
+@keyframes burn { from { transform: scaleY(0.72); opacity: 0.55; } to { transform: scaleY(1.08); opacity: 0.95; } }
+
+/* Overtime: the fuse under the question burns in from both ends. */
+.overtime b { position: absolute; top: 2px; right: 14px; font: italic 800 1.15rem/1.2 var(--font-arena); text-transform: uppercase; color: #ffb52e; }
+.overtime i { position: absolute; inset: auto 0 0; height: 7px; background: linear-gradient(90deg, #fff, #ffb52e 6%, #ff5a1f 50%, #ffb52e 94%, #fff); box-shadow: 0 0 16px 3px #ff7a1f; animation: overtime 5s linear both; }
+@keyframes overtime { to { transform: scaleX(0); } }
+
+/* Souls: out of the hit, a beat in the air, then home to the score. */
+.soul { position: fixed; z-index: 47; left: 50%; top: 42%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fff 18%, #7ffbd8 42%, rgb(40 220 170 / 0.45) 60%, transparent 72%); will-change: transform; animation: soul 0.85s cubic-bezier(0.5, 0, 0.75, 0.4) both; }
+@keyframes soul { from { transform: scale(0); } 32% { transform: translate(var(--bx), var(--by)) scale(1.5); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); } 98% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)) scale(0.6); opacity: 0; } }
+.soul-pot { width: 13px; height: 13px; margin-right: 6px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #7ffbd8 45%, #1f9c80); }
+.soul-pot-in { animation: soul-pot 0.18s 0.95s ease-in-out 6 alternate; }
+@keyframes soul-pot { to { transform: scale(1.8); } }
+
+/* The end of a match. */
+.verdict { font: italic 800 clamp(3.6rem, 19vw, 6.5rem)/1 var(--font-arena); text-transform: uppercase; color: #ffd45e; text-shadow: 0 0 30px rgb(249 158 26 / 0.75), 0 4px 0 rgb(0 0 0 / 0.45); animation: verdict 0.55s 0.15s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.verdict-lost { color: #ff7468; text-shadow: 0 0 30px rgb(227 24 55 / 0.7), 0 4px 0 rgb(0 0 0 / 0.45); }
+@keyframes verdict { from { transform: scale(2.6); opacity: 0; } }
+
+/* Play of the Game: three slabs sweep in, the answer gets its name card, and they sweep out. */
+.potg { position: fixed; inset: 0; z-index: 48; overflow: hidden; pointer-events: none; }
+.potg > i { position: absolute; inset: -5% -30%; will-change: transform; animation: slab 2.3s cubic-bezier(0.3, 0, 0.1, 1) both; }
+.potg > i:nth-child(1) { background: #f4f7fb; } .potg > i:nth-child(2) { background: #f99e1a; animation-delay: 0.06s; } .potg > i:nth-child(3) { background: linear-gradient(168deg, #f4f7fb 0 13%, #f99e1a 13% 19%, transparent 19% 80%, #f99e1a 80% 87%, #f4f7fb 87%), linear-gradient(100deg, #0b1730, #1f467e); animation-delay: 0.12s; }
+@keyframes slab { from { transform: translateX(-135%) skewX(-14deg); } 20%, 78% { transform: skewX(-14deg); } to { transform: translateX(135%) skewX(-14deg); } }
+.potg > p { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 1.5rem; text-align: center; font: italic 800 min(clamp(2.8rem, 13vw, 7rem), 17vh)/0.98 var(--font-arena); text-transform: uppercase; overflow-wrap: anywhere; color: #fff; animation: potg-name 1.75s 0.38s cubic-bezier(0.1, 0.9, 0.2, 1) both; }
+.potg svg { margin: 0 auto 0.1em; }
+.potg small { display: block; font-size: 0.5em; color: #ffb938; }
+@keyframes potg-name { from { transform: translateX(-70px); opacity: 0; } 15% { transform: translateX(-8px); opacity: 1; } 85% { transform: translateX(8px); opacity: 1; } to { transform: translateX(90px); opacity: 0; } }
+
 /* Sign lettering: white with a lantern-red halo. */
 .glow-text { text-shadow: 0 0 18px rgb(227 24 55 / 0.65), 0 0 2px rgb(255 255 255 / 0.8); }
 
@@ -57,11 +112,16 @@ input:focus-visible { outline-offset: 1px; }
 .climb-svg { position: absolute; bottom: 0; left: 50%; translate: -50% 0; max-width: none; animation: hover 7s ease-in-out infinite alternate; }
 @keyframes hover { from { transform: translateY(0); } to { transform: translateY(1.4lvh); } }
 .sky { position: absolute; inset: 0; transition: opacity 2.4s ease 0.3s; }
-.sky-0 { background: linear-gradient(#0a0b26, #1d1440 45%, #4a1740 80%, #6b2331); }
+.sky-0 { background: linear-gradient(#061417, #0d2a2c 42%, #2c4a3c 70%, #8a5a24 100%); }
 .sky-1 { background: linear-gradient(#081a35, #0d3350 50%, #17515a 85%, #2a5f58); }
 .sky-2 { background: linear-gradient(#050a24, #0a1c4d 55%, #133a78); }
 .sky-3 { background: radial-gradient(120% 45% at 50% 108%, #2f8fd6, rgb(30 70 150 / 0.6) 40%, transparent 75%), linear-gradient(#010208, #050a22); }
 .climb-shade { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 42%, rgb(5 7 12 / 0.62), rgb(5 7 12 / 0.15) 78%, transparent); }
+/* Searchlights over the city, and the glow of what waits at the top. */
+.search { position: absolute; bottom: 4%; width: 34vmax; height: 110lvh; margin-left: -17vmax; transform-origin: 50% 100%; clip-path: polygon(0 0, 100% 0, 51% 100%, 49% 100%); background: linear-gradient(transparent 5%, #ffe3a6); opacity: 0.13; will-change: transform; animation: search 11s ease-in-out infinite alternate; }
+@keyframes search { from { transform: rotate(-34deg); } to { transform: rotate(22deg); } }
+.patron-glow { position: absolute; left: 50%; top: 26%; width: 90lvh; height: 90lvh; margin: -45lvh; border-radius: 50%; background: radial-gradient(circle, rgb(110 255 215 / 0.4), rgb(120 80 255 / 0.18) 38%, transparent 65%); will-change: transform, opacity; animation: patron 3.6s ease-in-out infinite alternate; }
+@keyframes patron { from { transform: scale(0.8); opacity: 0.45; } }
 .air { position: absolute; inset: 0; animation: fade-in 2s ease both; }
 @keyframes fade-in { from { opacity: 0; } }
 .petal { position: absolute; top: -20px; width: 10px; height: 7px; border-radius: 80% 10% 80% 10%; background: #ffb3cf; opacity: 0.8; animation: petal linear infinite; will-change: transform; }
@@ -70,9 +130,9 @@ input:focus-visible { outline-offset: 1px; }
 .dust { position: absolute; top: -8px; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.7; animation: fall linear infinite; will-change: transform; }
 @keyframes fall { to { transform: translateY(125vh); } }
 .rush { position: absolute; inset: 0; }
-.rush i { position: absolute; top: -45vh; width: 2px; height: 38vh; background: linear-gradient(transparent, rgb(255 255 255 / 0.7)); animation: rush 0.6s cubic-bezier(0.4, 0, 0.7, 1) 2 both; will-change: transform; }
+.rush i { position: absolute; top: -45vh; width: 3px; height: 38vh; background: linear-gradient(transparent, var(--lane)); animation: rush 0.6s cubic-bezier(0.4, 0, 0.7, 1) 2 both; will-change: transform; }
 @keyframes rush { to { transform: translateY(190vh); } }
-.climb-bar { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #ff4d3d, #f2c14e 45%, #5fe3ff); transform-origin: left; transition: transform 1.2s cubic-bezier(0.22, 0.9, 0.24, 1) 0.35s; }
+.climb-bar { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #f5821f, #ffd45e); transform-origin: left; transition: transform 1.2s cubic-bezier(0.22, 0.9, 0.24, 1) 0.35s; }
 
 /* From across town: the whole tower fits the screen, its spire just under the header. A match flies in from here. */
 .climb-near { transform-origin: 50% 100%; }
@@ -93,7 +153,10 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes hitmark { from { transform: scale(2.2); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 65% { opacity: 1; } to { transform: scale(0.85); opacity: 0; } }
 
 /* A new part of the tower. */
-.captured { position: fixed; z-index: 46; left: 0; right: 0; top: 17%; padding: 0.7rem 1rem; pointer-events: none; text-align: center; font-family: var(--font-arena); font-size: clamp(1.5rem, 7vw, 3rem); line-height: 1.1; color: #fff; background: linear-gradient(90deg, transparent, rgb(20 90 140 / 0.92) 22%, rgb(20 90 140 / 0.92) 78%, transparent); animation: captured 2.3s 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.captured { position: fixed; z-index: 46; left: 0; right: 0; top: 17%; padding: 0.7rem 1rem; pointer-events: none; text-align: center; font-family: var(--font-arena); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(2.2rem, 10vw, 4rem); line-height: 1; color: #fff; background: linear-gradient(90deg, transparent, rgb(20 90 140 / 0.92) 22%, rgb(20 90 140 / 0.92) 78%, transparent); animation: captured 2.3s 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.entering { animation-delay: 0.15s; animation-duration: 1.7s; }
+@media (max-height: 500px) { .entering { display: none; } }
+:root[data-short] .entering { display: none; }
 .captured-late { animation-delay: 1.5s; }
 .captured small { display: block; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #a9ecff; }
 @keyframes captured { from { transform: translateX(-60%) skewX(-14deg); opacity: 0; } 18% { transform: none; opacity: 1; } 80% { transform: none; opacity: 1; } to { transform: translateX(45%) skewX(-14deg); opacity: 0; } }
@@ -113,10 +176,8 @@ input:focus-visible { outline-offset: 1px; }
 .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); animation: glint 4.5s ease-in-out infinite; pointer-events: none; }
 @keyframes glint { 70%, to { transform: translateX(120%); } }
 
-/* Big screen: LED scanlines over the prompt. */
-.jumbo { position: relative; overflow: hidden; box-shadow: inset 0 0 40px rgb(169 220 255 / 0.08), 0 0 30px rgb(0 0 0 / 0.5); }
-.jumbo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px); }
-.jumbo-text { text-shadow: 0 0 10px rgb(169 220 255 / 0.4); animation: led-on 0.4s steps(4) both; }
+.jumbo { position: relative; overflow: hidden; }
+.jumbo-text { font-family: var(--font-arena); font-weight: 800; font-style: italic; animation: led-on 0.4s steps(4) both; }
 @keyframes led-on { from { opacity: 0; } }
 
 /* Last five seconds: the edges glow red with the heartbeat. */
@@ -130,11 +191,11 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes shot-post { 55% { transform: translate(30vw, -62vh) scale(0.6); } to { transform: translate(55vw, -20vh) scale(0.5); opacity: 0; } }
 
 /* Big-play call: slams in big, then fades. */
-.goal-call { position: fixed; inset: 0; z-index: 46; will-change: transform, opacity; display: grid; place-items: center; text-align: center; pointer-events: none; font-family: var(--font-arena); font-weight: 400; font-size: clamp(2.6rem, 13vw, 7rem); letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 16px rgb(169 220 255 / 0.9), 0 5px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+.goal-call { position: fixed; inset: 0; z-index: 46; will-change: transform, opacity; display: grid; place-items: center; text-align: center; pointer-events: none; font-family: var(--font-arena); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(3rem, 16vw, 8rem); line-height: 1; color: #fff; text-shadow: 0 0 16px rgb(169 220 255 / 0.9), 0 5px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
 .goal-call[data-tier="one-in-a-krillion"] { color: #ffe28a; text-shadow: 0 0 18px rgb(227 24 55 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); animation-duration: 2.4s; }
 .goal-call[data-tier="deep-cut"] { color: #e3d4ff; text-shadow: 0 0 16px rgb(167 139 250 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); }
 .goal-call span { position: relative; padding: 0.12em 0.5em; }
-@media (min-width: 640px) { .goal-call { font-size: clamp(3rem, 7vw, 6rem); white-space: nowrap; } }
+@media (min-width: 640px) { .goal-call { font-size: clamp(4rem, 10vw, 8.5rem); white-space: nowrap; } }
 .goal-call span::before { content: ""; position: absolute; inset: 0 -100vw; z-index: -1; transform: skewX(-14deg); background: linear-gradient(90deg, transparent, rgb(10 60 100 / 0.85) 30% 70%, transparent); }
 .goal-call[data-tier="deep-cut"] span::before { background: linear-gradient(90deg, transparent, rgb(75 35 140 / 0.88) 30% 70%, transparent); }
 .goal-call[data-tier="one-in-a-krillion"] span::before { background: linear-gradient(90deg, transparent, rgb(150 25 45 / 0.92) 30% 70%, transparent); }
@@ -175,7 +236,8 @@ input:focus-visible { outline-offset: 1px; }
 .holder-me { position: relative; }
 /* D.Va colours for the whole page while this mode is open. */
 :root.nerf { --color-sens: #cf2470; --color-gold: #ff8fc7; }
-:root.nerf .shine { --tw-gradient-to: #8d1560; }
+:root.nerf .btn-go { --a: #ff9fd0; --b: #ff5fae; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18), 0 0 26px rgb(255 79 163 / 0.4); }
+:root.nerf .panel { border-left-color: #ff4fa3; }
 :root.nerf .danger-vignette { box-shadow: inset 0 0 120px 20px rgb(255 50 140 / 0.6); }
 .nerf-title { color: #fff; text-shadow: 0 0 20px #ff4fa3, 0 3px 0 #c2185b, 0 6px 0 #2a9fc0; }
 .stage { position: fixed; inset: 0; z-index: -10; overflow: hidden; background: linear-gradient(180deg, #12082b, #2a0f45 50%, #4a1150 82%, #1a0828); }
@@ -199,7 +261,7 @@ input:focus-visible { outline-offset: 1px; }
 
 /* Queue Up: a slow glowing pulse so it's the obvious thing to press. */
 .pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }
-@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(227 24 55 / 0.6), 0 0 28px rgb(227 24 55 / 0.4); } 70%, 100% { box-shadow: 0 0 0 18px rgb(227 24 55 / 0), 0 0 28px rgb(227 24 55 / 0.4); } }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(249 158 26 / 0.6), 0 0 28px rgb(249 158 26 / 0.4); } 70%, 100% { box-shadow: 0 0 0 18px rgb(249 158 26 / 0), 0 0 28px rgb(249 158 26 / 0.4); } }
 
 /* Scoreboard ticker. */
 .ticker { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -230,12 +292,16 @@ input:focus-visible { outline-offset: 1px; }
 ::view-transition-new(main) { animation: vt-in 0.24s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 ::view-transition-old(hud) { display: none; }
 ::view-transition-new(hud) { animation: none; }
+/* The big calls stay on top of the card that is sliding in under them. */
+.potg, .goal-call { view-transition-name: call; }
+::view-transition-group(call) { z-index: 1; }
+::view-transition-new(call) { animation: none; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-14px) scale(0.98); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake, .air, .rush, .hitmark, .captured { display: none; }
+  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake, .air, .rush, .hitmark, .captured, .soul, .potg, .on-fire::before { display: none; }
   .ticker > span { padding-left: 0; }
   .ring-drain { animation: none !important; }
   .climb-layer, .sky, .climb-bar { transition-delay: 0s !important; }

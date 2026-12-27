@@ -1,7 +1,7 @@
 import { LAUNCH_DATE } from "../data/prompts.ts";
 import { addDays, diveLabel, diveNumber, isComplete, prettyDate, type Dives } from "../lib/daily.ts";
 import { rankFor, total } from "../lib/scoring.ts";
-import { BTN_GHOST } from "./ui.tsx";
+import { BTN_GHOST, CARD } from "./ui.tsx";
 
 /** Every past daily dive. Unplayed ones are still playable (but don't count for the streak). */
 export function Archive({ dives, today, onPick, onBack }: { dives: Dives; today: string; onPick: (k: string) => void; onBack: () => void }) {
@@ -10,9 +10,9 @@ export function Archive({ dives, today, onPick, onBack }: { dives: Dives; today:
 
   return (
     <div className="space-y-4">
-      <h2 className="text-3xl font-black">🗓️ Archive</h2>
+      <h2 className="font-arena text-5xl">Archive</h2>
       {days.length === 0 ? (
-        <p className="text-ink/80">No past matches yet. Match #1 is {prettyDate(LAUNCH_DATE)}.</p>
+        <p className={CARD}>No past matches yet. Match #1 is {prettyDate(LAUNCH_DATE)}.</p>
       ) : (
         <ul className="space-y-2">
           {days.map((k) => {

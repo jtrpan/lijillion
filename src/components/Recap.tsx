@@ -1,12 +1,12 @@
 import { type CSSProperties, useEffect, useMemo, useState } from "react";
 import type { Prompt, Tier } from "../data/prompts.ts";
 import { loadLists } from "../lib/lists-browser.ts";
-import { CAPPED, judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, shareText, TIERS, total, validAnswers, type Outcome } from "../lib/scoring.ts";
+import { CAPPED, judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
 import type { Run } from "./GameScreen.tsx";
-import { BTN_GHOST, BTN_PRIMARY, Chip, TierIcon } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, Chip, Icon, TierIcon } from "./ui.tsx";
 
 const ORDER: Tier[] = ["one-in-a-krillion", "deep-cut", "rare", "schooler", "too-clever", "plankton"];
 /** Tier colour for points and labels (the icon and name are always there too, so colour is never the only cue). */
@@ -78,7 +78,7 @@ function TowerChart({ outcomes }: { outcomes: (Outcome | undefined)[] }) {
   const at = spots(outcomes);
   const lit = outcomes.some((o) => o?.tier === "one-in-a-krillion");
   return (
-    <figure className="relative mx-auto aspect-[93/50] w-full max-w-lg" aria-label={`Tower chart: ${outcomes.map((o, i) => `round ${i + 1} ${TIERS[o?.tier ?? "miss"].label}`).join(", ")}`}>
+    <figure className="relative mx-auto aspect-[93/50] w-full max-w-lg rounded-md bg-[#0a1322]/85" aria-label={`Tower chart: ${outcomes.map((o, i) => `round ${i + 1} ${TIERS[o?.tier ?? "miss"].label}`).join(", ")}`}>
       <svg viewBox={`0 0 ${W} 200`} className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -271,6 +271,19 @@ function BoxScore({ run, ready, failed }: { run: Run; ready: boolean; failed: bo
   );
 }
 
+const RANK_COLOR: Record<string, string> = { Bronze: "#d0905c", Gold: "#f2c14e", Diamond: "#8fdcff", "Top 500": "#ff9d3c", "Lijiang Legend": "#ffe28a" };
+/** A crest that grows a pair of wings with every rank. */
+function RankBadge({ title }: { title: string }) {
+  const c = RANK_COLOR[title], wings = RANKS.length - RANKS.findIndex((r) => r.title === title);
+  return (
+    <svg viewBox="-60 -34 120 68" className="mx-auto h-24" aria-hidden>
+      {[-1, 1].map((s) => Array.from({ length: wings }, (_, i) => <path key={s + "" + i} transform={`scale(${s} 1) rotate(${18 - i * 15})`} d={`M16-4L${50 - i * 3}-9L${42 - i * 3} 1L16 6Z`} fill={c} opacity={0.9 - i * 0.13} />))}
+      <path d="M0-28L20-16V10L0 28L-20 10V-16Z" fill="#0a1322" stroke={c} strokeWidth="4" />
+      <path d="M0-16L4-5H14L6 2L9 13L0 6L-9 13L-6 2L-14-5H-4Z" fill={c} />
+    </svg>
+  );
+}
+
 export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () => void; onHome: () => void }) {
   const pts = total(run.outcomes);
   const rank = rankFor(pts);
@@ -285,12 +298,14 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
   return (
     <div className="space-y-7">
       {pts >= 351 && <Celebrate bursts={pts >= 450 ? 8 : 4} lanterns flash={pts >= 450} />}
-      <header className="animate-rise-in text-center">
+      <header className="panel rounded-3xl bg-[#0a1322]/85 px-4 py-5 text-center">
+        <p className={`verdict ${won(pts) ? "" : "verdict-lost"}`}>{won(pts) ? "Victory!" : "Defeat"}</p>
         <p className="text-xs font-bold tracking-[.3em] text-ink/55 uppercase">{daily ? `${run.label} · Final` : "Practice · Final"}</p>
-        <p className="glow-text mt-1 font-arena text-7xl tabular-nums sm:text-8xl">
+        <p className="glow-text mt-1 font-arena text-8xl leading-none tabular-nums">
           {pts}
         </p>
-        <p className="font-arena text-xl tracking-wider text-gold">{rank.title}</p>
+        <RankBadge title={rank.title} />
+        <p className="font-arena text-3xl text-gold">{rank.title}</p>
         <p className="mx-auto mt-1 max-w-sm text-sm text-ink/70">
           {Math.round((pts / MAX_POINTS) * 100)}% of a perfect match. {rank.verdict}
         </p>
@@ -306,7 +321,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
             setCopied(true);
           }}
         >
-          {copied ? "Copied! Paste it in the chat" : "📋 Copy result"}
+          {copied ? "Copied! Paste it in the chat" : <><Icon d="M9 4h6v3H9zM9 5H6v16h12V5h-3" /> Copy result</>}
         </button>
         {"share" in navigator && (
           <button className={BTN_GHOST} onClick={() => navigator.share({ text: share }).catch(() => undefined)}>
@@ -314,7 +329,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
           </button>
         )}
         <button className={`${BTN_GHOST} col-span-2`} onClick={onUnlimited}>
-          {daily ? "♾️ Keep playing: Practice" : "♾️ Play again"}
+          {daily ? "Keep playing: Practice" : "Play again"}
         </button>
       </div>
       <p className="-mt-5 text-center text-xs text-ink/65">The copied result has no answers, so no spoilers.</p>
@@ -341,7 +356,7 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
       </section>
 
       <button className={`${BTN_GHOST} w-full`} onClick={onHome}>
-        {daily ? "🌙 Come back tomorrow" : "Home"}
+        {daily ? "Come back tomorrow" : "Home"}
       </button>
     </div>
   );
