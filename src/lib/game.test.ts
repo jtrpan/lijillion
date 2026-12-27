@@ -144,7 +144,7 @@ test("batch 3 prompts", () => {
 });
 
 test("daily matches: 7 different games, tier 1 most often, nothing dealt twice within 60 days, pinned days included", () => {
-  const per = { 0: 0, 1: 0, 2: 0, 3: 0 }, cats: Record<string, number> = {}, last = new Map<string, number>(), again: string[] = [];
+  const per = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 }, cats: Record<string, number> = {}, last = new Map<string, number>(), again: string[] = [];
   let k = "2026-10-26"; // the first dealt day
   for (let i = 0; i < 425; i++, k = addDays(k, 1)) {
     const d = diveFor(k);
