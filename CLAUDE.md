@@ -384,6 +384,9 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   none that only a regular could answer. No prompts about games the group does not play.
 - **2026-12-27**: The two Marvel Snap prompts are cut, with their lists. Slay the Spire, Risk of Rain 2, Brawlhalla and poker stay
   (James: "leave brawlhalla and slay the spire", "leave ror2 and poker").
+- **2026-12-27**: Three mahjong prompts in Board Games (James: "you can add mahjong"): a tile, a winning hand, a word from the table.
+  Hong Kong, Chinese, Japanese, American and Singaporean play all count, by their English, Chinese and Japanese names. The pack
+  "Hearthstone & Battlegrounds" is called "Hearthstone" now (James) and still covers both; `OLD_PACKS` carries the old name over.
 - **2026-12-23** (integration branch `claude/keen-davinci-xpd6ji`, PR #1, not on main yet): content lanes merged (reports with sources,
   dropped ideas and doubts in `docs/lanes/*.md`, now only in git history). Tier 1 is no longer thin (Overwatch 40, F1 27, Deadlock 23). New: `diveFor()` itself never deals a
   prompt twice in 60 days, pinned days included; answer lists are self-contained files in `assets/answers/` (importing the main bundle

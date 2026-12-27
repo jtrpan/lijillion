@@ -20319,6 +20319,115 @@
       "Risk"
     ]
   },
+  "mahjong-tile": {
+    "accept": [
+      "red dragon",
+      "east",
+      "hong zhong",
+      "chun",
+      "fa cai",
+      "white dragon",
+      "haku",
+      "bai ban",
+      "one bamboo",
+      "1 bam",
+      "bird",
+      "yao ji",
+      "5 dots",
+      "five of dots",
+      "nine circles",
+      "san tong",
+      "ba wan",
+      "3 man",
+      "8 crak",
+      "iipin",
+      "north wind",
+      "joker",
+      "flower",
+      "red five",
+      "spring",
+      "chrysanthemum",
+      "centipede",
+      "bamboo"
+    ],
+    "reject": [
+      "blue dragon",
+      "ace of spades",
+      "10 dots",
+      "king",
+      "ninja"
+    ]
+  },
+  "mahjong-hand": {
+    "accept": [
+      "thirteen orphans",
+      "13 orphans",
+      "shi san yao",
+      "kokushi musou",
+      "pong pong hu",
+      "dui dui hu",
+      "toitoi",
+      "qing yi se",
+      "full flush",
+      "half flush",
+      "seven pairs",
+      "qi dui",
+      "big three dragons",
+      "da san yuan",
+      "ping hu",
+      "pinfu",
+      "tanyao",
+      "riichi",
+      "zi mo",
+      "nine gates",
+      "all green",
+      "heavenly hand",
+      "tian hu",
+      "tenhou",
+      "chicken hand",
+      "gang shang kai hua",
+      "haitei"
+    ],
+    "reject": [
+      "royal flush",
+      "full house",
+      "checkmate",
+      "two pair"
+    ]
+  },
+  "mahjong-word": {
+    "accept": [
+      "pong",
+      "pung",
+      "chow",
+      "chi",
+      "kong",
+      "mahjong",
+      "mah jongg",
+      "hu",
+      "riichi",
+      "ron",
+      "tsumo",
+      "zi mo",
+      "tenpai",
+      "dora",
+      "furiten",
+      "dealer",
+      "eyes",
+      "yakuman",
+      "dian pao",
+      "fang pao",
+      "charleston",
+      "the charleston",
+      "seven pairs"
+    ],
+    "reject": [
+      "checkmate",
+      "uno",
+      "touchdown",
+      "goalie"
+    ]
+  },
   "plateup-appliance": {
     "accept": [
       "Hob",
