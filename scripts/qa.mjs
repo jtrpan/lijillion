@@ -155,7 +155,7 @@ try {
         if (!(await noSideScroll(page))) wide += name + " ";
       };
       await look("start");
-      check(`${size}: the menu line fits the screen and its emoji isn't see-through`, await page.locator("header p", { hasText: "China 2027 awaits" }).first().evaluate((p) => { const r = p.getBoundingClientRect(), emoji = p.lastElementChild; return r.left >= -1 && r.right <= innerWidth + 1 && p.scrollWidth <= p.clientWidth + 1 && getComputedStyle(emoji).color !== "rgba(0, 0, 0, 0)"; }));
+      check(`${size}: the menu line fits the screen`, await page.locator("header p", { hasText: "China 2027 awaits" }).first().evaluate((p) => [p, ...p.querySelectorAll(".fit")].every((e) => { const r = e.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && e.scrollWidth <= e.clientWidth + 1; })));
       await page.locator("summary").evaluateAll((s) => s.forEach((x) => x.click()));
       await look("start-open");
       await queue(page);

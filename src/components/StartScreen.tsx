@@ -4,7 +4,7 @@ import { LOGGING, sendFeedback } from "../lib/guesslog.ts";
 import { careerStats, isComplete, offPacks, type Dives, OTHER_PACK, PACKS, packOf, packPool, PLAYABLE, prettyDate, setOffPacks, type DiveRecord } from "../lib/daily.ts";
 import { rankFor, TIERS, total } from "../lib/scoring.ts";
 import { useNow } from "./Timer.tsx";
-import { BTN_GHOST, BTN_PRIMARY, CARD, Icon, TierBadge } from "./ui.tsx";
+import { BTN_GHOST, BTN_PRIMARY, CARD, Fit, Icon, TierBadge } from "./ui.tsx";
 
 const LEGEND = Object.keys(TIERS) as Tier[];
 
@@ -160,9 +160,10 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
             </span>
           ))}
         </h1>
-        <p className="mt-1 font-arena text-3xl text-balance">
-          {/* The emoji sits outside the gradient: clipped text would make it see-through. From Jan 1 (the player's own date) the "soon" goes. */}
-          <span className="bg-linear-to-r from-go to-gold bg-clip-text text-transparent">{today >= "2027-01-01" ? "Happy New Year!" : "Happy New Year soon!"} China 2027 awaits</span> <span className="not-italic">😎</span>
+        <p className="mt-1 bg-linear-to-r from-go to-gold bg-clip-text font-arena text-3xl text-transparent">
+          {/* Two even lines on a phone, one on a wider screen; each shrinks rather than wraps in a wide fallback font. */}
+          <span className="block whitespace-nowrap sm:inline"><Fit>Happy New Year!</Fit></span>{" "}
+          <span className="block whitespace-nowrap sm:inline"><Fit>China 2027 awaits</Fit></span>
         </p>
         <p className="mt-3 text-lg text-ink/85">Name the rarest answer. Obvious = body shot. Obscure = team wipe.</p>
       </header>
