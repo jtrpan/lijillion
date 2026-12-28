@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { MAX_POINTS } from "../lib/scoring.ts";
+import { height } from "../lib/climb.ts";
 import { pose, readSprites, type Pose } from "../lib/sprites.ts";
 
 const mine = readSprites(import.meta.glob<string>("../sprites/*.{png,PNG}", { eager: true, query: "?url", import: "default" }));
@@ -34,7 +34,7 @@ export function Climber({ points, className }: { points?: number; className: str
 /** The rope down the side of the tower, and on wide screens the glass beside it, sliding past as you climb. */
 export function Rope({ points }: { points: number }) {
   return (
-    <div aria-hidden className="ropes" style={{ "--h": Math.min(1, points / MAX_POINTS) } as CSSProperties}>
+    <div aria-hidden className="ropes" style={{ "--h": height(points) } as CSSProperties}>
       <div className="glass"><i /></div>
       <i className="rope" />
     </div>

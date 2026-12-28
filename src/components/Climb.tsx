@@ -1,17 +1,12 @@
 import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
-import { MAX_POINTS, TIERS } from "../lib/scoring.ts";
+import { TIERS } from "../lib/scoring.ts";
+import { height, ZONES, zoneAt } from "../lib/climb.ts";
 import { FLYERS, Sprite } from "./Hero.tsx";
 import { roof } from "./Lijiang.tsx";
 
-// Krillion sinks, Lijillion climbs: every point lifts the camera a metre up the tower, through the map's three points and out the top.
+// Krillion sinks, Lijillion climbs: points lift the camera up the tower, through the map's three points (lib/climb.ts) and out the top.
 // Drawn from scratch (no game art). One unit is 1% of the screen's height, x = 0 is the middle, y = 0 the street and up is negative.
-export const ZONES = [
-  { at: 0, name: "Night Market" },
-  { at: 200, name: "Garden" },
-  { at: 420, name: "Control Center" },
-  { at: 600, name: "The Summit" },
-];
-export const zoneAt = (points: number) => ZONES.findLastIndex((z) => points >= z.at);
+export { ZONES, zoneAt };
 
 // The world is a noir city (stepped towers, searchlights, ziplines, something watching from the top); the HUD over it is all sport.
 const LANES = ["#ffcf3f", "#4aa8ff", "#5fe08a", "#c98bff"];
@@ -275,9 +270,9 @@ function Rush({ points }: { points: number }) {
   );
 }
 
-/** The whole background. `points` 0–700: how high up you are. `wide`: the whole tower from across town (the menus); a match flies in. */
+/** The whole background. `points`: how high up you are (lib/climb.ts turns them into a height). `wide`: the whole tower from across town (the menus); a match flies in. */
 export function Climb({ points, wide }: { points: number; wide?: boolean }) {
-  const h = Math.min(1, points / MAX_POINTS), zone = zoneAt(points);
+  const h = height(points), zone = zoneAt(points);
   return (
     <div aria-hidden className={`climb ${wide ? "climb-wide" : ""}`} style={{ "--h": h } as CSSProperties}>
       {ZONES.map((z, i) => <div key={z.name} className={`sky sky-${i}`} style={{ opacity: i <= zone ? 1 : 0 }} />)}

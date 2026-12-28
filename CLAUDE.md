@@ -424,3 +424,4 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   No hero select, no rope colours, no stand-in climber: he scrapped them. **Never draw a game's characters.** `sprites/plain/` = stand-in flyers.
   `Breach.tsx` = the boards
   over a result (force by tier), `.drone` = static behind a new question, `Flyers` in Climb.tsx (one at a time, five on a Team Wipe).
+- **2026-12-28**: New look live (PR 15). Then James: "NOBODY is scoring all 7 krillions": the tower's zones follow what players really score (18 full matches, 20 to 340, median 255): Garden 80, Control Center 180, The Summit 300, top of the climb 450 (Lijiang Legend). `src/lib/climb.ts` holds the zones, `height()` (each zone still lands on its own part of the drawing) and `barAt()`; the camera, the rope and the bar all use it.
