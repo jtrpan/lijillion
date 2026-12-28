@@ -425,3 +425,6 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   `Breach.tsx` = the boards
   over a result (force by tier), `.drone` = static behind a new question, `Flyers` in Climb.tsx (one at a time, five on a Team Wipe).
 - **2026-12-28**: New look live (PR 15). Then James: "NOBODY is scoring all 7 krillions": the tower's zones follow what players really score (18 full matches, 20 to 340, median 255): Garden 80, Control Center 180, The Summit 300, top of the climb 450 (Lijiang Legend). `src/lib/climb.ts` holds the zones, `height()` (each zone still lands on its own part of the drawing) and `barAt()`; the camera, the rope and the bar all use it.
+- **2026-12-28**: **f1-nickname filled** (James: "is missing SO MANY answers which should have been accepted"): 68 → 280 names, driver by driver from 1950 to 2026, each read on a page in
+  its `sources` (or a driver's own Wikipedia page in five languages). A nickname with no page behind it stayed out (Pastor Disaster, Gorgeous George, Verstoppen). Real names that would have scored
+  through a pun one letter away (Bottas → Bottass, Trulli → Trulli Train) are `miss` answers. Also topped up: merry-christmas (43 more languages), music-genre-vote (subgenres as aliases), dnd-time-spell.
