@@ -11,7 +11,7 @@ import { answersFile } from "./src/lib/files-built.ts";
 import { unveil } from "./src/lib/veil.ts";
 
 const at = (f: string) => fileURLToPath(new URL(f, import.meta.url));
-const VEIL = at("./src/lib/veil.ts"), BANK = at("./src/data/prompts.ts"), LISTS = at("./src/data/lists/"), COMMON = at("./src/data/common.json");
+const VEIL = at("./src/lib/veil.ts"), BANK = at("./src/data/prompts.ts"), LISTS = at("./src/data/lists/"), COMMON = at("./src/data/common.json"), GENERIC = at("./src/data/generic.json");
 const sha = (s: string) => createHash("sha1").update(s).digest("hex");
 const js = JSON.stringify;
 
@@ -22,7 +22,7 @@ const js = JSON.stringify;
  *   assets/bank-<hash>.js     every prompt's id, category, text and list name, the texts and schedules of prompts.ts, and the version of every file below
  *   assets/answers/<category>.txt    the rest of that category's prompts, answers included
  *   assets/answers/<LIST>.json.js    a generated list
- *   assets/answers/common.txt    the words that are never autocorrected
+ *   assets/answers/common.txt    the words that are never autocorrected, and the names that are too easy to guess
  * The answer files keep their names from build to build (a tab opened before a deploy still finds them), so they start with their
  * version: "//1a2b3c". After that a line is one piece: veiled JSON, in quotes. Big lists are cut up, so a phone can read them a bit at a time.
  * The lists are scripts too, because that is how builds before 27 Dec 2026 load them, in tabs still open. They stand alone:
@@ -61,7 +61,8 @@ function answers(): Plugin {
         (files[f] ??= []).push(veiled([id, body]));
       }
       for (const f in files) out.set(f, file(files[f]));
-      out.set("common.txt", file([veiled(JSON.parse(readFileSync(COMMON, "utf8")))]));
+      const { words } = JSON.parse(readFileSync(COMMON, "utf8")), { names: easy, proper } = JSON.parse(readFileSync(GENERIC, "utf8"));
+      out.set("common.txt", file([veiled({ words, names: easy, proper })])); // one piece: tabs from before 29 Dec 2026 add up the words of each
       const used = new Set(prompts.map((p) => p.alsoValid));
       const head = `${minifySync("veil.js", stripTypeScriptTypes(readFileSync(VEIL, "utf8")).replaceAll("export const", "const")).code}\nexport default[\n`;
       for (const f of readdirSync(LISTS)) {

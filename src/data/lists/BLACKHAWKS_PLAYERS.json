@@ -1080,9 +1080,7 @@
    "Alexander Andrievsky",
    "Jim Bedard",
    "Jean-François Bérubé",
-   "Georges Boucher",
    "Milton Brink",
-   "Glen Brydson",
    "Gordon Buttrey",
    "Jim Camazzola",
    "Rosario Couture",
@@ -1107,7 +1105,6 @@
    "Bun LaPrairie",
    "Jean-Paul LeBlanc",
    "Hughie Lehman",
-   "Dave Logan",
    "Pudge MacKenzie",
    "Jeff McDill",
    "Brian McDonald",
@@ -1131,7 +1128,6 @@
    "Elmer Vasko",
    "Greg Vaydik",
    "Joe Veleno",
-   "Pavel Vorobyev",
    "Marvin Wentworth",
    "Carey Wilson",
    "Martin Zoborosky"
@@ -2327,8 +2323,8 @@
   "Theoren Wallace Fleury": "Theoren Fleury",
   "Theoren": "Theoren Fleury",
   "William Ernest Kenny": "Ernie Kenny",
-  "Buck Boucher": "Georges Boucher",
-  "John George Boucher": "Georges Boucher",
+  "Buck Boucher": "George Boucher",
+  "John George Boucher": "George Boucher",
   "Lehman, Hugh": "Hughie Lehman",
   "Alexandre Andrievski": "Alexander Andrievsky",
   "Aleksandr Andriyevsky": "Alexander Andrievsky",
@@ -2367,6 +2363,10 @@
   "Bus Zoborosky": "Martin Zoborosky",
   "Buster Zoborosky": "Martin Zoborosky",
   "Zoborosky, Martin": "Martin Zoborosky",
-  "Joey Veleno": "Joe Veleno"
+  "Joey Veleno": "Joe Veleno",
+  "Dave Logan": "David Logan",
+  "Georges Boucher": "George Boucher",
+  "Glen Brydson": "Glenn Brydson",
+  "Pavel Vorobyev": "Pavel Vorobiev"
  }
 }

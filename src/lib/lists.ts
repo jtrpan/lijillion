@@ -21,9 +21,18 @@ export const registerList = (f: ListFile) => void LISTS.set(f.name, { ...f.tiers
 export const getList = (name?: string) => (name ? LISTS.get(name) : undefined);
 export const hasList = (name: string) => LISTS.has(name);
 
-let COMMON: Set<string> | undefined;
-export const setCommon = (f: { words: string }) => void (COMMON = new Set(f.words.split(" ")));
+let COMMON: Set<string> | undefined, NAMES = new Set<string>(), PROPER = new Set<string>();
+/** common.json, and generic.json's two lists with it. */
+export function setCommon(f: { words: string; names?: string; proper?: string }) {
+  COMMON = new Set(f.words.split(" "));
+  NAMES = new Set(f.names?.split(" "));
+  PROPER = new Set(f.proper?.split(" "));
+}
 export const hasCommon = () => !!COMMON;
 /** Very common English words and first names (wordfreq Zipf ≥ 3.5, plus the James list): never autocorrected.
  *  Until the list has loaded, every word counts as common, so nothing gets autocorrected by accident. */
 export const isCommon = (k: string) => !COMMON || COMMON.has(k);
+/** A name anybody would guess: a common first name, or one of the 500 commonest last names in the US ("James", "Smith"). */
+export const isName = (k: string) => NAMES.has(k);
+/** Too easy to guess to count alone as somebody's name: one of those, or an everyday word ("Cane", "Bishop"). "Crosby" and "Kane" are common.json words too, but only names. */
+export const isGeneric = (k: string) => NAMES.has(k) || (!!COMMON && NAMES.size > 0 && COMMON.has(k) && !PROPER.has(k));

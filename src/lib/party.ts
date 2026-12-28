@@ -195,7 +195,7 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   const s = seat(r, id);
   if (r.phase !== "round" || !r.q || !s || r.holder !== id || r.turn !== turn) return;
   const text = o.matched ?? o.input;
-  if (o.retry) return event(r, { kind: "ask", who: id, text: o.input, message: o.message });
+  if (o.retry) return event(r, { kind: "ask", who: id, text: o.fixed ?? o.input, message: o.message }); // the text goes back in their box
   if (o.tier === "miss") return event(r, { kind: "miss", who: id, text: o.input, message: o.message }), slip(r, f, id, now);
   const k = key(text);
   if (r.said.some((x) => x.k === k)) return event(r, { kind: "repeat", who: id, text }), slip(r, f, id, now);

@@ -769,7 +769,6 @@
    "Cal Petersen",
    "Petr Prajsler",
    "Konstantin Pushkaryov",
-   "Steven Reinprecht",
    "Brandy Semchuk",
    "Nick Shore",
    "Steve Short",
@@ -779,8 +778,7 @@
    "Al Tuer",
    "Gordie Walker",
    "Russ Walker",
-   "Tiger Williams",
-   "Dmitri Yushkevich"
+   "Tiger Williams"
   ]
  },
  "aliases": {
@@ -1638,7 +1636,7 @@
   "Aleksandr Frolov": "Alexander Frolov",
   "Alexander Alexandrovich Frolov": "Alexander Frolov",
   "Frolov, Alexander": "Alexander Frolov",
-  "Reinprecht, Steven": "Steven Reinprecht",
+  "Reinprecht, Steven": "Steve Reinprecht",
   "Michael Charles 'Mike' Corbett": "Mike Corbett",
   "Michael Charles Corbett": "Mike Corbett",
   "Jim Peters": "Jimmy Peters Jr.",
@@ -1649,6 +1647,8 @@
   "Danny taylor ice hockey": "Danny Taylor",
   "François Breault": "Frank Breault",
   "Breault, Frank": "Frank Breault",
-  "Nechayev, Victor": "Victor Nechayev"
+  "Nechayev, Victor": "Victor Nechayev",
+  "Dmitri Yushkevich": "Dmitry Yushkevich",
+  "Steven Reinprecht": "Steve Reinprecht"
  }
 }

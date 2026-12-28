@@ -711,7 +711,6 @@
    "Matt Keetley",
    "Louis Domingue",
    "Artyom Zagidulin",
-   "Sven Bärtschi",
    "Ed Beers",
    "Rich Chernomaz",
    "Len Esau",
@@ -724,19 +723,15 @@
    "Frank Musil",
    "Sergei Pryakhin",
    "Dave Reierson",
-   "Steven Reinprecht",
    "Scott Sharples",
    "Nick Shore",
    "Christopher Tanev",
    "Danny Taylor",
-   "Pavel Torgayev",
-   "Maxim Tsyplakov",
    "Serhiy Varlamov",
    "Daniel Vladař",
    "Gord Wappel",
    "Bob Leiter",
-   "Richard Lemieux",
-   "David Shand"
+   "Richard Lemieux"
   ]
  },
  "aliases": {
@@ -1514,11 +1509,11 @@
   "Freddie Modin": "Fredrik Modin",
   "Fred modin": "Fredrik Modin",
   "Musil, Frank": "Frank Musil",
-  "Reinprecht, Steven": "Steven Reinprecht",
+  "Reinprecht, Steven": "Steve Reinprecht",
   "Sergei Priakhin": "Sergei Pryakhin",
   "Serhii Varlamov": "Serhiy Varlamov",
   "Sergey Varlamov": "Serhiy Varlamov",
-  "Shand, David": "David Shand",
+  "Shand, David": "Dave Shand",
   "Warren \"Scott\" Sharples": "Scott Sharples",
   "Leiter, Bob": "Bob Leiter",
   "Lemieux, Richard": "Richard Lemieux",
@@ -1526,6 +1521,11 @@
   "Dan Taylor": "Danny Taylor",
   "Danny taylor ice hockey": "Danny Taylor",
   "Tanev, Christopher": "Christopher Tanev",
-  "Max Tsyplakov": "Maxim Tsyplakov"
+  "Max Tsyplakov": "Maksim Tsyplakov",
+  "David Shand": "Dave Shand",
+  "Maxim Tsyplakov": "Maksim Tsyplakov",
+  "Pavel Torgayev": "Pavel Torgaev",
+  "Steven Reinprecht": "Steve Reinprecht",
+  "Sven Bärtschi": "Sven Baertschi"
  }
 }

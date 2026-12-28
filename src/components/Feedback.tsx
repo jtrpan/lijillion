@@ -2,7 +2,7 @@ import { sendFeedback } from "../lib/guesslog.ts";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { findSong, playSong, stopSong, type Track } from "../lib/music.ts";
-import { CAPPED, key, type Outcome } from "../lib/scoring.ts";
+import { key, type Outcome } from "../lib/scoring.ts";
 import { soundOn, souls } from "../lib/sound.ts";
 import { Breach } from "./Breach.tsx";
 import { Celebrate } from "./Celebrate.tsx";
@@ -139,7 +139,7 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
             <TierIcon tier={outcome.tier} />
             <b>{outcome.input}</b>
           </p>
-          {corrected && <p className="mt-2 text-sm text-ink/70">Counted as <b className="text-ink">{outcome.matched}</b>{outcome.capped && `. ${CAPPED}`}</p>}
+          {corrected && <p className="mt-2 text-sm text-ink/70">Counted as <b className="text-ink">{outcome.matched}</b></p>}
         </div>
       )}
       {outcome.tier === "one-in-a-krillion" ? (

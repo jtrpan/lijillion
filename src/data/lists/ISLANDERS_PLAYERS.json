@@ -647,8 +647,6 @@
    "Joe Day",
    "Peter Ferraro",
    "Mitch Fritz",
-   "Josh Ho-Sang",
-   "Alexander Kharitonov",
    "Peter Leboutillier",
    "Danny Lorenz",
    "Mike MacWilliam",
@@ -662,7 +660,6 @@
    "David Pulkkinen",
    "Chico Resch",
    "Dave Salvian",
-   "Maxim Tsyplakov",
    "Nicholas Vachon",
    "Rob Valicevic",
    "Mike Walsh"
@@ -1441,12 +1438,15 @@
   "Evgeny \"John\" Namestnikov": "Evgeny Namestnikov",
   "Edward J. Crowley": "Ted Crowley",
   "Leboutillier, Peter": "Peter Leboutillier",
-  "Aleksandr Kharitonov": "Alexander Kharitonov",
+  "Aleksandr Kharitonov": "Alexandre Kharitonov",
   "MacWilliam, Mike": "Mike MacWilliam",
   "Dan Lorenz": "Danny Lorenz",
   "Pryor, Chris": "Chris Pryor",
   "Pulkkinen, David": "David Pulkkinen",
-  "Khole Ho-Sang": "Josh Ho-Sang",
-  "Max Tsyplakov": "Maxim Tsyplakov"
+  "Khole Ho-Sang": "Joshua Ho-Sang",
+  "Max Tsyplakov": "Maksim Tsyplakov",
+  "Alexander Kharitonov": "Alexandre Kharitonov",
+  "Josh Ho-Sang": "Joshua Ho-Sang",
+  "Maxim Tsyplakov": "Maksim Tsyplakov"
  }
 }

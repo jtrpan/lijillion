@@ -654,13 +654,11 @@
    "Alan Hangsleben",
    "Matt Herr",
    "Grant Jennings",
-   "Olaf Kölzig",
    "Steve Leach",
    "Ken Lovsin",
    "Jim McGeough",
    "Don McLean",
    "Jim McTaggart",
-   "Steven Oleksy",
    "Alexander Ovechkin",
    "Doug Patey",
    "Andrej Podkonický",
@@ -668,8 +666,6 @@
    "Mike Rosati",
    "Zach Sanford",
    "Reggie Savage",
-   "David Shand",
-   "Dave Steckel",
    "Tom Williams"
   ]
  },
@@ -1404,7 +1400,7 @@
   "Willy Wilson": "Tom Wilson",
   "Willy Baby": "Tom Wilson",
   "Ten Train": "Tom Wilson",
-  "Olaf Koelzig": "Olaf Kölzig",
+  "Olaf Koelzig": "Olie Kolzig",
   "Aleksandr Ovečkin": "Alexander Ovechkin",
   "Alexander Mikhailovich Ovechkin": "Alexander Ovechkin",
   "Alexander Mikhaylovich Ovechkin": "Alexander Ovechkin",
@@ -1422,13 +1418,17 @@
   "Aleksandr Ovechkin": "Alexander Ovechkin",
   "Rosati, Mike": "Mike Rosati",
   "Mel Anglestad": "Mel Angelstad",
-  "Steckel, Dave": "Dave Steckel",
+  "Steckel, Dave": "David Steckel",
   "Leach, Steve": "Steve Leach",
-  "Shand, David": "David Shand",
+  "Shand, David": "Dave Shand",
   "Grant Curtis Jennings": "Grant Jennings",
   "Richard, Mike": "Mike Richard",
-  "Oleksy, Steven": "Steven Oleksy",
+  "Oleksy, Steven": "Steve Oleksy",
   "Zack Fucale": "Zachary Fucale",
-  "Zachary Furcale": "Zachary Fucale"
+  "Zachary Furcale": "Zachary Fucale",
+  "David Shand": "Dave Shand",
+  "Dave Steckel": "David Steckel",
+  "Olaf Kölzig": "Olie Kolzig",
+  "Steven Oleksy": "Steve Oleksy"
  }
 }

@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { feedbackRow, guessRow } from "./guesslog.ts";
-import { judge, key, rankFor, shareText, validAnswers } from "./scoring.ts";
+import { judge, key, loose, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList } from "./lists.ts";
 import { type Ev, type Room, answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
@@ -21,6 +21,7 @@ import { sync } from "../../scripts/sync-golden.mjs";
 import { goldenFailures, jamesFailures, problems } from "./validate.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import GOLDEN from "../data/golden.json" with { type: "json" };
+import GENERIC from "../data/generic.json" with { type: "json" };
 import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isComplete, offPacks, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, unplayed, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
@@ -129,7 +130,7 @@ test("short forms map to the full answer and stay out of the answer list", () =>
   assert.equal(judge(get("nhl-team"), "Bruins").matched, "Boston Bruins");
   assert.equal(judge(get("f1-winner"), "Leclerc").matched, "Charles Leclerc");
   assert.ok(!validAnswers(get("nhl-team")).some((a) => a.text === "Bruins"), "aliases shouldn't show up in the recap list");
-  for (const id of ["jays-player", "nhl-goalie", "tv-reality"]) { // a capped short form isn't a second answer
+  for (const id of ["jays-player", "nhl-goalie", "tv-reality"]) { // a short form isn't a second answer
     const names = validAnswers(get(id)).map((a) => a.text);
     assert.equal(names.length, new Set(names).size, `${id} lists an answer twice`);
   }
@@ -204,11 +205,11 @@ test("the James test: common names and words never get autocorrected into answer
 });
 
 test("golden set: answers a fan would give score, junk and near-misses don't", () => {
-  const golden = GOLDEN as unknown as Record<string, { accept?: string[]; reject?: string[] }>;
+  const golden = GOLDEN as unknown as Record<string, { accept?: string[]; ask?: string[]; reject?: string[] }>;
   // Junk every prompt must reject, on top of each prompt's own cases.
   const junk = ["", "   ", "<script>alert(1)</script>", "'; DROP TABLE prompts; --", "asdfghjkl", "qwertyuiop", "zxcvbnm",
     "lorem ipsum dolor", "xxxxxxxxxx", "?!?!", "a".repeat(500), "🏒🏒🏒", "undefined"]; // not "null" (KAY/O's ult is NULL/cmd) or "NaN" ("nan" is naan)
-  const bad = PROMPTS.flatMap((p) => goldenFailures(p, { accept: golden[p.id]?.accept, reject: [...junk, ...(golden[p.id]?.reject ?? [])] }));
+  const bad = PROMPTS.flatMap((p) => goldenFailures(p, { ...golden[p.id], reject: [...junk, ...(golden[p.id]?.reject ?? [])] }));
   assert.deepEqual(bad, [], `${bad.length} golden failures:\n${bad.join("\n")}`);
 });
 
@@ -244,8 +245,8 @@ test("guardrails: typos need the first letter, word-by-word budgets and a unique
   const typo = judge(get("avatar-character"), "Princess Azulla"); // a typo after a title, no cap (James, 2026-12-18)
   assert.equal(typo.matched, "Azula");
   assert.equal(typo.tier, judge(get("avatar-character"), "Azula").tier);
-  // One everyday word that is a real bare title ("The Order: 1886") counts, but never pays more than a Final Blow.
-  assert.equal(judge(get("video-game"), "order").points, 30);
+  // One everyday word that is a well-known game's bare title ("The Order: 1886") counts like the whole title.
+  assert.equal(judge(get("video-game"), "order").points, judge(get("video-game"), "The Order: 1886").points);
   // One word typed as two follows the same rules as the whole word: a unique name counts, one in two names asks "Which one?".
   const split: Prompt = { ...get("lol-champion"), alsoValid: undefined, listAliases: undefined,
     answers: [{ text: "Watchtower North", tier: "rare", points: 60 }, { text: "Stoneforge East", tier: "rare", points: 60 }] };
@@ -295,10 +296,108 @@ test("ranks and share text", () => {
   assert.equal(shareText("Match #12", os), "Lijillion — Match #12\n🎆 260 points · Diamond\n⬜⬛🟨🟦🟩⬛🟦");
 });
 
-test("an everyday surname that pays less than the full name says so", () => {
-  const p = get("sens-player"), [short, full] = [judge(p, "roy"), judge(p, "andre roy")];
-  assert.ok(short.matched === full.matched && short.points < full.points && short.capped && !full.capped);
-  assert.ok(!judge(p, "alfredsson").capped);
+/** Prompts that ask for real people. */
+const PEOPLE = PLAYABLE.filter((p) => p.names === "people");
+
+test("how it was typed never changes the points: a last name, a nickname and a typo pay what the full name pays", () => {
+  // James, 2026-12-29: "We are NOT changing the number of points awarded for getting autocorrected". A cut would need its own cheaper copy of an answer.
+  const cheap: string[] = [];
+  for (const p of PLAYABLE) {
+    const full = new Set([...p.answers, ...validAnswers(p)]);
+    for (const e of index(p).exact.values()) if (!full.has(e.a) || e.a.points !== TIERS[e.a.tier].points) cheap.push(`[${p.id}] "${e.s}" isn't worth the same as ${e.a.text}`);
+  }
+  assert.deepEqual(cheap, []);
+  for (const [id, short, full] of [["sens-player", "Alfredsson", "Daniel Alfredsson"], ["nhl-player-ever", "Ovechkin", "Alex Ovechkin"], ["dnd-class", "artficer", "Artificer"], ["ww2-plane", "Betty", "Mitsubishi G4M"]])
+    assert.equal(judge(get(id), short).points, judge(get(id), full).points, `${id}: ${short}`);
+  // One man under two spellings used to be on the list twice, and the spelling decided what he paid (SAME in scripts/lib.mjs).
+  for (const [id, a, b] of [["raptors-player", "Jakob Pöltl", "Jakob Poeltl"], ["sens-player", "Václav Prospal", "Vinny Prospal"], ["capitals-player", "Olie Kolzig", "Olaf Kölzig"], ["nhl-player-ever", "Alex Kovalev", "Alexei Kovalev"]]) {
+    const [x, y] = [a, b].map((n) => judge(get(id), n, { canRetry: true }));
+    assert.ok(x.points && x.points === y.points && x.matched === y.matched, `${id}: ${a} ${x.points}, ${b} ${y.points}`);
+  }
+  // Stars who only just arrived are nobody's deep cut: a team's list goes by games played for that team.
+  for (const [id, who] of [["panthers-player", "Brady Tkachuk"], ["leafs-player", "Sergei Bobrovsky"], ["devils-player", "Connor Hellebuyck"], ["jays-player", "Dylan Cease"]]) assert.equal(judge(get(id), who).points, 30, who);
+});
+
+test("a last name anybody would guess never scores alone, on any prompt that asks for a person", () => {
+  // James: "You should not be able to get free points or a free answer in Nerf This simply by guessing random last names like Smith, Cane, Bishop, etc."
+  const words = [...GENERIC.names.split(" "), "cane", "bishop", "stone", "price", "king", "love", "sale", "judge"], paid: string[] = [];
+  for (const p of PEOPLE) {
+    const alone = new Set(p.alone?.map(key));
+    for (const w of words) {
+      const o = judge(p, w, { canRetry: true });
+      if (o.points && !alone.has(key(w)) && key(o.matched!) !== key(w)) paid.push(`[${p.id}] ${w} → ${o.matched}`); // Drake is all there is to Drake
+    }
+  }
+  assert.deepEqual(paid, []);
+  // Characters: the James method.
+  for (const p of PLAYABLE.filter((x) => x.names)) for (const w of ["James", "Smith", "Johnson", "john", "bonos", "Sonos bonos"]) if (p.id !== "spongebob-character" || w !== "bonos") assert.equal(judge(p, w).points, 0, `${p.id}: ${w}`);
+  // It says the same whether or not the list has one, so nobody finds out by trying: no Cane ever won a Hart, a Smith played for Ottawa.
+  const say = (id: string, w: string) => { const o = judge(get(id), w, { canRetry: true }); assert.ok(o.retry && !o.points && !o.matched); return o.message; };
+  assert.equal(say("sens-player", "Smith"), say("hart-winner", "Smith"));
+  assert.equal(say("sens-player", "Smith"), "“Smith” is too common on its own. First and last name, please.");
+  assert.equal(say("nhl-player-ever", "Smiht"), say("nhl-player-ever", "Smith")); // autocorrect never adds a Doug
+  assert.equal(judge(get("nhl-player-ever"), "Smiht", { canRetry: true }).fixed, "Smith");
+  assert.ok(judge(get("nhl-player-ever"), "Doug Smith").points > 0);
+  // The first name finishes it, and a wrong one doesn't.
+  assert.equal(judge(get("nhl-player-ever"), "Doug", { canRetry: true, asked: "Smith" }).matched, "Doug Smith");
+  assert.equal(judge(get("nba-player"), "Stephen", { canRetry: true, asked: "Curry" }).matched, "Stephen Curry");
+  assert.equal(judge(get("nba-player"), "Curry Stephen", { canRetry: true, asked: "Curry" }).matched, "Stephen Curry");
+  assert.equal(judge(get("nba-player"), "Zzyzx", { canRetry: true, asked: "Curry" }).points, 0);
+  assert.equal(judge(get("nba-player"), "Karen", { canRetry: true, asked: "Curry" }).points, 0);
+});
+
+test("a last name only one person has counts alone, one that several have is the lowest-scoring of them, and a second Enter takes it", () => {
+  const nhl = get("nhl-player-ever"), at = (id: string, s: string, o = {}) => judge(get(id), s, { canRetry: true, ...o });
+  for (const [id, s, full] of [["nhl-player-ever", "Ovechkin", "Alex Ovechkin"], ["mlb-mvp", "Ohtani", "Shohei Ohtani"], ["nba-player", "Doncic", "Luka Dončić"], ["nfl-qb", "Mahomes", "Patrick Mahomes"]]) {
+    const o = at(id, s);
+    assert.ok(o.matched === full && o.points && !o.fixed && !o.retry, `${s}: ${JSON.stringify(o)}`);
+  }
+  // Misspelled: the box gets the full name, so they see who they're getting.
+  assert.equal(at("nhl-player-ever", "Ovechkni").fixed, "Alex Ovechkin");
+  assert.equal(at("nhl-player-ever", "Mathew Tkachuck").fixed, "Matthew Tkachuk");
+  // Shared: Matthew on the Panthers (10 points, Brady is 85), and Brady is one word away.
+  for (const s of ["Tkachuk", "Tkachuck"]) {
+    const o = at("panthers-player", s);
+    assert.deepEqual([o.fixed, o.asked, o.points, o.retry], ["Matthew Tkachuk", "Tkachuk", 10, undefined]);
+    assert.equal(o.fixed!.slice(0, loose(o)), "Matthew"); // selected: typing goes over it
+  }
+  assert.equal(at("panthers-player", "Brady", { asked: "Tkachuk" }).matched, "Brady Tkachuk");
+  const first = at("nhl-player-ever", "Tkachuk"); // all three pay the same there: the best known
+  assert.equal(first.fixed, "Matthew Tkachuk");
+  assert.equal(judge(nhl, "Tkachuk").points, first.points); // at the buzzer it counts
+  // What goes in the box is the answer itself: sending it takes exactly that one, with nothing left to fix.
+  const wrong: string[] = [];
+  for (const p of PLAYABLE.filter((x) => x.names === "people" || x.names === "cast"))
+    for (const e of index(p).exact.values()) {
+      if (!e.who || e.who.length < 2) continue;
+      const o = judge(p, e.s, { canRetry: true }), again = judge(p, o.fixed ?? "", { canRetry: true });
+      if (!e.who.every((a) => !a.points || a.points >= o.points)) wrong.push(`[${p.id}] ${e.s} → ${o.matched} isn't the lowest-scoring one`);
+      if (o.points && (again.matched !== o.matched || again.fixed || again.retry)) wrong.push(`[${p.id}] ${e.s} → ${o.fixed} → ${again.matched}`);
+    }
+  assert.deepEqual(wrong, []);
+});
+
+test("autocorrect: nothing is scored before the second Enter, and that one takes what's in the box", () => {
+  const wrong: string[] = [];
+  let tried = 0;
+  for (const p of PLAYABLE)
+    for (const a of validAnswers(p).slice(0, 12)) {
+      const t = a.text.replace(/(\p{L})(\p{L})(?=\P{L}*$)/u, "$2$1"); // the last two letters the wrong way round
+      const o = judge(p, t, { canRetry: true });
+      if (!o.points || !o.fixed) continue;
+      tried++;
+      const again = judge(p, o.fixed, { canRetry: true });
+      if (again.matched !== o.matched || again.points !== o.points || again.fixed) wrong.push(`[${p.id}] ${t} → ${o.fixed} → ${again.matched ?? again.message}`);
+    }
+  assert.deepEqual(wrong, []);
+  assert.ok(tried > 2000, `only ${tried} typos got fixed`);
+  // As near to two names: the lowest-scoring one (James), whatever the list's order.
+  const near: Prompt = { ...get("lol-champion"), alsoValid: undefined, listAliases: undefined, answers: [{ text: "Marlon", tier: "deep-cut", points: 85 }, { text: "Merlin", tier: "rare", points: 60 }, { text: "Marlin", tier: "schooler", points: 30 }] };
+  assert.equal(judge(near, "Marln").fixed, "Marlin");
+  // The same misspelling again: that wasn't it, so it's judged as it's typed.
+  assert.equal(judge(get("lol-champion"), "Heimerdinher", { asTyped: true }).points, 0);
+  // A short nonsense word is nobody's typo.
+  for (const w of ["bonos", "blarg", "zonko", "sonos"]) for (const p of PEOPLE) assert.equal(judge(p, w).points, 0, `${p.id}: ${w}`);
 });
 
 test("daily dives are fixed per date; streaks need same-day plays", () => {

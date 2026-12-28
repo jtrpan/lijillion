@@ -373,7 +373,7 @@ function byQuantile(entries, { cuts = {}, maxPlankton = 12, shortForms } = {}) {
     owners.set(k, !owners.has(k) ? { a, e } : o?.e === e || famous ? o : null); // one entry spelling it twice isn't sharing
   }
   const aliases = {};
-  // `names` keeps a common name ("Barney", the matcher pays a Wrister) but not a common word ("Pie" for Hot Pie).
+  // `names` keeps a common name ("Barney": the matcher decides whether that's enough, docs/MATCHING_DESIGN.md, "Names") but not a common word ("Pie" for Hot Pie).
   const words = shortForms === "names" ? dictionary([...owners].filter(([k, o]) => o && isCommonWord(k)).map(([, o]) => o.a)) : new Set();
   for (const [k, o] of owners) {
     if (!o || k.length < 3 || /^\d+$/.test(k) || o.a.length > 60) continue;
@@ -399,7 +399,37 @@ export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSy
   // Everyday words and first names only ever count typed exactly, so they can't catch typos of something else.
   const loose = exact ? [] : fresh(names.filter((n) => !isCommonWord(n))), tail = fresh([...more, ...names]);
   if (loose.length) (tiers["deep-cut"] ??= []).push(...loose);
-  return { tiers, ...(tail.length && { exact: tail }), aliases };
+  return oneSpelling({ tiers, ...(tail.length && { exact: tail }), aliases });
+}
+
+/** One man under two names, as two sources spell him: he was on a list twice, and the spelling decided what he paid. Not on this list: brothers,
+ *  fathers and sons, and people who only sound alike (Andre and Andrew Miller, Gordie Roberts and Gordon Roberts of the Wanderers). */
+const SAME = `Adrian Plavsic, Adrien Plavsic; Alexei Kovalev, Alex Kovalev; Alexandre Kharitonov, Alexander Kharitonov; Aurèle Joliat, Aurel Joliat; Dave Ellett, David Ellett;
+  Dave Logan, David Logan; Dave Shand, David Shand; Dave Steckel, David Steckel; Dmitri Afanasenkov, Dimitri Afanasenkov; Dmitri Kvartalnov, Dimitri Kvartalnov;
+  Dmitri Tertyshny, Dimitri Tertyshny; Dmitry Yushkevich, Dmitri Yushkevich; Fern Flaman, Fernie Flaman; George Boucher, Georges Boucher; Gigi Datome, Luigi Datome;
+  Glen Brydson, Glenn Brydson; Gord Davidson, Gordon Davidson; Gord Mark, Gordon Mark; Helmut Balderis, Helmuts Balderis; Herbert Vasiljevs, Herberts Vasiļjevs;
+  Jack Hamilton, Jackie Hamilton; Jack Schmidt, Jackie Schmidt; Jakob Poeltl, Jakob Pöltl; Jimmy Herbert, Jimmy Herberts; John McCreedy, Johnny McCreedy; John Quilty, Johnny Quilty;
+  Josh Brown, Joshua Brown; Josh Ho-Sang, Joshua Ho-Sang; Louis Berlinguette, Louis Berlinquette; Maxim Tsyplakov, Maksim Tsyplakov; Mike McDougal, Mike McDougall;
+  Mikkel Boedker, Mikkel Bødker; Mirco Mueller, Mirco Müller; Nikolai Zherdev, Nikolay Zherdev; Olaf Kolzig, Olie Kolzig, Olaf Kölzig; Pavel Torgaev, Pavel Torgayev;
+  Pavel Vorobiev, Pavel Vorobyev; Peter Mahovlich, Pete Mahovlich; Pete Maravich, Peter Maravich; Peter Skudra, Pēteris Skudra; Sandis Ozolinsh, Sandis Ozoliņš;
+  Sergei Gusev, Sergey Gusev; Steve Kariya, Steven Kariya; Steve Oleksy, Steven Oleksy; Steve Reinprecht, Steven Reinprecht; Sven Baertschi, Sven Bärtschi;
+  Viacheslav Butsayev, Vyacheslav Butsayev; Viktor Khryapa, Victor Khryapa; Vinny Prospal, Václav Prospal; Vitaly Vishnevski, Vitaly Vishnevskiy; Walt Buswell, Walter Buswell;
+  Wilf Starr, Wilfie Starr`.split(";").map((g) => g.split(",").map((n) => n.trim()));
+
+/** The better-ranked name stays on the list and the other one becomes another way to write it. */
+export function oneSpelling({ tiers, exact, aliases }) {
+  const all = new Set([...Object.values(tiers).flat(), ...(exact ?? [])]), gone = new Map();
+  for (const g of SAME) {
+    const [stays, ...rest] = [...all].filter((n) => g.includes(n));
+    for (const n of rest) gone.set(n, stays);
+  }
+  if (!gone.size) return { tiers, ...(exact && { exact }), aliases };
+  const left = (l) => l.filter((n) => !gone.has(n)), rare = exact && left(exact);
+  return {
+    tiers: Object.fromEntries(Object.entries(tiers).map(([t, l]) => [t, left(l)])),
+    ...(rare?.length && { exact: rare }),
+    aliases: { ...Object.fromEntries(Object.entries(aliases).map(([a, n]) => [a, gone.get(n) ?? n])), ...Object.fromEntries(gone) },
+  };
 }
 
 export { dictionary, redirectsInto, redirectsOf, wikiRedirects, views, LABEL, byGames, isCommonWord, fetched, byQuantile, wikidata, wordnet, zipf, CACHE, CITY2, F1_YEARS, GENERIC, HEADERS, LINK, WP, aliasMap, api, between, bullets, category, clean, coreName, firstCells, firstLinks, flat, get, key, lastWords, link, named, noParen, pageviews, people, ranked, sleep, sparql, surname, tiered, wikitext, withAliases };

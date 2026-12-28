@@ -1,6 +1,6 @@
 # Answer matching: design
 
-Code: `src/lib/match.ts` (normalisation, index, matching), `src/lib/scoring.ts` (`judge()`: tiers, caps, retry),
+Code: `src/lib/match.ts` (normalisation, index, matching), `src/lib/scoring.ts` (`judge()`: tiers, messages, what goes back in the box),
 `src/lib/lists*.ts` (generated lists), `src/lib/validate.ts` (bank rules, James test, golden checks).
 Tests: `src/lib/game.test.ts` (CI gate: `npm test`, also run by `npm run build`). Adversarial scan: `scripts/eval.mjs`.
 
@@ -8,8 +8,10 @@ Tests: `src/lib/game.test.ts` (CI gate: `npm test`, also run by `npm run build`)
 1. **A real answer is never marked wrong.** Lists are complete, aliases cover what fans type, small typos pass.
 2. **Garbage never scores.** Typing a common name or word ("James", "Karen", "house") must not be autocorrected into
    an obscure answer: Krillion's "James method" exploit.
-3. **When unsure, ask, don't guess.** A risky correction gets "Check your spelling!" (once per prompt, clock running).
-4. Fast on a mid-range phone; small downloads.
+3. **Show, don't guess.** A corrected answer goes in the answer box, and only a second Enter sends it (James, 2026-12-29). See "Autocorrect".
+4. **How an answer was typed never changes its points.** James, 2026-12-18 and again on 2026-12-29: "We are NOT changing the number of points
+   awarded for getting autocorrected!!!!!! I've said this before!!!" An answer counts in full or not at all. A test fails if a cut comes back.
+5. Fast on a mid-range phone; small downloads.
 
 ## Client-side, on purpose
 Matching runs in the browser. There is no server: the game is a static site, so it works offline, costs nothing to
@@ -32,7 +34,8 @@ host, and keeps Matt's games in localStorage. The cost is that answers ship to t
 7. English plurals fold word by word (apples, cherries, boxes) when the folded form points at exactly one answer.
    A plural typed for a singular answer counts on every prompt ("Posters" = Poster). A singular typed for a plural
    answer counts only on `nouns: true` prompts and team-nickname lists ("Burger" = Burgers, "Rocket" = Rockets):
-   for names it would accept "Edward" for Edwards and "yellow" for the player YellowS.
+   for names it would accept "Edward" for Edwards and "yellow" for the player YellowS. On `names` prompts nothing folds ("bonos" isn't two
+   Bonos), apart from well-known titles.
 
 ## The index (built once per prompt, cached; built behind the loading screen)
 - **Hand answers** (`prompts.ts`): text and `aliases`. They always win: a list entry with the same key is skipped.
@@ -41,8 +44,9 @@ host, and keeps Matt's games in localStorage. The cost is that answers ship to t
 - Generated short forms are filtered twice:
   - at build time (`byQuantile` in `scripts/lib.mjs`): an alias shared by two entries, equal to another entry's name,
     shorter than 3 letters, or only digits is dropped;
-  - at match time: a short form that's a common word ("Paul", "House", "Six") only points at a famous entry
-    (Wrister or better), unless the list says `shortForms: "nicknames"` (team nicknames such as "Stars", "Wild").
+  - at match time: a short form that's a common word ("Paul", "House", "Six") only points at a famous entry (Final Blow or better), unless
+    the list says that short forms are normal there (`shortForms`: "Stars", "Wild", the plane called "Betty"). It pays what the answer pays.
+    On prompts that ask for names, the rules under "Names" decide instead.
 - **Collisions** between hand answers/aliases fail `npm test` with the two names.
 
 ## Matching order (first hit wins)
@@ -63,7 +67,11 @@ host, and keeps Matt's games in localStorage. The cost is that answers ship to t
      letters in the wrong order ("Effiel Tower"). Never two of any other kind: that turned Darryl Sittler into Darryl Sutter.
      Real NHL players one letter apart (`REAL`: Justin Faulk and Justin Falk, the Sestitos, the Maloneys) are never fixed into
      each other.
-   - **Unique winner**: two different answers equally close = ambiguous (→ "Check your spelling!").
+   - Up to 6 letters, a wrong letter has to be one that somebody who means the word could type: next to the right one on the keyboard, a vowel
+     for a vowel, or one that sounds alike. In a short everyday word only the keyboard counts. This stops "bonos" from being Bonds, Bones or
+     Botos (`honest`). A letter too many, too few or swapped always passes.
+   - **The nearest spelling wins; as near to several, the lowest-scoring answer** (James, 2026-12-29: "it SHOULD autocorrect by lowest scoring
+     answer first"). It used to be the first in the alphabet.
 4. **Part of a name** (`partial`): the input is a run of whole words inside a longer answer and at least half its
    length ("Bronze Dragon" → "Adult Bronze Dragon", "Brannstrom" → "Erik Brannstrom"). A single word must be 5+
    letters, not a common word, and point at exactly one answer; the words left over may not contain digits.
@@ -76,20 +84,58 @@ No phonetic matching: the first-letter rule plus the unique-winner rule already 
 tie-breaker would, and phonetic codes are what make Karen ≈ Garen. Add one only if the golden set shows real
 phonetic misspellings failing.
 
-## Scoring a corrected answer (`judge`)
-- ~~A typo or partial match can't score above **Rare (Snipe, 60)**, unless it's one letter off a name of 9+ letters
-  (a clear slip on a long name: "Heimerdinher").~~ Removed 2026-12-18 (James: "typo fixes do not alter the score"):
-  a fixed typo or partial match scores the answer's full tier.
-- During a round, a correction that would be capped, or an ambiguous one, returns **"Check your spelling!"** instead
-  of scoring. Matt gets one retry per prompt while the clock keeps running; at the buzzer, the capped result counts.
-- After every answer the reveal shows the tier, the points, and "counted as <canonical name>" when the input was
-  corrected. The recap reveals the Michigan and every answer by tier.
+## Autocorrect (2026-12-29)
+James: "instead of immediately accepting the input, apply autocorrect to the text field itself and then have them click enter a second time. That
+way, the user can verify if the autocorrect successfully autocorrected to what they want beforehand."
+- `judge()` says what a typed text comes to; `fixed` is what goes in the box first. Whoever plays shows it (`tipFor()`), scores nothing, and the
+  second Enter sends what's in the box by then. `fixed` typed out always reads as that very answer, with nothing left to fix (tested).
+- It fixes the spelling. On prompts about people and characters the box gets the full name ("Ovechkni" → Alex Ovechkin), because what was typed
+  points at one person already. It never adds a name that anybody could have guessed: "Smiht" becomes "Smith", which then needs a first name.
+- It costs nothing but time: no whiff, no life, no end of a streak. The same misspelling typed again in solo means that wasn't it, and it's
+  judged as it is (that's how a Twitch channel one letter off a famous one gets its live check).
+- At the buzzer in solo an answer that was typed in time counts, misspelled or not. A name that still needed its first name doesn't.
+- **Nerf This!**: the player's own browser does all this before anything is sent (`Session.aim`), so the mech moves on the second Enter and nobody
+  waits for a trip to the host. A browser that hasn't got the answers yet says so (`raw`), and the host sends the fixed text back. Tabs from
+  before 29 Dec 2026 can't ask, so the host takes a misspelled answer from them right away.
+- After every answer the reveal shows the tier, the points, and "counted as <canonical name>" when that isn't what was typed.
+
+## Names (2026-12-29)
+Prompts whose answers are names say so: `names: "people"`, `"cast"` (characters) or `"titles"` (shows, games, channels). James's rule for a last name:
+
+> if it's a "common"/"easily guessed"/"generic" last name - we dont give it. It requires the first and last name. Doug Smith. Mike Smith. You should
+> not be able to get free points or a free answer in Nerf This simply by guessing random last names like Smith, Cane, Bishop, etc. However, unique
+> last names like "Ohtani" or "Ovechkin" [...] can be given with the last name guess only.
+
+| typed | what happens |
+|---|---|
+| "Ovechkin": one person here has it | counts, at full points |
+| "Tkachuk": several do | the lowest-scoring of them goes in the box (on equal points the best known), with the first name selected: Enter takes him, typing "Brady" gets the other one. In Nerf This! a bare last name works once per question, also one that a single person has. After that: "Matthew Tkachuk's been said. Know another one?", and "Brady" finishes it. The words are the same whether or not there is another one: the second Tkachuk is for whoever knows that he exists. For the same reason the box never says "there are more" |
+| "Smith", "James", "Bishop": anybody would guess it | "“Smith” is too common on its own. First and last name, please." The same words whether or not the list has one. After that the first name alone is enough |
+
+James's summary (2026-12-29): "UNIQUE last names can be autocorrected to have a first name filled out for you, but can be used only once - and common last names
+will never have a first name autocorrected for you, but can be used multiple times", with a different first name each time.
+
+- **Too easy to guess** (`isGeneric`, `src/data/generic.json`, made by `scripts/generic.mjs`): one of the 500 commonest last names in the US or a
+  common first name (US Census 1990), a first name that 12 or more players on our lists have, or an everyday English word (WordNet, plus the
+  small words, days, peoples and famous places it leaves out or writes with a capital: "You", "Friday", "German", "York"). So Matthews, Curry, Brady
+  and Price need their first name; Crosby, Kane and Ohtani don't. `KNOWN` in the script holds the exceptions.
+- **People**: a hand-written alias that's only a generic first or last name doesn't count either. Nicknames that are everyday words do ("Rocket").
+  Somebody whose whole name is one word (Drake, a band called Rush) counts by it. "Alex" and "Alexander" Ovechkin are one person.
+- **Characters**: somebody people really know by one word counts: every hand-written answer and alias ("Mike" on Stranger Things), the famous head of
+  the list, on a ranked list codenames in its best-known twentieth ("Bishop", "Blade" on Marvel), and the words in the prompt's `alone`
+  ("Todd" on The Simpsons). The other Garys and Bobs need their full name.
+- **Titles**: a one-word everyday title counts for the games and shows people know, not for the 200,000 others.
+- **F1 isn't a `names` prompt**: a driver goes by the last name. Nor are the group and campaign prompts, where James himself can be the answer, or
+  gamer tags.
+- A new list of people needs `names: "people"`. Then look at `alone` and the hand aliases, and add golden cases: `accept`, `reject`, and `ask` for a
+  real name that isn't enough on its own.
 
 ## The James test (CI gate)
 `src/data/james.json`: 287 inputs (Ludwig's "James", "Earl", "Merle", "Sonos", ~200 common first names, ~80 common
 words). `npm test` types every one into every prompt. A hit only passes if it's an exact listed name or alias
-("Jordan" really is a country), or a short form of a famous entry. Typo, partial-name, or obscure-short-form hits
-fail the build. A second check fails if more than 150 exact hits pile up (lists swallowing ordinary words).
+("Jordan" really is a country), a short form of a famous entry, or the name of a thing on a list where short forms are normal ("Betty" is a
+bomber). Typo, partial-name, or obscure-short-form hits fail the build. The test after it types all 1,400 generic names into every prompt that
+asks for a person: none may score. A second check fails if more than 150 exact hits pile up (lists swallowing ordinary words).
 `scripts/eval.mjs` runs the same scan with the 2,000 most common English words too, and compares two checkouts.
 
 ## Performance (Node on a laptop; a mid-range phone is roughly 5–10× slower)
@@ -133,10 +179,11 @@ misspellings and real names. Small game lists where short forms are normal ("Sub
 Fan-wiki character casts (`wiki()` in wikis.mjs) take the wiki's redirects too, minus descriptions ("Zuko's mother",
 "Unnamed fire Avatar": you need to know the name) and common dictionary words ("Pirate" for Patchy the Pirate; WordNet via
 `words.py dictionary`). Their lists set `shortForms: "names"`: a unique first name that is also a common word counts
-as a Wrister ("Val" = Val Johnson), so typing "Gary" on a 2,400-character cast can't pay a Bar Down.
+only for the ones people know (see "Names"), so typing "Gary" on a 2,400-character cast can't pay a Team Wipe.
 Wikidata casts (`wd()` with `shortForms: "names"`): when two characters share a first name, it goes to the one with 10×
 the sitelinks ("Sansa" = Sansa Stark, not the book-only Sansa Hunter); otherwise it's ambiguous and dropped.
 
 ### Bare titles and split words (2026-12-23)
-A bare title that is one everyday word ("Order" = The Order: 1886, "Cities" = Cities: Skylines) counts, at a Final Blow at most.
+A bare title that is one everyday word ("Order" = The Order: 1886, "Cities" = Cities: Skylines) counts for a well-known entry, and pays what the
+whole title pays (since 2026-12-29; it used to pay a Final Blow at most).
 One word typed as two ("Watch Tower") follows the same part-of-a-name rules as the whole word, so it can also get "Which one?".

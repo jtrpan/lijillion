@@ -44,16 +44,21 @@ export function jamesFailures(p: Prompt): string[] {
   for (const w of JAMES.words) {
     const o = judge(p, w);
     if (o.tier === "miss") continue;
-    const generated = o.how === "listAlias" && o.points > TIERS.schooler.points && getList(p.alsoValid)?.shortForms !== "nicknames";
+    // Ships, planes and circuits go by one word ("Betty" is a bomber); of people and characters only the ones written in `alone` do.
+    const generated = o.how === "listAlias" && o.points > TIERS.schooler.points && (p.names ? !p.alone?.some((a) => key(a) === key(w)) : !getList(p.alsoValid)?.shortForms);
     if (o.how === "fuzzy" || o.how === "partial" || generated) out.push(`[${p.id}] "${w}" → ${o.matched} (${o.tier}, ${o.how})`);
   }
   return out;
 }
 
-/** Golden inputs: every "accept" must score, every "reject" must be a Miss. */
-export function goldenFailures(p: Prompt, g?: { accept?: string[]; reject?: string[] }): string[] {
+/** Golden inputs: every "accept" must score, every "reject" must be a Miss, and every "ask" a real name that isn't enough on its own: a question, no points. */
+export function goldenFailures(p: Prompt, g?: { accept?: string[]; ask?: string[]; reject?: string[] }): string[] {
   const out: string[] = [];
   for (const s of g?.accept ?? []) if (judge(p, s).tier === "miss") out.push(`[${p.id}] should accept "${s}"`);
+  for (const s of g?.ask ?? []) {
+    const o = judge(p, s, { canRetry: true });
+    if (!o.retry || o.points) out.push(`[${p.id}] should ask for more after "${s}" (${o.points ? `matched ${o.matched}, ${o.tier}, ${o.how}` : "a miss"})`);
+  }
   for (const s of g?.reject ?? []) {
     const o = judge(p, s);
     if (o.tier !== "miss") out.push(`[${p.id}] should reject "${s}" (matched ${o.matched}, ${o.tier}, ${o.how})`);

@@ -630,7 +630,6 @@
    "Max Comtois",
    "Steve Leach",
    "Mackenzie MacEachern",
-   "Sandis Ozoliņš",
    "Alexandre R. Picard",
    "Vasili Ponomaryov",
    "Mike Rucinski",
@@ -645,7 +644,6 @@
    "Alan Hangsleben",
    "Chuck Luksa",
    "Gerry McDonald",
-   "Mike McDougal",
    "Ron Plumb",
    "M. F. Schurman",
    "Tim Sheehy",
@@ -1410,7 +1408,7 @@
   "J-Dubs": "Justin Williams",
   "Wiz": "James Wisniewski",
   "Wiz Wisniewski": "James Wisniewski",
-  "Standis Osilinch": "Sandis Ozoliņš",
+  "Standis Osilinch": "Sandis Ozolinsh",
   "Dave \"Tiger\" Williams": "Tiger Williams",
   "Zigomanis, Michael": "Michael Zigomanis",
   "Timothy Kane Sheehy": "Tim Sheehy",
@@ -1420,6 +1418,8 @@
   "Govedaris, Chris": "Chris Govedaris",
   "Charlie Luksa": "Chuck Luksa",
   "Vasili Ponomarev": "Vasili Ponomaryov",
-  "Vasiliy Ponomarev": "Vasili Ponomaryov"
+  "Vasiliy Ponomarev": "Vasili Ponomaryov",
+  "Mike McDougal": "Mike McDougall",
+  "Sandis Ozoliņš": "Sandis Ozolinsh"
  }
 }

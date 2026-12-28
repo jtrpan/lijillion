@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
+import { flushSync } from "react-dom";
 import { packPool, promptById } from "../lib/daily.ts";
 import { hasAnswers, loadAnswers } from "../lib/lists-browser.ts";
 import { here, live, MAX_SEATS, RULES, stays, type Ev, type Room, type Rule } from "../lib/party.ts";
@@ -11,7 +12,7 @@ import { cheer, play, soundOn } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { Mech } from "./Dva.tsx";
 import { ShouldCount, TopAnswer } from "./Feedback.tsx";
-import { playSound } from "./GameScreen.tsx";
+import { pick, playSound } from "./GameScreen.tsx";
 import { Packs } from "./StartScreen.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, Fit, Overlay, TierBadge } from "./ui.tsx";
@@ -284,6 +285,7 @@ const COLORS = ["#ff8fc7", "#6fe4ff", "#fff07a", "#cdb0ff", "#8ef5c4", "#ffb38a"
 function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   const [text, setText] = useState("");
   const [armed, setArmed] = useState(false); // Enter while reading: it's thrown the moment the fuse is lit
+  const [tip, setTip] = useState(""); // why it's still in my box: the spelling was fixed, or a last name isn't enough
   const box = useRef<HTMLInputElement>(null);
   const me = s.seat!, holder = room.seats.find((x) => x.id === room.holder);
   const round = room.phase === "round", reading = room.phase === "read", mine = room.holder === me.id, myTurn = round && mine;
@@ -295,6 +297,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   heard.current = (e, r) => {
     const own = e.who === me.id;
     if (e.kind === "cleared" || e.kind === "fresh" || (e.kind === "pop" && !stays(r, e.q))) write(""); // what was typed for the old question goes too
+    if (e.kind === "cleared" || e.kind === "fresh" || e.kind === "pop") setTip("");
     if (own && e.kind === "ask") setText((t) => t || (e.text ?? "")); // "check your spelling": back in the box, unless they've typed on
     if (e.kind === "pass") playSound({ tier: e.tier, points: e.points, input: e.text } as Outcome);
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
@@ -305,11 +308,22 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       if (own) navigator.vibrate?.([200, 80, 300]);
     }
   };
+  /** Ready to go? If not, it's back in the box with the spelling fixed, or it needs a first name: nothing is sent, and the mech stays. */
+  const aim = () => {
+    const a = s.aim(text);
+    if (a.send !== undefined) return a;
+    flushSync(() => (write(a.box), setTip(a.tip)));
+    play("key");
+    pick(box.current, a.loose);
+  };
   // The box empties at once, not when the verdict is back: whatever they type meanwhile is theirs to keep.
   const fire = () => {
+    const a = aim();
+    if (!a) return;
     setText("");
+    setTip("");
     setArmed(false);
-    s.act({ do: "answer", text: text.trim(), turn: room.turn });
+    s.act({ do: "answer", text: a.send, turn: room.turn, ...(a.raw && { raw: true }) });
     s.type("");
   };
   useEffect(() => {
@@ -335,7 +349,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     e.preventDefault();
     if (!mine || !text.trim()) return;
     if (myTurn) fire();
-    else if (reading) setArmed(true);
+    else if (reading && aim()) setTip(""), setArmed(true);
   };
 
   // What just happened, read off the room's own log, so everyone sees the same thing.
@@ -404,6 +418,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
             autoFocus
             value={text}
             onChange={(e) => write(e.target.value)}
+            onKeyDown={(e) => e.repeat && e.key === "Enter" && e.preventDefault()} // a held Enter is one Enter
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="words"
@@ -419,8 +434,8 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
         <p className="text-center font-bold text-ink/70">{me.playing ? "You're out. Enjoy the show." : "You're watching. You're in the next match."}</p>
       )}
       <p aria-live="polite" className="min-h-5 text-sm text-ink/75">
-        {round && (sending ? <span className="font-bold">⏳ “{sending}”…</span> : last?.kind === "pass" && last.who === me.id ? <span key={last.seq} className="block animate-pop rounded-2xl bg-green-300 px-4 py-2 text-lg leading-snug font-black text-black">✅ {last.matched ?? last.text}! +{last.points} {last.message}</span> : nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "화이팅! Go go go!" : ""))}
-        {reading && "It hasn't started yet. Read, and type your answer."}
+        {tip && mine && !sending ? <span key={tip} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{tip}</span> : round && (sending ? <span className="font-bold">⏳ “{sending}”…</span> : last?.kind === "pass" && last.who === me.id ? <span key={last.seq} className="block animate-pop rounded-2xl bg-green-300 px-4 py-2 text-lg leading-snug font-black text-black">✅ {last.matched ?? last.text}! +{last.points} {last.message}</span> : nope ? <span key={last.seq} className="block animate-pop rounded-2xl bg-yellow-200 px-4 py-2 text-lg leading-snug font-black text-black">{scoop}</span> : scoop ?? (myTurn ? "화이팅! Go go go!" : ""))}
+        {reading && !tip && "It hasn't started yet. Read, and type your answer."}
       </p>
 
       <Arena s={s} room={room} mine={text} boom={boom ? end?.who : undefined} pass={round && last?.kind === "pass" ? last : undefined} />

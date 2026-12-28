@@ -770,7 +770,6 @@
    "Gordon Buynak",
    "Mike Danton",
    "Mike Dark",
-   "David Ellett",
    "Evgeny Grachyov",
    "Steve Harrison",
    "Gordon Kannegiesser",
@@ -778,7 +777,6 @@
    "Steve Leach",
    "Jamie Masters",
    "Jimmy McLeod",
-   "Adrien Plavsic",
    "Ken Richardson",
    "Terry Richardson",
    "Jim Roberts",
@@ -1705,7 +1703,7 @@
   "Shakey Walton": "Mike Walton",
   "Danton, Mike": "Mike Danton",
   "Zigomanis, Michael": "Michael Zigomanis",
-  "Ellett, David": "David Ellett",
+  "Ellett, David": "Dave Ellett",
   "Serhii Varlamov": "Serhiy Varlamov",
   "Sergey Varlamov": "Serhiy Varlamov",
   "Leach, Steve": "Steve Leach",
@@ -1723,6 +1721,8 @@
   "Dark, Mike": "Mike Dark",
   "Olexander Vasilevski": "Alexander Vasilevski",
   "Alex Vasilevski": "Alexander Vasilevski",
-  "Blais, Samuel": "Sammy Blais"
+  "Blais, Samuel": "Sammy Blais",
+  "Adrien Plavsic": "Adrian Plavsic",
+  "David Ellett": "Dave Ellett"
  }
 }

@@ -75,8 +75,9 @@ for (const p of live) {
       const o = timed(p, w);
       if (o.tier === "miss") continue;
       const exact = ks.has(key(w)) || o.how === "stem"; // a plural/singular of a real name ("shark" = Sharks)
-      // Exact hits on a real name are fine ("Jordan" is a country). Corrections never are; nor are generated short forms above a Wrister.
-      const bad = !exact || (o.how === "listAlias" && o.points > 30 && getList(p.alsoValid)?.shortForms !== "nicknames");
+      // Exact hits on a real name are fine ("Jordan" is a country). Corrections never are; nor are generated short forms above a Final Blow, unless
+      // they're normal there (as in jamesFailures(), src/lib/validate.ts).
+      const bad = !exact || (o.how === "listAlias" && o.points > 30 && (p.names ? !p.alone?.some((a) => key(a) === key(w)) : !getList(p.alsoValid)?.shortForms));
       if (bad) report[bucket].fails.push(`${p.id}: ${w} → ${o.matched} (${o.tier}${o.how ? ", " + o.how : ""})`);
       else if (bucket === "james") report.james.legit++;
     }

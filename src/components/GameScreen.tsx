@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import type { Prompt } from "../data/prompts.ts";
 import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
-import { judge, liveCheck, refreshOutcome, SECONDS, timeoutOutcome, onFire, total, type Outcome } from "../lib/scoring.ts";
+import { judge, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, onFire, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { cheer, climb, play, smash, soundOn } from "../lib/sound.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
@@ -21,6 +22,12 @@ export interface Run {
   outcomes: Outcome[];
 }
 
+/** Back in the box, with the part to change selected: typing goes over it, and Enter sends it as it is. */
+export function pick(box: HTMLInputElement | null, n: number) {
+  box?.focus({ preventScroll: true });
+  if (n) box?.setSelectionRange(0, n);
+}
+
 /** Static for the drone feed: one small picture, made once. */
 let snow = "";
 function fuzz() {
@@ -36,7 +43,8 @@ function fuzz() {
 
 /**
  * One prompt: big text, countdown, one answer that scores. No pause, no skip; an empty Enter does nothing.
- * A risky correction ("did you mean…?" territory) asks "check your spelling" while the clock keeps running.
+ * A misspelled answer comes back in the box with the spelling fixed, a last name that several people have with a first name, and a second
+ * Enter sends it. One that's too easy to guess ("Smith") asks for the first name. All of that costs nothing but time: the clock keeps running.
  * A wrong answer doesn't end the shot either, like Krillion: only the first answer that scores locks in, and the clock is the only limit.
  */
 function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; seconds: number; label: string; match: string; onSubmit: (o: Outcome) => void }) {
@@ -46,7 +54,9 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   const [deadline] = useState(() => Date.now() + seconds * 1000);
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
-  const retried = useRef("");
+  const box = useRef<HTMLInputElement>(null);
+  const asked = useRef(""); // the word it wants the rest of the name for
+  const typed = useRef(""); // what was in the box before its spelling was fixed: the same again means that wasn't it
   const misses = useRef<string[]>([]);
   const missed = (o?: Outcome) => {
     if (o?.tier === "miss" && !o.matched && !misses.current.includes(o.input)) misses.current.push(o.input);
@@ -61,8 +71,9 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   useEffect(() => {
     if (left > 0 || checking.current) return;
     // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else it's a whiff with no answer.
-    const o = text.trim() ? judge(prompt, text) : undefined;
-    missed(o);
+    // So do one with a spelling mistake and a last name that several people have. "Smith" is still half an answer.
+    const o = text.trim() ? judge(prompt, text, { canRetry: true, asked: asked.current }) : undefined;
+    if (!o?.retry) missed(o);
     send(o && o.tier !== "miss" ? o : timeoutOutcome(prompt));
   });
   useEffect(() => {
@@ -95,8 +106,7 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   }, [secs]);
   const shoot = async () => {
     if (checking.current) return;
-    // "Which one?" / "check your spelling" asks once; the same text again is judged as it is.
-    const o = judge(prompt, text, { canRetry: key(text) !== retried.current });
+    const o = judge(prompt, text, { canRetry: true, asked: asked.current, asTyped: key(text) === typed.current });
     if (o.tier === "miss" && !o.retry && prompt.live) {
       checking.current = true;
       setCheckingUi(true);
@@ -106,9 +116,13 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
       if (l) return (logGuess(match, label, prompt.prompt, text, l), send(l));
     }
     logGuess(match, label, prompt.prompt, text, o);
-    if (o.retry) {
-      retried.current = key(text);
-      return setHint(`${o.message} Fix it and shoot again.`);
+    if (o.retry || o.fixed) {
+      typed.current = o.fixed ? key(text) : "";
+      asked.current = o.asked ?? asked.current;
+      play("key");
+      flushSync(() => (setText(o.fixed ?? text), setHint(tipFor(o))));
+      pick(box.current, loose(o));
+      return;
     }
     if (o.tier === "miss") {
       missed(o);
@@ -152,10 +166,12 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
       </label>
       <div className={`mt-6 flex gap-2 short:mt-3 ${nopes ? `nope-${nopes % 2}` : ""}`}>
         <input
+          ref={box}
           id="answer"
           autoFocus
           value={text}
           onChange={(e) => (setText(e.target.value), play("key"))}
+          onKeyDown={(e) => e.repeat && e.key === "Enter" && e.preventDefault()} // a held Enter is one Enter: it can't send what the first one only fixed
           aria-describedby={hint ? "spelling" : undefined}
           autoComplete="off"
           autoCorrect="off"

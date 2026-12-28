@@ -4563,7 +4563,6 @@
    "Yinka Dare",
    "Nate Darling",
    "Jimmy Darrow",
-   "Gigi Datome",
    "Aubrey Davis",
    "Bill Davis",
    "Double D Davis",
@@ -4942,7 +4941,6 @@
    "Joe Kennedy",
    "William Kennedy",
    "Jayson Kent",
-   "Viktor Khryapa",
    "Ernie Killum",
    "Carl Kilpatrick",
    "Dan King",
@@ -5034,7 +5032,6 @@
    "Tre Mann",
    "Richard Manning",
    "Nick Mantis",
-   "Peter Maravich",
    "Bogoljub Marković",
    "Eric Marsh",
    "Naji Marshall",
@@ -5235,7 +5232,6 @@
    "Daeqwon Plowden",
    "Marshall Plumlee",
    "Brandin Podziemski",
-   "Jakob Poeltl",
    "Aleksej Pokusevski",
    "Yves Pons",
    "Jontay Porter",
@@ -12023,7 +12019,7 @@
   "Pleiss": "Tibor Pleiss",
   "Plowden": "Daeqwon Plowden",
   "Podziemski": "Brandin Podziemski",
-  "Poeltl": "Jakob Poeltl",
+  "Poeltl": "Jakob Pöltl",
   "Pokusevski": "Aleksej Pokusevski",
   "Pons": "Yves Pons",
   "Poulakidas": "John Poulakidas",
@@ -12158,6 +12154,10 @@
   "Youngblood": "Chris Youngblood",
   "Zikarsky": "Rocco Zikarsky",
   "Zipser": "Paul Zipser",
-  "Zunic": "Matt Zunic"
+  "Zunic": "Matt Zunic",
+  "Gigi Datome": "Luigi Datome",
+  "Jakob Poeltl": "Jakob Pöltl",
+  "Peter Maravich": "Pete Maravich",
+  "Viktor Khryapa": "Victor Khryapa"
  }
 }

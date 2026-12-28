@@ -7,7 +7,10 @@ import type { Slices } from "./slices.ts";
 /** A prompt without the part that a build keeps in the category's own file. */
 export type Body = Omit<Prompt, "id" | "category" | "rules" | "sources" | "placeholder">;
 
+/** common.json's words, and generic.json's two lists. */
+export interface Common { words: string; names: string; proper: string }
+
 const lists = import.meta.glob<ListFile>("../data/lists/*.json", { import: "default" });
 export const readList = (name: string, _s: Slices): Promise<ListFile> => lists[`../data/lists/${name}.json`]();
 export const readAnswers = async (_category: string, _s: Slices): Promise<[id: string, body: Body][]> => [];
-export const readCommon = (_s: Slices): Promise<{ words: string }> => import("../data/common.json").then((m) => m.default);
+export const readCommon = async (_s: Slices): Promise<Common> => ({ ...(await import("../data/generic.json")).default, ...(await import("../data/common.json")).default });

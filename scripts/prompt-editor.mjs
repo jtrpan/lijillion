@@ -10,7 +10,7 @@ import path from "node:path";
 
 const FILE = path.resolve("src/data/prompts.ts");
 const POINTS = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
-const HEADER = ["id", "category", "prompt", "hint", "rules", "sources", "placeholder", "music", "alsoValid", "listAliases", "headByHand", "live", "nouns"];
+const HEADER = ["id", "category", "prompt", "hint", "names", "alone", "rules", "sources", "placeholder", "music", "alsoValid", "listAliases", "headByHand", "live", "nouns"];
 const q = JSON.stringify;
 
 async function load() {

@@ -17,6 +17,7 @@ node scripts/build-data.mjs --write NHL_TEAMS    # rebuild + write just that lis
 node scripts/check.mjs draft.ts golden.json      # check draft prompts (same rules as npm test); --replace for rewrites
 node scripts/merge.mjs draft.ts                  # merge checked drafts into prompts.ts (the editor's writer)
 node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, James + 2,000-word scan, latency
+node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json (last names and words too easy to guess; the script says where both come from)
 .venv/bin/python scripts/words.py zipf apple     # wordfreq/WordNet helper (setup: python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt)
 ```
 
@@ -24,9 +25,10 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - `src/data/prompts.ts`: THE file James edits: hand-written prompts, answers, fun facts, INTRO_MESSAGE, LAUNCH_DATE (2026-12-25), DAILY_DIVES, ROASTS.
 - `src/data/lists/<NAME>.json`: GENERATED answer lists (one per list, with source, date, method, query, URLs). Never
   hand-edit; override tiers in prompts.ts (hand answers always win). Sources: `scripts/sources/*.mjs`, helpers `scripts/lib.mjs`.
-- `src/data/golden.json` (must-accept/must-reject per prompt), `james.json` (James test), `common.json` (never-autocorrect words).
+- `src/data/golden.json` (per prompt: must `accept`, must `reject`, must `ask` for the rest of the name), `james.json` (James test), `common.json` (never-autocorrect words),
+  `generic.json` (names and words too easy to guess to count alone as somebody's name).
 - `src/lib/match.ts`: normalisation, per-prompt index, typo/partial matching + guardrails. Design: `docs/MATCHING_DESIGN.md`.
-- `src/lib/scoring.ts`: judge() (correction cap, "Check your spelling" retry), tiers, ranks, share text.
+- `src/lib/scoring.ts`: judge() (what a guess comes to, and what goes back in the box first), tiers, ranks, share text.
 - `src/lib/validate.ts`: bank rules shared by the tests and scripts/check.mjs. `src/lib/lists*.ts`: list registry + loaders.
 - `src/lib/daily.ts`: date keys, dive selection, localStorage records, streaks.
 - Nerf This! (online): `src/lib/party.ts` rules on one Room object, `session.ts` hosting/joining/taking over, `net.ts` relays + WebRTC, `components/Party.tsx`.
@@ -49,6 +51,19 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - Players: the group, mostly from Ottawa. Short, simple prompts; no book trivia; easy geography is fine. **No in-game cosmetics** (skins etc).
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
+- **How it was typed never changes the points** (James, 2026-12-18, again 2026-12-29): "We are NOT changing the number of points awarded for getting autocorrected!!!!!! I've said this
+  before!!!" No cap, no cut, for a typo, a short form or a last name: an answer counts in full or it doesn't count. A test fails if a cut comes back. **Never add one.**
+- **Autocorrect goes in the answer box, a second Enter sends it** (James, 2026-12-29): "apply autocorrect to the text field itself and then have them click enter a second time". As near to
+  several: "it SHOULD autocorrect by lowest scoring answer first". It fixes spelling and never gives away a name anybody could have guessed.
+- **Last names** (James, 2026-12-29): "if it's a "common"/"easily guessed"/"generic" last name - we dont give it. It requires the first and last name. Doug Smith. Mike Smith. You should not be
+  able to get free points or a free answer in Nerf This simply by guessing random last names like Smith, Cane, Bishop, etc." Unique ones ("Ohtani", "Ovechkin") count alone. Shared ones
+  ("Tkachuk"): the lowest-scoring one goes in the box. Same for the "James method" on characters. A new prompt about people gets `names: "people"`, characters `"cast"`, shows, games and
+  channels `"titles"`: docs/MATCHING_DESIGN.md, "Names". F1 drivers go by last name, so F1 has no `names`; nor do group and campaign prompts.
+- **In Nerf This! a bare last name works once per question** (James, 2026-12-29): unique last names "can be used only once - and common last names will never have a first name autocorrected for you,
+  but can be used multiple times". After that it says "Matthew Tkachuk's been said. Know another one?", whether or not there is one: "that also requires you to know that there is another Tkachuck".
+- **A star who just joined a team is no deep cut** (James, 2026-12-29, on Brady Tkachuk at 85 in Florida): team lists go by games played for that team, so give stars who move a hand answer: Final Blow
+  (30) for the ones everybody knows, Headshot (60) for good regulars. Old-timers with a short stop (Orr in Chicago, Sundin in Vancouver) stay deep cuts.
+- **One person, one entry**: a second source that spells somebody differently puts him on the list twice, with other points. Pairs go in `SAME` in scripts/lib.mjs.
 - **Judging is Krillion-style: anything not on the list is a Miss, on every prompt** (`closed` no longer changes scoring).
   So every list must be COMPLETE: thousands of answers for big categories, plus aliases (real names, nicknames, handles).
   Part of a listed name counts if it's ≥ half of it ("Bronze Dragon" → "Adult Bronze Dragon"), never just a number away.
@@ -428,3 +443,8 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
 - **2026-12-28**: **f1-nickname filled** (James: "is missing SO MANY answers which should have been accepted"): 68 → 287 names, driver by driver from 1950 to 2026, each read on a page in
   its `sources` (or a driver's own Wikipedia page in five languages). A nickname with no page behind it stayed out (Pastor Disaster, Gorgeous George, Verstoppen). Real names that would have scored
   through a pun one letter away (Bottas → Bottass, Trulli → Trulli Train) are `miss` answers. Also topped up: merry-christmas (43 more languages), music-genre-vote (subgenres as aliases), dnd-time-spell.
+- **2026-12-29**: **Last names and autocorrect** (James: "absolutely terrible feature REMOVE THAT", on "a last name on its own pays less"). That cut was Claude's (Dec 20), like the typo cap before
+  it. The rules above replace it. "Smith" paid on 51 of 935 prompts, "James" on 24, "bonos" on 25; now 2 (a D&D class, a Catan card), 10 (the group's and campaign's own, where James is the
+  answer) and 3 (bongos). NBA and NFL last names count now (653 NBA and 276 NFL ones whiffed). Of the 36,000 last names on people prompts, 73% count alone, 7% fill in a first name and 20% need one.
+  20 stars who moved in 2025-26 repriced, 172 double entries merged (Jakob Pöltl paid 85, Jakob Poeltl 60). Shows keep the characters everybody knows by one name (`alone`). Real-name prompts (Overwatch, Siege, Apex,
+  Valorant) need both names when one is common.

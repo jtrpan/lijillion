@@ -1063,7 +1063,6 @@
    "Clarence Behling",
    "Peter Bessone",
    "Ed Bruneteau",
-   "Walter Buswell",
    "Gene Carrigan",
    "Bob Champoux",
    "Chris Cichocki",
@@ -1092,7 +1091,6 @@
    "Jean-Paul LeBlanc",
    "Dave Lucas",
    "Howard Mackie",
-   "Pete Mahovlich",
    "Wilfred McDonald",
    "Bill McDougall",
    "Doug McKay",
@@ -1111,7 +1109,6 @@
    "Babe Siebert",
    "Bjørn Skaare",
    "Harold Starr",
-   "Wilfie Starr",
    "Billy Taylor",
    "Larry Thibeault",
    "Joe Veleno",
@@ -2205,8 +2202,8 @@
   "Zata Zetterberg": "Henrik Zetterberg",
   "Hank": "Henrik Zetterberg",
   "Hank Zetterberg": "Henrik Zetterberg",
-  "Mahovlich, Peter": "Pete Mahovlich",
-  "Buswell, Walter": "Walter Buswell",
+  "Mahovlich, Peter": "Peter Mahovlich",
+  "Buswell, Walter": "Walt Buswell",
   "Roland Joseph 'Mighty Mite' McLenahan": "Roland McLenahan",
   "'Mighty Mite' McLenahan": "Roland McLenahan",
   "Roly McLenahan": "Roland McLenahan",
@@ -2267,6 +2264,9 @@
   "Terrance Paul Richardson": "Terry Richardson",
   "Short, Steve": "Steve Short",
   "Felix \"Rollie\" Rossignol": "Felix Rossignol",
-  "Joey Veleno": "Joe Veleno"
+  "Joey Veleno": "Joe Veleno",
+  "Pete Mahovlich": "Peter Mahovlich",
+  "Walter Buswell": "Walt Buswell",
+  "Wilfie Starr": "Wilf Starr"
  }
 }

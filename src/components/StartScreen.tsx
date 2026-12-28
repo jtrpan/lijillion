@@ -222,7 +222,8 @@ export function StartScreen({ dives, today, label, record, streak, onDaily, onUn
         <summary className="-my-2 cursor-pointer py-2 text-lg font-black">How to play</summary>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-ink/85">
           <li>One match a day: 7 rounds (prompts), 25 seconds each.</li>
-          <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting. Spelling doesn't have to be perfect.</li>
+          <li>Your first answer that scores locks in. Wrong ones just cost time, so keep shooting.</li>
+          <li>Spelling doesn't have to be perfect: a typo gets fixed in the box, and a second Enter sends it. A last name is enough unless anybody could guess it, like Smith.</li>
           <li>Rarer answer = bigger play = more points. Perfect match: 700. Every point is a soul, and every soul lifts you a metre up the tower.</li>
           <li>Two Headshots or better in a row and you're on fire. 151 points is a win.</li>
           <li>Each prompt has one secret answer that scores Play of the Game. You see them all after the last round.</li>

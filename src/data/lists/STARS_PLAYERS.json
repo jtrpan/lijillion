@@ -754,13 +754,11 @@
    "Jack Campbell",
    "Matt Dumba",
    "Ben Gleason",
-   "Sergei Gusev",
    "Jeff Mitchell",
    "Mike Needham",
    "Cristopher Nihlstorp",
    "Alex Petrovic",
    "Christopher Tanev",
-   "Helmuts Balderis",
    "Doug Barrault",
    "Garry Bauman",
    "Harvey Bennett Jr.",
@@ -1713,8 +1711,8 @@
   "The Gumper": "Gump Worsley",
   "Zubie": "Sergei Zubov",
   "Zubie Zubov": "Sergei Zubov",
-  "Helmūts Balderis-Sildedzis": "Helmuts Balderis",
-  "Helmuts": "Helmuts Balderis",
+  "Helmūts Balderis-Sildedzis": "Helmut Balderis",
+  "Helmuts": "Helmut Balderis",
   "Musil, Frank": "Frank Musil",
   "McHugh, Mike": "Mike McHugh",
   "Needham, Mike": "Mike Needham",
@@ -1723,6 +1721,8 @@
   "Tanev, Christopher": "Christopher Tanev",
   "Matthew Dumba": "Matt Dumba",
   "Mat Dumba": "Matt Dumba",
-  "Glendening, Luke": "Luke Glendening"
+  "Glendening, Luke": "Luke Glendening",
+  "Helmuts Balderis": "Helmut Balderis",
+  "Sergei Gusev": "Sergey Gusev"
  }
 }

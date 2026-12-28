@@ -1,6 +1,6 @@
 // A build's answers: one file per category (hand answers) and one per generated list, in assets/answers/, written by vite.config.ts.
 // Their names never change, so a tab opened before a deploy still finds them; the page's bank file knows the version of each.
-import type { Body } from "./files.ts";
+import type { Body, Common } from "./files.ts";
 import type { ListFile } from "./lists.ts";
 import type { Slices } from "./slices.ts";
 import { join, unveil } from "./veil.ts";
@@ -45,8 +45,8 @@ export async function readAnswers(category: string, s: Slices): Promise<[id: str
   return all;
 }
 
-export async function readCommon(s: Slices): Promise<{ words: string }> {
-  let words = "";
-  await read<{ words: string }>("common.txt", s, (x) => (words += x.words));
-  return { words };
+export async function readCommon(s: Slices): Promise<Common> {
+  let all: Common | undefined;
+  await read<Common>("common.txt", s, (x) => (all = x));
+  return all!;
 }
