@@ -298,7 +298,10 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     const own = e.who === me.id;
     if (e.kind === "cleared" || e.kind === "fresh" || (e.kind === "pop" && !stays(r, e.q))) write(""); // what was typed for the old question goes too
     if (e.kind === "cleared" || e.kind === "fresh" || e.kind === "pop") setTip("");
-    if (own && e.kind === "ask") setText((t) => t || (e.text ?? "")); // "check your spelling": back in the box, unless they've typed on
+    if (own && e.kind === "ask") { // the host had to look at it, because my answers weren't in yet: back in the box, unless they've typed on
+      setText((t) => t || (e.text ?? ""));
+      setTimeout(() => box.current?.value === e.text && pick(box.current, e.loose ?? 0));
+    }
     if (e.kind === "pass") playSound({ tier: e.tier, points: e.points, input: e.text } as Outcome);
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
     if (e.kind === "heart") play("ding", false);

@@ -566,19 +566,26 @@ try {
     await Promise.all([a, b, c].map((q) => q.close()));
   });
 
-  test("bomb last names", async () => {
-    // The roll of the dice that deals the NHL players first.
+  /** Two players on the NHL prompt, with the roll of the dice that deals it first and starts with the host. `late`: the guest's answers never arrive. */
+  const nhlMatch = async (late) => {
     const id = "nhl-player-ever", all = [...PACKS.map(([name]) => name), OTHER_PACK], pack = all.find((name) => /Sports/.test(name)), pool = packPool(all.filter((x) => x !== pack));
     const dice = Array.from({ length: 999 }, (_, i) => (i + 1) / 1000).find((r) => shuffle(pool, () => r).at(-1).id === id);
     const relay = fakeRelay(), a = await friend(relay, "James", { size: "desktop", init: `Math.random = () => ${dice};` }), code = await hostLobby(a);
-    const b = await friend(relay, "Berke", { path: `?room=${code}`, size: "se" }); await sit(b);
+    const b = await friend(relay, "Berke", { path: `?room=${code}`, size: "se" });
+    if (late) await b.ctx.route(/\/assets\/answers\//, () => undefined);
+    await sit(b);
     await b.page.getByTestId("code").waitFor();
     await a.page.getByRole("button", { name: "All off" }).click();
     await a.page.getByRole("button", { name: /Sports/ }).click();
     await a.page.getByRole("button", { name: "Start the show" }).click();
     check("bomb names: the NHL players are up", (await question(a.page))?.id === id);
-    const has = async (q) => shown(holding(q.page), 25_000), first = (await Promise.race([a, b].map((q) => holding(q.page).waitFor({ timeout: 60_000 }).then(() => q)))), [x, y] = first === a ? [a, b] : [b, a];
-    const box = (q) => input(q.page).inputValue(), picked = (q) => input(q.page).evaluate((e) => e.value.slice(e.selectionStart, e.selectionEnd)), low = [], small = [];
+    const first = (await Promise.race([a, b].map((q) => holding(q.page).waitFor({ timeout: 60_000 }).then(() => q))));
+    return first === a ? [a, b] : [b, a];
+  };
+  const has = async (q) => shown(holding(q.page), 25_000), box = (q) => input(q.page).inputValue(), picked = (q) => input(q.page).evaluate((e) => e.value.slice(e.selectionStart, e.selectionEnd));
+  const settles = async (fn) => { for (let i = 0; i < 50 && !(await fn()); i++) await new Promise((r) => setTimeout(r, 100)); return fn(); };
+  test("bomb last names", async () => {
+    const [x, y] = await nhlMatch(), low = [], small = [];
     await say(x.page, "Tkachuck");
     check("bomb names: a misspelled last name fills in who it is, with the first name selected", (await shown(x.page.getByText("Matthew Tkachuk? Send it, or change the first name."))) && (await box(x)) === "Matthew Tkachuk" && (await picked(x)) === "Matthew", await box(x));
     await y.page.waitForTimeout(500);
@@ -587,7 +594,8 @@ try {
     await input(x.page).press("Enter");
     check("...which throws it", await has(y));
     await say(y.page, "Tkachuk");
-    const told = await shown(y.page.getByText("Matthew Tkachuk's been said. Know another one?")), chosen = await picked(y), screen = await y.page.locator("main").innerText();
+    const told = await shown(y.page.getByText("Matthew Tkachuk's been said. Know another one?")); await settles(async () => (await picked(y)) === "Tkachuk");
+    const chosen = await picked(y), screen = await y.page.locator("main").innerText();
     check("bomb names: the same last name from the next player: he's been said, and it doesn't say who's left", told && chosen === "Tkachuk" && !/Brady|Keith/.test(screen), `"${await box(y)}", selected "${chosen}"${told ? "" : `, no word of him: ${screen.slice(0, 600).replaceAll("\n", " / ")}`}`);
     await shot(y.page, "bomb-names-said"); low.push(...await lowContrast(y.page)); small.push(...await smallTargets(y.page));
     await y.page.keyboard.type("Brady"); await y.page.keyboard.press("Enter"); // over the selected last name
@@ -600,8 +608,22 @@ try {
     check("bomb names: a unique one gets its first name", (await shown(x.page.getByText("Spelling fixed."))) && (await box(x)) === "Alex Ovechkin");
     await input(x.page).fill("Sidney Crosby"); await input(x.page).press("Enter"); // changed their mind
     check("...and they can still send something else", (await has(y)) && await shown(y.page.getByLabel("Already said").getByText("Sidney Crosby")));
-    check("bomb names: readable, big enough to tap, no errors", !low.length && !small.length && ![a, b].some((q) => q.errors.length), [...low, ...small, ...a.errors, ...b.errors].join(" | "));
-    await Promise.all([a, b].map((q) => q.close()));
+    check("bomb names: readable, big enough to tap, no errors", !low.length && !small.length && ![x, y].some((q) => q.errors.length), [...low, ...small, ...x.errors, ...y.errors].join(" | "));
+    await Promise.all([x, y].map((q) => q.close()));
+  });
+
+  // A phone that hasn't got the answers yet can't look at the spelling itself: the host does, and it has to feel the same.
+  test("bomb names, answers late", async () => {
+    const [x, y] = await nhlMatch(true); // the host starts, as the dice have it
+    await say(x.page, "Wayne Gretzky");
+    check("answers late: the guest has the mech", (await has(y)) && !(await holding(x.page).count()));
+    await say(y.page, "Tkachuck");
+    check("answers late: the host fills in who it is, with the first name selected", (await shown(y.page.getByText("Matthew Tkachuk? Send it, or change the first name."))) && (await settles(async () => (await picked(y)) === "Matthew")) && (await box(y)) === "Matthew Tkachuk", `"${await box(y)}", selected "${await picked(y)}"`);
+    await say(y.page, "Smith");
+    check("...and Smith comes back selected", (await shown(y.page.getByText("“Smith” is too common on its own."))) && (await settles(async () => (await picked(y)) === "Smith")), `"${await box(y)}", selected "${await picked(y)}"`);
+    await y.page.keyboard.type("Brady Tkachuk"); await y.page.keyboard.press("Enter");
+    check("...typing goes over it, and the full name throws the mech", await has(x), await box(y));
+    await Promise.all([x, y].map((q) => q.close()));
   });
 
   test("bomb slow", async () => {
@@ -873,7 +895,7 @@ try {
     const rec = done("2026-12-24"); rec.ids[6] = "cut-from-the-bank"; rec.outcomes.length = 6;
     const q = await player({ at: "2026-12-24T12:00:00", save: { "mattillion:dives": JSON.stringify({ "2026-12-24": rec }) } });
     await queue(q.page);
-    check("a half-played match whose prompt was cut still ends in the recap", await q.page.getByText("Scoreboard").waitFor({ timeout: 3000 }).then(() => true, () => false), q.errors[0]);
+    check("a half-played match whose prompt was cut still ends in the recap", await q.page.getByText("Scoreboard").waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false), q.errors[0]);
     await q.close();
     for (const bad of ["null", "[]", "{oops", '"x"']) {
       const b = await player({ save: { "mattillion:dives": bad, "mattillion:off-packs": bad } }).catch(() => undefined);

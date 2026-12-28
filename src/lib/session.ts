@@ -57,7 +57,7 @@ function look(r: Room, p: Prompt, text: string): Outcome {
 /** What the host makes of a guess, or of any guess on its way there. `live`: only a check online can tell. */
 function verdict(r: Room, act: Extract<Act, { do: "answer" }>, p: Prompt): { o: Outcome; live: boolean } {
   let o = look(r, p, act.text);
-  if (act.raw && o.fixed && !o.retry) o = { ...o, points: 0, tier: "miss", matched: undefined, message: tipFor(o), retry: true };
+  if (act.raw && o.fixed && !o.retry) o = { ...o, points: 0, tier: "miss", matched: undefined, message: tipFor(o), retry: true, loose: loose(o) };
   const last = promptById(r.asked.at(-2) ?? "");
   return { o: late(o, last && isReady(last) ? last : undefined, p), live: o.tier === "miss" && !o.retry && !!p.live };
 }

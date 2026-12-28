@@ -24,13 +24,8 @@ export interface Run {
 
 /** Back in the box, with the part to change selected: typing goes over it, and Enter sends it as it is. */
 export function pick(box: HTMLInputElement | null, n: number) {
-  if (!box) return;
-  if (document.activeElement !== box) box.focus({ preventScroll: true });
-  if (!n) return;
-  const text = box.value, mark = () => box.setSelectionRange(0, n);
-  mark();
-  // Safari's engine takes the selection away again when it's done with the Enter key, if the text in the box stayed the same.
-  setTimeout(() => box.value === text && box.selectionStart === box.selectionEnd && mark());
+  box?.focus({ preventScroll: true });
+  if (n) box?.setSelectionRange(0, n);
 }
 
 /** Static for the drone feed: one small picture, made once. */

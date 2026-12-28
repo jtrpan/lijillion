@@ -203,10 +203,12 @@ test("Nerf This! over a bad line", { concurrency: true }, async (t) => {
     await old(0, "Matthew Tkachuk");
     await until("it's 1's turn again", () => holders(l) === "11");
     await old(1, "Tkachuk");
-    assert.deepEqual([last().kind, last().text, l.host.room.holder, l.host.room.q!.slip], ["ask", "Tkachuk", "1", undefined]);
+    assert.deepEqual([last().kind, last().text, last().loose, l.host.room.holder, l.host.room.q!.slip], ["ask", "Tkachuk", 7, "1", undefined]);
     // A new one that hadn't got the answers yet: its first Enter comes back with the spelling fixed.
     await old(1, "Gretzy", { raw: true });
-    assert.deepEqual([last().kind, last().text, l.host.room.holder], ["ask", "Wayne Gretzky", "1"]);
+    assert.deepEqual([last().kind, last().text, last().loose, l.host.room.holder], ["ask", "Wayne Gretzky", 5, "1"]); // he had two brothers: the first name is selected
+    await old(1, "Lidstorm", { raw: true }); // the only one: nothing is
+    assert.deepEqual([last().kind, last().text, last().loose], ["ask", "Nicklas Lidstrom", 0]);
     await old(1, "Crosbby"); // the old one never shows it: right away
     assert.deepEqual([last().kind, last().matched, l.host.room.holder], ["pass", "Sidney Crosby", "0"]);
   }));

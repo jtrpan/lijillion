@@ -33,6 +33,8 @@ export interface Outcome {
   fixed?: string;
   /** The word it asks the rest of the name for, or that several people here are called. */
   asked?: string;
+  /** How much of it to select in the box, when a host sends it back (see loose()). */
+  loose?: number;
   /** Wrong guesses made on the way (they only cost time): the result screen offers "should count!" for them. */
   misses?: string[];
 }
@@ -51,7 +53,7 @@ export const retryOutcome = (p: Prompt, input: string, message = "Check your spe
 /** Why an answer is still in the box: nothing has been sent yet. It doesn't say that there are more Tkachuks: whoever wants the other one has to know that he exists. */
 export const tipFor = (o: Outcome) => (o.retry ? o.message : o.asked ? `${o.fixed}? Send it, or change the first name.` : "Spelling fixed. If that's the one, send it.");
 /** The part of what's in the box that the player is most likely to change, from the start: "Matthew" of Matthew Tkachuk, all of "Smith". */
-export const loose = (o: Outcome) => (!o.asked ? 0 : o.fixed && !o.retry ? Math.max(0, o.fixed.indexOf(o.asked) - 1) : (o.fixed ?? o.input).length);
+export const loose = (o: Outcome) => o.loose ?? (!o.asked ? 0 : o.fixed && !o.retry ? Math.max(0, o.fixed.indexOf(o.asked) - 1) : (o.fixed ?? o.input).length);
 
 /** What a word that's too easy to guess gets, whether or not the list has it: nobody finds out by trying. */
 const generic = (p: Prompt, word: string) => `“${word}” is too common on its own. ${p.names === "titles" ? "Be more specific!" : "First and last name, please."}`;
