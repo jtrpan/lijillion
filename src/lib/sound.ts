@@ -130,6 +130,13 @@ const mark = (at = 0, g = 1): Layer[] => [
 /** The headshot's metal ring. */
 const ring = (f: number, at = 0, g = 1): Layer[] => [1, 1.5, 2.76, 4.07].map((k, i) => ({ w: "sine", f: f * k, d: 0.6 / (1 + i * 0.6), at, g: (0.1 * g) / (1 + i * 0.7), a: 0.001, echo: 0.6 }));
 
+/** Boards breaking: a crack, a thump, and bits landing. */
+const splinter = (size: number): Layer[] => [
+  { w: "noise", f: 1900, to: 420, d: 0.1 + size * 0.14, at: 0.16, g: 0.16 + size * 0.22, a: 0.001, q: 0.7, echo: size * 0.4 },
+  { w: "triangle", f: 190, to: 50, d: 0.12 + size * 0.2, at: 0.16, g: 0.12 + size * 0.2, a: 0.002 },
+  ...Array.from({ length: Math.round(1 + size * 5) }, (_, i): Layer => ({ w: "noise", f: 900 + Math.random() * 1600, d: 0.035, at: 0.27 + i * 0.06 + Math.random() * 0.04, g: 0.05 + size * 0.06, a: 0.001, q: 4 })),
+];
+
 const SOUNDS = {
   ui: () => [{ w: "triangle", f: 1150, to: 820, d: 0.045, g: 0.06, a: 0.001 }, { w: "noise", f: 6000, d: 0.012, g: 0.06, a: 0.001 }],
   key: () => [{ w: "noise", f: 2600 + Math.random() * 1400, d: 0.022, g: 0.24, a: 0.001, q: 2 }],
@@ -157,16 +164,26 @@ const SOUNDS = {
   start: () => [...[0, 1, 3, 4, 5].flatMap((n, i) => pluck(SCALE[n], i * 0.085, 0.075, i === 4 ? 1.1 : 0.45)), ...drum(0.34, 0.24)],
   // A new part of the tower.
   capture: () => [...pluck(SCALE[3], 1.35, 0.09, 0.9), ...pluck(SCALE[5], 1.47, 0.09, 0.9), ...pluck(SCALE[8], 1.6, 0.1, 1.8), ...drum(1.6, 0.26)],
+  // Two big answers in a row: it catches fire.
+  fire: () => [{ w: "noise", f: 260, to: 2600, d: 0.75, at: 0.55, g: 0.3, a: 0.25, q: 0.7, echo: 0.4 }, { w: "sawtooth", f: 98, to: 294, d: 0.7, at: 0.55, g: 0.05, a: 0.2, echo: 0.4 }, ...drum(1.15, 0.3)],
+  // A whiff: the rope runs, and catches.
+  slip: () => [{ w: "noise", f: 2600, to: 700, d: 0.3, at: 0.2, g: 0.12, a: 0.04, q: 5 }, { w: "triangle", f: 210, to: 90, d: 0.16, at: 0.5, g: 0.16 }, { w: "noise", f: 1200, d: 0.05, at: 0.5, g: 0.16, a: 0.001 }],
+  smash: () => splinter(0.6),
+  // The last five seconds: an alarm horn.
+  overtime: () => [0, 0.22].flatMap((at): Layer[] => [{ w: "sawtooth", f: 294, d: 0.17, at, g: 0.05, a: 0.01, echo: 0.4 }, { w: "square", f: 147, d: 0.17, at, g: 0.04, a: 0.01 }]),
+  victory: () => [...drum(0, 0.34), ...drum(0.55, 0.36), ...[[0, 3, 5, 0, 0.2], [3, 5, 8, 0.27, 0.2], [4, 6, 9, 0.55, 1.7]].flatMap(([a, b, c, at, d]) => [a, b, c].flatMap((n): Layer[] => [{ w: "sawtooth", f: SCALE[n], d, at, g: 0.03, a: 0.02, echo: 0.7 }, { w: "triangle", f: SCALE[n] / 2, d, at, g: 0.06, a: 0.02, echo: 0.5 }]))],
+  defeat: () => [...drum(0, 0.3), ...[[196, 0], [175, 0.35], [147, 0.7]].flatMap(([f, at]): Layer[] => [{ w: "sawtooth", f, d: at ? 0.9 : 0.4, at, g: 0.04, a: 0.03, echo: 0.6 }, { w: "sine", f: f / 2, d: 0.9, at, g: 0.13, echo: 0.4 }])],
 } satisfies Record<string, () => Layer[]>;
 
 /** Recordings that replace a sound, by name (filled by sfx.ts); "say-NAME" is a voice line on top of it. */
 export const recorded = new Map<string, { clip: AudioBuffer; from: number; length: number; gain: number }[]>();
-function recording(name: string, delay = 0) {
+function recording(name: string, delay = 0, volume = 1, speed = 1) {
   const takes = recorded.get(name);
   if (!takes || !on || !ctx) return false;
   const { clip, from, length, gain } = takes[Math.floor(Math.random() * takes.length)], src = ctx.createBufferSource(), g = ctx.createGain();
   src.buffer = clip;
-  g.gain.value = gain * 0.8;
+  g.gain.value = gain * 0.8 * volume;
+  src.playbackRate.value = speed;
   src.connect(g).connect(output(ctx).bus);
   src.start(ctx.currentTime + delay, from, length);
   return true;
@@ -178,12 +195,26 @@ export function play(kind: keyof typeof SOUNDS, line = true) {
   if (line) recording(`say-${kind}`, delay + 0.15);
 }
 
-/** Going up the tower: wind, and one note up the scale per 15 points or so. */
-export const climb = (points: number) =>
+/** The boards over the result, `size` 0-1. */
+export const smash = (size: number) => { if (!recording("smash", 0.16)) sound(splinter(size)); };
+
+/** How many souls an answer lets out: they fly into the score (Feedback.tsx) and each one chimes as it lands. */
+export const souls = (points: number) => Math.min(14, Math.max(2, Math.round(points / 7)));
+/** Up the zipline: wind, the whirr of the cable, and the souls landing, one after another up the scale. Recordings: "rappel" is the cable, "souls" is one soul landing. */
+export function climb(points: number) {
+  const n = souls(points), lands = (i: number) => 0.92 + i * 0.05;
+  const zip = recording("rappel", 0.3);
+  // Each a touch higher than the last, and quiet: up to 14 of them overlap.
+  const chimes = Array.from({ length: n }, (_, i) => recording("souls", lands(i), 0.35, 1 + i * 0.04)).some(Boolean);
   sound([
     { w: "noise", f: 260, to: 700 + points * 18, d: 1.5, at: 0.3, g: 0.08 + points / 900, a: 0.6, echo: 0.3 },
-    ...Array.from({ length: Math.max(1, Math.round(points / 15)) }, (_, i) => pluck(SCALE[Math.min(i + 2, SCALE.length - 1)], 0.42 + i * 0.1, 0.045, 0.5)).flat(),
+    ...(zip ? [] : [{ w: "noise", f: 1500, to: 3400, d: 1, at: 0.3, g: 0.07, a: 0.25, q: 9 }, { w: "sawtooth", f: 130, to: 390, d: 1, at: 0.3, g: 0.016, a: 0.25, echo: 0.3 }] satisfies Layer[]),
+    ...Array.from({ length: chimes ? 0 : n }, (_, i): Layer[] => {
+      const f = SCALE[Math.min(i, SCALE.length - 1)] * 2, at = lands(i);
+      return [{ w: "sine", f, to: f * 1.02, d: 0.32, at, g: 0.05, a: 0.002, echo: 0.9 }, { w: "triangle", f: f / 2, d: 0.12, at, g: 0.03, a: 0.002 }];
+    }).flat(),
   ]);
+}
 
 /** Crowd roar, swelling and fading. `size` 0–1. */
 export const cheer = (size = 1) => sound([{ w: "noise", f: 900, d: 1.2 + size * 1.8, g: 0.07 + size * 0.1, a: 0.35, q: 0.6, echo: 0.4 }]);

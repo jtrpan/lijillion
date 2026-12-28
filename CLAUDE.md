@@ -327,7 +327,7 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   Checked and left: Fatebringer (Legendary), TFT "Galaxy"/"Fate" short forms and Gjally (no source), Cats/Buds/Oil/B's
   (not on Wikipedia), Hearthstone hero names on hearthstone-class, Grim Reaper/Death Machine on bo1-killstreak.
 - **2026-12-20**: James renamed the game **Lijiang Tower** (logo, tab, manifest, share text, top rank "Lijiang Legend",
-  tagline "Merry Christmas, boys."; URL path and localStorage keys stay `mattillion`). New intro text is James's.
+  tagline "Merry Christmas, boys.", since Dec 28 James's "Happy New Year! China 2027 awaits" (two lines on a phone); URL path and localStorage keys stay `mattillion`). New intro text is James's.
   Cut korean-food / thai-food / vietnamese-food (James: no Matt hook); japanese-food stays. **Every prompt needs a group hook**
   (since 2026-12-22: anyone in the group, not just Matt) before effort goes into it. `wide()` can walk a category tree (`trees:`). D&D spells + dnd5e.wikidot table;
   D&D monsters + Wikipedia's per-edition monster lists. HSBG: a made-up word only one minion has is its name (Tethys, Blanchy).
@@ -414,3 +414,13 @@ node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, Ja
   `placeholder: true` for James: paolo-nickname, josh-nickname, bingo-2025, quran-surah (combat tier names next to surahs).
   Later: matches of Jan 8-21 tested again (`docs/lanes/january.md`, in git history): ~3% of blind answers were wrongly missed, fixed. All-type Battlegrounds minions count on
   type prompts. match.ts: aliases of a list's `exact` names count, typed in full only. `hearthstone.mjs` needs /usr/share/dict/words (it stops without it).
+- **2026-12-27**: New look. Every point climbs Lijiang Tower (`Climb.tsx`; transforms and opacity only, so it stays near 60 fps on a phone).
+  James wants more Overwatch and Deadlock: **the HUD is Overwatch** (slanted `.btn`/`.panel`, system condensed italic `font-arena`, kill feed, On Fire,
+  Overtime, `.potg` intro, Victory/Defeat at 151, `won()`/`onFire()` in scoring.ts), **the world is Deadlock** (noir city, ziplines, souls, the eye at the top).
+  Bungee (`font-sign`) is only the logo. All art and sounds are original. James's recordings go in `src/sfx/` (names in its README), what to
+  draw and record is in `docs/DRAW_AND_RECORD.md`.
+  Round three: James's pixel art goes in `src/sprites/` (README there; `readSprites()` in lib/sprites.ts sorts it by file name, `Hero.tsx` shows it).
+  **One climber, always the same: a Siege attacker James draws himself** (`climb-`/`cheer-`/`slip-attacker.png`); until then the rope hangs empty.
+  No hero select, no rope colours, no stand-in climber: he scrapped them. **Never draw a game's characters.** `sprites/plain/` = stand-in flyers.
+  `Breach.tsx` = the boards
+  over a result (force by tier), `.drone` = static behind a new question, `Flyers` in Climb.tsx (one at a time, five on a Team Wipe).

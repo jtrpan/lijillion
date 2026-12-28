@@ -8,14 +8,14 @@ import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
 import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, rememberPlayed, saveDive, streak } from "./lib/daily.ts";
-import { total, type Outcome } from "./lib/scoring.ts";
+import { total, won, type Outcome } from "./lib/scoring.ts";
 import { prepare } from "./lib/lists-browser.ts";
 import { stopSong } from "./lib/music.ts";
 import { cleanCode } from "./lib/session.ts";
 import { ambience, play, setSound, soundOn } from "./lib/sound.ts";
 import { warmSfx } from "./lib/sfx.ts";
 import { hush } from "./lib/voice.ts";
-import { smooth } from "./components/ui.tsx";
+import { Icon, smooth } from "./components/ui.tsx";
 
 type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
 
@@ -124,10 +124,10 @@ export default function App() {
   };
 
   return (
-    <div className="relative isolate min-h-dvh">
+    <div className="relative isolate min-h-dvh overflow-x-clip">
       {view.name === "party" ? <Stage /> : <Climb points={height} wide={view.name !== "play" && view.name !== "recap"} />}
       <header className="vt-header sticky top-0 z-20 flex items-center justify-between gap-3 bg-[#05070c]/90 py-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] short:py-1.5">
-        <button onClick={logo} className={`min-h-11 font-arena text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" || inMatch ? "Leave this match" : "Lijillion home"}>
+        <button onClick={logo} className={`min-h-11 font-sign text-sm whitespace-nowrap tracking-[.1em] min-[400px]:tracking-[.2em] ${leaving ? "animate-pulse text-yellow-200" : "glow-text"}`} aria-label={view.name === "play" || inMatch ? "Leave this match" : "Lijillion home"}>
           {leaving ? (run?.mode === "daily" ? "TAP AGAIN · ROUND = MISS" : "TAP AGAIN TO LEAVE") : "LIJILLION"}
         </button>
         {badge && <span className="truncate rounded-full bg-white/10 px-3 py-1 text-xs font-bold ring-1 ring-white/15">{badge}</span>}
@@ -137,7 +137,7 @@ export default function App() {
           aria-label={sound ? "Sound on. Tap to mute" : "Sound off. Tap to turn on"}
           className="grid size-11 place-items-center rounded-full bg-white/10 text-lg ring-1 ring-white/15 hover:bg-white/20"
         >
-          {sound ? "🔊" : "🔇"}
+          <Icon d={`M4 9v6h4l5 4V5L8 9z${sound ? "M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11" : "M17 9.5l5 5M22 9.5l-5 5"}`} />
         </button>
       </header>
 
@@ -158,7 +158,7 @@ export default function App() {
           />
         )}
         {view.name === "play" && (
-          <GameScreen run={view.run} onProgress={progress(view.run)} onDone={(outcomes) => go({ name: "recap", run: { ...view.run, outcomes } })} />
+          <GameScreen run={view.run} onProgress={progress(view.run)} onDone={(outcomes) => (play(won(total(outcomes)) ? "victory" : "defeat"), go({ name: "recap", run: { ...view.run, outcomes } }))} />
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}

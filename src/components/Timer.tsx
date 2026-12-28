@@ -34,10 +34,11 @@ export function Timer({ left, total }: { left: number; total: number }) {
           className="ring-drain"
           style={{ "--c": C, animationDuration: `${total}ms`, animationDelay: `${-elapsed}ms`, transition: "stroke .3s" } as CSSProperties}
         />
+        <circle cx="30" cy="30" r="26" fill="none" stroke="#0a0f1c" strokeWidth="6" strokeDasharray={`1.8 ${C / 25 - 1.8}`} />
       </svg>
       <span aria-hidden className={`absolute inset-0 grid place-items-center leading-none ${danger ? "text-red-300" : ""}`}>
         <span className="text-center">
-          <span className="block text-3xl font-black tabular-nums short:text-2xl">{secs}</span>
+          <span className="font-arena block text-4xl tabular-nums short:text-3xl">{secs}</span>
           <span className="text-[10px] font-bold tracking-widest uppercase opacity-70 short:hidden">sec</span>
         </span>
       </span>

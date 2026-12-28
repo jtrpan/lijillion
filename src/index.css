@@ -13,12 +13,16 @@
 @font-face { font-family: "Bungee"; src: url("./assets/Bungee-Regular.woff2") format("woff2"); font-display: swap; }
 
 @theme {
-  --font-arena: "Bungee", ui-rounded, system-ui, sans-serif;
+  /* The HUD: a heavy condensed italic that phones and computers already have, so there is nothing to download. */
+  --font-arena: "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Bahnschrift Condensed", Bahnschrift, "Arial Narrow", "Liberation Sans Narrow", "Nimbus Sans Narrow", "Ubuntu Condensed", "DejaVu Sans Condensed", system-ui, sans-serif;
+  --font-sign: "Bungee", ui-rounded, system-ui, sans-serif;
+  --radius-xl: 3px; --radius-2xl: 4px; --radius-3xl: 5px;
   --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-ink: #f2f6fc;
   --color-glow: #f2c14e;
   --color-gold: #f2c14e;
   --color-sens: #e31837;
+  --color-go: #f99e1a;
   --color-ice: #a9dcff;
   --color-bm: #ff4d8d;
   --color-ae: #b69cff;
@@ -44,6 +48,128 @@ body { color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
 input:focus-visible { outline-offset: 1px; }
 
+/* ── The HUD ── slanted, bold, orange on navy. Shapes lean 9 degrees; upright letters inside them lean along. */
+.font-arena { font-weight: 800; font-style: italic; text-transform: uppercase; font-synthesis: style weight; }
+.btn { transform: skewX(-9deg); font-family: var(--font-arena); font-weight: 800; letter-spacing: 0.03em; line-height: 1.05; text-transform: uppercase; }
+.btn-go { --a: #ffb938; --b: #f5821f; color: #131a28; background: linear-gradient(var(--a), var(--b)); box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18), 0 0 26px rgb(249 158 26 / 0.32); }
+.btn-alt { background: #22324d; box-shadow: inset 3px 0 0 #5fc4ff, inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.btn-alt:hover { background: #2d4166; }
+.tag { font-family: var(--font-arena); font-weight: 800; line-height: 1.1; text-transform: uppercase; }
+.panel { border-left: 4px solid var(--color-go); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 30px rgb(0 0 0 / 0.4); }
+
+/* ── Heroes ── pixel art from src/sprites, scaled up crisp; frames take turns. */
+.sprite { position: relative; display: block; flex: none; }
+.sprite img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.sprite img + img { opacity: 0; }
+.sprite-2 img { animation: frame-2 0.36s step-end infinite; animation-delay: calc(var(--i) * 0.18s - 0.36s); }
+.sprite-3 img { animation: frame-3 0.45s step-end infinite; animation-delay: calc(var(--i) * 0.15s - 0.45s); }
+.sprite-4 img { animation: frame-4 0.52s step-end infinite; animation-delay: calc(var(--i) * 0.13s - 0.52s); }
+@keyframes frame-2 { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes frame-3 { 0% { opacity: 1; } 33.34%, 100% { opacity: 0; } }
+@keyframes frame-4 { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
+
+/* The climb: a rope down the side of the tower, and whoever is on it. */
+.rope { position: absolute; width: 5px; margin-left: -2.5px; border-radius: 3px; background: repeating-linear-gradient(-40deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 6px), #ff9f2e; }
+.ropes, .card-rope, .breach { margin: 0; } /* not a line in the list they sit in */
+.ropes { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.ropes .rope { top: 0; bottom: 60px; right: 97.5px; }
+/* Beside the badge and the points only: never over the question above or the text below. */
+.card-row { position: relative; }
+.card-rope { position: absolute; inset: -68px 0 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(transparent, #000 25% 70%, transparent); }
+.card-rope .rope { top: 0; bottom: 0; right: 61.5px; }
+.glass { display: none; }
+.rappel { width: 128px; height: 128px; pointer-events: none; transform-origin: 50% -140px; animation: sway 3.4s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+.rappel-round { position: fixed; z-index: -1; right: 36px; bottom: 4px; }
+.rappel-card { position: relative; z-index: -1; margin: -30px 0 -22px; }
+.rappel-up > * { animation: rappel 1.05s 0.42s cubic-bezier(0.3, 0, 0.15, 1) both; }
+@keyframes rappel { from { transform: translateY(var(--rise)); } 22% { transform: translate(14px, calc(var(--rise) * 0.8)) rotate(5deg); } 48% { transform: translateY(calc(var(--rise) * 0.42)); } 68% { transform: translate(12px, calc(var(--rise) * 0.14)) rotate(4deg); } to { transform: none; } }
+.rappel-slip > * { animation: rappel-slip 1.15s 0.3s cubic-bezier(0.3, 0, 0.3, 1) both; }
+@keyframes rappel-slip { 26% { transform: translateY(46px) rotate(-9deg); } 40% { transform: translateY(34px) rotate(7deg); } 58% { transform: translateY(38px) rotate(-3deg); } 72% { transform: translateY(34px); } }
+@media (max-height: 500px) { .rappel-round, .ropes { display: none; } }
+:root[data-short] :is(.rappel-round, .ropes) { display: none; }
+/* Room beside the panels: the climber hangs there, by a wall of glass that slides past. */
+@media (min-width: 1120px) {
+  .ropes .rope { right: auto; bottom: 0; left: calc(50% + 440px); }
+  .glass { display: block; position: absolute; top: 0; bottom: 0; left: calc(50% + 330px); width: 64px; overflow: hidden; border-inline: 3px solid #1d3a5c; opacity: 0.92; }
+  .glass i { position: absolute; inset: auto 0 0; height: 420lvh; background: linear-gradient(#1d3a5c 0 4px, transparent 4px) 0 0 / 100% 92px, linear-gradient(90deg, transparent 27px, #1d3a5c 27px 30px, transparent 30px), linear-gradient(115deg, #163252 0 38%, #2a5f86 38% 46%, #163252 46% 54%, #21507a 54% 58%, #12294a 58%) 0 0 / 100% 184px; will-change: transform; transform: translateY(calc(var(--h) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
+  .card-rope { display: none; }
+  .card-row { position: static; }
+  .rappel-round, .rappel-card { position: absolute; margin: 0; left: calc(50% + 376px); right: auto; bottom: auto; top: 150px; }
+}
+
+/* Flyers cross behind the tower. */
+.flyer { position: absolute; left: -140px; will-change: transform; animation: fly-by linear both; }
+@keyframes fly-by { to { transform: translate(calc(100vw + 280px), -7vh); } }
+.flyer-left { left: auto; right: -140px; animation-name: fly-by-left; }
+@keyframes fly-by-left { to { transform: translate(calc(-100vw - 280px), -7vh); } }
+
+/* Breach: boards over the result, smashed by the hit at 0.18 s. The outer box keeps flying wood off the page's edges. */
+.breach { position: absolute; z-index: 5; inset: -30vh -50vw -3.5rem; overflow: hidden; pointer-events: none; }
+.breach > div { position: absolute; inset: 30vh 50vw 3.5rem; }
+.breach-dark { position: absolute; inset: 0 0 0 -4px; background: #0d1626; animation: unveil 0.16s 0.18s ease-out both; }
+@keyframes unveil { to { opacity: 0; } }
+.board { position: absolute; width: 53%; height: 21.5%; rotate: var(--tilt); will-change: transform; background: radial-gradient(circle at 6% 50%, #20242e 0 3px, transparent 4px), radial-gradient(circle at 94% 50%, #20242e 0 3px, transparent 4px), repeating-linear-gradient(2deg, transparent 0 9px, rgb(40 20 6 / 0.35) 9px 10px, transparent 10px 17px), linear-gradient(#a8703c, #74481f); border-block: 1px solid #c98d52; border-bottom-color: #3d230c; animation: board 0.72s 0.18s cubic-bezier(0.15, 0.6, 0.4, 1) both; }
+@keyframes board { 38% { transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * 0.55)); opacity: 1; animation-timing-function: ease-in; } to { transform: translate(calc(var(--x) * 1.5), calc(var(--y) + var(--fall))) rotate(var(--r)); opacity: 0; } }
+.breach-loose .board { animation: board-loose 0.55s ease-in both; animation-delay: calc(0.1s + var(--d)); }
+@keyframes board-loose { 25% { transform: rotate(2deg); } to { transform: translateY(300px) rotate(var(--r)); opacity: 0; } }
+.splinter { position: absolute; left: 50%; top: 45%; width: 26px; height: 7px; clip-path: polygon(0 40%, 70% 0, 100% 60%, 30% 100%); background: #d59a5c; will-change: transform; animation: splinter 0.7s 0.18s cubic-bezier(0.1, 0.7, 0.4, 1) both; }
+@keyframes splinter { from { transform: none; opacity: 0; } 5% { opacity: 1; } 60% { opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+.breach-ring { position: absolute; left: 50%; top: 45%; width: 200px; height: 200px; margin: -100px; border-radius: 50%; border: 7px solid #ffe0a8; will-change: transform; animation: breach-ring 0.45s 0.18s ease-out both; }
+@keyframes breach-ring { from { transform: scale(0.1); opacity: 1; } to { transform: scale(calc(var(--size) * 2.6)); opacity: 0; } }
+
+/* A new question comes in over a drone's camera: static and a frame, always behind the words. */
+.drone { position: absolute; inset: 0; z-index: -1; overflow: hidden; animation: drone 0.75s ease-in both; }
+@keyframes drone { 55% { opacity: 0.8; } to { opacity: 0; } }
+.drone i { position: absolute; inset: -64px; background: var(--static); image-rendering: pixelated; animation: static 0.25s steps(1) 3; }
+@keyframes static { 0% { transform: none; } 20% { transform: translate(37px, -51px); } 40% { transform: translate(-44px, 23px); } 60% { transform: translate(18px, 47px); } 80% { transform: translate(-29px, -38px); } }
+.drone::before { content: ""; position: absolute; inset: 0 0 auto; height: 34%; background: linear-gradient(transparent, rgb(127 251 216 / 0.22), transparent); animation: sweep 0.7s linear both; }
+@keyframes sweep { from { transform: translateY(-100%); } to { transform: translateY(300%); } }
+.drone::after { content: ""; position: absolute; inset: 7px; border: 2px solid #7ffbd8; mask: conic-gradient(#000 0 0) 0 0 / 18px 18px no-repeat, conic-gradient(#000 0 0) 100% 0 / 18px 18px no-repeat, conic-gradient(#000 0 0) 0 100% / 18px 18px no-repeat, conic-gradient(#000 0 0) 100% 100% / 18px 18px no-repeat; }
+.drone b { position: absolute; right: 16px; bottom: 9px; font: italic 800 0.85rem/1 var(--font-arena); text-transform: uppercase; color: #7ffbd8; }
+
+/* Kill feed: you, what you did it with, and who you got. */
+.killfeed { font-family: var(--font-arena); font-size: 1.2rem; display: inline-flex; max-width: 100%; align-items: stretch; transform: skewX(-9deg); font-weight: 800; line-height: 1.2; animation: feed 0.35s 0.15s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.killfeed > * { padding: 0.4rem 0.75rem; }
+.killfeed > span { background: #1d6fb8; }
+.killfeed > svg { box-sizing: content-box; width: 1.4em; height: 1.4em; align-self: center; padding: 0.2rem 0.6rem; }
+.killfeed > b { min-width: 0; overflow-wrap: anywhere; background: #b3202f; }
+.killfeed-miss > b { background: #3b465a; }
+@keyframes feed { from { transform: translateX(60px) skewX(-9deg); opacity: 0; } }
+
+/* Two big answers in a row: the score panel burns. */
+.on-fire { border-left-color: #ff5a1f; }
+.on-fire::before { content: ""; position: absolute; z-index: -1; inset: -16px -6px 30%; border-radius: 8px; background: radial-gradient(60% 100% at 18% 100%, #ff7a1f, transparent 70%), radial-gradient(45% 90% at 52% 100%, #ffb52e, transparent 70%), radial-gradient(55% 100% at 84% 100%, #ff5a1f, transparent 70%); transform-origin: 50% 100%; will-change: transform, opacity; animation: burn 0.5s ease-in-out infinite alternate; }
+.on-fire::after { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: #0a1322; }
+@keyframes burn { from { transform: scaleY(0.72); opacity: 0.55; } to { transform: scaleY(1.08); opacity: 0.95; } }
+
+/* Overtime: the fuse under the question burns in from both ends. */
+.overtime b { position: absolute; top: 2px; right: 14px; font: italic 800 1.15rem/1.2 var(--font-arena); text-transform: uppercase; color: #ffb52e; }
+.overtime i { position: absolute; inset: auto 0 0; height: 7px; background: linear-gradient(90deg, #fff, #ffb52e 6%, #ff5a1f 50%, #ffb52e 94%, #fff); box-shadow: 0 0 16px 3px #ff7a1f; animation: overtime 5s linear both; }
+@keyframes overtime { to { transform: scaleX(0); } }
+
+/* Souls: out of the hit, a beat in the air, then home to the score. */
+.soul { position: fixed; z-index: 47; left: 50%; top: 42%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, #fff 18%, #7ffbd8 42%, rgb(40 220 170 / 0.45) 60%, transparent 72%); will-change: transform; animation: soul 0.85s cubic-bezier(0.5, 0, 0.75, 0.4) both; }
+@keyframes soul { from { transform: scale(0); } 32% { transform: translate(var(--bx), var(--by)) scale(1.5); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); } 98% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)) scale(0.6); opacity: 0; } }
+.soul-pot { width: 13px; height: 13px; margin-right: 6px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #7ffbd8 45%, #1f9c80); }
+.soul-pot-in { animation: soul-pot 0.18s 0.95s ease-in-out 6 alternate; }
+@keyframes soul-pot { to { transform: scale(1.8); } }
+
+/* The end of a match. */
+.verdict { font: italic 800 clamp(3.6rem, 19vw, 6.5rem)/1 var(--font-arena); text-transform: uppercase; color: #ffd45e; text-shadow: 0 0 30px rgb(249 158 26 / 0.75), 0 4px 0 rgb(0 0 0 / 0.45); animation: verdict 0.55s 0.15s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.verdict-lost { color: #ff7468; text-shadow: 0 0 30px rgb(227 24 55 / 0.7), 0 4px 0 rgb(0 0 0 / 0.45); }
+@keyframes verdict { from { transform: scale(2.6); opacity: 0; } }
+
+/* Play of the Game: three slabs sweep in, the answer gets its name card, and they sweep out. */
+.potg { position: fixed; inset: 0; z-index: 48; overflow: hidden; pointer-events: none; }
+.potg > i { position: absolute; inset: -5% -30%; will-change: transform; animation: slab 2.3s 0.5s cubic-bezier(0.3, 0, 0.1, 1) both; }
+.potg > i:nth-child(1) { background: #f4f7fb; } .potg > i:nth-child(2) { background: #f99e1a; animation-delay: 0.56s; } .potg > i:nth-child(3) { background: linear-gradient(168deg, #f4f7fb 0 13%, #f99e1a 13% 19%, transparent 19% 80%, #f99e1a 80% 87%, #f4f7fb 87%), linear-gradient(100deg, #0b1730, #1f467e); animation-delay: 0.62s; }
+@keyframes slab { from { transform: translateX(-135%) skewX(-14deg); } 20%, 78% { transform: skewX(-14deg); } to { transform: translateX(135%) skewX(-14deg); } }
+.potg > p { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 1.5rem; text-align: center; font: italic 800 min(clamp(2.8rem, 13vw, 7rem), 17vh)/0.98 var(--font-arena); text-transform: uppercase; overflow-wrap: anywhere; color: #fff; animation: potg-name 1.75s 0.88s cubic-bezier(0.1, 0.9, 0.2, 1) both; }
+.potg svg { margin: 0 auto 0.1em; }
+.potg small { display: block; font-size: 0.5em; color: #ffb938; }
+@keyframes potg-name { from { transform: translateX(-70px); opacity: 0; } 15% { transform: translateX(-8px); opacity: 1; } 85% { transform: translateX(8px); opacity: 1; } to { transform: translateX(90px); opacity: 0; } }
+
 /* Sign lettering: white with a lantern-red halo. */
 .glow-text { text-shadow: 0 0 18px rgb(227 24 55 / 0.65), 0 0 2px rgb(255 255 255 / 0.8); }
 
@@ -60,11 +186,16 @@ input:focus-visible { outline-offset: 1px; }
 .climb-svg { position: absolute; bottom: 0; left: 50%; translate: -50% 0; max-width: none; animation: hover 7s ease-in-out infinite alternate; }
 @keyframes hover { from { transform: translateY(0); } to { transform: translateY(1.4lvh); } }
 .sky { position: absolute; inset: 0; transition: opacity 2.4s ease 0.3s; }
-.sky-0 { background: linear-gradient(#0a0b26, #1d1440 45%, #4a1740 80%, #6b2331); }
+.sky-0 { background: linear-gradient(#061417, #0d2a2c 42%, #2c4a3c 70%, #8a5a24 100%); }
 .sky-1 { background: linear-gradient(#081a35, #0d3350 50%, #17515a 85%, #2a5f58); }
 .sky-2 { background: linear-gradient(#050a24, #0a1c4d 55%, #133a78); }
 .sky-3 { background: radial-gradient(120% 45% at 50% 108%, #2f8fd6, rgb(30 70 150 / 0.6) 40%, transparent 75%), linear-gradient(#010208, #050a22); }
 .climb-shade { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 42%, rgb(5 7 12 / 0.62), rgb(5 7 12 / 0.15) 78%, transparent); }
+/* Searchlights over the city, and the glow of what waits at the top. */
+.search { position: absolute; bottom: 4%; width: 34vmax; height: 110lvh; margin-left: -17vmax; transform-origin: 50% 100%; clip-path: polygon(0 0, 100% 0, 51% 100%, 49% 100%); background: linear-gradient(transparent 5%, #ffe3a6); opacity: 0.13; will-change: transform; animation: search 11s ease-in-out infinite alternate; }
+@keyframes search { from { transform: rotate(-34deg); } to { transform: rotate(22deg); } }
+.patron-glow { position: absolute; left: 50%; top: 26%; width: 90lvh; height: 90lvh; margin: -45lvh; border-radius: 50%; background: radial-gradient(circle, rgb(110 255 215 / 0.4), rgb(120 80 255 / 0.18) 38%, transparent 65%); will-change: transform, opacity; animation: patron 3.6s ease-in-out infinite alternate; }
+@keyframes patron { from { transform: scale(0.8); opacity: 0.45; } }
 .air { position: absolute; inset: 0; animation: fade-in 2s ease both; }
 @keyframes fade-in { from { opacity: 0; } }
 .petal { position: absolute; top: -20px; width: 10px; height: 7px; border-radius: 80% 10% 80% 10%; background: #ffb3cf; opacity: 0.8; animation: petal linear infinite; will-change: transform; }
@@ -73,9 +204,9 @@ input:focus-visible { outline-offset: 1px; }
 .dust { position: absolute; top: -8px; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.7; animation: fall linear infinite; will-change: transform; }
 @keyframes fall { to { transform: translateY(125vh); } }
 .rush { position: absolute; inset: 0; }
-.rush i { position: absolute; top: -45vh; width: 2px; height: 38vh; background: linear-gradient(transparent, rgb(255 255 255 / 0.7)); animation: rush 0.6s cubic-bezier(0.4, 0, 0.7, 1) 2 both; will-change: transform; }
+.rush i { position: absolute; top: -45vh; width: 3px; height: 38vh; background: linear-gradient(transparent, var(--lane)); animation: rush 0.6s cubic-bezier(0.4, 0, 0.7, 1) 2 both; will-change: transform; }
 @keyframes rush { to { transform: translateY(190vh); } }
-.climb-bar { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #ff4d3d, #f2c14e 45%, #5fe3ff); transform-origin: left; transition: transform 1.2s cubic-bezier(0.22, 0.9, 0.24, 1) 0.35s; }
+.climb-bar { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #f5821f, #ffd45e); transform-origin: left; transition: transform 1.2s cubic-bezier(0.22, 0.9, 0.24, 1) 0.35s; }
 
 /* From across town: the whole tower fits the screen, its spire just under the header. A match flies in from here. */
 .climb-near { transform-origin: 50% 100%; }
@@ -96,7 +227,10 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes hitmark { from { transform: scale(2.2); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 65% { opacity: 1; } to { transform: scale(0.85); opacity: 0; } }
 
 /* A new part of the tower. */
-.captured { position: fixed; z-index: 46; left: 0; right: 0; top: 17%; padding: 0.7rem 1rem; pointer-events: none; text-align: center; font-family: var(--font-arena); font-size: clamp(1.5rem, 7vw, 3rem); line-height: 1.1; color: #fff; background: linear-gradient(90deg, transparent, rgb(20 90 140 / 0.92) 22%, rgb(20 90 140 / 0.92) 78%, transparent); animation: captured 2.3s 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.captured { position: fixed; z-index: 46; left: 0; right: 0; top: 17%; padding: 0.7rem 1rem; pointer-events: none; text-align: center; font-family: var(--font-arena); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(2.2rem, 10vw, 4rem); line-height: 1; color: #fff; background: linear-gradient(90deg, transparent, rgb(20 90 140 / 0.92) 22%, rgb(20 90 140 / 0.92) 78%, transparent); animation: captured 2.3s 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.entering { animation-delay: 0.15s; animation-duration: 1.7s; }
+@media (max-height: 500px) { .entering { display: none; } }
+:root[data-short] .entering { display: none; }
 .captured-late { animation-delay: 1.5s; }
 .captured small { display: block; font-family: var(--font-sans); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: #a9ecff; }
 @keyframes captured { from { transform: translateX(-60%) skewX(-14deg); opacity: 0; } 18% { transform: none; opacity: 1; } 80% { transform: none; opacity: 1; } to { transform: translateX(45%) skewX(-14deg); opacity: 0; } }
@@ -116,11 +250,8 @@ input:focus-visible { outline-offset: 1px; }
 .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); animation: glint 4.5s ease-in-out infinite; pointer-events: none; }
 @keyframes glint { 70%, to { transform: translateX(120%); } }
 
-/* Big screen: LED scanlines over the prompt. */
-.jumbo { position: relative; overflow: hidden; box-shadow: inset 0 0 40px rgb(169 220 255 / 0.08), 0 0 30px rgb(0 0 0 / 0.5); }
-.jumbo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px); }
-.jumbo-text { text-shadow: 0 0 10px rgb(169 220 255 / 0.4); animation: led-on 0.4s steps(4) both; }
-@keyframes led-on { from { opacity: 0; } }
+.jumbo { position: relative; isolation: isolate; overflow: hidden; }
+.jumbo-text { font-family: var(--font-arena); font-weight: 800; font-style: italic; }
 
 /* Last five seconds: the edges glow red with the heartbeat. */
 .danger-vignette { position: fixed; inset: 0; z-index: 30; pointer-events: none; will-change: opacity; box-shadow: inset 0 0 120px 20px rgb(227 24 55 / 0.55); animation: beat 1s ease-in-out infinite; }
@@ -133,15 +264,18 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes shot-post { 55% { transform: translate(30vw, -62vh) scale(0.6); } to { transform: translate(55vw, -20vh) scale(0.5); opacity: 0; } }
 
 /* Big-play call: slams in big, then fades. */
-.goal-call { position: fixed; inset: 0; z-index: 46; will-change: transform, opacity; display: grid; place-items: center; text-align: center; pointer-events: none; font-family: var(--font-arena); font-weight: 400; font-size: clamp(2.6rem, 13vw, 7rem); letter-spacing: 0.04em; color: #fff; text-shadow: 0 0 16px rgb(169 220 255 / 0.9), 0 5px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+.goal-call { position: fixed; inset: 0; z-index: 46; will-change: transform, opacity; display: grid; place-items: center; text-align: center; pointer-events: none; font-family: var(--font-arena); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: clamp(3rem, 16vw, 8rem); line-height: 1; color: #fff; text-shadow: 0 0 16px rgb(169 220 255 / 0.9), 0 5px 0 rgb(0 0 0 / 0.5); animation: slam 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
 .goal-call[data-tier="one-in-a-krillion"] { color: #ffe28a; text-shadow: 0 0 18px rgb(227 24 55 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); animation-duration: 2.4s; }
 .goal-call[data-tier="deep-cut"] { color: #e3d4ff; text-shadow: 0 0 16px rgb(167 139 250 / 0.95), 0 5px 0 rgb(0 0 0 / 0.5); }
-.goal-call span { position: relative; padding: 0.12em 0.5em; }
-@media (min-width: 640px) { .goal-call { font-size: clamp(3rem, 7vw, 6rem); white-space: nowrap; } }
-.goal-call span::before { content: ""; position: absolute; inset: 0 -100vw; z-index: -1; transform: skewX(-14deg); background: linear-gradient(90deg, transparent, rgb(10 60 100 / 0.85) 30% 70%, transparent); }
-.goal-call[data-tier="deep-cut"] span::before { background: linear-gradient(90deg, transparent, rgb(75 35 140 / 0.88) 30% 70%, transparent); }
-.goal-call[data-tier="one-in-a-krillion"] span::before { background: linear-gradient(90deg, transparent, rgb(150 25 45 / 0.92) 30% 70%, transparent); }
+.goal-call > span { position: relative; padding: 0.12em 0.5em; }
+@media (min-width: 640px) { .goal-call { font-size: clamp(4rem, 10vw, 8.5rem); white-space: nowrap; } }
+.goal-call > span::before { content: ""; position: absolute; inset: 0 -100vw; z-index: -1; transform: skewX(-14deg); background: linear-gradient(90deg, transparent, rgb(10 60 100 / 0.85) 30% 70%, transparent); }
+.goal-call[data-tier="deep-cut"] > span::before { background: linear-gradient(90deg, transparent, rgb(75 35 140 / 0.88) 30% 70%, transparent); }
+.goal-call[data-tier="one-in-a-krillion"] > span::before { background: linear-gradient(90deg, transparent, rgb(150 25 45 / 0.92) 30% 70%, transparent); }
 @keyframes slam { from { transform: scale(3) rotate(-6deg); opacity: 0; } 18% { transform: scale(1) rotate(-6deg); opacity: 1; } 75% { opacity: 1; } to { transform: scale(0.9) rotate(-6deg); opacity: 0; } }
+
+/* After the boards go. */
+.goal-call-late { animation-delay: 0.3s; animation-fill-mode: both; }
 
 /* Screen shake, stronger for bigger plays. */
 .shake-small, .shake, .shake-big { will-change: transform; }
@@ -179,7 +313,8 @@ input:focus-visible { outline-offset: 1px; }
 .holder-me { position: relative; }
 /* D.Va colours for the whole page while this mode is open. */
 :root.nerf { --color-sens: #cf2470; --color-gold: #ff8fc7; }
-:root.nerf .shine { --tw-gradient-to: #8d1560; }
+:root.nerf .btn-go { --a: #ff9fd0; --b: #ff5fae; box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18), 0 0 26px rgb(255 79 163 / 0.4); }
+:root.nerf .panel { border-left-color: #ff4fa3; }
 :root.nerf .danger-vignette { box-shadow: inset 0 0 120px 20px rgb(255 50 140 / 0.6); }
 .nerf-title { color: #fff; text-shadow: 0 0 20px #ff4fa3, 0 3px 0 #c2185b, 0 6px 0 #2a9fc0; }
 .stage { position: fixed; inset: 0; z-index: -10; overflow: hidden; background: linear-gradient(180deg, #12082b, #2a0f45 50%, #4a1150 82%, #1a0828); }
@@ -203,12 +338,14 @@ input:focus-visible { outline-offset: 1px; }
 
 /* Queue Up: a slow glowing pulse so it's the obvious thing to press. Round the button, not on it: only a ready-made ring moves, so nothing is repainted
    on every frame (an animated box-shadow halved Safari's frame rate). */
-.pulse-ring { position: relative; }
-.pulse-ring::before { content: ""; position: absolute; inset: 0; border-radius: 1rem; pointer-events: none; will-change: transform, opacity; box-shadow: 0 0 0 5px rgb(227 24 55 / 0.7); animation: pulse-ring 2.2s ease-out infinite; }
+.pulse-ring { position: relative; border-radius: 3px; box-shadow: 0 0 28px rgb(249 158 26 / 0.4); }
+.pulse-ring::before { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none; will-change: transform, opacity; box-shadow: 0 0 0 5px rgb(249 158 26 / 0.6); animation: pulse-ring 2.2s ease-out infinite; }
 .pulse-ring > * { position: relative; }
 @keyframes pulse-ring { 0% { transform: scale(0.98, 0.9); opacity: 0.9; } 70%, 100% { transform: scale(1.06, 1.32); opacity: 0; } }
 
 /* Scoreboard ticker. */
+/* Fit (ui.tsx): big words shrink to the room they have instead of running off the screen. */
+.fit { display: inline-block; max-width: 100%; overflow-wrap: normal; }
 .ticker { overflow: hidden; white-space: nowrap; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .ticker > span { display: inline-block; padding-left: 100%; animation: ticker 22s linear infinite; }
 @keyframes ticker { to { transform: translateX(-100%); } }
@@ -237,13 +374,17 @@ input:focus-visible { outline-offset: 1px; }
 ::view-transition-new(main) { animation: vt-in 0.24s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 ::view-transition-old(hud) { display: none; }
 ::view-transition-new(hud) { animation: none; }
+/* The big calls stay on top of the card that is sliding in under them. */
+.potg, .goal-call { view-transition-name: call; }
+::view-transition-group(call) { z-index: 1; }
+::view-transition-new(call) { animation: none; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-14px) scale(0.98); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake, .air, .rush, .hitmark, .captured { display: none; }
+  .spark, .sky-lantern, .potg-flash, .boom-flash, .shot, .goal-call, .danger-vignette, .flake, .air, .rush, .hitmark, .captured, .soul, .potg, .on-fire::before, .breach, .drone, .flyer { display: none; }
   .ticker > span { padding-left: 0; }
   .ring-drain { animation: none !important; }
-  .climb-layer, .sky, .climb-bar { transition-delay: 0s !important; }
+  .climb-layer, .sky, .climb-bar, .glass i { transition-delay: 0s !important; }
 }

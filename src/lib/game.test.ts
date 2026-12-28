@@ -12,6 +12,7 @@ import { getList } from "./lists.ts";
 import { type Ev, type Room, answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
 import { BANTER_GAP, GAP, lineFor, whiffs, wait } from "./lines.ts";
 import { packets } from "./net.ts";
+import { pose, readSprites } from "./sprites.ts";
 import { unveil } from "./veil.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
@@ -23,6 +24,16 @@ import GOLDEN from "../data/golden.json" with { type: "json" };
 import { addDays, careerStats, gameOf, tierOf, PLAYABLE, diveFor, freshDive, isComplete, offPacks, OTHER_PACK, PACKS, packPool, pickSeven, promptById, streak, unplayed, type Dives } from "./daily.ts";
 
 const get = (id: string) => promptById(id) ?? assert.fail(`no prompt "${id}"`);
+
+test("a drawing's file name says who it is and what they're doing", () => {
+  const read = (...files: string[]) => readSprites(Object.fromEntries(files.map((f) => [`../sprites/${f}`, f])));
+  const { climber, flyers } = read("fly-pharah-2.png", "fly-pharah.png", "fly-soldier-76.png", "cheer-attacker-3.png", "cheer-attacker.PNG", "cheer-attacker-2.png", "climb-attacker.png", "climb-somebody.png", "sketch.png");
+  assert.deepEqual(flyers, [{ id: "pharah", frames: ["fly-pharah.png", "fly-pharah-2.png"] }, { id: "soldier-76", frames: ["fly-soldier-76.png"] }]);
+  assert.deepEqual(pose(climber!, "climb"), ["climb-attacker.png"]);
+  assert.deepEqual(pose(climber!, "cheer"), ["cheer-attacker.PNG", "cheer-attacker-2.png", "cheer-attacker-3.png"]);
+  assert.deepEqual(pose(climber!, "slip"), ["climb-attacker.png"]); // not drawn yet
+  assert.equal(read("cheer-attacker.png").climber, undefined); // nobody on the rope without the climb picture
+});
 
 test("prompt bank follows the rules", () => {
   assert.ok(PROMPTS.length >= 21, `need at least 21 prompts (3 dives), have ${PROMPTS.length}`);

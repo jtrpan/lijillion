@@ -1,11 +1,13 @@
 import { sendFeedback } from "../lib/guesslog.ts";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Prompt } from "../data/prompts.ts";
 import { findSong, playSong, stopSong, type Track } from "../lib/music.ts";
 import { CAPPED, key, type Outcome } from "../lib/scoring.ts";
-import { soundOn } from "../lib/sound.ts";
+import { soundOn, souls } from "../lib/sound.ts";
+import { Breach } from "./Breach.tsx";
 import { Celebrate } from "./Celebrate.tsx";
-import { BTN_GHOST, BTN_PRIMARY, Overlay, TierBadge, TierIcon } from "./ui.tsx";
+import { Climber } from "./Hero.tsx";
+import { BTN_GHOST, BTN_PRIMARY, Fit, Overlay, TierBadge, TierIcon } from "./ui.tsx";
 
 const topAnswer = (p: Prompt) => p.answers.find((a) => a.tier === "one-in-a-krillion")!;
 
@@ -58,7 +60,19 @@ function useSong(prompt: Prompt, outcome: Outcome) {
 }
 
 /** Big call across the screen for the best plays. */
-const CALL: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "PLAY OF THE GAME!", "deep-cut": "TEAM WIPE!", rare: "HEADSHOT!" };
+const CALL: Partial<Record<Outcome["tier"], string>> = { "deep-cut": "TEAM WIPE!", rare: "HEADSHOT!" };
+/** Souls: they burst out of the hit and fly into the score. */
+function Souls({ points }: { points: number }) {
+  const [to] = useState(() => {
+    const r = document.getElementById("souls")?.getBoundingClientRect();
+    return r && [r.x + r.width / 2 - innerWidth / 2, r.y + r.height / 2 - innerHeight * 0.42];
+  });
+  return to && Array.from({ length: souls(points) }, (_, i) => {
+    const a = i * 2.4, r = 60 + (i % 4) * 26;
+    return <i key={i} aria-hidden className="soul" style={{ "--bx": `${Math.cos(a) * r}px`, "--by": `${Math.sin(a) * r}px`, "--tx": `${to[0]}px`, "--ty": `${to[1]}px`, animationDelay: `${0.12 + i * 0.05}s` } as CSSProperties} />;
+  });
+}
+
 const SHAKE: Partial<Record<Outcome["tier"], string>> = { "one-in-a-krillion": "shake-big", "deep-cut": "shake", rare: "shake-small" };
 
 /** After each round: the play and points. The Play of the Game stays secret until the recap. */
@@ -78,7 +92,8 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
   const call = CALL[outcome.tier];
 
   return (
-    <section aria-live="polite" className={`space-y-5 rounded-3xl bg-[#070a14]/80 p-5 ring-1 ring-white/12 ${SHAKE[outcome.tier] ?? ""}`}>
+    <section aria-live="polite" className={`panel relative isolate space-y-4 rounded-3xl bg-[#0a1322]/88 p-5 ${SHAKE[outcome.tier] ?? ""}`}>
+      <Breach tier={outcome.tier} />
       <Overlay>
         {outcome.input && <div aria-hidden className={outcome.points ? "shot" : "shot shot-post"} />}
         {outcome.points > 0 && (
@@ -86,33 +101,46 @@ export function Feedback({ prompt, outcome, last, captured, onNext }: { prompt: 
             <path d="M-34-34L-14-14M34-34L14-14M-34 34L-14 14M34 34L14 14" />
           </svg>
         )}
-        {captured && <div aria-hidden className={`captured ${call ? "captured-late" : ""}`}><small>Point captured</small>{captured}</div>}
+        {outcome.points > 0 && <Souls points={outcome.points} />}
+        {captured && <div aria-hidden className={`captured ${call || outcome.tier === "one-in-a-krillion" ? "captured-late" : ""}`}><small>Point captured</small><Fit>{captured}</Fit></div>}
         {call && (
-          <div aria-hidden className="goal-call" data-tier={outcome.tier}>
-            <span>{call}</span>
+          <div aria-hidden className="goal-call goal-call-late" data-tier={outcome.tier}>
+            <span><Fit room="calc(100vw - 2.5rem)">{call}</Fit></span>
           </div>
         )}
-        {outcome.tier === "one-in-a-krillion" && <Celebrate bursts={6} flash />}
+        {outcome.tier === "one-in-a-krillion" && (
+          <>
+            <div aria-hidden className="potg">
+              <i /><i /><i />
+              <p><TierIcon tier="one-in-a-krillion" tint /><small>Play of the game</small><Fit room="calc(100vw - 3rem)">{outcome.matched ?? outcome.input}</Fit></p>
+            </div>
+            <Celebrate bursts={6} flash />
+          </>
+        )}
         {outcome.tier === "deep-cut" && <Celebrate bursts={3} />}
       </Overlay>
       <p className="text-sm text-ink/60">{prompt.prompt}</p>
       <div className="animate-pop">
         <TierBadge tier={outcome.tier} big />
       </div>
-      <p className={`animate-rise-in font-arena text-4xl tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
-        +{outcome.points} pts
-      </p>
+      <div className="card-row flex items-center justify-between">
+        <div aria-hidden className="card-rope"><i className="rope" /></div>
+        <p className={`animate-rise-in font-arena text-5xl leading-none whitespace-nowrap tabular-nums ${outcome.points >= 60 ? "glow-gold" : ""}`}>
+          +{outcome.points} pts
+        </p>
+        <Climber points={outcome.points} className="rappel-card" />
+      </div>
       <p className="text-xl leading-snug">{outcome.message}</p>
       {outcome.input && (
-        <p className="text-ink/70">
-          You said <b className="text-ink">“{outcome.input}”</b>
-          {corrected && (
-            <>
-              {" "}
-              (counted as <b className="text-ink">{outcome.matched}</b>{outcome.capped && `. ${CAPPED}`})
-            </>
-          )}
-        </p>
+        <div>
+          <p className="sr-only">You said “{outcome.input}”</p>
+          <p aria-hidden className={`killfeed ${outcome.points ? "" : "killfeed-miss"}`}>
+            <span>You</span>
+            <TierIcon tier={outcome.tier} />
+            <b>{outcome.input}</b>
+          </p>
+          {corrected && <p className="mt-2 text-sm text-ink/70">Counted as <b className="text-ink">{outcome.matched}</b>{outcome.capped && `. ${CAPPED}`}</p>}
+        </div>
       )}
       {outcome.tier === "one-in-a-krillion" ? (
         <TopAnswer prompt={prompt} />

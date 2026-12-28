@@ -19,18 +19,18 @@ export function Stats({ dives, today, onBack }: { dives: Dives; today: string; o
 
   return (
     <div className="space-y-5">
-      <h2 className="text-3xl font-black">🏆 Career Profile</h2>
+      <h2 className="font-arena text-5xl">Career Profile</h2>
       {s.played === 0 && <p className="text-ink/80">Nothing here yet. Finish a daily match and your numbers show up here.</p>}
       <dl className="grid grid-cols-3 gap-2">
         {tiles.map(([label, value]) => (
           <div key={label} className={`${CARD} p-3 text-center`}>
-            <dd className="font-mono text-3xl font-black text-gold tabular-nums">{value}</dd>
+            <dd className="font-arena text-4xl text-gold tabular-nums">{value}</dd>
             <dt className="text-xs tracking-wider text-ink/60 uppercase">{label}</dt>
           </div>
         ))}
       </dl>
       {s.best && (
-        <p className="text-sm text-ink/70">
+        <p className="w-fit rounded-lg bg-[#0a1322]/80 px-2 py-1 text-sm text-ink/70">
           Best match: {diveLabel(s.best.k)} with {s.best.points} points.
         </p>
       )}
@@ -45,7 +45,7 @@ export function Stats({ dives, today, onBack }: { dives: Dives; today: string; o
                 <li key={t} className="grid grid-cols-[9.5rem_1fr_2rem] items-center gap-2 text-sm">
                   <TierBadge tier={t} />
                   <span className="h-3 overflow-hidden rounded-full bg-white/10" aria-hidden>
-                    <span className="block h-full rounded-full bg-linear-to-r from-sens to-gold" style={{ width: `${(n / shots) * 100}%` }} />
+                    <span className="block h-full rounded-full bg-linear-to-r from-go to-gold" style={{ width: `${(n / shots) * 100}%` }} />
                   </span>
                   <span className="text-right tabular-nums">{n}</span>
                 </li>

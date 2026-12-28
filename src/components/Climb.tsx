@@ -1,5 +1,6 @@
-import { memo, useState, type CSSProperties } from "react";
-import { MAX_POINTS } from "../lib/scoring.ts";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
+import { MAX_POINTS, TIERS } from "../lib/scoring.ts";
+import { FLYERS, Sprite } from "./Hero.tsx";
 import { roof } from "./Lijiang.tsx";
 
 // Krillion sinks, Lijillion climbs: every point lifts the camera a metre up the tower, through the map's three points and out the top.
@@ -12,6 +13,8 @@ export const ZONES = [
 ];
 export const zoneAt = (points: number) => ZONES.findLastIndex((z) => points >= z.at);
 
+// The world is a noir city (stepped towers, searchlights, ziplines, something watching from the top); the HUD over it is all sport.
+const LANES = ["#ffcf3f", "#4aa8ff", "#5fe08a", "#c98bff"];
 const NIGHT = "#090b20", GOLD = "#f2c14e", RED = "#ff4d3d", CYAN = "#5fe3ff", PINK = "#ff9ec4";
 const TOP = 420; // the whole tower; index.css moves the camera 320 of it
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -146,24 +149,72 @@ const Control = () => (
   </>
 );
 
+/** A stepped tower: three setbacks, a spire, strips of lit windows, sometimes a water tank. */
+function Deco({ x, w, h, c, tank }: { x: number; w: number; h: number; c: string; tank?: boolean }) {
+  const l = x - w / 2, a = h * 0.62, b = h * 0.86;
+  return (
+    <g>
+      <path d={`M${l} 0V${-a}H${l + w * 0.16}V${-b}H${l + w * 0.32}V${-h}H${x - 0.6}L${x}-${h + w * 0.5}L${x + 0.6}-${h}H${l + w * 0.68}V${-b}H${l + w * 0.84}V${-a}H${l + w}V0Z`} fill={c} stroke="#d8a24a" strokeOpacity=".4" strokeWidth=".25" />
+      <path d={range(3).map((i) => `M${l + w * (0.38 + i * 0.12)}-${h - 1.5}V-${b}`).join("")} stroke={GOLD} strokeWidth=".35" opacity=".6" />
+      <Windows x={l + w * 0.18} y={-b + 1.5} w={w * 0.64} h={b - a - 1} color={GOLD} dx={1.7} dy={2.6} />
+      <Windows x={l + 0.6} y={-a + 1.5} w={w - 1.2} h={a - 4} color="#ffb95e" dx={1.9} dy={2.9} />
+      {tank && <path d={`M${l + 0.6}-${a + 1.6}h2.8v-3l-1.4-1.3l-1.4 1.3zM${l + 1}-${a}v-1.6M${l + 3}-${a}v-1.6`} fill={c} stroke="#d8a24a" strokeOpacity=".5" strokeWidth=".25" />}
+    </g>
+  );
+}
+const City = () => (
+  <>
+    {range(26).map((i) => <Deco key={i} x={-125 + i * 10} w={9 + (i % 3) * 2} h={34 + ((i * 29) % 31)} c="#143033" />)}
+    {range(17).map((i) => <Deco key={i} x={-128 + i * 16} w={11 + (i % 4) * 2} h={18 + ((i * 17) % 23)} c="#0b1d20" tank={i % 2 === 0} />)}
+  </>
+);
+
+/** What waits at the top: a great eye in a ring of rays. */
+const Patron = ({ y, s = 1 }: { y: number; s?: number }) => (
+  <g transform={`translate(0 ${y}) scale(${s})`}>
+    <circle r="34" fill="#4be0b8" opacity=".07" /><circle r="26" fill="#7a5cff" opacity=".14" />
+    <path d={range(32).map((i) => { const a = (i * Math.PI) / 16, r = [31, 23, 27, 23][i % 4], p = (k: number, d: number) => `${(Math.cos(a + d) * k).toFixed(1)} ${(Math.sin(a + d) * k).toFixed(1)}`; return `M${p(18, -0.05)}L${p(r, 0)}L${p(18, 0.05)}Z`; }).join("")} fill="#8ff5da" opacity=".75" />
+    <circle r="16.5" fill="#0a1024" stroke="#8ff5da" strokeWidth=".8" /><circle r="14.6" fill="none" stroke={GOLD} strokeWidth=".35" strokeDasharray="1 1.3" />
+    <path d="M-13 0Q0-13 13 0Q0 13-13 0Z" fill="#103a44" stroke="#c9fff0" strokeWidth=".7" />
+    <circle r="5.6" fill="#6ff0cf" /><path d="M0-5.6Q2.2 0 0 5.6Q-2.2 0 0-5.6Z" fill="#06121c" /><circle cx="-1.8" cy="-2" r=".9" fill="#fff" />
+  </g>
+);
+
+/** Four ziplines up the outside of the tower, one per lane. */
+const Ziplines = () => (
+  <>
+    {LANES.map((c, i) => {
+      const s = i % 2 ? 1 : -1, at = (t: number) => `${(s * (24 - (i > 1 ? 5 : 0) - 14 * t)).toFixed(1)} ${(-8 - 372 * t).toFixed(1)}`;
+      return (
+        <g key={c} stroke={c} fill="none">
+          <path d={`M${at(0)}L${at(1)}`} strokeWidth="1.5" opacity=".16" /><path d={`M${at(0)}L${at(1)}`} strokeWidth=".4" opacity=".9" />
+          {range(9).map((k) => <circle key={k} cx={at((k + 0.5 + i * 0.12) / 9.5).split(" ")[0]} cy={at((k + 0.5 + i * 0.12) / 9.5).split(" ")[1]} r="1" strokeWidth=".5" fill={NIGHT} />)}
+        </g>
+      );
+    })}
+  </>
+);
+
 const Near = memo(() => (
   <svg viewBox={`-130 ${-TOP} 260 ${TOP}`} className="climb-svg" style={{ height: `${TOP}lvh`, width: "260lvh" }}>
     <Garden />
     <Control />
     <TheTower />
+    <Ziplines />
     <Market />
   </svg>
 ));
 
-/** Behind it, and slower: hills, a moon, the far city and the stars. */
+/** Behind it, and slower: the city, the hills, the stars, and what waits at the top. */
+// Only as wide as the screen, cut from the middle (the same picture): at 260lvh it was five phone screens of drawing, most of it never seen.
 const Far = memo(() => (
-  <svg viewBox="-130 -220 260 220" className="climb-svg" style={{ height: "220lvh", width: "260lvh" }}>
+  <svg viewBox="-130 -220 260 220" preserveAspectRatio="xMidYMax slice" className="climb-svg" style={{ height: "220lvh", width: "min(260lvh, 100vw)" }}>
     {range(120).map((i) => <circle key={i} cx={((i * 73) % 260) - 130} cy={-50 - ((i * 47) % 168)} r={0.12 + (i % 4) * 0.08} fill="#fff" opacity={0.3 + (i % 5) * 0.14} />)}
-    <circle cx="25" cy="-128" r="14" fill="#cfe6ff" opacity=".06" />
-    <circle cx="25" cy="-128" r="8" fill="#cddcf5" opacity=".6" />
-    <path d="M22-131a1.8 1.8 0 1 0 .1 0M27-126a2.2 2.2 0 1 0 .1 0" fill="#93a5c8" opacity=".5" />
-    <path d="M-130 0V-44L-104-66L-84-50L-60-78L-38-54L-20-64L0-48L26-72L46-52L70-74L92-50L112-62L130-46V0Z" fill="#17153a" />
-    <path d="M-130 0V-30L-108-44L-82-30L-52-50L-26-34L4-46L34-32L62-50L96-32L130-42V0Z" fill="#100f2b" />
+    <path d="M-130 0V-44L-104-66L-84-50L-60-78L-38-54L-20-64L0-48L26-72L46-52L70-74L92-50L112-62L130-46V0Z" fill="#0e2426" />
+    <path d="M-130 0V-30L-108-44L-82-30L-52-50L-26-34L4-46L34-32L62-50L96-32L130-42V0Z" fill="#0a191c" />
+    <Patron y={-83} s={0.4} />
+    <Patron y={-178} />
+    <City />
     {[-114, -57, 57, 114].map((x) => <g key={x} transform={`translate(${x} 0) scale(.222)`} opacity=".8"><Market /></g>)}
   </svg>
 ));
@@ -171,6 +222,8 @@ const Far = memo(() => (
 /** What's in the air: sky lanterns over the market, petals in the garden, light through the control center, dust in space. */
 const Air = memo(({ zone }: { zone: number }) => (
   <div key={zone} className="air">
+    {zone === 0 && [22, 74].map((x, i) => <span key={x} className="search" style={{ left: `${x}%`, animationDelay: `${-i * 6}s` }} />)}
+    {zone === 3 && <span className="patron-glow" />}
     {range(16).map((i) => (
       <span
         key={i}
@@ -181,6 +234,35 @@ const Air = memo(({ zone }: { zone: number }) => (
   </div>
 ));
 
+/** Somebody flies past behind the tower now and then, one at a time; a Team Wipe sends a whole squad. */
+interface Flight { id: number; frames: string[]; left: boolean; size: number; style: CSSProperties }
+let flights = 0;
+const flight = (squad = 0): Flight => {
+  const n = flights++, left = squad ? flights % 2 === 0 : Math.random() < 0.5;
+  return {
+    id: n, left, frames: FLYERS[squad ? n % FLYERS.length : Math.floor(Math.random() * FLYERS.length)].frames, size: squad ? 64 * (1 + (squad % 2)) : 128,
+    style: { top: `${squad ? 8 + squad * 14 : 14 + Math.random() * 60}%`, animationDuration: `${squad ? 3.2 + (squad % 3) * 0.6 : 9 + Math.random() * 4}s`, animationDelay: `${squad * 0.22}s` },
+  };
+};
+const Flyers = memo(({ points }: { points: number }) => {
+  const [up, setUp] = useState<Flight[]>([]), last = useRef(points);
+  const still = !FLYERS.length || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => {
+    if (!still && points - last.current === TIERS["deep-cut"].points) setUp([1, 2, 3, 4, 5].map(flight));
+    last.current = points;
+  }, [points, still]);
+  useEffect(() => {
+    if (still || up.length) return;
+    const t = setTimeout(() => setUp([flight()]), 5000 + Math.random() * 11000);
+    return () => clearTimeout(t);
+  }, [still, up]);
+  return up.map((f) => (
+    <div key={f.id} className={`flyer ${f.left ? "flyer-left" : ""}`} style={f.style} onAnimationEnd={(e) => e.target === e.currentTarget && setUp((all) => all.filter((x) => x !== f))}>
+      <Sprite frames={f.frames} size={f.size} flip={f.left} />
+    </div>
+  ));
+});
+
 /** Lines rushing past while the camera climbs. */
 function Rush({ points }: { points: number }) {
   const [last, setLast] = useState(points), [gain, setGain] = useState(0);
@@ -188,7 +270,7 @@ function Rush({ points }: { points: number }) {
   if (gain <= 0) return null;
   return (
     <div key={points} className="rush" style={{ opacity: Math.min(1, 0.35 + gain / 100) }}>
-      {range(14).map((i) => <i key={i} style={{ left: `${(i * 31 + 4) % 100}%`, animationDelay: `${0.3 + (i % 7) * 0.09}s` }} />)}
+      {range(14).map((i) => <i key={i} style={{ left: `${(i * 31 + 4) % 100}%`, animationDelay: `${0.3 + (i % 7) * 0.09}s`, "--lane": LANES[i % 4] } as CSSProperties} />)}
     </div>
   );
 }
@@ -200,6 +282,7 @@ export function Climb({ points, wide }: { points: number; wide?: boolean }) {
     <div aria-hidden className={`climb ${wide ? "climb-wide" : ""}`} style={{ "--h": h } as CSSProperties}>
       {ZONES.map((z, i) => <div key={z.name} className={`sky sky-${i}`} style={{ opacity: i <= zone ? 1 : 0 }} />)}
       <div className="climb-layer" style={{ "--far": 0.35 } as CSSProperties}><Far /></div>
+      <Flyers points={points} />
       <div className="climb-layer climb-near" style={{ "--far": 1 } as CSSProperties}><Near /></div>
       <Air zone={zone} />
       <Rush points={points} />

@@ -17,6 +17,13 @@ Silence at the start and end is skipped and the volume is evened out. More takes
 | `capture` | reaching a new part of the tower (starts about 1.4 s after the answer) | 0.5-1.5 s |
 | `tick` | each of the last 5 seconds | under 0.4 s |
 | `buzzer` | time's up | 0.5-1 s |
+| `rappel` | a hit: the zip up the rope (starts 0.3 s after the answer) | about 1 s |
+| `souls` | a soul landing in the score: a soft chime, played 2 to 14 times in a quick run, each a little higher | under 0.3 s |
+| `smash` | the boards over the result break (on top of the hit's own sound) | 0.3-0.8 s |
+| `slip` | a whiff: the climber slips on the rope | 0.4-0.7 s |
+| `overtime` | five seconds left | 0.3-0.6 s |
+| `fire` | two Headshots or better in a row (keep the first half second quiet) | 1-1.5 s |
+| `victory` / `defeat` | the end of a match (151 points or more wins) | 1-2 s |
 | `whiff` | a round that ends on a wrong answer | 0.3 s |
 | `boom` | Nerf This!: the mech blows up | 1-2 s |
 
