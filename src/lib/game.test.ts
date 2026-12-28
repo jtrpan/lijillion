@@ -586,3 +586,19 @@ test("relay packets survive being cut up or glued together", () => {
   for (const b of all) rest = packets(new Uint8Array([...rest, b]), (type, body) => got.push([type, body.length]));
   assert.deepEqual([got, rest.length], [[[2, 2], [3, 300], [13, 0]], 0]);
 });
+
+test("the tower's zones sit where real matches reach, and each still shows its own part of the drawing", async () => {
+  const { ZONES, TOP, zoneAt, height, barAt } = await import("./climb.ts");
+  assert.deepEqual(ZONES.map((z) => z.at), [0, 80, 180, 300]);
+  assert.equal(TOP, rankFor(TOP).min, "the top of the climb is the top rank");
+  // a capture fires exactly when a round crosses a zone
+  for (const [before, after, zone] of [[70, 80, 1], [79, 109, 1], [170, 180, 2], [255, 340, 3]] as const) assert.ok(zoneAt(after) === zone && zoneAt(before) === zone - 1, `capture from ${before} to ${after}`);
+  assert.ok(zoneAt(79) === 0 && zoneAt(179) === 1 && zoneAt(299) === 2);
+  // zones land on the heights the art was drawn for (old zones at 200, 420, 600 of 700)
+  for (const [z, old] of [[80, 200], [180, 420], [300, 600]]) assert.ok(Math.abs(height(z) - old / 700) < 1e-9);
+  assert.equal(height(0), 0);
+  assert.equal(height(TOP), 1);
+  assert.equal(height(9999), 1);
+  for (let p = 1; p <= TOP; p++) assert.ok(height(p) > height(p - 1), `climbs at ${p}`);
+  assert.ok(barAt(300) > 0.6 && barAt(300) < 0.7 && barAt(-5) === 0 && barAt(800) === 1);
+});

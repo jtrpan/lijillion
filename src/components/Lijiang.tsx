@@ -1,4 +1,5 @@
-import { MAX_POINTS, onFire, type Outcome } from "../lib/scoring.ts";
+import { barAt } from "../lib/climb.ts";
+import { onFire, type Outcome } from "../lib/scoring.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
 import { TierIcon } from "./ui.tsx";
 
@@ -63,8 +64,8 @@ export function RoundTracker({ outcomes, rounds, current, points }: { outcomes: 
       </div>
       <div className="mt-2 short:hidden">
         <div className="relative h-1.5 -skew-x-20 rounded-[2px] bg-white/12">
-          <span className="climb-bar" style={{ transform: `scaleX(${Math.min(1, points / MAX_POINTS)})` }} />
-          {ZONES.slice(1).map((z, i) => <i key={z.at} className={`absolute top-1/2 size-2.5 -translate-1/2 rotate-45 ring-1 ring-white/40 ${i < zone ? "bg-gold" : "bg-[#141a2c]"}`} style={{ left: `${(z.at / MAX_POINTS) * 100}%` }} />)}
+          <span className="climb-bar" style={{ transform: `scaleX(${barAt(points)})` }} />
+          {ZONES.slice(1).map((z, i) => <i key={z.at} className={`absolute top-1/2 size-2.5 -translate-1/2 rotate-45 ring-1 ring-white/40 ${i < zone ? "bg-gold" : "bg-[#141a2c]"}`} style={{ left: `${barAt(z.at) * 100}%` }} />)}
         </div>
         <p className="mt-1.5 flex justify-between text-[11px] font-bold tracking-wider text-ink/70 uppercase">
           <span className={fire ? "text-[#ff9d3c]" : "text-gold"}>{fire ? "You're on fire!" : ZONES[zone].name}</span>
