@@ -350,11 +350,12 @@ test("a common first name never scores alone for a real person", () => {
   for (const p of real) for (const w of [...HIS, ...NICKS, "Max", "Lewis", "Vince"]) { const o = judge(p, w, { canRetry: true }); if (o.points || (p.names === "people" && !o.retry) || /[A-Z].* [A-Z]/.test(o.fixed ?? "")) paid.push(`[${p.id}] ${w} → ${o.matched ?? o.message}`); }
   assert.deepEqual(paid, []);
   // The rarer ones ("Braden", "Antti") only where somebody goes by it, written by hand ("Kobe", "Teemu"), or where it's a last name.
+  const others: string[] = [];
   for (const p of PEOPLE) {
     const ok = new Set([...p.answers.flatMap((a) => [a.text, ...(a.aliases ?? [])]), ...Object.keys(p.listAliases ?? {}), ...(p.alone ?? [])].map(key));
-    for (const w of rare) { const o = judge(p, w, { canRetry: true }); if (o.points && !o.fixed && !ok.has(w) && !index(p).last.has(w) && key(o.matched!) !== w) paid.push(`[${p.id}] ${w} → ${o.matched}`); }
+    for (const w of rare) { const o = judge(p, w, { canRetry: true }); if (o.points && !o.fixed && !ok.has(w) && !index(p).last.has(w) && key(o.matched!) !== w) others.push(`[${p.id}] ${w} → ${o.matched}`); }
   }
-  assert.deepEqual(paid, []);
+  assert.deepEqual(others, []);
   const at = (id: string, s: string) => judge(get(id), s, { canRetry: true });
   // The same words whether or not somebody here has it, and the full name does count, misspelled or not.
   assert.equal(at("panthers-player", "Brady").message, "“Brady” is too common on its own. First and last name, please.");

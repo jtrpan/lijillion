@@ -587,7 +587,8 @@ try {
     await input(x.page).press("Enter");
     check("...which throws it", await has(y));
     await say(y.page, "Tkachuk");
-    check("bomb names: the same last name from the next player: he's been said, and it doesn't say who's left", (await shown(y.page.getByText("Matthew Tkachuk's been said. Know another one?"))) && (await picked(y)) === "Tkachuk" && !/Brady|Keith/.test(await y.page.locator("main").innerText()), await box(y));
+    const told = await shown(y.page.getByText("Matthew Tkachuk's been said. Know another one?")), chosen = await picked(y), screen = await y.page.locator("main").innerText();
+    check("bomb names: the same last name from the next player: he's been said, and it doesn't say who's left", told && chosen === "Tkachuk" && !/Brady|Keith/.test(screen), `"${await box(y)}", selected "${chosen}"${told ? "" : `, no word of him: ${screen.slice(0, 600).replaceAll("\n", " / ")}`}`);
     await shot(y.page, "bomb-names-said"); low.push(...await lowContrast(y.page)); small.push(...await smallTargets(y.page));
     await y.page.keyboard.type("Brady"); await y.page.keyboard.press("Enter"); // over the selected last name
     check("...Brady alone is no answer, and costs nothing", (await shown(y.page.getByText("“Brady” is too common on its own."))) && (await picked(y)) === "Brady" && (await holding(y.page).count()) === 1);
