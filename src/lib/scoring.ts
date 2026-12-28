@@ -1,5 +1,5 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
-import { finish, isFirst, key, match, type How } from "./match.ts";
+import { key, match, type How } from "./match.ts";
 
 export { distance, key, norm, search, validAnswers } from "./match.ts";
 
@@ -31,7 +31,7 @@ export interface Outcome {
   retry?: boolean;
   /** Misspelled, or a last name that several people here have: this goes in the box, and it scores when the player sends that. */
   fixed?: string;
-  /** The word it asks the rest of the name for, or that several people here are called. The first name alone finishes it. */
+  /** The word it asks the rest of the name for, or that several people here are called. */
   asked?: string;
   /** Wrong guesses made on the way (they only cost time): the result screen offers "should count!" for them. */
   misses?: string[];
@@ -59,13 +59,13 @@ const generic = (p: Prompt, word: string) => `“${word}” is too common on its
 /**
  * Score one answer. Any fix (a typo, part of a name) scores in full: how it was typed never changes the points (James, twice).
  * `fixed` comes with the points: whoever plays shows that in the box first, and only the second Enter counts. With `canRetry`, one word that
- * isn't enough asks for the rest instead: "“Smith” is too common on its own". Without it, that's a miss. `asked`: the word the last question
- * was about, so that "Matthew" finishes it. `asTyped`: no spelling fix, they've turned it down.
+ * isn't enough asks for the rest instead: "“Smith” is too common on its own". Without it, that's a miss, and it takes the full name:
+ * "Doug" after "Smith" is as easy a guess (James). `asTyped`: no spelling fix, they've turned it down.
  */
-export function judge(p: Prompt, raw: string, { canRetry = false, asked = "", asTyped = false } = {}): Outcome {
+export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = false } = {}): Outcome {
   const input = raw.trim();
   if (!input) return timeoutOutcome(p);
-  let m = (asked && finish(p, input, asked)) || match(p, input);
+  let m = match(p, input);
   if (asTyped && (m.kind === "generic" || (m.kind === "hit" && !m.shared)) && m.fix) m = { kind: "none" };
   if (m.kind === "hit") {
     const { a, how, fix, shared } = m;
@@ -73,9 +73,8 @@ export function judge(p: Prompt, raw: string, { canRetry = false, asked = "", as
     return { ...outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text), how, ...(fix && a.points && { fixed: fix, asked: shared }) };
   }
   if (canRetry && m.kind === "generic") {
-    const word = m.fix ?? (input === input.toLowerCase() ? input[0].toUpperCase() + input.slice(1) : input), no = asked && isFirst(p, word) && key(asked) !== key(word) && match(p, asked).kind === "generic";
-    // "Doug" after "Smith": no Doug Smith here, and it still waits for the right one.
-    return { ...retryOutcome(p, input, `${no ? `No “${word} ${asked}” here, and ` : ""}${generic(p, word)}`), ...(p.names !== "titles" && { asked: no ? asked : word }), ...(m.fix && { fixed: m.fix }) };
+    const word = m.fix ?? (input === input.toLowerCase() ? input[0].toUpperCase() + input.slice(1) : input);
+    return { ...retryOutcome(p, input, generic(p, word)), ...(p.names !== "titles" && { asked: word }), ...(m.fix && { fixed: m.fix }) };
   }
   if (canRetry && m.kind === "ambiguous") return retryOutcome(p, input, "Which one? Be more specific!");
   const k = key(input);

@@ -57,8 +57,12 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   several: "it SHOULD autocorrect by lowest scoring answer first". It fixes spelling and never gives away a name anybody could have guessed.
 - **Last names** (James, 2026-12-29): "if it's a "common"/"easily guessed"/"generic" last name - we dont give it. It requires the first and last name. Doug Smith. Mike Smith. You should not be
   able to get free points or a free answer in Nerf This simply by guessing random last names like Smith, Cane, Bishop, etc." Unique ones ("Ohtani", "Ovechkin") count alone. Shared ones
-  ("Tkachuk"): the lowest-scoring one goes in the box. Same for the "James method" on characters. A new prompt about people gets `names: "people"`, characters `"cast"`, shows, games and
-  channels `"titles"`: docs/MATCHING_DESIGN.md, "Names". F1 drivers go by last name, so F1 has no `names`; nor do group and campaign prompts.
+  ("Tkachuk"): the lowest-scoring one goes in the box. A new prompt about people gets `names: "people"`, characters `"cast"`, shows, games and channels `"titles"`, F1 drivers `"drivers"` (any
+  last name is enough there): docs/MATCHING_DESIGN.md, "Names". Group and campaign prompts have no `names`.
+- **First names** (James, 2026-12-29): "this applies to first names too. You cant just spam Mike, Doug, Brady, Nathan, Kevin, Kyle, etc. and get autocorrected into last names. These first names are
+  way too common." For a real person a common first name alone never counts, also not right after "Smith" or a used "Tkachuk": it takes the full name. One of a kind ("LeBron", "Kobe") and real
+  nicknames ("Sid", "Doc") do. Wikipedia's nickname lists had "Doug" for Gretzky and "Kevin" for Jokipakka ("How tf did Kevin become Jyrki"): `onlyOne()` in scripts/lib.mjs drops those.
+  A character counts by the one name that everybody calls them ("Mike" on Stranger Things), at full points; somebody from a copied wiki list doesn't.
 - **In Nerf This! a bare last name works once per question** (James, 2026-12-29): unique last names "can be used only once - and common last names will never have a first name autocorrected for you,
   but can be used multiple times". After that it says "Matthew Tkachuk's been said. Know another one?", whether or not there is one: "that also requires you to know that there is another Tkachuck".
 - **A star who just joined a team is no deep cut** (James, 2026-12-29, on Brady Tkachuk at 85 in Florida): team lists go by games played for that team, so give stars who move a hand answer: Final Blow
@@ -445,6 +449,6 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   through a pun one letter away (Bottas → Bottass, Trulli → Trulli Train) are `miss` answers. Also topped up: merry-christmas (43 more languages), music-genre-vote (subgenres as aliases), dnd-time-spell.
 - **2026-12-29**: **Last names and autocorrect** (James: "absolutely terrible feature REMOVE THAT", on "a last name on its own pays less"). That cut was Claude's (Dec 20), like the typo cap before
   it. The rules above replace it. "Smith" paid on 51 of 935 prompts, "James" on 24, "bonos" on 25; now 2 (a D&D class, a Catan card), 10 (the group's and campaign's own, where James is the
-  answer) and 3 (bongos). NBA and NFL last names count now (653 NBA and 276 NFL ones whiffed). Of the 36,000 last names on people prompts, 73% count alone, 7% fill in a first name and 20% need one.
+  answer) and 3 (bongos). "Mike" went from 10 prompts to 3, "Doug" from 14 to 1, "Kevin" from 19 to 4, all characters. NBA and NFL last names count now (653 NBA and 276 NFL ones whiffed). Of the 36,000 last names on people prompts, 73% count alone, 7% fill in a first name and 20% need one.
   20 stars who moved in 2025-26 repriced, 172 double entries merged (Jakob Pöltl paid 85, Jakob Poeltl 60). Shows keep the characters everybody knows by one name (`alone`). Real-name prompts (Overwatch, Siege, Apex,
   Valorant) need both names when one is common.

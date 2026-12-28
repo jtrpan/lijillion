@@ -7,8 +7,8 @@ import type { Slices } from "./slices.ts";
 /** A prompt without the part that a build keeps in the category's own file. */
 export type Body = Omit<Prompt, "id" | "category" | "rules" | "sources" | "placeholder">;
 
-/** common.json's words, and generic.json's two lists. */
-export interface Common { words: string; names: string; proper: string }
+/** common.json's words, and generic.json's four lists. */
+export interface Common { words: string; names: string; lasts: string; firsts: string; proper: string }
 
 const lists = import.meta.glob<ListFile>("../data/lists/*.json", { import: "default" });
 export const readList = (name: string, _s: Slices): Promise<ListFile> => lists[`../data/lists/${name}.json`]();

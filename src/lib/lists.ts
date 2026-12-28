@@ -21,11 +21,13 @@ export const registerList = (f: ListFile) => void LISTS.set(f.name, { ...f.tiers
 export const getList = (name?: string) => (name ? LISTS.get(name) : undefined);
 export const hasList = (name: string) => LISTS.has(name);
 
-let COMMON: Set<string> | undefined, NAMES = new Set<string>(), PROPER = new Set<string>();
-/** common.json, and generic.json's two lists with it. */
-export function setCommon(f: { words: string; names?: string; proper?: string }) {
+let COMMON: Set<string> | undefined, NAMES = new Set<string>(), LASTS = new Set<string>(), FIRSTS = new Set<string>(), PROPER = new Set<string>();
+/** common.json, and generic.json's four lists with it. */
+export function setCommon(f: { words: string; names?: string; lasts?: string; firsts?: string; proper?: string }) {
   COMMON = new Set(f.words.split(" "));
   NAMES = new Set(f.names?.split(" "));
+  LASTS = new Set(f.lasts?.split(" "));
+  FIRSTS = new Set(f.firsts?.split(" "));
   PROPER = new Set(f.proper?.split(" "));
 }
 export const hasCommon = () => !!COMMON;
@@ -33,6 +35,10 @@ export const hasCommon = () => !!COMMON;
  *  Until the list has loaded, every word counts as common, so nothing gets autocorrected by accident. */
 export const isCommon = (k: string) => !COMMON || COMMON.has(k);
 /** A name anybody would guess: a common first name, or one of the 500 commonest last names in the US ("James", "Smith"). */
-export const isName = (k: string) => NAMES.has(k);
+export const isName = (k: string) => NAMES.has(k) || LASTS.has(k);
+/** A first name anybody would guess ("Kevin", "Lewis"). */
+export const isCommonFirst = (k: string) => NAMES.has(k);
+/** Any other first name that several people have ("Braden", "Antti"): on its own it's a guess too, unless it's the last name of somebody here. */
+export const isFirstName = (k: string) => FIRSTS.has(k);
 /** Too easy to guess to count alone as somebody's name: one of those, or an everyday word ("Cane", "Bishop"). "Crosby" and "Kane" are common.json words too, but only names. */
-export const isGeneric = (k: string) => NAMES.has(k) || (!!COMMON && NAMES.size > 0 && COMMON.has(k) && !PROPER.has(k));
+export const isGeneric = (k: string) => isName(k) || (!!COMMON && NAMES.size > 0 && COMMON.has(k) && !PROPER.has(k));

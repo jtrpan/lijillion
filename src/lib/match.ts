@@ -1,7 +1,7 @@
 // Answer matching: normalization, the per-prompt index, and typo/partial matching with anti-exploit guardrails.
 // Every rule and threshold is explained in docs/MATCHING_DESIGN.md; game.test.ts holds the James test and golden set.
 import type { Answer, Prompt, Tier, Tiered } from "../data/prompts.ts";
-import { getList, hasCommon, isCommon, isGeneric, isName } from "./lists.ts";
+import { getList, hasCommon, isCommon, isCommonFirst, isFirstName, isGeneric, isName } from "./lists.ts";
 
 export const POINTS: Record<Tier, number> = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
 const TIER_ORDER: Tier[] = ["plankton", "too-clever", "schooler", "rare", "deep-cut", "one-in-a-krillion", "miss"];
@@ -56,8 +56,8 @@ function words(s: string): string[] {
     .replace(/['’‘`´ʻ.]/g, "") // apostrophes and dots join: Kai'Sa = Kaisa, A.J. = AJ, Dr. Mundo = Dr Mundo
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
-  let w = t ? t.split(" ") : []; // the "a" of "A. J. Burnett" isn't an article
-  if (w.length > 1 && /^(the|a|an)$/.test(w[0]) && !(w[0] === "a" && w[1].length === 1)) w = w.slice(1);
+  let w = t ? t.split(" ") : []; // the "a" of "A. J. Burnett" isn't an article, and neither is A-Rod's
+  if (w.length > 1 && /^(the|a|an)$/.test(w[0]) && !(w[0] === "a" && (w[1].length === 1 || /^\W*a-/i.test(s)))) w = w.slice(1);
   return w;
 }
 const split = (s: string) => numbers(words(s));
@@ -82,8 +82,10 @@ const stemKey = (s: string) => norm(s).split(" ").map(stem).join("");
 /** stemKey() of words that are normalised already (`k`: the same words glued together, the usual answer); only a leading article or a number word would change on a second pass. */
 const stemWords = (w: string[], k: string) => w.every((t) => t.charCodeAt(t.length - 1) !== 115 && t !== "the" && t !== "a" && t !== "an" && !SPECIAL.has(t)) ? k : (/^(the|a|an)$/.test(w[0]) || w.some((t) => SPECIAL.has(t)) ? stemKey(w.join(" ")) : w.map(stem).join(""));
 const NOT_PLURAL = new Set(["frances"]);
+/** What its answers are the names of. F1 drivers go by the last name, so there only the first names are special: everything else is as on any other prompt. */
+const kind = (p: Prompt) => (p.names === "drivers" ? undefined : p.names);
 /** Names have no plural: "Edwards" isn't two Edwards, and "bonos" no two Bonos. A well-known title may be typed with an s too many. */
-const plurals = (p: Prompt, a: Answer) => !p.names || (p.names === "titles" && a.points <= POINTS.schooler);
+const plurals = (p: Prompt, a: Answer) => !kind(p) || (p.names === "titles" && a.points <= POINTS.schooler);
 /** Hand-written answers are often phrases: "attacked a vending machine" is "Attacked the vending machine". Needs two real words. */
 const FILLER = /^(the|a|an|his|her|their|my|he|she|they|got|gets|was|is|to)$/;
 const bareKey = (s: string) => {
@@ -150,8 +152,8 @@ interface Index {
   loose: Entry[];
   /** Loose entries by each word in them: part-of-a-name checks only look at names that hold the word. */
   byWord: Map<string, Entry[]>;
-  /** On a prompt that asks for people or characters: their first names, and their last names. */
-  first: Set<string>; last: Set<string>;
+  /** On a prompt that asks for people or characters: their last names. */
+  last: Set<string>;
   /** How many answers there are, traps included, and every answer that scores, once. */
   size: number; valid: Answer[];
 }
@@ -241,7 +243,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   // when somebody well-known goes by it: James's rule, docs/MATCHING_DESIGN.md. Hand-written nicknames do ("Rocket"), on a cast also first names.
   const alone = new Set(p.alone?.map(key));
   /** Is this one word enough? `known`: the answer is one everybody knows. */
-  const enough = (k: string, w: string[], known: boolean) => !p.names || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && (p.names === "titles" || !/^\d+$/.test(k)));
+  const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && (p.names === "titles" || !/^\d+$/.test(k)));
   /** A Headshot or less that isn't in its list's famous head: a bare title or a short form of it needs more care. */
   const obscure = new Set<Answer>();
   let size = p.answers.length;
@@ -281,8 +283,10 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
     const a = byName(full);
     // A generated short form that's also a common word ("Paul", "House") only points at a famous entry (Final Blow or better). It pays
     // what the full name pays, or it doesn't count: how an answer was typed never changes its points (James).
-    const w = split(short), k = w.join(""), common = (!p.names && !list?.shortForms && isCommon(k)) || /^\d+(st|nd|rd|th)?$/.test(k); // "Six" is "6" and "first" is "1st" by now
+    const w = split(short), k = w.join(""), common = (!kind(p) && !list?.shortForms && isCommon(k)) || /^\d+(st|nd|rd|th)?$/.test(k); // "Six" is "6" and "first" is "1st" by now
     const known = a && a.points <= POINTS.schooler && (p.names !== "people" || (!isName(k) && !lastNames(a.text).some((l) => key(l) === k)));
+    // "Darryl" is on Wikipedia's list of hockey nicknames, as Sidney Crosby's: a first name is no nickname.
+    if (p.names === "people" && w.length === 1 && isFirstName(k)) continue;
     if (a && (list?.shortForms === "nicknames" || !common || known) && enough(k, w, !!known)) add(short, a, "listAlias", w, k);
   }
   // Subtitled names: "Captain Toad: Treasure Tracker" is also "Captain Toad" and "Treasure Tracker". Existing names keep
@@ -313,7 +317,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
     if (e.how === "alias" || e.how === "listAlias" || e.only || e.w.length < 2) continue;
     const d = TITLE.test(e.w.slice(0, 2).join(" ")) && e.w.length > 2 ? 2 : TITLE.test(e.w[0]) ? 1 : 0;
     const rest = e.w.slice(d).join(" ");
-    if (d && key(rest).length >= 3 && !/^(\d+|of|the|and|who|what|in|on|at|to|for)( |$)/.test(rest) && (p.names ? enough(key(rest), rest.split(" "), false) : !isCommon(key(rest)))) add(rest, e.a, "listAlias"); // "Robot" isn't Mr. Robot
+    if (d && key(rest).length >= 3 && !/^(\d+|of|the|and|who|what|in|on|at|to|for)( |$)/.test(rest) && (kind(p) ? enough(key(rest), rest.split(" "), false) : !isCommon(key(rest)))) add(rest, e.a, "listAlias"); // "Robot" isn't Mr. Robot
   }
 
   // Other names of the exact-only entries ("Steven Rogers" for an obscure Rogers): typed in full only, and last, so they never take another answer's key.
@@ -326,14 +330,24 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
 
   // Last names. Only one person here has it ("Ohtani"): it counts alone. Several do ("Tkachuk"): the lowest-scoring one, once the player has seen
   // who that is. Easily guessed ("Smith"): never alone.
-  const first = new Set<string>(), surnames = new Set<string>(), generic: Entry[] = [];
+  const surnames = new Set<string>(), generic: Entry[] = [];
+  if (p.names === "drivers") {
+    // "Max", "Lewis" and "Kevin" are guesses, and so is "Bryan", though a Jimmy Bryan once won a race. "Lando" and "Russell" aren't, and "Clark" is written by hand.
+    for (const e of sofar()) {
+      if (pause()) yield;
+      for (const s of lastNames(e.a.text)) if (!isCommonFirst(key(s)) || e.a.tier !== "deep-cut" || (e.how === "alias" && e.k === key(s))) surnames.add(key(s));
+    }
+    for (const [k, e] of exact) {
+      if (pause()) yield;
+      if (e.w.length < 2 && e.how !== "exact" && isCommonFirst(k) && !surnames.has(k)) exact.delete(k);
+    }
+  }
   if (p.names === "people" || p.names === "cast") {
     const people = p.names === "people", last = new Map<string, { s: string; who: Answer[] }>(), seen = new Set<Answer>();
     for (const e of sofar()) {
       if (pause()) yield;
       if (e.x || (e.how !== "exact" && e.how !== "list") || seen.has(e.a)) continue;
       seen.add(e.a);
-      if (e.w.length > 1) first.add(e.w[0]);
       for (const s of lastNames(e.a.text)) {
         const k = key(s), had = last.get(k);
         if (!people && /^\d/.test(k)) continue; // "Subject Four"
@@ -406,7 +420,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
     if (pause()) yield;
     if (e.x) e.w = NO_WORDS; // only the loose ones are ever compared word by word: a big list needs a third less memory
   }
-  const ix = { exact, spelt, stems, bare, byFirst, loose, byWord, first, last: surnames, size, valid };
+  const ix = { exact, spelt, stems, bare, byFirst, loose, byWord, last: surnames, size, valid };
   built.set(p, { list, common, ix });
   return ix;
 }
@@ -569,7 +583,7 @@ function lead(p: Prompt, input: string, sure: boolean): Match | undefined {
     const h = match(p, head, false);
     if (h.kind === "hit" && h.a.tier !== "miss" && SURE.includes(h.how)) return;
     const r = match(p, w.slice(d).join(" "), false);
-    if (r.kind === "hit" && (sure || looks ? SURE.includes(r.how) : r.how !== "partial")) return r.fix && !p.names ? { ...r, fix: `${input.trim().split(/\s+/).slice(0, -(w.length - d)).join(" ")} ${r.fix}` } : r;
+    if (r.kind === "hit" && (sure || looks ? SURE.includes(r.how) : r.how !== "partial")) return r.fix && !kind(p) ? { ...r, fix: `${input.trim().split(/\s+/).slice(0, -(w.length - d)).join(" ")} ${r.fix}` } : r;
   }
 }
 
@@ -586,9 +600,14 @@ export function match(p: Prompt, input: string, extra = true): Match {
   if (!k) return { kind: "none" };
   // "Dark Zero" = "DarkZero" and "zerohour" = "Zero Hour": a number word glued to its neighbour is the same name.
   const e = ix.exact.get(k) ?? ix.spelt.get(k) ?? ix.exact.get(spelled(input));
-  const iw = norm(input).split(" "), easy = p.names && iw.length === 1 && (isGeneric(k) || TITLE.test(k) || (p.names === "people" && /^\d+$/.test(k)));
-  if (e && !(easy && p.names !== "titles" && e.w.length > 1)) return reads(e); // "Edward" isn't Ed Ward
-  if (easy) return { kind: "generic" };
+  const iw = norm(input).split(" "), one = iw.length === 1;
+  // One word that anybody could guess. A first name is one too, unless somebody here has it as a last name.
+  const easy = one && (kind(p) ? isGeneric(k) || TITLE.test(k) || (p.names === "people" && (/^\d+$/.test(k) || (isFirstName(k) && !ix.last.has(k)))) : !!p.names && isCommonFirst(k) && !ix.last.has(k));
+  if (e && !(easy && p.names !== "titles" && norm(e.s).includes(" "))) return reads(e); // "Edward" isn't Ed Ward
+  if (easy) {
+    const f = p.names === "drivers" ? fuzzy(ix, k, iw) : undefined; // "Alonzo" is Alonso misspelled
+    return f?.kind === "hit" && f.a.tier !== "deep-cut" && ix.last.has(key(f.fix ?? "")) ? f : { kind: "generic" };
+  }
   const l = extra ? lead(p, input, true) : undefined;
   if (l) return l;
   const sk = stemKey(input);
@@ -626,22 +645,3 @@ export function search(p: Prompt, k: string): Set<Answer> {
   for (const e of index(p).exact.values()) if (e.k.includes(k)) found.add(e.a);
   return found;
 }
-
-/**
- * The rest of a name that was asked for: "Mike" after "“Smith” is too common" (or the other way round), "Brady" after a bare "Tkachuk".
- * `asked` is the word the question was about. Undefined: no such name here.
- */
-export function finish(p: Prompt, input: string, asked: string): (Match & { kind: "hit" }) | undefined {
-  // The word it asked about is still in the box: "Tkachuk Brady" and "BradyTkachuk" are the first name too.
-  const a = key(asked), rest = words(input).filter((w) => key(w) !== a).join(" ");
-  const first = rest.startsWith(a) ? rest.slice(a.length) : rest.endsWith(a) ? rest.slice(0, -a.length) : rest;
-  if (!a || !key(first)) return;
-  const { last } = index(p);
-  for (const name of [`${first} ${asked}`, `${asked} ${first}`]) {
-    const m = match(p, name, false);
-    // "Matthews" after "Tkachuk" is another last name, not Matthew misspelled.
-    if (m.kind === "hit" && m.how !== "partial" && m.a.tier !== "miss" && !((m.fix || m.how === "nick") && last.has(key(first)) && !isFirst(p, first))) return m;
-  }
-}
-/** Is this somebody's first name here? */
-export const isFirst = (p: Prompt, input: string) => index(p).first.has(key(input));

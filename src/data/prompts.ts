@@ -97,8 +97,8 @@ export interface Prompt {
   live?: "twitch";
   /** The answers are names, so a word that's too easy to guess ("James", "Smith", "Bishop") doesn't count alone (docs/MATCHING_DESIGN.md, "Names").
    *  "people": real people, first and last name. "cast": characters; the ones written below still count by one name ("Mike").
-   *  "titles": shows, games, channels; only the well-known ones count by one easy word. */
-  names?: "people" | "cast" | "titles";
+   *  "titles": shows, games, channels; only the well-known ones count by one easy word. "drivers" (F1): a last name is always enough, a common first name never. */
+  names?: "people" | "cast" | "titles" | "drivers";
   /** On a `names` prompt: easy words that count alone all the same, because everybody calls them that. */
   alone?: string[];
   /** Answers are everyday nouns: a singular counts for a plural answer ("burger" = "Burgers"). Plurals always count. */
@@ -2458,7 +2458,7 @@ export const PROMPTS: Prompt[] = [
     names: "people",
     sources: ["NHL Stats API: regular-season skater and goalie summaries for the modern Senators franchise (franchiseId 30)", "Recent moves: https://www.nhl.com/news/topic/trade-coverage/2025-26-nhl-trades"],
     alsoValid: "SENATORS_PLAYERS",
-    listAliases: {"Storm":"Erik Brannstrom","Brannstorm":"Erik Brannstrom","Kasty":"Mark Kastelic","Soggy":"Mads Sogaard","DCat":"Alex DeBrincat","Hamburglar":"Andrew Hammond","Norris":"Josh Norris","Alfie":"Daniel Alfredsson","EK65":"Erik Karlsson","EK":"Erik Karlsson","Allen":"Shaun Van Allen","Ryan":"Bobby Ryan","York":"Jason York","Hoffman":"Mike Hoffman","Winchester":"Jesse Winchester","Paul":"Nick Paul","Rhodes":"Damian Rhodes","Shannon":"Ryan Shannon","Watson":"Austin Watson","Lee":"Brian Lee","Hull":"Jody Hull","Cousins":"Nick Cousins","Lambert":"Denny Lambert","Hill":"Sean Hill","Holden":"Nick Holden","Joseph":"Mathieu Joseph","Lamb":"Mark Lamb","Jensen":"Nick Jensen","Butler":"Bobby Butler","Forbes":"Colin Forbes","Richardson":"Luke Richardson","Baker":"Jamie Baker","Marsh":"Brad Marsh","Bell":"Brendan Bell","Rivers":"Jamie Rivers","Costa":"Stephane Da Costa","Murphy":"Rob Murphy","Prince":"Shane Prince","Thompson":"Nate Thompson","Quinn":"Dan Quinn","Bass":"Cody Bass","Hale":"David Hale","Grant":"Derek Grant","Oliver":"David Oliver","Sutton":"Andy Sutton","Mayer":"Derek Mayer","Simpson":"Todd Simpson","Gomez":"Scott Gomez","Gilbert":"Dennis Gilbert","Ray":"Rob Ray","Schneider":"Andy Schneider","Armstrong":"Derek Armstrong","Norton":"Brad Norton","Robinson":"Buddy Robinson","Bailey":"Casey Bailey","Weeks":"Steve Weeks","Keller":"Ryan Keller","Shore":"Nicholas Shore","Locke":"Corey Locke","Carey":"Paul Carey","Stanley":"Hoyt Stanley","Morrison":"Mike Morrison","Emerson":"Nelson Emerson","Pierre":"Martin St. Pierre","Fountain":"Mike Fountain","Ferguson":"Dylan Ferguson","MacDonald":"Kevin MacDonald","Taylor":"Daniel Taylor","Lawson":"Nathan Lawson","Stu":"Tim Stützle","Timmy":"Tim Stützle","Timy":"Tim Stützle","Gus":"Filip Gustavsson","Yak":"Carter Yakemchuk","JBD":"Jacob Bernard-Docker","Sandy":"Jake Sanderson","Greiger":"Ridly Greig","The Greiger":"Ridly Greig","Scorris":"Josh Norris","Scorris Norris":"Josh Norris","The Storm":"Erik Brannstrom","Branny":"Erik Brannstrom","Branstorm":"Erik Brannstrom","Sog":"Mads Sogaard","Sogg":"Mads Sogaard","Sogey":"Mads Sogaard","Sog Monster":"Mads Sogaard","Kassy":"Mark Kastelic","Big Kasty":"Mark Kastelic","D Cat":"Alex DeBrincat","Dee Cat":"Alex DeBrincat","Big Rig":"Chris Phillips","Elliott":"Brian Elliott","Hammond":"Andrew Hammond","Smith":"Zack Smith","White":"Colin White","Brown":"Connor Brown","Murray":"Matt Murray","Bishop":"Ben Bishop","Kelly":"Chris Kelly","Borocop":"Mark Borowiecki","Boro":"Mark Borowiecki","Dion":"Dion Phaneuf","A-Train":"Anton Volchenkov"},
+    listAliases: {"The Cat":"Alex DeBrincat","Storm":"Erik Brannstrom","Brannstorm":"Erik Brannstrom","Kasty":"Mark Kastelic","Soggy":"Mads Sogaard","DCat":"Alex DeBrincat","Hamburglar":"Andrew Hammond","Norris":"Josh Norris","Alfie":"Daniel Alfredsson","EK65":"Erik Karlsson","EK":"Erik Karlsson","Allen":"Shaun Van Allen","Ryan":"Bobby Ryan","York":"Jason York","Hoffman":"Mike Hoffman","Winchester":"Jesse Winchester","Paul":"Nick Paul","Rhodes":"Damian Rhodes","Shannon":"Ryan Shannon","Watson":"Austin Watson","Lee":"Brian Lee","Hull":"Jody Hull","Cousins":"Nick Cousins","Lambert":"Denny Lambert","Hill":"Sean Hill","Holden":"Nick Holden","Joseph":"Mathieu Joseph","Lamb":"Mark Lamb","Jensen":"Nick Jensen","Butler":"Bobby Butler","Forbes":"Colin Forbes","Richardson":"Luke Richardson","Baker":"Jamie Baker","Marsh":"Brad Marsh","Bell":"Brendan Bell","Rivers":"Jamie Rivers","Costa":"Stephane Da Costa","Murphy":"Rob Murphy","Prince":"Shane Prince","Thompson":"Nate Thompson","Quinn":"Dan Quinn","Bass":"Cody Bass","Hale":"David Hale","Grant":"Derek Grant","Oliver":"David Oliver","Sutton":"Andy Sutton","Mayer":"Derek Mayer","Simpson":"Todd Simpson","Gomez":"Scott Gomez","Gilbert":"Dennis Gilbert","Ray":"Rob Ray","Schneider":"Andy Schneider","Armstrong":"Derek Armstrong","Norton":"Brad Norton","Robinson":"Buddy Robinson","Bailey":"Casey Bailey","Weeks":"Steve Weeks","Keller":"Ryan Keller","Shore":"Nicholas Shore","Locke":"Corey Locke","Carey":"Paul Carey","Stanley":"Hoyt Stanley","Morrison":"Mike Morrison","Emerson":"Nelson Emerson","Pierre":"Martin St. Pierre","Fountain":"Mike Fountain","Ferguson":"Dylan Ferguson","MacDonald":"Kevin MacDonald","Taylor":"Daniel Taylor","Lawson":"Nathan Lawson","Stu":"Tim Stützle","Timmy":"Tim Stützle","Timy":"Tim Stützle","Gus":"Filip Gustavsson","Yak":"Carter Yakemchuk","JBD":"Jacob Bernard-Docker","Sandy":"Jake Sanderson","Greiger":"Ridly Greig","The Greiger":"Ridly Greig","Scorris":"Josh Norris","Scorris Norris":"Josh Norris","The Storm":"Erik Brannstrom","Branny":"Erik Brannstrom","Branstorm":"Erik Brannstrom","Sog":"Mads Sogaard","Sogg":"Mads Sogaard","Sogey":"Mads Sogaard","Sog Monster":"Mads Sogaard","Kassy":"Mark Kastelic","Big Kasty":"Mark Kastelic","D Cat":"Alex DeBrincat","Dee Cat":"Alex DeBrincat","Big Rig":"Chris Phillips","Elliott":"Brian Elliott","Hammond":"Andrew Hammond","Smith":"Zack Smith","White":"Colin White","Brown":"Connor Brown","Murray":"Matt Murray","Bishop":"Ben Bishop","Kelly":"Chris Kelly","Borocop":"Mark Borowiecki","Boro":"Mark Borowiecki","Dion":"Dion Phaneuf","A-Train":"Anton Volchenkov"},
     answers: [
       { text: "Brady Tkachuk", aliases: ["Tkachuk", "Brady"], tier: "plankton", points: 10,
         note: "Alex, Oct 2026: \"ofc brady fuckin scored\"" },
@@ -2540,7 +2540,7 @@ export const PROMPTS: Prompt[] = [
     names: "people",
     sources: ["MLB Stats API: every Toronto player with hitting or pitching stats for teamId 141, 1977-2026, ranked by games played for Toronto", "Recent moves: https://www.mlb.com/news/dylan-cease-blue-jays-deal", "Recent moves: https://www.mlb.com/news/shane-bieber-blue-jays-trade"],
     alsoValid: "BLUE_JAYS_PLAYERS",
-    listAliases: {"Rickey":"Rickey Henderson","Melky":"Melky Cabrera","Yunel":"Yunel Escobar","IKF":"Isiah Kiner-Falefa","Boomer":"David Wells","O-Dog":"Orlando Hudson","Yariel":"Yariel Rodriguez","Orelvis":"Orelvis Martinez","Eloy":"Eloy Jimenez"},
+    listAliases: {"Doc":"Roy Halladay","Superman":"Kevin Pillar","Rickey":"Rickey Henderson","Melky":"Melky Cabrera","Yunel":"Yunel Escobar","IKF":"Isiah Kiner-Falefa","Boomer":"David Wells","O-Dog":"Orlando Hudson","Yariel":"Yariel Rodriguez","Orelvis":"Orelvis Martinez","Eloy":"Eloy Jimenez"},
     answers: [
       { text: "Danny Jansen", aliases: ["Jansen"], tier: "rare", points: 60,
         note: "Alex, 2023, when Matt wanted him traded: \"Only a fake jays fan (Matt) would say such a thing\"." },
@@ -3532,6 +3532,7 @@ export const PROMPTS: Prompt[] = [
     id: "f1-winner",
     category: "F1",
     prompt: "Name an F1 driver who won a race since 2019",
+    names: "drivers",
     sources: ["Jolpica F1 API: every Grand Prix winner 2019 on"],
     alsoValid: "F1_GP_WINNERS",
     listAliases: {"Lewis":"Lewis Hamilton","Lando":"Lando Norris","Checo":"Sergio Pérez","Danny Ric":"Daniel Ricciardo","Seb":"Sebastian Vettel","Charles":"Charles Leclerc","George":"George Russell","Oscar":"Oscar Piastri","Carlos":"Carlos Sainz","Pierre":"Pierre Gasly","Kimi":"Andrea Kimi Antonelli","Daniel":"Daniel Ricciardo","Kimi Antonelli":"Andrea Kimi Antonelli","Valterri":"Valtteri Bottas","Valterri Bottas":"Valtteri Bottas"},
@@ -17228,7 +17229,7 @@ export const PROMPTS: Prompt[] = [
     names: "people",
     sources: ["Wikipedia: List of Toronto Raptors players, full roster table ranked by games played for Toronto"],
     alsoValid: "RAPTORS_PLAYERS",
-    listAliases: {"FVV":"Fred VanVleet","Steady Freddy":"Fred VanVleet","JV":"Jonas Valanciunas","T-Mac":"Tracy McGrady","Mo Pete":"Morris Peterson","Spicy P":"Pascal Siakam","The Claw":"Kawhi Leonard","Air Canada":"Vince Carter","Junkyard Dog":"Jerome Williams","JYD":"Jerome Williams","IQ":"Immanuel Quickley","Hedo":"Hedo Türkoğlu","Delon":"Delon Wright","Norm":"Norman Powell","Stormin' Norman":"Norman Powell","Jonas":"Jonas Valančiūnas","Bebe":"Lucas Nogueira","Sandro":"Sandro Mamukelashvili","Tracy":"Tracy McGrady","Precious":"Precious Achiuwa","Amir":"Amir Johnson","Yuta":"Yuta Watanabe","Steady Freddie":"Fred VanVleet","Red Rocket":"Matt Bonner","Red Mamba":"Matt Bonner"},
+    listAliases: {"The Dream":"Hakeem Olajuwon","FVV":"Fred VanVleet","Steady Freddy":"Fred VanVleet","JV":"Jonas Valanciunas","T-Mac":"Tracy McGrady","Mo Pete":"Morris Peterson","Spicy P":"Pascal Siakam","The Claw":"Kawhi Leonard","Air Canada":"Vince Carter","Junkyard Dog":"Jerome Williams","JYD":"Jerome Williams","IQ":"Immanuel Quickley","Hedo":"Hedo Türkoğlu","Delon":"Delon Wright","Norm":"Norman Powell","Stormin' Norman":"Norman Powell","Jonas":"Jonas Valančiūnas","Bebe":"Lucas Nogueira","Sandro":"Sandro Mamukelashvili","Tracy":"Tracy McGrady","Precious":"Precious Achiuwa","Amir":"Amir Johnson","Yuta":"Yuta Watanabe","Steady Freddie":"Fred VanVleet","Red Rocket":"Matt Bonner","Red Mamba":"Matt Bonner"},
     answers: [
       { text: "Kawhi Leonard", aliases: ["Kawhi", "The Klaw"], tier: "plankton", points: 10,
         note: "One year, one shot that bounced four times, one title, gone. Seven years later he came back. Ha ha ha ha." },
@@ -18760,6 +18761,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 driver since 2019",
     hint: "Anyone who started a Grand Prix from 2019 on.",
+    names: "drivers",
     rules: "Drivers in a season's standings (started a race) from 2019 on. Practice-only drivers don't count.",
     sources: ["Jolpica F1 API (the Ergast database), season standings 2019-2026, retrieved 2026-12-13"],
     alsoValid: "F1_DRIVERS",
@@ -19476,7 +19478,7 @@ export const PROMPTS: Prompt[] = [
     names: "people",
     sources: ["NHL stats API (api.nhle.com): every Blackhawks player, by games for the team, retrieved 2026-12-12", "Recent moves: https://www.nhl.com/news/topic/trade-coverage/2025-26-nhl-trades"],
     alsoValid: "BLACKHAWKS_PLAYERS",
-    listAliases: {"Tazer":"Jonathan Toews","Captain Serious":"Jonathan Toews","Kaner":"Patrick Kane","Big Buff":"Dustin Byfuglien","The Golden Jet":"Bobby Hull","Hallsy":"Taylor Hall","Razor":"Ray Emery","DCat":"Alex DeBrincat","Hoss":"Marian Hossa","Sharpie":"Patrick Sharp","Teuvo":"Teuvo Teravainen","Probie":"Bob Probert"},
+    listAliases: {"The Cat":"Alex DeBrincat","Flower":"Marc-Andre Fleury","Tazer":"Jonathan Toews","Captain Serious":"Jonathan Toews","Kaner":"Patrick Kane","Big Buff":"Dustin Byfuglien","The Golden Jet":"Bobby Hull","Hallsy":"Taylor Hall","Razor":"Ray Emery","DCat":"Alex DeBrincat","Hoss":"Marian Hossa","Sharpie":"Patrick Sharp","Teuvo":"Teuvo Teravainen","Probie":"Bob Probert"},
     answers: [
       { text: "Patrick Kane", aliases: ["Kane", "Kaner"], tier: "plankton", points: 10,
         note: "Scored the 2010 Cup winner, and for a while he was the only person in the building who knew." },
@@ -23085,6 +23087,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name an F1 driver Braedan brings up in the chat",
     hint: "More mentions, fewer points.",
+    names: "drivers",
     rules: "Counted from every message in our Discord export, Nov 2016 to Dec 2026.",
     answers: [
       { text: "Charles Leclerc", aliases: ["Leclerc", "Charles", "LeCrash"], tier: "plankton", points: 10,
@@ -23406,6 +23409,7 @@ export const PROMPTS: Prompt[] = [
     category: "Friend Group",
     prompt: "Name an F1 driver Jamie brings up in the chat",
     hint: "2026 messages. More mentions, fewer points.",
+    names: "drivers",
     rules: "Counted from our Discord export, to Dec 2026.",
     answers: [
       { text: "Max Verstappen", aliases: ["Max", "Verstappen"], tier: "plankton", points: 10,
@@ -27996,6 +28000,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 driver who took pole since 2019",
     hint: "Fastest in qualifying for a Grand Prix, 2019 to 2026.",
+    names: "drivers",
     rules: "Every driver who qualified first for a Grand Prix, 2019 through the 2026 season (Jolpica qualifying results): 15 drivers.",
     sources: ["Jolpica F1 API: qualifying position 1, every race 2019-2026","Wikipedia: 2022 São Paulo Grand Prix","Lijiang Tower, 2025-2026"],
     answers: [
@@ -30267,6 +30272,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 team principal since 2019",
     hint: "The boss on the pit wall, any team.",
+    names: "drivers",
     rules: "Everyone who ran an F1 team as team principal (or its stand-in title) from 2019 to December 2026, from each team's and person's Wikipedia article.",
     sources: ["Wikipedia: Category Formula One team principals", "Wikipedia: each team's article (Mercedes, Ferrari, Red Bull, McLaren, Alpine, Aston Martin, Williams, Haas, Audi/Sauber, Racing Bulls, Cadillac) and each principal's article","Lijiang Tower export (quotes)","F1 Wiki (f1.fandom.com): Maurizio Arrivabene, retrieved 2026-12-23"],
     answers: [
@@ -48829,10 +48835,11 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 world champion",
     hint: "Drivers only. Any year, 1950 to 2026.",
+    names: "drivers",
     rules: "Every World Drivers' Champion, 1950 to 2026 (36 drivers). Team titles don't count.",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","F1 Wiki (f1.fandom.com): World Championship Winning Drivers","Jolpica F1 API (the Ergast database)"],
     alsoValid: "F1_CHAMPIONS",
-    listAliases: {"Lewis":"Lewis Hamilton","Max":"Max Verstappen"},
+    listAliases: {"Clark":"Jim Clark","Lewis":"Lewis Hamilton","Max":"Max Verstappen"},
     headByHand: true,
     answers: [
       { text: "Lewis Hamilton", tier: "plankton", points: 10,
@@ -48905,6 +48912,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 driver who debuted since 2019",
     hint: "First Grand Prix start in 2019 or later. Practice drivers don't count.",
+    names: "drivers",
     rules: "Every driver whose first Grand Prix start came from Australia 2019 to Abu Dhabi 2026 (23 drivers).",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","F1 Wiki (f1.fandom.com)"],
     alsoValid: "F1_ROOKIES",
@@ -48970,6 +48978,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name a driver who raced for Red Bull in F1",
     hint: "The main team, 2005 to 2026. Test drivers don't count.",
+    names: "drivers",
     rules: "Everyone who started a Grand Prix for Red Bull Racing, 2005 to 2026 (15 drivers). The second team (Toro Rosso, AlphaTauri, Racing Bulls) doesn't count.",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","Jolpica F1 API (the Ergast database): constructors/red_bull/drivers"],
     alsoValid: "RED_BULL_F1_DRIVERS",
@@ -49024,6 +49033,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name a driver from Red Bull's second F1 team",
     hint: "Toro Rosso, AlphaTauri, RB or Racing Bulls. 2006 to 2026.",
+    names: "drivers",
     rules: "Everyone who started a Grand Prix for Toro Rosso, AlphaTauri, RB or Racing Bulls (19 drivers).",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","Jolpica F1 API (the Ergast database): constructors/toro_rosso, alphatauri, rb","F1 Wiki (f1.fandom.com): driver pages"],
     alsoValid: "RED_BULL_JUNIOR_DRIVERS",
@@ -49080,6 +49090,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name a driver who raced for Ferrari in F1",
     hint: "Any year, 1950 to 2026. Practice drivers don't count.",
+    names: "drivers",
     rules: "Everyone who started a championship Grand Prix in a Ferrari, private entries included (98 drivers).",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","Jolpica F1 API (the Ergast database): constructors/ferrari/drivers","F1 Wiki (f1.fandom.com): driver pages"],
     alsoValid: "FERRARI_F1_DRIVERS",
@@ -49161,6 +49172,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name one of Fernando Alonso's F1 team-mates",
     hint: "They raced in the same team, in the same race. 2001 to 2026.",
+    names: "drivers",
     rules: "Every driver who started a Grand Prix for the same team as Alonso in the same race: Minardi, Renault, McLaren, Ferrari, Alpine, Aston Martin (14 drivers).",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026"],
     alsoValid: "ALONSO_TEAM_MATES",
@@ -49216,11 +49228,12 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name a driver who won the Canadian Grand Prix",
     hint: "Championship races only, 1967 to 2026.",
+    names: "drivers",
     rules: "Every winner of a Canadian Grand Prix that counted for the championship, 1967 to 2026 (34 drivers).",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","Jolpica F1 API (the Ergast database): results/1"],
     alsoValid: "CANADIAN_GP_WINNERS",
     headByHand: true,
-    listAliases: {"Jackie Stuart":"Jackie Stewart","Denis Hulme":"Denny Hulme"},
+    listAliases: {"Stewart":"Jackie Stewart","Jackie Stuart":"Jackie Stewart","Denis Hulme":"Denny Hulme"},
     answers: [
       { text: "Lewis Hamilton", aliases: ["Lewis"], tier: "plankton", points: 10,
         note: "Seven times, a shared record. His first F1 win was here, in 2007." },
@@ -49288,6 +49301,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 race winner who never won the title",
     hint: "Any year, 1950 to 2026. They won a race but never a championship.",
+    names: "drivers",
     rules: "Every Grand Prix winner who isn't a World Champion, as of December 2026 (80 drivers). The Indy 500 counted for the championship from 1950 to 1960.",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","Jolpica F1 API (the Ergast database): results/1","F1 Wiki (f1.fandom.com): driver pages"],
     alsoValid: "F1_WINNERS_NO_TITLE",
@@ -49370,6 +49384,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 driver with a podium but no win",
     hint: "Any year, 1950 to 2026. Top three at least once, never first.",
+    names: "drivers",
     rules: "Every driver who finished in the top three of a Grand Prix but never won one, as of December 2026 (103 drivers). The Indy 500 counted from 1950 to 1960.",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026","Jolpica F1 API (the Ergast database): results/1, 2 and 3"],
     alsoValid: "F1_PODIUM_NO_WIN",
@@ -50067,6 +50082,7 @@ export const PROMPTS: Prompt[] = [
     category: "F1",
     prompt: "Name an F1 driver with F1 in the family",
     hint: "A parent, child, sibling, uncle or cousin who entered a Grand Prix too.",
+    names: "drivers",
     rules: "Every driver who entered a Grand Prix and has a relative who did too, in-laws included (62 drivers in f1db). Practice-only and other racing series don't count.",
     sources: ["f1db (github.com/f1db/f1db): every F1 race 1950-2026: family relationships","F1 Wiki (f1.fandom.com): driver pages"],
     alsoValid: "F1_FAMILIES",

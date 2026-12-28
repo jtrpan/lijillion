@@ -100,7 +100,7 @@ way, the user can verify if the autocorrect successfully autocorrected to what t
 - After every answer the reveal shows the tier, the points, and "counted as <canonical name>" when that isn't what was typed.
 
 ## Names (2026-12-29)
-Prompts whose answers are names say so: `names: "people"`, `"cast"` (characters) or `"titles"` (shows, games, channels). James's rule for a last name:
+Prompts whose answers are names say so: `names: "people"`, `"cast"` (characters), `"titles"` (shows, games, channels) or `"drivers"` (F1). James's rule for a last name:
 
 > if it's a "common"/"easily guessed"/"generic" last name - we dont give it. It requires the first and last name. Doug Smith. Mike Smith. You should
 > not be able to get free points or a free answer in Nerf This simply by guessing random last names like Smith, Cane, Bishop, etc. However, unique
@@ -109,24 +109,33 @@ Prompts whose answers are names say so: `names: "people"`, `"cast"` (characters)
 | typed | what happens |
 |---|---|
 | "Ovechkin": one person here has it | counts, at full points |
-| "Tkachuk": several do | the lowest-scoring of them goes in the box (on equal points the best known), with the first name selected: Enter takes him, typing "Brady" gets the other one. In Nerf This! a bare last name works once per question, also one that a single person has. After that: "Matthew Tkachuk's been said. Know another one?", and "Brady" finishes it. The words are the same whether or not there is another one: the second Tkachuk is for whoever knows that he exists. For the same reason the box never says "there are more" |
-| "Smith", "James", "Bishop": anybody would guess it | "“Smith” is too common on its own. First and last name, please." The same words whether or not the list has one. After that the first name alone is enough |
+| "Tkachuk": several do | the lowest-scoring of them goes in the box (on equal points the best known), with the first name selected: Enter takes him, typing "Brady" over it makes that Brady Tkachuk. In Nerf This! a bare last name works once per question, also one that a single person has. After that: "Matthew Tkachuk's been said. Know another one?", and it takes the full name. The words are the same whether or not there is another one: the second Tkachuk is for whoever knows that he exists. For the same reason the box never says "there are more" |
+| "Smith", "James", "Bishop": anybody would guess it | "“Smith” is too common on its own. First and last name, please." The same words whether or not the list has one. It takes the full name |
+| "Mike", "Brady", "Kevin": a first name | the same, also right after "Smith" or "Tkachuk" |
 
 James's summary (2026-12-29): "UNIQUE last names can be autocorrected to have a first name filled out for you, but can be used only once - and common last names
 will never have a first name autocorrected for you, but can be used multiple times", with a different first name each time.
+
+First names (2026-12-29): "this applies to first names too. You cant just spam Mike, Doug, Brady, Nathan, Kevin, Kyle, etc. and get autocorrected into last names.
+These first names are way too common."
 
 - **Too easy to guess** (`isGeneric`, `src/data/generic.json`, made by `scripts/generic.mjs`): one of the 500 commonest last names in the US or a
   common first name (US Census 1990), a first name that 12 or more players on our lists have, or an everyday English word (WordNet, plus the
   small words, days, peoples and famous places it leaves out or writes with a capital: "You", "Friday", "German", "York"). So Matthews, Curry, Brady
   and Price need their first name; Crosby, Kane and Ohtani don't. `KNOWN` in the script holds the exceptions.
+- **The rarer first names** (`isFirstName`: the rest of the census, and any that two players share, like "Braden" or "Antti") ask for the full name
+  too, unless somebody here has it as a last name or goes by it, written by hand ("Kobe", "Teemu", "Sid"). One of a kind ("LeBron", "Giannis",
+  "Dikembe") counts alone. A nickname from Wikipedia's lists that's just another first name is dropped, in the source step and here: they have
+  "Doug" for Wayne Gretzky, "Kevin" for Jyrki Jokipakka and "Gary" for Carey Price.
 - **People**: a hand-written alias that's only a generic first or last name doesn't count either. Nicknames that are everyday words do ("Rocket").
   Somebody whose whole name is one word (Drake, a band called Rush) counts by it. "Alex" and "Alexander" Ovechkin are one person.
 - **Characters**: somebody people really know by one word counts: every hand-written answer and alias ("Mike" on Stranger Things), the famous head of
   the list, on a ranked list codenames in its best-known twentieth ("Bishop", "Blade" on Marvel), and the words in the prompt's `alone`
   ("Todd" on The Simpsons). The other Garys and Bobs need their full name.
 - **Titles**: a one-word everyday title counts for the games and shows people know, not for the 200,000 others.
-- **F1 isn't a `names` prompt**: a driver goes by the last name. Nor are the group and campaign prompts, where James himself can be the answer, or
-  gamer tags.
+- **Drivers** go by the last name, so any of those is enough ("Hamilton", "Hunt"). A common first name isn't ("Max", "Lewis", "Kevin"); "Lando" and
+  "Kimi" are. A last name that's a common first name counts for the known ones ("Russell"), not for a Team Wipe nobody meant (Jimmy Bryan).
+- **No `names`**: the group and campaign prompts, where James himself can be the answer, and gamer tags.
 - A new list of people needs `names: "people"`. Then look at `alone` and the hand aliases, and add golden cases: `accept`, `reject`, and `ask` for a
   real name that isn't enough on its own.
 

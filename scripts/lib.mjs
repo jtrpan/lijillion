@@ -241,14 +241,22 @@ export async function wikiNicks(page) {
   }
   return out;
 }
-/** Nicknames exactly one player on this list has. */
+let FIRST;
+/** "Doug", "Kevin", "Darryl": a common name, all of it (src/data/generic.json). */
+const isFirstName = (n) => {
+  const g = (FIRST ??= ((x) => new Set(`${x.names} ${x.lasts} ${x.firsts}`.split(" ")))(JSON.parse(readFileSync(new URL("../src/data/generic.json", import.meta.url), "utf8"))));
+  return !/[ -]/.test(n) && g.has(key(n));
+};
+/** Nicknames exactly one player on this list has. Not the ones that are just another first name: Wikipedia has "Doug" for Wayne Gretzky and
+ *  "Kevin" for Jyrki Jokipakka, so anybody who tried a few names scored (James, 2026-12-29). A real one ("Sid") goes in prompts.ts by hand. */
 export function onlyOne(pairs, names, aliases) {
   const have = new Map(names.map((n) => [key(n), n])), by = new Map();
   for (const [nick, who] of pairs) if (have.has(key(who))) by.set(nick, new Set([...(by.get(nick) ?? []), have.get(key(who))]));
   for (const [nick, s] of by) {
     const [who] = s;
-    if (s.size === 1 && !have.has(key(nick)) && !Object.hasOwn(aliases, nick)) aliases[nick] = who;
-    const full = `${nick} ${surname(who)[0]}`; // "Robbie Alomar"
+    const first = isFirstName(nick), full = `${nick} ${surname(who)[0]}`; // "Robbie Alomar"
+    if (first && isFirstName(surname(who)[0] ?? "")) continue; // "Gary Price"
+    if (!first && s.size === 1 && !have.has(key(nick)) && !Object.hasOwn(aliases, nick)) aliases[nick] = who;
     if (/^[A-Z][a-z]+$/.test(nick) && s.size === 1 && !have.has(key(full))) aliases[full] ??= who;
   }
   return aliases;

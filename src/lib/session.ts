@@ -46,19 +46,17 @@ const isRoom = (x: unknown): x is Room => {
 };
 
 /** One guess, for this room. A bare last name works once: when he's been said, it asks for another one, in the same words whether or not there is one,
- *  because whoever wants the second Tkachuk has to know that he exists (James). His own first name still finishes it, and it costs only time. */
-function look(r: Room, p: Prompt, text: string, asked?: string): Outcome {
-  const o = judge(p, clean(text, 80), { canRetry: true, asked });
+ *  because whoever wants the second Tkachuk has to know that he exists (James). It takes his full name, "Brady" is no answer, and asking costs only time. */
+function look(r: Room, p: Prompt, text: string): Outcome {
+  const o = judge(p, clean(text, 80), { canRetry: true });
   if ((p.names !== "people" && p.names !== "cast") || !o.points || !r.said.some((x) => x.k === key(o.matched!))) return o;
   const last = o.asked ?? lastNames(o.matched!).find((l) => distance(key(l), key(o.input), 2) <= 2);
   return last ? { id: p.id, input: last, tier: "miss", points: 0, retry: true, asked: last, message: `${o.matched}'s been said. Know another one?` } : o;
 }
 
 /** What the host makes of a guess, or of any guess on its way there. `live`: only a check online can tell. */
-function verdict(r: Room, id: string, act: Extract<Act, { do: "answer" }>, p: Prompt): { o: Outcome; live: boolean } {
-  // "Mike" after "“Smith” is too common". Browsers with the answers do this before they send anything (aim); a tab from before 29 Dec 2026 doesn't.
-  const asked = r.events.findLast((e) => e.kind === "ask" && e.who === id && e.q === p.id)?.text;
-  let o = look(r, p, act.text, asked);
+function verdict(r: Room, act: Extract<Act, { do: "answer" }>, p: Prompt): { o: Outcome; live: boolean } {
+  let o = look(r, p, act.text);
   if (act.raw && o.fixed && !o.retry) o = { ...o, points: 0, tier: "miss", matched: undefined, message: tipFor(o), retry: true };
   const last = promptById(r.asked.at(-2) ?? "");
   return { o: late(o, last && isReady(last) ? last : undefined, p), live: o.tier === "miss" && !o.retry && !!p.live };
@@ -71,8 +69,6 @@ export class Session {
   typing: Record<string, string> = {};
   /** My own wrong guesses this match, for "should count!". */
   misses: { q: string; text: string }[] = [];
-  /** The word that my last question was about, and the prompt it was on. */
-  private asked = { q: "", word: "" };
   failed = false;
   loading = false;
   code: string;
@@ -166,9 +162,8 @@ export class Session {
   aim(text: string): { send: string; raw?: boolean } | { send?: undefined; box: string; tip: string; loose: number } {
     const r = this.room, q = r?.q, p = q && promptById(q.id), t = clean(text, 80);
     if (!p || !isReady(p)) return { send: t, raw: true };
-    const asked = this.asked.q === p.id ? this.asked.word : "", o = look(r!, p, t, asked);
-    if (!o.retry && !o.fixed) return { send: asked && o.points ? o.matched! : t }; // "Brady" goes out as Brady Tkachuk
-    if (o.asked) this.asked = { q: p.id, word: o.asked };
+    const o = look(r!, p, t);
+    if (!o.retry && !o.fixed) return { send: t };
     logGuess("Nerf This!", `Q${q.n}`, p.prompt, t, o);
     return { box: o.fixed ?? o.input, tip: tipFor(o), loose: loose(o) };
   }
@@ -208,7 +203,7 @@ export class Session {
       if (!p || !isReady(p) || i < 0) break;
       const [x] = left.splice(i, 1);
       if (x.act.over || (x.act.q ?? p.id) !== p.id) break;
-      const v = x.o ? { o: x.o, live: false } : verdict(r, x.who, x.act, p);
+      const v = x.o ? { o: x.o, live: false } : verdict(r, x.act, p);
       if (v.live) continue;
       x.o = v.o;
       if (r === b) r = structuredClone(b);
@@ -330,7 +325,7 @@ export class Session {
     if (act.do === "answer") {
       const text = clean(act.text, 80), p = r.q && promptById(r.q.id);
       if (text && p && r.phase === "round" && r.holder === id && r.turn === act.turn && (act.q ?? p.id) === p.id) {
-        const { o, live } = verdict(r, id, act, p);
+        const { o, live } = verdict(r, act, p);
         if (live) void liveCheck(p, text).then((l) => { if (this.hosting) answer(r, this.fuse, id, act.turn, l ?? o, Date.now()), this.push(); });
         else answer(r, this.fuse, id, act.turn, o, Date.now());
       }
@@ -439,7 +434,6 @@ export class Session {
         logGuess("Nerf This!", `Q${b.q?.n ?? ""}`, p.prompt, e.text, { id: p.id, input: e.text, tier: e.tier ?? "miss", points: e.points ?? 0, matched: e.matched, message: "", retry: e.kind === "ask" });
         if (e.kind === "miss" && !this.misses.some((m) => m.q === p.id && m.text === e.text)) this.misses = [...this.misses, { q: p.id, text: e.text }].slice(-6);
       }
-      if (e.kind === "ask" && e.who === this.me.id) this.asked = { q: e.q, word: e.text ?? "" };
       if (!this.shown.delete(sign(e))) show(e);
     }
     this.lastSeq = Math.max(this.lastSeq, b.events.at(-1)?.seq ?? 0);

@@ -61,8 +61,8 @@ function answers(): Plugin {
         (files[f] ??= []).push(veiled([id, body]));
       }
       for (const f in files) out.set(f, file(files[f]));
-      const { words } = JSON.parse(readFileSync(COMMON, "utf8")), { names: easy, proper } = JSON.parse(readFileSync(GENERIC, "utf8"));
-      out.set("common.txt", file([veiled({ words, names: easy, proper })])); // one piece: tabs from before 29 Dec 2026 add up the words of each
+      const { words } = JSON.parse(readFileSync(COMMON, "utf8")), { names: easy, lasts, firsts, proper } = JSON.parse(readFileSync(GENERIC, "utf8"));
+      out.set("common.txt", file([veiled({ words, names: easy, lasts, firsts, proper })])); // one piece: tabs from before 29 Dec 2026 add up the words of each
       const used = new Set(prompts.map((p) => p.alsoValid));
       const head = `${minifySync("veil.js", stripTypeScriptTypes(readFileSync(VEIL, "utf8")).replaceAll("export const", "const")).code}\nexport default[\n`;
       for (const f of readdirSync(LISTS)) {

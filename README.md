@@ -101,7 +101,7 @@ How matching works (details: [`docs/MATCHING_DESIGN.md`](docs/MATCHING_DESIGN.md
   typed word isn't a real word or a common name: typing "Karen" never turns into Garen. A corrected answer always scores its full tier.
 - On prompts that ask for people (`names: "people"`) a last name counts alone if only one person there has it ("Ovechkin"). If several do
   ("Tkachuk"), the lowest-scoring one goes in the box and the player can change the first name. One that anybody could guess ("Smith",
-  "Bishop") needs the first name too. How it was typed never changes the points.
+  "Bishop") needs the first name too, and a common first name ("Mike") never counts alone for a real person. How it was typed never changes the points.
 - Off-list answers are a **Miss**, like in Krillion: the lists are meant to be complete. Part of a listed name counts if
   it's at least half of it ("Bronze Dragon" → "Adult Bronze Dragon"). If a part fits two answers, the game asks
   "Which one?".

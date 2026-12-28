@@ -320,7 +320,7 @@ test("how it was typed never changes the points: a last name, a nickname and a t
 
 test("a last name anybody would guess never scores alone, on any prompt that asks for a person", () => {
   // James: "You should not be able to get free points or a free answer in Nerf This simply by guessing random last names like Smith, Cane, Bishop, etc."
-  const words = [...GENERIC.names.split(" "), "cane", "bishop", "stone", "price", "king", "love", "sale", "judge"], paid: string[] = [];
+  const words = [...GENERIC.names.split(" "), ...GENERIC.lasts.split(" "), "cane", "bishop", "stone", "price", "king", "love", "sale", "judge"], paid: string[] = [];
   for (const p of PEOPLE) {
     const alone = new Set(p.alone?.map(key));
     for (const w of words) {
@@ -338,12 +338,36 @@ test("a last name anybody would guess never scores alone, on any prompt that ask
   assert.equal(say("nhl-player-ever", "Smiht"), say("nhl-player-ever", "Smith")); // autocorrect never adds a Doug
   assert.equal(judge(get("nhl-player-ever"), "Smiht", { canRetry: true }).fixed, "Smith");
   assert.ok(judge(get("nhl-player-ever"), "Doug Smith").points > 0);
-  // The first name finishes it, and a wrong one doesn't.
-  assert.equal(judge(get("nhl-player-ever"), "Doug", { canRetry: true, asked: "Smith" }).matched, "Doug Smith");
-  assert.equal(judge(get("nba-player"), "Stephen", { canRetry: true, asked: "Curry" }).matched, "Stephen Curry");
-  assert.equal(judge(get("nba-player"), "Curry Stephen", { canRetry: true, asked: "Curry" }).matched, "Stephen Curry");
-  assert.equal(judge(get("nba-player"), "Zzyzx", { canRetry: true, asked: "Curry" }).points, 0);
-  assert.equal(judge(get("nba-player"), "Karen", { canRetry: true, asked: "Curry" }).points, 0);
+});
+
+test("a common first name never scores alone for a real person", () => {
+  // James: "this applies to first names too. You cant just spam Mike, Doug, Brady, Nathan, Kevin, Kyle, etc. and get autocorrected into last names."
+  const HIS = ["Mike", "Doug", "Brady", "Nathan", "Kevin", "Kyle"];
+  // ...and what Wikipedia lists as nicknames: "Doug" for Wayne Gretzky, "Kevin" for Jyrki Jokipakka. James: "How tf did Kevin become Jyrki".
+  const NICKS = ["Wendy", "Gerald", "Darryl", "Larry", "Homer", "Johnny", "John", "Alfredo", "Rex", "Jimmy", "Eddie", "Archie", "Douglas", "Gary", "Henry", "Curtis"], rare = GENERIC.firsts.split(" ");
+  const real = [...PEOPLE, ...PLAYABLE.filter((p) => p.names === "drivers")], paid: string[] = [];
+  assert.ok(real.some((p) => p.id === "f1-driver") && real.some((p) => p.id === "panthers-player"));
+  for (const p of real) for (const w of [...HIS, ...NICKS, "Max", "Lewis", "Vince"]) { const o = judge(p, w, { canRetry: true }); if (o.points || (p.names === "people" && !o.retry) || /[A-Z].* [A-Z]/.test(o.fixed ?? "")) paid.push(`[${p.id}] ${w} → ${o.matched ?? o.message}`); }
+  assert.deepEqual(paid, []);
+  // The rarer ones ("Braden", "Antti") only where somebody goes by it, written by hand ("Kobe", "Teemu"), or where it's a last name.
+  for (const p of PEOPLE) {
+    const ok = new Set([...p.answers.flatMap((a) => [a.text, ...(a.aliases ?? [])]), ...Object.keys(p.listAliases ?? {}), ...(p.alone ?? [])].map(key));
+    for (const w of rare) { const o = judge(p, w, { canRetry: true }); if (o.points && !o.fixed && !ok.has(w) && !index(p).last.has(w) && key(o.matched!) !== w) paid.push(`[${p.id}] ${w} → ${o.matched}`); }
+  }
+  assert.deepEqual(paid, []);
+  const at = (id: string, s: string) => judge(get(id), s, { canRetry: true });
+  // The same words whether or not somebody here has it, and the full name does count, misspelled or not.
+  assert.equal(at("panthers-player", "Brady").message, "“Brady” is too common on its own. First and last name, please.");
+  assert.equal(at("hart-winner", "Brady").message, at("panthers-player", "Brady").message);
+  assert.equal(at("panthers-player", "Brady Tkachuk").points, 30);
+  for (const s of ["Bradey Tkachuk", "Brady Tkachuck"]) assert.equal(at("panthers-player", s).fixed, "Brady Tkachuk");
+  // One of a kind, or what everybody calls him.
+  for (const [id, s, who] of [["nba-player", "LeBron", "LeBron James"], ["nba-player", "Kobe", "Kobe Bryant"], ["nba-player", "Giannis", "Giannis Antetokounmpo"], ["nhl-player-ever", "Sid", "Sidney Crosby"], ["nhl-player-ever", "Ovi", "Alex Ovechkin"], ["nhl-player-ever", "Gretz", "Wayne Gretzky"], ["jays-player", "Doc", "Roy Halladay"], ["mlb-mvp", "A-Rod", "Alex Rodriguez"], ["f1-driver", "Lando", "Lando Norris"], ["f1-driver", "Russell", "George Russell"], ["f1-champion", "Hunt", "James Hunt"]])
+    assert.equal(at(id, s).matched, who, s);
+  assert.equal(at("f1-driver", "Alonzo").matched, "Fernando Alonso"); // a last name misspelled, not a first name
+  // Characters: the ones people know by it, at their normal points, and nobody from a copied list.
+  for (const [id, who] of [["stranger-things-character", "Mike Wheeler"], ["breaking-bad-character", "Mike Ehrmantraut"], ["friends-character", "Mike Hannigan"]]) assert.ok(at(id, "Mike").matched === who && at(id, "Mike").points === at(id, who).points, id);
+  for (const id of ["simpsons-character", "family-guy-character", "south-park-character", "spongebob-character", "marvel-character"]) assert.equal(at(id, "Mike").points, 0, id);
 });
 
 test("a last name only one person has counts alone, one that several have is the lowest-scoring of them, and a second Enter takes it", () => {
@@ -355,13 +379,12 @@ test("a last name only one person has counts alone, one that several have is the
   // Misspelled: the box gets the full name, so they see who they're getting.
   assert.equal(at("nhl-player-ever", "Ovechkni").fixed, "Alex Ovechkin");
   assert.equal(at("nhl-player-ever", "Mathew Tkachuck").fixed, "Matthew Tkachuk");
-  // Shared: Matthew on the Panthers (10 points, Brady is 85), and Brady is one word away.
+  // Shared: Matthew on the Panthers (10 points, Brady is 30).
   for (const s of ["Tkachuk", "Tkachuck"]) {
     const o = at("panthers-player", s);
     assert.deepEqual([o.fixed, o.asked, o.points, o.retry], ["Matthew Tkachuk", "Tkachuk", 10, undefined]);
     assert.equal(o.fixed!.slice(0, loose(o)), "Matthew"); // selected: typing goes over it
   }
-  assert.equal(at("panthers-player", "Brady", { asked: "Tkachuk" }).matched, "Brady Tkachuk");
   const first = at("nhl-player-ever", "Tkachuk"); // all three pay the same there: the best known
   assert.equal(first.fixed, "Matthew Tkachuk");
   assert.equal(judge(nhl, "Tkachuk").points, first.points); // at the buzzer it counts

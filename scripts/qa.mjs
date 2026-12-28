@@ -261,7 +261,7 @@ try {
     const ix = index(p), es = [...ix.exact.values()], at = (e) => judge(p, e.s, { canRetry: true });
     const shared = es.find((e) => e.who?.length > 1 && at(e).fixed && at(e).fixed.endsWith(` ${e.s}`) && e.who.some((a) => a.points && a.text !== at(e).fixed && a.text.endsWith(` ${e.s}`) && a.text.split(" ").length === 2));
     const alone = es.find((e) => e.who?.length === 1 && e.s.length > 7 && /^[A-Z][a-z]+$/.test(e.s) && at(e).points && !at(e).fixed && judge(p, slip(e.s), { canRetry: true }).fixed === at(e).matched);
-    const easy = p.answers.map((a) => a.text.split(" ")).find((w) => w.length === 2 && judge(p, w[1], { canRetry: true }).retry && judge(p, w[0], { canRetry: true, asked: w[1] }).points && !judge(p, w[0], { canRetry: true, asked: w[1] }).fixed);
+    const easy = p.answers.map((a) => a.text.split(" ")).find((w) => w.length === 2 && w.every((x) => judge(p, x, { canRetry: true }).retry) && judge(p, w.join(" "), { canRetry: true }).points);
     if (!shared || !alone || !easy) return;
     const first = at(shared).fixed, other = shared.who.find((a) => a.points && a.text !== first && a.text.endsWith(` ${shared.s}`) && a.text.split(" ").length === 2);
     return { shared: shared.s, first, other: other.text, alone: alone.s, full: at(alone).matched, easy };
@@ -298,10 +298,13 @@ try {
       const left = async () => Number((await page.getByRole("timer").innerText()).match(/[\d.]+/)?.[0]), before = await left();
       await page.clock.runFor(3000);
       here("...while the clock keeps running", (await left()) < before, `${before} → ${await left()}`);
-      await page.keyboard.type(n.easy[0]);
+      await page.keyboard.type(n.easy[0]); // over the selected last name
       await page.keyboard.press("Enter");
+      here(`...and "${n.easy[0]}" alone is no answer either`, (await seen(page.getByText(`“${n.easy[0]}” is too common on its own. First and last name, please.`))) && (await selected(page)) === n.easy[0] && await open());
       const full = n.easy.join(" ");
-      here(`...then "${n.easy[0]}" is enough: ${full}, at full points`, (await seen(page.getByText("You said “"))) && (await saved(page))[day].outcomes[0].points === judge(p, full).points, JSON.stringify((await saved(page))[day].outcomes[0]));
+      await page.keyboard.type(full);
+      await page.keyboard.press("Enter");
+      here(`...it takes ${full}, at full points`, (await seen(page.getByText("You said “"))) && (await saved(page))[day].outcomes[0].points === judge(p, full).points, JSON.stringify((await saved(page))[day].outcomes[0]));
       here("no errors", !errors.length, errors.join(" | "));
       await close();
     }));
@@ -586,8 +589,10 @@ try {
     await say(y.page, "Tkachuk");
     check("bomb names: the same last name from the next player: he's been said, and it doesn't say who's left", (await shown(y.page.getByText("Matthew Tkachuk's been said. Know another one?"))) && (await picked(y)) === "Tkachuk" && !/Brady|Keith/.test(await y.page.locator("main").innerText()), await box(y));
     await shot(y.page, "bomb-names-said"); low.push(...await lowContrast(y.page)); small.push(...await smallTargets(y.page));
-    await y.page.keyboard.type("Brady"); await y.page.keyboard.press("Enter");
-    check("...and Brady is enough", (await has(x)) && await shown(x.page.getByLabel("Already said").getByText("Brady Tkachuk")));
+    await y.page.keyboard.type("Brady"); await y.page.keyboard.press("Enter"); // over the selected last name
+    check("...Brady alone is no answer, and costs nothing", (await shown(y.page.getByText("“Brady” is too common on its own."))) && (await picked(y)) === "Brady" && (await holding(y.page).count()) === 1);
+    await y.page.keyboard.type("Brady Tkachuk"); await y.page.keyboard.press("Enter");
+    check("...Brady Tkachuk is", (await has(x)) && await shown(x.page.getByLabel("Already said").getByText("Brady Tkachuk")));
     await say(x.page, "Smith");
     check("bomb names: Smith needs a first name", (await shown(x.page.getByText("“Smith” is too common on its own."))) && (await holding(x.page).count()) === 1);
     await say(x.page, "Ovechkni");

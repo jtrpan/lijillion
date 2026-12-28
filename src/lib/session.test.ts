@@ -162,7 +162,7 @@ test("Nerf This! over a bad line", { concurrency: true }, async (t) => {
     await until("the host agrees", () => holders(l) === "00");
   }));
 
-  tests.push(t.test("one last name, two players: it's worth one answer, and the next brother takes a first name", async (t) => {
+  tests.push(t.test("one last name, two players: it's worth one answer, and the next brother takes his full name", async (t) => {
     const l = await lobby(t, [{ ms: 20 }, { ms: 20 }, { ms: 20 }], "nhl-player-ever"), [a, b, c] = l.seats;
     const one = a.aim("Tkachuk");
     assert.ok(one.send === undefined && one.box === "Matthew Tkachuk" && one.box.slice(0, one.loose) === "Matthew", JSON.stringify(one));
@@ -170,13 +170,17 @@ test("Nerf This! over a bad line", { concurrency: true }, async (t) => {
     await until("it's 1's turn", () => holders(l) === "111");
     for (const s of ["Tkachuk", "tkachuck"]) // it doesn't roll on to Brady, and doesn't say that there is one
       assert.deepEqual(b.aim(s), { box: "Tkachuk", tip: "Matthew Tkachuk's been said. Know another one?", loose: 7 });
-    assert.equal(b.aim("Brady").send, "Brady Tkachuk"); // the first name is enough
-    l.pass(1, "Brady Tkachuk");
+    for (const s of ["Brady", "Mike", "Doug", "Nathan", "Kevin", "Kyle"]) { // no first name is, not even the right one (James)
+      const v = b.aim(s);
+      assert.ok(v.send === undefined && v.box === s && v.tip === `“${s}” is too common on its own. First and last name, please.`, JSON.stringify(v));
+    }
+    l.pass(1, b.aim("Brady Tkachuk").send!);
     await until("it's 2's turn", () => holders(l) === "222");
     // Too easy to guess: it stays with whoever typed it, and costs nothing.
     const s = c.aim("Smith");
     assert.ok(s.send === undefined && s.box === "Smith" && /too common/.test(s.tip), JSON.stringify(s));
-    assert.equal(c.aim("Doug").send, "Doug Smith");
+    for (const s of ["Mike", "Doug", "Brady", "Nathan", "Kevin", "Kyle"]) assert.equal(c.aim(s).send, undefined, s);
+    assert.equal(c.aim("Doug Smith").send, "Doug Smith");
     c.room!.said.push({ who: "0", text: "Alex Ovechkin", tier: "plankton", k: key("Alex Ovechkin") });
     for (const s of ["Ovechkin", "Ovechkni"]) // the same words for a name that nobody else has
       assert.deepEqual(c.aim(s), { box: "Ovechkin", tip: "Alex Ovechkin's been said. Know another one?", loose: 8 });
@@ -191,7 +195,9 @@ test("Nerf This! over a bad line", { concurrency: true }, async (t) => {
     await until("it's 1's turn", () => holders(l) === "11");
     await old(1, "Smith"); // as it was typed: no aim() there
     assert.deepEqual([last().kind, last().text, l.host.room.holder], ["ask", "Smith", "1"]);
-    await old(1, "Doug"); // the question was about Smith
+    await old(1, "Doug"); // the same for a first name
+    assert.deepEqual([last().kind, last().text, l.host.room.holder, l.host.room.q!.slip], ["ask", "Doug", "1", undefined]);
+    await old(1, "Doug Smith");
     assert.deepEqual([last().kind, last().matched, l.host.room.holder], ["pass", "Doug Smith", "0"]);
     await until("it's 0's turn", () => holders(l) === "00");
     await old(0, "Matthew Tkachuk");

@@ -2,6 +2,7 @@
 import type { Prompt } from "../data/prompts.ts";
 import JAMES from "../data/james.json" with { type: "json" };
 import { getList } from "./lists.ts";
+import { index } from "./match.ts";
 import { judge, key, TIERS, validAnswers } from "./scoring.ts";
 
 /** Everything wrong with one prompt's shape: counts, tiers, the Play of the Game, collisions, list references. */
@@ -44,8 +45,8 @@ export function jamesFailures(p: Prompt): string[] {
   for (const w of JAMES.words) {
     const o = judge(p, w);
     if (o.tier === "miss") continue;
-    // Ships, planes and circuits go by one word ("Betty" is a bomber); of people and characters only the ones written in `alone` do.
-    const generated = o.how === "listAlias" && o.points > TIERS.schooler.points && (p.names ? !p.alone?.some((a) => key(a) === key(w)) : !getList(p.alsoValid)?.shortForms);
+    // Ships, planes and circuits go by one word ("Betty" is a bomber), and F1 drivers by the last name ("Russell"); of people and characters only the ones written in `alone` do.
+    const generated = o.how === "listAlias" && o.points > TIERS.schooler.points && (p.names === "drivers" ? !index(p).last.has(key(w)) : p.names ? !p.alone?.some((a) => key(a) === key(w)) : !getList(p.alsoValid)?.shortForms);
     if (o.how === "fuzzy" || o.how === "partial" || generated) out.push(`[${p.id}] "${w}" → ${o.matched} (${o.tier}, ${o.how})`);
   }
   return out;

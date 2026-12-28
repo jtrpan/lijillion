@@ -44,7 +44,7 @@ function fuzz() {
 /**
  * One prompt: big text, countdown, one answer that scores. No pause, no skip; an empty Enter does nothing.
  * A misspelled answer comes back in the box with the spelling fixed, a last name that several people have with a first name, and a second
- * Enter sends it. One that's too easy to guess ("Smith") asks for the first name. All of that costs nothing but time: the clock keeps running.
+ * Enter sends it. One that's too easy to guess ("Smith", "Brady") asks for the full name. All of that costs nothing but time: the clock keeps running.
  * A wrong answer doesn't end the shot either, like Krillion: only the first answer that scores locks in, and the clock is the only limit.
  */
 function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; seconds: number; label: string; match: string; onSubmit: (o: Outcome) => void }) {
@@ -55,7 +55,6 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   const left = Math.max(0, deadline - useNow(100));
   const sent = useRef(false);
   const box = useRef<HTMLInputElement>(null);
-  const asked = useRef(""); // the word it wants the rest of the name for
   const typed = useRef(""); // what was in the box before its spelling was fixed: the same again means that wasn't it
   const misses = useRef<string[]>([]);
   const missed = (o?: Outcome) => {
@@ -72,7 +71,7 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
     if (left > 0 || checking.current) return;
     // Time's up: an answer typed in time still counts if it scores (Krillion accepts it too), else it's a whiff with no answer.
     // So do one with a spelling mistake and a last name that several people have. "Smith" is still half an answer.
-    const o = text.trim() ? judge(prompt, text, { canRetry: true, asked: asked.current }) : undefined;
+    const o = text.trim() ? judge(prompt, text, { canRetry: true }) : undefined;
     if (!o?.retry) missed(o);
     send(o && o.tier !== "miss" ? o : timeoutOutcome(prompt));
   });
@@ -106,7 +105,7 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   }, [secs]);
   const shoot = async () => {
     if (checking.current) return;
-    const o = judge(prompt, text, { canRetry: true, asked: asked.current, asTyped: key(text) === typed.current });
+    const o = judge(prompt, text, { canRetry: true, asTyped: key(text) === typed.current });
     if (o.tier === "miss" && !o.retry && prompt.live) {
       checking.current = true;
       setCheckingUi(true);
@@ -118,7 +117,6 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
     logGuess(match, label, prompt.prompt, text, o);
     if (o.retry || o.fixed) {
       typed.current = o.fixed ? key(text) : "";
-      asked.current = o.asked ?? asked.current;
       play("key");
       flushSync(() => (setText(o.fixed ?? text), setHint(tipFor(o))));
       pick(box.current, loose(o));
