@@ -889,7 +889,9 @@ try {
     const read = (dir) => readdirSync(join(DIST, dir)).filter((f) => /\.(js|txt)$/.test(f) && !/^common\b/.test(f)).map((f) => readFileSync(join(DIST, dir, f), "utf8")).join("\n").replace(/[A-Z0-9_]+\.json/g, ""); // list file names (BLACKPINK_SONGS.json) are no answers
     const open = ["lib/daily.ts", "lib/music.ts", "lib/scoring.ts", "components/StartScreen.tsx", "components/Climb.tsx", "lib/climb.ts"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"); // pack and theme names ("Hearthstone") and the start screen ("China 2027 awaits"), the tower's zone names ("Control Center") and rank messages are no secret
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
-    const leaks = (js, every) => all.filter((t, i) => i % every === 0 && js.includes(t));
+    // Whole words only: React's own "glyphOrientationHorizontal" isn't the answer "Orientation". "\\n" in a string ends a word too.
+    const says = (js, t) => { for (let at = js.indexOf(t); at >= 0; at = js.indexOf(t, at + 1)) if ((!/\p{L}/u.test(js[at - 1] ?? "") || /\\[nrt]/.test(js.slice(at - 2, at))) && !/\p{L}/u.test(js[at + t.length] ?? "")) return true; return false; };
+    const leaks = (js, every) => all.filter((t, i) => i % every === 0 && says(js, t));
     const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/answers"), 60)])];
     check("no answer or fun fact in plain text in dist", !found.length, found.slice(0, 12).join(", "));
   });
