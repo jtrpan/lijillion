@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type FormEvent, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { packPool, promptById } from "../lib/daily.ts";
 import { hasAnswers, loadAnswers } from "../lib/lists-browser.ts";
@@ -286,7 +286,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
   const [text, setText] = useState("");
   const [armed, setArmed] = useState(false); // Enter while reading: it's thrown the moment the fuse is lit
   const [tip, setTip] = useState(""); // why it's still in my box: the spelling was fixed, or a last name isn't enough
-  const box = useRef<HTMLInputElement>(null);
+  const box = useRef<HTMLInputElement>(null), back = useRef<Ev>(undefined);
   const me = s.seat!, holder = room.seats.find((x) => x.id === room.holder);
   const round = room.phase === "round", reading = room.phase === "read", mine = room.holder === me.id, myTurn = round && mine;
   const write = (t: string) => {
@@ -298,10 +298,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     const own = e.who === me.id;
     if (e.kind === "cleared" || e.kind === "fresh" || (e.kind === "pop" && !stays(r, e.q))) write(""); // what was typed for the old question goes too
     if (e.kind === "cleared" || e.kind === "fresh" || e.kind === "pop") setTip("");
-    if (own && e.kind === "ask") { // the host had to look at it, because my answers weren't in yet: back in the box, unless they've typed on
-      setText((t) => t || (e.text ?? ""));
-      setTimeout(() => box.current?.value === e.text && pick(box.current, e.loose ?? 0));
-    }
+    if (own && e.kind === "ask") setText((t) => t || (e.text ?? "")), (back.current = e); // the host had to look at it, because my answers weren't in yet: back in the box, unless they've typed on
     if (e.kind === "pass") playSound({ tier: e.tier, points: e.points, input: e.text } as Outcome);
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
     if (e.kind === "heart") play("ding", false);
@@ -311,6 +308,12 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
       if (own) navigator.vibrate?.([200, 80, 300]);
     }
   };
+  useLayoutEffect(() => {
+    const e = back.current;
+    if (!e || !text) return; // not in the box yet
+    back.current = undefined;
+    if (text === e.text) pick(box.current, e.loose ?? 0);
+  });
   /** Ready to go? If not, it's back in the box with the spelling fixed, or it needs a first name: nothing is sent, and the mech stays. */
   const aim = () => {
     const a = s.aim(text);

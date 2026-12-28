@@ -275,7 +275,7 @@ try {
     let day = "2026-12-29";
     while (!(diveFor(day)[0].names === "people" && surnames(diveFor(day)[0]))) day = addDays(day, 1);
     const p = diveFor(day)[0], n = surnames(p);
-    await Promise.all(["iphone15", "desktop"].map(async (size) => {
+    for (const size of ["iphone15", "desktop"]) {
       const { page, errors, close } = await player({ size, at: `${day}T10:00:00` });
       const here = (what, ok, detail) => check(`${size}: ${what}`, ok, detail), open = async () => !(await page.getByText("You said “").count()) && !(await page.getByText("Keep shooting!").count());
       await queue(page);
@@ -307,7 +307,7 @@ try {
       here(`...it takes ${full}, at full points`, (await seen(page.getByText("You said “"))) && (await saved(page))[day].outcomes[0].points === judge(p, full).points, JSON.stringify((await saved(page))[day].outcomes[0]));
       here("no errors", !errors.length, errors.join(" | "));
       await close();
-    }));
+    }
     // Out of time with it in the box.
     for (const [text, want] of [[n.shared, judge(p, n.first).points], [slip(n.alone), judge(p, n.full).points], [n.easy[1], 0]]) {
       const { page, close } = await player({ at: `${day}T10:00:00` });
