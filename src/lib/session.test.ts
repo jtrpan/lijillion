@@ -1,14 +1,17 @@
 // Nerf This! over a bad line: whole lobbies in one process, the real session and network code on a stand-in for the relays.
 import { registerHooks } from "node:module";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { readFileSync } from "node:fs";
 import { test, type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import type { Room } from "./party.ts";
 import type { Act, Session as Seat } from "./session.ts";
 
+const json = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
+const COMMON = { ...json("generic.json"), ...json("common.json") };
 // files.ts is Vite's; here every list is read from disk before the start.
 registerHooks({ load: (url, ctx, next) => url.endsWith("/src/lib/files.ts")
-  ? { format: "module", shortCircuit: true, source: `export const readList = async () => ({}), readAnswers = async () => [], readCommon = async () => ({ words: "" });` } : next(url, ctx) });
+  ? { format: "module", shortCircuit: true, source: `export const readList = async () => ({}), readAnswers = async () => [], readCommon = async () => (${JSON.stringify(COMMON)});` } : next(url, ctx) });
 
 /** One player's line: how slow it is, and which messages never arrive. */
 interface Line { ms: number; lose?: (up: boolean) => boolean }
@@ -47,7 +50,7 @@ const until = async (what: string, is: () => unknown, ms = 6000) => { for (const
 interface Host { room: Room; deck: unknown[]; shuffleDeck: () => void; fuse: { ends: number; at: number }; later: unknown[]; start: () => Promise<void>; push: () => void; handle: () => void }
 let n = 0;
 /** A lobby in the middle of a question, the first seat holding the mech. */
-async function lobby(t: TestContext, lines: Line[]) {
+async function lobby(t: TestContext, lines: Line[], id = "f1-driver") {
   const all = new Set<Relay>(), code = `T${n++}`, heard: string[][] = lines.map(() => []);
   const seats = lines.map((l, i) => line.run({ line: l, lobby: all }, () => new Session(code, { id: `${i}`, name: `P${i}`, face: "🐰" }, i === 0, () => undefined, (e) => heard[i].push(`${e.kind} ${e.who} ${e.text ?? ""}`.trim()))));
   const as = (i: number, act: Act) => line.run({ line: lines[i], lobby: all }, () => seats[i].act(act));
@@ -55,7 +58,7 @@ async function lobby(t: TestContext, lines: Line[]) {
   t.after(() => seats.forEach((s) => s.close()));
   await until("everyone in", () => host.room.seats.length === lines.length);
   host.room.seats.sort((a, b) => Number(a.id) - Number(b.id)); // whoever's hello came first
-  host.shuffleDeck = () => (host.deck = [promptById("f1-driver")]);
+  host.shuffleDeck = () => (host.deck = [promptById(id)]);
   const random = Math.random;
   Math.random = () => 0.001;
   await line.run({ line: lines[0], lobby: all }, () => host.start());
@@ -63,7 +66,7 @@ async function lobby(t: TestContext, lines: Line[]) {
   await until("a question", () => { host.fuse.at = Math.min(host.fuse.at, Date.now()); return host.room.phase === "round"; });
   await until("everyone sees it", () => seats.every((s) => s.room?.phase === "round" && s.room.holder === "0"));
   await wait(150); // their browsers get the answers ready
-  const p = promptById("f1-driver")!;
+  const p = promptById(id)!;
   const good = validAnswers(p).filter((a) => { const o = judge(p, a.text, { canRetry: true }); return o.tier !== "miss" && !o.retry; }).map((a) => a.text), names = new Set<string>();
   return {
     seats, host, heard, as,
@@ -143,6 +146,73 @@ test("Nerf This! over a bad line", { concurrency: true }, async (t) => {
     for (const end = Date.now() + 1500; l.host.room.holder !== "0" && Date.now() < end; await wait(2)) assert.ok(!l.host.later.length, "sent too early");
     assert.equal(l.host.room.holder, "0");
   }));
+  tests.push(t.test("a misspelled name goes back in the player's own box, and the mech only moves on the second Enter", async (t) => {
+    const l = await lobby(t, [{ ms: 20 }, { ms: 200 }]), [a] = l.answers;
+    l.pass(0, a);
+    await until("it's 1's turn", () => holders(l) === "11");
+    const me = l.seats[1], typo = key(a) === "maxverstappen" ? ["Hamiltn", "Hamilton"] : ["Verstapen", "Verstappen"], first = me.aim(typo[0]);
+    assert.ok(first.send === undefined && first.box === typo[1] && /Spelling fixed/.test(first.tip), JSON.stringify(first));
+    await wait(500);
+    assert.equal(holders(l), "11");
+    assert.ok(!l.heard.flat().some((e) => e.includes(" 1 ")), "nobody hears of it");
+    const second = me.aim(typo[1]);
+    assert.equal(second.send, typo[1]);
+    l.pass(1, second.send!);
+    assert.equal(me.room!.holder, "0");
+    await until("the host agrees", () => holders(l) === "00");
+  }));
+
+  tests.push(t.test("one last name, two players: it's worth one answer, and the next brother takes his full name", async (t) => {
+    const l = await lobby(t, [{ ms: 20 }, { ms: 20 }, { ms: 20 }], "nhl-player-ever"), [a, b, c] = l.seats;
+    const one = a.aim("Tkachuk");
+    assert.ok(one.send === undefined && one.box === "Matthew Tkachuk" && one.box.slice(0, one.loose) === "Matthew", JSON.stringify(one));
+    l.pass(0, a.aim("Matthew Tkachuk").send!);
+    await until("it's 1's turn", () => holders(l) === "111");
+    for (const s of ["Tkachuk", "tkachuck"]) // it doesn't roll on to Brady, and doesn't say that there is one
+      assert.deepEqual(b.aim(s), { box: "Tkachuk", tip: "Matthew Tkachuk's been said. Know another one?", loose: 7 });
+    for (const s of ["Brady", "Mike", "Doug", "Nathan", "Kevin", "Kyle"]) { // no first name is, not even the right one (James)
+      const v = b.aim(s);
+      assert.ok(v.send === undefined && v.box === s && v.tip === `“${s}” is too common on its own. First and last name, please.`, JSON.stringify(v));
+    }
+    l.pass(1, b.aim("Brady Tkachuk").send!);
+    await until("it's 2's turn", () => holders(l) === "222");
+    // Too easy to guess: it stays with whoever typed it, and costs nothing.
+    const s = c.aim("Smith");
+    assert.ok(s.send === undefined && s.box === "Smith" && /too common/.test(s.tip), JSON.stringify(s));
+    for (const s of ["Mike", "Doug", "Brady", "Nathan", "Kevin", "Kyle"]) assert.equal(c.aim(s).send, undefined, s);
+    assert.equal(c.aim("Doug Smith").send, "Doug Smith");
+    c.room!.said.push({ who: "0", text: "Alex Ovechkin", tier: "plankton", k: key("Alex Ovechkin") });
+    for (const s of ["Ovechkin", "Ovechkni"]) // the same words for a name that nobody else has
+      assert.deepEqual(c.aim(s), { box: "Ovechkin", tip: "Alex Ovechkin's been said. Know another one?", loose: 8 });
+    assert.equal(c.aim("Alex Ovechkin").send, "Alex Ovechkin"); // the whole name again is a repeat, like any other answer
+    assert.ok(!l.host.room.events.some((e) => e.who === "2") && !l.host.room.q!.slip);
+  }));
+
+  tests.push(t.test("a tab from before 29 Dec 2026 still plays: the host does for it what its own browser can't", async (t) => {
+    const l = await lobby(t, [{ ms: 20 }, { ms: 20 }], "nhl-player-ever"), last = () => l.host.room.events.at(-1)!;
+    const old = async (i: number, text: string, more = {}) => { const v = l.host.room.events.length; l.as(i, { do: "answer", text, turn: l.seats[i].room!.turn, ...more }); await until(text, () => l.host.room.events.length > v); };
+    await old(0, "Ovechkin");
+    await until("it's 1's turn", () => holders(l) === "11");
+    await old(1, "Smith"); // as it was typed: no aim() there
+    assert.deepEqual([last().kind, last().text, l.host.room.holder], ["ask", "Smith", "1"]);
+    await old(1, "Doug"); // the same for a first name
+    assert.deepEqual([last().kind, last().text, l.host.room.holder, l.host.room.q!.slip], ["ask", "Doug", "1", undefined]);
+    await old(1, "Doug Smith");
+    assert.deepEqual([last().kind, last().matched, l.host.room.holder], ["pass", "Doug Smith", "0"]);
+    await until("it's 0's turn", () => holders(l) === "00");
+    await old(0, "Matthew Tkachuk");
+    await until("it's 1's turn again", () => holders(l) === "11");
+    await old(1, "Tkachuk");
+    assert.deepEqual([last().kind, last().text, last().loose, l.host.room.holder, l.host.room.q!.slip], ["ask", "Tkachuk", 7, "1", undefined]);
+    // A new one that hadn't got the answers yet: its first Enter comes back with the spelling fixed.
+    await old(1, "Gretzy", { raw: true });
+    assert.deepEqual([last().kind, last().text, last().loose, l.host.room.holder], ["ask", "Wayne Gretzky", 5, "1"]); // he had two brothers: the first name is selected
+    await old(1, "Lidstorm", { raw: true }); // the only one: nothing is
+    assert.deepEqual([last().kind, last().text, last().loose], ["ask", "Nicklas Lidstrom", 0]);
+    await old(1, "Crosbby"); // the old one never shows it: right away
+    assert.deepEqual([last().kind, last().matched, l.host.room.holder], ["pass", "Sidney Crosby", "0"]);
+  }));
+
   tests.push(t.test("the host has the last word: the mech comes back when it takes the answer otherwise", async (t) => {
     const l = await lobby(t, [{ ms: 60 }, { ms: 20 }, { ms: 20 }]), [a, b] = l.answers;
     l.pass(0, a);

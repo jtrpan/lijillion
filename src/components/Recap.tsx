@@ -1,7 +1,7 @@
 import { type CSSProperties, useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { Prompt, Tier } from "../data/prompts.ts";
 import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
-import { CAPPED, judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, search, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
+import { judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, search, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
@@ -134,12 +134,12 @@ function Explorer({ prompt }: { prompt: Prompt }) {
     const by = ORDER.map((t) => [t, (ready ? validAnswers(prompt) : prompt.answers ?? []).filter((a) => a.tier === t)] as const);
     return { all: by.flatMap(([, l]) => l), counts: Object.fromEntries(by.map(([t, l]) => [t, l.length])) };
   }, [prompt, ready]);
-  const verdict = useMemo(() => (ready && key(q) ? judge(prompt, q) : undefined), [prompt, q, ready]);
+  const verdict = useMemo(() => (ready && key(q) ? judge(prompt, q, { canRetry: true }) : undefined), [prompt, q, ready]);
   // A Twitch miss gets the same live check as in the game.
   const [live, setLive] = useState<Outcome | "checking">();
   useEffect(() => {
     setLive(undefined);
-    if (!prompt.live || verdict?.tier !== "miss") return;
+    if (!prompt.live || verdict?.tier !== "miss" || verdict.retry) return;
     const t = setTimeout(() => {
       setLive("checking");
       liveCheck(prompt, q).then(setLive);
@@ -177,11 +177,11 @@ function Explorer({ prompt }: { prompt: Prompt }) {
             <TierIcon tier={v.tier} /> {TIERS[v.tier].label} · +{v.points}
           </b>
           <span className="text-ink/70">
-            {v.tier === "miss" ? (live === "checking" ? " · checking Twitch…" : prompt.answers.find((a) => a.text === v.matched)?.note ? ` · ${prompt.answers.find((a) => a.text === v.matched)!.note}` : " · not on the list") : v.matched && key(v.matched) !== key(q) ? ` · counts as ${v.matched}${v.capped ? `. ${CAPPED}` : ""}` : ""}
+            {v.retry ? ` · ${v.message}` : v.tier === "miss" ? (live === "checking" ? " · checking Twitch…" : prompt.answers.find((a) => a.text === v.matched)?.note ? ` · ${prompt.answers.find((a) => a.text === v.matched)!.note}` : " · not on the list") : v.matched && key(v.matched) !== key(q) ? ` · counts as ${v.matched}` : ""}
           </span>
         </p>
       )}
-      {v?.tier === "miss" && live !== "checking" && !v.matched && !list.length && k.length > 2 && <ShouldCount key={q} prompt={prompt} input={q.trim()} />}
+      {v?.tier === "miss" && !v.retry && live !== "checking" && !v.matched && !list.length && k.length > 2 && <ShouldCount key={q} prompt={prompt} input={q.trim()} />}
       <div className="flex flex-wrap gap-2" role="group" aria-label="Show tier">
         {(["all", ...ORDER] as const).map((t) => {
           const n = t === "all" ? all.length : counts[t];
@@ -265,7 +265,6 @@ function BoxScore({ run }: { run: Run }) {
                     <span className={`font-bold ${TEXT[tier]}`}>{TIERS[tier].label}</span>
                   </div>
                   {o?.message && <p className="mt-2 text-sm text-ink/75">{o.message}</p>}
-                  {o?.capped && <p className="mt-1 text-sm text-ink/75">{CAPPED}</p>}
                   <Explorer prompt={p} />
                 </div>
               )}

@@ -25,8 +25,8 @@ function player(): string {
 
 const clean = (s: string, max = 100) => s.replace(/[|\s]+/g, " ").trim().slice(0, max);
 /** player | match | round | prompt | guess | points | matched answer */
-export const guessRow = (who: string, where: string, round: string, prompt: string, guess: string, o: Pick<Outcome, "tier" | "points" | "retry" | "matched">) =>
-  [who, clean(where), clean(round), clean(prompt), clean(guess), o.retry ? "asked again" : o.tier === "miss" ? "whiff" : o.points, clean(o.matched ?? "-")].join(" | ");
+export const guessRow = (who: string, where: string, round: string, prompt: string, guess: string, o: Pick<Outcome, "tier" | "points" | "retry" | "fixed" | "matched">) =>
+  [who, clean(where), clean(round), clean(prompt), clean(guess), o.retry || o.fixed ? "asked again" : o.tier === "miss" ? "whiff" : o.points, clean(o.matched ?? o.fixed ?? "-")].join(" | ");
 
 export function logGuess(where: string, round: string, prompt: string, guess: string, o: Outcome) {
   if (!LOGGING || location.hostname !== "jtrpan.ca") return;

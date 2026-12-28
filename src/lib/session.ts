@@ -8,11 +8,12 @@ import { offPacks, packPool, PLAYABLE, promptById, rememberPlayed, shuffle, unpl
 import { logGuess } from "./guesslog.ts";
 import { isReady, loadLists, prepare } from "./lists-browser.ts";
 import { connect, randomId, type Msg, type Net } from "./net.ts";
+import { distance, lastNames } from "./match.ts";
 import { answer, ask, GONE, heir, join, LAG, LATEST, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
-import { judge, liveCheck, TIERS, type Outcome } from "./scoring.ts";
+import { judge, key, liveCheck, loose, tipFor, TIERS, type Outcome } from "./scoring.ts";
 
 export type Act =
-  | { do: "answer"; text: string; turn: number; /** The question it's for. */ q?: string; /** Made when the fuse was out on their own screen already. */ over?: boolean }
+  | { do: "answer"; text: string; turn: number; /** The question it's for. */ q?: string; /** Made when the fuse was out on their own screen already. */ over?: boolean; /** Their browser didn't have the answers yet, so nobody has looked at the spelling. */ raw?: boolean }
   | { do: "chat"; text: string };
 export interface Me { id: string; name: string; face: string }
 
@@ -44,11 +45,20 @@ const isRoom = (x: unknown): x is Room => {
     && r.said.every((s) => s?.tier in TIERS) && (!r.q || typeof r.q.prompt === "string");
 };
 
+/** One guess, for this room. A bare last name works once: when he's been said, it asks for another one, in the same words whether or not there is one,
+ *  because whoever wants the second Tkachuk has to know that he exists (James). It takes his full name, "Brady" is no answer, and asking costs only time. */
+function look(r: Room, p: Prompt, text: string): Outcome {
+  const o = judge(p, clean(text, 80), { canRetry: true });
+  if ((p.names !== "people" && p.names !== "cast") || !o.points || !r.said.some((x) => x.k === key(o.matched!))) return o;
+  const last = o.asked ?? lastNames(o.matched!).find((l) => distance(key(l), key(o.input), 2) <= 2);
+  return last ? { id: p.id, input: last, tier: "miss", points: 0, retry: true, asked: last, message: `${o.matched}'s been said. Know another one?` } : o;
+}
+
 /** What the host makes of a guess, or of any guess on its way there. `live`: only a check online can tell. */
-function verdict(r: Room, id: string, text: string, p: Prompt): { o: Outcome; live: boolean } {
-  // "Which one?" / "check your spelling" asks once; the same text again is judged as it is.
-  const again = r.events.some((e) => e.kind === "ask" && e.who === id && e.q === p.id && e.text === text);
-  const o = judge(p, text, { canRetry: !again }), last = promptById(r.asked.at(-2) ?? "");
+function verdict(r: Room, act: Extract<Act, { do: "answer" }>, p: Prompt): { o: Outcome; live: boolean } {
+  let o = look(r, p, act.text);
+  if (act.raw && o.fixed && !o.retry) o = { ...o, points: 0, tier: "miss", matched: undefined, message: tipFor(o), retry: true, loose: loose(o) };
+  const last = promptById(r.asked.at(-2) ?? "");
   return { o: late(o, last && isReady(last) ? last : undefined, p), live: o.tier === "miss" && !o.retry && !!p.live };
 }
 
@@ -147,6 +157,16 @@ export class Session {
   }
 
   // ── what a player can do ──
+  /** Before a guess goes out, my own browser looks at it, so nobody waits for the host to see their spelling fixed or to hear that "Smith" won't do:
+   *  that goes in the box (`box`, with `tip`), and the mech stays where it is. `send`: ready to go. */
+  aim(text: string): { send: string; raw?: boolean } | { send?: undefined; box: string; tip: string; loose: number } {
+    const r = this.room, q = r?.q, p = q && promptById(q.id), t = clean(text, 80);
+    if (!p || !isReady(p)) return { send: t, raw: true };
+    const o = look(r!, p, t);
+    if (!o.retry && !o.fixed) return { send: t };
+    logGuess("Nerf This!", `Q${q.n}`, p.prompt, t, o);
+    return { box: o.fixed ?? o.input, tip: tipFor(o), loose: loose(o) };
+  }
   act(act: Act) {
     if (this.hosting) return this.handle(this.me.id, act), this.drain();
     const r = this.room;
@@ -183,7 +203,7 @@ export class Session {
       if (!p || !isReady(p) || i < 0) break;
       const [x] = left.splice(i, 1);
       if (x.act.over || (x.act.q ?? p.id) !== p.id) break;
-      const v = x.o ? { o: x.o, live: false } : verdict(r, x.who, clean(x.act.text, 80), p);
+      const v = x.o ? { o: x.o, live: false } : verdict(r, x.act, p);
       if (v.live) continue;
       x.o = v.o;
       if (r === b) r = structuredClone(b);
@@ -305,7 +325,7 @@ export class Session {
     if (act.do === "answer") {
       const text = clean(act.text, 80), p = r.q && promptById(r.q.id);
       if (text && p && r.phase === "round" && r.holder === id && r.turn === act.turn && (act.q ?? p.id) === p.id) {
-        const { o, live } = verdict(r, id, text, p);
+        const { o, live } = verdict(r, act, p);
         if (live) void liveCheck(p, text).then((l) => { if (this.hosting) answer(r, this.fuse, id, act.turn, l ?? o, Date.now()), this.push(); });
         else answer(r, this.fuse, id, act.turn, o, Date.now());
       }

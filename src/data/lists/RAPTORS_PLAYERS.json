@@ -328,7 +328,6 @@
    "Jeff Dowtin Jr.",
    "Allen Graves",
    "Sviatoslav Mykhailiuk",
-   "Jakob Pöltl",
    "Malachi Smith"
   ]
  },
@@ -645,7 +644,6 @@
   "T-Mac": "Tracy McGrady",
   "Moose": "Greg Monroe",
   "Moose Monroe": "Greg Monroe",
-  "J.O": "Jermaine O'Neal",
   "The Dream": "Hakeem Olajuwon",
   "Spider": "John Salley",
   "Spider Salley": "John Salley",
@@ -660,9 +658,10 @@
   "Kyle Forman Anderson": "Kyle Anderson",
   "Li Kaier": "Kyle Anderson",
   "Sviatoslav Yuriyovych Mykhailiuk": "Sviatoslav Mykhailiuk",
-  "Jacob Poeltl": "Jakob Pöltl",
-  "Jacob Poltl": "Jakob Pöltl",
+  "Jacob Poeltl": "Jakob Poeltl",
+  "Jacob Poltl": "Jakob Poeltl",
   "Nathan Bittle": "Nate Bittle",
-  "Jayden Bradley": "Jaden Bradley"
+  "Jayden Bradley": "Jaden Bradley",
+  "Jakob Pöltl": "Jakob Poeltl"
  }
 }

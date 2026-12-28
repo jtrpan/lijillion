@@ -630,7 +630,6 @@
    "Mitch Molloy",
    "Bob Mongrain",
    "Matthew Savoie",
-   "Pēteris Skudra",
    "Steve Smith",
    "Scott Thomas",
    "Alec Tidey",
@@ -1209,8 +1208,6 @@
   "Danny Boy": "Daniel Brière",
   "Soupy": "Brian Campbell",
   "Soupy Campbell": "Brian Campbell",
-  "Rusty": "Brian Campbell",
-  "Rusty Campbell": "Brian Campbell",
   "The Workhorse from Whitehorse": "Dylan Cozens",
   "Dellicious": "Aaron Dell",
   "Dellicious Dell": "Aaron Dell",
@@ -1252,10 +1249,8 @@
   "The Condor": "Erik Johnson",
   "Edge": "Erik Johnson",
   "Edge Johnson": "Erik Johnson",
-  "EJ": "Erik Johnson",
   "Duce": "Ryan Johnson",
   "Duce Johnson": "Ryan Johnson",
-  "RJ": "Ryan Johnson",
   "Panda": "Robin Lehner",
   "Panda Lehner": "Robin Lehner",
   "May Day": "Brad May",
@@ -1307,9 +1302,10 @@
   "The Russian Hitman": "Nikita Zadorov",
   "Leo Fogolin": "Lee Fogolin",
   "Viktor Gordiyuk": "Viktor Gordiuk",
-  "Petr Skudra": "Pēteris Skudra",
+  "Petr Skudra": "Peter Skudra",
   "Mongrain, Bob": "Bob Mongrain",
   "Baptiste, Nicholas": "Nicholas Baptiste",
-  "Vince Hinostroza": "Vinnie Hinostroza"
+  "Vince Hinostroza": "Vinnie Hinostroza",
+  "Pēteris Skudra": "Peter Skudra"
  }
 }

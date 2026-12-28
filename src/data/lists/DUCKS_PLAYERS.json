@@ -510,16 +510,10 @@
    "Nic Kerdiles",
    "Maxim Kondratyev",
    "Joe Motzko",
-   "Dave Steckel",
    "Jeffrey Viel",
-   "Vyacheslav Butsayev",
    "Igor Nikulin",
    "Mike O'Neill",
-   "Sandis Ozoliņš",
-   "Adrien Plavsic",
-   "Václav Prospal",
-   "Dan Trebil",
-   "Vitaly Vishnevskiy"
+   "Dan Trebil"
   ]
  },
  "aliases": {
@@ -996,7 +990,6 @@
   "Juice Bieksa": "Kevin Bieksa",
   "The Sheriff": "Kevin Bieksa",
   "Boom Boom": "Kevin Bieksa",
-  "Bones": "Nick Bonino",
   "Bones Bonino": "Nick Bonino",
   "LB": "Laurent Brossoit",
   "Bryz": "Ilya Bryzgalov",
@@ -1020,7 +1013,6 @@
   "Ice Cheetah": "Jason Chimera",
   "Crusher": "Erik Christensen",
   "Crusher Christensen": "Erik Christensen",
-  "Cully": "Matt Cullen",
   "Cully Cullen": "Matt Cullen",
   "Dad": "Matt Cullen",
   "Dad Cullen": "Matt Cullen",
@@ -1100,7 +1092,6 @@
   "Busta Reim": "James Reimer",
   "The Statue": "James Reimer",
   "The Reim Minister of Defence": "James Reimer",
-  "Rusty": "Ruslan Salei",
   "Rusty Salei": "Ruslan Salei",
   "The Finnish Flash": "Teemu Selanne",
   "Teukka Salama": "Teemu Selanne",
@@ -1125,12 +1116,18 @@
   "Tiger Williams": "David Williams",
   "Wiz": "James Wisniewski",
   "Wiz Wisniewski": "James Wisniewski",
-  "Standis Osilinch": "Sandis Ozoliņš",
-  "Vitali Vishnevsky": "Vitaly Vishnevskiy",
-  "Vitali Vishnevski": "Vitaly Vishnevskiy",
-  "Vitaly Vishnevsky": "Vitaly Vishnevskiy",
-  "Steckel, Dave": "Dave Steckel",
-  "Vyacheslav Buzayev": "Vyacheslav Butsayev",
-  "Igor Nikoulin": "Igor Nikulin"
+  "Standis Osilinch": "Sandis Ozolinsh",
+  "Vitali Vishnevsky": "Vitaly Vishnevski",
+  "Vitali Vishnevski": "Vitaly Vishnevski",
+  "Vitaly Vishnevsky": "Vitaly Vishnevski",
+  "Steckel, Dave": "David Steckel",
+  "Vyacheslav Buzayev": "Viacheslav Butsayev",
+  "Igor Nikoulin": "Igor Nikulin",
+  "Adrien Plavsic": "Adrian Plavsic",
+  "Dave Steckel": "David Steckel",
+  "Sandis Ozoliņš": "Sandis Ozolinsh",
+  "Vyacheslav Butsayev": "Viacheslav Butsayev",
+  "Václav Prospal": "Vinny Prospal",
+  "Vitaly Vishnevskiy": "Vitaly Vishnevski"
  }
 }

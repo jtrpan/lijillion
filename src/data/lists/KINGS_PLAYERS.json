@@ -769,7 +769,6 @@
    "Cal Petersen",
    "Petr Prajsler",
    "Konstantin Pushkaryov",
-   "Steven Reinprecht",
    "Brandy Semchuk",
    "Nick Shore",
    "Steve Short",
@@ -779,8 +778,7 @@
    "Al Tuer",
    "Gordie Walker",
    "Russ Walker",
-   "Tiger Williams",
-   "Dmitri Yushkevich"
+   "Tiger Williams"
   ]
  },
  "aliases": {
@@ -1446,7 +1444,6 @@
   "Seabass Aubin": "Jean-Sebastien Aubin",
   "Bomber": "Ken Baumgartner",
   "Bomber Baumgartner": "Ken Baumgartner",
-  "Birdie": "Aki Berg",
   "Birdie Berg": "Aki Berg",
   "The King": "Aki Berg",
   "Bish": "Ben Bishop",
@@ -1457,7 +1454,6 @@
   "Buds Budaj": "Peter Budaj",
   "Budha": "Peter Budaj",
   "Budha Budaj": "Peter Budaj",
-  "Buddy": "Peter Budaj",
   "Buddy Budaj": "Peter Budaj",
   "Burkie": "Sean Burke",
   "Burkie Burke": "Sean Burke",
@@ -1468,7 +1464,6 @@
   "Carbomb": "Daniel Carcillo",
   "Carbomb Carcillo": "Daniel Carcillo",
   "Gorilla Salad": "Daniel Carcillo",
-  "Luigi": "Daniel Carcillo",
   "Luigi Carcillo": "Daniel Carcillo",
   "The Roman Empire": "Roman Cechmanek",
   "Roman Candle": "Roman Cechmanek",
@@ -1499,9 +1494,7 @@
   "The Great Gretzky": "Wayne Gretzky",
   "Gretz": "Wayne Gretzky",
   "Gretz Gretzky": "Wayne Gretzky",
-  "Douglas": "Wayne Gretzky",
   "Douglas Gretzky": "Wayne Gretzky",
-  "Doug": "Wayne Gretzky",
   "Doug Gretzky": "Wayne Gretzky",
   "The Grim Reaper": "Stu Grimson",
   "Hags": "Carl Hagelin",
@@ -1523,8 +1516,6 @@
   "Jonesey": "Martin Jones",
   "Jonesey Jones": "Martin Jones",
   "Game of Jones": "Martin Jones",
-  "Marty": "Martin Jones",
-  "Marty Jones": "Martin Jones",
   "MJ": "Martin Jones",
   "Juice": "Adrian Kempe",
   "Juice Kempe": "Adrian Kempe",
@@ -1611,7 +1602,6 @@
   "Captain Canada": "Ryan Smyth",
   "Smytty": "Ryan Smyth",
   "Smytty Smyth": "Ryan Smyth",
-  "German": "Marco Sturm",
   "German Sturm": "Marco Sturm",
   "Toff": "Tyler Toffoli",
   "Toff Toffoli": "Tyler Toffoli",
@@ -1638,7 +1628,7 @@
   "Aleksandr Frolov": "Alexander Frolov",
   "Alexander Alexandrovich Frolov": "Alexander Frolov",
   "Frolov, Alexander": "Alexander Frolov",
-  "Reinprecht, Steven": "Steven Reinprecht",
+  "Reinprecht, Steven": "Steve Reinprecht",
   "Michael Charles 'Mike' Corbett": "Mike Corbett",
   "Michael Charles Corbett": "Mike Corbett",
   "Jim Peters": "Jimmy Peters Jr.",
@@ -1649,6 +1639,8 @@
   "Danny taylor ice hockey": "Danny Taylor",
   "François Breault": "Frank Breault",
   "Breault, Frank": "Frank Breault",
-  "Nechayev, Victor": "Victor Nechayev"
+  "Nechayev, Victor": "Victor Nechayev",
+  "Dmitri Yushkevich": "Dmitry Yushkevich",
+  "Steven Reinprecht": "Steve Reinprecht"
  }
 }

@@ -3,7 +3,7 @@
 // 8 s for whoever gets it, 2 lives, a heart per 600 points. Only the hosting browser runs these; everyone else gets the Room.
 import type { Prompt, Tier } from "../data/prompts.ts";
 import { key, validAnswers } from "./match.ts";
-import { judge, type Outcome } from "./scoring.ts";
+import { judge, loose, type Outcome } from "./scoring.ts";
 
 export const COUNTDOWN = 3000, SWAP = 3000, FREEZE = 2200, MAX_SEATS = 16, GONE = 15_000;
 /** An answer from another browser needs up to a second to get here: the mech waits that long, so nobody loses a life to lag. */
@@ -49,6 +49,8 @@ export interface Ev {
   points?: number;
   matched?: string;
   message?: string;
+  /** "ask": how much of `text` to select in the box, from the start (since 29 Dec 2026). */
+  loose?: number;
 }
 export interface Room {
   code: string;
@@ -195,7 +197,7 @@ export function answer(r: Room, f: Fuse, id: string, turn: number, o: Outcome, n
   const s = seat(r, id);
   if (r.phase !== "round" || !r.q || !s || r.holder !== id || r.turn !== turn) return;
   const text = o.matched ?? o.input;
-  if (o.retry) return event(r, { kind: "ask", who: id, text: o.input, message: o.message });
+  if (o.retry) return event(r, { kind: "ask", who: id, text: o.fixed ?? o.input, message: o.message, loose: loose(o) }); // the text goes back in their box
   if (o.tier === "miss") return event(r, { kind: "miss", who: id, text: o.input, message: o.message }), slip(r, f, id, now);
   const k = key(text);
   if (r.said.some((x) => x.k === k)) return event(r, { kind: "repeat", who: id, text }), slip(r, f, id, now);

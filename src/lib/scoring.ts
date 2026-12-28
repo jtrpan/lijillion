@@ -1,5 +1,5 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
-import { index, key, match, type How } from "./match.ts";
+import { key, match, type How } from "./match.ts";
 
 export { distance, key, norm, search, validAnswers } from "./match.ts";
 
@@ -26,16 +26,18 @@ export interface Outcome {
   matched?: string;
   /** How it matched (exact name, alias, typo, part of a name...). */
   how?: How;
-  /** An everyday word that pays less than the full name does: the screen says why. */
-  capped?: boolean;
   message: string;
-  /** Not a final answer: "check your spelling", the clock keeps running. */
+  /** Not a final answer: "“Smith” is too common on its own", the clock keeps running. Costs only time. */
   retry?: boolean;
+  /** Misspelled, or a last name that several people here have: this goes in the box, and it scores when the player sends that. */
+  fixed?: string;
+  /** The word it asks the rest of the name for, or that several people here are called. */
+  asked?: string;
+  /** How much of it to select in the box, when a host sends it back (see loose()). */
+  loose?: number;
   /** Wrong guesses made on the way (they only cost time): the result screen offers "should count!" for them. */
   misses?: string[];
 }
-
-export const CAPPED = "One everyday word pays a Final Blow at most; the full name pays more";
 
 const line = (lines: string[], a = "") => lines[Math.floor(Math.random() * lines.length)].replaceAll("{a}", a);
 
@@ -48,24 +50,35 @@ export const refreshOutcome = (p: Prompt) => outcome(p, "", "miss", line(ROASTS.
 
 export const retryOutcome = (p: Prompt, input: string, message = "Check your spelling!"): Outcome => ({ ...outcome(p, input, "miss", message), retry: true });
 
+/** Why an answer is still in the box: nothing has been sent yet. It doesn't say that there are more Tkachuks: whoever wants the other one has to know that he exists. */
+export const tipFor = (o: Outcome) => (o.retry ? o.message : o.asked ? `${o.fixed}? Send it, or change the first name.` : "Spelling fixed. If that's the one, send it.");
+/** The part of what's in the box that the player is most likely to change, from the start: "Matthew" of Matthew Tkachuk, all of "Smith". */
+export const loose = (o: Outcome) => o.loose ?? (!o.asked ? 0 : o.fixed && !o.retry ? Math.max(0, o.fixed.indexOf(o.asked) - 1) : (o.fixed ?? o.input).length);
+
+/** What a word that's too easy to guess gets, whether or not the list has it: nobody finds out by trying. */
+const generic = (p: Prompt, word: string) => `“${word}” is too common on its own. ${p.names === "titles" ? "Be more specific!" : "First and last name, please."}`;
+
 /**
- * Score one answer. With `canRetry`, a typo or part of a name that fits two answers asks "Which one?" / "check your
- * spelling" instead of guessing; without it, that's a miss. Any other fix scores in full.
+ * Score one answer. Any fix (a typo, part of a name) scores in full: how it was typed never changes the points (James, twice).
+ * `fixed` comes with the points: whoever plays shows that in the box first, and only the second Enter counts. With `canRetry`, one word that
+ * isn't enough asks for the rest instead: "“Smith” is too common on its own". Without it, that's a miss, and it takes the full name:
+ * "Doug" after "Smith" is as easy a guess (James). `asTyped`: no spelling fix, they've turned it down.
  */
-export function judge(p: Prompt, raw: string, { canRetry = false } = {}): Outcome {
+export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = false } = {}): Outcome {
   const input = raw.trim();
   if (!input) return timeoutOutcome(p);
-  const m = match(p, input);
+  let m = match(p, input);
+  if (asTyped && (m.kind === "generic" || (m.kind === "hit" && !m.shared)) && m.fix) m = { kind: "none" };
   if (m.kind === "hit") {
-    // A fixed typo or part of a name scores the answer's full tier (James: "typo fixes do not alter the score").
-    const { a, how } = m;
+    const { a, how, fix, shared } = m;
     const lines = a.tier === "miss" ? ROASTS.wrong : ROASTS[a.tier];
-    const capped = (index(p).exact.get(key(a.text))?.a.points ?? 0) > a.points;
-    return { ...outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text), how, ...(capped && { capped }) };
+    return { ...outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text), how, ...(fix && a.points && { fixed: fix, asked: shared }) };
   }
-  // Part of two names ("New York": Rangers or Islanders) needs more words; a typo that fits two needs a fix.
-  if (m.kind === "ambiguous" && canRetry)
-    return retryOutcome(p, input, m.options.some((a) => key(a.text).includes(key(input))) ? "Which one? Be more specific!" : undefined);
+  if (canRetry && m.kind === "generic") {
+    const word = m.fix ?? (input === input.toLowerCase() ? input[0].toUpperCase() + input.slice(1) : input);
+    return { ...retryOutcome(p, input, generic(p, word)), ...(p.names !== "titles" && { asked: word }), ...(m.fix && { fixed: m.fix }) };
+  }
+  if (canRetry && m.kind === "ambiguous") return retryOutcome(p, input, "Which one? Be more specific!");
   const k = key(input);
   if (k === "asa" || k === "enamiasa") return outcome(p, input, "miss", line(ROASTS.asa));
   // Like Krillion: not on the list = a whiff. (Gaps get fixed by growing the lists, not by trusting any input.)

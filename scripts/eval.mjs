@@ -23,6 +23,7 @@ if (existsSync(path.join(root, "src/lib/lists-node.ts"))) await imp("src/lib/lis
 const { PROMPTS } = await imp("src/data/prompts.ts");
 const scoring = await imp("src/lib/scoring.ts");
 const { judge, key } = scoring;
+const match = existsSync(path.join(root, "src/lib/match.ts")) ? await imp("src/lib/match.ts") : {};
 
 const golden = {};
 for (const f of arg("--golden", true).length ? arg("--golden", true) : [path.join(here, "src/data/golden.json")])
@@ -75,8 +76,9 @@ for (const p of live) {
       const o = timed(p, w);
       if (o.tier === "miss") continue;
       const exact = ks.has(key(w)) || o.how === "stem"; // a plural/singular of a real name ("shark" = Sharks)
-      // Exact hits on a real name are fine ("Jordan" is a country). Corrections never are; nor are generated short forms above a Wrister.
-      const bad = !exact || (o.how === "listAlias" && o.points > 30 && getList(p.alsoValid)?.shortForms !== "nicknames");
+      // Exact hits on a real name are fine ("Jordan" is a country). Corrections never are; nor are generated short forms above a Final Blow, unless
+      // they're normal there (as in jamesFailures(), src/lib/validate.ts).
+      const bad = !exact || (o.how === "listAlias" && o.points > 30 && (p.names === "drivers" ? !match.index(p).last?.has(key(w)) : p.names ? !p.alone?.some((a) => key(a) === key(w)) : !getList(p.alsoValid)?.shortForms));
       if (bad) report[bucket].fails.push(`${p.id}: ${w} → ${o.matched} (${o.tier}${o.how ? ", " + o.how : ""})`);
       else if (bucket === "james") report.james.legit++;
     }

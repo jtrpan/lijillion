@@ -415,8 +415,7 @@
    "Pat Leahy",
    "Evgeny Namestnikov",
    "Stanislav Neckář",
-   "Zach Sanford",
-   "Vitaly Vishnevskiy"
+   "Zach Sanford"
   ]
  },
  "aliases": {
@@ -793,11 +792,9 @@
   "Four Barrie": "Tyson Barrie",
   "T-Beauty": "Tyson Barrie",
   "The Intimidator": "Wade Belak",
-  "Bones": "Nick Bonino",
   "Bones Bonino": "Nick Bonino",
   "The Cube": "Francis Bouillon",
   "Frank the Tank": "Francis Bouillon",
-  "Cully": "Matt Cullen",
   "Cully Cullen": "Matt Cullen",
   "Dad": "Matt Cullen",
   "Dad Cullen": "Matt Cullen",
@@ -882,14 +879,15 @@
   "Wedgewall Wedgewood": "Scott Wedgewood",
   "Bubba Berenzweig": "Andrew Berenzweig",
   "Berenzweig, Andrew": "Andrew Berenzweig",
-  "Vitali Vishnevsky": "Vitaly Vishnevskiy",
-  "Vitali Vishnevski": "Vitaly Vishnevskiy",
-  "Vitaly Vishnevsky": "Vitaly Vishnevskiy",
+  "Vitali Vishnevsky": "Vitaly Vishnevski",
+  "Vitali Vishnevski": "Vitaly Vishnevski",
+  "Vitaly Vishnevsky": "Vitaly Vishnevski",
   "Patrick Donald Leahy": "Pat Leahy",
   "John Namestnikov": "Evgeny Namestnikov",
   "Evgeny \"John\" Namestnikov": "Evgeny Namestnikov",
   "Clune, Richard": "Richard Clune",
   "Halischuk, Matthew": "Matthew Halischuk",
-  "Vince Hinostroza": "Vinnie Hinostroza"
+  "Vince Hinostroza": "Vinnie Hinostroza",
+  "Vitaly Vishnevskiy": "Vitaly Vishnevski"
  }
 }

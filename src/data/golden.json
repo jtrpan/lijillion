@@ -1960,7 +1960,6 @@
       "Jose Bautsita",
       "Roy Haladay",
       "A. J. Burnett",
-      "Edwin",
       "Melky",
       "Yunel",
       "IKF",
@@ -1968,7 +1967,11 @@
       "O-Dog",
       "Yariel",
       "Orelvis",
-      "Eloy"
+      "Eloy",
+      "Bieber"
+    ],
+    "ask": [
+      "Edwin"
     ],
     "reject": [
       "Dante Bichette",
@@ -3317,13 +3320,17 @@
       "Boro",
       "Dion",
       "A-Train",
-      "Drake",
       "Linus",
       "Danny Heatley",
       "Neiler",
       "Razor",
-      "Andy",
       "Zibby",
+      "Václav Prospal",
+      "Vinny Prospal"
+    ],
+    "ask": [
+      "Drake",
+      "Andy",
       "Wade"
     ],
     "reject": [
@@ -4296,7 +4303,6 @@
   "nba-player": {
     "accept": [
       "LeBron",
-      "Jordan",
       "Kobe",
       "Giannis",
       "Jokic",
@@ -4313,31 +4319,34 @@
       "AI",
       "Dirk",
       "Boban",
-      "Westbrook",
       "Ant",
-      "Pippen",
       "Zion",
       "Klay",
       "Melo",
       "Kyrie",
-      "Cade",
       "Darko",
       "Lauri",
-      "Sabonis",
       "Chet",
       "Jrue",
-      "Pierce",
-      "Nash",
-      "Butler",
-      "Maxey",
-      "Mitchell",
-      "Paolo",
       "Linsanity",
       "Spida",
       "J-Dub",
       "JDub",
       "White Mamba",
-      "Pat Bev"
+      "Pat Bev",
+      "Westbrook",
+      "Pippen",
+      "Sabonis",
+      "Maxey"
+    ],
+    "ask": [
+      "Jordan",
+      "Pierce",
+      "Nash",
+      "Butler",
+      "Mitchell",
+      "Cade",
+      "Paolo"
     ],
     "reject": [
       "Tom Brady",
@@ -4362,16 +4371,21 @@
       "OG Anunoby",
       "Stoudamire",
       "DeMar",
-      "Jonas",
-      "Tracy",
       "Sandro",
       "Bebe",
       "Precious",
-      "Amir",
       "Yuta",
       "Steady Freddie",
       "Red Rocket",
-      "Red Mamba"
+      "Red Mamba",
+      "Pöltl",
+      "Poltl",
+      "Poeltl"
+    ],
+    "ask": [
+      "Jonas",
+      "Tracy",
+      "Amir"
     ],
     "reject": [
       "Drake",
@@ -4388,11 +4402,9 @@
   },
   "leafs-player": {
     "accept": [
-      "Matthews",
       "Marner",
       "Tavares",
       "John Tavares",
-      "Nylander",
       "Wendel Clark",
       "Gilmour",
       "Sundin",
@@ -4404,16 +4416,22 @@
       "Johnny T",
       "Dion",
       "Soupy",
-      "Sammy",
-      "Felix",
       "Bunts",
-      "Bert",
       "OEL",
-      "Mitch",
       "Mats",
       "Wayne Train",
       "Reavo",
       "Stolie",
+      "Nylander",
+      "Bobrovsky",
+      "Marchenko"
+    ],
+    "ask": [
+      "Matthews",
+      "Sammy",
+      "Felix",
+      "Bert",
+      "Mitch",
       "reeves"
     ],
     "reject": [
@@ -4433,23 +4451,25 @@
   "nhl-goalie": {
     "accept": [
       "Patrick Roy",
-      "Brodeur",
-      "Price",
       "Hasek",
       "Fleury",
       "Ullmark",
       "Lalime",
-      "Hammond",
       "Sawchuk",
       "Vasilevskiy",
-      "Igor",
       "Ozzy",
       "Freddie Andersen",
       "UPL",
       "Elvis",
       "Rogie",
       "Zamboni driver",
-      "EBUG"
+      "EBUG",
+      "Brodeur"
+    ],
+    "ask": [
+      "Price",
+      "Hammond",
+      "Igor"
     ],
     "reject": [
       "Gretzky",
@@ -4467,32 +4487,34 @@
       "Tom Brady",
       "Mahomes",
       "Josh Allen",
-      "Lamar",
       "Burrow",
-      "Rodgers",
       "Tebow",
       "Flutie",
       "Vick",
       "Dak",
-      "Baker",
       "Tua",
       "Big Dick Nick",
       "Matty Ice",
       "Jimmy G",
+      "Winston",
+      "Tyrod",
+      "Joe Milton",
+      "Joe Brrr",
+      "Snoop Huntley",
+      "Tommy Cutlets",
+      "Kaep"
+    ],
+    "ask": [
+      "Lamar",
+      "Rodgers",
+      "Baker",
       "Lawrence",
       "Dart",
       "McCarthy",
       "Luck",
       "Kelly",
-      "Winston",
-      "Tyrod",
-      "Joe Milton",
       "Herbert",
-      "Love",
-      "Joe Brrr",
-      "Snoop Huntley",
-      "Tommy Cutlets",
-      "Kaep"
+      "Love"
     ],
     "reject": [
       "Travis Kelce",
@@ -5138,30 +5160,18 @@
       "Alex Albon",
       "Ollie Bearman",
       "Kimi Antonelli",
-      "Lewis",
       "Danny Ric",
       "Yuki",
       "Seb",
       "Kmag",
       "K-Mag",
-      "Carlos",
-      "Oscar",
-      "George",
       "Franco",
-      "Ollie",
       "Mick",
       "Goatifi",
-      "Lance",
-      "Pierre",
-      "Fernando",
       "Nando",
       "Isack",
-      "Liam",
       "Gabi",
-      "Gabriel",
-      "Charles",
       "Nyck",
-      "Logan",
       "HAM",
       "VER",
       "LEC",
@@ -5178,10 +5188,24 @@
       "checo perez",
       "yuki tsunado",
       "isaac hadjar",
-      "Kevin",
       "Sebastian",
       "Iceman",
-      "Honey Badger",
+      "Honey Badger"
+    ],
+    "ask": [
+      "Lewis",
+      "Carlos",
+      "Oscar",
+      "George",
+      "Ollie",
+      "Lance",
+      "Pierre",
+      "Fernando",
+      "Liam",
+      "Gabriel",
+      "Charles",
+      "Logan",
+      "Kevin",
       "Sergio",
       "Nicholas",
       "Nikita",
@@ -5198,20 +5222,22 @@
   },
   "nhl-player-ever": {
     "accept": [
-      "Gretzky",
       "Crosby",
       "Ovi",
       "Alfredsson",
       "Brady Tkachuk",
       "Bobby Orr",
       "Billy Smith",
-      "Matthews",
       "Teemu",
-      "Leon",
       "Willy Nylander",
       "JT",
       "David Salvian",
-      "Bill Anderson"
+      "Bill Anderson",
+      "Gretzky"
+    ],
+    "ask": [
+      "Matthews",
+      "Leon"
     ],
     "reject": [
       "LeBron James",
@@ -5259,7 +5285,9 @@
       "Hallsy",
       "Bouch",
       "Ike Howard",
-      "99",
+      "99"
+    ],
+    "ask": [
       "Stu"
     ],
     "reject": [
@@ -5274,7 +5302,6 @@
   },
   "canucks-player": {
     "accept": [
-      "Sedin",
       "Henrik Sedin",
       "Daniel Sedin",
       "Bure",
@@ -5282,7 +5309,6 @@
       "Quinn Hughes",
       "Odjick",
       "Naslund",
-      "Brock",
       "Bo",
       "Nazzy",
       "Burr",
@@ -5291,10 +5317,14 @@
       "Honey Badger",
       "Shotgun Jake",
       "Huggy Bear",
-      "Hank",
-      "Danny",
       "Gino",
-      "Marky"
+      "Marky",
+      "Sedin"
+    ],
+    "ask": [
+      "Brock",
+      "Hank",
+      "Danny"
     ],
     "reject": [
       "Gretzky",
@@ -5503,12 +5533,12 @@
       "Bergeron",
       "Marchand",
       "Chara",
-      "Bourque",
       "Willie O'Ree",
       "Taz",
       "Gryz",
       "Rat",
-      "Bill Anderson"
+      "Bill Anderson",
+      "Bourque"
     ],
     "reject": [
       "Gretzky",
@@ -5524,17 +5554,19 @@
   "penguins-player": {
     "accept": [
       "Crosby",
-      "Lemieux",
       "Malkin",
       "Fleury",
       "Kessel",
       "Syl Apps",
-      "Mario",
       "m.a. fleury",
       "ulf",
       "Dumo",
       "87",
-      "Dave Michayluk"
+      "Dave Michayluk",
+      "Lemieux"
+    ],
+    "ask": [
+      "Mario"
     ],
     "reject": [
       "Gretzky",
@@ -5552,7 +5584,6 @@
   "rangers-player": {
     "accept": [
       "Lundqvist",
-      "Messier",
       "Panarin",
       "Leetch",
       "Gump Worsley",
@@ -5562,7 +5593,8 @@
       "Zucc",
       "Big Game Brass",
       "Mika",
-      "Moose"
+      "Moose",
+      "Messier"
     ],
     "reject": [
       "Crosby",
@@ -5580,7 +5612,6 @@
     "accept": [
       "Patrick Kane",
       "Toews",
-      "Bedard",
       "Bobby Hull",
       "Glenn Hall",
       "DCat",
@@ -5588,7 +5619,8 @@
       "Sharpie",
       "Teuvo",
       "Probie",
-      "Alfie Moore"
+      "Alfie Moore",
+      "Bedard"
     ],
     "reject": [
       "Crosby",
@@ -5611,12 +5643,14 @@
       "Mo",
       "Z",
       "Abby",
-      "Jimmy",
       "Cheli",
       "Goose",
       "AA",
       "ASP",
       "Pav"
+    ],
+    "ask": [
+      "Jimmy"
     ],
     "reject": [
       "Crosby",
@@ -5636,7 +5670,6 @@
       "Mose",
       "Holly",
       "Toby",
-      "Rachel",
       "Carol",
       "Cathy",
       "Penny",
@@ -5646,6 +5679,9 @@
       "Walter Jr",
       "Brian the Boom Mic Guy",
       "Boom Mic Guy"
+    ],
+    "ask": [
+      "Rachel"
     ],
     "reject": [
       "Ross",
@@ -5842,14 +5878,16 @@
     "accept": [
       "Sakic",
       "MacKinnon",
-      "Makar",
       "Forsberg",
       "Patrick Roy",
       "Peter Stastny",
-      "Nate",
       "Val",
       "Bo",
       "Cale",
+      "Makar"
+    ],
+    "ask": [
+      "Nate",
       "MacK"
     ],
     "reject": [
@@ -5875,7 +5913,9 @@
       "Sergy",
       "Eric Cernak",
       "Big Cat",
-      "Heddy",
+      "Heddy"
+    ],
+    "ask": [
       "Marty"
     ],
     "reject": [
@@ -5898,8 +5938,10 @@
       "Petro",
       "Shea",
       "Nabber",
-      "Mitch",
       "Wild Bill Karlsson"
+    ],
+    "ask": [
+      "Mitch"
     ],
     "reject": [
       "Crosby",
@@ -6012,7 +6054,6 @@
       "Rick Martin",
       "Rene Robert",
       "Danny Briere",
-      "Miller",
       "UPL",
       "Tage",
       "Marty Biron",
@@ -6022,8 +6063,11 @@
       "Risto",
       "Pommer",
       "Pommers",
-      "Patty",
       "Jason Polin"
+    ],
+    "ask": [
+      "Miller",
+      "Patty"
     ],
     "reject": [
       "Crosby",
@@ -6038,7 +6082,6 @@
     "accept": [
       "Gretzky",
       "Kopitar",
-      "Quick",
       "Doughty",
       "Dionne",
       "Bernie Nicholls",
@@ -6047,7 +6090,10 @@
       "Rogie",
       "Ziggy",
       "99",
-      "Kovy",
+      "Kovy"
+    ],
+    "ask": [
+      "Quick",
       "Dewey"
     ],
     "reject": [
@@ -6067,7 +6113,6 @@
     "accept": [
       "Bossy",
       "Trottier",
-      "Potvin",
       "Tavares",
       "Barzal",
       "Nystrom",
@@ -6082,7 +6127,8 @@
       "The Boss",
       "Trots",
       "Varly",
-      "David Salvian"
+      "David Salvian",
+      "Potvin"
     ],
     "reject": [
       "Crosby",
@@ -6096,7 +6142,6 @@
   "devils-player": {
     "accept": [
       "Brodeur",
-      "Elias",
       "Jack Hughes",
       "Hischier",
       "Scott Stevens",
@@ -6110,6 +6155,9 @@
       "Marty Brodeur",
       "Patty Elias"
     ],
+    "ask": [
+      "Elias"
+    ],
     "reject": [
       "Crosby",
       "Alfredsson",
@@ -6122,7 +6170,6 @@
   },
   "hurricanes-player": {
     "accept": [
-      "Brind'Amour",
       "Eric Staal",
       "Aho",
       "Ron Francis",
@@ -6130,7 +6177,6 @@
       "Svechnikov",
       "Svech",
       "Brindy",
-      "Freddie",
       "Jarvy",
       "Teuvo",
       "Nino",
@@ -6138,7 +6184,11 @@
       "Freddy",
       "Dougie",
       "Zamboni Driver",
-      "Kooch"
+      "Kooch",
+      "Brind'Amour"
+    ],
+    "ask": [
+      "Freddie"
     ],
     "reject": [
       "Crosby",
@@ -6152,18 +6202,20 @@
   "stars-player": {
     "accept": [
       "Modano",
-      "Benn",
-      "Seguin",
       "Brett Hull",
       "Neal Broten",
       "Dino Ciccarelli",
       "kris barch",
       "Miro",
       "Eddie Belfour",
-      "Marty",
       "Dino",
       "Mo",
-      "Rads"
+      "Rads",
+      "Benn",
+      "Seguin"
+    ],
+    "ask": [
+      "Marty"
     ],
     "reject": [
       "Crosby",
@@ -6190,9 +6242,11 @@
       "Vladdy",
       "Snuggy",
       "Chopper",
-      "Walt",
       "Steener",
       "Vladi"
+    ],
+    "ask": [
+      "Walt"
     ],
     "reject": [
       "Crosby",
@@ -6210,21 +6264,23 @@
       "Matthew Tkachuk",
       "Bobrovsky",
       "Luongo",
-      "Bure",
       "Mellanby",
       "Brady Tkachuk",
       "Chucky",
       "Reino",
       "Swaggy",
       "Joker",
-      "Brady",
-      "Benny",
       "OEL",
       "E-Rod",
       "Baby Barkov",
       "Matty",
       "Rat",
-      "Goalie Bob"
+      "Goalie Bob",
+      "Bure"
+    ],
+    "ask": [
+      "Brady",
+      "Benny"
     ],
     "reject": [
       "Crosby",
@@ -6265,7 +6321,6 @@
       "Geralt",
       "Aragorn",
       "Legolas",
-      "Merlin",
       "Shrek"
     ]
   },
@@ -6499,7 +6554,6 @@
   },
   "sharks-player": {
     "accept": [
-      "Thornton",
       "Jumbo Joe",
       "Marleau",
       "Pavelski",
@@ -6512,8 +6566,11 @@
       "Seto",
       "Patty Marleau",
       "Heater",
-      "reeves",
       "ryan reeves"
+    ],
+    "ask": [
+      "Thornton",
+      "reeves"
     ],
     "reject": [
       "Crosby",
@@ -6527,7 +6584,6 @@
   "ducks-player": {
     "accept": [
       "Getzlaf",
-      "Perry",
       "Selanne",
       "Kariya",
       "Giguere",
@@ -6542,6 +6598,9 @@
       "Getz",
       "Cutter"
     ],
+    "ask": [
+      "Perry"
+    ],
     "reject": [
       "Crosby",
       "Alfredsson",
@@ -6555,22 +6614,24 @@
   },
   "predators-player": {
     "accept": [
-      "Weber",
       "Rinne",
       "Josi",
       "Subban",
       "Filip Forsberg",
       "Tootoo",
-      "Joey",
       "Juice",
       "Arvy",
       "Kimmo",
-      "Dante",
       "Carrie Underwood's husband",
       "Mr Carrie Underwood",
       "Toots",
       "Rads",
       "Scoresberg"
+    ],
+    "ask": [
+      "Weber",
+      "Joey",
+      "Dante"
     ],
     "reject": [
       "Crosby",
@@ -6591,16 +6652,18 @@
       "Gaborik",
       "Boogeyman",
       "Zuccy",
-      "Brock",
       "Spurge",
       "Nino",
       "El Nino",
-      "Manny",
-      "Butch",
       "PMB",
-      "Gus",
       "Gabby",
       "Doobie"
+    ],
+    "ask": [
+      "Brock",
+      "Butch",
+      "Gus",
+      "Manny"
     ],
     "reject": [
       "Crosby",
@@ -6621,9 +6684,11 @@
       "Eberle",
       "Grubauer",
       "Ryan Donato",
-      "Joey",
       "Matthew Beniers",
       "Gru"
+    ],
+    "ask": [
+      "Joey"
     ],
     "reject": [
       "Crosby",
@@ -6734,13 +6799,15 @@
       "number one",
       "Will's mom",
       "Linda Hamilton",
-      "James",
       "Mr Munson",
       "Eddie's Uncle",
       "Florence",
       "Mary",
       "Will's Dad",
       "owens"
+    ],
+    "ask": [
+      "James"
     ],
     "reject": [
       "Spock",
@@ -7127,21 +7194,6 @@
     ]
   },
   "bbq-meat": {
-    "reject": [
-      "Coleslaw",
-      "Cornbread",
-      "Tofu",
-      "Baked beans",
-      "Mac and cheese",
-      "potato salad",
-      "beer",
-      "corn",
-      "ketchup",
-      "watermelon",
-      "Steak",
-      "Burgers",
-      "Hot dogs"
-    ],
     "accept": [
       "Drumsticks",
       "Turkey leg",
@@ -7194,6 +7246,21 @@
       "bison",
       "Jowl",
       "Chicken Halves"
+    ],
+    "reject": [
+      "Coleslaw",
+      "Cornbread",
+      "Tofu",
+      "Baked beans",
+      "Mac and cheese",
+      "potato salad",
+      "beer",
+      "corn",
+      "ketchup",
+      "watermelon",
+      "Steak",
+      "Burgers",
+      "Hot dogs"
     ]
   },
   "mlb-team": {
@@ -7468,15 +7535,17 @@
   },
   "canada-pm": {
     "accept": [
-      "Pearson",
-      "Clark",
       "Dief",
       "Laurier",
       "Borden",
-      "King",
       "WLMK",
       "Steven Harper",
-      "Marc Carney",
+      "Marc Carney"
+    ],
+    "ask": [
+      "Pearson",
+      "Clark",
+      "King",
       "Pierre"
     ],
     "reject": [
@@ -7881,7 +7950,6 @@
   },
   "sens-goalie": {
     "accept": [
-      "anderson",
       "ullmark",
       "korpisalo",
       "fourpisalo",
@@ -7895,6 +7963,9 @@
       "Tom Barrasso",
       "Linus",
       "Soggy"
+    ],
+    "ask": [
+      "anderson"
     ],
     "reject": [
       "Carey Price",
@@ -8144,11 +8215,13 @@
       "chayka",
       "drury",
       "kent hughes",
-      "bowman",
       "horcoff",
       "sunny mehta",
       "kekalainen",
       "briere"
+    ],
+    "ask": [
+      "bowman"
     ],
     "reject": [
       "Dorion",
@@ -8225,7 +8298,6 @@
   "super-bowl-mvp": {
     "accept": [
       "tom brady",
-      "brady",
       "mahomes",
       "peyton manning",
       "eli manning",
@@ -8237,6 +8309,9 @@
       "kenneth walker",
       "von miller",
       "Lynn Swan"
+    ],
+    "ask": [
+      "brady"
     ],
     "reject": [
       "Travis Kelce",
@@ -8251,7 +8326,6 @@
   "nba-mvp": {
     "accept": [
       "lebron",
-      "jordan",
       "steph curry",
       "jokic",
       "sga",
@@ -8261,7 +8335,10 @@
       "giannis",
       "kareem",
       "mcadoo",
-      "dr j",
+      "dr j"
+    ],
+    "ask": [
+      "jordan",
       "Malone",
       "Moses",
       "Oscar",
@@ -8424,17 +8501,19 @@
       "maurice richard",
       "teemu selanne",
       "joe mullen",
-      "Hull",
       "Iggy",
       "Rocket Richard",
       "Rocket",
       "Shanny",
       "The Golden Jet",
+      "bucyk",
+      "Mats",
+      "Hull"
+    ],
+    "ask": [
       "richard",
       "francis",
-      "mcdonald",
-      "bucyk",
-      "Mats"
+      "mcdonald"
     ],
     "reject": [
       "Daniel Alfredsson",
@@ -8610,7 +8689,6 @@
       "ovechkin",
       "daigle",
       "lemieux",
-      "matthews",
       "bedard",
       "lindros",
       "mckenna",
@@ -8624,6 +8702,9 @@
       "Slaf",
       "Slafy",
       "Laffrenbust"
+    ],
+    "ask": [
+      "matthews"
     ],
     "reject": [
       "Jason Spezza",
@@ -8743,7 +8824,9 @@
       "noronen",
       "damian rhodes",
       "Battlin Billy",
-      "Ned",
+      "Ned"
+    ],
+    "ask": [
       "Gus"
     ],
     "reject": [
@@ -8783,9 +8866,11 @@
       "henrik sedin",
       "brett hull",
       "bobby hull",
-      "Sedin",
-      "Elias",
-      "Mats"
+      "Mats",
+      "Sedin"
+    ],
+    "ask": [
+      "Elias"
     ],
     "reject": [
       "Jason Spezza",
@@ -8889,11 +8974,13 @@
       "gasly",
       "magnussen",
       "k-mag",
-      "Charles",
       "Seb",
+      "Kimi"
+    ],
+    "ask": [
+      "Charles",
       "George",
       "Oscar",
-      "Kimi",
       "Carlos",
       "Pierre",
       "Kevin"
@@ -8987,7 +9074,6 @@
       "verlander",
       "halladay",
       "doc halladay",
-      "pedro",
       "maddux",
       "randy johnson",
       "scherzer",
@@ -9009,17 +9095,20 @@
       "Rocket",
       "Mad Dog",
       "JV",
-      "Cole",
-      "Sale",
       "CC",
       "Klubot",
       "Tom Terrific",
       "Lefty",
       "Eck",
+      "The Miz"
+    ],
+    "ask": [
+      "pedro",
+      "Cole",
+      "Sale",
       "price",
       "hunter",
-      "webb",
-      "The Miz"
+      "webb"
     ],
     "reject": [
       "Kevin Gausman",
@@ -9036,15 +9125,12 @@
   },
   "nba-finals-mvp": {
     "accept": [
-      "jordan",
       "lebron",
       "kawhi",
       "sga",
       "shai gilgeous-alexander",
-      "curry",
       "kobe",
       "shaq",
-      "duncan",
       "magic johnson",
       "durant",
       "jokic",
@@ -9063,19 +9149,24 @@
       "The Dream",
       "Zeke",
       "Big Game James",
-      "Moses",
       "DJ",
       "The Logo",
       "The Klaw",
       "Black Mamba",
       "Slim Reaper",
       "Big Fundamental",
+      "Isiah"
+    ],
+    "ask": [
+      "jordan",
+      "curry",
+      "duncan",
+      "Moses",
       "thomas",
       "malone",
       "white",
       "barry",
-      "reed",
-      "Isiah"
+      "reed"
     ],
     "reject": [
       "Pascal Siakam",
@@ -9098,7 +9189,6 @@
       "hasek",
       "ovechkin",
       "mario lemieux",
-      "matthews",
       "mackinnon",
       "draisaitl",
       "kucherov",
@@ -9113,7 +9203,10 @@
       "nighbor",
       "taylor hall",
       "brett hull",
-      "bobby hull",
+      "bobby hull"
+    ],
+    "ask": [
+      "matthews",
       "Price"
     ],
     "reject": [
@@ -9133,7 +9226,6 @@
     "accept": [
       "ovechkin",
       "mcdavid",
-      "matthews",
       "brady tkachuk",
       "matthew tkachuk",
       "keith tkachuk",
@@ -9159,6 +9251,10 @@
       "william karlsson",
       "zegras",
       "bergeron",
+      "Karlsson"
+    ],
+    "ask": [
+      "matthews",
       "Brady"
     ],
     "reject": [
@@ -9166,7 +9262,6 @@
       "Joe Thornton",
       "Tim Stützle",
       "Erik Karlsson",
-      "Karlsson",
       "Mats Sundin",
       "Patrick Roy",
       "Jake Sanderson",
@@ -9325,7 +9420,6 @@
       "elliotte friedman",
       "garrioch",
       "brucey",
-      "bruce",
       "garricrotch",
       "seravalli",
       "seraspaghetti",
@@ -9341,7 +9435,10 @@
       "julian mckenzie",
       "buccigross",
       "bob mckenzie",
-      "bobby mac",
+      "bobby mac"
+    ],
+    "ask": [
+      "bruce",
       "bob",
       "pierre"
     ],
@@ -9663,7 +9760,6 @@
       "bautista",
       "joey bats",
       "joe carter",
-      "delgado",
       "encarnacion",
       "donaldson",
       "springer",
@@ -9689,6 +9785,9 @@
       "mayberry",
       "EE"
     ],
+    "ask": [
+      "delgado"
+    ],
     "reject": [
       "Bo Bichette",
       "Matt Chapman",
@@ -9707,7 +9806,6 @@
       "ovechkin",
       "ovi",
       "gretzky",
-      "matthews",
       "keith tkachuk",
       "lemieux",
       "mcdavid",
@@ -9740,7 +9838,11 @@
       "bondra",
       "hakan loob",
       "cheechoo",
-      "jonathan cheechoo"
+      "jonathan cheechoo",
+      "Tkachuk"
+    ],
+    "ask": [
+      "matthews"
     ],
     "reject": [
       "Brady Tkachuk",
@@ -9749,7 +9851,6 @@
       "Patrick Kane",
       "Mats Sundin",
       "Jason Spezza",
-      "Tkachuk",
       "Bobby Orr",
       "John Tavares",
       "Rick Nash"
@@ -9785,23 +9886,25 @@
       "vivian chase",
       "fika lindholm",
       "fika",
-      "Lena",
       "Hana",
-      "Angela",
       "Satya",
+      "Sloan",
+      "Malosi",
+      "Findlay",
+      "Marzia",
+      "Vaira",
+      "Yuna"
+    ],
+    "ask": [
+      "Lena",
+      "Angela",
       "Reyes",
       "Morrison",
       "Olivia",
       "Gabriel",
       "Jack",
-      "Sloan",
       "Elizabeth",
       "Cole",
-      "Malosi",
-      "Findlay",
-      "Marzia",
-      "Vaira",
-      "Yuna",
       "Chase"
     ],
     "reject": [
@@ -9865,7 +9968,6 @@
       "sga",
       "shai gilgeous-alexander",
       "steve nash",
-      "nash",
       "jamal murray",
       "wiggins",
       "rj barrett",
@@ -9895,6 +9997,9 @@
       "Sauce Castillo",
       "Maple Jordan",
       "O-Max"
+    ],
+    "ask": [
+      "nash"
     ],
     "reject": [
       "Kyle Lowry",
@@ -9946,16 +10051,17 @@
       "frank williams",
       "alunni bravi",
       "arrivabene",
-      "Fred",
-      "Christian",
       "Ayao",
-      "Claire",
-      "James",
-      "Andrea",
       "Crusty Flavio",
       "Cyril",
       "Rossi",
       "Roberts"
+    ],
+    "ask": [
+      "Fred",
+      "Christian",
+      "Claire",
+      "Andrea"
     ],
     "reject": [
       "Zak Brown",
@@ -9963,7 +10069,8 @@
       "Lawrence Stroll",
       "Eric Boullier",
       "Peter Bayer",
-      "Max Verstappen"
+      "Max Verstappen",
+      "James"
     ]
   },
   "nhl-same-initials": {
@@ -19271,7 +19378,6 @@
       "eliza cohen",
       "sam fisher",
       "jordan trace",
-      "bosak",
       "Elena Alvarez",
       "maxim basuda",
       "timur glazkov",
@@ -19284,7 +19390,8 @@
       "Mark Chandar",
       "ngugi furaha",
       "Ryad",
-      "Yumiko"
+      "Yumiko",
+      "bosak"
     ],
     "reject": [
       "ash",
@@ -19596,19 +19703,21 @@
       "Ramya",
       "Obi",
       "Xiomara",
+      "Elliot",
+      "mara",
+      "hyeon kim"
+    ],
+    "ask": [
       "Natalie",
       "Anita",
       "Mary",
       "Walter",
       "Alexander",
       "Elliott",
-      "Elliot",
       "Jackson",
       "margaret",
-      "mara",
-      "hyeon kim",
-      "August",
-      "Leigh"
+      "Leigh",
+      "August"
     ],
     "reject": [
       "pathfinder",
@@ -22434,8 +22543,6 @@
   "f1-champion": {
     "accept": [
       "hamilton",
-      "lewis",
-      "max",
       "verstapen",
       "schumacher",
       "michael schumacher",
@@ -22465,7 +22572,6 @@
       "villeneuve",
       "piquet",
       "jim clark",
-      "clark",
       "fangio",
       "ascari",
       "farina",
@@ -22487,6 +22593,11 @@
       "lando",
       "antonelli",
       "kimi antonelli",
+      "clark"
+    ],
+    "ask": [
+      "lewis",
+      "max",
       "Michael"
     ],
     "reject": [
@@ -22549,8 +22660,10 @@
       "sargent",
       "colopinto",
       "bortoletto",
-      "George",
       "Gabi"
+    ],
+    "ask": [
+      "George"
     ],
     "reject": [
       "leclerc",
@@ -22574,7 +22687,6 @@
   "f1-red-bull-driver": {
     "accept": [
       "verstappen",
-      "max",
       "perez",
       "checo",
       "checo perez",
@@ -22599,9 +22711,12 @@
       "sergio perez",
       "dc",
       "seb",
-      "Daniel",
       "Sebastian",
       "Tonio Liuzzi"
+    ],
+    "ask": [
+      "max",
+      "Daniel"
     ],
     "reject": [
       "sainz",
@@ -22626,7 +22741,6 @@
       "gasly",
       "ricciardo",
       "verstappen",
-      "max",
       "lawson",
       "hadjar",
       "albon",
@@ -22648,7 +22762,10 @@
       "tonio liuzzi",
       "speed",
       "scott speed",
-      "tsunoda yuki",
+      "tsunoda yuki"
+    ],
+    "ask": [
+      "max",
       "Pierre"
     ],
     "reject": [
@@ -22726,7 +22843,9 @@
       "rodriguez",
       "de portago",
       "merzario",
-      "derek bell",
+      "derek bell"
+    ],
+    "ask": [
       "Fernando"
     ],
     "reject": [
@@ -22798,9 +22917,7 @@
   "f1-canadian-gp-winner": {
     "accept": [
       "hamilton",
-      "lewis",
       "verstappen",
-      "max",
       "schumacher",
       "schumi",
       "russell",
@@ -22834,7 +22951,6 @@
       "hunt",
       "james hunt",
       "fittipaldi",
-      "stewart",
       "jackie stewart",
       "ickx",
       "brabham",
@@ -22844,6 +22960,11 @@
       "kimi",
       "jackie stuart",
       "mika hakinnen",
+      "stewart"
+    ],
+    "ask": [
+      "lewis",
+      "max",
       "George"
     ],
     "reject": [
@@ -22894,7 +23015,6 @@
       "fisichella",
       "panis",
       "alesi",
-      "herbert",
       "johnny herbert",
       "frentzen",
       "patrese",
@@ -22928,7 +23048,8 @@
       "brambilla",
       "siffert",
       "ginther",
-      "Jose Carlos Pace"
+      "Jose Carlos Pace",
+      "herbert"
     ],
     "reject": [
       "hamilton",
@@ -23631,7 +23752,6 @@
   "f1-family": {
     "accept": [
       "max verstappen",
-      "max",
       "jos verstappen",
       "verstappen",
       "michael schumacher",
@@ -23691,7 +23811,10 @@
       "hans stuck",
       "papis",
       "brambilla",
-      "Jos",
+      "Jos"
+    ],
+    "ask": [
+      "max",
       "Damon",
       "Kevin"
     ],
@@ -23764,22 +23887,24 @@
   },
   "f1-winner": {
     "accept": [
-      "Lewis",
       "Lando",
       "Checo",
       "Danny Ric",
       "Seb",
-      "Charles",
-      "George",
-      "Oscar",
-      "Carlos",
-      "Pierre",
       "Kimi",
       "Honey Badger",
       "Super Max",
       "Kimi Antonelli",
       "Valterri",
       "Valterri Bottas"
+    ],
+    "ask": [
+      "Lewis",
+      "Charles",
+      "George",
+      "Oscar",
+      "Carlos",
+      "Pierre"
     ],
     "reject": []
   },
@@ -24611,9 +24736,7 @@
       "bo",
       "springer",
       "robbie alomar",
-      "delgado",
       "encarnacion",
-      "kirk",
       "gausman",
       "stroman",
       "semien",
@@ -24624,23 +24747,18 @@
       "clemens",
       "stieb",
       "vernon wells",
-      "wells",
       "tony fernandez",
       "osuna",
       "russell martin",
       "happ",
       "smoak",
-      "cease",
       "ernie clement",
       "varland",
       "louis varland",
       "merrifield",
       "whit merrifield",
-      "estrada",
       "aaron sanchez",
-      "saunders",
       "buehrle",
-      "cecil",
       "john buck",
       "bj ryan",
       "ricky romero",
@@ -24670,7 +24788,16 @@
       "juan guzman",
       "devon white",
       "alec manoah",
-      "vlad guerrero",
+      "vlad guerrero"
+    ],
+    "ask": [
+      "delgado",
+      "kirk",
+      "wells",
+      "cease",
+      "estrada",
+      "saunders",
+      "cecil",
       "vladimir"
     ],
     "reject": [
@@ -24696,7 +24823,6 @@
       "olerud",
       "jack morris",
       "devon white",
-      "borders",
       "pat borders",
       "henke",
       "tom henke",
@@ -24704,30 +24830,22 @@
       "hentgen",
       "gruber",
       "kelly gruber",
-      "key",
       "jimmy key",
       "rickey henderson",
-      "henderson",
       "duane ward",
       "juan guzman",
-      "guzman",
       "stottlemyre",
-      "cone",
       "david cone",
       "tony fernandez",
       "dave stewart",
       "candy maldonado",
-      "maldonado",
       "timlin",
       "sprague",
       "ed sprague",
       "david wells",
       "jeff kent",
-      "kent",
       "leiter",
-      "delgado",
       "shawn green",
-      "griffin",
       "manny lee",
       "mulliniks",
       "danny cox",
@@ -24744,6 +24862,17 @@
       "olreud",
       "moliter",
       "robbie alomar"
+    ],
+    "ask": [
+      "borders",
+      "henderson",
+      "guzman",
+      "cone",
+      "maldonado",
+      "kent",
+      "delgado",
+      "griffin",
+      "key"
     ],
     "reject": [
       "mcgriff",
@@ -24764,33 +24893,23 @@
       "joey bats",
       "donaldson",
       "encarnacion",
-      "edwin",
       "tulo",
       "tulowitzki",
       "stroman",
-      "price",
       "david price",
       "russell martin",
-      "martin",
-      "pillar",
       "osuna",
       "aaron sanchez",
-      "sanchez",
-      "estrada",
       "dickey",
       "smoak",
       "devon travis",
-      "travis",
       "goins",
       "colabello",
       "happ",
       "buehrle",
       "revere",
       "ben revere",
-      "saunders",
       "jose reyes",
-      "reyes",
-      "cecil",
       "navarro",
       "hendriks",
       "hutchison",
@@ -24811,22 +24930,34 @@
       "aaron loup",
       "storen",
       "tepera",
-      "chavez",
       "liriano",
       "benoit",
       "feldman",
       "valencia",
       "danny valencia",
       "thole",
-      "norris",
       "daniel norris",
-      "castro",
       "delabar",
       "venditte",
-      "lowe",
       "tulowitski",
       "encarnation",
       "colabelo"
+    ],
+    "ask": [
+      "edwin",
+      "pillar",
+      "estrada",
+      "travis",
+      "saunders",
+      "reyes",
+      "cecil",
+      "chavez",
+      "norris",
+      "castro",
+      "lowe",
+      "price",
+      "martin",
+      "sanchez"
     ],
     "reject": [
       "vladdy",
@@ -24846,11 +24977,9 @@
     "accept": [
       "stutzle",
       "tim stutzle",
-      "stu",
       "alfredsson",
       "alfie",
       "tkachuk",
-      "brady",
       "karlsson",
       "ek65",
       "spezza",
@@ -24874,6 +25003,10 @@
       "drake batherson",
       "shawn mceachern",
       "alexei yashin"
+    ],
+    "ask": [
+      "brady",
+      "stu"
     ],
     "reject": [
       "mark stone",
@@ -24901,7 +25034,6 @@
       "chabot",
       "chara",
       "big z",
-      "phillips",
       "chris phillips",
       "redden",
       "zub",
@@ -24919,7 +25051,6 @@
       "meszaros",
       "corvo",
       "gonchar",
-      "jensen",
       "nick jensen",
       "spence",
       "demelo",
@@ -24933,12 +25064,10 @@
       "kuba",
       "salo",
       "yakemchuk",
-      "richardson",
       "luke richardson",
       "gudbranson",
       "claesson",
       "harpur",
-      "york",
       "commodore",
       "reilly",
       "mike reilly",
@@ -24952,13 +25081,11 @@
       "del zotto",
       "pothier",
       "preissing",
-      "hill",
       "duchesne",
       "laukkanen",
       "kravchuk",
       "hnidy",
       "brad shaw",
-      "marsh",
       "kyte",
       "josh brown",
       "joshua brown",
@@ -24973,6 +25100,14 @@
       "brannstorm",
       "sandersen",
       "The Storm"
+    ],
+    "ask": [
+      "phillips",
+      "jensen",
+      "richardson",
+      "hill",
+      "marsh",
+      "york"
     ],
     "reject": [
       "chris neil",
@@ -24992,16 +25127,11 @@
     "accept": [
       "karlsson",
       "craig anderson",
-      "anderson",
-      "andy",
       "pageau",
       "jgp",
-      "stone",
       "mark stone",
       "bobby ryan",
-      "ryan",
       "turris",
-      "hoffman",
       "phaneuf",
       "brassard",
       "methot",
@@ -25011,13 +25141,10 @@
       "burrows",
       "alex burrows",
       "zack smith",
-      "smith",
-      "neil",
       "chris neil",
       "boro",
       "borowiecki",
       "dzingel",
-      "kelly",
       "condon",
       "stalberg",
       "wideman",
@@ -25027,10 +25154,20 @@
       "harpur",
       "wingels",
       "tommy wingels",
-      "white",
       "colin white",
       "brassrd",
       "karlson"
+    ],
+    "ask": [
+      "anderson",
+      "andy",
+      "stone",
+      "hoffman",
+      "smith",
+      "neil",
+      "kelly",
+      "white",
+      "ryan"
     ],
     "reject": [
       "alfie",
@@ -25054,22 +25191,16 @@
       "pageau",
       "karlsson",
       "stutzle",
-      "stone",
       "spezza",
       "heatley",
-      "fisher",
       "mike fisher",
       "turris",
-      "neil",
       "hossa",
       "bobby ryan",
-      "ryan",
       "batherson",
       "redden",
-      "phillips",
       "havlat",
       "yashin",
-      "hoffman",
       "chabot",
       "sanderson",
       "giroux",
@@ -25082,7 +25213,6 @@
       "vermette",
       "chara",
       "perron",
-      "kelly",
       "phaneuf",
       "michalek",
       "bonk",
@@ -25095,7 +25225,6 @@
       "silfverberg",
       "gonchar",
       "condra",
-      "smith",
       "zack smith",
       "dzingel",
       "methot",
@@ -25122,6 +25251,16 @@
       "wideman",
       "pyatt"
     ],
+    "ask": [
+      "stone",
+      "fisher",
+      "neil",
+      "phillips",
+      "hoffman",
+      "kelly",
+      "smith",
+      "ryan"
+    ],
     "reject": [
       "josh norris",
       "duchene",
@@ -25138,29 +25277,23 @@
   "sens-100-pim": {
     "accept": [
       "chris neil",
-      "neil",
       "tkachuk",
-      "brady",
       "chara",
       "borowiecki",
       "boro",
       "carkner",
-      "roy",
       "andre roy",
       "mcgrattan",
       "zack smith",
-      "smith",
       "phaneuf",
       "ruutu",
       "foligno",
-      "watson",
       "austin watson",
       "kastelic",
       "vial",
       "dennis vial",
       "konopka",
       "hnidy",
-      "lambert",
       "denny lambert",
       "huard",
       "peluso",
@@ -25169,7 +25302,6 @@
       "loewen",
       "cunneyworth",
       "rumble",
-      "hammond",
       "ken hammond",
       "turgeon",
       "sylvain turgeon",
@@ -25177,6 +25309,15 @@
       "boschman",
       "borowieki",
       "mcgratten"
+    ],
+    "ask": [
+      "neil",
+      "brady",
+      "roy",
+      "smith",
+      "watson",
+      "lambert",
+      "hammond"
     ],
     "reject": [
       "karlsson",
@@ -25196,20 +25337,15 @@
     "accept": [
       "ohtani",
       "shohei",
-      "judge",
       "aaron judge",
-      "trout",
       "donaldson",
-      "harper",
       "betts",
       "mookie",
-      "bonds",
       "barry bonds",
       "pujols",
       "a-rod",
       "arod",
       "alex rodriguez",
-      "freeman",
       "miguel cabrera",
       "cabrera",
       "miggy",
@@ -25287,6 +25423,13 @@
       "yellich",
       "Pudge"
     ],
+    "ask": [
+      "judge",
+      "trout",
+      "harper",
+      "bonds",
+      "freeman"
+    ],
     "reject": [
       "vladdy",
       "vladimir guerrero jr",
@@ -25306,11 +25449,7 @@
   "mlb-500-homers": {
     "accept": [
       "babe ruth",
-      "ruth",
-      "bonds",
       "hank aaron",
-      "aaron",
-      "ortiz",
       "big papi",
       "a-rod",
       "alex rodriguez",
@@ -25328,23 +25467,19 @@
       "cabrera",
       "miggy",
       "manny ramirez",
-      "manny",
       "thome",
       "jim thome",
       "ted williams",
       "reggie jackson",
       "frank thomas",
-      "banks",
       "ernie banks",
       "sheffield",
       "eddie murray",
-      "murray",
       "killebrew",
       "palmeiro",
       "rafael palmeiro",
       "mike schmidt",
       "frank robinson",
-      "robinson",
       "jimmie foxx",
       "foxx",
       "mccovey",
@@ -25354,6 +25489,16 @@
       "ott",
       "macgwire",
       "pujoles"
+    ],
+    "ask": [
+      "ruth",
+      "bonds",
+      "aaron",
+      "ortiz",
+      "banks",
+      "murray",
+      "robinson",
+      "manny"
     ],
     "reject": [
       "delgado",
@@ -25375,27 +25520,22 @@
     "accept": [
       "kawhi",
       "kawhi leonard",
-      "leonard",
       "lowry",
       "kyle lowry",
       "siakam",
       "spicy p",
       "pascal",
       "vanvleet",
-      "fred",
       "fvv",
       "fred vanvleet",
       "ibaka",
-      "serge",
       "marc gasol",
       "gasol",
       "danny green",
-      "green",
       "og",
       "anunoby",
       "og anunoby",
       "norm powell",
-      "powell",
       "norman powell",
       "lin",
       "jeremy lin",
@@ -25405,9 +25545,7 @@
       "boucher",
       "chris boucher",
       "delon wright",
-      "wright",
       "cj miles",
-      "miles",
       "mccaw",
       "patrick mccaw",
       "greg monroe",
@@ -25415,19 +25553,28 @@
       "meeks",
       "jodie meeks",
       "malcolm miller",
-      "miller",
       "moreland",
       "eric moreland",
       "lorenzo brown",
-      "brown",
       "malachi richardson",
-      "richardson",
       "jordan loyd",
       "loyd",
       "khawi",
       "vanfleet",
       "siakim",
       "ananoby"
+    ],
+    "ask": [
+      "leonard",
+      "fred",
+      "green",
+      "powell",
+      "wright",
+      "miles",
+      "miller",
+      "brown",
+      "richardson",
+      "serge"
     ],
     "reject": [
       "derozan",
@@ -25447,8 +25594,6 @@
   "nba-dunk-contest": {
     "accept": [
       "vince carter",
-      "vince",
-      "jordan",
       "michael jordan",
       "mj",
       "lavine",
@@ -25457,12 +25602,10 @@
       "mac mcclung",
       "blake griffin",
       "dwight howard",
-      "dwight",
       "kobe",
       "kobe bryant",
       "nate robinson",
       "dominique wilkins",
-      "dominique",
       "spud webb",
       "dr j",
       "julius erving",
@@ -25470,9 +25613,7 @@
       "donovan mitchell",
       "jason richardson",
       "terrence ross",
-      "ross",
       "john wall",
-      "wall",
       "josh smith",
       "keshad johnson",
       "obi toppin",
@@ -25501,11 +25642,19 @@
       "darnell hillman",
       "mclung",
       "dominque wilkins",
-      "Blake",
-      "Nate",
       "J-Rich",
       "Airplane Mode",
       "Sky Walker"
+    ],
+    "ask": [
+      "jordan",
+      "dwight",
+      "ross",
+      "wall",
+      "Blake",
+      "Nate",
+      "vince",
+      "dominique"
     ],
     "reject": [
       "lebron",
@@ -25892,6 +26041,11 @@
     ]
   },
   "sens-captain": {
+    "accept": [
+      "Eric Karlson",
+      "J Spezza",
+      "Mark Lam"
+    ],
     "reject": [
       "Chris Phillips",
       "Mark Stone",
@@ -25903,11 +26057,6 @@
       "pageau",
       "phillips",
       "methot"
-    ],
-    "accept": [
-      "Eric Karlson",
-      "J Spezza",
-      "Mark Lam"
     ]
   },
   "sens-coach-gm": {
@@ -26041,16 +26190,6 @@
     ]
   },
   "o-train-station": {
-    "reject": [
-      "Union",
-      "Berri-UQAM",
-      "Bloor",
-      "spadina",
-      "yonge",
-      "kanata lakes",
-      "Barrhaven",
-      "Billings Bridge"
-    ],
     "accept": [
       "Ottawa U",
       "Moodie Drive",
@@ -26098,6 +26237,16 @@
       "Campus",
       "Ottawa station",
       "Cleary"
+    ],
+    "reject": [
+      "Union",
+      "Berri-UQAM",
+      "Bloor",
+      "spadina",
+      "yonge",
+      "kanata lakes",
+      "Barrhaven",
+      "Billings Bridge"
     ]
   },
   "beavertails-flavour": {
@@ -27905,13 +28054,15 @@
   },
   "braedan-f1-driver": {
     "accept": [
+      "hulk",
+      "nando",
+      "senna"
+    ],
+    "ask": [
       "charles",
       "max",
-      "hulk",
       "george",
-      "nando",
-      "pierre",
-      "senna"
+      "pierre"
     ],
     "reject": [
       "Tarkov"
@@ -27980,12 +28131,14 @@
   },
   "jamie-f1-driver": {
     "accept": [
-      "max",
       "kimi",
       "bort",
-      "george",
       "gabi",
       "isack"
+    ],
+    "ask": [
+      "max",
+      "george"
     ],
     "reject": [
       "Tarkov"
@@ -30323,12 +30476,14 @@
       "sunwoo han",
       "sabine",
       "klara",
-      "jamie",
-      "amir",
       "vincent fabron",
       "sasha",
       "hazal",
       "adrijan"
+    ],
+    "ask": [
+      "jamie",
+      "amir"
     ],
     "reject": [
       "jett",

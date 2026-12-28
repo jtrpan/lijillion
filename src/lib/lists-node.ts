@@ -4,4 +4,5 @@ import { registerList, setCommon, type ListFile } from "./lists.ts";
 
 const DIR = new URL("../data/lists/", import.meta.url);
 for (const f of readdirSync(DIR)) if (f.endsWith(".json")) registerList(JSON.parse(readFileSync(new URL(f, DIR), "utf8")) as ListFile);
-setCommon(JSON.parse(readFileSync(new URL("../data/common.json", import.meta.url), "utf8")));
+const words = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), "utf8"));
+setCommon({ ...words("generic.json"), ...words("common.json") });
