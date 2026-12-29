@@ -48141,7 +48141,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Sling", tier: "rare", points: 60,
         note: "1d4, and it costs one silver." },
       { text: "Lance", tier: "rare", points: 60,
-        note: "1d12, for people with a horse." },
+        note: "1d12 in 2014, 1d10 now. For people with a horse." },
       { text: "Pike", tier: "rare", points: 60,
         note: "1d10 with reach, and it weighs 18 pounds." },
       { text: "War Pick", tier: "rare", points: 60,
