@@ -64,7 +64,7 @@ const square = (rgb) => {
 
 /** In the page: every decoded recording knows its file (buffer.name, e.g. "rappel"), and buffer.sfx says it's one of James's sound effects, not a D.Va line. */
 const tagAudio = () => {
-  const SFX = /^(menu|queue|start|tick|buzzer|victory|defeat|nope|hit|ding|wipe|gong|rappel|say-capture|say-gong|ui|key|whiff|boom)(-\d+)?$/;
+  const SFX = /^(menu|arriving|queue|start|tick|buzzer|victory|defeat|nope|hit|ding|wipe|gong|rappel|say-capture|say-gong|ui|key|whiff|boom)(-\d+)?$/;
   const tag = new WeakMap(), arr = Response.prototype.arrayBuffer, dec = BaseAudioContext.prototype.decodeAudioData;
   Response.prototype.arrayBuffer = async function () { const b = await arr.call(this); tag.set(b, this.url); return b; };
   BaseAudioContext.prototype.decodeAudioData = function (b, ...r) {
