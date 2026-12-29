@@ -45791,7 +45791,7 @@ export const PROMPTS: Prompt[] = [
         note: "A dessert." },
       { text: "Christmas Crackers", tier: "deep-cut", points: 85,
         note: "A starter you can't even eat. Team Wipe." },
-      { text: "Bamboo", tier: "deep-cut", points: 85,
+      { text: "Bamboo", aliases: ["Bamboo shoots", "Bamboo shoot"], tier: "deep-cut", points: 85,
         note: "A plate of bamboo. For people. Team Wipe." },
       { text: "An extra for the roast", aliases: ["Gravy", "Stuffing", "Cranberry Sauce", "Horseradish"], tier: "miss", points: 0,
         note: "An extra on the roast, not a side. Whiff." },
@@ -45807,6 +45807,8 @@ export const PROMPTS: Prompt[] = [
         note: "In this game, salad is a main." },
       { text: "Seaweed", tier: "miss", points: 0,
         note: "An extra for dumplings, not a side." },
+      { text: "Mandarin", aliases: ["Mandarin slices", "Mandarins", "Mandarin orange"], tier: "deep-cut", points: 85,
+        note: "A starter you pick off your own tree. No hob, no pan, no shouting." },
     ],
   },
 
