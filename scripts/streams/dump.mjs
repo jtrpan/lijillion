@@ -104,7 +104,7 @@ const variousOnly = (x) => credits.get(x.c)[0]?.[0] === VARIOUS, soundtrack = (x
 for (const [name, fits] of [["long", (n) => n > 20 && n <= 400], ["short", (n) => n < 6]]) {
   const l = {};
   for (const [g, r] of editions) {
-    const x = groups.get(g), fit = r.filter(([n]) => fits(n)), streamed = r.filter((e) => e[3]);
+    const x = groups.get(g), fit = r.filter(([n]) => fits(n)), streamed = r.filter((e) => e[3] && !e[1]);
     if (!fit.length || (!ours.has(x.c) && r.length < 2) || ((variousOnly(x) || !ours.has(x.c)) && !(name === "long" && (soundtrack(x) || /\bnow that.?s what i call/i.test(x.t))))) continue;
     l[g] = { t: x.t, p: x.type === 3 ? "EP" : "Album", ...(x.s && { s: x.s }), a: by(x.c), r: fit.map((e) => e.slice(0, 3)), n: r.length, ...(streamed.length && { m: streamed.filter(([n]) => fits(n)).length / streamed.length }), d: x.first ? String(Math.trunc(x.first / 10000)) : undefined };
   }
@@ -132,7 +132,7 @@ for (const [name, fits] of [["long", (n) => n > 20 && n <= 400], ["short", (n) =
 // ── Songs ────────────────────────────────────────────────────────────────────
 // "artist|title" for somebody's own song, "artist|title*" where they're the guest: Doechii was on somebody else's ANXIETY two years before her own.
 const wanted = new Set(slices("songs").filter(([, , , n]) => +n >= 1e7).map(([a, , , , title]) => `${a}|${titleKey(named(title).name)}`)), artistsWanted = new Set([...wanted].map((x) => x.split("|")[0]));
-const FEAT = /\b(feat|ft|featuring|with)\b/i, hits = [], hitOf = numbers(); // the recordings of those songs: [its keys, credit, the first day, on how many records before 2025, and since]
+const FEAT = /\b(feat|ft|featuring|with)\b/i, hits = [], hitOf = numbers(); // the recordings of those songs: [its keys, credit, the first day, on how many records from before 2010, from before 2025, and since]
 const keysOf = (c, t) => {
   const l = credits.get(c).filter(Boolean), cut = l.findIndex(([, , join]) => FEAT.test(join)), ks = [...new Set([titleKey(named(t).name), titleKey(t)])];
   return l.flatMap(([a], i) => (who.get(a) ?? []).filter((x) => artistsWanted.has(x)).flatMap((x) => ks.map((k) => `${x}|${k}`).filter((k) => wanted.has(k)).map((k) => (cut >= 0 && i > cut ? `${k}*` : k))));
@@ -140,7 +140,7 @@ const keysOf = (c, t) => {
 each("recording", ([id, name, c, comment, video]) => {
   if (video === "t" || !ours.has(+c) || /\blive\b/i.test(comment)) return;
   const keys = keysOf(+c, text(name));
-  if (keys.length) hits.push([keys, +c, 0, 0, 0]), hitOf.set(+id, hits.length);
+  if (keys.length) hits.push([keys, +c, 0, 0, 0, 0]), hitOf.set(+id, hits.length);
 });
 log(hits.length, "recordings of", wanted.size, "songs");
 each("track", ([r, m]) => {
@@ -149,18 +149,18 @@ each("track", ([r, m]) => {
   const release = releaseOf.get(+m), n = official.get(release) && dated.get(release);
   if (!n) return;
   if (!h[2] || n < h[2]) h[2] = n;
-  h[n < 20250000 ? 3 : 4]++;
+  h[n < 20100000 ? 3 : n < 20250000 ? 4 : 5]++;
 });
 const dates = {}, records = new Map();
-for (const [keys, , n, before, since] of hits) if (n) for (const k of keys) {
+for (const [keys, , n, ...on] of hits) if (n) for (const k of keys) {
   if (!dates[k] || n < dates[k]) dates[k] = n;
-  const r = records.get(k) ?? [0, 0];
-  records.set(k, [r[0] + before, r[1] + since]);
+  records.set(k, on.map((x, i) => x + (records.get(k)?.[i] ?? 0)));
 }
 // "Ordinary" is from February 2025, but one of its 40 records on MusicBrainz has the day of an older one: the day the single came out settles it.
 const singles = {}, doubts = {};
 for (const x of groups.values()) if (x.type === 2 && x.first && ours.has(x.c)) for (const k of keysOf(x.c, x.t)) if (!singles[k] || x.first < singles[k]) singles[k] = x.first;
-for (const [k, [before, since]] of records) if (dates[k] < 20250000 && singles[k] > 20250000 && since >= 5 * before) doubts[k] = written(singles[k]), (dates[k] = singles[k]);
+for (const [k, [old, before, since]] of records) for (const [year, early, later, odds] of [[20100000, old, before + since, 20], [20250000, old + before, since, 5]])
+  if (dates[k] < year && singles[k] > year && later >= odds * early) doubts[k] = `${written(dates[k])} → ${written(singles[k])}`, (dates[k] = singles[k]);
 save("dates.json.gz", Object.fromEntries(Object.entries(dates).map(([k, n]) => [k, written(n)])));
 log(Object.keys(dates).length, "songs with a date;", Object.keys(doubts).length, "by their single:", Object.entries(doubts).slice(0, 40).map((x) => x.join(" ")).join(", "));
 

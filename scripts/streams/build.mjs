@@ -155,7 +155,7 @@ function byTracks(file) {
     const made = makers(g, g.t);
     if (!made) continue;
     const { who, by } = made, usual = g.r.length >= 0.4 * g.n || g.m >= 0.5, count = (l) => { const n = new Map(); for (const [k] of l) n.set(k, (n.get(k) ?? 0) + 1); return [...n].sort((a, b) => b[1] - a[1])[0][0]; };
-    const editions = usual ? [[album(g.t), g.r]] : [...new Set(g.r.map((r) => r[1]).filter((t) => t && titleKey(t) !== titleKey(g.t) && titleKey(t) !== titleKey(album(t))))].map((t) => [t, g.r.filter((r) => r[1] === t)]);
+    const editions = usual ? [[album(g.t), g.r]] : [...new Set(g.r.map((r) => r[1]).filter((t) => t && titleKey(t) !== titleKey(g.t) && (titleKey(t) !== titleKey(album(t)) || titleKey(t) !== titleKey(album(g.t)))))].map((t) => [t, g.r.filter((r) => r[1] === t)]);
     for (const [title, l] of editions) {
       const k = titleKey(title), id = `${k}|${by}`, x = who.map((a) => plays().get(`${a.short}|${titleKey(album(title))}`)).find(Boolean);
       if (k && !out.has(id)) out.set(id, { title, others: usual ? calls(title) : /deluxe/i.test(title) ? [`${album(g.t)} Deluxe`, `${album(g.t)} Deluxe Edition`] : [], score: isScore(title) || !!g.s?.includes("Soundtrack"), k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), count: count(l) });
