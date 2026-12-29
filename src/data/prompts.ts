@@ -3617,7 +3617,7 @@ export const PROMPTS: Prompt[] = [
     names: "drivers",
     sources: ["Jolpica F1 API: every Grand Prix winner 2019 on"],
     alsoValid: "F1_GP_WINNERS",
-    listAliases: {"Lewis":"Lewis Hamilton","Lando":"Lando Norris","Checo":"Sergio Pérez","Danny Ric":"Daniel Ricciardo","Seb":"Sebastian Vettel","Charles":"Charles Leclerc","George":"George Russell","Oscar":"Oscar Piastri","Carlos":"Carlos Sainz","Pierre":"Pierre Gasly","Kimi":"Andrea Kimi Antonelli","Daniel":"Daniel Ricciardo","Kimi Antonelli":"Andrea Kimi Antonelli","Valterri":"Valtteri Bottas","Valterri Bottas":"Valtteri Bottas"},
+    listAliases: {"Lewis":"Lewis Hamilton","Lando":"Lando Norris","Checo":"Sergio Pérez","Danny Ric":"Daniel Ricciardo","Seb":"Sebastian Vettel","Charles":"Charles Leclerc","George":"George Russell","Oscar":"Oscar Piastri","Carlos":"Carlos Sainz","Pierre":"Pierre Gasly","Kimi":"Andrea Kimi Antonelli","Daniel":"Daniel Ricciardo","Kimi Antonelli":"Andrea Kimi Antonelli","Valterri":"Valtteri Bottas","Valterri Bottas":"Valtteri Bottas","Carlos Sainz Jr.":"Carlos Sainz"},
     answers: [
       { text: "Max Verstappen", aliases: ["Max", "Verstappen", "Super Max", "Mad Max"], tier: "plankton", points: 10,
         note: "Max Verstappen. Of course you said Max. Body Shot." },
@@ -3687,7 +3687,7 @@ export const PROMPTS: Prompt[] = [
         note: "Interlagos, São Paulo. Runs the wrong way around, and it's always chaos." },
       { text: "Autodromo Internazionale Enzo e Dino Ferrari", aliases: ["Autodromo Enzo e Dino Ferrari", "Imola"], tier: "rare", points: 60,
         note: "Alex, 2026, on getting some revenge: \"deserved for putting me in the grass at imola\"" },
-      { text: "Las Vegas Strip Circuit", aliases: ["Las Vegas Strip Street Circuit", "Las Vegas", "Vegas"], tier: "schooler", points: 30,
+      { text: "Las Vegas Strip Circuit", aliases: ["Las Vegas Strip Street Circuit", "Las Vegas", "Vegas", "Las Vegas Street Circuit"], tier: "schooler", points: 30,
         note: "Since 2023. At night, past the casinos, with a drain cover that ate a Ferrari." },
       { text: "Marina Bay Street Circuit", aliases: ["Singapore", "Marina Bay"], tier: "rare", points: 60,
         note: "Alex, 2025: \"Singapore is the only current calendar race that Verstappen has never won\"" },
@@ -4575,7 +4575,7 @@ export const PROMPTS: Prompt[] = [
     category: "D&D",
     prompt: "Name a D&D monster",
     alsoValid: "DND_MONSTERS",
-    listAliases: {"Annis Hag":"Annis","T-Rex":"Tyrannosaurus Rex","Griffin":"Griffon","Gryphon":"Griffon","Warg":"Worg"},
+    listAliases: {"Annis Hag":"Annis","T-Rex":"Tyrannosaurus Rex","Griffin":"Griffon","Gryphon":"Griffon","Warg":"Worg","Goblin Warrior":"Goblin","Goblin Minion":"Goblin","Azer Sentinel":"Azer","Bugbear Stalker":"Bugbear","Bugbear Warrior":"Bugbear","Centaur Trooper":"Centaur","Gnoll Warrior":"Gnoll","Hobgoblin Warrior":"Hobgoblin","Kobold Warrior":"Kobold","Merfolk Skirmisher":"Merfolk","Minotaur of Baphomet":"Minotaur","Sahuagin Warrior":"Sahuagin","Shrieker Fungus":"Shrieker","Sphinx of Lore":"Gynosphinx","Sphinx of Valor":"Androsphinx","Tough":"Thug","Tough Boss":"Thug","Warrior Veteran":"Veteran","Guard Captain":"Guard","Priest Acolyte":"Acolyte","Swarm of Piranhas":"Swarm of Quippers","Swarm of Venomous Snakes":"Swarm of Poisonous Snakes","Swarm of Crawling Claws":"Crawling Claw","Animated Flying Sword":"Flying Sword","Animated Rug of Smothering":"Rug of Smothering","Vampire Familiar":"Vampire","Troll Limb":"Troll"},
     answers: [
       { text: "Tiamat", tier: "rare", points: 60,
         note: "Five heads, five colours, five kinds of breath. The final boss of dragons." },
@@ -28162,7 +28162,7 @@ export const PROMPTS: Prompt[] = [
         note: "Thirteen times fastest between 2019 and 2021, sharing a garage with Hamilton." },
       { text: "Oscar Piastri", aliases: ["Piastri", "Oscar"], tier: "schooler", points: 30,
         note: "Six, all of them in 2025. None in 2026." },
-      { text: "Carlos Sainz", aliases: ["Sainz", "Carlos"], tier: "schooler", points: 30,
+      { text: "Carlos Sainz", aliases: ["Sainz", "Carlos", "Carlos Sainz Jr."], tier: "schooler", points: 30,
         note: "Silverstone 2022 was his first. He won the race too." },
       { text: "Andrea Kimi Antonelli", aliases: ["Antonelli", "Kimi Antonelli", "Kimi"], tier: "rare", points: 60,
         note: "Seven in 2026. James, May 2026: \"antonelli fucking grinning from ear to ear underneath that helmet I know it\"." },
@@ -36000,6 +36000,7 @@ export const PROMPTS: Prompt[] = [
     hint: "On that class's 5e spell list.",
     sources: ["dnd5e.wikidot.com spell lists, open5e.com SRD, Forgotten Realms Wiki, retrieved 2026-12-17"],
     alsoValid: "DND_SORCERER_SPELLS",
+    listAliases: {"Arcane Hand":"Bigby's Hand"},
     answers: [
       { text: "Fireball", tier: "plankton", points: 10,
         note: "8d6, a twenty-foot ball, and it doesn't ask who's in it." },

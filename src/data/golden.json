@@ -7520,7 +7520,11 @@
       "Griffin",
       "Gryphon",
       "Warg",
-      "Wyrmling"
+      "Wyrmling",
+      "Goblin Warrior",
+      "Sphinx of Valor",
+      "Swarm of Piranhas",
+      "Warrior Veteran"
     ],
     "reject": []
   },
