@@ -1329,7 +1329,7 @@ export const PROMPTS: Prompt[] = [
         note: "2014. A missing length check in OpenSSL, so servers handed out their own memory." },
       { text: "Ashley Madison", aliases: ["Ashley Madison data breach"], tier: "schooler", points: 30,
         note: "2015. The cheating site leaked its members: over 30 million emails and a lot of explaining." },
-      { text: "PlayStation Network hack", aliases: ["PSN hack", "PSN outage", "PlayStation Network", "PSN", "2011 PlayStation Network outage"], tier: "schooler", points: 30,
+      { text: "PlayStation Network hack", aliases: ["PSN hack", "PSN outage", "PlayStation Network", "PSN", "2011 PlayStation Network outage", "PS Network hack", "PlayStation hack"], tier: "schooler", points: 30,
         note: "2011: 77 million accounts, and PSN was down for 24 days." },
       { text: "Stuxnet", tier: "too-clever", points: 15, note: "Stuxnet. The 'I watched one documentary' answer. Boop." },
       { text: "Kevin Mitnick", aliases: ["Mitnick"], tier: "too-clever", points: 15,
@@ -1360,6 +1360,8 @@ export const PROMPTS: Prompt[] = [
         note: "June 2024. Japan's YouTube and its owner Kadokawa, taken down by ransomware." },
       { text: "Canvas hack", aliases: ["Canvas", "Instructure", "Canvas breach", "Instructure breach", "Canvas LMS"], tier: "schooler", points: 30,
         note: "May 2026. Hackers put a ransom note on the login page during exams. Some exams got moved. Heroes?" },
+      { text: "Salesloft Drift breach", aliases: ["Salesloft", "Salesloft hack", "Salesloft breach", "Drift hack"], tier: "deep-cut", points: 85,
+        note: "August 2025: tokens stolen from a sales chatbot opened hundreds of companies' Salesforce data." },
     ],
   },
   {
