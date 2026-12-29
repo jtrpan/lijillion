@@ -1,9 +1,9 @@
 # Lijillion's sounds
 
-One moment, one sound. After an answer you hear two at most, one after the other.
+One moment, one sound. After an answer you hear two at most, one after the other, and the points chiming into the score.
 
 Drop a recording in this folder (`src/sfx/`), named exactly as below, as `.m4a` (`.mp3` and `.wav` work too). No code to change: without a file, the game makes the sound itself.
-Silence at the start and end is skipped and the volume is evened out. When a new moment starts (the match, the next question, the result), whatever is still sounding fades out. For a second take, add a number: `hit-2.m4a`. The game picks one at random.
+Silence at the start and end is skipped (not for `start.m4a`, which plays whole) and the volume is evened out. When a new moment starts (the match, the next question, the result), whatever is still sounding fades out. For a second take, add a number: `hit-2.m4a`. The game picks one at random.
 
 ## Music
 
@@ -17,8 +17,9 @@ James's song was taken out on purpose for now (Dec 29: it "sounds tacky"), and t
 
 | File | When it plays | Length |
 | --- | --- | --- |
-| `queue.m4a` | the match starts: the rope attaches | 0.5-1 s |
-| `start.m4a` | each question after the first: the drone | 0.5-1 s |
+| `arriving.m4a` | Queue Up: plays first, then `queue.m4a` right after it | any |
+| `queue.m4a` | the match starts: the rope attaches (after `arriving.m4a`, if it's there) | 0.5-1 s |
+| `start.m4a` | each question after the first: plays whole, from its first moment to its last, and only its own next play cuts it off; the question's music waits for it | any |
 | `tick.m4a` | each of the last 5 seconds (in Nerf This!, every second of your turn) | under 0.4 s |
 | `buzzer.m4a` | time's up | 0.5-1 s |
 | `victory.m4a` | the match ends on 151 points or more | 1-2 s |
@@ -38,9 +39,13 @@ James's song was taken out on purpose for now (Dec 29: it "sounds tacky"), and t
 
 | File | When it plays | Length |
 | --- | --- | --- |
-| `rappel.m4a` | after any hit except Play of the Game: the walk up the wall, quiet | up to 2.5 s (the climb takes 2.4 s) |
+| `rappel.m4a` | after any hit except Play of the Game: the walk up the wall, very quiet (a third of its old volume) | up to 2.5 s (the climb takes 2.4 s) |
 | `say-capture.m4a` | instead of the walk, when you reach a new zone | under 1.5 s |
 | `say-gong.m4a` | the announcer, after the Play of the Game gong (the only one with no stand-in: without the file, nothing) | under 1.5 s |
+
+## The points
+
+No file: on every answer that scores, each soul chimes as it lands in the score, a touch higher than the last (the game's own sound, back on James's word, Dec 30).
 
 ## Small ones
 

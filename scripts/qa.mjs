@@ -64,7 +64,7 @@ const square = (rgb) => {
 
 /** In the page: every decoded recording knows its file (buffer.name, e.g. "rappel"), and buffer.sfx says it's one of James's sound effects, not a D.Va line. */
 const tagAudio = () => {
-  const SFX = /^(menu|queue|start|tick|buzzer|victory|defeat|nope|hit|ding|wipe|gong|rappel|say-capture|say-gong|ui|key|whiff|boom)(-\d+)?$/;
+  const SFX = /^(menu|arriving|queue|start|tick|buzzer|victory|defeat|nope|hit|ding|wipe|gong|rappel|say-capture|say-gong|ui|key|whiff|boom)(-\d+)?$/;
   const tag = new WeakMap(), arr = Response.prototype.arrayBuffer, dec = BaseAudioContext.prototype.decodeAudioData;
   Response.prototype.arrayBuffer = async function () { const b = await arr.call(this); tag.set(b, this.url); return b; };
   BaseAudioContext.prototype.decodeAudioData = function (b, ...r) {
@@ -852,7 +852,7 @@ try {
       window.rec = [];
       window.stopped = [];
       const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop;
-      AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer?.sfx) rec.push({ name: this.buffer.name, loop: this.loop, loopEnd: this.loopEnd, length: a[2] ?? this.buffer.duration, duration: this.buffer.duration }); return start.apply(this, a); };
+      AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer?.sfx) rec.push({ name: this.buffer.name, loop: this.loop, loopEnd: this.loopEnd, when: a[0] ?? 0, from: a[1] ?? 0, length: a[2] ?? this.buffer.duration, duration: this.buffer.duration }); return start.apply(this, a); };
       AudioBufferSourceNode.prototype.stop = function (...a) { if (this.buffer?.sfx) stopped.push(this.buffer.name); return stop.apply(this, a); };
       window.tones = 0; // the game's own made-up sounds, the menu's ambient tune among them
       const tone = OscillatorNode.prototype.start;
@@ -872,16 +872,23 @@ try {
       await queue(page);
       check("...and stops when the match starts", await soon(() => page.evaluate(() => stopped.includes("menu"))));
     }
-    const p = await current(page), before = (await page.evaluate(() => rec)).length;
+    if (readdirSync(join(DIST, "assets")).some((f) => /^arriving-[\w-]{8}\./.test(f))) {
+      // Queue Up: his arriving first, then queue once it's over
+      const recs = await page.evaluate(() => rec), [arr, q] = ["arriving", "queue"].map((n) => recs.find((r) => r.name === n));
+      check("queue up: arriving, then queue right after it", !!arr && !!q && q.when >= arr.when + arr.length - 0.05, JSON.stringify({ arr, q }));
+    }
+    const p = await current(page), before = (await page.evaluate(() => rec)).length, tonesBefore = await page.evaluate(() => tones);
     await say(page, good(p));
     await page.waitForTimeout(500);
     const after = (await page.evaluate(() => rec)).slice(before).map((r) => r.name);
     check("an answer: two sounds at most, then the walk or the zone call", after.length <= 2 && after.every((n) => ["hit", "ding", "wipe", "gong", "rappel", "say-capture", "say-gong"].includes(n)), after.join(" "));
+    const chimed = await page.evaluate((t) => ({ tones: tones - t, souls: document.querySelectorAll(".soul").length }), tonesBefore);
+    check("...and the points chime in, one per soul", chimed.souls > 0 && chimed.tones >= 2 * chimed.souls, JSON.stringify(chimed));
     await next(page);
     await current(page); // the next question is up (Firefox crossfades it in a beat later)
     await soon(() => page.evaluate(() => rec.some((r) => r.name === "start")));
     const start = (await page.evaluate(() => rec)).filter((r) => r.name === "start").pop();
-    check("the next question: his start, about a second", !!start && start.length <= 1.1, JSON.stringify(start ?? (await page.evaluate(() => ({ decoded: window.decoded, undecodable: window.undecodable })))));
+    check("the next question: his start, whole", !!start && start.from === 0 && start.length >= start.duration - 0.01, JSON.stringify(start ?? (await page.evaluate(() => ({ decoded: window.decoded, undecodable: window.undecodable })))));
     check("no errors", !errors.length, errors.join(" | "));
     await close();
   });
