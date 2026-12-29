@@ -34069,5 +34069,94 @@
       "Ambush",
       "Steal"
     ]
+  },
+  "campaign-romance": {
+    "accept": [
+      "ren aurelin",
+      "shiori",
+      "raidriar and aurelin",
+      "grubble",
+      "std",
+      "lucy",
+      "boar mating calls",
+      "wedding",
+      "spyglass",
+      "bastion",
+      "ren and diajosh",
+      "matrimonial mirror",
+      "milking betsy",
+      "hot chick",
+      "baby come back"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Castle",
+      "Treasure",
+      "Princess",
+      "Wizard",
+      "Love",
+      "Phillipa and Garrick"
+    ]
+  },
+  "campaign-refused": {
+    "accept": [
+      "taos vow",
+      "hug",
+      "golden throne",
+      "moonlight chamber",
+      "fenta fuel",
+      "wuxias tea",
+      "saving diajosh",
+      "turning around",
+      "unknown command",
+      "soldiers of infinity",
+      "toad money",
+      "pick one",
+      "half plate",
+      "unchaining nina",
+      "needles",
+      "fight raidriar"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Castle",
+      "Treasure",
+      "Princess",
+      "Wizard",
+      "Food",
+      "Money"
+    ]
+  },
+  "campaign-mystery": {
+    "accept": [
+      "where is diajosh",
+      "shiori",
+      "hatman",
+      "takeda",
+      "spaceius mark",
+      "butcher",
+      "ferryman",
+      "3:17",
+      "11:55",
+      "akios family",
+      "percy",
+      "phillipas dad",
+      "king of the north",
+      "wuxias bell",
+      "purification compound",
+      "akios secret"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Castle",
+      "Treasure",
+      "Princess",
+      "Wizard",
+      "Sombrero",
+      "The last wielder"
+    ]
   }
 }
