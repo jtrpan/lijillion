@@ -33345,5 +33345,50 @@
       "Tkachuk",
       "Captain"
     ]
+  },
+  "berke-moment": {
+    "accept": [
+      "infinity war",
+      "pinball machine",
+      "hurricane dorian",
+      "kart blew up",
+      "monica",
+      "pikachu",
+      "rookie rule",
+      "nick eh 30",
+      "peter piper"
+    ],
+    "reject": [
+      "Being late",
+      "Sleeping",
+      "Drunk",
+      "Eating",
+      "Won a game",
+      "Birthday",
+      "Fell",
+      "Cried"
+    ]
+  },
+  "paolo-moment": {
+    "accept": [
+      "got banned from discord",
+      "hello kitty",
+      "pokimane figure",
+      "horse jerky",
+      "jewelry heist",
+      "swordfish",
+      "sardines",
+      "san andreas ear rape"
+    ],
+    "reject": [
+      "Fed every game",
+      "Sleeping",
+      "Drunk",
+      "Simp",
+      "Lost",
+      "Birthday",
+      "Cooking",
+      "Pancakes"
+    ]
   }
 }
