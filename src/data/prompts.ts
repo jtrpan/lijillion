@@ -62976,7 +62976,7 @@ export const PROMPTS: Prompt[] = [
     id: "tft-four-cost",
     category: "TFT",
     prompt: "Name a 4-COST unit in TFT Set 18",
-    hint: "The purple ones, winter 2026.",
+    hint: "The purple ones, from the set that ran August to December 2026.",
     rules: "Units that cost 4 in the Set 18 game data.",
     sources: ["CommunityDragon: the game's own TFT data (https://raw.communitydragon.org/latest/cdragon/tft/en_us.json), Set 18, retrieved 2026-12-27"],
     answers: [
