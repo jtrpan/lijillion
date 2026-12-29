@@ -1,0 +1,18 @@
+# TEMPORARY, for the music lists: gone before the pull request is merged.
+name: Temp probe
+on:
+  push:
+    branches: [claude/matt-music-prompts-u5j44o]
+    paths: ["ci-temp/run-probe.txt"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for u in https://data.metabrainz.org/pub/musicbrainz/data/fullexport http://ftp.osuosl.org/pub/musicbrainz/data/fullexport https://ftp.osuosl.org/pub/musicbrainz/data/fullexport https://mirrors.dotsrc.org/MusicBrainz/data/fullexport; do
+            d=$(curl -fsSL -m 20 $u/LATEST || true); echo "$u → $d"
+            [ -n "$d" ] && curl -sSL -m 25 -o /dev/null -w "%{http_code} %{size_download} bytes at %{speed_download} B/s\n" $u/$d/mbdump.tar.bz2 || true
+          done
