@@ -157,7 +157,7 @@ how many listeners a podcast has, so the prompt says "popular" and no number.
 | "Blinding Lights" | counts as its most streamed song, and the result says whose and how often it was played |
 | "Hello by Adele", "Adele - Hello", "Hello, Adele", "hello adele" | that song. Part of the artist's name is enough ("Kendrick"), and one of them if it took two |
 | "Hello" | two artists have one and they pay differently: "Hello by Adele" goes in the box, like a last name that several people have. Enter takes it |
-| "Home", "I Love You" | one word, or a few that are under ten letters together, all of them everyday words (`easy`): it counts alone when it's one of the 1,000 best-known titles there (`HIT`), otherwise "“Home” could be anybody's. Whose is it?", with "Home by " in the box. The same words whether or not the list has one, so nobody finds out by trying |
+| "Home", "I Love You", "Daniel" | one word, or a few that are under ten letters together, all of them everyday words or a first name (`easy`): it counts alone when it's a Final Blow there or better, otherwise "“Home” could be anybody's. Whose is it?", with "Home by " in the box. The same words whether or not the list has one, so nobody finds out by trying |
 | "Blindng Lights" | the spelling goes in the box first, as everywhere. With the artist next to it a typo is fixed in any title, on its own only in the 12,000 best known |
 | "Hello by Drake", "Adele" | a miss that says so: "“Hello” is on the list, but not by Drake", "Adele is who made it. What's it called?" |
 
@@ -169,6 +169,12 @@ When MusicBrainz is busy or the phone is offline it says that, and the miss stan
 
 **Artists** are one file (`SPOTIFY_ARTISTS`), and a prompt picks its part of it: `alsoValid: "SPOTIFY_ARTISTS#female"` (`VIEWS` in lists.ts). Everybody else in
 the file gets a reason: "Drake is a man", "aespa already had music out in 2020". In that file, `who` is F, M, N (non-binary), GF or GM (a group of women, or of men: Wikidata has the members), GX (both) or G (a group whose members nobody lists).
+
+**A band called Rush.** One in fifteen everyday words is some artist's whole name, and one in ten first names. So an everyday word or a first name counts alone
+only for artists with 20 million monthly listeners ("Queen", "Drake", "Adele") and podcasts at the top of the charts ("Serial"). The others need one word
+more, and the box asks for it: "“Rush” is too common on its own. A band, a singer, a rapper? Add that." Then "Rush band" counts, and so do "The Who" and "T.I.",
+because nobody types those by accident. "Lisa from BLACKPINK" is Lisa. A first name is never a typo of anything: "Adriana" isn't Ariana Grande.
+Measured on 29 Dec 2026 with 14,840 everyday words and 3,386 names on all sixteen prompts: fewer than 1 in 100 score on any of them.
 
 **Nicknames** ("Gaga", "TTPD", "Country Roads") are in `scripts/streams/nicknames.mjs`, by hand, and count alone, everyday word or not. When a small act has the
 same name ("Bruno"), the star is meant if he has ten times the listeners.

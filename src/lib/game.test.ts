@@ -787,6 +787,23 @@ test("artists: one list, looked at six ways, and it says why somebody doesn't co
   assert.deepEqual([999, 600_000, 999_600, 1_500_000, 87_300_000, 999_600_000, 5_241_300_000].map(many), ["999", "600,000", "1 million", "1.5 million", "87 million", "1 billion", "5.2 billion"]);
 });
 
+test("artists and podcasts: an everyday word or a first name needs one word more", () => {
+  const rows = ["Queen\t60000\tGX\tGB\t1970", "Ariana Grande\t90000\tF\tUS\t2008", "Filler One\t30000", "Filler Two\t29000", "Filler Three\t28000", "Filler Four\t27000", "Filler Five\t26000", "Filler Six\t25000", "BLACKPINK\t18000\tGF\tKR\t2016",
+    "LISA\t17000\tF\tTH\t2021\tLISA of BLACKPINK", "The Who\t9000\tGM\tGB\t1964", "T.I.\t8000\tM\tUS\t2001", "Rush\t2000\tGM\tCA\t1968", "MF DOOM\t1900\tM\tGB\t1988\tDOOM"];
+  registerList({ name: "TEST_BANDS", source: "made up", tiers: {}, nicknames: { Pinks: "BLACKPINK" }, artists: rows });
+  const p: Prompt = { id: "test-bands", category: "Music", prompt: "Name an artist", names: "titles", alsoValid: "TEST_BANDS#not-us", answers: [] }, says = (w: string) => judge(p, w, { canRetry: true });
+  for (const w of ["queen", "The Who", "rush band", "Rush (band)", "the who band", "doom rapper", "MF Doom", "lisa from blackpink", "Lisa Blackpink", "lisa singer", "pinks"]) assert.ok(says(w).points > 0, w);
+  for (const w of ["rush", "who", "lisa", "doom", "adriana", "banana"]) {
+    assert.deepEqual([says(w).points, says(w).retry], [0, true], w);
+    assert.match(says(w).fixed ?? "", / $/, "ready for the next word");
+  }
+  assert.equal(judge({ ...p, id: "test-bands-new", alsoValid: "TEST_BANDS#not-kr" }, "lisa from blackpink").matched, "LISA");
+  assert.equal(judge({ ...p, id: "test-bands-kr", alsoValid: "TEST_BANDS#not-kr" }, "blackpink").points, 0); // not one of its members
+  registerList({ name: "TEST_PODS", source: "made up", nicknames: {}, tiers: { schooler: ["The Daily"], rare: ["The Read", "Evolution of a Snake: The Taylor Swift Fan Podcast"] } });
+  const pod: Prompt = { id: "test-pods", category: "Music", prompt: "Name a podcast", names: "titles", alsoValid: "TEST_PODS", answers: [] };
+  assert.deepEqual(["daily", "read podcast", "The Read", "read", "taylor swift"].map((w) => judge(pod, w, { canRetry: true }).matched), ["The Daily", "The Read", "The Read", undefined, undefined]);
+});
+
 test("the live check: only a title with its artist, and it says why not", async () => {
   const real = globalThis.fetch, asked: string[] = [];
   const by = (name: string, joinphrase = "") => ({ name, joinphrase, artist: { name } });
