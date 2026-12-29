@@ -7934,7 +7934,9 @@
       "Tripwire",
       "Pigmen tripwire",
       "Detonator",
-      "Nexum detonator"
+      "Nexum detonator",
+      "spell refueling ring",
+      "renos hat"
     ],
     "reject": [
       "Bag of Holding",
@@ -22507,7 +22509,11 @@
       "Looney Tunes",
       "Bugs Bunny",
       "DOOM",
-      "Doom"
+      "Doom",
+      "truke",
+      "crotas maze",
+      "black ops",
+      "minecraft"
     ],
     "reject": [
       "harry potter",
@@ -31544,7 +31550,8 @@
       "ezreal",
       "sett",
       "brambleback",
-      "blue sentinel"
+      "blue sentinel",
+      "ancient sentinel"
     ],
     "reject": [
       "lux",
@@ -33057,7 +33064,9 @@
       "Feeling like a Destiny raid",
       "Koregos",
       "All the walking",
-      "Walking"
+      "Walking",
+      "temporal instability",
+      "outer ring"
     ],
     "reject": [
       "jester",
