@@ -1093,7 +1093,12 @@
       "let's fucking go",
       "mofu_bow",
       "salutejayye",
-      "Pingsock"
+      "Pingsock",
+      "anihands",
+      "ani hands",
+      "index",
+      "Untitleddrawing",
+      "Untitled drawing"
     ],
     "reject": [
       "dd4",
@@ -7520,7 +7525,11 @@
       "Griffin",
       "Gryphon",
       "Warg",
-      "Wyrmling"
+      "Wyrmling",
+      "Goblin Warrior",
+      "Sphinx of Valor",
+      "Swarm of Piranhas",
+      "Warrior Veteran"
     ],
     "reject": []
   },
@@ -7712,7 +7721,8 @@
       "eva",
       "gorath",
       "sin lee",
-      "edward light"
+      "edward light",
+      "dripy"
     ],
     "reject": [
       "Gandalf",
@@ -12399,7 +12409,9 @@
       "Bloodsong",
       "Ludens Tempest",
       "Seraph",
-      "Forbidden Idol"
+      "Forbidden Idol",
+      "World Atlas",
+      "Atlas"
     ],
     "reject": [
       "Infinity Edge",
@@ -18696,7 +18708,8 @@
       "Ginnis",
       "Yama",
       "Yam",
-      "Ivey"
+      "Ivey",
+      "Baba Yaga"
     ],
     "reject": [
       "sinclair",
@@ -18723,7 +18736,9 @@
       "rem",
       "vyper",
       "solomon",
-      "Frank"
+      "Frank",
+      "Baba Yaga",
+      "Baba"
     ],
     "reject": [
       "shiv",
@@ -27875,7 +27890,13 @@
       "d2",
       "ow2",
       "root",
-      "battlefront"
+      "battlefront",
+      "Magic: The Gathering",
+      "MTG",
+      "Age of Empires",
+      "AoE",
+      "Hell Let Loose",
+      "HLL"
     ],
     "reject": [
       "stardew valley"
@@ -28194,7 +28215,11 @@
       "tft",
       "zero company",
       "humankind",
-      "nier"
+      "nier",
+      "F1 Manager 24",
+      "F1 Manager",
+      "Dirt 3",
+      "DiRT 3"
     ],
     "reject": [
       "Phillipa"
@@ -29254,7 +29279,12 @@
       "celerity",
       "lesser celerity",
       "moment of prescience",
-      "fortunes favor"
+      "fortunes favor",
+      "nap",
+      "skip day",
+      "sands of time",
+      "repeat action",
+      "paradox"
     ],
     "reject": [
       "Fireball",
@@ -29685,7 +29715,11 @@
       "fizzy lifting drink",
       "regular lantern",
       "lantern",
-      "poison potion"
+      "poison potion",
+      "essence of the infinite",
+      "firespike",
+      "branding iron",
+      "magic mirror"
     ],
     "reject": [
       "Bag of holding",
@@ -30217,7 +30251,11 @@
       "hailfire spike",
       "magnetic",
       "spike",
-      "wall"
+      "wall",
+      "Slicewire Grenade",
+      "Slicewire",
+      "hailfire",
+      "grappling hook"
     ],
     "reject": [
       "nova bomb",
@@ -30320,7 +30358,8 @@
       "sinclair",
       "doorman",
       "mina",
-      "solomon"
+      "solomon",
+      "Baba Yaga"
     ],
     "reject": [
       "kelvin",
@@ -30577,7 +30616,9 @@
       "russia",
       "france",
       "norway",
-      "bhutan"
+      "bhutan",
+      "china",
+      "thailand"
     ],
     "reject": [
       "brazil",
@@ -31085,7 +31126,8 @@
       "ace",
       "buck",
       "maverick",
-      "fuze"
+      "fuze",
+      "blackbeard"
     ],
     "reject": [
       "thatcher",
@@ -31529,7 +31571,8 @@
       "bandit",
       "goyo",
       "aruni",
-      "denari"
+      "denari",
+      "noor"
     ],
     "reject": [
       "mira",
@@ -31891,7 +31934,9 @@
       "reyna",
       "kayo",
       "omen",
-      "hush"
+      "hush",
+      "fade",
+      "harbor"
     ],
     "reject": [
       "jett",
@@ -31908,7 +31953,9 @@
       "astra",
       "clove",
       "harbor",
-      "miks"
+      "miks",
+      "iso",
+      "vyse"
     ],
     "reject": [
       "sage",
@@ -32057,7 +32104,8 @@
       "workshop",
       "tv room",
       "gym",
-      "music room"
+      "music room",
+      "car room"
     ],
     "reject": [
       "lobby",
@@ -32323,7 +32371,13 @@
       "The forgotten knight",
       "Forgotten knight",
       "The whole party",
-      "Everybody"
+      "Everybody",
+      "library victims",
+      "spectral wolves",
+      "the shrine bell",
+      "the wheelbarrow",
+      "tendrils",
+      "nexum prisoner"
     ],
     "reject": [
       "diajosh",
@@ -32351,7 +32405,12 @@
       "The hidden door",
       "Hidden door",
       "Zone of Truth",
-      "Interrogating DiaJosh"
+      "Interrogating DiaJosh",
+      "hose",
+      "jelly",
+      "pod room",
+      "dead robot",
+      "burned hand"
     ],
     "reject": [
       "the infinity blade",
@@ -32376,7 +32435,12 @@
       "hooded figure",
       "garrick praying",
       "Aurelin's bedroll",
-      "Bedroll"
+      "Bedroll",
+      "corpse",
+      "burn marks",
+      "spanking the cow",
+      "the clearing",
+      "patrol"
     ],
     "reject": [
       "grubble",
@@ -32402,7 +32466,10 @@
       "The Forsaken Five",
       "Forsaken Five",
       "Mordekaiser's ult",
-      "Mordekaiser ult"
+      "Mordekaiser ult",
+      "gnomeo's armor",
+      "stat padding",
+      "suicide jump"
     ],
     "reject": [
       "wuxia",
@@ -32458,7 +32525,12 @@
       "scout",
       "come fight me you coward",
       "Sanad nearly dying",
-      "Sanad almost dying"
+      "Sanad almost dying",
+      "gangplank",
+      "soundtrack",
+      "explosion",
+      "imposter",
+      "captured mage"
     ],
     "reject": [
       "Old Betsy",
@@ -32482,7 +32554,8 @@
       "teahouse",
       "warehouse",
       "general tao's chicken",
-      "jail"
+      "jail",
+      "restaurant"
     ],
     "reject": [
       "Clock tower",
@@ -32504,7 +32577,9 @@
       "snacks",
       "breakfast",
       "people",
-      "feast"
+      "feast",
+      "roofies",
+      "spiked drink"
     ],
     "reject": [
       "McDonald's",
@@ -32529,7 +32604,8 @@
       "death saves",
       "guard missing spaceius",
       "Alex's initiative zero",
-      "Initiative zero"
+      "Initiative zero",
+      "garrick missing the reaver"
     ],
     "reject": [
       "Old Betsy",
@@ -32552,7 +32628,12 @@
       "undead",
       "the raid",
       "mirror",
-      "steal from the tomb"
+      "steal from the tomb",
+      "volcano",
+      "athel loren",
+      "save project aegis",
+      "stop skrolk",
+      "help raidriar"
     ],
     "reject": [
       "Fenta-Fuel",
@@ -32700,7 +32781,9 @@
       "tpk",
       "parrot",
       "loose items",
-      "flaming sphere"
+      "flaming sphere",
+      "the vote",
+      "mermaid"
     ],
     "reject": [
       "wuxia",
@@ -32728,7 +32811,11 @@
       "story time",
       "don't turn around",
       "bells",
-      "library"
+      "library",
+      "flowers",
+      "golden chair",
+      "eyes closed",
+      "prayer"
     ],
     "reject": [
       "tobu",
@@ -32750,7 +32837,8 @@
       "brann",
       "stranger",
       "lucy",
-      "avatar"
+      "avatar",
+      "explorers"
     ],
     "reject": [
       "general shen",
@@ -32778,7 +32866,11 @@
       "ren's teeth",
       "javelin",
       "masla's poison",
-      "tusks"
+      "tusks",
+      "trap",
+      "tripwire",
+      "hot tea",
+      "rocket"
     ],
     "reject": [
       "eldritch blast",
@@ -32802,7 +32894,10 @@
       "sewers",
       "sniffa",
       "spanking the cow",
-      "gelatinous cube"
+      "gelatinous cube",
+      "rotting smell",
+      "wheelbarrow",
+      "aurelin and grubble"
     ],
     "reject": [
       "infinity blade",
@@ -33097,7 +33192,9 @@
       "exhaustion",
       "heroism",
       "xavier",
-      "vesper"
+      "vesper",
+      "faceless",
+      "assassins"
     ],
     "reject": [
       "masla",
@@ -33147,7 +33244,9 @@
       "octopus",
       "stay good",
       "nina",
-      "handshake"
+      "handshake",
+      "swapping clothes",
+      "hush money"
     ],
     "reject": [
       "annabelle",
@@ -33169,7 +33268,8 @@
       "crowd",
       "gavel",
       "safety",
-      "super soldiers"
+      "super soldiers",
+      "deadline"
     ],
     "reject": [
       "skrolk",
@@ -33192,7 +33292,8 @@
       "stablekeeper",
       "robot horse",
       "wolves",
-      "petted"
+      "petted",
+      "whore chester"
     ],
     "reject": [
       "annabelle",
@@ -33217,7 +33318,8 @@
       "terracotta army",
       "earthquake",
       "floating letters",
-      "who held this sword"
+      "who held this sword",
+      "songs"
     ],
     "reject": [
       "pigmen",
@@ -33238,7 +33340,10 @@
       "stablekeeper",
       "spaceius's tattoo",
       "he lied",
-      "chickens"
+      "chickens",
+      "travel notes",
+      "cipher",
+      "salted fish"
     ],
     "reject": [
       "shiori",
@@ -33258,7 +33363,8 @@
       "breakfast",
       "healed ren",
       "slowest runner",
-      "bathroom"
+      "bathroom",
+      "story"
     ],
     "reject": [
       "nina",
@@ -33277,7 +33383,9 @@
       "rope",
       "nuke",
       "piston door",
-      "drawer"
+      "drawer",
+      "cliff",
+      "middle of the arena"
     ],
     "reject": [
       "raidriar",
@@ -33296,7 +33404,11 @@
       "map",
       "wanted poster",
       "item description",
-      "lockers"
+      "lockers",
+      "meet me at the meridian",
+      "purification compound",
+      "full purge",
+      "nothing goes to waste"
     ],
     "reject": [
       "sealed archive",
@@ -33315,7 +33427,9 @@
       "time travel",
       "the lost city",
       "villagers",
-      "medkit"
+      "medkit",
+      "too late",
+      "you're late"
     ],
     "reject": [
       "birthday",
@@ -33680,7 +33794,12 @@
       "big semih",
       "deathwing",
       "murloc language",
-      "ten paths"
+      "ten paths",
+      "blood magic",
+      "nazar",
+      "the ogre",
+      "the league",
+      "riddles"
     ],
     "reject": [
       "Annabelle",
@@ -33704,7 +33823,10 @@
       "ritoru",
       "nat 1 table",
       "thieves cant",
-      "quick nap"
+      "quick nap",
+      "minotaur",
+      "bandits",
+      "too many enemies"
     ],
     "reject": [
       "Dragon",
@@ -33729,7 +33851,10 @@
       "lay on hands",
       "2500 gold",
       "villains",
-      "missing kids"
+      "missing kids",
+      "toby",
+      "riverside",
+      "ring of haste"
     ],
     "reject": [
       "Goblin",
