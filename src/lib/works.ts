@@ -15,7 +15,7 @@ export interface Titles {
   first: Map<string, string[]>;
   /** The best-known artists, by key: "Adele" on its own is no song. */
   artists: Map<string, string>;
-  /** What only counts with the artist: everyday words that are half of a title ("I'm Good (Blue)" isn't "Blue", but it is "Blue by David Guetta"), and titles that
+  /** What only counts with the artist: everyday words that are half of a title ("I'm Good (Blue)" is "I'm Good", not "Blue", but it is "Blue by David Guetta"), and titles that
    *  everybody knows as somebody else's, who isn't on this list. */
   halves: Map<string, Work[]>;
   /** What people call them ("dark side"): enough, however everyday the words are. */
@@ -64,7 +64,7 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     for (const t of more ? [title, ...more.split("|")] : [title]) {
       const tk = key(t);
       if (!tk) continue;
-      if (flags?.includes("?") || (t !== title && easy(norm(t).split(" ")))) { const l = halves.get(tk); if (l) l.push(work); else halves.set(tk, [work]); continue; }
+      if (flags?.includes("?") || (t !== title && !title.startsWith(`${t} (`) && easy(norm(t).split(" ")))) { const l = halves.get(tk); if (l) l.push(work); else halves.set(tk, [work]); continue; }
       const same = at.get(tk);
       if (same) { if (!same.includes(work)) same.push(work); continue; }
       at.set(tk, [work]);

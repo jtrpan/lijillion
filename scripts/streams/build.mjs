@@ -54,6 +54,8 @@ const cast = (t) => {
   return (t.cast = { by, guests: [...all].filter(([k, n]) => k && !taken.has(k) && !n.split(/ & |, /).some((x) => taken.has(key(x)))).map(([, n]) => n) });
 };
 const maker = (t) => cast(t).by;
+const spelt = new Map();
+for (const [name, full] of Object.entries(NICK.SPELT)) spelt.set(full, [...(spelt.get(full) ?? []), name]);
 /** Every song: its versions (live, remix, remaster) fold into the most played one. */
 const songs = once(() => {
   const out = [];
@@ -66,7 +68,7 @@ const songs = once(() => {
     }
     out.push(...here);
   }
-  return out.sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: maker(x.versions[0]), guests: [...new Set(x.versions.slice(0, 4).flatMap((t) => cast(t).guests))] }));
+  return out.sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: maker(x.versions[0]), guests: [...new Set(x.versions.slice(0, 4).flatMap((t) => cast(t).guests))] })).map((x) => { const more = spelt.get(`${x.title} by ${x.by}`); return more ? { ...x, others: [...x.others, ...more] } : x; });
 });
 /** Every song somebody features on. When that's only so on another version, it goes by that: "Blinding Lights (Remix)". */
 const features = once(() => songs().flatMap((x) => {
@@ -166,7 +168,8 @@ function byTracks(file) {
 const days = once(() => facts("dates.json.gz"));
 const outIn = (x) => {
   const own = `${x.title} by ${x.by}`, { lead, feat } = x.versions[0], day = (a, guest) => (guest ? days()[`${a}|${x.k}*`] ?? days()[`${a}|${x.k}`] : days()[`${a}|${x.k}`] ?? days()[`${a}|${x.k}*`]);
-  return NICK.YEARS[own] ?? [...(lead.size ? lead : feat)].map((a) => day(a, !lead.size)).filter((d) => d >= "1900").sort().at(-1);
+  const last = (l, guest) => [...l].map((a) => day(a, guest)).filter((d) => d >= "1900").sort().at(-1);
+  return NICK.YEARS[own] ?? last(lead) ?? last(feat, true);
 };
 /** "Beautiful Things" is Benson Boone's, from 2024. On a list of songs from 2025 it doesn't count for whoever else has one: they'd have to say whose they mean. */
 const notTheirs = (l, everything) => {

@@ -58,4 +58,12 @@ export const FACTS = {
 /** Whose song it is where a title on Spotify has it the wrong way round: "Obsessed (feat. Mariah Carey)" is on Gucci Mane's page. */
 export const MAKERS = { Obsessed: "Mariah Carey" };
 /** When a song came out, where MusicBrainz has another day for it. */
-export const YEARS = {};
+export const YEARS = { "쏘리 쏘리 Sorry, Sorry by SUPER JUNIOR": "2009-03-12" };
+/** Titles that are in another alphabet on Spotify, the way people here type them. */
+export const SPELT = {
+  "Sorry Sorry": "쏘리 쏘리 Sorry, Sorry by SUPER JUNIOR", "Racing Into the Night": "夜に駆ける by YOASOBI", "Yoru ni Kakeru": "夜に駆ける by YOASOBI", "Idol": "アイドル by YOASOBI", "Kaibutsu": "怪物 by YOASOBI", "Gunjo": "群青 by YOASOBI", "Gunjou": "群青 by YOASOBI",
+  "Gurenge": "紅蓮華 by LiSA", "Kaikai Kitan": "廻廻奇譚 by Eve", "Inferno": "インフェルノ by Mrs. GREEN APPLE", "Silhouette": "シルエット by KANA-BOON", "Ao no Sumika": "青のすみか by Tatsuya Kitani", "Where Our Blue Is": "青のすみか by Tatsuya Kitani", "Blue Bird": "ブルーバード by Ikimonogakari",
+  "Zankyosanka": "残響散歌 by Aimer", "Zankyou Sanka": "残響散歌 by Aimer", "A Cruel Angel's Thesis": "残酷な天使のテーゼ by Yoko Takahashi", "Zankoku na Tenshi no Thesis": "残酷な天使のテーゼ by Yoko Takahashi", "Haruka Kanata": "遥か彼方 by ASIAN KUNG-FU GENERATION", "Plastic Love": "プラスティック・ラブ by Mariya Takeuchi",
+  "Kizuna no Kiseki": "絆ノ奇跡 by MAN WITH A MISSION", "Odoriko": "踊り子 by Vaundy", "Dry Flower": "ドライフラワー by Yuuri", "Tada Kimi ni Hare": "ただ君に晴れ by Yorushika", "Kiseki": "キセキ by GReeeeN", "Hotaru no Hikari": "ホタルノヒカリ by Ikimonogakari", "Uchiage Hanabi": "打上花火 by Daoko",
+  "Sunny Day": "晴天 by Jay Chou", "Common Jasmine Orange": "七里香 by Jay Chou", "Blue and White Porcelain": "青花瓷 by Jay Chou"
+};
