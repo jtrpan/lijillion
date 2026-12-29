@@ -12,6 +12,7 @@ export interface Common { words: string; names: string; lasts: string; firsts: s
 
 const lists = import.meta.glob<ListFile>("../data/lists/*.json", { import: "default" });
 export const late: Record<string, number> = {}; // a build knows them
+export const askAgain = () => undefined;
 export const readList = (name: string, _s: Slices): Promise<ListFile> => lists[`../data/lists/${name}.json`]();
 export const readAnswers = async (_category: string, _s: Slices): Promise<[id: string, body: Body][]> => [];
 export const readCommon = async (_s: Slices): Promise<Common> => ({ ...(await import("../data/generic.json")).default, ...(await import("../data/common.json")).default });

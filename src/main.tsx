@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { askAgain } from "./lib/lists-browser.ts";
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
@@ -16,6 +17,6 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => undefined);
   navigator.serviceWorker.ready.then((r) => setTimeout(() => {
     r.active?.postMessage("lists");
-    for (const { name } of performance.getEntriesByType("resource")) if (name.includes("/assets/answers/")) fetch(name).catch(() => undefined);
+    askAgain();
   }, 10_000));
 }

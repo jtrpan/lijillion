@@ -1,11 +1,12 @@
 // Browser only: loads what a prompt needs when a game needs it (its answers, its generated list, the common words), and builds its index.
 import type { Prompt } from "../data/prompts.ts";
 import { promptById } from "./daily.ts";
-import { late, readAnswers, readCommon, readList } from "./files.ts";
+import { askAgain, late, readAnswers, readCommon, readList } from "./files.ts";
 import { indexing } from "./match.ts";
 import { hasList, listFile, registerList, setCommon } from "./lists.ts";
 import { Slices, type Pace } from "./slices.ts";
 
+export { askAgain };
 /** Its answers are in. In dev always; a build loads them per category. */
 export const hasAnswers = (p: Prompt) => !!p.answers;
 

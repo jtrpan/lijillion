@@ -14,12 +14,17 @@ const HERE = import.meta.url; // /assets/index-….js
 
 export const answersFile = (category: string) => `${category.normalize("NFKD").replace(/[^\w]+/g, "-").toLowerCase()}.txt`;
 
+const asked = new Set<string>();
+/** Asks for what this tab has read once more: the browser still has it, and a worker that wasn't there the first time (a first visit) keeps it for offline play. */
+export const askAgain = () => asked.forEach((url) => void fetch(url).catch(() => undefined));
+
 /** One file, piece by piece: a line is one piece, a veiled JSON text in quotes (the lists are also scripts: builds before 27 Dec 2026 import them). */
 async function read<T>(file: string, s: Slices, each: (piece: T) => void) {
   const v = lijillion.files[file];
   const get = async (init?: RequestInit) => {
-    const r = await fetch(new URL(`answers/${file}?v=${v}`, HERE), init);
+    const url = new URL(`answers/${file}?v=${v}`, HERE).href, r = await fetch(url, init);
     if (!r.ok) throw new Error(`${r.status} ${file}`);
+    asked.add(url);
     return r.text();
   };
   let text = await get();
