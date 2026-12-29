@@ -22658,8 +22658,7 @@
       "Masla's directions",
       "Xavier's clothes",
       "A Nexum outfit",
-      "x on spaceius",
-      "medicine"
+      "x on spaceius"
     ],
     "reject": [
       "a car",
@@ -35408,7 +35407,8 @@
       "nina",
       "masla",
       "asdfgh",
-      "the stablekeeper"
+      "the stablekeeper",
+      "monk"
     ]
   },
   "campaign-puzzle": {
@@ -35468,7 +35468,9 @@
       "helicopter",
       "brother screecher",
       "butterfly",
-      "asdfgh"
+      "asdfgh",
+      "sand",
+      "airplane"
     ]
   }
 }
