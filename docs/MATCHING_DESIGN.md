@@ -168,7 +168,7 @@ from the player's browser. Never a bare title: every everyday word is an album s
 When MusicBrainz is busy or the phone is offline it says that, and the miss stands. Streams can't be checked live: nobody who has them lets a page ask.
 
 **Artists** are one file (`SPOTIFY_ARTISTS`), and a prompt picks its part of it: `alsoValid: "SPOTIFY_ARTISTS#female"` (`VIEWS` in lists.ts). Everybody else in
-the file gets a reason: "Drake is a man", "aespa already had music out in 2020". In that file, `who` is F, M, N (non-binary), GF (girl group), GM (boy band) or G (any other group).
+the file gets a reason: "Drake is a man", "aespa already had music out in 2020". In that file, `who` is F, M, N (non-binary), GF or GM (a group of women, or of men: Wikidata has the members), GX (both) or G (a group whose members nobody lists).
 
 **Nicknames** ("Gaga", "TTPD", "Country Roads") are in `scripts/streams/nicknames.mjs`, by hand, and count alone, everyday word or not. When a small act has the
 same name ("Bruno"), the star is meant if he has ten times the listeners.

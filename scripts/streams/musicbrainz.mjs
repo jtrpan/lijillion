@@ -52,6 +52,9 @@ const STEPS = {
       }
       if (i % 25 === 0) console.log("wikidata", i, Object.keys(wd).length, stats());
     }
+    // Who's in the groups: all women, all men, or both?
+    const groups = artists().filter((a) => wd[a.id] && !wd[a.id].t.includes("Q5"));
+    for (const c of chunks(groups, 100)) for (const b of (await ask(`SELECT DISTINCT ?s ?g WHERE { VALUES ?s { ${c.map((a) => `"${a.id}"`).join(" ")} } ?i wdt:P1902 ?s. { ?i wdt:P527 ?m } UNION { ?m wdt:P463 ?i } ?m wdt:P21 ?g }`)).results.bindings) (wd[b.s.value].m ??= []).push(q(b.g));
     const names = {}, qs = [...new Set(Object.values(wd).flatMap((o) => [...o.c, ...o.o, ...o.b, ...o.g, ...o.t]))].filter((x) => /^Q\d+$/.test(x));
     for (const c of chunks(qs, 200)) for (const b of (await ask(`SELECT ?i ?l ?iso WHERE { VALUES ?i { ${c.map((x) => `wd:${x}`).join(" ")} } ?i rdfs:label ?l. FILTER(LANG(?l) IN ("en","mul")) OPTIONAL { ?i wdt:P297 ?iso } }`)).results.bindings) names[q(b.i)] = [b.l.value, b.iso?.value];
     save("wd-artists.json.gz", { wd, names });

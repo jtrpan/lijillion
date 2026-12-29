@@ -1,2 +1,2 @@
-ci-temp/years.mjs
-scripts/streams/musicbrainz.mjs debuts
+scripts/streams/musicbrainz.mjs wikidata
+scripts/streams/musicbrainz.mjs albums

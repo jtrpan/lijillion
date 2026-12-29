@@ -118,10 +118,12 @@ const people = once(() => {
     const m = mb[id] ?? {}, w = { g: [], t: [], c: [], o: [], w: [], f: [], b: [], ...wd[id] }, kinds = w.t.map((t) => label[t]?.[0] ?? "").join(", ");
     const group = m.t ? m.t === "Group" || m.t === "Orchestra" || m.t === "Choir" : w.t.length > 0 && !w.t.includes("Q5") && !w.g.length;
     const all = [m.g, ...w.g].filter((x) => x && x !== "not applicable"), g = all.filter((x) => WOMAN.test(x) || MAN.test(x)).concat(all); // Miley Cyrus: a woman says one, non-binary the other
-    const who = group ? (/girl (group|band)|all-female|female (band|group)/i.test(kinds) ? "GF" : /boy ?band|boy group|all-male/i.test(kinds) ? "GM" : "G") : g.length ? (WOMAN.test(g[0]) ? "F" : MAN.test(g[0]) ? "M" : NEITHER.test(g[0]) ? "N" : "") : "";
-    // Everywhere they're from: LISA is from Thailand and makes music in South Korea. A second passport alone doesn't count.
-    const iso = (l) => l.map((x) => label[x]?.[1]).filter(Boolean), mbs = /^[A-W][A-Z]$|^[YZ][A-Z]$/.test(m.c ?? "") ? [m.c] : [], home = [...mbs, ...iso(w.b)];
-    const land = [...new Set(home.length ? home : group ? [...iso(w.o), ...iso(w.c)] : iso(w.c).length === 1 ? iso(w.c) : iso(w.c).filter((x) => x === "US").concat(iso(w.o)))].join(" ");
+    // A group counts as women or men when everybody in it is one, or when it's called a girl group or a boy band.
+    const every = (is) => w.m?.length > 0 && w.m.every((x) => is.test(x));
+    const who = group ? (/girl (group|band)|all-female|female (band|group)/i.test(kinds) || every(WOMAN) ? "GF" : /boy ?band|boy group|all-male/i.test(kinds) || every(MAN) ? "GM" : w.m?.length ? "GX" : "G") : g.length ? (WOMAN.test(g[0]) ? "F" : MAN.test(g[0]) ? "M" : NEITHER.test(g[0]) ? "N" : "") : "";
+    // Everywhere they're from: LISA is from Thailand and makes music in South Korea. A birthplace alone isn't enough (Zach Bryan was born in Japan), and a second passport isn't either.
+    const iso = (l) => l.map((x) => label[x]?.[1]).filter(Boolean), mbs = /^[A-W][A-Z]$|^[YZ][A-Z]$/.test(m.c ?? "") ? [m.c] : [], passports = iso(w.c), home = [...mbs, ...iso(w.b).filter((x) => passports.includes(x))];
+    const land = [...new Set(home.length ? home : group ? [...iso(w.o), ...passports] : passports.includes("US") ? ["US"] : [...passports, ...iso(w.b)].slice(0, 1))].join(" ");
     const before = (m.m ?? []).map((x) => early[x]?.[0]).filter(Boolean).sort()[0], after = (m.m ?? []).map((x) => late[x]?.[0]).filter(Boolean).sort()[0];
     const years = [...w.w, ...(group ? w.f : [])].filter((y) => y >= "1900").sort();
     const since = before ? before.slice(0, 4) : years[0] && years[0] < "2021" ? years[0] : after ? after.slice(0, 4) : years[0] ?? "";

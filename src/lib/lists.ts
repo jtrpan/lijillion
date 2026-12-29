@@ -62,14 +62,14 @@ export function many(n: number): string {
   return (unit && x < 9.95 ? String(Number(x.toFixed(1))) : Math.round(x).toLocaleString("en")) + unit;
 }
 
-/** Which artists count, and what we say about one who doesn't. `who`: F woman, M man, N non-binary, GF women only, GM men only, G any other group. */
-const WHO: Record<string, string> = { M: "is a man", F: "is a woman", N: "is non-binary", GF: "is a girl group", GM: "is a boy band" };
+/** Which artists count, and what we say about one who doesn't. `who`: F woman, M man, N non-binary, GF women only, GM men only, GX both, G a group nobody has the members of. */
+const WHO: Record<string, string> = { M: "is a man", F: "is a woman", N: "is non-binary", GF: "is a group of women", GM: "is a group of men", GX: "has women and men in it", G: "is a group, and Wikidata doesn't say who's in it" };
 const VIEWS: Record<string, (a: { name: string; listeners: number; who: string; land: string; since: string }) => string | undefined> = {
   "5m": ({ listeners }) => (listeners >= 5e6 ? undefined : `has ${many(listeners)} monthly listeners. This one needs 5 million`),
-  female: ({ who }) => (/F$/.test(who) ? undefined : who === "G" ? "is a band. Solo artists and girl groups count" : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
-  male: ({ who }) => (/M$/.test(who) ? undefined : who === "G" ? "is a band. Solo artists and boy bands count" : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
-  "not-us": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land === "US" ? "is from the US" : undefined),
-  "not-kr": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land === "KR" ? "is from South Korea" : undefined),
+  female: ({ who }) => (/F$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
+  male: ({ who }) => (/M$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
+  "not-us": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land.split(" ").every((x) => x === "US") ? "is from the US" : undefined),
+  "not-kr": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land.split(" ").every((x) => x === "KR") ? "is from South Korea" : undefined),
   new: ({ since }) => (!since ? "is there, but MusicBrainz doesn't say when they started" : +since > 2020 ? undefined : `already had music out in ${since}`),
 };
 /** The artists of one prompt, as an ordinary list: tiers by monthly listeners, other names, and why the others don't count. */
