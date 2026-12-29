@@ -11,6 +11,7 @@ npm run dev            # dev server (--host, so it's reachable from a phone)
 npm run edit           # prompt editor (editor.html): click-edit prompts/answers, saves into prompts.ts + runs tests
 npm test               # bank rules, James test, golden set, speed (node --test, Node ≥ 22.18 for native TS)
 npm run build          # test → tsc --noEmit → vite build. Must stay green.
+node scripts/rank.mjs [ids] [--write]            # points by a real number where there is one (docs/RANKING.md); without --write it only shows
 npm run data           # rebuild every src/data/lists/<NAME>.json (NHL/MLB/Jolpica/Leaguepedia/Wikidata/Riot/...; cached 24h)
 node scripts/build-data.mjs NHL_TEAMS            # dry-run one list: prints tiers, writes nothing
 node scripts/build-data.mjs --write NHL_TEAMS    # rebuild + write just that list; --list shows every source
@@ -90,6 +91,10 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - Rarity (Krillion's method, reverse-engineered: it ranks by IMDb votes / Goodreads / Linguabase familiarity, then
   calibrates with player data). We use games played / IMDb votes / Wikidata sitelinks (Wikipedia page views are 429'd).
   The data never assigns Plankton; Plankton answers are hand-picked in prompts.ts.
+- **Points from real numbers** (`node scripts/rank.mjs`, 2026-12-29): best is how many people can name an answer (JetPunk's "type them all" quizzes, `scripts/ranks/recall.mjs`), then
+  pick rates, times bought, copies sold (`scripts/ranks/*.json`). `scripts/ranks/plan.mjs` says which number ranks which prompt and which answers a person pinned, with the reason. `docs/RANKING.md`
+  lists every prompt and why the others are judged. It keeps each prompt's number of answers per tier and its 100-point answer. Start from the prompts.ts before the ranking: a second `--write`
+  moves hand answers another step. Sporcle's robots.txt shuts out AI readers: don't use it. JetPunk: one page at a time.
 - **Krillion's tier sizes** (docs/KRILLION_RESEARCH.md): ~3 plankton, 0-2 too-clever, then schooler ≈ 3.1·n^0.26 and
   rare ≈ 1.7·n^0.56 (5 and 8 when n ≤ 50), the rest deep-cut. build-data cuts every list to this (`krillionShape`).
   Where a list's own order is poor (sitelinks for common nouns, ID order, recent page hits) the prompt sets

@@ -1,0 +1,21 @@
+{
+ "what": "Copies sold of the Assassin's Creed games, in millions, rounded by Ubisoft (\"over 10 million\").",
+ "credit": "copies sold",
+ "source": "https://vgsales.fandom.com/wiki/Assassin%27s_Creed",
+ "retrieved": "2026-12-29",
+ "numbers": {
+  "Assassin's Creed": {"sold": 8},
+  "Assassin's Creed II": {"sold": 10},
+  "Assassin's Creed: Brotherhood": {"sold": 10},
+  "Assassin's Creed: Revelations": {"sold": 10},
+  "Assassin's Creed III": {"sold": 13},
+  "Assassin's Creed IV: Black Flag": {"sold": 15},
+  "Assassin's Creed Unity": {"sold": 10},
+  "Assassin's Creed Syndicate": {"sold": 5.5},
+  "Assassin's Creed Origins": {"sold": 10},
+  "Assassin's Creed Odyssey": {"sold": 10},
+  "Assassin's Creed Valhalla": {"sold": 15},
+  "Assassin's Creed Mirage": {"sold": 5},
+  "Assassin's Creed Shadows": {"sold": 5}
+ }
+}

@@ -4,15 +4,12 @@
 const R = (...quizzes) => ["recall:" + quizzes.join("+"), (r) => r.odds];
 const HERO = R("ow-heroes", "ow-heroes-2026"), OPS = R("siege-operators", "siege-operators-2021"), LOCK = R("deadlock-heroes", "deadlock-heroes-late-2026"), DRIVER = ["recall-drivers", (r) => r.odds], CHAMP = R("lol-champions");
 const AGENT = R("valorant-agents"), LEGEND = R("apex-legends", "apex-legends-by-class"), MAPS = R("ow-maps-all", "ow-maps", "ow-maps-2026");
-/** Overwatch: how often a hero gets picked, now and two years ago, times how often people read about them. Picks alone put Tracer last. */
-const OW = ["ow-heroes", (r) => (r.pick + r.pick2025) * (r.reads || 1400)];
 const DL = ["deadlock-heroes", (r) => r.matches], BUY = ["deadlock-items", (r) => r.bought];
 const LOL = ["lol-champions", (r) => r.pick + r.pick2025];
 const role = (a, b, part) => ["lol-champions", (r) => (r[a] ?? 0) + (b ? (r[b] ?? 0) / part : 0) + (r.pick + r.pick2025) / 100];
 /** Spells that a class only gets through a subclass: knowing that is worth more than the spell's name. */
 const only = (why, ...names) => Object.fromEntries(names.map((n) => [n, why]));
 const SPELL = ["dnd-spells", (r, _, d) => 1 / Math.sqrt((r.place / 580) * (r.inLevel / d.levels[r.level]))];
-const sum = (r) => Object.values(r).reduce((a, b) => a + b, 0), APEX = ["apex-legends", sum], VAL = ["valorant-agents", sum];
 const reads = (r) => r.reads, F1 = ["f1-drivers", reads];
 export const PLAN = {
   "overwatch-hero": { by: HERO }, "ow-tank": { by: HERO }, "ow-support": { by: HERO, keep: { Sombra: "knowing that she counts is the point" } }, "ow-damage": { by: HERO }, "ow-new-hero": { by: HERO }, "ow-launch-hero": { by: HERO }, "ow-late-hero": { by: HERO },
@@ -50,8 +47,8 @@ export const PLAN = {
 
   "smite-god": { by: R("smite-gods"), keep: { Zeus: "a god's first name out", Thor: "a god's first name out", Loki: "a god's first name out" } }, "smite-greek-god": { by: R("smite-gods"), keep: { Zeus: "a god's first name out" } }, "smite-norse-god": { by: R("smite-gods") }, "smite-egyptian-god": { by: R("smite-gods") },
   "pokemon-gen1": { by: R("pokemon-gen1"), keep: { Mewtwo: "on every poster; people type the list by number, so the first lines come out ahead", Jigglypuff: "everybody knows it from the show", Meowth: "everybody knows it from the show" } }, "poke-ball": { by: R("poke-balls") }, "pokemon-game": { by: [R("pokemon-games"), ["pokemon-sales", (r) => r.sold / r.games]], sizes: { schooler: 8, rare: 12 } },
-  "bo2-map": { by: R("bo2-maps") }, "bo-zombies-map": { by: R("zombies-maps"), keep: { Five: "the clue names the game, and this is the short one" } }, "bo1-gun": { by: R("bo1-guns") }, "bo2-gun": { by: R("bo2-guns") },
-  "civ5-civ": { by: R("civ5-civs") }, "minecraft-mob": { by: R("minecraft-mobs"), keep: { Creeper: "the face of the game" } },
+  "bo2-map": { by: R("bo2-maps") }, "bo-zombies-map": { by: R("zombies-maps"), keep: { Five: "the clue names the game, and this is the short one" } }, "wonder-weapon": { by: R("wonder-weapons"), keep: { "Monkey Bomb": "the quiz doesn't say that grenades count, our hint does" } }, "bo1-gun": { by: R("bo1-guns") }, "bo2-gun": { by: R("bo2-guns") },
+  "civ5-civ": { by: R("civ5-civs") }, "assassins-creed-game": { by: ["assassins-creed-sales", (r) => r.sold], keep: { "Assassin's Creed": "the prompt says it", "Assassin's Creed II": "level with III in the count, and the one people know" } }, "minecraft-mob": { by: R("minecraft-mobs"), keep: { Creeper: "the face of the game" } },
 
   "bo1-map": { by: R("bo1-maps") }, "pokemon-legendary": { by: R("pokemon-legendaries") }, "civ5-wonder": { by: R("civ5-wonders") }, "nba-mvp": { by: R("nba-mvps") }, "santa-reindeer": { by: R("reindeer") },
 };
