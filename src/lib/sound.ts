@@ -242,6 +242,8 @@ export function answer(tier: string, points: number, newZone: boolean) {
 /** The points: each soul chimes as it lands in the score, a touch higher than the last (Feedback.tsx flies them in 0.12 s + 0.05 s each, for 0.85 s). Back on James's word, Dec 30. */
 export const chimeTimes = (points: number) => Array.from({ length: souls(points) }, (_, i) => 0.95 + i * 0.05);
 function chimes(points: number) {
+  // His souls.m4a, if it's there: one take per soul, each a touch higher (as at aa8709c). Else the game's own chime.
+  if (chimeTimes(points).map((at, i) => recording("souls", at, 0.35, 1 + i * 0.04)).some(Boolean)) return;
   sound(chimeTimes(points).flatMap((at, i): Layer[] => {
     const f = SCALE[Math.min(i, SCALE.length - 1)] * 2;
     return [{ w: "sine", f, to: f * 1.02, d: 0.32, at, g: 0.05, a: 0.002, echo: 0.9 }, { w: "triangle", f: f / 2, d: 0.12, at, g: 0.03, a: 0.002 }];
