@@ -2,7 +2,7 @@
 // their own (docs/MATCHING_DESIGN.md, "Songs and albums"): a title counts as its most streamed song, "by" and an artist picks another one,
 // and an everyday title that isn't a big hit needs the artist, because "Home" is a guess and "Home by Michael Bublé" isn't.
 import type { Answer, Prompt } from "../data/prompts.ts";
-import { isCommon, isGeneric, type Works } from "./lists.ts";
+import { isCommon, isFirstName, isGeneric, type Works } from "./lists.ts";
 import { budget, distance, type Entry, type Index, key, type Match, norm, POINTS } from "./match.ts";
 
 /** One song or album. */
@@ -35,8 +35,8 @@ export const workName = (title: string, by: string) => `${title} by ${by}`;
 
 const split = (text: string) => text.split(/ by (?!.* by )/);
 
-/** Short, and every word in it is one that anybody might type: "Home", "I Love You". "Old Town Road" isn't, nobody types that by accident. */
-const easy = (w: string[]) => (w.length < 2 || w.join("").length < 10) && w.every((x) => /^\d+$/.test(x) || isGeneric(x) || isCommon(x));
+/** A first name, or short and every word in it is one that anybody might type: "Daniel", "Home", "I Love You". "Old Town Road" isn't, nobody types that by accident. */
+const easy = (w: string[]) => (w.length < 2 || w.join("").length < 10) && w.every((x) => /^\d+$/.test(x) || isGeneric(x) || isCommon(x) || (w.length < 2 && isFirstName(x)));
 
 /** Builds the index of a songs or albums prompt, a little at a time like the others (match.ts). */
 export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index> {

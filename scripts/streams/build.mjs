@@ -3,7 +3,8 @@
 //   node scripts/streams/build.mjs [NAME ...]     only these lists; none = all of them
 // The lists are rows instead of tiers (src/lib/lists.ts): the game shows the number next to the answer.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { shape } from "../../src/lib/lists.ts";
+import { isFirstName, isGeneric, shape } from "../../src/lib/lists.ts";
+import "../../src/lib/lists-node.ts";
 import { DATA, load } from "./common.mjs";
 import * as NICK from "./nicknames.mjs";
 import { album, named, titleKey, yearsOf } from "./titles.mjs";
@@ -130,7 +131,7 @@ const people = once(() => {
     const since = before ? before.slice(0, 4) : years[0] && years[0] < "2021" ? years[0] : after ? after.slice(0, 4) : years[0] ?? "";
     // Names in our letters first, and of the other alphabets only a few: most of these artists have dozens.
     const spelt = [...new Set((m.al ?? []).map((x) => x[0]))].filter((x) => !/\bfeat\b/i.test(x)), ours = spelt.filter((x) => /^[\p{Script=Latin}\p{N}\p{P}\p{Z}\p{S}]+$/u.test(x)), names = [...ours.slice(0, 9), ...spelt.filter((x) => /[\p{Script=Hangul}\p{Script=Katakana}\p{Script=Han}]/u.test(x)).slice(0, 3)];
-    return [id, { who, land, since, others: names.filter((x) => !/ (?:of|from) (?=\p{Lu})/u.test(x)) }]; // not "JENNIE of BLACKPINK"
+    return [id, { who, land, since, others: names }];
   }));
 });
 
@@ -158,6 +159,8 @@ const LISTS = {
     const who = people(), all = artists();
     // Other names only for the ones people know: what MusicBrainz has for the rest is long and nobody types it.
     const others = fair(all.map((a) => a.name), all.slice(0, 8000).flatMap((a) => who.get(a.id).others.filter((o) => o.length < 40 && (o.length > 2 || /[^\p{ASCII}]/u.test(o)) && key(o) !== key(a.name)).map((o) => [o, a.name])));
+    // "Dad" for John Lennon and "Jeffery" for Young Thug are in there too: an everyday word has to be part of the name.
+    for (const [o, n] of Object.entries(others)) if ((isGeneric(key(o)) || isFirstName(key(o)) || o.length < 3) && !n.split(/[\s-]+/).some((x) => key(x) === key(o))) delete others[o];
     const of = new Map(), nicked = new Set(Object.keys(NICK.ARTISTS).map(key));
     for (const [o, n] of Object.entries(others)) if (!nicked.has(key(o))) of.set(n, [...(of.get(n) ?? []), o]);
     const seen = new Set();

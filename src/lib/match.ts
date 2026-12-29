@@ -157,7 +157,7 @@ export interface Index {
   last: Set<string>;
   /** How many answers there are, traps included, and every answer that scores, once. */
   size: number; valid: Answer[];
-  /** Artists and podcasts whose whole name is an everyday word ("Rush", "The Read"): they count as "Rush band" and "The Read podcast". */
+  /** Artists and podcasts that go by an everyday word or a first name ("Rush", "Serial"): they count as "Rush band" and "Serial podcast". */
   tailed: Map<string, Answer>;
   /** On a prompt for songs or albums (works.ts), which goes by titles and artists instead of the rest. */
   titles?: Titles;
@@ -254,7 +254,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   // when somebody well-known goes by it: James's rule, docs/MATCHING_DESIGN.md. Hand-written nicknames do ("Rocket"), on a cast also first names.
   const alone = new Set([...(p.alone ?? []), ...(list?.alone ?? [])].map(key));
   /** Is this one word enough? `known`: the answer is one everybody knows. */
-  const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && (p.names === "titles" || !/^\d+$/.test(k)));
+  const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && !(list?.alone && isFirstName(k)) && (p.names === "titles" || !/^\d+$/.test(k)));
   /** A Headshot or less that isn't in its list's famous head: a bare title or a short form of it needs more care. */
   const obscure = new Set<Answer>(), tailed = new Map<string, Answer>();
   let size = p.answers.length;
@@ -291,13 +291,19 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   }
   for (const [short, full] of Object.entries(list?.aliases ?? {})) {
     if (pause()) yield;
-    const a = byName(full);
+    const a = byName(full) ?? (list?.alone && tailed.get(key(full)));
+    const [, who, group] = (list?.alone && short.match(/^(.+) (?:of|from) (\p{Lu}.+)$/u)) || [];
+    if (a && who) { // "Lisa of BLACKPINK" is Lisa, but BLACKPINK isn't
+      for (const s of [short, `${who} from ${group}`, `${who} ${group}`, `${group} ${who}`]) if (!exact.has(key(s))) add(s, a, "listAlias"), (exact.get(key(s))!.x = true);
+      continue;
+    }
     // A generated short form that's also a common word ("Paul", "House") only points at a famous entry (Final Blow or better). It pays
     // what the full name pays, or it doesn't count: how an answer was typed never changes its points (James).
     const w = split(short), k = w.join(""), common = (!kind(p) && !list?.shortForms && isCommon(k)) || /^\d+(st|nd|rd|th)?$/.test(k); // "Six" is "6" and "first" is "1st" by now
     const known = a && a.points <= POINTS.schooler && (p.names !== "people" || (!isName(k) && !lastNames(a.text).some((l) => key(l) === k)));
     // "Darryl" is on Wikipedia's list of hockey nicknames, as Sidney Crosby's: a first name is no nickname.
     if (p.names === "people" && w.length === 1 && isFirstName(k)) continue;
+    if (a && list?.alone && !exact.has(k) && !tailed.has(k) && !enough(k, w, false)) { tailed.set(k, a); continue; } // "DOOM": the rapper, if they say so
     if (a && (list?.shortForms === "nicknames" || !common || known) && enough(k, w, !!known)) add(short, a, "listAlias", w, k);
   }
   // Subtitled names: "Captain Toad: Treasure Tracker" is also "Captain Toad" and "Treasure Tracker". Existing names keep
@@ -618,14 +624,18 @@ export function match(p: Prompt, input: string, extra = true): Match {
   // "Dark Zero" = "DarkZero" and "zerohour" = "Zero Hour": a number word glued to its neighbour is the same name.
   const e = ix.exact.get(k) ?? ix.spelt.get(k) ?? ix.exact.get(spelled(input));
   const iw = norm(input).split(" "), one = iw.length === 1;
+  const music = !!getList(p.alsoValid)?.alone; // artists or podcasts
   // One word that anybody could guess. A first name is one too, unless somebody here has it as a last name.
-  const easy = one && (kind(p) ? isGeneric(k) || TITLE.test(k) || (p.names === "people" && (/^\d+$/.test(k) || (isFirstName(k) && !ix.last.has(k)))) : !!p.names && isCommonFirst(k) && !ix.last.has(k));
-  if (e && !(easy && p.names !== "titles" && norm(e.s).includes(" "))) return reads(e); // "Edward" isn't Ed Ward
+  const easy = one && (kind(p) ? isGeneric(k) || TITLE.test(k) || ((p.names === "people" || music) && (/^\d+$/.test(k) || (isFirstName(k) && !ix.last.has(k)))) : !!p.names && isCommonFirst(k) && !ix.last.has(k));
+  if (e && !(easy && (p.names !== "titles" || music) && norm(e.s).includes(" "))) return reads(e); // "Edward" isn't Ed Ward
+  // Nobody types "The Who" or "T.I." without meaning them, though "who" and "ti" are too easy.
+  const meant = one && music && ix.tailed.get(k), as = input.trim().toLowerCase();
+  if (meant && (/^the\s/.test(as) ? /^the\s/i.test(meant.text) : /[^\p{L}\p{N}\s]/u.test(as) && as === meant.text.toLowerCase())) return { kind: "hit", a: meant, how: "list" };
   if (easy) {
     const f = p.names === "drivers" ? fuzzy(ix, k, iw) : undefined; // "Alonzo" is Alonso misspelled
     return f?.kind === "hit" && f.a.tier !== "deep-cut" && ix.last.has(key(f.fix ?? "")) ? f : { kind: "generic" };
   }
-  const whole = extra ? untailed(p, input) : undefined, called = whole && ix.tailed.get(key(whole));
+  const whole = extra ? untailed(p, input) : undefined, called = whole && (ix.tailed.get(key(whole)) ?? (music ? ix.exact.get(key(whole))?.a : undefined));
   if (called) return { kind: "hit", a: called, how: "list" };
   const l = extra ? lead(p, input, true) : undefined;
   if (l) return l;

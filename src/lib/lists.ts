@@ -106,7 +106,7 @@ function* artistsWho(rows: string[], nicknames: Record<string, string>, view: st
   for (const [x, name] of Object.entries(nicknames)) if (heard.has(name)) aliases[x] = name;
   const { schooler, rare } = shape(names.length);
   return {
-    schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, alone: Object.keys(nicknames), shortForms: "nicknames", known: names.slice(0, schooler).filter((n) => heard.get(n)! >= 5000).length,
+    schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, alone: Object.keys(nicknames), shortForms: "nicknames", known: names.filter((n) => heard.get(n)! >= 20_000).length,
     stat: (name) => { const n = heard.get(name); return n ? `${many(n * 1000)} monthly listeners on Spotify` : undefined; },
     near: (k) => others.get(k),
   };
