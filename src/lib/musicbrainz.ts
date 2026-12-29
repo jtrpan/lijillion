@@ -20,7 +20,8 @@ const theirs = (c: Credit[] = [], by: string) => {
 const quote = (s: string) => `"${s.trim().replace(/["\\]/g, " ")}"`;
 
 async function ask(what: string, query: string): Promise<Found[] | undefined> {
-  const until = AbortSignal.timeout(6000);
+  const stop = new AbortController(), until = stop.signal; // AbortSignal.timeout() is newer than Safari 15.4
+  setTimeout(() => stop.abort(), 6000);
   for (let i = 0; i < 3; i++) {
     const r = await fetch(`${WS}${what}?fmt=json&limit=50&query=${encodeURIComponent(query)}`, { signal: until }).catch(() => undefined);
     if (r?.ok) return ((await r.json()) as Record<string, Found[]>)[`${what}s`];
