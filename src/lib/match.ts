@@ -1,7 +1,7 @@
 // Answer matching: normalization, the per-prompt index, and typo/partial matching with anti-exploit guardrails.
 // Every rule and threshold is explained in docs/MATCHING_DESIGN.md; game.test.ts holds the James test and golden set.
 import type { Answer, Prompt, Tier, Tiered } from "../data/prompts.ts";
-import { getWorks, getList, hasCommon, isCommon, isCommonFirst, isFirstName, isGeneric, isName } from "./lists.ts";
+import { getWorks, getList, makeView, hasCommon, isCommon, isCommonFirst, isFirstName, isGeneric, isName } from "./lists.ts";
 import { indexWorks, matchWork, type Titles } from "./works.ts";
 
 export const POINTS: Record<Tier, number> = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
@@ -214,6 +214,7 @@ export function index(p: Prompt): Index {
 
 /** Builds the index a little at a time: 225k games take a phone seconds, and every `yield` is a chance to draw a frame. */
 export function* indexing(p: Prompt): Generator<undefined, Index> {
+  yield* makeView(p.alsoValid);
   const list = getList(p.alsoValid), works = getWorks(p.alsoValid), common = hasCommon();
   const hit = built.get(p);
   if (hit && hit.list === (works ?? list) && hit.common === common) return hit.ix; // built before its list or the common words came in: build again
