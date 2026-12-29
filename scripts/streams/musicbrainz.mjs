@@ -4,17 +4,17 @@
 //     wikidata  the same, for the gaps                                → wd-artists
 //     debuts    the first thing they put out, before 2021 or since    → mb-early, mb-late
 //     solos     who only started alone after 2020                     → the same two
+//     leads     who made the songs that kworb only has under a guest  → leads
 //     old       which songs were out before 2010                      → dates-old
 //     new       which songs are from 2025 and 2026                    → dates-new, dates-new-but-older
 //     albums    this year's                                           → mb-2026
 //     reissues  which of those are older                              → mb-2026 again
 //     tracks    those with a lot of tracks, or only a few             → mb-long, mb-short
 import { existsSync, readdirSync } from "node:fs";
-import { artists, chunks, DATA, get, load, MB, save, search, stats } from "./common.mjs";
-import { album, named, titleKey, yearsOf } from "./titles.mjs";
+import { artists, chunks, DATA, get, load, MB, save, search, slices, stats } from "./common.mjs";
+import { album, named, titleKey, tracksOf, yearsOf } from "./titles.mjs";
 
 const step = process.argv[2], known = () => JSON.parse(load("mb-artists.json.gz"));
-const slices = (what) => readdirSync(DATA).filter((f) => new RegExp(`^${what}-\\d+\\.tsv\\.gz$`).test(f)).flatMap((f) => load(f).split("\n").filter(Boolean).map((l) => l.split("\t")));
 const STEPS = {
   async artists() {
     const all = artists(), out = {}; // spotify id → { m: mbid, n, t: type, g: gender, c: country, area, x: disambiguation, al: aliases, b: begin }
@@ -90,6 +90,21 @@ const STEPS = {
     console.log(who.length, "asked,", Object.keys(since).filter((m) => !before[m]).length, "started alone after 2020", stats());
     save("mb-early.json.gz", early);
     save("mb-late.json.gz", late);
+  },
+  /** Songs that kworb only has on a guest's page, because whoever made them has fewer than 500,000 listeners: "Gas Pedal" is Sage the Gemini's. */
+  async leads() {
+    const mb = known(), id = new Map(artists().map((a) => [a.id.slice(0, 8), a.id])), q = (s) => `"${s.replace(/["\\]/g, " ").replace(/\s+/g, " ").trim()}"`, votes = {};
+    const l = [...tracksOf().values()].flat().filter((t) => !t.lead.size && t.n >= 1e7).sort((a, b) => b.n - a.n).map((t) => ({ t, who: [...t.feat].map((a) => [a, mb[id.get(a)]?.m ?? []]).filter(([, m]) => m.length) })).filter((x) => x.who.length);
+    console.log(l.length, "songs");
+    for (const [i, c] of chunks(l, 25).entries()) {
+      const d = await search("recording", c.map(({ t, who }) => `(arid:(${who.flatMap(([, m]) => m).join(" OR ")}) AND recording:${q(t.s.name)})`).join(" OR "));
+      for (const r of d.recordings) {
+        const credit = r["artist-credit"] ?? [], cut = credit.findIndex((x) => /\b(feat|ft|featuring|with)\b/i.test(x.joinphrase ?? "")), main = (cut < 0 ? credit : credit.slice(0, cut + 1)).map((x, j, all) => x.name + (j < all.length - 1 ? x.joinphrase ?? "" : "")).join("");
+        for (const { t, who } of c) if (titleKey(named(r.title).name) === t.k) for (const [a, m] of who) if (credit.some((x) => m.includes(x.artist.id))) { const v = (votes[`${a}|${t.k}`] ??= {}), k = `${main}\t${credit.length < 2 ? 1 : ""}`; v[k] = (v[k] ?? 0) + 1; }
+      }
+      if (i % 40 === 0) console.log("leads", i, Object.keys(votes).length, stats());
+    }
+    save("leads.json.gz", Object.fromEntries(Object.entries(votes).map(([k, v]) => { const [main, alone] = Object.entries(v).sort((a, b) => b[1] - a[1])[0][0].split("\t"); return [k, alone ? [main, 1] : [main]]; })));
   },
   old: () => songs("old"),
   new: () => songs("new"),

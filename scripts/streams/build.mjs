@@ -7,7 +7,7 @@ import { isFirstName, isGeneric, shape } from "../../src/lib/lists.ts";
 import "../../src/lib/lists-node.ts";
 import { DATA, load } from "./common.mjs";
 import * as NICK from "./nicknames.mjs";
-import { album, calls, isScore, named, titleKey, yearsOf } from "./titles.mjs";
+import { album, calls, isScore, named, titleKey, tracksOf, yearsOf } from "./titles.mjs";
 
 const only = process.argv.slice(2);
 const OUT = new URL("../../src/data/lists/", import.meta.url);
@@ -39,23 +39,12 @@ const M = (n) => String(n >= 1e8 ? Math.round(n / 1e6) : Number((n / 1e6).toFixe
 
 
 const inTitle = (t) => [...t.matchAll(/[([](?:feat|ft|featuring|with)\.? ([^)\]]+)[)\]]/gi)].map((m) => m[1]);
-/** Every track with 9 million streams or more. kworb files one track under another number on every artist's page, but with the same count. */
-const tracks = once(() => {
-  const found = new Map(); // title key → the tracks called that
-  const all = rows("songs").map(([a, , flag, n, title]) => ({ a, flag, n: +n, title })).sort((x, y) => (x.flag > y.flag ? 1 : x.flag < y.flag ? -1 : 0) || y.n - x.n);
-  for (const { a, flag, n, title } of all) {
-    const s = named(title), k = titleKey(s.name);
-    if (!k) continue;
-    let t = found.get(k)?.find((x) => Math.abs(x.n - n) < n * 0.005);
-    if (!t) { t = { title, s, k, n, lead: new Set(), feat: new Set() }; found.set(k, [...(found.get(k) ?? []), t]); }
-    (flag === "*" ? t.feat : t.lead).add(a);
-  }
-  for (const l of found.values()) for (const t of l) for (const a of t.lead) t.feat.delete(a);
-  return found;
-});
+const tracks = once(tracksOf);
+/** Who made the songs that kworb only has on a guest's page (musicbrainz.mjs, leads): [name, nobody else on it]. */
+const leads = once(() => facts("leads.json.gz")), leadOf = (t) => (t.lead.size ? undefined : [...t.feat].map((a) => leads()[`${a}|${t.k}`]).find(Boolean));
 const names = (l) => nameOf([...l].map((a) => byShort().get(a)).filter(Boolean).sort((a, b) => a.place - b.place).map((a) => a.name));
 /** Whose track it is. When kworb doesn't follow them we only know who features on it. */
-const maker = (t) => (t.lead.size ? names(t.lead) : `someone feat. ${names(t.feat)}`);
+const maker = (t) => (t.lead.size ? names(t.lead) : leadOf(t)?.[0] ?? `someone feat. ${names(t.feat)}`);
 /** Every song: its versions (live, remix, remaster) fold into the most played one. */
 const songs = once(() => {
   const out = [];
@@ -72,7 +61,7 @@ const songs = once(() => {
 });
 /** Every song somebody features on. When that's only so on another version, it goes by that: "Blinding Lights (Remix)". */
 const features = once(() => songs().flatMap((x) => {
-  const guests = (t) => (t.feat.size ? names(t.feat) : inTitle(t.title).join(" & "));
+  const guests = (t) => (t.feat.size && !leadOf(t)?.[1] ? names(t.feat) : inTitle(t.title).join(" & "));
   const t = x.versions.find((v) => guests(v));
   if (!t) return [];
   const main = t === x.versions[0], kind = t.title.match(/\b(remix|live|acoustic|version|edit)\b/i)?.[1];

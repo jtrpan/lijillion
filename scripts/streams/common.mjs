@@ -1,5 +1,5 @@
 // What the music collectors share: the folder everything goes in, and polite fetching. One request a second is MusicBrainz's rule.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { gzipSync, gunzipSync } from "node:zlib";
@@ -29,3 +29,5 @@ export const save = (name, x) => writeFileSync(new URL(name, DATA), gzipSync(typ
 export const load = (name) => gunzipSync(readFileSync(new URL(name, DATA))).toString();
 export const chunks = (l, n) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, (i + 1) * n));
 export const artists = () => readFileSync(new URL("artists.tsv", DATA), "utf8").trim().split("\n").map((l) => { const [id, name, now, peak] = l.split("\t"); return { id, name, now: +now, peak: +peak }; });
+/** What kworb.mjs brought home, one row per line: "songs" or "albums". */
+export const slices = (what) => readdirSync(DATA).filter((f) => new RegExp(`^${what}-\\w+\\.tsv\\.gz$`).test(f)).flatMap((f) => load(f).split("\n").filter(Boolean).map((l) => l.split("\t")));

@@ -1,5 +1,6 @@
 // How a title on Spotify is read: which part is the name, and which only says what version or edition it is. The collector and the list builder share it.
 import { song } from "../sources/music.mjs";
+import { slices } from "./common.mjs";
 
 /** The same title, however it's written. */
 export const titleKey = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/&/g, "and").replace(/[^\p{L}\p{N}]/gu, "");
@@ -46,3 +47,20 @@ export const yearsOf = (rows) => {
   for (const [y, n, song] of rows) { const k = titleKey(named(song.replace(/^.*? - /, "")).name); at.set(k, [...(at.get(k) ?? []), [+y, +n]]); }
   return (title, n) => (at.get(titleKey(named(title).name)) ?? []).filter(([, m]) => Math.abs(m - n) < n * 0.02).map(([y]) => y).sort()[0];
 };
+
+/** Every track with 9 million streams or more. It's on the page of every artist on it, often under another number and counted a few days apart: so the same number, or the same title with nearly the same count. */
+export function tracksOf() {
+  const found = new Map(), byId = new Map(); // title key → the tracks called that
+  const all = slices("songs").map(([a, id, flag, n, title]) => ({ a, id, flag, n: +n, title })).sort((x, y) => (x.flag > y.flag ? 1 : x.flag < y.flag ? -1 : 0) || y.n - x.n); // whose it is first, then the guests
+  for (const { a, id, flag, n, title } of all) {
+    const s = named(title), k = titleKey(s.name);
+    if (!k) continue;
+    const off = (x) => Math.abs(x.n - n) / Math.max(x.n, n), near = (found.get(k) ?? []).filter((x) => off(x) < (flag === "*" ? 0.06 : 0.005)).sort((x, y) => off(x) - off(y));
+    let t = byId.get(id) ?? near[0];
+    if (!t) { t = { title, s, k, n, lead: new Set(), feat: new Set() }; found.set(k, [...(found.get(k) ?? []), t]); }
+    byId.set(id, t);
+    (flag === "*" ? t.feat : t.lead).add(a);
+  }
+  for (const l of found.values()) for (const t of l) for (const a of t.lead) t.feat.delete(a);
+  return found;
+}
