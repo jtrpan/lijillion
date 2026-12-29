@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
+import { shape } from "../../src/lib/lists.ts";
 import { song } from "../sources/music.mjs";
 
 const [dir, ...only] = process.argv.slice(2);
@@ -37,26 +38,52 @@ const nameOf = (l) => (l.length < 2 ? l[0] : l.length > 3 ? `${l.slice(0, 3).joi
 const M = (n) => String(n >= 1e8 ? Math.round(n / 1e6) : Number((n / 1e6).toFixed(1)));
 const titleKey = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/&/g, "and").replace(/[^\p{L}\p{N}]/gu, "");
 
-/** Every song with 9 million streams or more: versions of a song fold into the most played one. */
-const songs = once(() => {
-  const tracks = new Map();
-  for (const [a, track, flag, n, title] of rows("songs")) {
-    const t = tracks.get(track) ?? { title, n: +n, lead: new Set(), feat: new Set() };
-    (flag === "*" ? t.feat : t.lead).add(a);
-    tracks.set(track, t);
-  }
-  const found = new Map(); // title key → the songs called that
-  for (const t of [...tracks.values()].sort((a, b) => b.n - a.n)) {
-    const s = song(t.title), k = titleKey(s.name);
+/** "Sunflower - Spider-Man: Into the Spider-Verse" is Sunflower: what comes after a dash is the film or the version. */
+const named = (title) => {
+  const s = song(title), head = s.name.match(/^(.{3,}?)\s+-\s+\S/)?.[1];
+  return head && !/^(intro|interlude|outro|part|pt|act|no|op)\b/i.test(head) ? { name: head, aliases: [s.name, ...s.aliases] } : s;
+};
+const inTitle = (t) => [...t.matchAll(/[([](?:feat|ft|featuring|with)\.? ([^)\]]+)[)\]]/gi)].map((m) => m[1]);
+/** Every track with 9 million streams or more. kworb files one track under another number on every artist's page, but with the same count. */
+const tracks = once(() => {
+  const found = new Map(); // title key → the tracks called that
+  const all = rows("songs").map(([a, , flag, n, title]) => ({ a, flag, n: +n, title })).sort((x, y) => (x.flag > y.flag ? 1 : x.flag < y.flag ? -1 : 0) || y.n - x.n);
+  for (const { a, flag, n, title } of all) {
+    const s = named(title), k = titleKey(s.name);
     if (!k) continue;
-    const lead = [...(t.lead.size ? t.lead : t.feat)], same = (found.get(k) ?? []).find((x) => lead.some((a) => x.lead.includes(a)));
-    const guests = [...t.title.matchAll(/[([](?:feat|ft|featuring|with)\.? ([^)\]]+)[)\]]/gi)].map((m) => m[1]);
-    if (same) { same.lead.push(...lead.filter((a) => !same.lead.includes(a))); for (const g of t.feat) same.feat.add(g); same.guests.push(...guests); continue; }
-    if (!found.has(k)) found.set(k, []);
-    found.get(k).push({ title: s.name, others: s.aliases, k, n: t.n, lead, own: t.lead.size > 0, feat: new Set(t.lead.size ? t.feat : []), guests });
+    let t = found.get(k)?.find((x) => Math.abs(x.n - n) < n * 0.005);
+    if (!t) { t = { title, s, k, n, lead: new Set(), feat: new Set() }; found.set(k, [...(found.get(k) ?? []), t]); }
+    (flag === "*" ? t.feat : t.lead).add(a);
   }
-  return [...found.values()].flat().sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: nameOf(x.lead.map((a) => byShort().get(a)).sort((a, b) => a.place - b.place).slice(0, 4).map((a) => a.name)) }));
+  for (const l of found.values()) for (const t of l) for (const a of t.lead) t.feat.delete(a);
+  return found;
 });
+const names = (l) => nameOf([...l].map((a) => byShort().get(a)).filter(Boolean).sort((a, b) => a.place - b.place).map((a) => a.name));
+/** Whose track it is. When kworb doesn't follow them we only know who features on it. */
+const maker = (t) => (t.lead.size ? names(t.lead) : `someone feat. ${names(t.feat)}`);
+/** Every song: its versions (live, remix, remaster) fold into the most played one. */
+const songs = once(() => {
+  const out = [];
+  for (const [k, l] of tracks()) {
+    const here = [];
+    for (const t of l.sort((a, b) => b.n - a.n)) {
+      const who = [...(t.lead.size ? t.lead : t.feat)], same = here.find((x) => who.some((a) => x.who.has(a)));
+      if (same) { same.versions.push(t); for (const a of who) same.who.add(a); }
+      else here.push({ title: t.s.name, others: t.s.aliases, k, n: t.n, who: new Set(who), versions: [t] });
+    }
+    out.push(...here);
+  }
+  return out.sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: maker(x.versions[0]) }));
+});
+/** Every song somebody features on. When that's only so on another version, it goes by that: "Blinding Lights (Remix)". */
+const features = once(() => songs().flatMap((x) => {
+  const guests = (t) => (t.feat.size ? names(t.feat) : inTitle(t.title).join(" & "));
+  const t = x.versions.find((v) => guests(v));
+  if (!t) return [];
+  const main = t === x.versions[0], kind = t.title.match(/\b(remix|live|acoustic|version|edit)\b/i)?.[1];
+  if (!main && !kind) return [];
+  return [{ ...x, by: maker(t), n: t.n, title: main ? x.title : `${x.title} (${kind[0].toUpperCase()}${kind.slice(1).toLowerCase()})`, others: main ? x.others : [], k: main ? x.k : titleKey(`${x.title} ${kind}`), guest: guests(t) }];
+}).sort((a, b) => b.n - a.n));
 const EDITION = /\b(deluxe|edition|remaster(ed)?|expanded|anniversary|bonus|version|explicit|clean|mono|stereo|complete|extended|international|reissue|super|platinum|special|track by track|commentary|digital|standard|original|uk|us|japan(ese)?|vol(ume)?s?\.? 1 & 2|\d{4} mix|spatial audio|re-?release|repack(age)?|music from .*|ep)\b/i;
 /** "Abbey Road (Remastered 2009)" is Abbey Road, but Red (Taylor's Version) isn't Red. */
 const album = (t) => {
@@ -64,41 +91,54 @@ const album = (t) => {
   for (let was; was !== s; ) { was = s; s = s.replace(/\s*[([]([^()[\]]*)[)\]]\s*$/, (all, x) => (EDITION.test(x) && !/taylor/i.test(x) ? "" : all)).replace(/\s+[-–]\s+([^-–]+)$/, (all, x) => (EDITION.test(x) ? "" : all)).replace(/\s+(deluxe edition|deluxe|expanded edition|remastered|EP)$/i, "").trim() || was; }
   return s;
 };
-/** Every album with a million streams or more: editions fold into the most played one. */
+const HITS = /\b(tour|live|setlist|setlists?|hits|collections?|best|essentials?|favou?rites|singles|greatest|unplugged|playlist|years|remix(es)?|summer|mix)\b/i;
+/** Every album with a million streams or more: editions fold into the most played one. It's whoever's page has the most of its streams on it, the others only guest. */
 const albums = once(() => {
-  const found = new Map();
-  const all = new Map();
-  for (const [a, id, flag, n, title] of rows("albums")) { const o = all.get(id); if (o) o.lead.add(a); else all.set(id, { id, title, n: +n, lead: new Set([a]), many: flag === "^" }); }
-  for (const t of [...all.values()].sort((a, b) => b.n - a.n)) {
-    const name = album(t.title), k = titleKey(name), lead = [...t.lead], same = (found.get(k) ?? []).find((x) => lead.some((a) => x.lead.includes(a)));
-    if (!k) continue;
-    if (same) { same.editions.push(t); same.lead.push(...lead.filter((a) => !same.lead.includes(a))); continue; }
-    if (!found.has(k)) found.set(k, []);
-    found.get(k).push({ title: name, k, n: t.n, lead, editions: [t] });
+  const found = new Map(), all = new Map();
+  for (const [a, id, flag, n, title] of rows("albums")) {
+    const o = all.get(id) ?? { id, title, n: 0, on: new Map(), many: flag === "^" };
+    o.on.set(a, +n);
+    o.n = Math.max(o.n, +n);
+    all.set(id, o);
   }
-  return [...found.values()].flat().sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: nameOf(x.lead.map((a) => byShort().get(a)).sort((a, b) => a.place - b.place).slice(0, 4).map((a) => a.name)) }));
+  for (const t of [...all.values()].sort((a, b) => b.n - a.n)) {
+    const name = album(t.title), k = titleKey(name);
+    if (!k) continue;
+    t.lead = [...t.on].filter(([, n]) => n > t.n * 0.9).map(([a]) => a);
+    const same = (found.get(k) ?? []).find((x) => t.lead.some((a) => x.who.has(a)));
+    if (same) { same.editions.push(t); for (const a of t.lead) same.who.add(a); same.many &&= t.many; continue; }
+    const others = [...new Set([name.split(/\s*(?::|\(|\[|\s[-–]\s)/)[0], name.match(/^([^()]+) \([^()]+\)$/)?.[1]])].filter((o) => o && o.length > 2 && o !== name);
+    found.set(k, [...(found.get(k) ?? []), { title: name, others, k, n: t.n, who: new Set(t.lead), by: names(t.lead), many: t.many || HITS.test(name), editions: [t] }]);
+  }
+  // A collection ("The Singles") has the streams of every album it borrows from: it doesn't go before them.
+  const fame = (x) => x.n * (x.many ? 0.35 : 1);
+  return [...found.values()].flat().sort((a, b) => fame(b) - fame(a));
 });
-const row = (x, n, extra = "") => [x.title, x.by, n, (x.others ?? []).filter((o) => titleKey(o) && titleKey(o) !== x.k).join("|"), extra].join("\t").replace(/\t+$/, "");
+/** One line of a list. Another name for it doesn't count when the same artist has something that's really called that ("GUTS" next to "GUTS (spilled)"). */
+const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra].join("\t").replace(/\t+$/, "");
+const lines = (l, n, extra) => { const all = new Set(l.map((x) => `${x.k}|${x.by}`)); return l.map((x) => row(x, n(x), extra?.(x), all)); };
 const KWORB = "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners";
 const when = (d) => new Date(d.length > 7 ? d : `${d}-01`).toLocaleDateString("en", { month: "long", ...(d.length > 7 && { day: "numeric" }), timeZone: "UTC" });
+
+/** A list in order, cut into tiers like the rows are when the game loads them. */
+const tiers = (l) => { const { schooler, rare } = shape(l.length); return { schooler: l.slice(0, schooler), rare: l.slice(schooler, schooler + rare), "deep-cut": l.slice(schooler + rare) }; };
 
 const LISTS = {
   SONGS_250M() {
     const l = songs().filter((x) => x.n >= 250e6);
-    return { source: KWORB, method: "Songs with 250 million Spotify streams or more, on one version. Most streamed first.", say: "{s} Spotify streams", works: l.map((x) => row(x, M(x.n))) };
+    return { source: KWORB, method: "Songs with 250 million Spotify streams or more, on one version. Most streamed first.", say: "{s} Spotify streams", works: lines(l, (x) => M(x.n)) };
   },
   SONGS_FEATURE() {
-    const l = songs().filter((x) => x.n >= 10e6 && (x.feat.size || x.guests.length));
-    const guest = (x) => { const named = [...x.feat].map((a) => byShort().get(a)?.name).filter(Boolean); return (named.length ? named : x.guests).slice(0, 2).join(" & "); };
-    return { source: KWORB, method: "Songs with 10 million Spotify streams or more where kworb files somebody as a feature, or whose title says feat. or with. Most streamed first.", say: "feat. {x}, {s} Spotify streams", works: l.map((x) => row(x, M(x.n), guest(x))) };
+    const l = features().filter((x) => x.n >= 10e6);
+    return { source: KWORB, method: "Songs with 10 million Spotify streams or more where kworb files somebody as a feature, or whose title says feat. or with. Most streamed first.", say: "feat. {x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.guest) };
   },
   ALBUMS() {
     const l = albums();
-    return { source: KWORB, method: "Albums and EPs with a million Spotify streams or more, all their songs together, in their most played edition. Most streamed first.", say: "{s} Spotify streams", works: l.map((x) => row(x, M(x.n))) };
+    return { source: KWORB, method: "Albums and EPs with a million Spotify streams or more, all their songs together, in their most played edition. Most streamed first.", say: "{s} Spotify streams", works: lines(l, (x) => M(x.n)) };
   },
   ALBUMS_250M() {
     const l = albums().filter((x) => x.n >= 250e6);
-    return { source: KWORB, method: "Albums and EPs with 250 million Spotify streams or more, all their songs together, in their most played edition. Most streamed first.", say: "{s} Spotify streams", works: l.map((x) => row(x, M(x.n))) };
+    return { source: KWORB, method: "Albums and EPs with 250 million Spotify streams or more, all their songs together, in their most played edition. Most streamed first.", say: "{s} Spotify streams", works: lines(l, (x) => M(x.n)) };
   },
   /** Every podcast in the top 200 of Canada, the US, the UK or Australia, overall or in its category. Best place first, the overall charts of Canada and the US ahead. */
   PODCASTS() {
@@ -115,15 +155,9 @@ const LISTS = {
     const charted = Object.values(json("podcasts.json")).filter((p) => p.at.some(([c, g]) => !g && (c === "ca" || c === "us"))).length;
     return { source: `Apple Podcasts charts (itunes.apple.com/<country>/rss/toppodcasts): the top 200 of Canada, the US, the UK and Australia, overall and in 19 categories: ${list.length} podcasts`,
       method: "Best place first: the overall charts of Canada and the US, then the UK's and Australia's, then the categories. Nobody publishes how many listeners a podcast has.",
-      query: "top 200 = limit=200, category = genre=<id>", tiers: shape(list), aliases: fair(list, others), shortForms: "nicknames", known: charted };
+      query: "top 200 = limit=200, category = genre=<id>", tiers: tiers(list), aliases: fair(list, others), shortForms: "nicknames", known: charted };
   },
 };
-
-/** Krillion's tier sizes (krillionShape in scripts/lib.mjs), for a list that's in order already. */
-export function shape(l) {
-  const n = l.length, a = n <= 50 ? 5 : Math.round(3.1 * n ** 0.26), b = n <= 50 ? 8 : Math.round(1.7 * n ** 0.56);
-  return { schooler: l.slice(0, a), rare: l.slice(a, a + b), "deep-cut": l.slice(a + b) };
-}
 
 for (const [name, make] of Object.entries(LISTS)) {
   if (only.length && !only.includes(name)) continue;

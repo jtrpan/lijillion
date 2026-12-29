@@ -48,8 +48,12 @@ export const hasList = (name: string) => LISTS.has(listFile(name));
 export interface Works { rows: string[]; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
 export const getWorks = (name?: string) => (name ? WORKS.get(name) : undefined);
 
-/** Krillion's tier sizes, as scripts/lib.mjs cuts every other list. */
-const shape = (n: number) => (n <= 50 ? { schooler: 5, rare: 8 } : { schooler: Math.round(3.1 * n ** 0.26), rare: Math.round(1.7 * n ** 0.56) });
+/** These lists run to thousands of hits that everybody knows, so their Final Blows go as far as other lists' Headshots (Krillion's 1.7·n^0.56), and the
+ *  Headshots to where a Team Wipe starts anywhere else (wipeFrom() in match.ts): "Bohemian Rhapsody" is a normal kill, not a precise one. */
+export const shape = (n: number) => {
+  const schooler = n <= 50 ? 5 : Math.round(1.7 * n ** 0.56);
+  return { schooler, rare: Math.max(8, Math.round(Math.min(n / 2, 8 * n ** 0.6, 2000)) - schooler) };
+};
 /** 5241300000 → "5.2 billion", 87300000 → "87 million", 600000 → "600,000". */
 export function many(n: number): string {
   const [x, unit] = n >= 999.5e6 ? [n / 1e9, " billion"] : n >= 999_500 ? [n / 1e6, " million"] : [n, ""];

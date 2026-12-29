@@ -6,7 +6,7 @@ import { isCommon, isGeneric, type Works } from "./lists.ts";
 import { budget, distance, type Entry, type Index, key, type Match, norm, POINTS } from "./match.ts";
 
 /** One song or album. */
-interface Work { a: Answer; title: string; by: string; place: number }
+interface Work { a: Answer; title: string; by: string; /** In its list. Written by hand in prompts.ts: 0, as well known as any. */ place: number }
 /** What a songs or albums prompt has on top of the usual index. */
 export interface Titles {
   /** Title key → everything called that, most streamed first. */
@@ -26,22 +26,22 @@ const ARTISTS = 4000;
 /** "Hello by Adele". */
 export const workName = (title: string, by: string) => `${title} by ${by}`;
 
-/** Every word in it is one that anybody might type. */
-const easy = (w: string[]) => w.length < 5 && w.every((x) => /^\d+$/.test(x) || isGeneric(x) || isCommon(x));
+/** Short, and every word in it is one that anybody might type: "Home", "I Love You". "Old Town Road" isn't, nobody types that by accident. */
+const easy = (w: string[]) => (w.length < 2 || w.join("").length < 10) && w.every((x) => /^\d+$/.test(x) || isGeneric(x) || isCommon(x));
 
 /** Builds the index of a songs or albums prompt, a little at a time like the others (match.ts). */
 export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index> {
   const at: Titles["at"] = new Map(), first: Titles["first"] = new Map(), artists: Titles["artists"] = new Map(), exact = new Map<string, Entry>(), valid: Answer[] = [];
   const hand = new Map(p.answers.map((a) => [key(a.text), a]));
-  const n = works.rows.length, { schooler, rare } = works.cut, wipe = n <= 60 ? 0 : Math.min(n / 2, 8 * n ** 0.6, 2000);
+  const { schooler, rare } = works.cut;
   let place = 0;
   for (const row of works.rows) {
     if (!(++place & 63)) yield;
     const [title, by, num, more, extra] = row.split("\t"), text = workName(title, by), k = key(text);
-    const tier = place <= schooler ? "schooler" : place <= schooler + rare || place <= wipe ? "rare" : "deep-cut";
+    const tier = place <= schooler ? "schooler" : place <= schooler + rare ? "rare" : "deep-cut";
     const mine = hand.get(k), stat = works.say(num, extra), a: Answer = mine ? Object.assign(mine, { stat }) : { text, tier, points: POINTS[tier], stat };
     if (exact.has(k)) continue;
-    const work: Work = { a, title, by, place };
+    const work: Work = { a, title, by, place: mine ? 0 : place };
     exact.set(k, { a, k, w: [], how: mine ? "exact" : "list", s: text });
     if (a.points) valid.push(a);
     for (const t of more ? [title, ...more.split("|")] : [title]) {
@@ -54,6 +54,10 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
       else first.set(tk[0], [tk]);
     }
     if (place <= ARTISTS) for (const x of [by, ...by.split(/ & |, /)]) if (!artists.has(key(x))) artists.set(key(x), x);
+  }
+  for (const [other, full] of [...Object.entries(p.listAliases ?? {}), ...p.answers.flatMap((a) => (a.aliases ?? []).map((x) => [x, a.text]))]) {
+    const e = exact.get(key(full)), work = e && at.get(key(full.split(/ by (?!.* by )/)[0]))?.find((x) => x.a === e.a), k = key(other);
+    if (work) at.set(k, [work, ...(at.get(k) ?? []).filter((x) => x !== work)]);
   }
   for (const a of p.answers) if (!exact.has(key(a.text))) { // a trap ("miss"), or one the source doesn't have (validate.ts won't let that through)
     const [title, by = ""] = a.text.split(/ by (?!.* by )/), k = key(a.text), work: Work = { a, title, by, place: 0 };
