@@ -34,7 +34,7 @@ const cats = (host, names, { more = [], drop, fix = (n) => n, aliases } = {}) =>
   const out = unique([...(await pages(names)), ...(await pages(more)).filter((n) => !isCommonWord(n))].filter((n) => !drop?.test(n)).map(fix));
   if (!out.length) throw new Error(`Empty: ${names}`);
   const redirects = await wikiAliases(host, [...names, ...more], out, { drop, fix, titles });
-  return { source: `${host.slice(8)}: ${[...names, ...more].map((c) => `Category:${c}`).join(" + ")} (+ redirects to them as aliases)`, tiers: flat("deep-cut", out), aliases: { ...redirects, ...(aliases && aliases(out)) } };
+  return { source: `${host.slice(8)}: ${[...names, ...more].map((c) => `Category:${c}`).join(" + ")} (+ redirects to them as aliases)`, tiers: flat("deep-cut", out), aliases: { ...redirects, ...(aliases && aliases(out, titles.map(noParen))) } };
 };
 /** The wiki's redirects into those categories, as aliases of names we kept: not another name, a translation, or junk. */
 async function wikiAliases(host, cats_, out, { drop, fix = (n) => n, titles = [] } = {}) {

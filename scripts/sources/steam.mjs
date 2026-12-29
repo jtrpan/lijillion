@@ -24,6 +24,8 @@ const nick = (list) => async () => ({ ...(await list()), shortForms: "nicknames"
 /** Minus aliases the filter drops ("Dart Monkey Paragon" made "Dart Monkey" an upgrade). */
 const noAlias = (re, list) => async () => { const r = await list(); return { ...r, aliases: Object.fromEntries(Object.entries(r.aliases ?? {}).filter(([a]) => !re.test(a))) }; };
 const uncode = (n) => n.replace(/^(?=\S*\d)[A-Z0-9][\w/.-]*\s+(?=[A-Z])/, "");
+/** "Model numbers optional": the full page name ("AC-8 Autocannon") and the bare code ("AC-8") count too. */
+const coded = (out, titles) => Object.fromEntries(titles.flatMap((t) => (uncode(t) !== t && out.includes(uncode(t)) ? [[t, uncode(t)], [t.split(" ")[0], uncode(t)]] : [])));
 
 export default {
   CIV5_CIVS: nick(cats(CIV, ["Civilizations (Civ5)"], { drop: JUNK, aliases: pick(CIVS) })),
@@ -39,6 +41,6 @@ export default {
   STS_CARDS: cats(STS, ["Cards (StS1)", "Cards (StS2)"], { drop: JUNK }),
   BG3_COMPANIONS: nick(cats(BG3, ["Companions"], { drop: JUNK })),
   HUMANKIND_CULTURES: cats(HK, ["Cultures"], { drop: new RegExp(`${JUNK.source}|^(Culture|Legacy Trait|Independent People)$`, JUNK.flags) }),
-  HD2_STRATAGEMS: cats(HD, ["Stratagems"], { drop: /^(Stratagems|Equipment Traits)$|^April Fools/, fix: uncode }), // codes have slashes: no JUNK
+  HD2_STRATAGEMS: cats(HD, ["Stratagems"], { drop: /^(Stratagems|Equipment Traits)$|^April Fools/, fix: uncode, aliases: coded }), // codes have slashes: no JUNK
   BRAWLHALLA_LEGENDS: nick(cats(BH, ["Legends"], { drop: JUNK })),
 };
