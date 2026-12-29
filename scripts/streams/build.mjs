@@ -184,13 +184,13 @@ const LISTS = {
   SONGS_2025_2026() {
     const fresh = facts("dates-new.json.gz"), older = facts("dates-new-but-older.json.gz"), ids = (x) => [...x.who].map((a) => `${a}|${x.k}`);
     const l = songs().filter((x) => x.n >= 10e6 && !ids(x).some((i) => older[i])).map((x) => ({ ...x, year: ids(x).map((i) => fresh[i]).filter(Boolean).sort()[0]?.slice(0, 4) })).filter((x) => x.year);
-    return { source: `${KWORB}; the years from MusicBrainz`, method: "Songs with 10 million Spotify streams or more whose first recording on MusicBrainz is from 2025 or 2026. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
+    return { famous: 500, source: `${KWORB}; the years from MusicBrainz`, method: "Songs with 10 million Spotify streams or more whose first recording on MusicBrainz is from 2025 or 2026. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
   },
   ALBUMS_LONG() {
-    return { source: `${KWORB}; the track counts from MusicBrainz`, method: "Albums and EPs with more than 20 tracks in most of their official editions. A longer special edition counts by its full name. Most streamed first.", say: "{n} tracks", works: byTracks("mb-long.json.gz") };
+    return { famous: 500, source: `${KWORB}; the track counts from MusicBrainz`, method: "Albums and EPs with more than 20 tracks in most of their official editions. A longer special edition counts by its full name. Most streamed first.", say: "{n} tracks", works: byTracks("mb-long.json.gz") };
   },
   ALBUMS_SHORT() {
-    return { source: `${KWORB}; the track counts from MusicBrainz`, method: "Albums and EPs with fewer than 6 tracks in most of their official editions; what MusicBrainz calls a single doesn't count. Most streamed first.", say: "{n} tracks", works: byTracks("mb-short.json.gz") };
+    return { famous: 500, source: `${KWORB}; the track counts from MusicBrainz`, method: "Albums and EPs with fewer than 6 tracks in most of their official editions; what MusicBrainz calls a single doesn't count. Most streamed first.", say: "{n} tracks", works: byTracks("mb-short.json.gz") };
   },
   ALBUMS_2026() {
     const seen = new Set(), l = [];
@@ -198,11 +198,12 @@ const LISTS = {
       const { who, by } = makers(g, g.t) ?? {}, k = titleKey(album(g.t));
       if (!who || !k || g.o || seen.has(`${k}|${by}`) || (g.d.length > 4 && g.d > today)) continue;
       seen.add(`${k}|${by}`);
-      const x = who.map((a) => plays().get(`${a.short}|${k}`)).find(Boolean);
-      l.push({ title: album(g.t), others: calls(g.t), score: isScore(g.t) || !!g.s?.includes("Soundtrack"), k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), when: g.d.length > 4 ? when(g.d) : "2026" });
+      const old = g.s?.some((x) => /Compilation|Live|Remix|DJ-mix|Demo/.test(x)) || /\b(greatest hits|best of|anthology|the collection|essentials?|karaoke|instrumentals?)\b/i.test(g.t); // the songs on it have been streamed for years
+      const x = old ? undefined : who.map((a) => plays().get(`${a.short}|${k}`)).find(Boolean);
+      l.push({ old, title: album(g.t), others: calls(g.t), score: isScore(g.t) || !!g.s?.includes("Soundtrack"), k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), when: g.d.length > 4 ? when(g.d) : "2026" });
     }
-    l.sort((a, b) => b.n - a.n || a.place - b.place);
-    return { source: "MusicBrainz: every album and EP first released in 2026 by an artist with 500,000+ monthly listeners; the streams from kworb.net", method: "Most streamed first, then by how well known the artist is.", say: "out {x}[, {s} Spotify streams]", works: lines(l, (x) => (x.n ? M(x.n) : ""), (x) => x.when) };
+    l.sort((a, b) => !!a.old - !!b.old || b.n - a.n || a.place - b.place);
+    return { famous: 300, source: "MusicBrainz: every album and EP first released in 2026 by an artist with 500,000+ monthly listeners; the streams from kworb.net", method: "Most streamed first, then by how well known the artist is; live albums and collections of older songs last.", say: "out {x}[, {s} Spotify streams]", works: lines(l, (x) => (x.n ? M(x.n) : ""), (x) => x.when) };
   },
   ALBUMS() {
     const l = albums();

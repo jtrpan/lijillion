@@ -767,6 +767,17 @@ test("songs: an everyday title nobody could place needs its artist, whether or n
   assert.equal(says("switchblade").matched, "Switchblade by aespa"); // no everyday word, and only one song
 });
 
+test("albums: a soundtrack counts without its composer, and a list can say how many titles people know", () => {
+  const row = (t: string, by: string, more = "", s = "") => [t, by, "500", more, "", s].join("\t"), filler = Array.from({ length: 30 }, (_, i) => row(`Zq${i} Filler`, `Nobody ${i}`));
+  registerList({ name: "TEST_ALBUMS", source: "made up", tiers: {}, famous: 10, works: [row("Low", "David Bowie"), ...filler, row("Frozen (Original Motion Picture Soundtrack)", "Various Artists", "Frozen", "s"), row("Halo 3 (Original Soundtrack)", "Halo", "Halo 3|Halo 3 Soundtrack", "s"), row("Home", "Michael Bublé"), row("The Dark Side of the Moon", "Pink Floyd")] });
+  const says = (w: string) => judge({ id: "test-album", category: "Music", prompt: "Name an album", alsoValid: "TEST_ALBUMS", answers: [] }, w, { canRetry: true });
+  for (const w of ["Frozen soundtrack", "frozen ost", "Frozen by Disney", "frozen (original motion picture soundtrack)"]) assert.match(says(w).matched ?? "", /^Frozen/, w);
+  assert.match(says("frozen").message, /soundtrack/); // an everyday word: it asks, and says what would do
+  assert.equal(says("low").matched, "Low by David Bowie"); // the best known here
+  for (const w of ["home", "home soundtrack"]) assert.equal(says(w).points, 0, w); // too far down, and Bublé's isn't a film's
+  assert.equal(says("dark side of the moon").matched, "The Dark Side of the Moon by Pink Floyd");
+});
+
 test("artists: one list, looked at six ways, and it says why somebody doesn't count", () => {
   registerList({ name: "TEST_ARTISTS", source: "made up", tiers: {}, artists: ["Taylor Swift\t99000\tF\tUS\t2006", "Drake\t84000\tM\tCA\t2006\tAubrey Graham", "Sam Smith\t30000\tN\tGB\t2008", "Tate McRae\t29000\tF\tCA\t2017", "aespa\t9000\tGF\tKR\t2020", "KATSEYE\t8000\tGF\tUS\t2024", "Sombr\t7000\tM\tUS\t2021", "James\t1500\tGM\tGB\t1983", "Mystery Act\t600"] });
   const p = (view: string): Prompt => ({ id: `test-${view}`, category: "Music", prompt: "Name an artist", names: "titles", alsoValid: `TEST_ARTISTS#${view}`, answers: [] });

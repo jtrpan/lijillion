@@ -16,6 +16,8 @@ export interface ListFile {
   aliases?: Record<string, string>;
   /** What people call them, written by hand: these count alone, everyday word or not. */
   nicknames?: Record<string, string>;
+  /** Songs and albums: how many of them people know, so that an everyday title is enough. */
+  famous?: number;
   shortForms?: "nicknames" | "surnames" | "names";
   /** How many of its best known count by one everyday word, on a prompt with `names: "titles"`. */
   known?: number;
@@ -29,9 +31,9 @@ export interface ListFile {
 
 const LISTS = new Map<string, Tiered>(), WORKS = new Map<string, Works>(), ARTISTS = new Map<string, { rows: string[]; nicknames: Record<string, string> }>();
 export function registerList(f: ListFile) {
-  const { name, works, artists, say = "", nicknames = {} } = f;
+  const { name, works, artists, say = "", nicknames = {}, famous } = f;
   LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: { ...f.aliases, ...nicknames }, alone: f.nicknames && Object.keys(nicknames), shortForms: f.shortForms, known: f.known ?? (f.nicknames && f.tiers.schooler?.length) });
-  if (works) WORKS.set(name, { rows: works, nicknames, cut: shape(works.length), say: (n, x = "") => say.replace(/\[(.*)\]/, n && "$1").replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
+  if (works) WORKS.set(name, { rows: works, nicknames, famous, cut: shape(works.length), say: (n, x = "") => say.replace(/\[(.*)\]/, n && "$1").replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
   if (artists) ARTISTS.set(name, { rows: artists, nicknames });
 }
 /** The file a prompt's list is in: "SPOTIFY_ARTISTS#female" is one way to look at SPOTIFY_ARTISTS. */
@@ -61,7 +63,7 @@ export const getList = (name?: string) => viewed(LISTS, name);
 export const hasList = (name: string) => LISTS.has(listFile(name));
 
 // ── songs, albums and artists ────────────────────────────────────────────────
-export interface Works { rows: string[]; nicknames?: Record<string, string>; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
+export interface Works { rows: string[]; nicknames?: Record<string, string>; famous?: number; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
 export const getWorks = (name?: string) => viewed(WORKS, name);
 
 /** These lists run to thousands of hits that everybody knows, so their Final Blows go as far as other lists' Headshots (Krillion's 1.7·n^0.56), and the
