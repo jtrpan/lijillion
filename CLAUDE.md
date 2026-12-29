@@ -462,8 +462,9 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   20 stars who moved in 2025-26 repriced, 172 double entries merged (Jakob Pöltl paid 85, Jakob Poeltl 60). Shows keep the characters everybody knows by one name (`alone`). Real-name prompts (Overwatch, Siege, Apex,
   Valorant) need both names when one is common.
 - **2026-12-29**: **Matt's music prompts** (16 of 17; music-genre existed). The numbers are real or the prompt doesn't claim one: streams and monthly listeners from kworb.net (every artist
-  with 500,000+), years and track counts from MusicBrainz, podcasts from Apple's charts because nobody publishes podcast listeners. Spotify's own data tool forbids trivia games: don't use it.
-  The monthly job never goes live by itself: it waits on the branch music-numbers.
+  with 500,000+), years and track counts from MusicBrainz's whole database (`scripts/streams/dump.sh`, an hour's download), podcasts from Apple's charts because nobody publishes podcast
+  listeners. Spotify's own data tool forbids trivia games: don't use it. The monthly job never goes live by itself: it waits on the branch music-numbers. A bare title means the song everybody
+  knows by it: "Beautiful Things" is Benson Boone's, so on the 2025 prompt it asks whose. Names people use, odd dates and wrong credits are fixed by hand in `scripts/streams/nicknames.mjs`.
 - **2026-12-29**: James: "what the fuck happened to Lijiang tower??". **The world is Lijiang again, never the Deadlock city**: `Climb.tsx` draws a pagoda tower (16 tiers with upturned eaves and
   a lantern at each tip, glass floors for the control center, a crown with a gold finial and the red lantern), tiled rooftops, small pagodas and three ranges of mountains under a moon,
   in red, gold and plum. No stepped art deco towers, no ziplines, no eye. On the menus the tower's crown stands over the title (`.climb-wide`: scale 0.5, not the whole tower at 0.222).

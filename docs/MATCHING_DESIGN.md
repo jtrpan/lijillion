@@ -143,7 +143,7 @@ These first names are way too common."
 Matt asked for them ("a song with over 250 million streams"), James for a tool that can verify an answer. No list by hand can, so:
 
 **The numbers** come from kworb.net (streams and monthly listeners: every artist with 500,000+ of them, their songs and albums) and MusicBrainz and
-Wikidata (release dates, track counts, gender, country), collected once a month by `.github/workflows/music.yml` (`scripts/streams/`). Spotify's own
+Wikidata (release dates and track counts from MusicBrainz's whole database, gender, country), collected once a month by `.github/workflows/music.yml` (`scripts/streams/`). Spotify's own
 data tool is out: its rules forbid trivia games. The list files hold rows, not tiers (`works`, `artists` in `src/lib/lists.ts`), so the result can show
 the number. `shape()` cuts them into tiers when they load, the more streams the fewer points: these lists run to thousands of hits that everybody knows,
 so Final Blows go down to 1.7·n^0.56 and Headshots to 8·n^0.6 or a third of the list (2,000 at most).
@@ -161,6 +161,8 @@ how many listeners a podcast has, so the prompt says "popular" and no number.
 | "Frozen soundtrack", "The Lion King by Disney" | the soundtrack, because who knows who made it? |
 | "Skyrim", "CHROMAKOPIA", "CHOOM" | what people call "The Elder Scrolls V: Skyrim", "CHROMAKOPIA +" and "춤 (CHOOM)": `calls()` in `scripts/streams/titles.mjs` |
 | "Blindng Lights" | the spelling goes in the box first, as everywhere. With the artist next to it a typo is fixed in any title, on its own only in the 12,000 best known |
+| "Beautiful Things" on a prompt for 2025 | everybody means Benson Boone's, which is from 2024: it asks whose, and "by Megan Moroney" counts (`notTheirs()` in build.mjs: three times the streams of the one that's on the list) |
+| "Gurenge", "A Cruel Angel's Thesis" | titles that are in another alphabet on Spotify, the way people type them: `SPELT` in nicknames.mjs |
 | "Hello by Drake", "Adele" | a miss that says so: "“Hello” is on the list, but not by Drake", "Adele is who made it. What's it called?" |
 
 Versions fold into their song (live, remix, remaster, "feat."), and editions into their album, as long as the number is about all of them.
