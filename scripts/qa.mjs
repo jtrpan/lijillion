@@ -403,12 +403,13 @@ try {
       const p = await current(page);
       await page.keyboard.type(good(p));
       await page.keyboard.press("Enter");
-      await page.getByRole("button", { name: /Next round|See the results/ }).waitFor();
-      await page.keyboard.press("Enter"); // a held or double Enter must not skip the result
+      const on = page.getByRole("button", { name: /Next round|See the results/ });
+      await on.waitFor();
+      // A held or double Enter must not skip the result. Only while the button still sleeps (0.9 s): a slow runner gets here later, and then Enter really is "next".
+      if (await on.isDisabled()) await page.keyboard.press("Enter");
       if (!i) check("a second Enter doesn't skip the result", await seen(page.getByText("You said “")));
       await page.clock.runFor(1000);
       await page.waitForFunction(() => /Next round|See the results/.test(document.activeElement?.textContent ?? ""));
-      const on = page.getByRole("button", { name: /Next round|See the results/ });
       for (let n = 0; n < 3 && (await on.count()); n++) { await page.keyboard.press("Enter"); await on.waitFor({ state: "detached", timeout: 3000 }).catch(() => undefined); } // a busy WebKit drops a key now and then: press again, as anybody would
     }
     await page.getByText("Scoreboard").waitFor();

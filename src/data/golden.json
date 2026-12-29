@@ -1607,6 +1607,146 @@
       "qwertzuiop"
     ]
   },
+  "group-games": {
+    "accept": [
+      "League of Legends",
+      "league",
+      "LoL",
+      "Destiny 2",
+      "destiny",
+      "Overwatch 2",
+      "OW",
+      "Valorant",
+      "Valroant",
+      "Apex Legends",
+      "apex",
+      "D&D",
+      "dungeons and dragons",
+      "Rainbow Six Siege",
+      "R6",
+      "Deadlock",
+      "Minecraft",
+      "Minecaft",
+      "Wavelength",
+      "Wavelenght",
+      "Fakin' It",
+      "Jackbox",
+      "Gigantic",
+      "Marathon",
+      "smash",
+      "super smash bros",
+      "marathon",
+      "root",
+      "smite",
+      "tft",
+      "hearthstone",
+      "cod",
+      "mario kart",
+      "halo",
+      "civ 6",
+      "bg3",
+      "catan",
+      "plate up",
+      "for honor",
+      "among us",
+      "nightreign",
+      "r6s",
+      "ssbu",
+      "Slaughtering Grounds",
+      "BTD6",
+      "The Forest",
+      "F1 25",
+      "Battlefront 2",
+      "Humankind",
+      "Pokemon Go"
+    ],
+    "reject": [
+      "fortnite",
+      "wow",
+      "csgo",
+      "Mario Party",
+      "Codenames",
+      "Phasmophobia",
+      "Discord",
+      "Twitch",
+      "Steam",
+      "Xbox",
+      "Senators",
+      "Blitzcrank",
+      "Garrick",
+      "Game",
+      "James",
+      "table",
+      "qwfpgjl"
+    ]
+  },
+  "group-restaurant": {
+    "accept": [
+      "McDonald's",
+      "mcdonalds",
+      "Osmow's",
+      "osmows",
+      "osmow",
+      "Tim Hortons",
+      "timmies",
+      "Ten Sushi",
+      "10 Sushi",
+      "Turkuaz",
+      "Booster Juice",
+      "Dairy Queen",
+      "DQ",
+      "Subway",
+      "Wendy's",
+      "Montana's",
+      "Firehouse Subs",
+      "Domino's",
+      "Burger King",
+      "A&W",
+      "Popeyes",
+      "Crumbl",
+      "Shawarma Palace",
+      "Shawarma Palcae",
+      "Shawarma Station",
+      "Royal Rooster",
+      "Retaj",
+      "Chips and Dairy",
+      "Poulet Rouge",
+      "Mr Mozzarella",
+      "Mr Mozzarela",
+      "Alirang",
+      "Olive Garden",
+      "Mucho Burrito",
+      "Mary Brown's",
+      "Gabriel's Pizza",
+      "Golden Palace",
+      "Barley Mow",
+      "Mandarin",
+      "kfc",
+      "taco bell",
+      "arbys",
+      "boston pizza",
+      "lonestar",
+      "happy lamb",
+      "mcds",
+      "starbs"
+    ],
+    "reject": [
+      "Swiss Chalet",
+      "Pizza Hut",
+      "Five Guys",
+      "Harvey's",
+      "East Side Mario's",
+      "Kelseys",
+      "Panda Express",
+      "Little Caesars",
+      "The Keg",
+      "Red Lobster",
+      "Shake Shack",
+      "James",
+      "table",
+      "zmxncbv"
+    ]
+  },
   "hs-classic-legendary": {
     "accept": [
       "Leeroy Jenkins",
@@ -27642,6 +27782,33 @@
       "poggers"
     ]
   },
+  "paolo-game": {
+    "accept": [
+      "siege",
+      "tarkov",
+      "val",
+      "cod",
+      "d2",
+      "ow2",
+      "root",
+      "battlefront"
+    ],
+    "reject": [
+      "stardew valley"
+    ]
+  },
+  "jamie-car": {
+    "accept": [
+      "audi",
+      "aston",
+      "merc",
+      "rbr",
+      "beemer"
+    ],
+    "reject": [
+      "bugatti"
+    ]
+  },
   "spaceius-moment": {
     "accept": [
       "eldritch blast",
@@ -27790,6 +27957,24 @@
     ],
     "reject": []
   },
+  "james-raid": {
+    "accept": [
+      "VoG",
+      "DSC",
+      "Crota",
+      "Last Wish",
+      "LW",
+      "CE",
+      "spire",
+      "pit",
+      "scourge",
+      "Prophecy",
+      "Spire of the Watcher"
+    ],
+    "reject": [
+      "Tarkov"
+    ]
+  },
   "aurelin-moment": {
     "accept": [
       "rang the bell",
@@ -27839,6 +28024,22 @@
     ],
     "reject": [
       "table"
+    ]
+  },
+  "braedan-f1-driver": {
+    "accept": [
+      "hulk",
+      "nando",
+      "senna"
+    ],
+    "ask": [
+      "charles",
+      "max",
+      "george",
+      "pierre"
+    ],
+    "reject": [
+      "Tarkov"
     ]
   },
   "braedan-says": {
@@ -27900,6 +28101,21 @@
     ],
     "reject": [
       "Phillipa"
+    ]
+  },
+  "jamie-f1-driver": {
+    "accept": [
+      "kimi",
+      "bort",
+      "gabi",
+      "isack"
+    ],
+    "ask": [
+      "max",
+      "george"
+    ],
+    "reject": [
+      "Tarkov"
     ]
   },
   "sanad-says": {
@@ -28122,6 +28338,76 @@
       "smite",
       "catan",
       "deadlock"
+    ]
+  },
+  "siege-map-tier": {
+    "accept": [
+      "oregon",
+      "bank",
+      "clubhouse",
+      "club house",
+      "theme park",
+      "cafe",
+      "nighthaven",
+      "emerald",
+      "coastline",
+      "villa",
+      "tower",
+      "kanal"
+    ],
+    "reject": [
+      "hereford",
+      "plane",
+      "favela",
+      "yacht",
+      "fortress",
+      "house",
+      "stadium"
+    ]
+  },
+  "valorant-map-tier": {
+    "accept": [
+      "bind",
+      "haven",
+      "split",
+      "ascent",
+      "icebox",
+      "breeze",
+      "fracture",
+      "pearl",
+      "lotus",
+      "sunset"
+    ],
+    "reject": [
+      "abyss",
+      "corrode",
+      "dust 2",
+      "mirage",
+      "inferno"
+    ]
+  },
+  "group-map-tier": {
+    "accept": [
+      "worlds edge",
+      "kings canyon",
+      "olympus",
+      "storm point",
+      "broken moon",
+      "summoners rift",
+      "treeline",
+      "picaro bay",
+      "ghost reef",
+      "sanctum falls",
+      "ember grove",
+      "sirens strand"
+    ],
+    "reject": [
+      "howling abyss",
+      "aram",
+      "e-district",
+      "coastline",
+      "bind",
+      "crystal scar"
     ]
   },
   "majority-take": {
@@ -32347,6 +32633,33 @@
       "tarrasque"
     ]
   },
+  "campaign-weapon": {
+    "accept": [
+      "infinity blade",
+      "greataxe",
+      "lance",
+      "hammer",
+      "crossbow",
+      "glock",
+      "truke",
+      "meltdown",
+      "cannons",
+      "tobu's axe",
+      "scythe",
+      "daggers",
+      "blunderbuss",
+      "ren's teeth",
+      "javelin",
+      "masla's poison",
+      "tusks"
+    ],
+    "reject": [
+      "eldritch blast",
+      "fireball",
+      "vending machine",
+      "aurelin"
+    ]
+  },
   "campaign-gross": {
     "accept": [
       "milking the cow",
@@ -32819,6 +33132,25 @@
       "raidriar",
       "wuxia",
       "old betsy"
+    ]
+  },
+  "campaign-reading": {
+    "accept": [
+      "ledger",
+      "captains log",
+      "orders",
+      "quest board",
+      "carry upward",
+      "mirror",
+      "map",
+      "wanted poster",
+      "item description",
+      "lockers"
+    ],
+    "reject": [
+      "sealed archive",
+      "menu",
+      "newspaper"
     ]
   },
   "campaign-time": {
