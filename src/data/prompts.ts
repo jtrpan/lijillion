@@ -21552,7 +21552,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Caramilk", tier: "deep-cut", points: 85,
         note: "How do they get the caramel in? They've refused to say since the sixties. Relax, everyone." },
       { text: "Bear Paws", tier: "deep-cut", points: 85,
-        note: "Every Canadian lunch box, 1998 to forever." },
+        note: "In every Canadian lunch box, forever. Traded one for one, like currency." },
       { text: "Poutine", tier: "plankton", points: 10,
         note: "Fries, curds, gravy, regret. If the cheese doesn't squeak, it's just wet fries." },
       { text: "Maple syrup", aliases: ["Maple", "Syrup", "Maple candy", "Maple sugar candy"], tier: "plankton", points: 10,
