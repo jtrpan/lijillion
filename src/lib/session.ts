@@ -6,7 +6,7 @@
 import type { Prompt } from "../data/prompts.ts";
 import { offPacks, packPool, PLAYABLE, promptById, rememberPlayed, shuffle, unplayed } from "./daily.ts";
 import { logGuess } from "./guesslog.ts";
-import { isReady, loadLists, prepare } from "./lists-browser.ts";
+import { ENOUGH, heavy, isReady, loadHeavy, loadLists, prepare } from "./lists-browser.ts";
 import { connect, randomId, type Msg, type Net } from "./net.ts";
 import { distance, lastNames } from "./match.ts";
 import { answer, ask, GONE, heir, join, LAG, LATEST, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
@@ -241,8 +241,12 @@ export class Session {
     this.loading = true;
     this.changed();
     this.shuffleDeck();
+    const first = [...this.deck].reverse().find((p) => !heavy(p));
+    if (first) this.deck = [...this.deck.filter((p) => p !== first), first]; // songs and albums load while the first question is played
+    const soon = this.deck.slice(-15).reverse();
     try {
-      await loadLists(this.deck.slice(-15)); // never play without the answer lists: real answers would be called wrong
+      await loadLists(soon.filter((p) => !heavy(p) || p === soon[0])); // never play without the answer lists: real answers would be called wrong
+      void loadHeavy(soon);
     } catch {
       this.failed = true;
     }
@@ -281,7 +285,8 @@ export class Session {
       if (!this.deck.length) this.shuffleDeck();
       const p = this.deck.pop() ?? PLAYABLE[0];
       try {
-        await prepare(p);
+        const slow = heavy(p) > 0 && new Promise<never>((_, no) => setTimeout(() => heavy(p) && no(new Error("slow")), ENOUGH));
+        await (slow ? Promise.race([prepare(p), slow]) : prepare(p));
         if (!ok()) return;
         ask(r, p);
         this.fuse.ready = true;
@@ -289,6 +294,7 @@ export class Session {
         if (next) void prepare(next, true).catch(() => undefined); // so the one after it comes up at once
         return;
       } catch {
+        if (heavy(p)) this.deck.unshift(p); // songs or albums that take too long: later, maybe
         await new Promise((done) => setTimeout(done, 1000)); // offline for a moment: try the next one
       }
     }

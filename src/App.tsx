@@ -7,9 +7,9 @@ import { Party } from "./components/Party.tsx";
 import { Recap } from "./components/Recap.tsx";
 import { StartScreen } from "./components/StartScreen.tsx";
 import { Stats } from "./components/Stats.tsx";
-import { dateKey, diveLabel, freshDive, isComplete, loadDives, pickSeven, promptById, rememberPlayed, saveDive, streak } from "./lib/daily.ts";
+import { dateKey, diveLabel, freshDive, isComplete, loadDives, packPool, pickSeven, promptById, rememberPlayed, saveDive, streak } from "./lib/daily.ts";
 import { total, won, type Outcome } from "./lib/scoring.ts";
-import { prepare } from "./lib/lists-browser.ts";
+import { heavy, loadHeavy, prepare } from "./lib/lists-browser.ts";
 import { stopSong } from "./lib/music.ts";
 import { cleanCode } from "./lib/session.ts";
 import { menuSound, play, setSound, soundOn } from "./lib/sound.ts";
@@ -89,12 +89,12 @@ export default function App() {
     go(over ? { name: "recap", run } : { name: "play", run });
   };
 
-  // The first round of today's match gets ready behind the start screen, so Queue Up starts it at once.
+  // The first round of today's match gets ready behind the start screen, so Queue Up starts it at once. So do its songs and albums, the only lists that aren't saved ahead for offline play.
   useEffect(() => {
     if (view.name !== "start" || isComplete(dives[today])) return;
     const t = setTimeout(() => {
-      const rec = dives[today], p = rec ? promptById(rec.ids[rec.outcomes.length]) : freshDive(today, dives)[0];
-      if (p) prepare(p, true).catch(() => undefined);
+      const rec = dives[today], left = rec ? rec.ids.slice(rec.outcomes.length).flatMap((id) => promptById(id) ?? []) : freshDive(today, dives);
+      if (left[0]) void prepare(left[0], true).catch(() => undefined).then(() => loadHeavy(left));
     }, 600);
     return () => clearTimeout(t);
   }, [view.name, today]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -102,9 +102,19 @@ export default function App() {
   const playUnlimited = () => {
     play("queue");
     setLivePoints(0);
-    const prompts = pickSeven(Math.random);
+    const picked = pickSeven(Math.random), first = picked.find((p) => !heavy(p)) ?? picked[0]; // songs and albums load while the first round is played
+    const prompts = [first, ...picked.filter((p) => p !== first)];
     rememberPlayed(prompts.map((p) => p.id));
     go({ name: "play", run: { mode: "unlimited", key: "unlimited", label: "Practice", prompts, outcomes: [] } });
+  };
+
+  /** Practice doesn't wait for songs or albums that won't come (no connection, or a very slow one): another prompt takes the round. False when there is none. */
+  const swap = (p: Prompt) => {
+    const mine = view.name === "play" ? view.run.prompts : [], pool = packPool().filter((x) => !heavy(x) && !mine.includes(x)), other = pool[Math.floor(Math.random() * pool.length)];
+    if (!other) return false;
+    rememberPlayed([other.id]);
+    setView((v) => (v.name === "play" ? { ...v, run: { ...v.run, prompts: v.run.prompts.map((x) => (x === p ? other : x)) } } : v));
+    return true;
   };
 
   const progress = (run: Run) => (outcomes: Outcome[]) => {
@@ -158,7 +168,7 @@ export default function App() {
           />
         )}
         {view.name === "play" && (
-          <GameScreen run={view.run} onProgress={progress(view.run)} onDone={(outcomes) => (play(won(total(outcomes)) ? "victory" : "defeat"), go({ name: "recap", run: { ...view.run, outcomes } }))} />
+          <GameScreen run={view.run} onProgress={progress(view.run)} onSwap={view.run.mode === "unlimited" ? swap : undefined} onDone={(outcomes) => (play(won(total(outcomes)) ? "victory" : "defeat"), go({ name: "recap", run: { ...view.run, outcomes } }))} />
         )}
         {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}

@@ -44,7 +44,7 @@ const steady = (page) => ENGINE === "webkit" && page.addInitScript(() => addEven
 let failed = 0;
 const check = (name, ok, detail = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail && (!ok || detail.length < 140) ? `  [${detail}]` : ""}`); };
 const tests = [];
-const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : name !== "heavy" || (CHROMIUM && process.argv.includes("--heavy"))) && tests.push({ name, fn, alone }));
+const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : !name.startsWith("heavy") || (CHROMIUM && process.argv.includes("--heavy"))) && tests.push({ name, fn, alone }));
 async function run({ name, fn }) {
   const t = Date.now();
   try { await fn(); } catch (e) {
@@ -1013,13 +1013,15 @@ try {
   test("offline", async () => {
     const { page, ctx, errors, close } = await player({ sw: true, at: undefined });
     await page.evaluate(() => navigator.serviceWorker.ready);
-    const lists = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.v).length;
+    const files = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.file.includes("/answers/")), late = files.filter((f) => !f.v).map((f) => f.file.match(/(\w+)\.json\.js$/)[1]);
+    // The songs and albums aren't saved ahead, only today's.
+    const today = diveFor(await page.evaluate(() => new Date().toLocaleDateString("en-CA"))).flatMap((p) => p.alsoValid?.split("#")[0] ?? []).filter((l, i, all) => late.includes(l) && all.indexOf(l) === i), lists = files.length - late.length + today.length;
     // WebKit's own offline switch breaks the reload itself; there only the server goes quiet, like a phone with one bar.
     const offline = (on) => (ENGINE === "webkit" ? undefined : ctx.setOffline(on));
     const t0 = Date.now();
     const count = () => page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/answers/")).length; return n; });
     while ((await count()) < lists && Date.now() - t0 < 40_000 * PATIENCE) await page.waitForTimeout(500);
-    check("every answer file is cached for offline", (await count()) >= lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s`);
+    check("every answer file is cached for offline, and of the songs and albums only today's", (await count()) === lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s, ${late.length - today.length} left out`);
     await offline(true);
     server.kill("SIGSTOP"); // service workers have their own network path: stop the server too
     await page.reload();
@@ -1074,6 +1076,39 @@ try {
     check("...and offline it's still the new build", await page.evaluate(() => window.build === 2));
     server.kill("SIGCONT");
     check("offline/update: no page errors", !errors.filter((e) => !/Failed to load|ERR_|cannot parse response|Load failed|access control checks|connection was lost|not a valid JavaScript MIME type/i.test(e)).length, errors.join(" | ")); // each engine's words for "the old build's file is gone"
+    await close();
+  }, true);
+
+  test("songs offline", async () => {
+    // Every pack but Music is off, and today's match has this year's albums in it.
+    const k = await browser.newPage().then(async (p) => { const d = await p.evaluate(() => new Date().toLocaleDateString("en-CA")); await p.close(); return d; });
+    const { page, ctx, errors, close } = await player({ sw: true, at: undefined, save: { "mattillion:off-packs": JSON.stringify([...PACKS.map(([n]) => n).filter((n) => !n.endsWith(" Music")), OTHER_PACK]), "mattillion:dives": JSON.stringify({ [k]: { ids: ["album-2026", "f1-driver"], outcomes: [], playedOn: k } }) } });
+    const files = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.file.includes("/answers/")), late = new Set(files.filter((f) => !f.v).map((f) => f.file.match(/(\w+)\.json\.js$/)[1])), isLate = (p) => late.has(p.alsoValid?.split("#")[0]);
+    const kept = () => page.evaluate(async () => { let all = []; for (const k of await caches.keys()) all.push(...(await (await caches.open(k)).keys()).map((r) => r.url)); return all.filter((u) => u.includes("/answers/")).map((u) => u.match(/([\w-]+)(\.json)?\.\w+$/)[1]); });
+    const t0 = Date.now(), all = files.length - late.size + 1;
+    while ((await kept()).length < all && Date.now() - t0 < 40_000 * PATIENCE) await page.waitForTimeout(500);
+    check("today's album list is kept, the other songs and albums aren't downloaded", (await kept()).filter((n) => late.has(n)).join() === "ALBUMS_2026", (await kept()).filter((n) => late.has(n)).join());
+    if (ENGINE !== "webkit") await ctx.setOffline(true);
+    server.kill("SIGSTOP");
+    await page.reload();
+    await queue(page);
+    const p = await current(page), a = validAnswers(p).find((x) => x.tier === "deep-cut" && !p.answers.includes(x));
+    await say(page, a.text);
+    check("offline: today's album round still counts an answer from its list", p.id === "album-2026" && await page.getByText("+85 pts").waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false), a.text);
+    // Practice with only music on: prompts whose list never came make way for others.
+    await page.reload();
+    await page.getByRole("button", { name: "Practice" }).click();
+    const got = [];
+    for (let i = 0; i < 4; i++) {
+      await input(page).waitFor({ timeout: 40_000 });
+      const q = await current(page);
+      got.push(q);
+      await say(page, good(q));
+      await page.getByRole("button", { name: "Next round" }).click({ timeout: 10_000 * PATIENCE });
+    }
+    check("offline: Practice deals music that this phone can judge", got.every((q) => q.category === "Music" && (!isLate(q) || q.alsoValid === "ALBUMS_2026")), got.map((q) => q.id).join(", "));
+    server.kill("SIGCONT");
+    check("songs offline: no page errors", !errors.filter((e) => !/Failed to load|ERR_|cannot parse response|Load failed|access control checks|connection was lost|NetworkError/i.test(e)).length, errors.join(" | "));
     await close();
   }, true);
 
@@ -1145,12 +1180,35 @@ try {
     await close();
   }, true);
 
+  test("heavy albums", async () => {
+    // The biggest list of all (187,000 albums), on a slow phone and a slow connection, tapped at once. Chrome's own numbers for its "Fast 4G" and "Slow 4G".
+    for (const [speed, kbps, latency, most] of [["Fast 4G", 8100, 165, 15], ["Slow 4G", 1440, 562.5, 40]]) {
+      const { page, ctx, close } = await player({ at: "2026-12-24T12:00:00" });
+      await page.clock.resume();
+      await page.evaluate(() => { localStorage["mattillion:dives"] = JSON.stringify({ "2026-12-24": { ids: ["album-1m-streams", "f1-driver"], outcomes: [], playedOn: "2026-12-24" } }); });
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send("Network.enable");
+      await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+      await cdp.send("Network.emulateNetworkConditions", { offline: false, latency, downloadThroughput: kbps * 125, uploadThroughput: kbps * 20 });
+      await page.reload();
+      await page.evaluate(() => { window.any = []; new PerformanceObserver((l) => any.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ entryTypes: ["longtask"] }); });
+      await queue(page);
+      const t = Date.now();
+      await input(page).waitFor({ timeout: 90_000 });
+      const wait = (Date.now() - t) / 1000, file = await page.evaluate(() => { const e = performance.getEntriesByType("resource").find((x) => x.name.includes("/ALBUMS.json.js")); return { kb: Math.round(e.encodedBodySize / 1000), s: ((e.responseEnd - e.startTime) / 1000).toFixed(1) }; });
+      const worst = Math.max(0, ...await page.evaluate(() => window.any));
+      check(`${speed}, 4x slower CPU: the biggest album list is there in ${most} s, before the clock starts`, wait < most, `${wait.toFixed(1)} s from the tap; ${file.kb} KB in ${file.s} s; longest freeze ${worst} ms`);
+      await close();
+    }
+  }, true);
+
   if (!tests.length) check(`a check called "${ONLY}"`, false);
-  // Four at a time; the ones that load the machine or stop the server go alone.
+  // Four at a time; the ones that load the machine or stop the server go alone. Two in WebKit: on Linux it draws on the processor, and on GitHub's slower machines four at once starved each other until every wait ran out.
   // The bomb tests come after the rest, together: their relay lives in this process, and the others' heavy work would hold up its messages.
   const bomb = (t) => t.name.startsWith("bomb");
   for (const pool of [tests.filter((t) => !t.alone && !bomb(t)), tests.filter((t) => !t.alone && bomb(t))])
-    await Promise.all([1, 2, 3, 4].map(async () => { for (let t; (t = pool.shift()); ) await run(t); }));
+    await Promise.all(Array.from({ length: ENGINE === "webkit" ? 2 : 4 }, async () => { for (let t; (t = pool.shift()); ) await run(t); }));
   for (const t of tests) if (t.alone) await run(t);
 } finally {
   await browser.close();

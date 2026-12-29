@@ -2,19 +2,20 @@
 import "./lists-node.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { feedbackRow, guessRow } from "./guesslog.ts";
 import { judge, key, loose, rankFor, shareText, TIERS, tipFor, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
-import { getList, many, registerList } from "./lists.ts";
+import { getList, many, registerList, type ListFile } from "./lists.ts";
 import { checkMusic } from "./musicbrainz.ts";
 import { type Ev, type Room, answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
 import { BANTER_GAP, GAP, lineFor, whiffs, wait } from "./lines.ts";
 import { packets } from "./net.ts";
 import { pose, readSprites } from "./sprites.ts";
-import { unveil } from "./veil.ts";
+import { join as put, unveil } from "./veil.ts";
+import { inOrder, pack, pieces, unpack } from "./pack.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -840,6 +841,24 @@ test("the live check: only a title with its artist, and it says why not", async 
   } finally {
     globalThis.fetch = real;
   }
+});
+
+test("every list comes out of a build as it went in, the big ones packed", () => {
+  const whole = (steps: ReturnType<typeof unpack>) => { for (;;) { const s = steps.next(); if (s.done) return s.value; } };
+  for (const f of readdirSync(new URL("../data/lists/", import.meta.url))) {
+    const { source: _s, retrieved: _r, method: _m, query: _q, ...list } = JSON.parse(readFileSync(new URL(`../data/lists/${f}`, import.meta.url), "utf8")), out: ListFile = {} as ListFile;
+    for (const piece of pieces(list)) put(out, piece);
+    if (/^(ALBUMS(_250M)?|SONGS_\w+)\.json$/.test(f)) assert.ok(out.packed, `${f} is packed`);
+    if (out.packed) out.works = whole(unpack(out.packed));
+    delete out.packed;
+    for (const o of [list, list.tiers]) for (const x in o) if (x !== "tiers" && x !== "nicknames" && typeof o[x] === "object" && !Object.keys(o[x]).length) delete o[x]; // nothing in it: not shipped
+    assert.ok(isDeepStrictEqual({ ...out }, list), f);
+  }
+  // An artist's titles stand under the name once, titles like "=" included, and a collection comes after the album with the same streams.
+  const rows = inOrder(["=\tEd Sheeran\t900", "Gold\tABBA\t900\t\t\tc", "Arrival\tABBA\t900\tDancing Queen", "÷\tEd Sheeran\t1500"]);
+  assert.deepEqual(rows.map((r) => r.split("\t")[0]), ["÷", "Arrival", "=", "Gold"]);
+  assert.deepEqual(whole(unpack(pack(rows, 2)!)), rows);
+  assert.equal(pack([...rows].reverse()), undefined);
 });
 
 test("an answer makes two sounds at most, all of them named in src/sfx/README.md", async () => {

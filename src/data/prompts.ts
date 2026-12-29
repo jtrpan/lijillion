@@ -70240,7 +70240,7 @@ export const PROMPTS: Prompt[] = [
     rules: "The songs on it have 250 million Spotify streams or more together (kworb.net). Deluxe and remastered editions are the same album.",
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","loc.gov: National Recording Registry 2025","en.wikipedia.org: Minecraft – Volume Alpha"],
     music: {"artist":"{answer}"},
-    alsoValid: "ALBUMS#250",
+    alsoValid: "ALBUMS_250M",
     answers: [
       { text: "Divide (÷) by Ed Sheeran", tier: "plankton", points: 10,
         note: "Divide. The one with Shape of You on it." },

@@ -46,7 +46,9 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   `scripts/qa.mjs --only heavy --heavy` measures it on a browser slowed down four times.
 - `docs/`: AUDIT (old engine), MATCHING_DESIGN, KRILLION_RESEARCH, MATT_FACTS_NEEDED, PLAN.
 - `public/sw.js`: small service worker: the page comes from the network first, files with a version in their name or address from the cache; saves everything
-  for offline play after the first visit, and later only what changed (`asset-manifest.json`).
+  for offline play after the first visit, and later only what changed (`asset-manifest.json`). Not the songs, albums and artists (8 MB, as much as all the other lists together;
+  `late` in vite.config.ts): a phone gets one when its prompt is dealt and keeps it. `heavy()` in lists-browser.ts says which prompts still wait for one: Practice and Nerf This! never
+  open with one, and take another prompt when it isn't there in 6 s. `src/lib/pack.ts` packs the biggest (ALBUMS 3.9 → 2.6 MB); it needs them in `inOrder()`, which streams/build.mjs does.
 
 ## Rules for prompt content
 - **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Nerf This!:

@@ -12,7 +12,7 @@ concurrency:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40 # WebKit takes 10 minutes on a fast machine and 25 on a slow one
     strategy:
       fail-fast: false
       matrix:

@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { isFirstName, isGeneric, shape } from "../../src/lib/lists.ts";
 import "../../src/lib/lists-node.ts";
+import { inOrder } from "../../src/lib/pack.ts";
 import { DATA, load } from "./common.mjs";
 import * as NICK from "./nicknames.mjs";
 import { album, calls, isScore, named, titleKey, tracksOf, yearsOf } from "./titles.mjs";
@@ -102,8 +103,9 @@ const albums = once(() => {
   const fame = (x) => x.n * (x.many ? 0.35 : 1);
   return [...found.values()].flat().sort((a, b) => fame(b) - fame(a));
 });
+const streamed = () => albums().map((x) => ({ ...x, collection: x.many }));
 /** One line of a list. Another name for it doesn't count when the same artist has something that's really called that ("GUTS" next to "GUTS (spilled)"). */
-const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra, `${x.score ? "s" : ""}${x.asks ? "?" : ""}`, x.guests?.length ? (nameOf(x.guests) === extra ? "=" : x.guests.slice(0, 8).join("|")) : ""].join("\t").replace(/\t+$/, "");
+const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra, `${x.score ? "s" : ""}${x.asks ? "?" : ""}${x.collection ? "c" : ""}`, x.guests?.length ? (nameOf(x.guests) === extra ? "=" : x.guests.slice(0, 8).join("|")) : ""].join("\t").replace(/\t+$/, "");
 const lines = (l, n, extra) => { const all = new Set(l.map((x) => `${x.k}|${x.by}`)); return l.map((x) => row(x, n(x), extra?.(x), all)); };
 const kworbYear = once(() => yearsOf(load("years.tsv.gz").split("\n").map((l) => l.split("\t"))));
 const KWORB = "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners";
@@ -233,8 +235,11 @@ const LISTS = {
     return { famous: 300, source: "MusicBrainz: every album and EP first released in 2026 by an artist with 500,000+ monthly listeners; the streams from kworb.net", method: "Most streamed first, then by how well known the artist is; live albums and collections of older songs last.", say: "out {x}[, {s} Spotify streams]", works: lines(notTheirs(l, albums()), (x) => (x.n ? M(x.n) : ""), (x) => x.when) };
   },
   ALBUMS() {
-    const l = albums();
-    return { source: KWORB, method: "Albums and EPs with a million Spotify streams or more, all their songs together, in their most played edition. Most streamed first.", say: "{s} Spotify streams", works: lines(l, (x) => M(x.n)) };
+    return { source: KWORB, method: "Albums and EPs with a million Spotify streams or more, all their songs together, in their most played edition. Most streamed first, collections after the albums they borrow from.", say: "{s} Spotify streams", works: lines(streamed(), (x) => M(x.n)) };
+  },
+  /** A file of its own: it's a tenth of the other one. */
+  ALBUMS_250M() {
+    return { source: KWORB, method: "The same with 250 million streams or more.", say: "{s} Spotify streams", works: lines(streamed().filter((x) => x.n >= 250e6), (x) => M(x.n)) };
   },
   /** Every podcast in the top 200 of Canada, the US, the UK or Australia, overall or in its category. Best place first, the overall charts of Canada and the US ahead. */
   PODCASTS() {
@@ -258,6 +263,7 @@ for (const [name, make] of Object.entries(LISTS)) {
   if (only.length && !only.includes(name)) continue;
   const { source, method, query, ...rest } = make();
   if (rest.works) { // the nicknames of the ones that are on it
+    if (/^(SONGS_\w+|ALBUMS(_250M)?)$/.test(name)) rest.works = inOrder(rest.works); // so that it ships packed
     const on = new Set(rest.works.map((r) => r.split("\t")).flatMap(([t, by]) => [by, ...by.split(/ & |, /)].map((b) => `${key(t)}|${key(b)}`)));
     rest.nicknames = Object.fromEntries(Object.entries(name.startsWith("SONGS") ? NICK.SONGS : NICK.ALBUMS).filter(([, full]) => { const i = full.lastIndexOf(" by "); return on.has(`${key(full.slice(0, i))}|${key(full.slice(i + 4))}`); }));
   }

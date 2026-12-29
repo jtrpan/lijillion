@@ -1,7 +1,7 @@
 // Browser only: loads what a prompt needs when a game needs it (its answers, its generated list, the common words), and builds its index.
 import type { Prompt } from "../data/prompts.ts";
 import { promptById } from "./daily.ts";
-import { readAnswers, readCommon, readList } from "./files.ts";
+import { late, readAnswers, readCommon, readList } from "./files.ts";
 import { indexing } from "./match.ts";
 import { hasList, listFile, registerList, setCommon } from "./lists.ts";
 import { Slices, type Pace } from "./slices.ts";
@@ -70,8 +70,17 @@ export function prepare(p: Prompt, light = false): Promise<void> {
   jobs.set(p, { pace, done });
   return done;
 }
+
+/** How many kilobytes a prompt still needs that no phone saves ahead for offline play: the songs, albums and artists. 0 for every other prompt. */
+export const heavy = (p: Prompt) => (p.alsoValid && !hasList(p.alsoValid) ? late[listFile(p.alsoValid)] ?? 0 : 0);
+/** How long a match waits for one of those before it takes another prompt, where it can (Practice and Nerf This!). */
+export const ENOUGH = 6000;
+/** One at a time, in the order they're played, so the next one never shares the connection with the last one. */
+export async function loadHeavy(prompts: Prompt[]) {
+  for (const p of prompts) if (heavy(p)) await loadLists([p], { light: true }).catch(() => undefined);
+}
 /** The rounds still to come, one after the other, while this one is played. All their files come first: a phone may lose its connection. */
 export async function prepareRest(prompts: Prompt[]) {
-  void loadLists(prompts, { light: true }).catch(() => undefined);
+  void loadLists(prompts.filter((p) => !heavy(p)), { light: true }).catch(() => undefined).then(() => loadHeavy(prompts));
   for (const p of prompts) await prepare(p, true).catch(() => undefined);
 }

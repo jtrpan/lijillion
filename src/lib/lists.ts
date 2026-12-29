@@ -2,6 +2,7 @@
 // (lists-browser.ts, one chunk per list); tests and scripts load them all from disk (lists-node.ts).
 import type { Tier, Tiered } from "../data/prompts.ts";
 import { key } from "./match.ts";
+import type { Packed } from "./pack.ts";
 
 /** A list file: provenance plus the names by tier and short forms → full names. */
 export interface ListFile {
@@ -21,8 +22,10 @@ export interface ListFile {
   shortForms?: "nicknames" | "surnames" | "names";
   /** How many of its best known count by one everyday word, on a prompt with `names: "titles"`. */
   known?: number;
-  /** Songs or albums instead of tiers (scripts/sources/streams.mjs), most streamed first: "title\tartist\tnumber\tother titles|…\textra". */
+  /** Songs or albums instead of tiers (scripts/streams/build.mjs), most streamed first: "title\tartist\tnumber\tother titles|…\textra\tflags\tguests|…". */
   works?: string[];
+  /** The same rows on their way to the phone (pack.ts). */
+  packed?: Packed[];
   /** What to say about one: {s} is the number as streams in millions ("1.9 billion"), {n} the number as it is, {x} the extra. What's in [] is only said when there is a number. */
   say?: string;
   /** Artists instead of tiers, most listened to first: "name\tthousand monthly listeners\twho\tcountries\tfirst year\tother names|…". */
@@ -38,20 +41,11 @@ export function registerList(f: ListFile) {
 }
 /** The file a prompt's list is in: "SPOTIFY_ARTISTS#female" is one way to look at SPOTIFY_ARTISTS. */
 export const listFile = (name: string) => name.split("#")[0];
-/** Gets one prompt's view of a list ready, a little at a time like the index itself (match.ts): "SPOTIFY_ARTISTS#female", "ALBUMS#250". */
+/** Gets one prompt's view of a list ready, a little at a time like the index itself (match.ts): "SPOTIFY_ARTISTS#female". */
 export function* makeView(name = ""): Generator<undefined> {
   const [file, view] = name.split("#");
   if (!view) return;
-  const works = WORKS.get(file), artists = ARTISTS.get(file);
-  if (works && !WORKS.has(name)) { // the albums with 250 (million streams) or more
-    const rows: string[] = [];
-    for (let i = 0; i < works.rows.length; i++) {
-      if (!(i & 1023)) yield;
-      if (Number(works.rows[i].split("\t", 3)[2]) >= Number(view)) rows.push(works.rows[i]);
-    }
-    WORKS.set(name, { ...works, rows, cut: shape(rows.length) });
-    LISTS.set(name, LISTS.get(file)!);
-  }
+  const artists = ARTISTS.get(file);
   const made = artists && !LISTS.has(name) && (yield* artistsWho(artists.rows, artists.nicknames, view));
   if (made) LISTS.set(name, made);
 }
@@ -64,7 +58,7 @@ export const hasList = (name: string) => LISTS.has(listFile(name));
 
 // ── songs, albums and artists ────────────────────────────────────────────────
 export interface Works { rows: string[]; nicknames?: Record<string, string>; famous?: number; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
-export const getWorks = (name?: string) => viewed(WORKS, name);
+export const getWorks = (name?: string) => (name ? WORKS.get(name) : undefined);
 
 /** These lists run to thousands of hits that everybody knows, so their Final Blows go as far as other lists' Headshots (Krillion's 1.7·n^0.56), and the
  *  Headshots to where a Team Wipe starts anywhere else (wipeFrom() in match.ts), and at least to a third of the list: "Bohemian Rhapsody" is a normal kill, not a precise one. */

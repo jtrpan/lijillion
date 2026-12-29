@@ -201,7 +201,8 @@ asks for a person: none may score. A second check fails if more than 150 exact h
   tv-show. So `indexing()` is a generator, and the browser runs it in 6 ms slices (`slices.ts`), with the next rounds built while one is played. `index()`
   runs the same steps in one go (tests, scripts).
 - Downloads (gzipped, 2026-12-27): 0.2 MB to the start screen; then only the categories and lists a game deals (a category is 25 KB on average, the
-  biggest 130 KB). The service worker saves the rest in the background for offline play (about 9 MB).
+  biggest 130 KB). The service worker saves the rest in the background for offline play (about 8 MB), all but the lists
+  of songs, albums and artists (another 8 MB): those come when their prompt is dealt, today's match as soon as the game is open.
 
 ## Measured against the old engine (commit 71edc15)
 Adversarial scan (`scripts/eval.mjs`, 287 James inputs + 2,000 common words × 203 playable prompts):
