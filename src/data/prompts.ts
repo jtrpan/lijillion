@@ -33571,6 +33571,10 @@ export const PROMPTS: Prompt[] = [
         note: "Mana regen, and a healing beam you can send while dead." },
       { text: "World Atlas", aliases: ["Atlas"], tier: "rare", points: 60,
         note: "25% base mana regen, 3 gold every 10 seconds, and nobody ever thanks the support who buys it." },
+      { text: "Runic Compass", aliases: ["Compass"], tier: "rare", points: 60,
+        note: "50% base mana regen. World Atlas after it's had a snack." },
+      { text: "Bounty of Worlds", aliases: ["Bounty"], tier: "rare", points: 60,
+        note: "75% base mana regen, and it's about to turn into something better." },
     ],
   },
 
@@ -33638,6 +33642,10 @@ export const PROMPTS: Prompt[] = [
         note: "200 health and 4% move speed. A light breeze." },
       { text: "Protoplasm Harness", tier: "one-in-a-krillion", points: 100,
         funFact: "When you almost die, this makes you bigger, faster and harder to stop for 5 seconds." },
+      { text: "Bounty of Worlds", aliases: ["Bounty"], tier: "rare", points: 60,
+        note: "200 health, once your support quest is done. You can't buy it, you have to earn it." },
+      { text: "Runic Compass", aliases: ["Compass"], tier: "rare", points: 60,
+        note: "60 health. What World Atlas turns into. World Atlas itself gives none." },
     ],
   },
 
