@@ -185,7 +185,7 @@ const LISTS = {
     return { source: `${KWORB}; the years from MusicBrainz, and from kworb.net's lists of the most streamed songs by year`, method: "Songs with 10 million Spotify streams or more that MusicBrainz has a recording of from before 2010, or that kworb files there. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
   },
   SONGS_2025_2026() {
-    const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: outIn(x)?.slice(0, 4) })).filter((x) => x.year >= "2025" && !x.versions.some((t) => kworbYear()(t.title, t.n) < 2025));
+    const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: outIn(x)?.slice(0, 4) })).filter((x) => (x.year === "2025" || x.year === "2026") && !x.versions.some((t) => kworbYear()(t.title, t.n) < 2025));
     return { famous: 500, source: `${KWORB}; the years from MusicBrainz`, method: "Songs with 10 million Spotify streams or more whose first recording on MusicBrainz is from 2025 or 2026. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
   },
   ALBUMS_LONG() {
@@ -198,10 +198,11 @@ const LISTS = {
     const seen = new Set(), l = [];
     for (const g of Object.values(facts("mb-2026.json.gz"))) {
       const { who, by } = makers(g, g.t) ?? {}, k = titleKey(album(g.t));
-      if (!who || !k || g.o || seen.has(`${k}|${by}`) || (g.d.length > 4 && g.d > today)) continue;
+      const itself = titleKey(by ?? "") === k; // Weezer called another one Weezer
+      if (!who || !k || (g.o && !itself) || seen.has(`${k}|${by}`) || (g.d.length > 4 && g.d > today)) continue;
       seen.add(`${k}|${by}`);
       const old = g.s?.some((x) => /Compilation|Live|Remix|DJ-mix|Demo/.test(x)) || /\b(greatest hits|best of|anthology|the collection|essentials?|karaoke|instrumentals?)\b/i.test(g.t); // the songs on it have been streamed for years
-      const x = old ? undefined : who.map((a) => plays().get(`${a.short}|${k}`)).find(Boolean);
+      const x = old || (g.o && itself) ? undefined : who.map((a) => plays().get(`${a.short}|${k}`)).find(Boolean);
       l.push({ old, title: album(g.t), others: calls(g.t), score: isScore(g.t) || !!g.s?.includes("Soundtrack"), k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), when: g.d.length > 4 ? when(g.d) : "2026" });
     }
     l.sort((a, b) => !!a.old - !!b.old || b.n - a.n || a.place - b.place);

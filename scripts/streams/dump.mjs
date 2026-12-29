@@ -4,7 +4,7 @@
 //   dates           "artist|title" → the first day it was out, for every song with 10 million streams
 //   leads           who made the songs that kworb only has under a guest: "Gas Pedal" is Sage the Gemini's
 //   mb-early/-late  who had something out before 2021, and who only since
-//   mb-2026         this year's albums and EPs; o: it was out before, and is only new on MusicBrainz
+//   mb-2026         the albums and EPs of 2026; o: it was out before, and is only new on MusicBrainz
 //   mb-long/-short  the albums with an edition of more than 20 tracks, or of fewer than 6
 import { closeSync, openSync, readFileSync, readSync } from "node:fs";
 import path from "node:path";
@@ -37,7 +37,7 @@ const numbers = (Type = Int32Array) => {
 /** 2010-05-?? sorts after 2010-05-31: a day nobody knows is no reason to be first. */
 const day = (y, m, d) => (y === "\\N" ? 0 : +y * 10000 + (m === "\\N" ? 99 : +m) * 100 + (d === "\\N" ? 99 : +d));
 const written = (n) => { const y = Math.trunc(n / 10000), m = Math.trunc(n / 100) % 100, d = n % 100, two = (x) => String(x).padStart(2, "0"); return m === 99 ? `${y}` : d === 99 ? `${y}-${two(m)}` : `${y}-${two(m)}-${two(d)}`; };
-const YEAR = +new Date().toISOString().slice(0, 4), VARIOUS = 1;
+const YEAR = 2026, VARIOUS = 1; // the year that the prompt asks for (album-2026)
 
 // ── Our artists ──────────────────────────────────────────────────────────────
 const mb = JSON.parse(load("mb-artists.json.gz")), { wd } = JSON.parse(load("wd-artists.json.gz")), all = artists();
@@ -87,7 +87,7 @@ each("release", ([id, , , g]) => {
 });
 const variousOnly = (x) => credits.get(x.c)[0]?.[0] === VARIOUS, soundtrack = (x) => x.s?.includes("Soundtrack");
 
-{ // This year's. "4 Your Eyez Only" came out again in 2026, as something of its own: it's from 2016. A band's second album called after the band is new, though.
+{ // Those of 2026. "4 Your Eyez Only" came out again in 2026, as something of its own: it's from 2016. A band's second album called after the band is new, though.
   const older = new Map(), key = (x) => credits.get(x.c).filter(Boolean).map(([a]) => `${a}|${titleKey(album(x.t))}`), LP = (x) => x.type === 1 || x.type === 3;
   for (const x of groups.values()) if (LP(x) && x.first && x.first < YEAR * 10000) for (const k of key(x)) if (!older.has(k) || x.first < older.get(k)) older.set(k, x.first);
   const l = [...groups.values()].filter((x) => LP(x) && Math.trunc(x.first / 10000) === YEAR && (!variousOnly(x) || soundtrack(x))).map((x) => {
