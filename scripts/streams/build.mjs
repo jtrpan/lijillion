@@ -157,7 +157,7 @@ const LISTS = {
   SPOTIFY_ARTISTS() {
     const who = people(), all = artists();
     // Other names only for the ones people know: what MusicBrainz has for the rest is long and nobody types it.
-    const others = fair(all.map((a) => a.name), all.slice(0, 8000).flatMap((a) => who.get(a.id).others.filter((o) => o.length < 40 && key(o) !== key(a.name)).map((o) => [o, a.name])));
+    const others = fair(all.map((a) => a.name), all.slice(0, 8000).flatMap((a) => who.get(a.id).others.filter((o) => o.length < 40 && (o.length > 2 || /[^\p{ASCII}]/u.test(o)) && key(o) !== key(a.name)).map((o) => [o, a.name])));
     const of = new Map(), nicked = new Set(Object.keys(NICK.ARTISTS).map(key));
     for (const [o, n] of Object.entries(others)) if (!nicked.has(key(o))) of.set(n, [...(of.get(n) ?? []), o]);
     const seen = new Set();
@@ -204,10 +204,6 @@ const LISTS = {
   ALBUMS() {
     const l = albums();
     return { source: KWORB, method: "Albums and EPs with a million Spotify streams or more, all their songs together, in their most played edition. Most streamed first.", say: "{s} Spotify streams", works: lines(l, (x) => M(x.n)) };
-  },
-  ALBUMS_250M() {
-    const l = albums().filter((x) => x.n >= 250e6);
-    return { source: KWORB, method: "Albums and EPs with 250 million Spotify streams or more, all their songs together, in their most played edition. Most streamed first.", say: "{s} Spotify streams", works: lines(l, (x) => M(x.n)) };
   },
   /** Every podcast in the top 200 of Canada, the US, the UK or Australia, overall or in its category. Best place first, the overall charts of Canada and the US ahead. */
   PODCASTS() {

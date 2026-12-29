@@ -40,6 +40,7 @@ export function getList(name?: string): Tiered | undefined {
   if (!name) return;
   const had = LISTS.get(name), [file, view] = name.split("#");
   if (had || !view) return had;
+  if (WORKS.has(file)) return LISTS.get(file);
   const all = ARTISTS.get(file), made = all && artistsWho(all.rows, all.nicknames, view);
   if (made) LISTS.set(name, made);
   return made;
@@ -48,7 +49,15 @@ export const hasList = (name: string) => LISTS.has(listFile(name));
 
 // ── songs, albums and artists ────────────────────────────────────────────────
 export interface Works { rows: string[]; nicknames?: Record<string, string>; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
-export const getWorks = (name?: string) => (name ? WORKS.get(name) : undefined);
+/** "ALBUMS#250" is the part of ALBUMS with 250 (million streams) or more. */
+export function getWorks(name?: string): Works | undefined {
+  if (!name) return;
+  const had = WORKS.get(name), [file, least] = name.split("#"), all = WORKS.get(file);
+  if (had || !least || !all) return had;
+  const rows = all.rows.filter((r) => Number(r.split("\t")[2]) >= Number(least)), made = { ...all, rows, cut: shape(rows.length) };
+  WORKS.set(name, made);
+  return made;
+}
 
 /** These lists run to thousands of hits that everybody knows, so their Final Blows go as far as other lists' Headshots (Krillion's 1.7·n^0.56), and the
  *  Headshots to where a Team Wipe starts anywhere else (wipeFrom() in match.ts): "Bohemian Rhapsody" is a normal kill, not a precise one. */
