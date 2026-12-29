@@ -50,7 +50,7 @@ jobs:
         with: { pattern: "music-*", merge-multiple: true, path: music-data }
       - run: for step in $STEPS; do node scripts/streams/musicbrainz.mjs $step; done
         env:
-          STEPS: ${{ github.job == 'artists' && 'artists debuts' || github.job == 'songs' && 'old new' || 'albums titles' }}
+          STEPS: ${{ github.job == 'artists' && 'artists wikidata debuts' || github.job == 'songs' && 'old new' || 'albums titles' }}
       - uses: actions/upload-artifact@v4
         with: { name: "music-facts-${{ github.job }}", path: "music-data/*.json.gz", overwrite: true }
   songs:

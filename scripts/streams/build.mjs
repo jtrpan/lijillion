@@ -115,16 +115,19 @@ const WOMAN = /^(female|Q6581072|Q1052281)$/, MAN = /^(male|Q6581097|Q2449503)$/
 const people = once(() => {
   const mb = facts("mb-artists.json.gz"), { wd = {}, names: label = {} } = facts("wd-artists.json.gz"), early = facts("mb-early.json.gz"), late = facts("mb-late.json.gz");
   return new Map(artists().map(({ id }) => {
-    const m = mb[id] ?? {}, w = wd[id] ?? { g: [], t: [], c: [], o: [], w: [], f: [] }, kinds = w.t.map((t) => label[t]?.[0] ?? "").join(", ");
+    const m = mb[id] ?? {}, w = { g: [], t: [], c: [], o: [], w: [], f: [], b: [], ...wd[id] }, kinds = w.t.map((t) => label[t]?.[0] ?? "").join(", ");
     const group = m.t ? m.t === "Group" || m.t === "Orchestra" || m.t === "Choir" : w.t.length > 0 && !w.t.includes("Q5") && !w.g.length;
-    const g = [m.g, ...w.g].filter((x) => x && x !== "not applicable");
+    const all = [m.g, ...w.g].filter((x) => x && x !== "not applicable"), g = all.filter((x) => WOMAN.test(x) || MAN.test(x)).concat(all); // Miley Cyrus: a woman says one, non-binary the other
     const who = group ? (/girl (group|band)|all-female|female (band|group)/i.test(kinds) ? "GF" : /boy ?band|boy group|all-male/i.test(kinds) ? "GM" : "G") : g.length ? (WOMAN.test(g[0]) ? "F" : MAN.test(g[0]) ? "M" : NEITHER.test(g[0]) ? "N" : "") : "";
-    const iso = (l) => l.map((x) => label[x]?.[1]).filter(Boolean), theirs = group ? [...iso(w.o), ...iso(w.c)] : [...iso(w.c), ...iso(w.o)];
-    const land = /^[A-W][A-Z]$|^[YZ][A-Z]$/.test(m.c ?? "") ? m.c : theirs.length > 1 && theirs.includes("US") ? "US" : theirs[0] ?? "";
+    // Everywhere they're from: LISA is from Thailand and makes music in South Korea. A second passport alone doesn't count.
+    const iso = (l) => l.map((x) => label[x]?.[1]).filter(Boolean), mbs = /^[A-W][A-Z]$|^[YZ][A-Z]$/.test(m.c ?? "") ? [m.c] : [], home = [...mbs, ...iso(w.b)];
+    const land = [...new Set(home.length ? home : group ? [...iso(w.o), ...iso(w.c)] : iso(w.c).length === 1 ? iso(w.c) : iso(w.c).filter((x) => x === "US").concat(iso(w.o)))].join(" ");
     const before = (m.m ?? []).map((x) => early[x]?.[0]).filter(Boolean).sort()[0], after = (m.m ?? []).map((x) => late[x]?.[0]).filter(Boolean).sort()[0];
     const years = [...w.w, ...(group ? w.f : [])].filter((y) => y >= "1900").sort();
     const since = before ? before.slice(0, 4) : years[0] && years[0] < "2021" ? years[0] : after ? after.slice(0, 4) : years[0] ?? "";
-    return [id, { who, land, since, others: (m.al ?? []).map((x) => x[0]) }];
+    // Names in our letters first, and of the other alphabets only a few: most of these artists have dozens.
+    const spelt = [...new Set((m.al ?? []).map((x) => x[0]))].filter((x) => !/\bfeat\b/i.test(x)), ours = spelt.filter((x) => /^[\p{Script=Latin}\p{N}\p{P}\p{Z}\p{S}]+$/u.test(x)), names = [...ours.slice(0, 9), ...spelt.filter((x) => /[\p{Script=Hangul}\p{Script=Katakana}\p{Script=Han}]/u.test(x)).slice(0, 3)];
+    return [id, { who, land, since, others: names }];
   }));
 });
 

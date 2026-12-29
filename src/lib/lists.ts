@@ -23,7 +23,7 @@ export interface ListFile {
   works?: string[];
   /** What to say about one: {s} is the number as streams in millions ("1.9 billion"), {n} the number as it is, {x} the extra. What's in [] is only said when there is a number. */
   say?: string;
-  /** Artists instead of tiers, most listened to first: "name\tthousand monthly listeners\twho\tcountry\tfirst year\tother names|…". */
+  /** Artists instead of tiers, most listened to first: "name\tthousand monthly listeners\twho\tcountries\tfirst year\tother names|…". */
   artists?: string[];
 }
 

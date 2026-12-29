@@ -45,15 +45,15 @@ const STEPS = {
   async wikidata() {
     const wd = {}, q = (u) => u?.value?.replace("http://www.wikidata.org/entity/", ""), ask = (query) => get(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query.replace(/\s+/g, " "))}`, 2000);
     for (const [i, c] of chunks(artists(), 120).entries()) {
-      const d = await ask(`SELECT ?s ?i ?g ?t ?c ?o ?w ?f ?d ?x WHERE { VALUES ?s { ${c.map((a) => `"${a.id}"`).join(" ")} } ?i wdt:P1902 ?s. OPTIONAL { ?i wdt:P21 ?g } OPTIONAL { ?i wdt:P31 ?t } OPTIONAL { ?i wdt:P27 ?c }
-        OPTIONAL { ?i wdt:P495 ?o } OPTIONAL { ?i wdt:P2031 ?w } OPTIONAL { ?i wdt:P571 ?f } OPTIONAL { ?i wdt:P570 ?d } OPTIONAL { ?i wdt:P576 ?x } }`);
+      const d = await ask(`SELECT ?s ?i ?g ?t ?c ?o ?w ?f ?d ?x ?b WHERE { VALUES ?s { ${c.map((a) => `"${a.id}"`).join(" ")} } ?i wdt:P1902 ?s. OPTIONAL { ?i wdt:P21 ?g } OPTIONAL { ?i wdt:P31 ?t } OPTIONAL { ?i wdt:P27 ?c }
+        OPTIONAL { ?i wdt:P495 ?o } OPTIONAL { ?i wdt:P2031 ?w } OPTIONAL { ?i wdt:P571 ?f } OPTIONAL { ?i wdt:P570 ?d } OPTIONAL { ?i wdt:P576 ?x } OPTIONAL { ?i wdt:P19/wdt:P17 ?b } }`);
       for (const b of d.results.bindings) {
-        const o = (wd[b.s.value] ??= { i: q(b.i), g: [], t: [], c: [], o: [], w: [], f: [], e: [] }), year = (x) => x?.value?.slice(0, 4);
-        for (const [k, v] of [["g", q(b.g)], ["t", q(b.t)], ["c", q(b.c)], ["o", q(b.o)], ["w", year(b.w)], ["f", year(b.f)], ["e", year(b.d)], ["e", year(b.x)]]) if (v && !o[k].includes(v)) o[k].push(v);
+        const o = (wd[b.s.value] ??= { i: q(b.i), g: [], t: [], c: [], o: [], w: [], f: [], e: [], b: [] }), year = (x) => x?.value?.slice(0, 4);
+        for (const [k, v] of [["g", q(b.g)], ["t", q(b.t)], ["c", q(b.c)], ["o", q(b.o)], ["w", year(b.w)], ["f", year(b.f)], ["e", year(b.d)], ["e", year(b.x)], ["b", q(b.b)]]) if (v && !o[k].includes(v)) o[k].push(v);
       }
       if (i % 25 === 0) console.log("wikidata", i, Object.keys(wd).length, stats());
     }
-    const names = {}, qs = [...new Set(Object.values(wd).flatMap((o) => [...o.c, ...o.o, ...o.g, ...o.t]))].filter((x) => /^Q\d+$/.test(x));
+    const names = {}, qs = [...new Set(Object.values(wd).flatMap((o) => [...o.c, ...o.o, ...o.b, ...o.g, ...o.t]))].filter((x) => /^Q\d+$/.test(x));
     for (const c of chunks(qs, 200)) for (const b of (await ask(`SELECT ?i ?l ?iso WHERE { VALUES ?i { ${c.map((x) => `wd:${x}`).join(" ")} } ?i rdfs:label ?l. FILTER(LANG(?l) IN ("en","mul")) OPTIONAL { ?i wdt:P297 ?iso } }`)).results.bindings) names[q(b.i)] = [b.l.value, b.iso?.value];
     save("wd-artists.json.gz", { wd, names });
     console.log("on Wikidata:", Object.keys(wd).length, stats());

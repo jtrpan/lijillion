@@ -1,2 +1,1 @@
-ci-temp/probe.mjs
 scripts/streams/musicbrainz.mjs wikidata
