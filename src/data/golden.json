@@ -33509,5 +33509,132 @@
       "Cooking",
       "Road trip"
     ]
+  },
+  "alex-old-campaign": {
+    "accept": [
+      "rat king",
+      "patches",
+      "wulfrik",
+      "kazakus",
+      "tony",
+      "solia",
+      "ostwald",
+      "murloc queen",
+      "pedro",
+      "talking rat",
+      "big semih",
+      "deathwing",
+      "murloc language",
+      "ten paths"
+    ],
+    "reject": [
+      "Annabelle",
+      "Roanoke",
+      "A mayor",
+      "Emperor",
+      "Sword",
+      "Potion",
+      "Goblin",
+      "Wizard"
+    ]
+  },
+  "matt-old-campaign": {
+    "accept": [
+      "fountain of youth",
+      "turtle man",
+      "ramen",
+      "cough twice",
+      "kristoff",
+      "purple guy",
+      "ritoru",
+      "nat 1 table",
+      "thieves cant",
+      "quick nap"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Sword",
+      "God",
+      "Letter",
+      "Key",
+      "Tavern",
+      "Castle"
+    ]
+  },
+  "cam-campaign": {
+    "accept": [
+      "werewolf",
+      "trosthaven",
+      "dragon tpk",
+      "no visuals",
+      "spider nest",
+      "valmar",
+      "blink dog",
+      "lay on hands",
+      "2500 gold",
+      "villains",
+      "missing kids"
+    ],
+    "reject": [
+      "Goblin",
+      "Castle",
+      "Sword",
+      "Tavern",
+      "Vampire",
+      "Potion",
+      "Princess",
+      "Cave"
+    ]
+  },
+  "berke-dnd-news": {
+    "accept": [
+      "dont be late",
+      "bomb your house",
+      "energy drinks",
+      "cnn",
+      "bdog",
+      "sat on his mic",
+      "dont kiss it",
+      "toronto",
+      "overthrow matt",
+      "nova scotia",
+      "kenku bot"
+    ],
+    "reject": [
+      "Happy birthday",
+      "Homework",
+      "Pizza",
+      "Dragon",
+      "Sorry",
+      "Hello",
+      "Movie",
+      "Work"
+    ]
+  },
+  "dnd-cancelled": {
+    "accept": [
+      "gluten",
+      "sat on his mic",
+      "hungry",
+      "fell asleep",
+      "ow2",
+      "d2 raid",
+      "crackhead",
+      "pet rat",
+      "airport",
+      "headphones",
+      "scheduling"
+    ],
+    "reject": [
+      "Funeral",
+      "Weather",
+      "Snow",
+      "Girlfriend",
+      "Christmas",
+      "Dragon",
+      "Car broke down",
+      "Covid"
+    ]
   }
 }
