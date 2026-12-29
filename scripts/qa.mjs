@@ -839,7 +839,8 @@ try {
 
   // James's own recordings (src/sfx): the menu song only with the sound on, looping from its first note the moment its fade-out ends; two sounds at most after an answer.
   test("his sounds", async () => {
-    if (!readdirSync(join(DIST, "assets")).some((f) => /^menu-[\w-]{8}\.(m4a|mp3|wav)$/.test(f))) return; // no song in this build
+    if (!readdirSync(join(DIST, "assets")).some((f) => /\.(m4a|mp3|wav)$/.test(f))) return; // no recordings in this build
+    const hasSong = readdirSync(join(DIST, "assets")).some((f) => /^menu-[\w-]{8}\.(m4a|mp3|wav)$/.test(f));
     const song = (page) => page.evaluate(() => performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /\/menu-[\w-]{8}\./.test(n)));
     const off = await player();
     await off.page.clock.runFor(3000);
@@ -852,14 +853,24 @@ try {
       const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop;
       AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer?.sfx) rec.push({ name: this.buffer.name, loop: this.loop, loopEnd: this.loopEnd, length: a[2] ?? this.buffer.duration, duration: this.buffer.duration }); return start.apply(this, a); };
       AudioBufferSourceNode.prototype.stop = function (...a) { if (this.buffer?.sfx) stopped.push(this.buffer.name); return stop.apply(this, a); };
+      window.tones = 0; // the game's own made-up sounds, the menu's ambient tune among them
+      const tone = OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start = function (...a) { tones++; return tone.apply(this, a); };
     } });
     await page.mouse.click(3, 420); // a tap wakes the audio
+    if (!hasSong) {
+      await page.clock.runFor(6000);
+      check("sound on, no song: the menu plays the game's ambient tune, and no recording", await page.evaluate(() => tones > 0 && !rec.length), JSON.stringify(await page.evaluate(() => ({ tones, rec }))));
+      await queue(page);
+    }
     let loop;
-    for (const end = Date.now() + 20_000 * PATIENCE; Date.now() < end && !loop; await page.waitForTimeout(250)) loop = (await page.evaluate(() => rec)).find((r) => r.name === "menu");
-    check("sound on: the menu song plays, looping", !!loop?.loop, JSON.stringify(loop ?? null));
-    if (loop) check("...from its first note again once its fade-out is over, without the silence at its end", loop.loopEnd > loop.duration - 6 && loop.loopEnd < loop.duration - 1, `loop ends at ${loop.loopEnd.toFixed(2)} of ${loop.duration.toFixed(2)} s`);
-    await queue(page);
-    check("...and stops when the match starts", await soon(() => page.evaluate(() => stopped.includes("menu"))));
+    if (hasSong) {
+      for (const end = Date.now() + 20_000 * PATIENCE; Date.now() < end && !loop; await page.waitForTimeout(250)) loop = (await page.evaluate(() => rec)).find((r) => r.name === "menu");
+      check("sound on: the menu song plays, looping", !!loop?.loop, JSON.stringify(loop ?? null));
+      if (loop) check("...from its first note again once its fade-out is over, without the silence at its end", loop.loopEnd > loop.duration - 6 && loop.loopEnd < loop.duration - 1, `loop ends at ${loop.loopEnd.toFixed(2)} of ${loop.duration.toFixed(2)} s`);
+      await queue(page);
+      check("...and stops when the match starts", await soon(() => page.evaluate(() => stopped.includes("menu"))));
+    }
     const p = await current(page), before = (await page.evaluate(() => rec)).length;
     await say(page, good(p));
     await page.waitForTimeout(500);

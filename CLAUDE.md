@@ -473,3 +473,5 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - **2026-12-29**: James's own recordings are in (his "Live!", menu "My own version"): queue, start (cut to its first second, faded), rappel, say-capture, say-gong, victory, defeat, menu. A new moment
   (queue, start, victory, defeat) fades out whatever is still sounding. The menu song loads only once the sound is on, short sounds first, and the menu swaps the stand-in tune for it when it lands;
   it loops from its first note the moment its fade-out ends (`songEnd()` in sound.ts). sw.js leaves it out of the first-visit download (`SONG`). qa.mjs "his sounds" checks all of it.
+  Later that day his song came out again (James: "Nvm remove menu music for now it sounds tacky", then "No no not fully quiet!! The ambient music we had before was good"): menu.m4a is gone,
+  the game's own ambient tune (`ambience()`) plays on the menus, and the song is in commit c97cbaa (`git checkout c97cbaa -- src/sfx/menu.m4a`). The menus are never silent.
