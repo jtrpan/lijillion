@@ -33858,5 +33858,109 @@
       "commons",
       "read"
     ]
+  },
+  "song-with-a-feature": {
+    "accept": [
+      "uptown funk",
+      "starboy",
+      "see you again",
+      "empire state of mind",
+      "airplanes",
+      "get lucky",
+      "Giants by True Damage",
+      "despacito",
+      "stan",
+      "gangsta's paradise",
+      "numb/encore",
+      "walk this way"
+    ],
+    "reject": [
+      "Bohemian Rhapsody by Queen",
+      "Eminem",
+      "asdfgh"
+    ]
+  },
+  "album-1m-streams": {
+    "accept": [
+      "thriller",
+      "white album",
+      "ttpd",
+      "good kid maad city",
+      "ok computer",
+      "dookie",
+      "nevermind",
+      "sgt pepper",
+      "2112 by rush",
+      "fully completely",
+      "21 by adele",
+      "minecraft soundtrack",
+      "whats the story morning glory",
+      "in rainbows",
+      "igor",
+      "drip by babymonster"
+    ],
+    "ask": [
+      "home",
+      "love"
+    ],
+    "reject": [
+      "Michael Jackson",
+      "asdfgh",
+      "thriller by drake"
+    ]
+  },
+  "album-2026": {
+    "accept": [
+      "iceman",
+      "arirang",
+      "gta 6 album",
+      "lemonade by aespa",
+      "choom",
+      "dandelion by ella langley",
+      "the great divide by noah kahan",
+      "deltarune",
+      "kiss all the time. disco, occasionally",
+      "the romantic by bruno mars",
+      "deadline by blackpink"
+    ],
+    "reject": [
+      "1989",
+      "Taylor Swift",
+      "the life of a showgirl",
+      "asdfgh",
+      "debi tirar mas fotos"
+    ]
+  },
+  "song-250m": {
+    "accept": [
+      "mr brightside",
+      "hello adele",
+      "Dreams by Fleetwood Mac",
+      "bohemian rapsody",
+      "Somebody That I Used to Know",
+      "never gonna give you up",
+      "gangnam style",
+      "country roads",
+      "Despacito",
+      "99 Luftballons",
+      "Du Hast",
+      "夜に駆ける",
+      "How You Like That",
+      "Sandstorm",
+      "Take On Me - a-ha",
+      "Billie Eilish - bad guy"
+    ],
+    "ask": [
+      "window",
+      "pizza"
+    ],
+    "reject": [
+      "Adele",
+      "Taylor Swift",
+      "hello by drake",
+      "Trogdor",
+      "asdfgh",
+      "song"
+    ]
   }
 }
