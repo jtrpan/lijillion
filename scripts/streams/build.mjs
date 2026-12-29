@@ -1,29 +1,24 @@
 #!/usr/bin/env node
-// Turns what collect.mjs brought home into the answer lists of the music prompts (src/data/lists/).
-//   node scripts/streams/build.mjs <data folder> [NAME ...]     only these lists; none = all of them
+// Turns what kworb.mjs, musicbrainz.mjs and podcasts.mjs brought home into the answer lists of the music prompts (src/data/lists/).
+//   node scripts/streams/build.mjs [NAME ...]     only these lists; none = all of them
 // The lists are rows instead of tiers (src/lib/lists.ts): the game shows the number next to the answer.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
-import { gunzipSync } from "node:zlib";
 import { shape } from "../../src/lib/lists.ts";
+import { DATA, load } from "./common.mjs";
 import { album, named, titleKey } from "./titles.mjs";
 
-const [dir, ...only] = process.argv.slice(2);
-if (!dir) throw new Error("which folder has the data?");
-export const DATA = pathToFileURL(resolve(dir) + "/");
+const only = process.argv.slice(2);
 const OUT = new URL("../../src/data/lists/", import.meta.url);
-export const key = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/&/g, "and").replace(/[^\p{L}\p{N}]/gu, "").replace(/^the(?=.{3})/, "");
-export const raw = (f) => readFileSync(new URL(f, DATA));
-export const json = (f) => JSON.parse(raw(f));
-const packed = (f) => gunzipSync(raw(f)).toString();
+const key = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/&/g, "and").replace(/[^\p{L}\p{N}]/gu, "").replace(/^the(?=.{3})/, "");
+const raw = (f) => readFileSync(new URL(f, DATA));
+const json = (f) => JSON.parse(raw(f));
 /** Facts a job may not have brought home yet: none, then. */
-const facts = (f) => (existsSync(new URL(f, DATA)) ? JSON.parse(packed(f)) : {});
-const rows = (what) => readdirSync(DATA).filter((f) => f.startsWith(what + "-") && f.endsWith(".tsv.gz")).flatMap((f) => packed(f).split("\n").filter(Boolean).map((l) => l.split("\t")));
+const facts = (f) => (existsSync(new URL(f, DATA)) ? JSON.parse(load(f)) : {});
+const rows = (what) => readdirSync(DATA).filter((f) => f.startsWith(what + "-") && f.endsWith(".tsv.gz")).flatMap((f) => load(f).split("\n").filter(Boolean).map((l) => l.split("\t")));
 const today = new Date().toISOString().slice(0, 10);
 
 /** Other names, if nobody else goes by them: a name of its own always wins, and one that two of them share is nobody's. */
-export function fair(names, others) {
+function fair(names, others) {
   const own = new Set(names.map(key)), whose = new Map();
   for (const [other, name] of others) { const k = key(other); if (k.length > 1 && !own.has(k)) whose.set(k, whose.has(k) && whose.get(k)[1] !== name ? [other, null] : [whose.get(k)?.[0] ?? other, name]); }
   return Object.fromEntries([...whose.values()].filter(([, n]) => n));

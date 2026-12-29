@@ -1,8 +1,12 @@
-// MusicBrainz and Wikidata, one request a second (their rule), patient when they're busy.
-import { readFileSync, writeFileSync } from "node:fs";
+// What the music collectors share: the folder everything goes in, and polite fetching. One request a second is MusicBrainz's rule.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { gzipSync, gunzipSync } from "node:zlib";
-export const DATA = new URL("./data/", import.meta.url);
-const UA = "LijillionListBuilder/1.0 ( https://github.com/jtrpan/lijillion )";
+/** music-data/ here, or whatever MUSIC_DATA says. Not in the repository: .github/workflows/music.yml passes it from job to job. */
+export const DATA = pathToFileURL(path.resolve(process.env.MUSIC_DATA ?? "music-data") + "/");
+mkdirSync(DATA, { recursive: true });
+export const UA = "LijillionListBuilder/1.0 (+https://github.com/jtrpan/lijillion)";
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let last = 0, asked = 0, busy = 0;
 export async function get(url, gap = 1100) {
