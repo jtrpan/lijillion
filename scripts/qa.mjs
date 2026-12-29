@@ -10,6 +10,7 @@ import { crc32, deflateSync } from "node:zlib";
 import "../src/lib/lists-node.ts";
 import { addDays, diveFor, OTHER_PACK, packPool, PACKS, PLAYABLE, promptById, shuffle } from "../src/lib/daily.ts";
 import { INTRO_MESSAGE } from "../src/data/prompts.ts";
+import { getWorks } from "../src/lib/lists.ts";
 import { index } from "../src/lib/match.ts";
 import { judge, key, validAnswers } from "../src/lib/scoring.ts";
 
@@ -269,6 +270,36 @@ try {
   /** One slip: two letters the wrong way round. */
   const slip = (s) => s.slice(0, 3) + s[4] + s[3] + s.slice(5);
   const selected = (page) => input(page).evaluate((e) => e.value.slice(e.selectionStart, e.selectionEnd));
+
+  test("songs", async () => {
+    // The first day that opens with songs where a title several artists have, and an everyday one, both exist.
+    const pick = (p) => {
+      if (!getWorks(p.alsoValid) || p.live) return;
+      const all = [...index(p).titles.at].filter(([, l]) => /^[A-Z][a-z]{3,11}$/.test(l[0].title)).map(([, l]) => l[0].title), at = (t) => judge(p, t, { canRetry: true });
+      const shared = all.find((t) => at(t).points && at(t).fixed && !at(t).tip.includes("&")), easy = all.find((t) => at(t).retry && at(t).fixed?.endsWith(" by "));
+      return shared && easy && { shared, easy, by: index(p).titles.at.get(key(easy))[0].by };
+    };
+    let day = "2026-12-31";
+    while (!pick(diveFor(day)[0])) day = addDays(day, 1);
+    const p = diveFor(day)[0], n = pick(p), first = judge(p, n.shared, { canRetry: true }).fixed;
+    const { page, errors, close } = await player({ at: `${day}T10:00:00` });
+    await queue(page);
+    check("the songs prompt is up", (await current(page)).id === p.id, p.id);
+    await say(page, n.easy);
+    check(`"${n.easy}" asks whose`, (await seen(page.getByText("could be anybody's"))) && (await input(page).inputValue()) === `${n.easy} by ` && !(await page.getByText("You said “").count()), await input(page).inputValue());
+    await shot(page, "songs-whose");
+    const low = await lowContrast(page), small = await smallTargets(page);
+    await say(page, n.shared);
+    check(`"${n.shared}" goes in the box as ${first}`, (await seen(page.getByText(`${first}? Send it, or change who it's by.`))) && (await input(page).inputValue()) === first, await input(page).inputValue());
+    await shot(page, "songs-shared");
+    low.push(...await lowContrast(page)); small.push(...await smallTargets(page));
+    check("...readable, and big enough to tap", !low.length && !small.length, [...low, ...small].join(" | "));
+    await say(page, `${n.easy} by ${n.by}`);
+    check("...with the artist it counts, and the result says how often it was played", (await seen(page.getByText("You said “"))) && (await seen(page.getByText(/streams|tracks/))) && (await saved(page))[day].outcomes[0].points === judge(p, `${n.easy} by ${n.by}`).points);
+    await shot(page, "songs-result");
+    check("no errors", !errors.length, errors.join(" | "));
+    await close();
+  });
 
   test("last names", async () => {
     // The first day that opens with a prompt about people where all three kinds exist.
