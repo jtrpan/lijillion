@@ -4,6 +4,7 @@ const here = (f) => new URL(f, self.registration.scope).href;
 const ANY = { ignoreVary: true }; // a script asked for by the page and by this worker is the same file, whatever "Vary: Origin" says
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const HASHED = /\/assets\/[^/]+-[\w-]{8}\.\w+$/; // the content is in the name: a cached copy is never stale
+const SONG = /\/assets\/menu-[\w-]{8}\.(m4a|mp3|wav)$/; // the menu song, over a megabyte
 
 /** The answer files keep their names from build to build; their first line says which version they are ("//1a2b3c"). */
 const answers = (url) => url.includes("/assets/answers/");
@@ -47,7 +48,8 @@ async function saveShell(html) {
   const manifest = await chunks();
   if (!manifest.length) throw new Error("no asset-manifest.json");
   const need = [...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map((m) => here(m[1])).concat(manifest.map(([u]) => u).filter((u) => !u.includes("/answers/")));
-  for (const url of new Set(need)) if (!(HASHED.test(url) && (await cache.match(url, ANY)))) await save(cache, url);
+  // The menu song loads once somebody turns the sound on, and is kept then: never on a first visit.
+  for (const url of new Set(need)) if (!SONG.test(url) && !(HASHED.test(url) && (await cache.match(url, ANY)))) await save(cache, url);
   if (!(await saveAll(cache, manifest.filter(([u]) => u.endsWith(".txt")), 4))) throw new Error("not every prompt's answers"); // the lists follow later
   await cache.put(here("./"), new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }));
   // Scripts of older builds stay for a while (a tab opened before a deploy still wants them), then go, oldest first.
