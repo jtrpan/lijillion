@@ -77,7 +77,9 @@ input:focus-visible { outline-offset: 1px; }
 .card-row { position: relative; }
 .card-rope { position: absolute; inset: -68px 0 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(transparent, #000 25% 70%, transparent); }
 .card-rope .rope { top: 0; bottom: 0; right: 62.5px; }
-.glass { display: none; }
+/* Phones: a slim edge of glass for his boots, just left of the rope (his soles are 46 px left of it, he faces left), behind the cards. */
+.glass { position: absolute; top: 0; bottom: 0; right: 146px; width: 14px; overflow: hidden; border-inline: 2px solid #3a2a4a; opacity: 0.9; }
+.glass i { position: absolute; inset: auto 0 0; height: 420lvh; background: linear-gradient(#3a2a4a 0 3px, transparent 3px) 0 0 / 100% 92px, linear-gradient(115deg, #2a1d3a 0 38%, #5a3d5c 38% 46%, #2a1d3a 46% 54%, #4a3050 54% 58%, #211630 58%) 0 0 / 100% 184px; will-change: transform; transform: translateY(calc(var(--h) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
 .rappel { width: 128px; height: 128px; pointer-events: none; transform-origin: 50% -140px; animation: sway 3.4s ease-in-out infinite alternate; }
 @keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
 /* He is drawn dark: a warm lantern glow behind him keeps him readable on the night tower. */
@@ -93,8 +95,8 @@ input:focus-visible { outline-offset: 1px; }
 /* Room beside the panels: the climber hangs there, by a wall of glass that slides past. */
 @media (min-width: 1120px) {
   .ropes .rope { right: auto; bottom: 0; left: calc(50% + 440px); }
-  .glass { display: block; position: absolute; top: 0; bottom: 0; left: calc(50% + 330px); width: 64px; overflow: hidden; border-inline: 3px solid #1d3a5c; opacity: 0.92; }
-  .glass i { position: absolute; inset: auto 0 0; height: 420lvh; background: linear-gradient(#1d3a5c 0 4px, transparent 4px) 0 0 / 100% 92px, linear-gradient(90deg, transparent 27px, #1d3a5c 27px 30px, transparent 30px), linear-gradient(115deg, #163252 0 38%, #2a5f86 38% 46%, #163252 46% 54%, #21507a 54% 58%, #12294a 58%) 0 0 / 100% 184px; will-change: transform; transform: translateY(calc(var(--h) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
+  .glass { right: auto; left: calc(50% + 330px); width: 64px; border-inline-width: 3px; opacity: 0.92; }
+  .glass i { background: linear-gradient(#3a2a4a 0 4px, transparent 4px) 0 0 / 100% 92px, linear-gradient(90deg, transparent 27px, #3a2a4a 27px 30px, transparent 30px), linear-gradient(115deg, #2a1d3a 0 38%, #5a3d5c 38% 46%, #2a1d3a 46% 54%, #4a3050 54% 58%, #211630 58%) 0 0 / 100% 184px; }
   .card-rope { display: none; }
   .card-row { position: static; }
   .rappel-round, .rappel-card { position: absolute; margin: 0; left: calc(50% + 376px); right: auto; bottom: auto; top: 150px; }
