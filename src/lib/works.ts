@@ -15,12 +15,12 @@ export interface Titles {
   first: Map<string, string[]>;
   /** The best-known artists, by key: "Adele" on its own is no song. */
   artists: Map<string, string>;
-  /** Down to here (the Final Blows) an everyday title ("Hello", "Stay") counts on its own: everybody knows which song that is. */
-  hits: number;
   /** What people call them ("dark side"): enough, however everyday the words are. */
   called: Set<string>;
 }
 
+/** An everyday title counts on its own down to this place: "Zombie" and "Halo" are songs that everybody knows. Two or three such words are less of a guess ("Space Song"). */
+const HIT = 1000, PHRASE = 2500;
 /** Typos in a bare title are fixed down to this place; with the artist next to it, everywhere. */
 const TYPOS = 12_000;
 const ARTISTS = 4000;
@@ -79,7 +79,7 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     if (a.points) valid.push(a);
     for (const t of [title, ...(a.aliases ?? [])]) at.set(key(t), [...(at.get(key(t)) ?? []), work]);
   }
-  return { exact, spelt: new Map(), stems: new Map(), bare: new Map(), byFirst: new Map(), loose: [], byWord: new Map(), last: new Set(), tailed: new Map(), size: exact.size, valid, titles: { at, first, artists, hits: schooler, called } };
+  return { exact, spelt: new Map(), stems: new Map(), bare: new Map(), byFirst: new Map(), loose: [], byWord: new Map(), last: new Set(), tailed: new Map(), size: exact.size, valid, titles: { at, first, artists, called } };
 }
 
 /** Is that this artist? The title is right already, so part of the name ("Kendrick") or a typo in it is enough. */
@@ -112,7 +112,7 @@ export const titleAndArtist = (input: string) => pairs(input)[0];
 const hit = (work: Work, how: "exact" | "list" | "fuzzy" = "list", fix?: string, shared?: string): Match => ({ kind: "hit", a: work.a, how, fix, shared });
 
 export function matchWork(ix: Index, input: string): Match {
-  const { at, first, artists, hits, called } = ix.titles!, k = key(input), w = norm(input).split(" ");
+  const { at, first, artists, called } = ix.titles!, k = key(input), w = norm(input).split(" ");
   const full = ix.exact.get(k);
   if (full) return { kind: "hit", a: full.a, how: full.how };
   const said = pairs(input);
@@ -125,7 +125,7 @@ export function matchWork(ix: Index, input: string): Match {
   const all = at.get(k);
   if (all) {
     const [top] = all;
-    if (top.place > hits && easy(w) && !called.has(k)) return { kind: "generic" };
+    if (top.place > (w.length < 2 ? HIT : PHRASE) && easy(w) && !called.has(k)) return { kind: "generic" };
     // Somebody else's song of that name pays more: they get to see whose this one is, and can change it.
     const other = all.find((x) => x.a.points !== top.a.points && x.a.points);
     return other ? hit(top, "list", top.a.text, top.by) : hit(top);
