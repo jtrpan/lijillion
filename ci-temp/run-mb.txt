@@ -1,3 +1,2 @@
-scripts/streams/musicbrainz.mjs wikidata
-scripts/streams/musicbrainz.mjs solos
-scripts/streams/musicbrainz.mjs albums
+scripts/streams/musicbrainz.mjs old
+scripts/streams/musicbrainz.mjs new
