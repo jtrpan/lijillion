@@ -30253,7 +30253,9 @@
       "spike",
       "wall",
       "Slicewire Grenade",
-      "Slicewire"
+      "Slicewire",
+      "hailfire",
+      "grappling hook"
     ],
     "reject": [
       "nova bomb",
