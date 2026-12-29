@@ -155,7 +155,7 @@ how many listeners a podcast has, so the prompt says "popular" and no number.
 | typed | what happens |
 |---|---|
 | "Blinding Lights" | counts as its most streamed song, and the result says whose and how often it was played |
-| "Hello by Adele", "Adele - Hello", "Hello, Adele", "hello adele" | that song. Part of the artist's name is enough ("Kendrick"), and one of them if it took two |
+| "Hello by Adele", "Adele - Hello", "Hello, Adele", "hello adele" | that song. Part of the artist's name is enough ("Kendrick"), one of them if it took two, or a guest: "Uptown Funk by Bruno Mars" is Mark Ronson's |
 | "Hello" | two artists have one and they pay differently: "Hello by Adele" goes in the box, like a last name that several people have. Enter takes it |
 | "Home", "I Love You", "Daniel" | one word, or a few that are under ten letters together, all of them everyday words or a first name (`easy`): it counts alone when it's one of the 1,000 best-known titles there (2,500 for a few words; `famous` in the list file sets it lower where people know fewer, like this year's albums), otherwise "“Home” could be anybody's. Whose is it?", with "Home by " in the box. The same words whether or not the list has one, so nobody finds out by trying |
 | "Frozen soundtrack", "The Lion King by Disney" | the soundtrack, because who knows who made it? |

@@ -54,3 +54,5 @@ export const FACTS = {
   JOY: ["", "2021"], "D.O.": ["", "2021"], XIUMIN: ["", "2022"], CHUU: ["", "2023"], JAEHYUN: ["", "2022"],
   "Miley Cyrus": ["F"], "Demi Lovato": ["F"], "Hikaru Utada": ["F"], "Janelle Monáe": ["F"], // non-binary on both, and they go by she/her too
 };
+/** Whose song it is where a title on Spotify has it the wrong way round: "Obsessed (feat. Mariah Carey)" is on Gucci Mane's page. */
+export const MAKERS = { Obsessed: "Mariah Carey" };

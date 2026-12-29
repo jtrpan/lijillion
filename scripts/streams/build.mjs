@@ -42,9 +42,18 @@ const inTitle = (t) => [...t.matchAll(/[([](?:feat|ft|featuring|with)\.? ([^)\]]
 const tracks = once(tracksOf);
 /** Who made the songs that kworb only has on a guest's page (dump.mjs, leads): [name, nobody else on it]. */
 const leads = once(() => facts("leads.json.gz")), leadOf = (t) => (t.lead.size ? undefined : [...t.feat].map((a) => leads()[`${a}|${t.k}`]).find(Boolean));
-const names = (l) => nameOf([...l].map((a) => byShort().get(a)).filter(Boolean).sort((a, b) => a.place - b.place).map((a) => a.name));
-/** Whose track it is. When kworb doesn't follow them we only know who features on it. */
-const maker = (t) => (t.lead.size ? names(t.lead) : leadOf(t)?.[0] ?? `someone feat. ${names(t.feat)}`);
+/** Their names, best known first. Not "Macklemore & Ryan Lewis" and Macklemore and Ryan Lewis. */
+const each = (l) => { const all = [...new Map([...l].map((a) => byShort().get(a)).filter(Boolean).sort((a, b) => a.place - b.place).map((a) => [key(a.name), a.name])).values()]; return all.filter((n) => !all.some((m) => m !== n && m.split(/ & |, /).some((x) => key(x) === key(n)))); };
+const names = (l) => nameOf(each(l));
+/** Whose track it is, and who else is on it. When kworb doesn't follow whoever made it, we only know the guests. "We Found Love (feat. Rihanna)" is on Rihanna's page like one of her own: there the title says who's the guest. */
+const cast = (t) => {
+  if (t.cast) return t.cast;
+  const said = inTitle(t.title).flatMap((x) => x.split(/\s*(?:,|&| and | x )\s*/i)).filter(Boolean), guest = new Set(said.map(key)), lead = each(t.lead), mine = lead.filter((n) => (NICK.MAKERS[t.s.name] ? NICK.MAKERS[t.s.name] === n : !guest.has(key(n)))), from = leadOf(t);
+  const by = lead.length ? nameOf(mine.length ? mine : lead) : from?.[0] ?? `someone feat. ${names(t.feat)}`, taken = new Set([by, ...(lead.length || from ? by.split(/ & |, /) : [])].map(key));
+  const all = new Map([...lead.filter((n) => mine.length && !mine.includes(n)), ...(from?.[1] ? [] : each(t.feat)), ...said].map((n) => [key(n), n]));
+  return (t.cast = { by, guests: [...all].filter(([k, n]) => k && !taken.has(k) && !n.split(/ & |, /).some((x) => taken.has(key(x)))).map(([, n]) => n) });
+};
+const maker = (t) => cast(t).by;
 /** Every song: its versions (live, remix, remaster) fold into the most played one. */
 const songs = once(() => {
   const out = [];
@@ -57,16 +66,16 @@ const songs = once(() => {
     }
     out.push(...here);
   }
-  return out.sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: maker(x.versions[0]) }));
+  return out.sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: maker(x.versions[0]), guests: [...new Set(x.versions.slice(0, 4).flatMap((t) => cast(t).guests))] }));
 });
 /** Every song somebody features on. When that's only so on another version, it goes by that: "Blinding Lights (Remix)". */
 const features = once(() => songs().flatMap((x) => {
-  const guests = (t) => (t.feat.size && !leadOf(t)?.[1] ? names(t.feat) : inTitle(t.title).join(" & "));
+  const guests = (t) => (cast(t).guests.length ? nameOf(cast(t).guests) : "");
   const t = x.versions.find((v) => guests(v));
   if (!t) return [];
   const main = t === x.versions[0], kind = t.title.match(/\b(remix|live|acoustic|version|edit)\b/i)?.[1];
   if (!main && !kind) return [];
-  return [{ ...x, by: maker(t), n: t.n, title: main ? x.title : `${x.title} (${kind[0].toUpperCase()}${kind.slice(1).toLowerCase()})`, others: main ? x.others : [], k: main ? x.k : titleKey(`${x.title} ${kind}`), guest: guests(t) }];
+  return [{ ...x, by: maker(t), n: t.n, title: main ? x.title : `${x.title} (${kind[0].toUpperCase()}${kind.slice(1).toLowerCase()})`, others: main ? x.others : [], k: main ? x.k : titleKey(`${x.title} ${kind}`), guest: guests(t), guests: cast(t).guests }];
 }).sort((a, b) => b.n - a.n));
 const HITS = /\b(tour|live|setlist|setlists?|hits|collections?|best|essentials?|favou?rites|singles|greatest|unplugged|playlist|years|remix(es)?|summer|mix)\b/i;
 /** Every album with a million streams or more: editions fold into the most played one. It's whoever's page has the most of its streams on it, the others only guest. */
@@ -92,7 +101,7 @@ const albums = once(() => {
   return [...found.values()].flat().sort((a, b) => fame(b) - fame(a));
 });
 /** One line of a list. Another name for it doesn't count when the same artist has something that's really called that ("GUTS" next to "GUTS (spilled)"). */
-const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra, x.score ? "s" : ""].join("\t").replace(/\t+$/, "");
+const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra, x.score ? "s" : "", x.guests?.length ? (nameOf(x.guests) === extra ? "=" : x.guests.slice(0, 8).join("|")) : ""].join("\t").replace(/\t+$/, "");
 const lines = (l, n, extra) => { const all = new Set(l.map((x) => `${x.k}|${x.by}`)); return l.map((x) => row(x, n(x), extra?.(x), all)); };
 const kworbYear = once(() => yearsOf(load("years.tsv.gz").split("\n").map((l) => l.split("\t"))));
 const KWORB = "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners";

@@ -6,7 +6,7 @@ import { isCommon, isFirstName, isGeneric, type Works } from "./lists.ts";
 import { budget, distance, type Entry, type Index, key, type Match, norm, POINTS } from "./match.ts";
 
 /** One song or album. */
-interface Work { a: Answer; title: string; by: string; /** In its list. Written by hand in prompts.ts: 0, as well known as any. */ place: number; /** The music of a film, a game or a musical. */ score?: boolean }
+interface Work { a: Answer; title: string; by: string; /** In its list. Written by hand in prompts.ts: 0, as well known as any. */ place: number; /** The music of a film, a game or a musical. */ score?: boolean; /** Who else is on it: "Uptown Funk by Bruno Mars" is Mark Ronson's. */ guests?: string }
 /** What a songs or albums prompt has on top of the usual index. */
 export interface Titles {
   /** Title key → everything called that, most streamed first. */
@@ -51,12 +51,12 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
   let place = 0;
   for (const row of works.rows) {
     if (!(++place & 63)) yield;
-    const [title, by, num, more, extra, score] = row.split("\t"), text = workName(title, by), k = key(text);
+    const [title, by, num, more, extra, score, guests] = row.split("\t"), text = workName(title, by), k = key(text);
     const tier = place <= schooler ? "schooler" : place <= schooler + rare ? "rare" : "deep-cut";
     const mine = hand.get(key(title))?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = works.say(num, extra), a: Answer = mine ?? { text, tier, points: POINTS[tier], stat };
     if (mine) HAND.set(mine, stat);
     if (exact.has(k)) continue;
-    const work: Work = { a, title, by, place: mine ? 0 : place, score: !!score };
+    const work: Work = { a, title, by, place: mine ? 0 : place, score: !!score, guests: guests === "=" ? extra.replace(/ & |, /g, "|") : guests };
     exact.set(k, { a, k, w: [], how: mine ? "exact" : "list", s: text });
     if (mine) here.add(mine), exact.set(key(mine.text), exact.get(k)!);
     if (a.points) valid.push(a);
@@ -123,10 +123,11 @@ export function matchWork(ix: Index, input: string): Match {
   const { at, first, artists, called, halves, famous } = ix.titles!, k = key(input), w = norm(input).split(" ");
   const full = ix.exact.get(k);
   if (full) return { kind: "hit", a: full.a, how: full.how };
-  const said = pairs(input), theirs = (t: string, by: string) => at.get(t)?.find((x) => isBy(x, by)) ?? halves.get(t)?.find((x) => isBy(x, by));
+  const said = pairs(input), theirs = (t: string, by: string) => { const l = [...(at.get(t) ?? []), ...(halves.get(t) ?? [])]; return l.find((x) => isBy(x, by)) ?? l.find((x) => x.guests?.split("|").some((g) => isBy({ by: g }, by))); };
   const score = input.match(SCORE)?.[1], film = score ?? said.find(([, by]) => STUDIO.test(by.trim()))?.[0];
   const of = film ? [...(at.get(key(film)) ?? []), ...(halves.get(key(film)) ?? [])] : [], made = of.find((x) => x.score) ?? (score && !easy(norm(film!).split(" ")) ? of[0] : undefined);
   if (made) return hit(made);
+  if (film && !score) return matchWork(ix, film); // "Let It Go by Disney"
   let wrong: Match | undefined;
   for (const [title, by] of said) {
     const all = at.get(key(title)), work = theirs(key(title), by);

@@ -729,7 +729,7 @@ test("the tower's zones sit where real matches reach, and each still shows its o
 
 // ── songs, albums and artists (works.ts, lists.ts, musicbrainz.ts) ───────────
 const SONGS = ["Blinding Lights\tThe Weeknd\t5400", "Hello\tAdele\t4100", "Die With A Smile\tBruno Mars & Lady Gaga\t3300", "MONTERO (Call Me By Your Name)\tLil Nas X\t2100\tMONTERO|Call Me By Your Name", "Stand by Me\tBen E. King\t1500",
-  ...Array.from({ length: 1500 }, (_, i) => `Zq${i} Filler\tNobody ${i}\t${900 - i * 0.4}`), "Hello\tLionel Richie\t298", "Home\tMichael Bublé\t296", "Switchblade\taespa\t260", "HUMBLE.\tKendrick Lamar\t251"];
+  ...Array.from({ length: 1500 }, (_, i) => `Zq${i} Filler\tNobody ${i}\t${900 - i * 0.4}`), "Hello\tLionel Richie\t298", "Home\tMichael Bublé\t296", "Uptown Funk\tMark Ronson\t295\t\t\t\tBruno Mars", "Switchblade\taespa\t260", "HUMBLE.\tKendrick Lamar\t251"];
 registerList({ name: "TEST_SONGS", source: "made up", tiers: {}, say: "{s} Spotify streams", works: SONGS });
 const song: Prompt = { id: "test-song", category: "Music", prompt: "Name a song", alsoValid: "TEST_SONGS", answers: [{ text: "Blinding Lights by The Weeknd", tier: "plankton", points: 10, note: "Of course." }] };
 
@@ -763,6 +763,7 @@ test("songs: an everyday title nobody could place needs its artist, whether or n
   assert.equal(says("home by michael buble").matched, "Home by Michael Bublé");
   assert.equal(says("humble by kendrick").matched, "HUMBLE. by Kendrick Lamar");
   assert.match(says("hello by drake").message, /not by drake/i);
+  assert.equal(says("uptown funk by bruno mars").matched, "Uptown Funk by Mark Ronson"); // a guest is enough
   assert.match(says("adele").message, /What's it called/);
   assert.equal(says("switchblade").matched, "Switchblade by aespa"); // no everyday word, and only one song
 });
