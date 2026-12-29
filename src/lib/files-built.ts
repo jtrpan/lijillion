@@ -22,9 +22,9 @@ export const askAgain = () => asked.forEach((url) => void fetch(url).catch(() =>
 async function read<T>(file: string, s: Slices, each: (piece: T) => void) {
   const v = lijillion.files[file];
   const get = async (init?: RequestInit) => {
-    const url = new URL(`answers/${file}?v=${v}`, HERE).href, r = await fetch(url, init);
+    const r = await fetch(new URL(`answers/${file}?v=${v}`, HERE), init);
     if (!r.ok) throw new Error(`${r.status} ${file}`);
-    asked.add(url);
+    asked.add(r.url);
     return r.text();
   };
   let text = await get();
