@@ -1,2 +1,0 @@
-scripts/streams/musicbrainz.mjs reissues
-scripts/streams/musicbrainz.mjs leads
