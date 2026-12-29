@@ -7721,7 +7721,8 @@
       "eva",
       "gorath",
       "sin lee",
-      "edward light"
+      "edward light",
+      "dripy"
     ],
     "reject": [
       "Gandalf",
@@ -29278,7 +29279,12 @@
       "celerity",
       "lesser celerity",
       "moment of prescience",
-      "fortunes favor"
+      "fortunes favor",
+      "nap",
+      "skip day",
+      "sands of time",
+      "repeat action",
+      "paradox"
     ],
     "reject": [
       "Fireball",
@@ -29709,7 +29715,11 @@
       "fizzy lifting drink",
       "regular lantern",
       "lantern",
-      "poison potion"
+      "poison potion",
+      "essence of the infinite",
+      "firespike",
+      "branding iron",
+      "magic mirror"
     ],
     "reject": [
       "Bag of holding",
@@ -33773,7 +33783,12 @@
       "big semih",
       "deathwing",
       "murloc language",
-      "ten paths"
+      "ten paths",
+      "blood magic",
+      "nazar",
+      "the ogre",
+      "the league",
+      "riddles"
     ],
     "reject": [
       "Annabelle",
@@ -33797,7 +33812,10 @@
       "ritoru",
       "nat 1 table",
       "thieves cant",
-      "quick nap"
+      "quick nap",
+      "minotaur",
+      "bandits",
+      "too many enemies"
     ],
     "reject": [
       "Dragon",
@@ -33822,7 +33840,10 @@
       "lay on hands",
       "2500 gold",
       "villains",
-      "missing kids"
+      "missing kids",
+      "toby",
+      "riverside",
+      "ring of haste"
     ],
     "reject": [
       "Goblin",
