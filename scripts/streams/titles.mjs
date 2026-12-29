@@ -42,11 +42,11 @@ export const calls = (title) => {
   return [...out].filter((x) => x && x !== name && x.length > 2 && titleKey(x));
 };
 
-/** kworb's own year for a track, from its lists of the most streamed songs of each year or decade: the same title, and the same number of streams. A re-release gets a new year there, so only the old ones are sure. */
+/** kworb's own year for a track, from its lists of the most streamed songs of each year or decade: the same artist, the same title, and the same number of streams. A re-release gets a new year there, so only the old ones are sure. */
 export const yearsOf = (rows) => {
   const at = new Map();
-  for (const [y, n, song] of rows) { const k = titleKey(named(song.replace(/^.*? - /, "")).name); at.set(k, [...(at.get(k) ?? []), [+y, +n]]); }
-  return (title, n) => (at.get(titleKey(named(title).name)) ?? []).filter(([, m]) => Math.abs(m - n) < n * 0.02).map(([y]) => y).sort()[0];
+  for (const [y, n, song] of rows) { const [, by, title] = song.match(/^(.*?) - (.*)$/) ?? [, "", song], k = titleKey(named(title).name); at.set(k, [...(at.get(k) ?? []), [+y, +n, titleKey(by)]]); }
+  return (title, n, who) => (at.get(titleKey(named(title).name)) ?? []).filter(([, m, by]) => Math.abs(m - n) < n * 0.02 && who.some((x) => titleKey(x) === by)).map(([y]) => y).sort()[0];
 };
 
 /** Every track with 9 million streams or more. It's on the page of every artist on it, often under another number and counted a few days apart: so the same number, or the same title with nearly the same count. */

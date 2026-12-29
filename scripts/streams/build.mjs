@@ -171,6 +171,8 @@ const outIn = (x) => {
   const last = (l, guest) => [...l].map((a) => day(a, guest)).filter((d) => d >= "1900").sort().at(-1);
   return NICK.YEARS[own] ?? last(lead) ?? last(feat, true);
 };
+/** The year kworb files it under: its own, not that of another song by one of its guests. */
+const kworbs = (x) => { const [main] = x.versions, own = main.lead.size ? main.lead : main.feat; return x.versions.filter((t) => [...t.lead, ...(main.lead.size ? [] : t.feat)].some((a) => own.has(a))).map((t) => kworbYear()(t.title, t.n, [...t.lead, ...t.feat].map((a) => byShort().get(a)?.name ?? ""))).filter(Boolean).sort()[0]; };
 /** "Beautiful Things" is Benson Boone's, from 2024. On a list of songs from 2025 it doesn't count for whoever else has one: they'd have to say whose they mean. */
 const notTheirs = (l, everything) => {
   const top = new Map(), here = new Set(l.map((x) => `${x.k}|${x.by}`));
@@ -202,12 +204,12 @@ const LISTS = {
   },
   SONGS_PRE_2010() {
     const DECADE = { 2005: "2005-2009", 2000: "2000-2004", 1990: "the 90s", 1980: "the 80s", 1970: "the 70s", 1960: "the 60s", 1950: "the 50s" };
-    const year = (x) => { const y = outIn(x)?.slice(0, 4); return y && y < "2010" ? y : x.versions.map((t) => DECADE[kworbYear()(t.title, t.n)]).find(Boolean); };
+    const year = (x) => { const y = outIn(x)?.slice(0, 4); return y && y < "2010" ? y : DECADE[kworbs(x)]; };
     const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: year(x) })).filter((x) => x.year);
     return { source: `${KWORB}; the years from MusicBrainz, and from kworb.net's lists of the most streamed songs by year`, method: "Songs with 10 million Spotify streams or more that MusicBrainz has a recording of from before 2010, or that kworb files there. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(notTheirs(l, songs()), (x) => M(x.n), (x) => x.year) };
   },
   SONGS_2025_2026() {
-    const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: outIn(x)?.slice(0, 4) })).filter((x) => (x.year === "2025" || x.year === "2026") && !x.versions.some((t) => kworbYear()(t.title, t.n) < 2025));
+    const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: outIn(x)?.slice(0, 4) })).filter((x) => (x.year === "2025" || x.year === "2026") && !(kworbs(x) < 2025));
     return { famous: 500, source: `${KWORB}; the years from MusicBrainz`, method: "Songs with 10 million Spotify streams or more whose first recording on MusicBrainz is from 2025 or 2026. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(notTheirs(l, songs()), (x) => M(x.n), (x) => x.year) };
   },
   ALBUMS_LONG() {
