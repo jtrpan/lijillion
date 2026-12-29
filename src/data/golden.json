@@ -33510,103 +33510,151 @@
       "Road trip"
     ]
   },
-  "artist-not-from-us": {
+  "alex-old-campaign": {
     "accept": [
-      "nickelback",
-      "rammstein",
-      "babymetal",
-      "bts",
-      "aespa",
-      "daft punk",
-      "the tragically hip",
-      "stromae",
-      "21 savage",
-      "nicki minaj",
-      "ado",
-      "måneskin",
-      "sabaton"
+      "rat king",
+      "patches",
+      "wulfrik",
+      "kazakus",
+      "tony",
+      "solia",
+      "ostwald",
+      "murloc queen",
+      "pedro",
+      "talking rat",
+      "big semih",
+      "deathwing",
+      "murloc language",
+      "ten paths"
     ],
     "reject": [
-      "Taylor Swift",
-      "Metallica",
-      "Zach Bryan",
-      "asdfgh"
+      "Annabelle",
+      "Roanoke",
+      "A mayor",
+      "Emperor",
+      "Sword",
+      "Potion",
+      "Goblin",
+      "Wizard"
     ]
   },
-  "artist-not-from-korea": {
+  "matt-old-campaign": {
     "accept": [
-      "drake",
-      "metallica",
-      "rammstein",
-      "katseye",
-      "toby fox",
-      "alexisonfire",
-      "ado",
-      "lisa blackpink",
-      "rush band",
-      "The Who",
-      "muse band"
+      "fountain of youth",
+      "turtle man",
+      "ramen",
+      "cough twice",
+      "kristoff",
+      "purple guy",
+      "ritoru",
+      "nat 1 table",
+      "thieves cant",
+      "quick nap"
     ],
     "reject": [
-      "BLACKPINK",
-      "aespa",
-      "BTS",
-      "PSY",
-      "asdfgh"
-    ],
-    "ask": [
-      "lisa",
-      "rush",
-      "muse"
+      "Dragon",
+      "Goblin",
+      "Sword",
+      "God",
+      "Letter",
+      "Key",
+      "Tavern",
+      "Castle"
     ]
   },
-  "artist-since-2021": {
+  "cam-campaign": {
     "accept": [
-      "olivia rodrigo",
-      "newjeans",
-      "babymonster",
-      "huntrix",
-      "illit",
-      "ive",
-      "katseye",
-      "ice spice",
-      "d4vd"
+      "werewolf",
+      "trosthaven",
+      "dragon tpk",
+      "no visuals",
+      "spider nest",
+      "valmar",
+      "blink dog",
+      "lay on hands",
+      "2500 gold",
+      "villains",
+      "missing kids"
     ],
     "reject": [
-      "aespa",
-      "Drake",
-      "Billie Eilish",
-      "Chappell Roan",
-      "asdfgh"
+      "Goblin",
+      "Castle",
+      "Sword",
+      "Tavern",
+      "Vampire",
+      "Potion",
+      "Princess",
+      "Cave"
     ]
   },
-  "podcast": {
+  "berke-dnd-news": {
     "accept": [
-      "joe rogan",
-      "jre",
-      "serial",
-      "hardcore history",
-      "theo von",
-      "32 thoughts",
-      "spittin' chiclets",
-      "critical role",
-      "mbmbam",
-      "casefile",
-      "conan o'brien",
-      "stuff you should know",
-      "p1 with matt and tommy",
-      "The Read"
+      "dont be late",
+      "bomb your house",
+      "energy drinks",
+      "cnn",
+      "bdog",
+      "sat on his mic",
+      "dont kiss it",
+      "toronto",
+      "overthrow matt",
+      "nova scotia",
+      "kenku bot"
     ],
     "reject": [
-      "ottawa",
-      "bananas",
-      "james",
-      "Taylor Swift",
-      "asdfgh"
+      "Happy birthday",
+      "Homework",
+      "Pizza",
+      "Dragon",
+      "Sorry",
+      "Hello",
+      "Movie",
+      "Work"
+    ]
+  },
+  "dnd-cancelled": {
+    "accept": [
+      "gluten",
+      "sat on his mic",
+      "hungry",
+      "fell asleep",
+      "ow2",
+      "d2 raid",
+      "crackhead",
+      "pet rat",
+      "airport",
+      "headphones",
+      "scheduling"
     ],
-    "ask": [
-      "commons",
-      "read"
+    "reject": [
+      "Funeral",
+      "Weather",
+      "Snow",
+      "Girlfriend",
+      "Christmas",
+      "Dragon",
+      "Car broke down",
+      "Covid"
+    ]
+  },
+  "album-250m-streams": {
+    "accept": [
+      "divide",
+      "ttpd",
+      "rumours",
+      "hybrid theory",
+      "thriller",
+      "dark side",
+      "1989",
+      "views",
+      "minecraft",
+      "american idiot",
+      "the eminem show"
+    ],
+    "reject": [
+      "Ed Sheeran",
+      "asdfgh",
+      "rumours by adele"
     ]
   },
   "artist-5m-listeners": {
@@ -33641,6 +33689,76 @@
       "BABYMETAL",
       "my dad",
       "Hello",
+      "asdfgh"
+    ]
+  },
+  "artist-not-from-korea": {
+    "accept": [
+      "drake",
+      "metallica",
+      "rammstein",
+      "katseye",
+      "toby fox",
+      "alexisonfire",
+      "ado",
+      "lisa blackpink",
+      "rush band",
+      "The Who",
+      "muse band"
+    ],
+    "reject": [
+      "BLACKPINK",
+      "aespa",
+      "BTS",
+      "PSY",
+      "asdfgh"
+    ],
+    "ask": [
+      "lisa",
+      "rush",
+      "muse"
+    ]
+  },
+  "artist-not-from-us": {
+    "accept": [
+      "nickelback",
+      "rammstein",
+      "babymetal",
+      "bts",
+      "aespa",
+      "daft punk",
+      "the tragically hip",
+      "stromae",
+      "21 savage",
+      "nicki minaj",
+      "ado",
+      "måneskin",
+      "sabaton"
+    ],
+    "reject": [
+      "Taylor Swift",
+      "Metallica",
+      "Zach Bryan",
+      "asdfgh"
+    ]
+  },
+  "artist-since-2021": {
+    "accept": [
+      "olivia rodrigo",
+      "newjeans",
+      "babymonster",
+      "huntrix",
+      "illit",
+      "ive",
+      "katseye",
+      "ice spice",
+      "d4vd"
+    ],
+    "reject": [
+      "aespa",
+      "Drake",
+      "Billie Eilish",
+      "Chappell Roan",
       "asdfgh"
     ]
   },
@@ -33694,6 +33812,35 @@
       "BLACKPINK",
       "ABBA",
       "asdfgh"
+    ]
+  },
+  "podcast": {
+    "accept": [
+      "joe rogan",
+      "jre",
+      "serial",
+      "hardcore history",
+      "theo von",
+      "32 thoughts",
+      "spittin' chiclets",
+      "critical role",
+      "mbmbam",
+      "casefile",
+      "conan o'brien",
+      "stuff you should know",
+      "p1 with matt and tommy",
+      "The Read"
+    ],
+    "reject": [
+      "ottawa",
+      "bananas",
+      "james",
+      "Taylor Swift",
+      "asdfgh"
+    ],
+    "ask": [
+      "commons",
+      "read"
     ]
   }
 }
