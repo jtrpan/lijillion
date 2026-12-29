@@ -175,16 +175,28 @@ async function albums() {
       if (i % 40 === 0) console.log(query.slice(0, 40), i, stats());
     }
   };
-  const y26 = [];
-  await all("release-group", "firstreleasedate:[2026-01-01 TO 2026-12-31] AND primarytype:(album OR ep)", (g) => y26.push({ t: g.title, d: g["first-release-date"], p: g["primary-type"], s: g["secondary-types"], a: by(g) }));
+  /** Soundtracks ("Grand Theft Auto VI: The Album") and Now That's What I Call Music are by "Various Artists", who aren't anybody on Spotify. */
+  const various = async (what, query, each) => {
+    for (let at = 0, count = 1; at < Math.min(count, 3000); at += 100) {
+      const d = await search(what, `${query} AND arid:89ad4ac3-39f7-470e-963a-56509c546377`, at);
+      count = d.count;
+      d[`${what}s`].forEach(each);
+    }
+    console.log("various artists:", query.slice(0, 60), stats());
+  };
+  const y26 = [], thisYear = (g) => y26.push({ t: g.title, d: g["first-release-date"], p: g["primary-type"], s: g["secondary-types"], a: by(g) });
+  await all("release-group", "firstreleasedate:[2026-01-01 TO 2026-12-31] AND primarytype:(album OR ep)", thisYear);
+  await various("release-group", "firstreleasedate:[2026-01-01 TO 2026-12-31] AND primarytype:(album OR ep) AND secondarytype:soundtrack", thisYear);
   save("mb-2026.json.gz", y26);
   console.log("2026:", y26.length, stats());
   for (const [name, tracks] of [["long", "[21 TO 400]"], ["short", "[1 TO 5]"]]) {
     const groups = {}; // release group → { t: title, p: type, a: artists, r: its editions of that length: [tracks, title, date], n: how many editions it has in all, d: first date }
-    await all("release", `tracks:${tracks} AND status:official AND primarytype:(album OR ep)`, (r) => {
+    const add = (r) => {
       const g = r["release-group"], o = (groups[g.id] ??= { t: g.title, p: g["primary-type"], s: g["secondary-types"], a: by(r), r: [] });
       o.r.push([r["track-count"], r.title === g.title ? "" : r.title, r.date?.slice(0, 4) ?? ""]);
-    });
+    };
+    await all("release", `tracks:${tracks} AND status:official AND primarytype:(album OR ep)`, add);
+    if (name === "long") for (const which of ['release:"now thats what i call"', 'release:"now that\'s what i call"', "secondarytype:soundtrack"]) await various("release", `${which} AND tracks:${tracks} AND status:official AND primarytype:album`, add);
     save(`mb-${name}.json.gz`, groups);
     console.log(name, Object.keys(groups).length, stats());
     for (const c of chunks(Object.keys(groups), 100)) for (const g of (await search("release-group", `rgid:(${c.join(" OR ")})`))["release-groups"]) Object.assign(groups[g.id] ?? {}, { n: g.count, d: g["first-release-date"]?.slice(0, 4) });

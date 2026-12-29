@@ -135,19 +135,28 @@ const people = once(() => {
   }));
 });
 
+/** Who made an album on MusicBrainz: the ones we know, and their names. A soundtrack by "Various Artists" is by whoever kworb has it under. */
+function makers(g, title) {
+  const who = g.a.map(([id]) => id && byShort().get(id)).filter(Boolean);
+  if (who.length) return { who, by: nameOf(g.a.map(([id, name]) => byShort().get(id)?.name ?? name)) };
+  if (g.a[0]?.[1] !== "Various Artists") return;
+  const x = albums().find((x) => x.k === titleKey(album(title)));
+  return x ? { who: [...x.who].map((a) => byShort().get(a)), by: x.by } : { who: [], by: "Various Artists" };
+}
+
 /** Every album's streams, by artist and title. */
 const plays = once(() => new Map(albums().flatMap((x) => [...x.who].map((a) => [`${a}|${x.k}`, x]))));
 /** The albums MusicBrainz has with so many tracks. When only a special edition is that long, that one counts, by its full name ("Abbey Road (Super Deluxe Edition)"). */
 function byTracks(file) {
   const out = new Map();
   for (const g of Object.values(facts(file))) {
-    const who = g.a.map(([id]) => id && byShort().get(id)).filter(Boolean);
-    if (!who.length) continue;
-    const by = nameOf(g.a.map(([id, name]) => byShort().get(id)?.name ?? name)), usual = g.r.length >= 0.4 * (g.n ?? g.r.length), count = (l) => { const n = new Map(); for (const [k] of l) n.set(k, (n.get(k) ?? 0) + 1); return [...n].sort((a, b) => b[1] - a[1])[0][0]; };
+    const made = makers(g, g.t);
+    if (!made) continue;
+    const { who, by } = made, usual = g.r.length >= 0.4 * (g.n ?? g.r.length), count = (l) => { const n = new Map(); for (const [k] of l) n.set(k, (n.get(k) ?? 0) + 1); return [...n].sort((a, b) => b[1] - a[1])[0][0]; };
     const editions = usual ? [[album(g.t), g.r]] : [...new Set(g.r.map((r) => r[1]).filter((t) => t && titleKey(t) !== titleKey(g.t) && titleKey(t) !== titleKey(album(t))))].map((t) => [t, g.r.filter((r) => r[1] === t)]);
     for (const [title, l] of editions) {
       const k = titleKey(title), id = `${k}|${by}`, x = who.map((a) => plays().get(`${a.short}|${titleKey(album(title))}`)).find(Boolean);
-      if (k && !out.has(id)) out.set(id, { title, others: usual ? x?.others : [], k, by, n: x?.n ?? 0, place: Math.min(...who.map((a) => a.place)), count: count(l) });
+      if (k && !out.has(id)) out.set(id, { title, others: usual ? x?.others : [], k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), count: count(l) });
     }
   }
   return lines([...out.values()].sort((a, b) => b.n - a.n || a.place - b.place), (x) => String(x.count));
@@ -195,11 +204,11 @@ const LISTS = {
   ALBUMS_2026() {
     const seen = new Set(), l = [];
     for (const g of Object.values(facts("mb-2026.json.gz"))) {
-      const who = g.a.map(([id]) => id && byShort().get(id)).filter(Boolean), k = titleKey(album(g.t)), by = nameOf(g.a.map(([id, name]) => byShort().get(id)?.name ?? name));
-      if (!who.length || !k || seen.has(`${k}|${by}`) || (g.d.length > 4 && g.d > today)) continue;
+      const { who, by } = makers(g, g.t) ?? {}, k = titleKey(album(g.t));
+      if (!who || !k || seen.has(`${k}|${by}`) || (g.d.length > 4 && g.d > today)) continue;
       seen.add(`${k}|${by}`);
       const x = who.map((a) => plays().get(`${a.short}|${k}`)).find(Boolean);
-      l.push({ title: album(g.t), others: x?.others, k, by, n: x?.n ?? 0, place: Math.min(...who.map((a) => a.place)), when: g.d.length > 4 ? when(g.d) : "2026" });
+      l.push({ title: album(g.t), others: x?.others, k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), when: g.d.length > 4 ? when(g.d) : "2026" });
     }
     l.sort((a, b) => b.n - a.n || a.place - b.place);
     return { source: "MusicBrainz: every album and EP first released in 2026 by an artist with 500,000+ monthly listeners; the streams from kworb.net", method: "Most streamed first, then by how well known the artist is.", say: "out {x}[, {s} Spotify streams]", works: lines(l, (x) => (x.n ? M(x.n) : ""), (x) => x.when) };
