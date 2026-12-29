@@ -34242,5 +34242,87 @@
       "asdfgh",
       "song"
     ]
+  },
+  "song-pre-2010": {
+    "accept": [
+      "smells like teen spirit",
+      "halo theme",
+      "axel f",
+      "Crazy by Gnarls Barkley",
+      "stairway to heaven",
+      "take on me",
+      "dragostea din tei",
+      "numa numa",
+      "through the fire and flames",
+      "hey ya",
+      "la bamba",
+      "99 red balloons",
+      "tubthumping"
+    ],
+    "reject": [
+      "Shape of You",
+      "Uptown Funk",
+      "Queen",
+      "asdfgh",
+      "Espresso"
+    ]
+  },
+  "song-2025-2026": {
+    "accept": [
+      "golden",
+      "ordinary",
+      "the fate of ophelia",
+      "manchild",
+      "dtmf",
+      "abracadabra by lady gaga",
+      "soda pop",
+      "lumiere"
+    ],
+    "reject": [
+      "APT.",
+      "birds of a feather",
+      "die with a smile",
+      "espresso",
+      "blinding lights",
+      "Sabrina Carpenter"
+    ]
+  },
+  "album-over-20-tracks": {
+    "accept": [
+      "white album",
+      "scorpion",
+      "the wall",
+      "undertale",
+      "hamilton",
+      "mellon collie",
+      "minecraft",
+      "tommy by the who",
+      "sos by sza",
+      "un verano sin ti",
+      "now that's what i call music 50",
+      "gta vi album"
+    ],
+    "reject": [
+      "Thriller",
+      "Abbey Road",
+      "Drake",
+      "asdfgh"
+    ]
+  },
+  "album-under-6-tracks": {
+    "accept": [
+      "wish you were here by pink floyd",
+      "animals by pink floyd",
+      "tubular bells",
+      "kind of blue",
+      "a love supreme",
+      "close to the edge"
+    ],
+    "reject": [
+      "Thriller",
+      "Pink Floyd",
+      "The Wall",
+      "asdfgh"
+    ]
   }
 }
