@@ -22495,7 +22495,13 @@
       "tried to talk to the reaver",
       "paid the toll with a joke",
       "blocked the doorway",
-      "wants diajosh dead"
+      "wants diajosh dead",
+      "fought the direwolves",
+      "did the ritual",
+      "went to the feast",
+      "solved the shrine",
+      "got a tracking coin",
+      "died in the raid"
     ],
     "reject": [
       "got married",
@@ -28430,7 +28436,13 @@
       "carried akio's body",
       "decorated old betsy",
       "got the deck of cards",
-      "refused the ferryman"
+      "refused the ferryman",
+      "fought the giant birds",
+      "did the ritual",
+      "went to the feast",
+      "got caught by the pigmen",
+      "got deafened",
+      "fought the hatman"
     ],
     "reject": [
       "stole a dragon"
@@ -28470,7 +28482,13 @@
       "proposed amputation",
       "introduced shiori as his girlfriend",
       "rushed back into the bathhouse",
-      "set the time"
+      "set the time",
+      "fought the giant birds",
+      "did the ritual",
+      "went to the feast",
+      "solved the shrine",
+      "got a tracking coin",
+      "fought nexum"
     ],
     "reject": [
       "cast wish"
@@ -28511,7 +28529,13 @@
       "scouted invisibly",
       "read the ledger",
       "got shanked by merrows",
-      "sampled the goo"
+      "sampled the goo",
+      "fought the giant birds",
+      "fought the direwolves",
+      "did the ritual",
+      "went to the feast",
+      "got caught by the pigmen",
+      "drank wuxia's tea"
     ],
     "reject": [
       "tamed a dragon"
@@ -28648,7 +28672,12 @@
       "blocked the arrow",
       "took the shield",
       "put on a ring",
-      "climbed out of the octopus"
+      "climbed out of the octopus",
+      "did the ritual",
+      "went to the feast",
+      "solved the shrine",
+      "got deafened",
+      "got caught by the pigmen"
     ],
     "reject": [
       "drove a car"
