@@ -106,7 +106,7 @@ test("big sourced lists: obscure real names score, wrong names miss", () => {
   assert.equal(judge(get("lol-champion"), "Locke").tier, "deep-cut"); // 2026 champion, few pro picks yet
   assert.equal(judge(get("lol-champion"), "Faker").tier, "miss");
   assert.equal(judge(get("lol-champion"), "kaisa").matched, "Kai'Sa");
-  assert.equal(judge(get("deadlock-hero"), "rat king").tier, "deep-cut");
+  assert.equal(judge(get("deadlock-hero"), "solomon").tier, "deep-cut");
   assert.equal(judge(get("programming-language"), "Go").tier, "schooler"); // hand tier beats the big list
   assert.equal(judge(get("programming-language"), "Esperanto").tier, "miss");
   assert.equal(judge(get("sens-player"), "Wayne Gretzky").tier, "miss");
