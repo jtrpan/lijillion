@@ -63923,7 +63923,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Safe Haven", tier: "deep-cut", points: 85,
         note: "A Japanese port town in the 1960s. Not very safe." },
       { text: "Klondike", tier: "deep-cut", points: 85,
-        note: "It was made for thirty tanks against thirty, in the cold." },
+        note: "Made for thirty tanks against thirty, then shrunk for normal battles in April 2026. Still cold." },
       { text: "Nordskar", tier: "deep-cut", points: 85,
         note: "A Norwegian island with a secret base on it. It came with update 2.0." },
       { text: "Mannerheim Line", tier: "deep-cut", points: 85,
