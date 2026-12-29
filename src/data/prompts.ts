@@ -33593,6 +33593,8 @@ export const PROMPTS: Prompt[] = [
         note: "50% base mana regen. World Atlas after it's had a snack." },
       { text: "Bounty of Worlds", aliases: ["Bounty"], tier: "rare", points: 60,
         note: "75% base mana regen, and it's about to turn into something better." },
+      { text: "Diadem of Songs", aliases: ["Diadem"], tier: "deep-cut", points: 85,
+        note: "1,000 mana. You can not buy it: another item has to grow up into it." },
     ],
   },
 
@@ -33664,6 +33666,8 @@ export const PROMPTS: Prompt[] = [
         note: "200 health, once your support quest is done. You can't buy it, you have to earn it." },
       { text: "Runic Compass", aliases: ["Compass"], tier: "rare", points: 60,
         note: "60 health. What World Atlas turns into. World Atlas itself gives none." },
+      { text: "Diadem of Songs", aliases: ["Diadem"], tier: "deep-cut", points: 85,
+        note: "200 health, and it keeps healing whichever friend nearby is hurt the most." },
     ],
   },
 
@@ -49916,7 +49920,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Isack Hadjar", tier: "schooler", points: 30,
         note: "Four, as of December 2026." },
       { text: "Daniil Kvyat", aliases: ["Kvyat"], tier: "schooler", points: 30,
-        note: "Three, one of them on the day his daughter was born." },
+        note: "Three. One of them came the day after his daughter was born." },
       { text: "Nick Heidfeld", tier: "schooler", points: 30,
         note: "13 podiums and no win. The all-time record." },
       { text: "Kamui Kobayashi", aliases: ["Kobayashi"], tier: "rare", points: 60,
