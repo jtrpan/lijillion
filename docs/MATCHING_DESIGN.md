@@ -139,6 +139,33 @@ These first names are way too common."
 - A new list of people needs `names: "people"`. Then look at `alone` and the hand aliases, and add golden cases: `accept`, `reject`, and `ask` for a
   real name that isn't enough on its own.
 
+## Songs, albums and artists (2026-12-29)
+Matt asked for them ("a song with over 250 million streams"), James for a tool that can verify an answer. No list by hand can, so:
+
+**The numbers** come from kworb.net (streams and monthly listeners: every artist with 500,000+ of them, their songs and albums) and MusicBrainz and
+Wikidata (release dates, track counts, gender, country), collected once a month by `.github/workflows/music.yml` (`scripts/streams/`). Spotify's own
+data tool is out: its rules forbid trivia games. The list files hold rows, not tiers (`works`, `artists` in `src/lib/lists.ts`), so the result can show
+the number, and `cut()`s to Krillion's tier sizes when they load: the more streams, the fewer points.
+
+**A title** (`src/lib/works.ts`):
+| typed | what happens |
+|---|---|
+| "Blinding Lights" | counts as its most streamed song, and the result says whose and how often it was played |
+| "Hello by Adele", "Adele - Hello", "Hello, Adele", "hello adele" | that song. Part of the artist's name is enough ("Kendrick"), and one of them if it took two |
+| "Hello" | two artists have one and they pay differently: "Hello by Adele" goes in the box, like a last name that several people have. Enter takes it |
+| "Home", "I Love You" | everyday words (`easy`): it counts alone when it's one of the 1,000 best-known titles there (`HIT`), otherwise "“Home” could be anybody's. Whose is it?", with "Home by " in the box. The same words whether or not the list has one, so nobody finds out by trying |
+| "Blindng Lights" | the spelling goes in the box first, as everywhere. With the artist next to it a typo is fixed in any title, on its own only in the 12,000 best known |
+| "Hello by Drake", "Adele" | a miss that says so: "“Hello” is on the list, but not by Drake", "Adele is who made it. What's it called?" |
+
+Versions fold into their song (live, remix, remaster, "feat."), and editions into their album, as long as the number is about all of them.
+
+**The live check** (`src/lib/musicbrainz.ts`): no list holds every album, so on four prompts a miss with an artist next to it is looked up on MusicBrainz
+from the player's browser. Never a bare title: every everyday word is an album somewhere. It pays a Team Wipe, or says why not ("has 12 tracks").
+When MusicBrainz is busy or the phone is offline it says that, and the miss stands. Streams can't be checked live: nobody who has them lets a page ask.
+
+**Artists** are one file (`SPOTIFY_ARTISTS`), and a prompt picks its part of it: `alsoValid: "SPOTIFY_ARTISTS#female"` (`VIEWS` in lists.ts). Everybody else in
+the file gets a reason: "Drake is a man", "aespa already had music out in 2020".
+
 ## The James test (CI gate)
 `src/data/james.json`: 287 inputs (Ludwig's "James", "Earl", "Merle", "Sonos", ~200 common first names, ~80 common
 words). `npm test` types every one into every prompt. A hit only passes if it's an exact listed name or alias
