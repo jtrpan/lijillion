@@ -15,7 +15,8 @@ export interface Titles {
   first: Map<string, string[]>;
   /** The best-known artists, by key: "Adele" on its own is no song. */
   artists: Map<string, string>;
-  /** Everyday words that are only half of a title: "I'm Good (Blue)" isn't "Blue", but it is "Blue by David Guetta". */
+  /** What only counts with the artist: everyday words that are half of a title ("I'm Good (Blue)" isn't "Blue", but it is "Blue by David Guetta"), and titles that
+   *  everybody knows as somebody else's, who isn't on this list. */
   halves: Map<string, Work[]>;
   /** What people call them ("dark side"): enough, however everyday the words are. */
   called: Set<string>;
@@ -51,19 +52,19 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
   let place = 0;
   for (const row of works.rows) {
     if (!(++place & 63)) yield;
-    const [title, by, num, more, extra, score, guests] = row.split("\t"), text = workName(title, by), k = key(text);
+    const [title, by, num, more, extra, flags, guests] = row.split("\t"), text = workName(title, by), k = key(text);
     const tier = place <= schooler ? "schooler" : place <= schooler + rare ? "rare" : "deep-cut";
     const mine = hand.get(key(title))?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = works.say(num, extra), a: Answer = mine ?? { text, tier, points: POINTS[tier], stat };
     if (mine) HAND.set(mine, stat);
     if (exact.has(k)) continue;
-    const work: Work = { a, title, by, place: mine ? 0 : place, score: !!score, guests: guests === "=" ? extra.replace(/ & |, /g, "|") : guests };
+    const work: Work = { a, title, by, place: mine ? 0 : place, score: !!flags?.includes("s"), guests: guests === "=" ? extra.replace(/ & |, /g, "|") : guests };
     exact.set(k, { a, k, w: [], how: mine ? "exact" : "list", s: text });
     if (mine) here.add(mine), exact.set(key(mine.text), exact.get(k)!);
     if (a.points) valid.push(a);
     for (const t of more ? [title, ...more.split("|")] : [title]) {
       const tk = key(t);
       if (!tk) continue;
-      if (t !== title && easy(norm(t).split(" "))) { const l = halves.get(tk); if (l) l.push(work); else halves.set(tk, [work]); continue; }
+      if (flags?.includes("?") || (t !== title && easy(norm(t).split(" ")))) { const l = halves.get(tk); if (l) l.push(work); else halves.set(tk, [work]); continue; }
       const same = at.get(tk);
       if (same) { if (!same.includes(work)) same.push(work); continue; }
       at.set(tk, [work]);
@@ -75,7 +76,7 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
   }
   const called = new Set<string>();
   for (const [other, full] of [...Object.entries({ ...works.nicknames, ...p.listAliases }), ...p.answers.flatMap((a) => (a.aliases ?? []).map((x) => [x, a.text]))]) {
-    const [title, by = ""] = split(full), work = at.get(key(title))?.find((x) => isBy(x, by)), k = key(other);
+    const [title, by = ""] = split(full), work = [...(at.get(key(title)) ?? []), ...(halves.get(key(title)) ?? [])].find((x) => isBy(x, by)), k = key(other);
     if (work) called.add(k), at.set(k, [work, ...(at.get(k) ?? []).filter((x) => x !== work)]);
   }
   for (const a of p.answers) if (!exact.has(key(a.text))) { // a trap ("miss"), or one the source doesn't have (validate.ts won't let that through)
@@ -130,9 +131,9 @@ export function matchWork(ix: Index, input: string): Match {
   if (film && !score) return matchWork(ix, film); // "Let It Go by Disney"
   let wrong: Match | undefined;
   for (const [title, by] of said) {
-    const all = at.get(key(title)), work = theirs(key(title), by);
+    const all = at.get(key(title)) ?? halves.get(key(title))?.filter((x) => key(x.title) === key(title)), work = theirs(key(title), by);
     if (work) return hit(work);
-    if (all) wrong ??= { kind: "none", why: `“${all[0].title}” is on the list, but not by ${artists.get(key(by)) ?? by.trim()}.` };
+    if (all?.length) wrong ??= { kind: "none", why: `“${all[0].title}” is on the list, but not by ${artists.get(key(by)) ?? by.trim()}.` };
   }
   const all = at.get(k);
   if (all) {
@@ -142,6 +143,7 @@ export function matchWork(ix: Index, input: string): Match {
     const other = all.find((x) => x.a.points !== top.a.points && x.a.points);
     return other ? hit(top, "list", top.a.text, top.by) : hit(top);
   }
+  if (halves.has(k)) return { kind: "generic" };
   // "hello adele", "adele hello". An artist's whole name is no title: "Michael Jackson" isn't his album "Michael".
   const artist = artists.get(k);
   for (let i = 1; i < w.length && !artist; i++) {

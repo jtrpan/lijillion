@@ -38,6 +38,7 @@ export const calls = (title) => {
     const [, after] = (SCORE.test(title) && x.match(/:\s+([^:]{4,})$/)) || [];
     if (after && !/^(the )?(album|score|songs?|music|volume|vol|part|season|chapter|deluxe|original|official|live)\b/i.test(after)) out.add(after);
   }
+  for (const x of [...name.split(/\s+\/\s+/), name.match(/:\s+((?:\S+\s+){2,5}\S+)$/)?.[1]]) if (x) out.add(x); // "Speakerboxxx / The Love Below", "Ambient 1: Music for Airports"
   return [...out].filter((x) => x && x !== name && x.length > 2 && titleKey(x));
 };
 

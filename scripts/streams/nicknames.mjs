@@ -35,7 +35,8 @@ export const SONGS = {
 };
 /** Albums: the same. */
 export const ALBUMS = {
-  "36 Chambers": "Enter the Wu-Tang (36 Chambers) by Wu-Tang Clan", "Halo 2": "Halo 2, Vol. 1 by Halo", "The Last of Us Soundtrack": "The Last of Us by Gustavo Santaolalla", "Minecraft OST": "Minecraft - Volume Alpha by C418", "Lord of the Rings Fellowship of the Ring": "The Lord of the Rings: The Fellowship of the Ring by Howard Shore", "GTA VI": "Grand Theft Auto VI: The Album by Various Artists", "GTA 6": "Grand Theft Auto VI: The Album by Various Artists",
+  "36 Chambers": "Enter the Wu-Tang (36 Chambers) by Wu-Tang Clan", "Halo 2": "Halo 2, Vol. 1 by Halo", "The Last of Us Soundtrack": "The Last of Us by Gustavo Santaolalla", "Minecraft OST": "Minecraft - Volume Alpha by C418", "Lord of the Rings Fellowship of the Ring": "The Lord of the Rings: The Fellowship of the Ring by Howard Shore", "GTA VI": "Grand Theft Auto VI: The Album by Various Artists", "GTA 6": "Grand Theft Auto VI: The Album by Various Artists", "GTA VI Album": "Grand Theft Auto VI: The Album by Various Artists", "GTA VI The Album": "Grand Theft Auto VI: The Album by Various Artists", "GTA 6 Album": "Grand Theft Auto VI: The Album by Various Artists",
+  "TTPD The Anthology": "THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY by Taylor Swift", "Tortured Poets Department The Anthology": "THE TORTURED POETS DEPARTMENT: THE ANTHOLOGY by Taylor Swift",
   TTPD: "THE TORTURED POETS DEPARTMENT by Taylor Swift", "Tortured Poets Department": "THE TORTURED POETS DEPARTMENT by Taylor Swift", "White Album": "The Beatles by The Beatles", "The White Album": "The Beatles by The Beatles", "Black Album": "Metallica by Metallica", "The Black Album": "Metallica by Metallica", "Dark Side": "The Dark Side of the Moon by Pink Floyd",
   "Good Kid Maad City": "good kid, m.A.A.d city by Kendrick Lamar", GKMC: "good kid, m.A.A.d city by Kendrick Lamar", TPAB: "To Pimp A Butterfly by Kendrick Lamar", MBDTF: "My Beautiful Dark Twisted Fantasy by Kanye West", "Life of Pablo": "The Life Of Pablo by Kanye West", TLOP: "The Life Of Pablo by Kanye West", "808s": "808s & Heartbreak by Kanye West", "College Dropout": "The College Dropout by Kanye West", "808s and Heartbreak": "808s & Heartbreak by Kanye West",
   IYRTITL: "If You're Reading This It's Too Late by Drake", NWTS: "Nothing Was The Same by Drake", CLB: "Certified Lover Boy by Drake", "MMLP": "The Marshall Mathers LP by Eminem", "Marshall Mathers LP": "The Marshall Mathers LP by Eminem", MMLP2: "The Marshall Mathers LP2 by Eminem", GRODT: "Get Rich Or Die Tryin' by 50 Cent",
@@ -56,3 +57,5 @@ export const FACTS = {
 };
 /** Whose song it is where a title on Spotify has it the wrong way round: "Obsessed (feat. Mariah Carey)" is on Gucci Mane's page. */
 export const MAKERS = { Obsessed: "Mariah Carey" };
+/** When a song came out, where MusicBrainz has another day for it. */
+export const YEARS = {};

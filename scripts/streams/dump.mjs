@@ -52,19 +52,23 @@ each("artist", ([id, g, name]) => {
 for (const [name, ids] of sameName) if (ids.length === 1) who.set(ids[0], [lost.get(name)]); // no Spotify address there, and nobody else has the name
 log(who.size, "of", all.length, "artists,", [...sameName.values()].filter((x) => x.length === 1).length, "of them by name only");
 
-const credits = new Map(); // artist credit → [artist, the name on the record, what joins it to the next]
+// Soundtracks count whoever made them, because nobody knows who made them.
+const kinds = new Map(), kindsOf = new Map(), scores = new Set();
+each("release_group_secondary_type", ([id, name]) => kinds.set(id, text(name)));
+each("release_group_secondary_type_join", ([g, kind]) => { const l = kindsOf.get(+g), k = kinds.get(kind); if (l) l.push(k); else kindsOf.set(+g, [k]); });
+each("release_group", ([id, , c, type]) => { if ((type === "1" || type === "3") && kindsOf.get(+id)?.includes("Soundtrack")) scores.add(+c); });
+
+const credits = new Map(), ours = new Set(); // artist credit → [artist, the name on the record, what joins it to the next]; the ones with one of our artists
 {
-  const mine = new Set();
-  each("artist_credit_name", ([c, , a]) => { if (who.has(+a) || +a === VARIOUS) mine.add(+c); });
+  const mine = new Set(scores);
+  each("artist_credit_name", ([c, , a]) => { if (who.has(+a) || +a === VARIOUS) mine.add(+c), ours.add(+c); });
   each("artist_credit_name", ([c, at, a, name, join]) => { if (mine.has(+c)) { const l = credits.get(+c); if (l) l[+at] = [+a, text(name), text(join)]; else { const l = []; l[+at] = [+a, text(name), text(join)]; credits.set(+c, l); } } });
 }
 const by = (c) => credits.get(c).filter(Boolean).map(([a, name, join]) => [who.get(a)?.[0] ?? "", name, join]);
 
 // ── Albums ───────────────────────────────────────────────────────────────────
-const groups = new Map(), kinds = new Map();
-each("release_group", ([id, name, c, type]) => { if (credits.has(+c)) groups.set(+id, { t: text(name), c: +c, type: +type || 0, first: 0 }); });
-each("release_group_secondary_type", ([id, name]) => kinds.set(id, text(name)));
-each("release_group_secondary_type_join", ([g, kind]) => { const x = groups.get(+g); if (x) (x.s ??= []).push(kinds.get(kind)); });
+const groups = new Map();
+each("release_group", ([id, name, c, type]) => { const s = kindsOf.get(+id); if (ours.has(+c) || (scores.has(+c) && s?.includes("Soundtrack"))) groups.set(+id, { t: text(name), c: +c, type: +type || 0, first: 0, ...(s && { s }) }); });
 const groupOf = numbers(), official = numbers(Uint8Array), dated = numbers(), tracks = numbers(), titled = new Map();
 each("release", ([id, name, , g, status]) => {
   groupOf.set(+id, +g);
@@ -75,15 +79,15 @@ each("release", ([id, name, , g, status]) => {
 const out = (r, y, m, d) => { const n = day(y, m, d); if (n && (!dated.get(+r) || n < dated.get(+r))) dated.set(+r, n); };
 each("release_country", ([r, y, m, d]) => out(r, y, m, d));
 each("release_unknown_country", ([r, y, m, d]) => out(r, y, m, d));
-const videos = new Set(), releaseOf = numbers();
-each("medium_format", ([id, name]) => { if (/DVD|Blu-ray|VHS|VCD|LaserDisc|VHD|Betamax|UMD/i.test(name) && !/audio/i.test(name)) videos.add(id); }); // the concert film that comes with it isn't tracks
-each("medium", ([id, r, format, n]) => { releaseOf.set(+id, +r); if (!videos.has(format)) tracks.set(+r, tracks.get(+r) + +n); });
+const videos = new Set(), files = new Set(), releaseOf = numbers(), digital = numbers(Uint8Array);
+each("medium_format", ([id, name]) => { if (/DVD|Blu-ray|VHS|VCD|LaserDisc|VHD|Betamax|UMD/i.test(name) && !/audio/i.test(name)) videos.add(id); if (name === "Digital Media") files.add(id); }); // the concert film that comes with it isn't tracks
+each("medium", ([id, r, format, n]) => { releaseOf.set(+id, +r); if (!videos.has(format)) tracks.set(+r, tracks.get(+r) + +n); if (files.has(format)) digital.set(+r, 1); });
 const editions = new Map(); // group → its official editions
 each("release", ([id, , , g]) => {
   const x = groups.get(+g), n = dated.get(+id);
   if (!x) return;
   if (n && official.get(+id) && (!x.first || n < x.first)) x.first = n;
-  if (official.get(+id) === 1 && tracks.get(+id) && (x.type === 1 || x.type === 3)) { const l = editions.get(+g), e = [tracks.get(+id), titled.get(+id) ?? "", n ? String(Math.trunc(n / 10000)) : ""]; if (l) l.push(e); else editions.set(+g, [e]); }
+  if (official.get(+id) === 1 && tracks.get(+id) && (x.type === 1 || x.type === 3)) { const l = editions.get(+g), e = [tracks.get(+id), titled.get(+id) ?? "", n ? String(Math.trunc(n / 10000)) : "", digital.get(+id)]; if (l) l.push(e); else editions.set(+g, [e]); }
 });
 const variousOnly = (x) => credits.get(x.c)[0]?.[0] === VARIOUS, soundtrack = (x) => x.s?.includes("Soundtrack");
 
@@ -100,9 +104,9 @@ const variousOnly = (x) => credits.get(x.c)[0]?.[0] === VARIOUS, soundtrack = (x
 for (const [name, fits] of [["long", (n) => n > 20 && n <= 400], ["short", (n) => n < 6]]) {
   const l = {};
   for (const [g, r] of editions) {
-    const x = groups.get(g), fit = r.filter(([n]) => fits(n));
-    if (!fit.length || (variousOnly(x) && !(name === "long" && (soundtrack(x) || /\bnow that.?s what i call/i.test(x.t))))) continue;
-    l[g] = { t: x.t, p: x.type === 3 ? "EP" : "Album", ...(x.s && { s: x.s }), a: by(x.c), r: fit, n: r.length, d: x.first ? String(Math.trunc(x.first / 10000)) : undefined };
+    const x = groups.get(g), fit = r.filter(([n]) => fits(n)), streamed = r.filter((e) => e[3]);
+    if (!fit.length || (!ours.has(x.c) && r.length < 2) || ((variousOnly(x) || !ours.has(x.c)) && !(name === "long" && (soundtrack(x) || /\bnow that.?s what i call/i.test(x.t))))) continue;
+    l[g] = { t: x.t, p: x.type === 3 ? "EP" : "Album", ...(x.s && { s: x.s }), a: by(x.c), r: fit.map((e) => e.slice(0, 3)), n: r.length, ...(streamed.length && { m: streamed.filter(([n]) => fits(n)).length / streamed.length }), d: x.first ? String(Math.trunc(x.first / 10000)) : undefined };
   }
   save(`mb-${name}.json.gz`, l);
   log(name, Object.keys(l).length, "albums");
@@ -126,30 +130,43 @@ for (const [name, fits] of [["long", (n) => n > 20 && n <= 400], ["short", (n) =
 }
 
 // ── Songs ────────────────────────────────────────────────────────────────────
-const wanted = new Set(slices("songs").filter(([, , , n]) => +n >= 1e7).map(([a, , , , title]) => `${a}|${titleKey(named(title).name)}`)), firsts = new Set([...wanted].map((x) => x.split("|")[0]));
-const hits = [], hitOf = numbers(); // the recordings of those songs: [its keys, credit, the first day]
+// "artist|title" for somebody's own song, "artist|title*" where they're the guest: Doechii was on somebody else's ANXIETY two years before her own.
+const wanted = new Set(slices("songs").filter(([, , , n]) => +n >= 1e7).map(([a, , , , title]) => `${a}|${titleKey(named(title).name)}`)), artistsWanted = new Set([...wanted].map((x) => x.split("|")[0]));
+const FEAT = /\b(feat|ft|featuring|with)\b/i, hits = [], hitOf = numbers(); // the recordings of those songs: [its keys, credit, the first day, on how many records before 2025, and since]
+const keysOf = (c, t) => {
+  const l = credits.get(c).filter(Boolean), cut = l.findIndex(([, , join]) => FEAT.test(join)), ks = [...new Set([titleKey(named(t).name), titleKey(t)])];
+  return l.flatMap(([a], i) => (who.get(a) ?? []).filter((x) => artistsWanted.has(x)).flatMap((x) => ks.map((k) => `${x}|${k}`).filter((k) => wanted.has(k)).map((k) => (cut >= 0 && i > cut ? `${k}*` : k))));
+};
 each("recording", ([id, name, c, comment, video]) => {
-  if (video === "t" || !credits.has(+c) || /\blive\b/i.test(comment)) return;
-  const whose = credits.get(+c).filter(Boolean).flatMap(([a]) => who.get(a) ?? []).filter((a) => firsts.has(a));
-  if (!whose.length) return;
-  const t = text(name), ks = new Set([titleKey(named(t).name), titleKey(t)]), keys = whose.flatMap((a) => [...ks].map((k) => `${a}|${k}`)).filter((x) => wanted.has(x));
-  if (keys.length) hits.push([keys, +c, 0]), hitOf.set(+id, hits.length);
+  if (video === "t" || !ours.has(+c) || /\blive\b/i.test(comment)) return;
+  const keys = keysOf(+c, text(name));
+  if (keys.length) hits.push([keys, +c, 0, 0, 0]), hitOf.set(+id, hits.length);
 });
 log(hits.length, "recordings of", wanted.size, "songs");
 each("track", ([r, m]) => {
-  const h = hitOf.get(+r);
+  const h = hits[hitOf.get(+r) - 1];
   if (!h) return;
   const release = releaseOf.get(+m), n = official.get(release) && dated.get(release);
-  if (n && (!hits[h - 1][2] || n < hits[h - 1][2])) hits[h - 1][2] = n;
+  if (!n) return;
+  if (!h[2] || n < h[2]) h[2] = n;
+  h[n < 20250000 ? 3 : 4]++;
 });
-const dates = {};
-for (const [keys, , n] of hits) if (n) for (const k of keys) if (!dates[k] || n < dates[k]) dates[k] = n;
+const dates = {}, records = new Map();
+for (const [keys, , n, before, since] of hits) if (n) for (const k of keys) {
+  if (!dates[k] || n < dates[k]) dates[k] = n;
+  const r = records.get(k) ?? [0, 0];
+  records.set(k, [r[0] + before, r[1] + since]);
+}
+// "Ordinary" is from February 2025, but one of its 40 records on MusicBrainz has the day of an older one: the day the single came out settles it.
+const singles = {}, doubts = {};
+for (const x of groups.values()) if (x.type === 2 && x.first && ours.has(x.c)) for (const k of keysOf(x.c, x.t)) if (!singles[k] || x.first < singles[k]) singles[k] = x.first;
+for (const [k, [before, since]] of records) if (dates[k] < 20250000 && singles[k] > 20250000 && since >= 5 * before) doubts[k] = written(singles[k]), (dates[k] = singles[k]);
 save("dates.json.gz", Object.fromEntries(Object.entries(dates).map(([k, n]) => [k, written(n)])));
-log(Object.keys(dates).length, "songs with a date");
+log(Object.keys(dates).length, "songs with a date;", Object.keys(doubts).length, "by their single:", Object.entries(doubts).slice(0, 40).map((x) => x.join(" ")).join(", "));
 
 const orphans = new Set([...tracksOf().values()].flat().filter((t) => !t.lead.size).flatMap((t) => [...t.feat].map((a) => `${a}|${t.k}`))), votes = {};
-for (const [keys, c] of hits) for (const k of keys) if (orphans.has(k)) {
-  const credit = credits.get(c).filter(Boolean), cut = credit.findIndex(([, , join]) => /\b(feat|ft|featuring|with)\b/i.test(join)), l = cut < 0 ? credit : credit.slice(0, cut + 1);
+for (const [keys, c] of hits) for (const k of new Set(keys.map((x) => x.replace("*", "")))) if (orphans.has(k)) {
+  const credit = credits.get(c).filter(Boolean), cut = credit.findIndex(([, , join]) => FEAT.test(join)), l = cut < 0 ? credit : credit.slice(0, cut + 1);
   const v = (votes[k] ??= {}), x = `${l.map(([, name, join], j) => name + (j < l.length - 1 ? join : "")).join("")}\t${credit.length < 2 ? 1 : ""}`;
   v[x] = (v[x] ?? 0) + 1;
 }
