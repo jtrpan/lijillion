@@ -17,6 +17,7 @@ node scripts/build-data.mjs --write NHL_TEAMS    # rebuild + write just that lis
 node scripts/check.mjs draft.ts golden.json      # check draft prompts (same rules as npm test); --replace for rewrites
 node scripts/merge.mjs draft.ts                  # merge checked drafts into prompts.ts (the editor's writer)
 node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, James + 2,000-word scan, latency
+MUSIC_DATA=<folder> node scripts/streams/build.mjs   # the music lists, from what scripts/streams/{kworb,musicbrainz,podcasts}.mjs collected (music.yml, monthly)
 node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json (last names and words too easy to guess; the script says where both come from)
 .venv/bin/python scripts/words.py zipf apple     # wordfreq/WordNet helper (setup: python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt)
 ```
@@ -28,6 +29,8 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - `src/data/golden.json` (per prompt: must `accept`, must `reject`, must `ask` for the rest of the name), `james.json` (James test), `common.json` (never-autocorrect words),
   `generic.json` (names and words too easy to guess to count alone as somebody's name).
 - `src/lib/match.ts`: normalisation, per-prompt index, typo/partial matching + guardrails. Design: `docs/MATCHING_DESIGN.md`.
+- `src/lib/works.ts`: songs and albums ("Hello" = "Hello by Adele"); `src/lib/musicbrainz.ts`: the live check on four of them. Lists with a number per answer
+  (`works`, `artists`) and `SPOTIFY_ARTISTS#female` are explained in docs/MATCHING_DESIGN.md, "Songs, albums and artists".
 - `src/lib/scoring.ts`: judge() (what a guess comes to, and what goes back in the box first), tiers, ranks, share text.
 - `src/lib/validate.ts`: bank rules shared by the tests and scripts/check.mjs. `src/lib/lists*.ts`: list registry + loaders.
 - `src/lib/daily.ts`: date keys, dive selection, localStorage records, streaks.
@@ -457,3 +460,6 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   answer) and 3 (bongos). "Mike" went from 10 prompts to 3, "Doug" from 14 to 1, "Kevin" from 19 to 4, all characters. NBA and NFL last names count now (653 NBA and 276 NFL ones whiffed). Of the 36,000 last names on people prompts, 73% count alone, 7% fill in a first name and 20% need one.
   20 stars who moved in 2025-26 repriced, 172 double entries merged (Jakob Pöltl paid 85, Jakob Poeltl 60). Shows keep the characters everybody knows by one name (`alone`). Real-name prompts (Overwatch, Siege, Apex,
   Valorant) need both names when one is common.
+- **2026-12-29**: **Matt's music prompts** (16 of 17; music-genre existed). The numbers are real or the prompt doesn't claim one: streams and monthly listeners from kworb.net (every artist
+  with 500,000+), years and track counts from MusicBrainz, podcasts from Apple's charts because nobody publishes podcast listeners. Spotify's own data tool forbids trivia games: don't use it.
+  The monthly job never goes live by itself: it waits on the branch music-numbers.

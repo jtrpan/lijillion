@@ -145,7 +145,11 @@ Matt asked for them ("a song with over 250 million streams"), James for a tool t
 **The numbers** come from kworb.net (streams and monthly listeners: every artist with 500,000+ of them, their songs and albums) and MusicBrainz and
 Wikidata (release dates, track counts, gender, country), collected once a month by `.github/workflows/music.yml` (`scripts/streams/`). Spotify's own
 data tool is out: its rules forbid trivia games. The list files hold rows, not tiers (`works`, `artists` in `src/lib/lists.ts`), so the result can show
-the number, and `cut()`s to Krillion's tier sizes when they load: the more streams, the fewer points.
+the number. `shape()` cuts them into tiers when they load, the more streams the fewer points: these lists run to thousands of hits that everybody knows,
+so Final Blows go down to 1.7·n^0.56 and Headshots to 8·n^0.6 (2,000 at most).
+
+**Podcasts** are an ordinary list: the top 200 of Apple's charts in Canada, the US, the UK and Australia, overall and in 19 categories. Nobody publishes
+how many listeners a podcast has, so the prompt says "popular" and no number.
 
 **A title** (`src/lib/works.ts`):
 | typed | what happens |
@@ -153,7 +157,7 @@ the number, and `cut()`s to Krillion's tier sizes when they load: the more strea
 | "Blinding Lights" | counts as its most streamed song, and the result says whose and how often it was played |
 | "Hello by Adele", "Adele - Hello", "Hello, Adele", "hello adele" | that song. Part of the artist's name is enough ("Kendrick"), and one of them if it took two |
 | "Hello" | two artists have one and they pay differently: "Hello by Adele" goes in the box, like a last name that several people have. Enter takes it |
-| "Home", "I Love You" | everyday words (`easy`): it counts alone when it's one of the 1,000 best-known titles there (`HIT`), otherwise "“Home” could be anybody's. Whose is it?", with "Home by " in the box. The same words whether or not the list has one, so nobody finds out by trying |
+| "Home", "I Love You" | one word, or a few that are under ten letters together, all of them everyday words (`easy`): it counts alone when it's one of the 1,000 best-known titles there (`HIT`), otherwise "“Home” could be anybody's. Whose is it?", with "Home by " in the box. The same words whether or not the list has one, so nobody finds out by trying |
 | "Blindng Lights" | the spelling goes in the box first, as everywhere. With the artist next to it a typo is fixed in any title, on its own only in the 12,000 best known |
 | "Hello by Drake", "Adele" | a miss that says so: "“Hello” is on the list, but not by Drake", "Adele is who made it. What's it called?" |
 
@@ -164,7 +168,13 @@ from the player's browser. Never a bare title: every everyday word is an album s
 When MusicBrainz is busy or the phone is offline it says that, and the miss stands. Streams can't be checked live: nobody who has them lets a page ask.
 
 **Artists** are one file (`SPOTIFY_ARTISTS`), and a prompt picks its part of it: `alsoValid: "SPOTIFY_ARTISTS#female"` (`VIEWS` in lists.ts). Everybody else in
-the file gets a reason: "Drake is a man", "aespa already had music out in 2020".
+the file gets a reason: "Drake is a man", "aespa already had music out in 2020". In that file, `who` is F, M, N (non-binary), GF (girl group), GM (boy band) or G (any other group).
+
+**Nicknames** ("Gaga", "TTPD", "Country Roads") are in `scripts/streams/nicknames.mjs`, by hand, and count alone, everyday word or not. When a small act has the
+same name ("Bruno"), the star is meant if he has ten times the listeners.
+
+**Answers in prompts.ts** are written "Title by Artist" and find their row by title and any one of its artists. `npm test` fails when one isn't on the list,
+because then it isn't true: a new month's numbers can do that.
 
 ## The James test (CI gate)
 `src/data/james.json`: 287 inputs (Ludwig's "James", "Earl", "Merle", "Sonos", ~200 common first names, ~80 common
