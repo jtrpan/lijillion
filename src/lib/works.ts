@@ -49,12 +49,16 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
   const hand = new Map<string, { a: Answer; by: string }[]>(), here = new Set<Answer>();
   for (const a of p.answers) { const [title, by = ""] = split(a.text), l = hand.get(key(title)); if (l) l.push({ a, by }); else hand.set(key(title), [{ a, by }]); }
   const { schooler, rare } = works.cut;
+  // key("Hello by Adele") from the key of the title and that of the artist, once per artist: 187,000 albums take a slow phone seconds. Not for a title that is only "The", or that ends in a 5: key() reads "GTA V" as one and "GTA V by Somebody" not.
+  const byKeys = new Map<string, string>(), stats = new Map<string, string>();
+  const byKey = (by: string) => { let k = byKeys.get(by); if (k === undefined) byKeys.set(by, (k = key(`x by ${by}`).slice(1))); return k; };
+  const said = (num: string, extra = "") => { const x = `${num}\t${extra}`; let s = stats.get(x); if (s === undefined) stats.set(x, (s = works.say(num, extra))); return s; };
   let place = 0;
   for (const row of works.rows) {
     if (!(++place & 63)) yield;
-    const [title, by, num, more, extra, flags, guests] = row.split("\t"), text = workName(title, by), k = key(text);
+    const [title, by, num, more, extra, flags, guests] = row.split("\t"), text = workName(title, by), titleKey = key(title), k = titleKey.length < 4 || titleKey.endsWith("5") ? key(text) : titleKey + byKey(by);
     const tier = place <= schooler ? "schooler" : place <= schooler + rare ? "rare" : "deep-cut";
-    const mine = hand.get(key(title))?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = works.say(num, extra), a: Answer = mine ?? { text, tier, points: POINTS[tier], stat };
+    const mine = hand.get(titleKey)?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = said(num, extra), a: Answer = mine ?? { text, tier, points: POINTS[tier], stat };
     if (mine) HAND.set(mine, stat);
     if (exact.has(k)) continue;
     const work: Work = { a, title, by, place: mine ? 0 : place, score: !!flags?.includes("s"), guests: guests === "=" ? extra.replace(/ & |, /g, "|") : guests };
@@ -62,7 +66,7 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     if (mine) here.add(mine), exact.set(key(mine.text), exact.get(k)!);
     if (a.points) valid.push(a);
     for (const t of more ? [title, ...more.split("|")] : [title]) {
-      const tk = key(t);
+      const tk = t === title ? titleKey : key(t);
       if (!tk) continue;
       if (flags?.includes("?") || (t !== title && !title.startsWith(`${t} (`) && easy(norm(t).split(" ")))) { const l = halves.get(tk); if (l) l.push(work); else halves.set(tk, [work]); continue; }
       const same = at.get(tk);

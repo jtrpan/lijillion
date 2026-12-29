@@ -15,6 +15,7 @@ import { cleanCode } from "./lib/session.ts";
 import { menuSound, play, setSound, soundOn } from "./lib/sound.ts";
 import { warmSfx } from "./lib/sfx.ts";
 import { hush } from "./lib/voice.ts";
+import type { Prompt } from "./data/prompts.ts";
 import { Icon, smooth } from "./components/ui.tsx";
 
 type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
