@@ -776,7 +776,11 @@
       "tpk",
       "old betsy",
       "ren is stupid",
-      "truke"
+      "truke",
+      "Scheduling D&D",
+      "Scheduling",
+      "Nat 1s",
+      "Nat 1"
     ],
     "reject": [
       "Infinity Blade",
@@ -7819,7 +7823,13 @@
       "drunken koi",
       "imperial office",
       "general taos chicken",
-      "trade market"
+      "trade market",
+      "The rest area",
+      "Rest area",
+      "The sea",
+      "The ocean",
+      "The mainland",
+      "The continent"
     ],
     "reject": [
       "Waterdeep",
@@ -7900,7 +7910,15 @@
       "antitoxin",
       "acid flask",
       "potion of water breathing",
-      "dagger"
+      "dagger",
+      "Black Beacon",
+      "The Black Beacon",
+      "The Hatman's hat",
+      "Hatman's hat",
+      "Tripwire",
+      "Pigmen tripwire",
+      "Detonator",
+      "Nexum detonator"
     ],
     "reject": [
       "Bag of Holding",
@@ -7922,7 +7940,10 @@
       "the villagers",
       "ratfolk",
       "monks",
-      "explorers league"
+      "explorers league",
+      "The JinHai guards",
+      "JinHai guards",
+      "The five scholars"
     ],
     "reject": [
       "Harpers",
@@ -22399,7 +22420,16 @@
       "bless",
       "played cards with the jester",
       "climbed the watchtower",
-      "blocked the door"
+      "blocked the door",
+      "Got framed as a Nexum mole",
+      "Nexum mole",
+      "Drank the tea",
+      "Vending machine",
+      "Voted to bring Lauriel along",
+      "Blamed Spaceius",
+      "Illiterate",
+      "Fought the Custodian",
+      "Cast spiritual weapon"
     ],
     "reject": [
       "got married",
@@ -22421,7 +22451,13 @@
       "garrick my goat",
       "swept under the rug",
       "no witnesses",
-      "waterproof"
+      "waterproof",
+      "We are under attack!",
+      "Say your story again",
+      "Throw me in the water",
+      "Cast falsehood into the flame",
+      "You are not where you belong",
+      "Neither shall stand above the other"
     ],
     "reject": [
       "to be or not to be",
@@ -22437,7 +22473,15 @@
       "A glock",
       "Josh",
       "Fentanyl",
-      "Slenderman"
+      "Slenderman",
+      "Sherlock Holmes",
+      "Sherlock",
+      "Canada",
+      "Newfoundland",
+      "Looney Tunes",
+      "Bugs Bunny",
+      "DOOM",
+      "Doom"
     ],
     "reject": [
       "harry potter",
@@ -22469,7 +22513,15 @@
       "Garrick executing a man",
       "Aurelin and Raidriar's joust",
       "Shiori's shrine",
-      "Ren eating a soldier"
+      "Ren eating a soldier",
+      "The robed brother",
+      "The robed man",
+      "Someone falling from the sky",
+      "A man falling from the sky",
+      "Radio static",
+      "Static",
+      "Us, after the Custodian fight",
+      "Golden machinery"
     ],
     "reject": [
       "a dragon egg",
@@ -22485,7 +22537,9 @@
       "A farmer gave her to us",
       "Ren tried to hand her over alive",
       "She walked through the Pigmen Forest",
-      "She got spanked"
+      "She got spanked",
+      "She mooed",
+      "Mooed"
     ],
     "reject": [
       "she flew",
@@ -22518,7 +22572,15 @@
       "Wuxia's bell",
       "Takeda's portrait",
       "A map",
-      "lodging"
+      "lodging",
+      "Travel advice",
+      "Advice",
+      "A job",
+      "A quest",
+      "Directions",
+      "Masla's directions",
+      "Xavier's clothes",
+      "A Nexum outfit"
     ],
     "reject": [
       "a car",
@@ -27580,7 +27642,15 @@
       "the octopus",
       "pigmen",
       "custodian",
-      "village elder"
+      "village elder",
+      "The two women in the clearing",
+      "The two women",
+      "The condemned man",
+      "The revolutionary",
+      "The little girl in the ring",
+      "The little girl",
+      "The temple guards",
+      "Throne guards"
     ],
     "reject": [
       "Strahd"
@@ -27695,7 +27765,13 @@
       "chain lightning",
       "the dice",
       "cannons",
-      "wolf"
+      "wolf",
+      "Ren's blood",
+      "Slipping on blood",
+      "Gnomeo's nuke",
+      "Nuke",
+      "The parkour",
+      "Parkour"
     ],
     "reject": [
       "Tarrasque",
@@ -27724,7 +27800,9 @@
       "phillipa's father",
       "cube",
       "time warden",
-      "timelost"
+      "timelost",
+      "The officiant",
+      "Officiant"
     ],
     "reject": [
       "Oryx",
@@ -27828,7 +27906,15 @@
       "chased a shade",
       "burned his hand",
       "got saved by diajosh",
-      "dressed the cow as a bush"
+      "dressed the cow as a bush",
+      "Fell for the sirens",
+      "Listened to the sirens",
+      "Got healed by Phillipa",
+      "Got healed",
+      "Turned down General Tao's vow",
+      "Refused the vow",
+      "Roomed with Ren and DiaJosh",
+      "Roomed with Ren"
     ],
     "reject": [
       "stole a dragon"
@@ -27855,7 +27941,12 @@
       "roomed with spaceius",
       "set the clock",
       "triggered a tripwire",
-      "stood in the moonlight"
+      "stood in the moonlight",
+      "Stepped off a cliff",
+      "Held the rope",
+      "Fought the direwolves",
+      "Levitated",
+      "Begged for a heal"
     ],
     "reject": [
       "cast wish"
@@ -27882,7 +27973,15 @@
       "amber",
       "figured out the clock face",
       "found the antidote",
-      "saved us from the sirens"
+      "saved us from the sirens",
+      "Took Masla's trick teapot",
+      "Took Masla's teapot",
+      "Fought the giant octopus",
+      "Fought the octopus",
+      "Held Spaceius's rope",
+      "Held the rope",
+      "Got the Elemental Gem",
+      "Elemental Gem"
     ],
     "reject": [
       "tamed a dragon"
@@ -27998,7 +28097,11 @@
       "got healed",
       "killed a merrow",
       "became a murder suspect",
-      "left her camping gear"
+      "left her camping gear",
+      "Met a rat",
+      "Fought the giant birds",
+      "Fought the direwolves",
+      "Held the rope"
     ],
     "reject": [
       "drove a car"
@@ -32210,7 +32313,11 @@
       "praetorian",
       "test subjects",
       "rat assassin",
-      "old man"
+      "old man",
+      "The forgotten knight",
+      "Forgotten knight",
+      "The whole party",
+      "Everybody"
     ],
     "reject": [
       "diajosh",
@@ -32234,7 +32341,11 @@
       "red virus",
       "levers",
       "barrels",
-      "double doors"
+      "double doors",
+      "The hidden door",
+      "Hidden door",
+      "Zone of Truth",
+      "Interrogating DiaJosh"
     ],
     "reject": [
       "the infinity blade",
@@ -32257,7 +32368,9 @@
       "wheelbarrow",
       "cauldron",
       "hooded figure",
-      "garrick praying"
+      "garrick praying",
+      "Aurelin's bedroll",
+      "Bedroll"
     ],
     "reject": [
       "grubble",
@@ -32279,7 +32392,11 @@
       "rat ogre",
       "king vonathon",
       "the meltdown",
-      "horn"
+      "horn",
+      "The Forsaken Five",
+      "Forsaken Five",
+      "Mordekaiser's ult",
+      "Mordekaiser ult"
     ],
     "reject": [
       "wuxia",
@@ -32333,7 +32450,9 @@
       "cliff",
       "bombs",
       "scout",
-      "come fight me you coward"
+      "come fight me you coward",
+      "Sanad nearly dying",
+      "Sanad almost dying"
     ],
     "reject": [
       "Old Betsy",
@@ -32402,7 +32521,9 @@
       "persuasion",
       "pigmen forest",
       "death saves",
-      "guard missing spaceius"
+      "guard missing spaceius",
+      "Alex's initiative zero",
+      "Initiative zero"
     ],
     "reject": [
       "Old Betsy",
@@ -32762,7 +32883,15 @@
       "spaceius dying",
       "tarrasque",
       "stopwatch",
-      "robe of stars"
+      "robe of stars",
+      "Locking in a symbol",
+      "Locking in symbols",
+      "Turning the symbols",
+      "Rotating the symbols",
+      "Feeling like a Destiny raid",
+      "Zoetic lockset",
+      "Ren's javelin",
+      "Javelin"
     ],
     "reject": [
       "the custodian",
@@ -32782,7 +32911,15 @@
       "jumping puzzle",
       "deck of fate",
       "tavern",
-      "gelatinous cube"
+      "gelatinous cube",
+      "The black walls",
+      "Black walls",
+      "Being the guinea pigs",
+      "Guinea pigs",
+      "Crota's maze",
+      "Crota",
+      "Initiative zero",
+      "Rolling a zero"
     ],
     "reject": [
       "custodian",
@@ -32801,7 +32938,15 @@
       "time warden",
       "stacks",
       "gears",
-      "same time"
+      "same time",
+      "Phillipa's flaming sphere",
+      "Flaming sphere",
+      "The Custodian's 300 HP",
+      "300 hp",
+      "Feeling like a Destiny raid",
+      "Koregos",
+      "All the walking",
+      "Walking"
     ],
     "reject": [
       "jester",
@@ -33203,7 +33348,11 @@
       "garrick can read",
       "spreadsheet",
       "cold harbor",
-      "doors"
+      "doors",
+      "Alex's hype",
+      "Overpromising",
+      "The backstory PDFs",
+      "PDF"
     ],
     "reject": [
       "annabelle",
