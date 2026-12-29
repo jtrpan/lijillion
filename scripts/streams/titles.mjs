@@ -49,14 +49,15 @@ export const yearsOf = (rows) => {
   return (title, n, who) => (at.get(titleKey(named(title).name)) ?? []).filter(([, m, by]) => Math.abs(m - n) < n * 0.02 && who.some((x) => titleKey(x) === by)).map(([y]) => y).sort()[0];
 };
 
-/** Every track with 9 million streams or more. It's on the page of every artist on it, often under another number and counted a few days apart: so the same number, or the same title with nearly the same count. */
+/** Every track with 9 million streams or more. It's on the page of every artist on it, often under another number and counted a few days apart: so the same number, or the same title with nearly the same count.
+ *  For two people who both call it their own that has to be a very near miss: Christina Aguilera's "Beautiful" and Bazzi's are 0.4% apart. */
 export function tracksOf() {
   const found = new Map(), byId = new Map(); // title key → the tracks called that
   const all = slices("songs").map(([a, id, flag, n, title]) => ({ a, id, flag, n: +n, title })).sort((x, y) => (x.flag > y.flag ? 1 : x.flag < y.flag ? -1 : 0) || y.n - x.n); // whose it is first, then the guests
   for (const { a, id, flag, n, title } of all) {
     const s = named(title), k = titleKey(s.name);
     if (!k) continue;
-    const off = (x) => Math.abs(x.n - n) / Math.max(x.n, n), near = (found.get(k) ?? []).filter((x) => off(x) < (flag === "*" ? 0.06 : 0.005)).sort((x, y) => off(x) - off(y));
+    const off = (x) => Math.abs(x.n - n) / Math.max(x.n, n), near = (found.get(k) ?? []).filter((x) => off(x) < (flag === "*" ? 0.06 : k.length > 11 ? 0.005 : 0.0005)).sort((x, y) => off(x) - off(y));
     let t = byId.get(id) ?? near[0];
     if (!t) { t = { title, s, k, n, lead: new Set(), feat: new Set() }; found.set(k, [...(found.get(k) ?? []), t]); }
     byId.set(id, t);
