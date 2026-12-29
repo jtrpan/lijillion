@@ -64692,7 +64692,7 @@ export const PROMPTS: Prompt[] = [
       { text: "F-16", aliases: ["F16", "Fighting Falcon", "F-16 Fighting Falcon", "F-16 Falcon", "F-16A", "Viper"], tier: "plankton", points: 10,
         note: "January 2023, about how it fires a missile." },
       { text: "Eurofighter Typhoon", aliases: ["Eurofighter", "Typhoon", "Euro fighter", "Typhoon DA7", "DA7"], tier: "plankton", points: 10,
-        note: "Twice. The first time it was a whole 730-page manual." },
+        note: "Three times. The first time it was a whole 730-page manual." },
       { text: "Leclerc", aliases: ["Leclerc tank", "French tank", "AMX Leclerc"], tier: "too-clever", points: 15,
         note: "October 2021. The argument was about how fast the turret turns." },
       { text: "F-15E Strike Eagle", aliases: ["F-15", "F15", "F-15E", "F15E", "Strike Eagle", "F-15 Eagle", "APG-70", "AN/APG-70"], tier: "schooler", points: 30,
