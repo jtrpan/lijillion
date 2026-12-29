@@ -437,6 +437,8 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
     if (pause()) yield;
     if (e.x) e.w = NO_WORDS; // only the loose ones are ever compared word by word: a big list needs a third less memory
   }
+  const shown = new Set(tailed.size ? valid : []);
+  for (const a of tailed.values()) if (a.points && !shown.has(a)) shown.add(a), valid.push(a);
   const ix = { exact, spelt, stems, bare, byFirst, loose, byWord, last: surnames, tailed, size, valid };
   built.set(p, { list, common, ix });
   return ix;

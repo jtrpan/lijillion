@@ -781,7 +781,8 @@ test("artists: one list, looked at six ways, and it says why somebody doesn't co
   assert.match(judge(p("not-us"), "taylor swift").message, /from the US/);
   assert.match(judge(p("new"), "aespa").message, /2020/);
   assert.match(judge(p("5m"), "mystery act").message, /600,000 monthly listeners/);
-  assert.match(judge(p("not-kr"), "Mystery Act").message, /doesn't say/);
+  assert.match(judge(p("not-us"), "Mystery Act").message, /doesn't say/);
+  assert.equal(judge(p("not-kr"), "Mystery Act").matched, "Mystery Act");
   assert.equal(judge(p("5m"), "Aubrey Graham").matched, "Drake");
   assert.match(judge(p("5m"), "drake").message, /84 million monthly listeners/);
   assert.deepEqual([999, 600_000, 999_600, 1_500_000, 87_300_000, 999_600_000, 5_241_300_000].map(many), ["999", "600,000", "1 million", "1.5 million", "87 million", "1 billion", "5.2 billion"]);
@@ -797,6 +798,7 @@ test("artists and podcasts: an everyday word or a first name needs one word more
     assert.deepEqual([says(w).points, says(w).retry], [0, true], w);
     assert.match(says(w).fixed ?? "", / $/, "ready for the next word");
   }
+  assert.equal(validAnswers(p).filter((a) => /^(Rush|The Who|MF DOOM|LISA)$/.test(a.text)).length, 4); // in the recap's list all the same, once
   assert.equal(judge({ ...p, id: "test-bands-new", alsoValid: "TEST_BANDS#not-kr" }, "lisa from blackpink").matched, "LISA");
   assert.equal(judge({ ...p, id: "test-bands-kr", alsoValid: "TEST_BANDS#not-kr" }, "blackpink").points, 0); // not one of its members
   registerList({ name: "TEST_PODS", source: "made up", nicknames: {}, tiers: { schooler: ["The Daily"], rare: ["The Read", "Evolution of a Snake: The Taylor Swift Fan Podcast"] } });

@@ -83,7 +83,7 @@ const VIEWS: Record<string, (a: { name: string; listeners: number; who: string; 
   female: ({ who }) => (/F$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
   male: ({ who }) => (/M$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
   "not-us": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land.split(" ").every((x) => x === "US") ? "is from the US" : undefined),
-  "not-kr": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land.split(" ").every((x) => x === "KR") ? "is from South Korea" : undefined),
+  "not-kr": ({ land }) => (land && land.split(" ").every((x) => x === "KR") ? "is from South Korea" : undefined), // nobody knows where some small acts are from, and next to none of those are Korean
   new: ({ since }) => (!since ? "is there, but MusicBrainz doesn't say when they started" : +since > 2020 ? undefined : `already had music out in ${since}`),
 };
 /** The artists of one prompt, as an ordinary list: tiers by monthly listeners, other names, and why the others don't count. */
