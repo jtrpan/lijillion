@@ -1,7 +1,7 @@
 {
  "name": "DND_SPELLS",
  "source": "D&D 5e SRD (2014 + 2024) via open5e.com + dnd5e.wikidot.com spell table (every 5e book) + forgottenrealms.fandom.com: Category:Spells, Category:Cantrips (+ redirects)",
- "retrieved": "2026-12-21",
+ "retrieved": "2026-12-29",
  "method": "Tiers from the source's own ranking (see this source in scripts/sources/). Then cut to Krillion's tier sizes: at most 3.1·n^0.26 Wristers and 1.7·n^0.56 Snipes (5 and 8 for lists of 50 or fewer), the rest Bar Down; an unranked (A-Z) tier that's too big goes down whole (docs/KRILLION_RESEARCH.md).",
  "fetched": [
   "https://api.open5e.com/v1/spells/?document__slug=wotc-srd&limit=500",
@@ -11,10 +11,10 @@
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C444554454354205053494f4e49435320285350454c4c29%7C51964",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C464c415348%7C88742",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C49534f4c4445275320414e53574552%7C133921",
-  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C4e494748544d41524520564953494f4e%7C93289",
-  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C53414e4420544f4f4c53%7C50499",
-  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C5354554e4e494e4720425245415448%7C191799",
-  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C5745495244%7C16987",
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C4e494748544d415245204c554c4c414259%7C98417",
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C53414e442053574f5244%7C49984",
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C5354554d424c45%7C87166",
+  "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ASpells&cmlimit=500&cmtype=page%7Csubcat&cmcontinue=page%7C5745494748454420494e205448452042414c414e4345%7C95365",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&list=categorymembers&cmtitle=Category%3ACantrips&cmlimit=500&cmtype=page%7Csubcat",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=A+day+in+the+life%7CAbate+dracorage%7CAbbathor%27s+flowering%7CAbbathor%27s+greed%7CAbeyance%7CAbi-Dalzim%27s+horrid+wilting%7CAbility+rip%7CAbjure%7CAbolish+shadows%7CAbsolute+immunity%7CAbsorb+elements%7CAbsorb+weapon%7CAbsorption%7CAbundance%7CAccelerate+healing%7CAccuracy%7CAccuracy+%28rune%29%7CAcid+bolt%7CAcid+bolts%7CAcid+fog%7CAcid+lash%7CAcid+splash%7CAcid+storm%7CAcidic+blast%7CAcorn+barrage%7CAdamantite+mace%7CAdaptation%7CAdder%27s+kiss%7CAddition%7CAdelimer%27s+aural+augmenter%7CAdvanced+illusion%7CAdvanced+sunshine%7CAdvice%7CAegis%7CAegis+of+assault%7CAegis+of+shielding%7CAegis+of+the+Absolute%7CAerial+acceleration%7CAerial+servant+%28spell%29%7CAfterclap%7CAganazzar%27s+amanuensis%7CAganazzar%27s+scorcher%7CAge+creature%7CAge+dragon%7CAge+object%7CAge+plant%7CAge+to+destruction%7CAge+wine%7CAggravate+dracorage%7CAgitate+metal&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
   "https://forgottenrealms.fandom.com/api.php?format=json&formatversion=2&action=query&titles=Agitate+wounds%7CAhghairon%27s+dragonward%7CAid%7CAiming+at+the+target%7CAir+breathing%7CAir+bubble%7CAir+spiral%7CAir+tread%7CAir+walk%7CAirboat%7CAiry+water%7CAkadi%27s+vortex%7CAlacrity%7CAlahandra%27s+questing+call%7CAlamanther%27s+return%7CAlamir%27s+fundamental+breakdown%7CAlarm%7CAlert+allies%7CAlert+vigil%7CAlgarth%27s+embattlement%7CAlicorn+lance%7CAll-seeing+crystal+ball%7CAllergy+field%7CAlter+beast%7CAlter+breath+weapon%7CAlter+digits%7CAlter+normal+winds%7CAlter+reality%7CAlter+self%7CAlternate+reality%7CAlustriel%27s+banner%7CAlustriel%27s+fang%7CAlustriel%27s+improved+mantle%7CAlustriel%27s+mantle%7CAlustriel%27s+sword+of+stars%7CAlvira%27s+stasis+shell%7CAmanuensis%7CAmaunator%27s+eternal+sun%7CAmaunator%27s+uncertainty%7CAmber+prison%7CAmbush%7CAmelior%27s+restraint%7CAmorphous+form%7CAmplify%7CAnalyze+balance%7CAnalyze+contraption%7CAnalyze+device%7CAnalyze+dweomer%7CAnalyze+item%7CAnalyze+opponent&prop=redirects&rdprop=title%7Cfragment&rdlimit=max&rdnamespace=0",
@@ -2300,6 +2300,7 @@
    "Leomund's secure shelter",
    "Leomund's trap",
    "Leonal's roar",
+   "Lesion",
    "Lessen gravity",
    "Lesser cleaving",
    "Lesser confusion",
@@ -3512,6 +3513,7 @@
    "Surelife",
    "Surface sojourn",
    "Suspended animation",
+   "Swarm curse",
    "Sweeten",
    "Swift expeditious retreat",
    "Swift invisibility",
@@ -4039,6 +4041,13 @@
    "Living Flame"
   ]
  },
+ "exact": [
+  "Backlash",
+  "Rescue",
+  "Combustion",
+  "Eruption",
+  "Wrath"
+ ],
  "aliases": {
   "Horrid wilting": "Abi-Dalzim's horrid wilting",
   "Acid orb": "Acid splash",
@@ -4103,6 +4112,7 @@
   "Curse of petty failing": "Curse of ill fortune",
   "Mass curse of ill fortune": "Curse of ill fortune",
   "Everwatching skull": "Curse of the grinning skull",
+  "Dancing light": "Dancing lights",
   "Bridge of sound": "Dark way",
   "Darkfire of Beshaba": "Darkfire",
   "Infravision": "Darkvision",
@@ -4399,12 +4409,5 @@
   "Bubbling Cauldron": "Tasha's Bubbling Cauldron",
   "Regal Presence": "Yolande's Regal Presence",
   "Mooncloak": "Alustriel's Mooncloak"
- },
- "exact": [
-  "Backlash",
-  "Rescue",
-  "Combustion",
-  "Eruption",
-  "Wrath"
- ]
+ }
 }
