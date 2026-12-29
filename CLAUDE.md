@@ -49,11 +49,12 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Nerf This!:
   on the final screen), unless the player scored it. Hints and notes must not name it either.
 - Players: the group, mostly from Ottawa. Short, simple prompts; no book trivia; easy geography is fine. **No in-game cosmetics** (skins etc).
-- **A group or campaign prompt must need the group or the campaign** (James, 2026-12-29): "What the fuck is name a color from our DnD campaign hello?!?!? A colour are u joking?!??!"
-  Claude's reading of that, not his words: somebody who has never heard of the campaign or the group must not score by saying everyday words. No prompt on colours, numbers, body parts or any
-  other small set where the usual words all count. Before adding one, try ten obvious guesses as a stranger would: if most of them score, drop it. Cut, do not add them back:
-  campaign-colour, campaign-number, campaign-body-part, and on James's "Cut all five" james-ow-hero (all 44 heroes scored), braedan-nhl-team (31 of 32 teams), campaign-clothes, music-genre-vote and
-  campaign-sound.
+- **A group or campaign prompt must need the group or the campaign** (James, 2026-12-29): "What the fuck is name a color from our DnD campaign hello?!?!? A colour are u joking?!??!" and "Cut those too
+  easy where u can basically guess anything", but then: "No no no keep those that are funny and also those for which even tho any guess basically counts knowing a niche answer is worth a lot".
+  Claude's reading, not his words: a prompt goes only if most everyday guesses score AND it's neither funny nor pays a lot more for a niche answer. The test, before adding one: write down twelve words a
+  stranger would try, before looking at the answers. If nine or more score, it needs the group's own quotes and jokes, or plain guesses worth 30 at most and the answers that take knowing the
+  campaign worth far more (campaign-weapon, campaign-reading). No colours, numbers, body parts or any other small set where the usual words all count. Cut, do not add them back: campaign-colour,
+  campaign-number, campaign-body-part, campaign-clothes, campaign-sound, campaign-animal, campaign-liquid, james-ow-hero, braedan-nhl-team, music-genre-vote.
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
 - **How it was typed never changes the points** (James, 2026-12-18, again 2026-12-29): "We are NOT changing the number of points awarded for getting autocorrected!!!!!! I've said this
