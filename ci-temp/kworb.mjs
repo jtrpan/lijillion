@@ -36,8 +36,8 @@ if (process.argv[2] === "list") {
   writeFileSync(new URL("artists.tsv", DATA), rows.join("\n") + "\n");
   console.log(rows.length, "artists");
 } else {
-  const [slice, of] = process.argv.slice(2).map(Number);
-  const ids = readFileSync(new URL("artists.tsv", DATA), "utf8").trim().split("\n").map((l) => l.split("\t")[0]).filter((_, i) => i % of === slice);
+  const top = process.argv[2] === "top", [slice, of] = top ? ["top", 1] : process.argv.slice(2).map(Number);
+  const ids = readFileSync(new URL("artists.tsv", DATA), "utf8").trim().split("\n").map((l) => l.split("\t")[0]).filter((_, i) => (top ? i < +process.argv[3] : i % of === slice));
   const songs = [], albums = [], lost = [];
   let done = 0, at = 0;
   const work = async () => {

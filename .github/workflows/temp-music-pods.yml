@@ -1,19 +1,19 @@
 # TEMPORARY, for the music lists: gone before the pull request is merged.
-name: Temp podcasts
+name: Temp top artists
 on:
   push:
     branches: [claude/matt-music-prompts-u5j44o]
-    paths: ["ci-temp/pods.mjs"]
+    paths: ["ci-temp/run-top.txt"]
 permissions:
   contents: write
 jobs:
-  pods:
+  top:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { ref: claude/matt-music-prompts-u5j44o }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: node ci-temp/pods.mjs
-      - run: bash ci-temp/save.sh "Apple's podcast charts"
+      - run: node ci-temp/kworb.mjs top 400
+      - run: bash ci-temp/save.sh "Songs and albums of the 400 best known"
