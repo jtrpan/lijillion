@@ -3,7 +3,7 @@
 One moment, one sound. After an answer you hear two at most, one after the other.
 
 Drop a recording in this folder (`src/sfx/`), named exactly as below, as `.m4a` (`.mp3` and `.wav` work too). No code to change: without a file, the game makes the sound itself.
-Silence at the start and end is skipped and the volume is evened out. For a second take, add a number: `hit-2.m4a`. The game picks one at random.
+Silence at the start and end is skipped and the volume is evened out. When a new moment starts (the match, the next question, the result), whatever is still sounding fades out. For a second take, add a number: `hit-2.m4a`. The game picks one at random.
 
 ## Music
 
@@ -36,7 +36,7 @@ Silence at the start and end is skipped and the volume is evened out. For a seco
 
 | File | When it plays | Length |
 | --- | --- | --- |
-| `rappel.m4a` | after any hit except Play of the Game: the walk up the wall, quiet | about 1 s |
+| `rappel.m4a` | after any hit except Play of the Game: the walk up the wall, quiet | up to 2.5 s (the climb takes 2.4 s) |
 | `say-capture.m4a` | instead of the walk, when you reach a new zone | under 1.5 s |
 | `say-gong.m4a` | the announcer, after the Play of the Game gong (the only one with no stand-in: without the file, nothing) | under 1.5 s |
 
