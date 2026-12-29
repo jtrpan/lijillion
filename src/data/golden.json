@@ -34859,5 +34859,106 @@
       "fight",
       "music"
     ]
+  },
+  "campaign-warning": {
+    "accept": [
+      "dont look back",
+      "slowest runner",
+      "take cover",
+      "run",
+      "dont unchain her",
+      "go east",
+      "dont drink the tea",
+      "close your eyes",
+      "broken bridge",
+      "bring a sacrifice",
+      "flying horse",
+      "the blade corrupts",
+      "who goes there",
+      "they eat people",
+      "dont touch the throne",
+      "light the beacon",
+      "too late",
+      "its not real",
+      "owes nothing to those who opened it"
+    ],
+    "reject": [
+      "fire",
+      "dog",
+      "be careful",
+      "watch out",
+      "danger",
+      "stay away",
+      "dont split the party",
+      "dont trust him",
+      "moonwater",
+      "food",
+      "annabelle",
+      "asdfgh"
+    ]
+  },
+  "campaign-question": {
+    "accept": [
+      "mcdonalds",
+      "tobu kill",
+      "who is the butcher",
+      "are you waterproof",
+      "wheres the bathroom",
+      "what year is it",
+      "wheres my son",
+      "is anybody there",
+      "who had the blade last",
+      "why cant we turn around",
+      "what is the solution",
+      "akila",
+      "father",
+      "like an infection",
+      "did aurelin sleep with him"
+    ],
+    "reject": [
+      "who are you",
+      "where are we",
+      "what is your name",
+      "how much is it",
+      "do you love me",
+      "can i attack",
+      "what is this",
+      "how old are you",
+      "where is annabelle",
+      "asdfgh"
+    ]
+  },
+  "campaign-carried": {
+    "accept": [
+      "robot",
+      "corpse",
+      "possessed girl",
+      "wheelbarrow",
+      "masla",
+      "shade",
+      "diajosh",
+      "spaceius",
+      "lockbox",
+      "infinity blade",
+      "shield",
+      "logs",
+      "finn",
+      "qhrotch",
+      "father carrying his daughter",
+      "raidriar on a pegasus",
+      "human ladder"
+    ],
+    "reject": [
+      "bag",
+      "gold",
+      "water",
+      "table",
+      "horse",
+      "rope",
+      "chest",
+      "backpack",
+      "annabelle",
+      "asdfgh"
+    ]
   }
 }
