@@ -33299,5 +33299,51 @@
       "infinity blade",
       "ferrari"
     ]
+  },
+  "alex-nickname": {
+    "accept": [
+      "swolepatrol",
+      "ace axos",
+      "klungo",
+      "michael rosen",
+      "goalie whisperer",
+      "fat alex",
+      "choccy milk",
+      "sens tsar",
+      "greatest aatrox in ottawa"
+    ],
+    "reject": [
+      "Alex",
+      "Goalie",
+      "Chef",
+      "Boss",
+      "King",
+      "God",
+      "Michael",
+      "Ottawa",
+      "Milk",
+      "Girl"
+    ]
+  },
+  "sens-nickname": {
+    "accept": [
+      "fourpisalo",
+      "brass",
+      "smelly yak",
+      "workhorse from whitehorse",
+      "soko",
+      "meri",
+      "osama bin hamonic",
+      "stu",
+      "kasty"
+    ],
+    "reject": [
+      "Stützle",
+      "Sanderson",
+      "Karlsson",
+      "Smejkal",
+      "Tkachuk",
+      "Captain"
+    ]
   }
 }
