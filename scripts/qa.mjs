@@ -60,6 +60,16 @@ const square = (rgb) => {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), part("IHDR", head), part("IDAT", deflateSync(Buffer.concat(Array(64).fill(row)))), part("IEND", Buffer.alloc(0))]);
 };
 
+/** In the page: every decoded recording knows its file (buffer.name, e.g. "rappel"), and buffer.sfx says it's one of James's sound effects, not a D.Va line. */
+const tagAudio = () => {
+  const SFX = /^(menu|queue|start|tick|buzzer|victory|defeat|nope|hit|ding|wipe|gong|rappel|say-capture|say-gong|ui|key|whiff|boom)(-\d+)?$/;
+  const tag = new WeakMap(), arr = Response.prototype.arrayBuffer, dec = BaseAudioContext.prototype.decodeAudioData;
+  Response.prototype.arrayBuffer = async function () { const b = await arr.call(this); tag.set(b, this.url); return b; };
+  BaseAudioContext.prototype.decodeAudioData = function (b, ...r) {
+    const name = (tag.get(b) ?? "").split("/").pop().replace(/-[\w-]{8}\.\w+$/, "");
+    return dec.call(this, b, ...r).then((out) => Object.assign(out, { name, sfx: SFX.test(name) }));
+  };
+};
 /** A fresh player: `at` = the faked local clock, `save` = localStorage before the first visit. */
 async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}, sw = false, init, path = "", base = BASE, ...opts } = {}) {
   const ctx = await browser.newContext({ viewport: { width: SIZES[size][0], height: SIZES[size][1] }, hasTouch: size !== "desktop", serviceWorkers: sw ? "allow" : "block", ...CLIPBOARD, ...opts });
@@ -69,6 +79,7 @@ async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}
   ctx.on("request", (r) => /^(data|blob):/.test(r.url()) || r.url().startsWith(base) || outside.push(r.url()));
   if (!CHROMIUM) await page.addInitScript(remember);
   await steady(page);
+  await page.addInitScript(tagAudio); // which recording is which (buffer.name, buffer.sfx)
   if (init) await page.addInitScript(init);
   await page.addInitScript((s) => { try { if (!sessionStorage.qa) for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); sessionStorage.qa = 1; } catch { /* storage blocked */ } }, save);
   if (at) await page.clock.install({ time: new Date(at) });
@@ -481,6 +492,7 @@ try {
     if (!CHROMIUM) await page.addInitScript(remember);
     await steady(page);
     if (!rtc) await page.addInitScript(() => { delete window.RTCPeerConnection; });
+    await page.addInitScript(tagAudio); // which recording is which (buffer.name, buffer.sfx)
     if (init) await page.addInitScript(init);
     await page.goto(BASE + path);
     if (!path) await page.getByRole("button", { name: "Nerf This!" }).click();
@@ -685,7 +697,7 @@ try {
       localStorage["mattillion:sound"] = "on";
       window.heard = [];
       const start = AudioBufferSourceNode.prototype.start;
-      AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer.duration < 2.9) heard.push([Date.now(), (a[2] ?? this.buffer.duration) * 1000]); return start.apply(this, a); };
+      AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer.duration < 2.9 && !this.buffer.sfx) heard.push([Date.now(), (a[2] ?? this.buffer.duration) * 1000]); return start.apply(this, a); };
     };
     const [a, b, c] = [await friend(relay, "James", { init }), await friend(relay, "Berke", { init }), await friend(relay, "Sanad", { init })], code = await hostLobby(a);
     for (const q of [b, c]) { await q.page.getByLabel("Lobby code").fill(code); await sit(q); await q.page.getByTestId("code").waitFor(); }
@@ -791,6 +803,41 @@ try {
     check("sound on: a theme plays", (await page.evaluate(() => playing.size)) === 1 && outside.length > 0);
     await page.getByRole("button", { name: "Sound on" }).click();
     check("muting stops the music at once", (await page.evaluate(() => playing.size)) === 0);
+    await close();
+  });
+
+  // James's own recordings (src/sfx): the menu song only with the sound on, looping from its first note the moment its fade-out ends; two sounds at most after an answer.
+  test("his sounds", async () => {
+    if (!readdirSync(join(DIST, "assets")).some((f) => /^menu-[\w-]{8}\.(m4a|mp3|wav)$/.test(f))) return; // no song in this build
+    const song = (page) => page.evaluate(() => performance.getEntriesByType("resource").map((e) => e.name).filter((n) => /\/menu-[\w-]{8}\./.test(n)));
+    const off = await player();
+    await off.page.clock.runFor(3000);
+    await off.page.waitForTimeout(1500);
+    check("sound off: the menu song isn't downloaded", !(await song(off.page)).length, (await song(off.page)).join(" "));
+    await off.close();
+    const { page, errors, close } = await player({ save: { "mattillion:sound": "on" }, init: () => {
+      window.rec = [];
+      window.stopped = [];
+      const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop;
+      AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer?.sfx) rec.push({ name: this.buffer.name, loop: this.loop, loopEnd: this.loopEnd, length: a[2] ?? this.buffer.duration, duration: this.buffer.duration }); return start.apply(this, a); };
+      AudioBufferSourceNode.prototype.stop = function (...a) { if (this.buffer?.sfx) stopped.push(this.buffer.name); return stop.apply(this, a); };
+    } });
+    await page.mouse.click(3, 420); // a tap wakes the audio
+    let loop;
+    for (const end = Date.now() + 20_000 * PATIENCE; Date.now() < end && !loop; await page.waitForTimeout(250)) loop = (await page.evaluate(() => rec)).find((r) => r.name === "menu");
+    check("sound on: the menu song plays, looping", !!loop?.loop, JSON.stringify(loop ?? null));
+    if (loop) check("...from its first note again once its fade-out is over, without the silence at its end", loop.loopEnd > loop.duration - 6 && loop.loopEnd < loop.duration - 1, `loop ends at ${loop.loopEnd.toFixed(2)} of ${loop.duration.toFixed(2)} s`);
+    await queue(page);
+    check("...and stops when the match starts", await soon(() => page.evaluate(() => stopped.includes("menu"))));
+    const p = await current(page), before = (await page.evaluate(() => rec)).length;
+    await say(page, good(p));
+    await page.waitForTimeout(500);
+    const after = (await page.evaluate(() => rec)).slice(before).map((r) => r.name);
+    check("an answer: two sounds at most, then the walk or the zone call", after.length <= 2 && after.every((n) => ["hit", "ding", "wipe", "gong", "rappel", "say-capture", "say-gong"].includes(n)), after.join(" "));
+    await next(page);
+    const start = (await page.evaluate(() => rec)).filter((r) => r.name === "start").pop();
+    check("the next question: his start, about a second", !!start && start.length <= 1.1, JSON.stringify(start ?? null));
+    check("no errors", !errors.length, errors.join(" | "));
     await close();
   });
 

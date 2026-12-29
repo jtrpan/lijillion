@@ -166,19 +166,39 @@ const SOUNDS = {
 
 /** Recordings that replace a sound, by name (filled by sfx.ts). */
 export const recorded = new Map<string, { clip: AudioBuffer; from: number; length: number; gain: number }[]>();
+/** Recordings still sounding: a new moment fades them out, so two never pile up (the 2.4 s rappel runs into the next question's start). */
+const ringing = new Set<{ src: AudioBufferSourceNode; g: GainNode }>();
 function recording(name: string, delay = 0, volume = 1, speed = 1) {
   const takes = recorded.get(name);
   if (!takes || !on || !ctx) return false;
-  const { clip, from, length, gain } = takes[Math.floor(Math.random() * takes.length)], src = ctx.createBufferSource(), g = ctx.createGain();
+  const { clip, from, length, gain } = takes[Math.floor(Math.random() * takes.length)], src = ctx.createBufferSource(), g = ctx.createGain(), one = { src, g };
   src.buffer = clip;
   g.gain.value = gain * 0.8 * volume;
   src.playbackRate.value = speed;
   src.connect(g).connect(output(ctx).bus);
   src.start(ctx.currentTime + delay, from, length);
+  ringing.add(one);
+  src.onended = () => ringing.delete(one);
   return true;
 }
+/** Fades out every recording that is still sounding or waiting its turn. */
+function quiet() {
+  const c = ctx;
+  if (!c) return;
+  const t = c.currentTime;
+  for (const one of ringing) {
+    one.g.gain.cancelScheduledValues(t);
+    one.g.gain.setValueAtTime(Math.max(0.0001, one.g.gain.value), t);
+    one.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+    one.src.stop(t + 0.2);
+  }
+  ringing.clear();
+}
+/** Sounds that start a new moment: whatever is left of the last one stops for them. */
+const MOMENT = new Set(["queue", "start", "victory", "defeat"]);
 /** One sound: the recording if there is one (src/sfx/NAME), else the game's own. */
 export function play(kind: Exclude<keyof typeof SOUNDS, "capture" | "rappel">) {
+  if (MOMENT.has(kind)) quiet();
   if (!recording(kind)) sound(SOUNDS[kind]());
 }
 
@@ -205,15 +225,36 @@ export const hitOnly = (tier: string, points: number) => play(cues(tier, points,
 /** How many souls an answer lets out: they fly into the score (Feedback.tsx), silently. */
 export const souls = (points: number) => Math.min(14, Math.max(2, Math.round(points / 7)));
 
-/** The menus: James's src/sfx/menu.m4a looping quietly if it's there, fading in and out; else the game's own tune. Returns how to stop it. */
+/** Where a song really ends: its last 10 ms above -60 dB (the quiet tail of a fade-out stays, the silence after it doesn't). */
+function songEnd(clip: AudioBuffer) {
+  const d = clip.getChannelData(0), step = Math.round(clip.sampleRate / 100);
+  let top = 0, last = 0;
+  const rms = (i: number) => Math.sqrt(d.subarray(i, i + step).reduce((a, x) => a + x * x, 0) / step);
+  for (let i = 0; i < d.length; i += step) top = Math.max(top, rms(i));
+  for (let i = 0; i < d.length; i += step) if (rms(i) > top * 0.001) last = i;
+  return Math.min(clip.duration, (last + step) / clip.sampleRate + 0.05);
+}
+/** Called by sfx.ts when a recording has loaded: the menu switches from the stand-in tune to the song if it's on. */
+let arrived: ((name: string) => void) | undefined;
+export const loaded = (name: string) => arrived?.(name);
+/** The menus: James's src/sfx/menu.m4a looping quietly if it's there, fading in and out; else the game's own tune until it has loaded. Returns how to stop it. */
 export function menuSound() {
+  let stop = song() ?? ambience();
+  arrived = (name) => {
+    if (name !== "menu") return;
+    const next = song();
+    if (next) (stop(), (stop = next), (arrived = undefined));
+  };
+  return () => ((arrived = undefined), stop());
+}
+function song() {
   const takes = recorded.get("menu"), c = ctx;
-  if (!takes || !on || !c) return ambience();
-  const { clip, from, length, gain } = takes[0], src = c.createBufferSource(), g = c.createGain(), t0 = c.currentTime;
+  if (!takes || !on || !c) return undefined;
+  const { clip, from, gain } = takes[0], src = c.createBufferSource(), g = c.createGain(), t0 = c.currentTime;
   src.buffer = clip;
-  src.loop = true;
+  src.loop = true; // the song again from its first note, the moment its fade-out is done: no gap
   src.loopStart = from;
-  src.loopEnd = from + length;
+  src.loopEnd = songEnd(clip);
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(gain * 0.35, t0 + 2.5);
   src.connect(g).connect(output(c).bus);

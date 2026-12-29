@@ -464,3 +464,6 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   The Overwatch HUD stays; the Deadlock part is only the souls flying into the score. His attacker (`src/sprites/climb-attacker.png`, 128 px, as he sent it) climbs a 3 px rope with a soft glow behind him.
   **Sounds: one moment, one sound** (James: "so overstimulating"): `src/sfx/README.md` is the whole list; `cues()`/`answer()` in sound.ts play an answer's sound and at most one more
   (rappel, or say-capture on a new zone, or say-gong after the gong). Gone: boards, wind, soul chimes, crowd, fire, overtime, slip, every other say- line. `menu.m4a` loops on the menus when it's there.
+- **2026-12-29**: James's own recordings are in (his "Live!", menu "My own version"): queue, start (cut to its first second, faded), rappel, say-capture, say-gong, victory, defeat, menu. A new moment
+  (queue, start, victory, defeat) fades out whatever is still sounding. The menu song loads only once the sound is on, short sounds first, and the menu swaps the stand-in tune for it when it lands;
+  it loops from its first note the moment its fade-out ends (`songEnd()` in sound.ts). sw.js leaves it out of the first-visit download (`SONG`). qa.mjs "his sounds" checks all of it.
