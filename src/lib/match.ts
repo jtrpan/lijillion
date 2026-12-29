@@ -286,7 +286,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   }
   // Short forms → full names. Hand-written ones first, so they beat generated ones.
   for (const [short, full] of Object.entries(p.listAliases ?? {})) {
-    const a = byName(full), w = split(short), k = w.join("");
+    const a = byName(full) ?? (list?.alone && tailed.get(key(full))), w = split(short), k = w.join(""); // "V from BTS": "V" alone isn't enough
     if (a && k && !exact.has(k)) add(short, a, "alias", w, k), (exact.get(k)!.short = true);
   }
   for (const [short, full] of Object.entries(list?.aliases ?? {})) {

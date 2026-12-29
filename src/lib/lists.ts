@@ -99,7 +99,11 @@ function* artistsWho(rows: string[], nicknames: Record<string, string>, view: st
     heard.set(name, n);
     if (more) for (const x of more.split("|")) aliases[x] ??= name;
   }
-  for (const [x, name] of Object.entries(nicknames)) if (heard.has(name)) aliases[x] = name;
+  for (const [x, name] of Object.entries(nicknames)) {
+    if (heard.has(name)) aliases[x] = name;
+    else if (others.has(key(name)) && !others.has(key(x))) others.set(key(x), others.get(key(name))!); // "SNSD has 4.3 million, this one needs 5"
+  }
+  others.delete(""); // "(((())))" is an artist, and no letters is what every unknown answer comes down to
   const { schooler, rare } = shape(names.length);
   return {
     schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, alone: Object.keys(nicknames), shortForms: "nicknames", known: names.filter((n) => heard.get(n)! >= 20_000).length,

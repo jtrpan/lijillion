@@ -781,7 +781,7 @@ test("albums: a soundtrack counts without its composer, and a list can say how m
 });
 
 test("artists: one list, looked at six ways, and it says why somebody doesn't count", () => {
-  registerList({ name: "TEST_ARTISTS", source: "made up", tiers: {}, artists: ["Taylor Swift\t99000\tF\tUS\t2006", "Drake\t84000\tM\tCA\t2006\tAubrey Graham", "Sam Smith\t30000\tN\tGB\t2008", "Tate McRae\t29000\tF\tCA\t2017", "aespa\t9000\tGF\tKR\t2020", "KATSEYE\t8000\tGF\tUS\t2024", "Sombr\t7000\tM\tUS\t2021", "James\t1500\tGM\tGB\t1983", "Mystery Act\t600"] });
+  registerList({ name: "TEST_ARTISTS", source: "made up", tiers: {}, artists: ["Taylor Swift\t99000\tF\tUS\t2006", "(((())))\t975", "Drake\t84000\tM\tCA\t2006\tAubrey Graham", "Sam Smith\t30000\tN\tGB\t2008", "Tate McRae\t29000\tF\tCA\t2017", "aespa\t9000\tGF\tKR\t2020", "KATSEYE\t8000\tGF\tUS\t2024", "Sombr\t7000\tM\tUS\t2021", "James\t1500\tGM\tGB\t1983", "Mystery Act\t600"] });
   const p = (view: string): Prompt => ({ id: `test-${view}`, category: "Music", prompt: "Name an artist", names: "titles", alsoValid: `TEST_ARTISTS#${view}`, answers: [] });
   const who = (view: string) => validAnswers(p(view)).map((a) => a.text).join(", ");
   assert.equal(who("5m"), "Taylor Swift, Drake, Sam Smith, Tate McRae, aespa, KATSEYE, Sombr");
@@ -795,6 +795,7 @@ test("artists: one list, looked at six ways, and it says why somebody doesn't co
   assert.match(judge(p("not-us"), "taylor swift").message, /from the US/);
   assert.match(judge(p("new"), "aespa").message, /2020/);
   assert.match(judge(p("5m"), "mystery act").message, /600,000 monthly listeners/);
+  assert.doesNotMatch(judge(p("5m"), "nobody we know").message, /monthly listeners/); // an artist without a letter in the name isn't everybody
   assert.match(judge(p("not-us"), "Mystery Act").message, /doesn't say/);
   assert.equal(judge(p("not-kr"), "Mystery Act").matched, "Mystery Act");
   assert.equal(judge(p("5m"), "Aubrey Graham").matched, "Drake");

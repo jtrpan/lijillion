@@ -54,14 +54,17 @@ export const FACTS = {
   // Solo debuts after years in a group. MusicBrainz has them on a soundtrack before that.
   NAYEON: ["", "2022"], JIHYO: ["", "2023"], TZUYU: ["", "2024"], "Jung Kook": ["", "2023"], Jimin: ["", "2023"], V: ["", "2023"], Jin: ["", "2022"], WENDY: ["", "2021"], SEULGI: ["", "2022"], MINNIE: ["", "2025"],
   JOY: ["", "2021"], "D.O.": ["", "2021"], XIUMIN: ["", "2022"], CHUU: ["", "2023"], JAEHYUN: ["", "2022"],
+  "Wet Leg": ["", "2021"], // Chaise Longue, June 2021. MusicBrainz has a 2022 festival dated 2002
+  HAIM: ["GF"], Rush: ["GM"], // three sisters; Lee and Lifeson. Wikidata counts people who only play with them
   "Miley Cyrus": ["F"], "Demi Lovato": ["F"], "Hikaru Utada": ["F"], "Janelle Monáe": ["F"], // non-binary on both, and they go by she/her too
 };
 /** Whose song it is where a title on Spotify has it the wrong way round: "Obsessed (feat. Mariah Carey)" is on Gucci Mane's page. */
 export const MAKERS = { Obsessed: "Mariah Carey" };
 /** When a song came out, where MusicBrainz has another day for it. */
-export const YEARS = { "쏘리 쏘리 Sorry, Sorry by SUPER JUNIOR": "2009-03-12", "Sally, When The Wine Runs Out by ROLE MODEL": "2025-02-14" };
+export const YEARS = { "Lies by BIGBANG": "2007-08-16", "真夜中のドア〜stay with me by Miki Matsubara": "1979-11-05", "Billyeoon Goyangi (Do the Dance) by ILLIT": "2025-06-16", "쏘리 쏘리 Sorry, Sorry by SUPER JUNIOR": "2009-03-12", "Sally, When The Wine Runs Out by ROLE MODEL": "2025-02-14" };
 /** Titles that are in another alphabet on Spotify, the way people here type them. */
 export const SPELT = {
+  "Mayonaka no Door": "真夜中のドア〜stay with me by Miki Matsubara",
   "Sorry Sorry": "쏘리 쏘리 Sorry, Sorry by SUPER JUNIOR", "Racing Into the Night": "夜に駆ける by YOASOBI", "Yoru ni Kakeru": "夜に駆ける by YOASOBI", "Idol": "アイドル by YOASOBI", "Kaibutsu": "怪物 by YOASOBI", "Gunjo": "群青 by YOASOBI", "Gunjou": "群青 by YOASOBI",
   "Gurenge": "紅蓮華 by LiSA", "Kaikai Kitan": "廻廻奇譚 by Eve", "Inferno": "インフェルノ by Mrs. GREEN APPLE", "Silhouette": "シルエット by KANA-BOON", "Ao no Sumika": "青のすみか by Tatsuya Kitani", "Where Our Blue Is": "青のすみか by Tatsuya Kitani", "Blue Bird": "ブルーバード by Ikimonogakari",
   "Zankyosanka": "残響散歌 by Aimer", "Zankyou Sanka": "残響散歌 by Aimer", "A Cruel Angel's Thesis": "残酷な天使のテーゼ by Yoko Takahashi", "Zankoku na Tenshi no Thesis": "残酷な天使のテーゼ by Yoko Takahashi", "Haruka Kanata": "遥か彼方 by ASIAN KUNG-FU GENERATION", "Plastic Love": "プラスティック・ラブ by Mariya Takeuchi",

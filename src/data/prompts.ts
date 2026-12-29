@@ -51486,6 +51486,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","en.wikipedia.org: Heavy Is the Crown (Linkin Park song), From Zero"],
     music: {"artist":"{answer}","song":true},
     alsoValid: "SONGS_250M",
+    listAliases: {"Another Brick in the Wall":"Another Brick in the Wall, Pt. 2 by Pink Floyd","Mayonaka no Door":"真夜中のドア〜stay with me by Miki Matsubara","Stay With Me by Miki Matsubara":"真夜中のドア〜stay with me by Miki Matsubara"},
     answers: [
       { text: "Blinding Lights by The Weeknd", tier: "plankton", points: 10,
         note: "The most streamed song there is. Everybody's first thought, a few billion times." },
@@ -51515,6 +51516,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","MusicBrainz (musicbrainz.org), Dec 2026","en.wikipedia.org: Halo 2 Original Soundtrack"],
     music: {"artist":"{answer}","song":true},
     alsoValid: "SONGS_PRE_2010",
+    listAliases: {"Another Brick in the Wall":"Another Brick in the Wall, Pt. 2 by Pink Floyd","Moonlight Sonata":"Piano Sonata No. 14 in C-Sharp Minor, Op. 27 No. 2 \"Moonlight\": I. Adagio sostenuto by Ludwig van Beethoven","Star Wars Theme":"Star Wars (Main Theme) by John Williams","Canon in D":"Canon by Johann Pachelbel","Caramelldansen":"Caramelldancing by Caramella Girls"},
     answers: [
       { text: "Billie Jean by Michael Jackson", tier: "plankton", points: 10,
         note: "Not my lover. Everybody's answer." },
@@ -51670,6 +51672,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","MusicBrainz (musicbrainz.org), Dec 2026","Wikidata","en.wikipedia.org: Ryan Gosling, La La Land (soundtrack)"],
     music: {"artist":"{answer}"},
     alsoValid: "SPOTIFY_ARTISTS#male",
+    listAliases: {"V BTS":"V","V from BTS":"V","V of BTS":"V","Jin BTS":"Jin","Jin from BTS":"Jin"},
     answers: [
       { text: "Drake", tier: "plankton", points: 10,
         note: "God's plan, and everybody's first answer." },
@@ -51790,7 +51793,7 @@ export const PROMPTS: Prompt[] = [
     rules: "In Apple Podcasts' top 200 in late December 2026, overall or in any category, in Canada, the US, the UK or Australia. Spotify doesn't publish listeners per podcast, so nobody can check a number.",
     sources: ["Apple Podcasts charts (itunes.apple.com/<country>/rss/toppodcasts), 29 Dec 2026","en.wikipedia.org: Dungeons and Daddies"],
     alsoValid: "PODCASTS",
-    listAliases: {"Joe Rogan":"The Joe Rogan Experience","JRE":"The Joe Rogan Experience","Rogan":"The Joe Rogan Experience","Casefile":"Casefile True Crime","Hardcore History":"Dan Carlin's Hardcore History","Theo Von":"This Past Weekend w/ Theo Von","MBMBAM":"My Brother, My Brother And Me","P1":"P1 with Matt and Tommy","Beyond the Grid":"F1 Beyond The Grid"},
+    listAliases: {"Joe Rogan":"The Joe Rogan Experience","JRE":"The Joe Rogan Experience","Rogan":"The Joe Rogan Experience","Casefile":"Casefile True Crime","Hardcore History":"Dan Carlin's Hardcore History","Theo Von":"This Past Weekend w/ Theo Von","MBMBAM":"My Brother, My Brother And Me","P1":"P1 with Matt and Tommy","Beyond the Grid":"F1 Beyond The Grid","99 Percent Invisible":"99% Invisible","99pi":"99% Invisible","Matt and Shane":"Matt and Shane's Secret Podcast","Not Another DnD Podcast":"Not Another D&D Podcast","Not Another DnD":"Not Another D&D Podcast"},
     answers: [
       { text: "The Joe Rogan Experience", tier: "plankton", points: 10,
         note: "Pull that up, Jamie. Body shot." },
@@ -51822,7 +51825,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","overwatch.blizzard.com/news/23686849: Cinematic Magic, the music of the shorts"],
     music: {"artist":"{answer}"},
     alsoValid: "ALBUMS",
-    listAliases: {"Overwatch Soundtrack":"Overwatch 2 Original Soundtrack by Blizzard Entertainment","Overwatch":"Overwatch 2 Original Soundtrack by Blizzard Entertainment"},
+    listAliases: {"Overwatch Soundtrack":"Overwatch 2 Original Soundtrack by Blizzard Entertainment","Overwatch":"Overwatch 2 Original Soundtrack by Blizzard Entertainment","Mr. Morale":"Mr. Morale & The Big Steppers by Kendrick Lamar","Get Up by NewJeans":"NewJeans 2nd EP 'Get Up' by NewJeans","NewJeans Get Up":"NewJeans 2nd EP 'Get Up' by NewJeans","The Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver"},
     answers: [
       { text: "Thriller by Michael Jackson", tier: "plankton", points: 10,
         note: "The most obvious album ever made." },
@@ -51850,6 +51853,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","loc.gov: National Recording Registry 2025","en.wikipedia.org: Minecraft – Volume Alpha"],
     music: {"artist":"{answer}"},
     alsoValid: "ALBUMS_250M",
+    listAliases: {"Mr. Morale":"Mr. Morale & The Big Steppers by Kendrick Lamar","Get Up by NewJeans":"NewJeans 2nd EP 'Get Up' by NewJeans","NewJeans Get Up":"NewJeans 2nd EP 'Get Up' by NewJeans","The Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver"},
     answers: [
       { text: "Divide (÷) by Ed Sheeran", tier: "plankton", points: 10,
         note: "Divide. The one with Shape of You on it." },
@@ -51860,7 +51864,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Rumours by Fleetwood Mac", tier: "too-clever", points: 15,
         note: "Everybody was dating everybody. Everybody says it, too. Boop." },
       { text: "Un Verano Sin Ti by Bad Bunny", tier: "schooler", points: 30,
-        note: "A summer without you, and about twenty billion streams with everybody else." },
+        note: "A summer without you, and about twenty-five billion streams with everybody else." },
       { text: "AM by Arctic Monkeys", tier: "schooler", points: 30,
         note: "Do you wanna know? Everybody did." },
       { text: "American Idiot by Green Day", tier: "schooler", points: 30,

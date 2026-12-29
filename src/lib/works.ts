@@ -65,7 +65,8 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     exact.set(k, { a, k, w: [], how: mine ? "exact" : "list", s: text });
     if (mine) here.add(mine), exact.set(key(mine.text), exact.get(k)!);
     if (a.points) valid.push(a);
-    for (const t of more ? [title, ...more.split("|")] : [title]) {
+    const plain = title.replace(/ \(Remix\)$/, ""); // somebody features on the remix only: "Save Your Tears by The Weeknd" is right too
+    for (const t of new Set([title, plain, ...(more ? more.split("|") : [])])) {
       const tk = t === title ? titleKey : key(t);
       if (!tk) continue;
       if (flags?.includes("?") || (t !== title && !title.startsWith(`${t} (`) && easy(norm(t).split(" ")))) { const l = halves.get(tk); if (l) l.push(work); else halves.set(tk, [work]); continue; }
