@@ -27,7 +27,7 @@ export function rank(p, plan) {
     const d = DATA[from];
     if (!d) throw new Error(`[${p.id}] no scripts/ranks/${from}.json`);
     for (const [name, row] of Object.entries(d.numbers)) {
-      const a = ix.exact.get(key(plan.names?.[name] ?? name))?.a, n = a && score(row, name);
+      const a = ix.exact.get(key(plan.names?.[name] ?? name))?.a, n = a && score(row, name, d);
       if (a?.points && n > (value.get(a) ?? -1)) value.set(a, n);
     }
   }
@@ -38,6 +38,15 @@ export function rank(p, plan) {
   const size = ladder.map((t) => plan.sizes?.[t] ?? all.filter((a) => a.tier === t).length);
   const at = (a) => ladder.indexOf(a.tier);
   all.sort((a, b) => value.get(b) - value.get(a) || at(a) - at(b));
+  // `tail`: the number says what everybody picks, not what comes to mind first (Fireball), so the hand's order stands. Only this changes: an answer that is one of the `tail`
+  // most picked of all, and gets picked more than the middle one of the hand's Final Blows, doesn't pay like a rare one. One that only the list had goes to 30, a
+  // hand-written one a step down.
+  if (plan.tail) {
+    const mid = p.answers.filter((a) => a.tier === "schooler" && value.has(a)).map((a) => value.get(a)).sort((a, b) => b - a), [from, score] = pairs(plan.by)[0], top = Object.entries(DATA[from].numbers).map(([n, r]) => score(r, n, DATA[from])).sort((a, b) => b - a);
+    const line = Math.max(mid[mid.length >> 1], top[plan.tail - 1]);
+    const to = (a) => (at(a) < ladder.indexOf("rare") || !(value.get(a) >= line) ? a.tier : p.answers.includes(a) && a.tier === "deep-cut" ? "rare" : "schooler");
+    return { all: all.map((a) => ({ a, n: value.get(a), was: a.tier, now: to(a) })), left: ix.valid.filter((a) => !value.has(a) && a.tier !== "one-in-a-krillion"), value };
+  }
   const now = new Map();
   // Somebody chose the tier of a hand-written answer: the number moves it one step at most (`free`: as far as it says). One that only a list had goes anywhere but
   // among the Body Shots: those are picked by hand.
