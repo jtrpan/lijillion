@@ -168,30 +168,47 @@ const SOUNDS = {
 export const recorded = new Map<string, { clip: AudioBuffer; from: number; length: number; gain: number }[]>();
 /** Recordings still sounding: a new moment fades them out, so two never pile up (the 2.4 s rappel runs into the next question's start). */
 const ringing = new Set<{ src: AudioBufferSourceNode; g: GainNode }>();
-function recording(name: string, delay = 0, volume = 1, speed = 1) {
+/** Played whole, from its first moment to its last, and never cut short by another moment: only its own next play fades it (James, Dec 30: "do NOT cut this one off early"). */
+const WHOLE = new Set(["start"]);
+const whole = new Map<string, { src: AudioBufferSourceNode; g: GainNode; ends: number }>();
+/** Plays a recording if there is one; returns how long it lasts (0: none, so the game's own sound plays). */
+function recording(name: string, delay = 0, volume = 1, speed = 1): number {
   const takes = recorded.get(name);
-  if (!takes || !on || !ctx) return false;
-  const { clip, from, length, gain } = takes[Math.floor(Math.random() * takes.length)], src = ctx.createBufferSource(), g = ctx.createGain(), one = { src, g };
-  src.buffer = clip;
-  g.gain.value = gain * 0.8 * volume;
+  if (!takes || !on || !ctx) return 0;
+  const take = takes[Math.floor(Math.random() * takes.length)], src = ctx.createBufferSource(), g = ctx.createGain();
+  const [from, length] = WHOLE.has(name) ? [0, take.clip.duration] : [take.from, take.length];
+  src.buffer = take.clip;
+  g.gain.value = take.gain * 0.8 * volume;
   src.playbackRate.value = speed;
   src.connect(g).connect(output(ctx).bus);
-  src.start(ctx.currentTime + delay, from, length);
-  ringing.add(one);
-  src.onended = () => ringing.delete(one);
-  return true;
+  const t = ctx.currentTime + delay;
+  src.start(t, from, length);
+  if (WHOLE.has(name)) {
+    const before = whole.get(name);
+    if (before) fade(before, t);
+    const one = { src, g, ends: t + length / speed };
+    whole.set(name, one);
+    src.onended = () => whole.get(name) === one && whole.delete(name);
+  } else {
+    const one = { src, g };
+    ringing.add(one);
+    src.onended = () => ringing.delete(one);
+  }
+  return length / speed;
 }
-/** Fades out every recording that is still sounding or waiting its turn. */
+function fade(one: { src: AudioBufferSourceNode; g: GainNode }, t: number) {
+  one.g.gain.cancelScheduledValues(t);
+  one.g.gain.setValueAtTime(Math.max(0.0001, one.g.gain.value), t);
+  one.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+  one.src.stop(t + 0.2);
+}
+/** Seconds left of the start sound still playing (0 if none), so the question's theme waits for it. */
+export const startLeft = () => (ctx && whole.get("start") ? Math.max(0, whole.get("start")!.ends - ctx.currentTime) : 0);
+/** Fades out every recording that is still sounding or waiting its turn (not the start sound: see WHOLE). */
 function quiet() {
   const c = ctx;
   if (!c) return;
-  const t = c.currentTime;
-  for (const one of ringing) {
-    one.g.gain.cancelScheduledValues(t);
-    one.g.gain.setValueAtTime(Math.max(0.0001, one.g.gain.value), t);
-    one.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
-    one.src.stop(t + 0.2);
-  }
+  for (const one of ringing) fade(one, c.currentTime);
   ringing.clear();
 }
 /** Sounds that start a new moment: whatever is left of the last one stops for them. */
@@ -199,7 +216,9 @@ const MOMENT = new Set(["queue", "start", "victory", "defeat"]);
 /** One sound: the recording if there is one (src/sfx/NAME), else the game's own. */
 export function play(kind: Exclude<keyof typeof SOUNDS, "capture" | "rappel">) {
   if (MOMENT.has(kind)) quiet();
-  if (!recording(kind)) sound(SOUNDS[kind]());
+  // Queue Up: his arriving.m4a first, then the queue sound once it's over (James, Dec 30).
+  const wait = kind === "queue" ? recording("arriving") : 0;
+  if (!recording(kind, wait)) sound((SOUNDS[kind]() as Layer[]).map((l) => ({ ...l, at: (l.at ?? 0) + wait })));
 }
 
 /** What an answer sounds like (src/sfx/README.md): its own sound, then at most one more once it's over. Nothing else, ever. */
@@ -214,15 +233,25 @@ const AFTER: Partial<Record<Cue, number>> = { hit: 0.3, ding: 0.6, wipe: 1.25, g
 export function answer(tier: string, points: number, newZone: boolean) {
   const [first, then] = cues(tier, points, newZone), at = AFTER[first] ?? 0;
   play(first as "hit" | "ding" | "wipe" | "gong" | "buzzer");
-  if (then === "rappel" && !recording("rappel", at, 0.45)) sound(SOUNDS.rappel(at));
+  if (then === "rappel" && !recording("rappel", at, 0.15)) sound(SOUNDS.rappel(at));
   if (then === "say-capture" && !recording("say-capture", at)) sound(SOUNDS.capture(at));
   if (then === "say-gong") recording("say-gong", at); // no stand-in: only a real voice
+  if (points) chimes(points);
+}
+
+/** The points: each soul chimes as it lands in the score, a touch higher than the last (Feedback.tsx flies them in 0.12 s + 0.05 s each, for 0.85 s). Back on James's word, Dec 30. */
+export const chimeTimes = (points: number) => Array.from({ length: souls(points) }, (_, i) => 0.95 + i * 0.05);
+function chimes(points: number) {
+  sound(chimeTimes(points).flatMap((at, i): Layer[] => {
+    const f = SCALE[Math.min(i, SCALE.length - 1)] * 2;
+    return [{ w: "sine", f, to: f * 1.02, d: 0.32, at, g: 0.05, a: 0.002, echo: 0.9 }, { w: "triangle", f: f / 2, d: 0.12, at, g: 0.03, a: 0.002 }];
+  }));
 }
 
 /** Nerf This!: an answer's own sound only, with nothing after it. */
 export const hitOnly = (tier: string, points: number) => play(cues(tier, points, false)[0] as "hit" | "ding" | "wipe" | "gong" | "buzzer");
 
-/** How many souls an answer lets out: they fly into the score (Feedback.tsx), silently. */
+/** How many souls an answer lets out: they fly into the score (Feedback.tsx), and each one chimes as it lands. */
 export const souls = (points: number) => Math.min(14, Math.max(2, Math.round(points / 7)));
 
 /** Where a song really ends: its last 10 ms above -60 dB (the quiet tail of a fade-out stays, the silence after it doesn't). */

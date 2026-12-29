@@ -6,7 +6,7 @@ import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
 import { judge, liveAt, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
-import { answer, play, soundOn } from "../lib/sound.ts";
+import { answer, play, soundOn, startLeft } from "../lib/sound.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
 import { Climber, Rope } from "./Hero.tsx";
 import { RoundTracker } from "./Lijiang.tsx";
@@ -88,7 +88,7 @@ function Round({ prompt, seconds, label, match, first, onSubmit }: { prompt: Pro
       (t) => {
         if (!live || !t || [t.title, t.artist].some((x) => judge(prompt, x).tier !== "miss")) return;
         setTheme(t);
-        playSong(t, 1500, 0.22);
+        playSong(t, Math.max(1500, startLeft() * 1000 + 300), 0.22); // after his start sound, whole
       },
       () => {},
     );
