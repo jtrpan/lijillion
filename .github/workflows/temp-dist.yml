@@ -17,4 +17,6 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npx tsc --noEmit && npx vite build
-      - run: tar czf ci-temp/data/dist.tgz dist && bash ci-temp/save.sh "The build for the preview"
+      - run: mkdir -p ci-temp/data && tar czf ci-temp/data/dist.tgz dist && bash ci-temp/save.sh "The build for the preview"
+      - run: npm install --global playwright@1.63.0 && playwright install --with-deps chromium
+      - run: NODE_PATH="$(npm root -g)" node scripts/qa.mjs --browser chromium --only "heavy albums"

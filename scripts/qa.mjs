@@ -1184,9 +1184,8 @@ try {
   test("heavy albums", async () => {
     // The biggest list of all (187,000 albums), on a slow phone and a slow connection, tapped at once. Chrome's own numbers for its "Fast 4G" and "Slow 4G".
     for (const [speed, kbps, latency, most] of [["Fast 4G", 8100, 165, 15], ["Slow 4G", 1440, 562.5, 40]]) {
-      const { page, ctx, close } = await player({ at: "2026-12-24T12:00:00" });
-      await page.clock.resume();
-      await page.evaluate(() => { localStorage["mattillion:dives"] = JSON.stringify({ "2026-12-24": { ids: ["album-1m-streams", "f1-driver"], outcomes: [], playedOn: "2026-12-24" } }); });
+      const { page, ctx, close } = await player({ at: null }); // the real clock: a faked one hides how long a file took
+      await page.evaluate(() => { const k = new Date().toLocaleDateString("en-CA"); localStorage["mattillion:dives"] = JSON.stringify({ [k]: { ids: ["album-1m-streams", "f1-driver"], outcomes: [], playedOn: k } }); });
       const cdp = await ctx.newCDPSession(page);
       await cdp.send("Network.enable");
       await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
