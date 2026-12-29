@@ -45,7 +45,11 @@ James's song was taken out on purpose for now (Dec 29: it "sounds tacky"), and t
 
 ## The points
 
-No file: on every answer that scores, each soul chimes as it lands in the score, a touch higher than the last (the game's own sound, back on James's word, Dec 30).
+On every answer that scores, each soul chimes as it lands in the score, a touch higher than the last (back on James's word, Dec 30).
+
+| File | When it plays | Length |
+| --- | --- | --- |
+| `souls.m4a` | each soul landing in the score: one short note, played once per soul and a little higher each time (without the file, the game's own chime) | under 0.3 s |
 
 ## Small ones
 
@@ -56,6 +60,6 @@ No file: on every answer that scores, each soul chimes as it lands in the score,
 | `whiff.m4a` | Nerf This! only: your own wrong or repeated guess | 0.3 s |
 | `boom.m4a` | Nerf This! only: the mech blows up | 1-2 s |
 
-Any other name plays nowhere: `smash`, `slip`, `fire`, `souls`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
+Any other name plays nowhere: `smash`, `slip`, `fire`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
 
 Your own recordings only: nothing taken out of a game.
