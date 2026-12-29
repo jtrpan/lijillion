@@ -157,6 +157,8 @@ export interface Index {
   last: Set<string>;
   /** How many answers there are, traps included, and every answer that scores, once. */
   size: number; valid: Answer[];
+  /** Artists and podcasts whose whole name is an everyday word ("Rush", "The Read"): they count as "Rush band" and "The Read podcast". */
+  tailed: Map<string, Answer>;
   /** On a prompt for songs or albums (works.ts), which goes by titles and artists instead of the rest. */
   titles?: Titles;
 }
@@ -254,7 +256,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   /** Is this one word enough? `known`: the answer is one everybody knows. */
   const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && (p.names === "titles" || !/^\d+$/.test(k)));
   /** A Headshot or less that isn't in its list's famous head: a bare title or a short form of it needs more care. */
-  const obscure = new Set<Answer>();
+  const obscure = new Set<Answer>(), tailed = new Map<string, Answer>();
   let size = p.answers.length;
   if (list) {
     const wipe = wipeFrom(p, list);
@@ -273,7 +275,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
           if ((p.headByHand || t === "deep-cut") && tier !== "deep-cut") obscure.add(a);
           size++;
           add(text, a, "list", w, k);
-        }
+        } else if (k && list.alone && !exact.has(k) && !tailed.has(k)) tailed.set(k, { text, tier: place > wipe ? "deep-cut" : "rare", points: POINTS[place > wipe ? "deep-cut" : "rare"] });
       }
     for (const text of list.exact ?? []) {
       if (pause()) yield;
@@ -307,7 +309,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
     for (let i = text.indexOf(":"); i > 0; i = text.indexOf(":", i + 1)) prefixes.set(text.slice(0, i), (prefixes.get(text.slice(0, i)) ?? 0) + 1);
   }
   const series_: Record<string, number> = {};
-  for (const e of sofar()) {
+  for (const e of list?.alone ? [] : sofar()) { // artists and podcasts come with their short forms: "The Taylor Swift Fan Podcast" is a description
     if (pause()) yield;
     const m = e.how === "alias" || e.how === "listAlias" ? null : e.a.text.match(/^(.+?)\s*(?::|\s[–—-]\s)\s*(.+)$/);
     if (!m) continue;
@@ -429,7 +431,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
     if (pause()) yield;
     if (e.x) e.w = NO_WORDS; // only the loose ones are ever compared word by word: a big list needs a third less memory
   }
-  const ix = { exact, spelt, stems, bare, byFirst, loose, byWord, last: surnames, size, valid };
+  const ix = { exact, spelt, stems, bare, byFirst, loose, byWord, last: surnames, tailed, size, valid };
   built.set(p, { list, common, ix });
   return ix;
 }
@@ -579,7 +581,10 @@ const TITLE = /^(princess|prince|fire lord|lord|lady|king|queen|uncle|aunt|aunti
  *  "antique mirror" is a mirror and "fake plant" a plant. Never a colour, a food word or a brand: those make other things. */
 const LOOKS = /^(antique|vintage|retro|old|wooden|wood|metal|framed|decorative|fake|faux|signed|autographed|custom|homemade|big|large|giant|huge|small|little|tiny|mini|spare|extra)$/;
 /** "Twister game" on a prompt that asks for a game is Twister, and "Morbid podcast" is Morbid where it asks for a podcast. */
-const TAILS: [asks: RegExp, tail: RegExp][] = [[/\bgames?\b/i, / (?:(?:video|card|board|party|drinking|racing) )?game$/], [/\bpodcasts?\b/i, / (?:podcast|pod)$/]];
+const TAILS: [asks: RegExp, tail: RegExp][] = [[/\bgames?\b/i, / (?:(?:video|card|board|party|drinking|racing) )?game$/], [/\bpodcasts?\b/i, / (?:podcast|pod)$/],
+  [/\bartist\b/i, / (?:the )?(?:band|group|singer|rapper|artist|musician|dj|duo|trio)$/]];
+/** The answer without that word, if it has one. */
+export const untailed = (p: Prompt, input: string) => { const s = norm(input), t = TAILS.find(([asks, x]) => asks.test(p.prompt) && x.test(s))?.[1]; return t && s.replace(t, ""); };
 /**
  * "Princess Azula", "Uncle Iroh", "Fire Lord Ozai", "Mega Charizard": a title or form IN FRONT of an answer counts.
  * The name has to come last, so "Zuko's uncle" is no Zuko (James: you need to know his name). `sure`: the rest must
@@ -620,6 +625,8 @@ export function match(p: Prompt, input: string, extra = true): Match {
     const f = p.names === "drivers" ? fuzzy(ix, k, iw) : undefined; // "Alonzo" is Alonso misspelled
     return f?.kind === "hit" && f.a.tier !== "deep-cut" && ix.last.has(key(f.fix ?? "")) ? f : { kind: "generic" };
   }
+  const whole = extra ? untailed(p, input) : undefined, called = whole && ix.tailed.get(key(whole));
+  if (called) return { kind: "hit", a: called, how: "list" };
   const l = extra ? lead(p, input, true) : undefined;
   if (l) return l;
   const sk = stemKey(input);
@@ -636,9 +643,8 @@ export function match(p: Prompt, input: string, extra = true): Match {
   const f = fuzzy(ix, k, iw, p.names === "people" || p.names === "cast");
   if (f.kind !== "none") return f;
   // Exact forms only, and never on the 225k-game list, where some game is always called that.
-  const tail = extra && ix.size < 10_000 && TAILS.find(([asks, t]) => asks.test(p.prompt) && t.test(norm(input)));
-  if (tail) {
-    const g = match(p, norm(input).replace(tail[1], ""), false);
+  if (whole && (ix.size < 10_000 || getList(p.alsoValid)?.alone)) {
+    const g = match(p, whole, false);
     if (g.kind === "hit" && SURE.includes(g.how)) return g;
   }
   // Last resort, after a typo fix of the whole thing failed: extra words + a typo ("Princess Azulla").

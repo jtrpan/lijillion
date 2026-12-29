@@ -1,0 +1,10 @@
+{
+ "name": "ALBUMS_LONG",
+ "source": "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners; the track counts from MusicBrainz: 0 answers",
+ "retrieved": "2026-12-29",
+ "method": "Albums and EPs with more than 20 tracks in most of their official editions. A longer special edition counts by its full name. Most streamed first.",
+ "tiers": {},
+ "say": "{n} tracks",
+ "works": [],
+ "nicknames": {}
+}

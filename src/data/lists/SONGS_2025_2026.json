@@ -1,0 +1,10 @@
+{
+ "name": "SONGS_2025_2026",
+ "source": "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners; the years from MusicBrainz: 0 answers",
+ "retrieved": "2026-12-29",
+ "method": "Songs with 10 million Spotify streams or more whose first recording on MusicBrainz is from 2025 or 2026. Most streamed first.",
+ "tiers": {},
+ "say": "{x}, {s} Spotify streams",
+ "works": [],
+ "nicknames": {}
+}

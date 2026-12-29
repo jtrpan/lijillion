@@ -30,7 +30,7 @@ export interface ListFile {
 const LISTS = new Map<string, Tiered>(), WORKS = new Map<string, Works>(), ARTISTS = new Map<string, { rows: string[]; nicknames: Record<string, string> }>();
 export function registerList(f: ListFile) {
   const { name, works, artists, say = "", nicknames = {} } = f;
-  LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: { ...f.aliases, ...nicknames }, alone: Object.keys(nicknames), shortForms: f.shortForms, known: f.known });
+  LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: { ...f.aliases, ...nicknames }, alone: Object.keys(nicknames), shortForms: f.shortForms, known: f.known ?? (f.nicknames && f.tiers.schooler?.length) });
   if (works) WORKS.set(name, { rows: works, nicknames, cut: shape(works.length), say: (n, x = "") => say.replace(/\[(.*)\]/, n && "$1").replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
   if (artists) ARTISTS.set(name, { rows: artists, nicknames });
 }
@@ -92,7 +92,6 @@ function* artistsWho(rows: string[], nicknames: Record<string, string>, view: st
   if (!no) return;
   const names: string[] = [], aliases: Record<string, string> = {}, heard = new Map<string, number>(), others = new Map<string, string>();
   const meant = new Map(Object.entries(nicknames).map(([x, name]) => [key(x), name]));
-  let known = 0;
   for (let i = 0; i < rows.length; i++) {
     if (!(i & 63)) yield;
     const [name, thousands, who = "", land = "", since = "", more] = rows[i].split("\t"), n = +thousands, star = meant.get(key(name));
@@ -102,13 +101,12 @@ function* artistsWho(rows: string[], nicknames: Record<string, string>, view: st
     if (star && star !== name && heard.get(star)! > 10 * n) continue; // there is a singer called Bruno, but nobody who types that means him
     names.push(name);
     heard.set(name, n);
-    if (n >= 5000) known++;
     if (more) for (const x of more.split("|")) aliases[x] ??= name;
   }
   for (const [x, name] of Object.entries(nicknames)) if (heard.has(name)) aliases[x] = name;
   const { schooler, rare } = shape(names.length);
   return {
-    schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, alone: Object.keys(nicknames), shortForms: "nicknames", known,
+    schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, alone: Object.keys(nicknames), shortForms: "nicknames", known: schooler,
     stat: (name) => { const n = heard.get(name); return n ? `${many(n * 1000)} monthly listeners on Spotify` : undefined; },
     near: (k) => others.get(k),
   };

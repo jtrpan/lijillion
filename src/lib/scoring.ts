@@ -1,6 +1,6 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { getList, getWorks } from "./lists.ts";
-import { key, match, type How } from "./match.ts";
+import { key, match, untailed, type How } from "./match.ts";
 import { statOf } from "./works.ts";
 import { checkMusic } from "./musicbrainz.ts";
 
@@ -61,7 +61,7 @@ export const tipFor = (o: Outcome) => (o.retry ? o.message : o.tip ? o.tip : o.a
 export const loose = (o: Outcome) => o.loose ?? (!o.asked ? 0 : o.fixed && !o.retry ? Math.max(0, o.fixed.indexOf(o.asked) - 1) : (o.fixed ?? o.input).length);
 
 /** What a word that's too easy to guess gets, whether or not the list has it: nobody finds out by trying. */
-const generic = (p: Prompt, word: string) => `“${word}” is too common on its own. ${p.names === "titles" ? "Be more specific!" : "First and last name, please."}`;
+const generic = (p: Prompt, word: string) => `“${word}” is too common on its own. ${/\bartist\b/.test(p.prompt) ? "A band, a singer, a rapper? Add that." : /\bpodcast\b/.test(p.prompt) ? "Add “podcast” if it is one." : p.names === "titles" ? "Be more specific!" : "First and last name, please."}`;
 
 /**
  * Score one answer. Any fix (a typo, part of a name) scores in full: how it was typed never changes the points (James, twice).
@@ -83,7 +83,7 @@ export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = fals
       ...(fix && a.points && (works && shared ? { fixed: fix, tip: `${fix}? Send it, or change who it's by.` } : { fixed: fix, asked: shared })) };
   }
   // The music lists know more than who counts: "Drake is a man", "not by Adele".
-  const why = (m.kind === "none" ? m.why : undefined) ?? list?.near?.(key(input));
+  const why = m.kind === "none" ? m.why ?? list?.near?.(key(input)) ?? list?.near?.(key(untailed(p, input) ?? "")) : canRetry ? undefined : list?.near?.(key(input));
   if (why) return outcome(p, input, "miss", why);
   if (canRetry && m.kind === "generic" && works) {
     const title = input[0].toUpperCase() + input.slice(1);
@@ -91,7 +91,7 @@ export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = fals
   }
   if (canRetry && m.kind === "generic") {
     const word = m.fix ?? (input === input.toLowerCase() ? input[0].toUpperCase() + input.slice(1) : input);
-    return { ...retryOutcome(p, input, generic(p, word)), ...(p.names !== "titles" && { asked: word }), ...(m.fix && { fixed: m.fix }) };
+    return { ...retryOutcome(p, input, generic(p, word)), ...(p.names !== "titles" && { asked: word }), ...(m.fix ? { fixed: m.fix } : list?.alone && { fixed: `${word} ` }) };
   }
   if (canRetry && m.kind === "ambiguous") return retryOutcome(p, input, "Which one? Be more specific!");
   const k = key(input);

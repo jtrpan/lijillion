@@ -1,0 +1,10 @@
+{
+ "name": "ALBUMS_SHORT",
+ "source": "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners; the track counts from MusicBrainz: 0 answers",
+ "retrieved": "2026-12-29",
+ "method": "Albums and EPs with fewer than 6 tracks in most of their official editions; what MusicBrainz calls a single doesn't count. Most streamed first.",
+ "tiers": {},
+ "say": "{n} tracks",
+ "works": [],
+ "nicknames": {}
+}

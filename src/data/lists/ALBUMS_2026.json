@@ -1,0 +1,10 @@
+{
+ "name": "ALBUMS_2026",
+ "source": "MusicBrainz: every album and EP first released in 2026 by an artist with 500,000+ monthly listeners; the streams from kworb.net: 0 answers",
+ "retrieved": "2026-12-29",
+ "method": "Most streamed first, then by how well known the artist is.",
+ "tiers": {},
+ "say": "out {x}[, {s} Spotify streams]",
+ "works": [],
+ "nicknames": {}
+}

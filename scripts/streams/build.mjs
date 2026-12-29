@@ -94,7 +94,7 @@ const albums = once(() => {
     t.lead = [...t.on].filter(([, n]) => n > t.n * 0.9).map(([a]) => a);
     const same = (found.get(k) ?? []).find((x) => t.lead.some((a) => x.who.has(a)));
     if (same) { same.editions.push(t); for (const a of t.lead) same.who.add(a); same.many &&= t.many || HITS.test(name); continue; }
-    const others = [...new Set([name.split(/\s*(?::|\(|\[|\s[-–]\s)/)[0], name.match(/^([^()]+) \([^()]+\)$/)?.[1]])].filter((o) => o && o.length > 2 && o !== name);
+    const others = [...new Set([name.split(/\s*(?::|\(|\[|\s[-–]\s)/)[0], name.match(/^([^()]+) \([^()]+\)$/)?.[1]])].filter((o) => o && o.length > 2 && o !== name && !t.lead.some((a) => key(byShort().get(a)?.name ?? "") === key(o))); // "Michael Jackson: The Remix Suite" isn't called "Michael Jackson"
     found.set(k, [...(found.get(k) ?? []), { title: name, others, k, n: t.n, who: new Set(t.lead), by: names(t.lead), many: t.many || HITS.test(name), editions: [t] }]);
   }
   // A collection ("The Singles") has the streams of every album it borrows from: it doesn't go before them.
@@ -130,7 +130,7 @@ const people = once(() => {
     const since = before ? before.slice(0, 4) : years[0] && years[0] < "2021" ? years[0] : after ? after.slice(0, 4) : years[0] ?? "";
     // Names in our letters first, and of the other alphabets only a few: most of these artists have dozens.
     const spelt = [...new Set((m.al ?? []).map((x) => x[0]))].filter((x) => !/\bfeat\b/i.test(x)), ours = spelt.filter((x) => /^[\p{Script=Latin}\p{N}\p{P}\p{Z}\p{S}]+$/u.test(x)), names = [...ours.slice(0, 9), ...spelt.filter((x) => /[\p{Script=Hangul}\p{Script=Katakana}\p{Script=Han}]/u.test(x)).slice(0, 3)];
-    return [id, { who, land, since, others: names }];
+    return [id, { who, land, since, others: names.filter((x) => !/ (?:of|from) (?=\p{Lu})/u.test(x)) }]; // not "JENNIE of BLACKPINK"
   }));
 });
 
@@ -217,10 +217,9 @@ const LISTS = {
     const cut = (s) => s.replace(/\s*(?:\b(?:with|w\/|hosted by|from NPR|by)\s.*|[|(\[].*|\s[-–—]\s.*|:\s.*)$/i, "").trim();
     const plain = (s) => s.replace(/^the\s+/i, "").replace(/\s+(?:the\s+)?(?:podcast|show|pod|radio)$/i, "").replace(/\s+podcast$/i, "").trim();
     for (const n of list) for (const a of new Set([cut(n), plain(n), plain(cut(n)), cut(n).replace(/\s+podcast$/i, "")])) if (a.length > 2 && a !== n && !/^(the|a|an|my|this|with|on|in|of|and)$/i.test(a)) others.push([a, n]);
-    const charted = Object.values(json("podcasts.json")).filter((p) => p.at.some(([c, g]) => !g && (c === "ca" || c === "us"))).length;
     return { source: `Apple Podcasts charts (itunes.apple.com/<country>/rss/toppodcasts): the top 200 of Canada, the US, the UK and Australia, overall and in 19 categories: ${list.length} podcasts`,
       method: "Best place first: the overall charts of Canada and the US, then the UK's and Australia's, then the categories. Nobody publishes how many listeners a podcast has.",
-      query: "top 200 = limit=200, category = genre=<id>", tiers: tiers(list), aliases: fair(list, others), nicknames: here(NICK.PODCASTS, list), shortForms: "nicknames", known: charted };
+      query: "top 200 = limit=200, category = genre=<id>", tiers: tiers(list), aliases: fair(list, others), nicknames: here(NICK.PODCASTS, list), shortForms: "nicknames" };
   },
 };
 
