@@ -44799,7 +44799,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Knight", tier: "schooler", points: 30,
         note: "From Cities & Knights. Feed him, or he doesn't work." },
       { text: "Metropolis", tier: "schooler", points: 30,
-        note: "From Cities & Knights. Two more points, and they can't take it." },
+        note: "From Cities & Knights. Two more points, until somebody hits level five first and takes it." },
       { text: "Bridge", tier: "rare", points: 60,
         note: "From Traders & Barbarians. For getting over the river." },
       { text: "Library", tier: "rare", points: 60,
