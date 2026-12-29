@@ -1,5 +1,6 @@
 // kworb.net: every artist with 500,000+ monthly listeners on Spotify, their songs (9 million streams or more) and albums (1 million or more).
 //   node scripts/streams/kworb.mjs list            → artists.tsv
+//   node scripts/streams/kworb.mjs years           → years.tsv.gz: its lists of the most streamed songs of each year or decade
 //   node scripts/streams/kworb.mjs <slice> <of>    → songs-<slice>.tsv.gz, albums-<slice>.tsv.gz
 // Two requests a second for each slice, and two slices at a time: kworb is one person's free site. Its robots.txt lets everybody in, and its
 // FAQ says "feel free to use the data".
@@ -33,6 +34,14 @@ if (process.argv[2] === "list") {
   if (rows.length < 20000) throw new Error(`only ${rows.length} artists`);
   writeFileSync(new URL("artists.tsv", DATA), rows.join("\n") + "\n");
   console.log(rows.length, "artists");
+} else if (process.argv[2] === "years") {
+  const now = new Date().getFullYear(), rows = [];
+  for (const y of [1950, 1960, 1970, 1980, 1990, 2000, 2005, ...Array.from({ length: now - 2009 }, (_, i) => 2010 + i)]) {
+    const h = await page(`${K}songs_${y}.html`), l = [...h.matchAll(/<td class="text"><div>(.*?)<\/div><\/td><td>([\d,]+)</g)].map((m) => [y, n(m[2]), text(m[1]).replace(/<[^>]*>/g, "")].join("\t"));
+    console.log(y, l.length);
+    rows.push(...l);
+  }
+  save("years.tsv.gz", rows.join("\n"));
 } else {
   const [slice, of] = process.argv.slice(2).map(Number), ids = artists().filter((_, i) => i % of === slice).map((a) => a.id);
   const songs = [], albums = [], lost = [];

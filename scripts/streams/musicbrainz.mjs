@@ -8,7 +8,7 @@
 //     albums    this year's, and those with a lot of tracks or a few  → mb-2026, mb-long, mb-short
 import { existsSync, readdirSync } from "node:fs";
 import { artists, chunks, DATA, get, load, MB, save, search, stats } from "./common.mjs";
-import { named, titleKey } from "./titles.mjs";
+import { named, titleKey, yearsOf } from "./titles.mjs";
 
 const step = process.argv[2], known = () => JSON.parse(load("mb-artists.json.gz"));
 const slices = (what) => readdirSync(DATA).filter((f) => new RegExp(`^${what}-\\d+\\.tsv\\.gz$`).test(f)).flatMap((f) => load(f).split("\n").filter(Boolean).map((l) => l.split("\t")));
@@ -90,12 +90,12 @@ async function turnUp(who, what, query, found) {
   }
 }
 
-/** When the songs with 10 million streams or more came out. kworb has the years of the best known 2,500 of each year or decade (years.tsv), the rest are looked up by artist and title. */
+/** When the songs with 10 million streams or more came out: before 2010, or since 2025. Those that kworb files under another year aren't new. */
 async function songs(which) {
-  const who = artists(), byShort = new Map(who.map((a) => [a.id.slice(0, 8), a])), mb = known(), dated = new Set(load("years.tsv.gz").split("\n").map((l) => l.split("\t")[1]));
-  const mine = new Map(), done = new Set(); // artist short id → Map(title key → [title, streams]); the ones kworb has a year for
+  const who = artists(), byShort = new Map(who.map((a) => [a.id.slice(0, 8), a])), mb = known(), year = yearsOf(load("years.tsv.gz").split("\n").map((l) => l.split("\t")));
+  const mine = new Map(), done = new Set(); // artist short id → Map(title key → [title, streams]); the ones that are certainly not new
   const rows = slices("songs").filter(([, , flag, n]) => +n >= 1e7 && flag !== "*").sort((x, y) => y[3] - x[3]);
-  for (const [a, track, , , title] of rows) if (dated.has(track)) done.add(`${a}|${titleKey(named(title).name)}`);
+  if (which === "new") for (const [a, , , n, title] of rows) if (year(title, +n) < 2025) done.add(`${a}|${titleKey(named(title).name)}`);
   for (const [a, , , n, title] of rows) {
     const t = named(title).name, k = titleKey(t);
     if (!k || done.has(`${a}|${k}`) || !byShort.has(a)) continue;
@@ -103,7 +103,7 @@ async function songs(which) {
     if (!mine.get(a).has(k)) mine.get(a).set(k, [t, +n]);
   }
   const count = (l) => l.reduce((n, [, m]) => n + m.size, 0), all = [...mine].map(([a, t]) => [byShort.get(a), t]);
-  console.log(all.length, "artists,", count(all), "titles without a year");
+  console.log(all.length, "artists,", count(all), "titles");
   const q = (s) => `"${s.replace(/["\\]/g, " ").replace(/\s+/g, " ").trim()}"`;
   const whose = (a) => { const m = mb[a.id]?.m; return m ? `arid:(${m.join(" OR ")})` : `artist:${q(a.name)}`; };
   /** Only the artists who put something out then. */

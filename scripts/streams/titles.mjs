@@ -21,3 +21,10 @@ export const album = (t) => {
   for (let was; was !== s; ) { was = s; s = s.replace(/\s*[([]([^()[\]]*)[)\]]\s*$/, (all, x) => (EDITION.test(x) && !/taylor/i.test(x) ? "" : all)).replace(/\s+[-–]\s+([^-–]+)$/, (all, x) => (EDITION.test(x) ? "" : all)).replace(/\s+(deluxe edition|deluxe|expanded edition|remastered|EP)$/i, "").trim() || was; }
   return titleKey(s) ? s : spoken(s);
 };
+
+/** kworb's own year for a track, from its lists of the most streamed songs of each year or decade: the same title, and the same number of streams. A re-release gets a new year there, so only the old ones are sure. */
+export const yearsOf = (rows) => {
+  const at = new Map();
+  for (const [y, n, song] of rows) { const k = titleKey(named(song.replace(/^.*? - /, "")).name); at.set(k, [...(at.get(k) ?? []), [+y, +n]]); }
+  return (title, n) => (at.get(titleKey(named(title).name)) ?? []).filter(([, m]) => Math.abs(m - n) < n * 0.02).map(([y]) => y).sort()[0];
+};

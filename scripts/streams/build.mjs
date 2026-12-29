@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { shape } from "../../src/lib/lists.ts";
 import { DATA, load } from "./common.mjs";
 import * as NICK from "./nicknames.mjs";
-import { album, named, titleKey } from "./titles.mjs";
+import { album, named, titleKey, yearsOf } from "./titles.mjs";
 
 const only = process.argv.slice(2);
 const OUT = new URL("../../src/data/lists/", import.meta.url);
@@ -104,6 +104,7 @@ const albums = once(() => {
 /** One line of a list. Another name for it doesn't count when the same artist has something that's really called that ("GUTS" next to "GUTS (spilled)"). */
 const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra].join("\t").replace(/\t+$/, "");
 const lines = (l, n, extra) => { const all = new Set(l.map((x) => `${x.k}|${x.by}`)); return l.map((x) => row(x, n(x), extra?.(x), all)); };
+const kworbYear = once(() => yearsOf(load("years.tsv.gz").split("\n").map((l) => l.split("\t"))));
 const KWORB = "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners";
 const when = (d) => new Date(d.length > 7 ? d : `${d}-01`).toLocaleDateString("en", { month: "long", ...(d.length > 7 && { day: "numeric" }), timeZone: "UTC" });
 
@@ -172,9 +173,10 @@ const LISTS = {
     return { source: KWORB, method: "Songs with 10 million Spotify streams or more where kworb files somebody as a feature, or whose title says feat. or with. Most streamed first.", say: "feat. {x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.guest) };
   },
   SONGS_PRE_2010() {
-    const dates = facts("dates-old.json.gz"), year = (x) => [...x.who].map((a) => dates[`${a}|${x.k}`]).filter((d) => d >= "1900").sort()[0]?.slice(0, 4);
+    const dates = facts("dates-old.json.gz"), DECADE = { 2005: "2005-2009", 2000: "2000-2004", 1990: "the 90s", 1980: "the 80s", 1970: "the 70s", 1960: "the 60s", 1950: "the 50s" };
+    const year = (x) => [...x.who].map((a) => dates[`${a}|${x.k}`]).filter((d) => d >= "1900").sort()[0]?.slice(0, 4) ?? x.versions.map((t) => DECADE[kworbYear()(t.title, t.n)]).find(Boolean);
     const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: year(x) })).filter((x) => x.year);
-    return { source: `${KWORB}; the years from MusicBrainz`, method: "Songs with 10 million Spotify streams or more that MusicBrainz has a recording of from before 2010. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
+    return { source: `${KWORB}; the years from MusicBrainz, and from kworb.net's lists of the most streamed songs by year`, method: "Songs with 10 million Spotify streams or more that MusicBrainz has a recording of from before 2010, or that kworb files there. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
   },
   SONGS_2025_2026() {
     const fresh = facts("dates-new.json.gz"), older = facts("dates-new-but-older.json.gz"), ids = (x) => [...x.who].map((a) => `${a}|${x.k}`);
