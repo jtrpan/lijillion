@@ -30241,7 +30241,9 @@
       "hailfire spike",
       "magnetic",
       "spike",
-      "wall"
+      "wall",
+      "Slicewire Grenade",
+      "Slicewire"
     ],
     "reject": [
       "nova bomb",
@@ -32348,7 +32350,13 @@
       "The forgotten knight",
       "Forgotten knight",
       "The whole party",
-      "Everybody"
+      "Everybody",
+      "library victims",
+      "spectral wolves",
+      "the shrine bell",
+      "the wheelbarrow",
+      "tendrils",
+      "nexum prisoner"
     ],
     "reject": [
       "diajosh",
@@ -32376,7 +32384,12 @@
       "The hidden door",
       "Hidden door",
       "Zone of Truth",
-      "Interrogating DiaJosh"
+      "Interrogating DiaJosh",
+      "hose",
+      "jelly",
+      "pod room",
+      "dead robot",
+      "burned hand"
     ],
     "reject": [
       "the infinity blade",
@@ -32401,7 +32414,12 @@
       "hooded figure",
       "garrick praying",
       "Aurelin's bedroll",
-      "Bedroll"
+      "Bedroll",
+      "corpse",
+      "burn marks",
+      "spanking the cow",
+      "the clearing",
+      "patrol"
     ],
     "reject": [
       "grubble",
@@ -32427,7 +32445,10 @@
       "The Forsaken Five",
       "Forsaken Five",
       "Mordekaiser's ult",
-      "Mordekaiser ult"
+      "Mordekaiser ult",
+      "gnomeo's armor",
+      "stat padding",
+      "suicide jump"
     ],
     "reject": [
       "wuxia",
@@ -32483,7 +32504,12 @@
       "scout",
       "come fight me you coward",
       "Sanad nearly dying",
-      "Sanad almost dying"
+      "Sanad almost dying",
+      "gangplank",
+      "soundtrack",
+      "explosion",
+      "imposter",
+      "captured mage"
     ],
     "reject": [
       "Old Betsy",
@@ -32507,7 +32533,8 @@
       "teahouse",
       "warehouse",
       "general tao's chicken",
-      "jail"
+      "jail",
+      "restaurant"
     ],
     "reject": [
       "Clock tower",
@@ -32529,7 +32556,9 @@
       "snacks",
       "breakfast",
       "people",
-      "feast"
+      "feast",
+      "roofies",
+      "spiked drink"
     ],
     "reject": [
       "McDonald's",
@@ -32554,7 +32583,8 @@
       "death saves",
       "guard missing spaceius",
       "Alex's initiative zero",
-      "Initiative zero"
+      "Initiative zero",
+      "garrick missing the reaver"
     ],
     "reject": [
       "Old Betsy",
@@ -32577,7 +32607,12 @@
       "undead",
       "the raid",
       "mirror",
-      "steal from the tomb"
+      "steal from the tomb",
+      "volcano",
+      "athel loren",
+      "save project aegis",
+      "stop skrolk",
+      "help raidriar"
     ],
     "reject": [
       "Fenta-Fuel",
@@ -32725,7 +32760,9 @@
       "tpk",
       "parrot",
       "loose items",
-      "flaming sphere"
+      "flaming sphere",
+      "the vote",
+      "mermaid"
     ],
     "reject": [
       "wuxia",
@@ -32753,7 +32790,11 @@
       "story time",
       "don't turn around",
       "bells",
-      "library"
+      "library",
+      "flowers",
+      "golden chair",
+      "eyes closed",
+      "prayer"
     ],
     "reject": [
       "tobu",
@@ -32775,7 +32816,8 @@
       "brann",
       "stranger",
       "lucy",
-      "avatar"
+      "avatar",
+      "explorers"
     ],
     "reject": [
       "general shen",
@@ -32803,7 +32845,11 @@
       "ren's teeth",
       "javelin",
       "masla's poison",
-      "tusks"
+      "tusks",
+      "trap",
+      "tripwire",
+      "hot tea",
+      "rocket"
     ],
     "reject": [
       "eldritch blast",
@@ -32827,7 +32873,10 @@
       "sewers",
       "sniffa",
       "spanking the cow",
-      "gelatinous cube"
+      "gelatinous cube",
+      "rotting smell",
+      "wheelbarrow",
+      "aurelin and grubble"
     ],
     "reject": [
       "infinity blade",
@@ -33122,7 +33171,9 @@
       "exhaustion",
       "heroism",
       "xavier",
-      "vesper"
+      "vesper",
+      "faceless",
+      "assassins"
     ],
     "reject": [
       "masla",
@@ -33172,7 +33223,9 @@
       "octopus",
       "stay good",
       "nina",
-      "handshake"
+      "handshake",
+      "swapping clothes",
+      "hush money"
     ],
     "reject": [
       "annabelle",
@@ -33194,7 +33247,8 @@
       "crowd",
       "gavel",
       "safety",
-      "super soldiers"
+      "super soldiers",
+      "deadline"
     ],
     "reject": [
       "skrolk",
@@ -33217,7 +33271,8 @@
       "stablekeeper",
       "robot horse",
       "wolves",
-      "petted"
+      "petted",
+      "whore chester"
     ],
     "reject": [
       "annabelle",
@@ -33242,7 +33297,8 @@
       "terracotta army",
       "earthquake",
       "floating letters",
-      "who held this sword"
+      "who held this sword",
+      "songs"
     ],
     "reject": [
       "pigmen",
@@ -33263,7 +33319,10 @@
       "stablekeeper",
       "spaceius's tattoo",
       "he lied",
-      "chickens"
+      "chickens",
+      "travel notes",
+      "cipher",
+      "salted fish"
     ],
     "reject": [
       "shiori",
@@ -33283,7 +33342,8 @@
       "breakfast",
       "healed ren",
       "slowest runner",
-      "bathroom"
+      "bathroom",
+      "story"
     ],
     "reject": [
       "nina",
@@ -33302,7 +33362,9 @@
       "rope",
       "nuke",
       "piston door",
-      "drawer"
+      "drawer",
+      "cliff",
+      "middle of the arena"
     ],
     "reject": [
       "raidriar",
@@ -33321,7 +33383,11 @@
       "map",
       "wanted poster",
       "item description",
-      "lockers"
+      "lockers",
+      "meet me at the meridian",
+      "purification compound",
+      "full purge",
+      "nothing goes to waste"
     ],
     "reject": [
       "sealed archive",
@@ -33340,7 +33406,9 @@
       "time travel",
       "the lost city",
       "villagers",
-      "medkit"
+      "medkit",
+      "too late",
+      "you're late"
     ],
     "reject": [
       "birthday",
