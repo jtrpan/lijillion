@@ -1,0 +1,96 @@
+# New numbers for the music prompts, once a month: Spotify streams and monthly listeners from kworb.net, dates and track counts from MusicBrainz,
+# podcasts from Apple's charts (scripts/streams/). It takes most of a day, on purpose: both sites are free, and asked slowly.
+# What it finds waits on the branch music-numbers with a pull request. Nothing goes live until somebody merges that.
+name: Music numbers
+on:
+  schedule:
+    - cron: "23 2 3 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: music-numbers, cancel-in-progress: false }
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/streams/kworb.mjs list && node scripts/streams/podcasts.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: music-list, path: music-data }
+  pages:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      max-parallel: 2 # two requests a second each
+      matrix:
+        slice: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: music-list, path: music-data }
+      - run: node scripts/streams/kworb.mjs ${{ matrix.slice }} 6
+      - uses: actions/upload-artifact@v4
+        with: { name: "music-pages-${{ matrix.slice }}", path: "music-data/*-${{ matrix.slice }}.tsv.gz" }
+  # One after another: MusicBrainz allows one request a second in all.
+  artists:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps: &facts
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "music-*", merge-multiple: true, path: music-data }
+      - run: for step in $STEPS; do node scripts/streams/musicbrainz.mjs $step; done
+        env:
+          STEPS: ${{ github.job == 'artists' && 'artists debuts' || github.job == 'songs' && 'old new' || 'albums titles' }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "music-facts-${{ github.job }}", path: "music-data/*.json.gz", overwrite: true }
+  songs:
+    needs: [pages, artists]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps: *facts
+  albums:
+    needs: songs
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps: *facts
+  lists:
+    needs: albums
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { pattern: "music-*", merge-multiple: true, path: music-data }
+      - run: node scripts/streams/build.mjs
+      - id: test
+        continue-on-error: true
+        run: npm test
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.test.outcome }}
+        run: |
+          git diff --quiet -- src/data/lists && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B music-numbers
+          git add src/data/lists
+          git commit -m "Music numbers of $(date +'%B %Y')"
+          git push --force origin music-numbers
+          gh pr create --head music-numbers --title "Music numbers of $(date +'%B %Y')" --body "This month's streams, monthly listeners and releases for the music prompts. Tests: $TESTS. If they failed, somebody written by hand in prompts.ts isn't on the list any more: change that answer first." \
+            || echo "::notice::No pull request made (there is one already, or the repository doesn't let Actions open them). The numbers are on the branch music-numbers."

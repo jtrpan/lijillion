@@ -89,7 +89,7 @@ const albums = once(() => {
     if (!k) continue;
     t.lead = [...t.on].filter(([, n]) => n > t.n * 0.9).map(([a]) => a);
     const same = (found.get(k) ?? []).find((x) => t.lead.some((a) => x.who.has(a)));
-    if (same) { same.editions.push(t); for (const a of t.lead) same.who.add(a); same.many &&= t.many; continue; }
+    if (same) { same.editions.push(t); for (const a of t.lead) same.who.add(a); same.many &&= t.many || HITS.test(name); continue; }
     const others = [...new Set([name.split(/\s*(?::|\(|\[|\s[-–]\s)/)[0], name.match(/^([^()]+) \([^()]+\)$/)?.[1]])].filter((o) => o && o.length > 2 && o !== name);
     found.set(k, [...(found.get(k) ?? []), { title: name, others, k, n: t.n, who: new Set(t.lead), by: names(t.lead), many: t.many || HITS.test(name), editions: [t] }]);
   }
