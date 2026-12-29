@@ -5,7 +5,7 @@ on:
     branches: [claude/matt-music-prompts-u5j44o]
     paths: ["ci-temp/run-dist.txt"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   dist:
     runs-on: ubuntu-latest
@@ -17,5 +17,4 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npx tsc --noEmit && npx vite build
-      - uses: actions/upload-artifact@v4
-        with: { name: dist, path: dist, retention-days: 3 }
+      - run: tar czf ci-temp/data/dist.tgz dist && bash ci-temp/save.sh "The build for the preview"

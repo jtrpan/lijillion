@@ -51,6 +51,7 @@ async function run({ name, fn }) {
     check(`${name}: finished`, false, String(e.message).split("\n").slice(0, 6).join(" "));
     for (const page of browser.contexts().flatMap((c) => c.pages())) console.log(`      on screen: ${await page.evaluate(() => `${document.activeElement?.tagName} · ${document.querySelector("main, #root")?.innerText}`.replace(/\s+/g, " ").slice(0, 300)).catch((x) => x.message.slice(0, 80))}`); // tests beside it have pages open too
   }
+  server.kill("SIGCONT"); // a check that broke off while the server was stopped mustn't hold up the next one
   console.log(`      ${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`);
 }
 
@@ -1081,8 +1082,8 @@ try {
 
   test("songs offline", async () => {
     // Every pack but Music is off, and today's match has this year's albums in it.
-    const k = await browser.newPage().then(async (p) => { const d = await p.evaluate(() => new Date().toLocaleDateString("en-CA")); await p.close(); return d; });
-    const { page, ctx, errors, close } = await player({ sw: true, at: undefined, save: { "mattillion:off-packs": JSON.stringify([...PACKS.map(([n]) => n).filter((n) => !n.endsWith(" Music")), OTHER_PACK]), "mattillion:dives": JSON.stringify({ [k]: { ids: ["album-2026", "f1-driver"], outcomes: [], playedOn: k } }) } });
+    const k = "2026-12-25";
+    const { page, ctx, errors, close } = await player({ sw: true, save: { "mattillion:off-packs": JSON.stringify([...PACKS.map(([n]) => n).filter((n) => !n.endsWith(" Music")), OTHER_PACK]), "mattillion:dives": JSON.stringify({ [k]: { ids: ["album-2026", "f1-driver"], outcomes: [], playedOn: k } }) } });
     const files = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.file.includes("/answers/")), late = new Set(files.filter((f) => !f.v).map((f) => f.file.match(/(\w+)\.json\.js$/)[1])), isLate = (p) => late.has(p.alsoValid?.split("#")[0]);
     const kept = () => page.evaluate(async () => { let all = []; for (const k of await caches.keys()) all.push(...(await (await caches.open(k)).keys()).map((r) => r.url)); return all.filter((u) => u.includes("/answers/")).map((u) => u.match(/([\w-]+)(\.json)?\.\w+$/)[1]); });
     const t0 = Date.now(), all = files.length - late.size + 1;
