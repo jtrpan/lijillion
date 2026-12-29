@@ -69,17 +69,21 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes frame-4 { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
 
 /* The climb: a rope down the side of the tower, and whoever is on it. */
-.rope { position: absolute; width: 5px; margin-left: -2.5px; border-radius: 3px; background: repeating-linear-gradient(-40deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 6px), #ff9f2e; }
+.rope { position: absolute; width: 3px; margin-left: -1.5px; border-radius: 3px; background: repeating-linear-gradient(-40deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 6px), #ff9f2e; }
 .ropes, .card-rope, .breach { margin: 0; } /* not a line in the list they sit in */
 .ropes { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.ropes .rope { top: 0; bottom: 60px; right: 97.5px; }
+.ropes .rope { top: 0; bottom: 60px; right: 98.5px; }
 /* Beside the badge and the points only: never over the question above or the text below. */
 .card-row { position: relative; }
 .card-rope { position: absolute; inset: -68px 0 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(transparent, #000 25% 70%, transparent); }
-.card-rope .rope { top: 0; bottom: 0; right: 61.5px; }
-.glass { display: none; }
+.card-rope .rope { top: 0; bottom: 0; right: 62.5px; }
+/* Phones: a slim edge of glass for his boots, just left of the rope (his soles are 46 px left of it, he faces left), behind the cards. */
+.glass { position: absolute; top: 0; bottom: 0; right: 146px; width: 14px; overflow: hidden; border-inline: 2px solid #3a2a4a; opacity: 0.9; }
+.glass i { position: absolute; inset: auto 0 0; height: 420lvh; background: linear-gradient(#3a2a4a 0 3px, transparent 3px) 0 0 / 100% 92px, linear-gradient(115deg, #2a1d3a 0 38%, #5a3d5c 38% 46%, #2a1d3a 46% 54%, #4a3050 54% 58%, #211630 58%) 0 0 / 100% 184px; will-change: transform; transform: translateY(calc(var(--h) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
 .rappel { width: 128px; height: 128px; pointer-events: none; transform-origin: 50% -140px; animation: sway 3.4s ease-in-out infinite alternate; }
 @keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+/* He is drawn dark: a warm lantern glow behind him keeps him readable on the night tower. */
+.rappel::before { content: ""; position: absolute; z-index: -1; inset: 8% 4% 4% 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 190 110 / 0.34), rgb(255 120 60 / 0.12) 60%, transparent); }
 .rappel-round { position: fixed; z-index: -1; right: 36px; bottom: 4px; }
 .rappel-card { position: relative; z-index: -1; margin: -30px 0 -22px; }
 .rappel-up > * { animation: rappel 1.05s 0.42s cubic-bezier(0.3, 0, 0.15, 1) both; }
@@ -91,8 +95,8 @@ input:focus-visible { outline-offset: 1px; }
 /* Room beside the panels: the climber hangs there, by a wall of glass that slides past. */
 @media (min-width: 1120px) {
   .ropes .rope { right: auto; bottom: 0; left: calc(50% + 440px); }
-  .glass { display: block; position: absolute; top: 0; bottom: 0; left: calc(50% + 330px); width: 64px; overflow: hidden; border-inline: 3px solid #1d3a5c; opacity: 0.92; }
-  .glass i { position: absolute; inset: auto 0 0; height: 420lvh; background: linear-gradient(#1d3a5c 0 4px, transparent 4px) 0 0 / 100% 92px, linear-gradient(90deg, transparent 27px, #1d3a5c 27px 30px, transparent 30px), linear-gradient(115deg, #163252 0 38%, #2a5f86 38% 46%, #163252 46% 54%, #21507a 54% 58%, #12294a 58%) 0 0 / 100% 184px; will-change: transform; transform: translateY(calc(var(--h) * 320lvh)); transition: transform 2.1s cubic-bezier(0.22, 0.9, 0.24, 1) 0.3s; }
+  .glass { right: auto; left: calc(50% + 330px); width: 64px; border-inline-width: 3px; opacity: 0.92; }
+  .glass i { background: linear-gradient(#3a2a4a 0 4px, transparent 4px) 0 0 / 100% 92px, linear-gradient(90deg, transparent 27px, #3a2a4a 27px 30px, transparent 30px), linear-gradient(115deg, #2a1d3a 0 38%, #5a3d5c 38% 46%, #2a1d3a 46% 54%, #4a3050 54% 58%, #211630 58%) 0 0 / 100% 184px; }
   .card-rope { display: none; }
   .card-row { position: static; }
   .rappel-round, .rappel-card { position: absolute; margin: 0; left: calc(50% + 376px); right: auto; bottom: auto; top: 150px; }
@@ -186,21 +190,19 @@ input:focus-visible { outline-offset: 1px; }
 .climb-svg { position: absolute; bottom: 0; left: 50%; translate: -50% 0; max-width: none; animation: hover 7s ease-in-out infinite alternate; }
 @keyframes hover { from { transform: translateY(0); } to { transform: translateY(1.4lvh); } }
 .sky { position: absolute; inset: 0; transition: opacity 2.4s ease 0.3s; }
-.sky-0 { background: linear-gradient(#061417, #0d2a2c 42%, #2c4a3c 70%, #8a5a24 100%); }
-.sky-1 { background: linear-gradient(#081a35, #0d3350 50%, #17515a 85%, #2a5f58); }
-.sky-2 { background: linear-gradient(#050a24, #0a1c4d 55%, #133a78); }
-.sky-3 { background: radial-gradient(120% 45% at 50% 108%, #2f8fd6, rgb(30 70 150 / 0.6) 40%, transparent 75%), linear-gradient(#010208, #050a22); }
+.sky-0 { background: linear-gradient(#0a0818, #1c0f2e 40%, #4a1a2e 72%, #a3482a 100%); }
+.sky-1 { background: linear-gradient(#0b0a24, #24123a 55%, #4a1d40 90%); }
+.sky-2 { background: linear-gradient(#070720, #1a1040 60%, #3a1a4a); }
+.sky-3 { background: radial-gradient(120% 45% at 50% 108%, #c2603a, rgb(120 40 60 / 0.5) 40%, transparent 75%), linear-gradient(#020108, #0c0620); }
 .climb-shade { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 42%, rgb(5 7 12 / 0.62), rgb(5 7 12 / 0.15) 78%, transparent); }
-/* Searchlights over the city, and the glow of what waits at the top. */
-.search { position: absolute; bottom: 4%; width: 34vmax; height: 110lvh; margin-left: -17vmax; transform-origin: 50% 100%; clip-path: polygon(0 0, 100% 0, 51% 100%, 49% 100%); background: linear-gradient(transparent 5%, #ffe3a6); opacity: 0.13; will-change: transform; animation: search 11s ease-in-out infinite alternate; }
-@keyframes search { from { transform: rotate(-34deg); } to { transform: rotate(22deg); } }
-.patron-glow { position: absolute; left: 50%; top: 26%; width: 90lvh; height: 90lvh; margin: -45lvh; border-radius: 50%; background: radial-gradient(circle, rgb(110 255 215 / 0.4), rgb(120 80 255 / 0.18) 38%, transparent 65%); will-change: transform, opacity; animation: patron 3.6s ease-in-out infinite alternate; }
-@keyframes patron { from { transform: scale(0.8); opacity: 0.45; } }
+/* The moon's glow at the summit. */
+.moon-glow { position: absolute; left: 62%; top: 20%; width: 80lvh; height: 80lvh; margin: -40lvh; border-radius: 50%; background: radial-gradient(circle, rgb(255 226 170 / 0.3), rgb(255 110 70 / 0.12) 40%, transparent 66%); will-change: transform, opacity; animation: moon 5s ease-in-out infinite alternate; }
+@keyframes moon { from { transform: scale(0.9); opacity: 0.6; } }
 .air { position: absolute; inset: 0; animation: fade-in 2s ease both; }
 @keyframes fade-in { from { opacity: 0; } }
 .petal { position: absolute; top: -20px; width: 10px; height: 7px; border-radius: 80% 10% 80% 10%; background: #ffb3cf; opacity: 0.8; animation: petal linear infinite; will-change: transform; }
 @keyframes petal { to { transform: translate(var(--drift), 110vh) rotate(900deg); } }
-.streak { position: absolute; top: -90px; width: 2px; height: 70px; border-radius: 2px; background: linear-gradient(transparent, #5fe3ff); opacity: 0.55; animation: fall linear infinite; will-change: transform; }
+.streak { position: absolute; top: -90px; width: 2px; height: 70px; border-radius: 2px; background: linear-gradient(transparent, #ffd27a); opacity: 0.55; animation: fall linear infinite; will-change: transform; }
 .dust { position: absolute; top: -8px; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.7; animation: fall linear infinite; will-change: transform; }
 @keyframes fall { to { transform: translateY(125vh); } }
 .rush { position: absolute; inset: 0; }
@@ -208,9 +210,9 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes rush { to { transform: translateY(190vh); } }
 .climb-bar { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #f5821f, #ffd45e); transform-origin: left; transition: transform 1.2s cubic-bezier(0.22, 0.9, 0.24, 1) 0.35s; }
 
-/* From across town: the whole tower fits the screen, its spire just under the header. A match flies in from here. */
+/* The menus: the tower's crown stands over the title, big enough to read on a phone; a match flies in from here. */
 .climb-near { transform-origin: 50% 100%; }
-.climb-wide .climb-near { transform: scale(0.222); }
+.climb-wide .climb-near { transform: translateY(114lvh) scale(0.5); }
 .climb-wide .climb-shade { background: radial-gradient(80% 38% at 50% 62%, rgb(5 7 12 / 0.72), rgb(5 7 12 / 0.2) 80%, transparent); }
 
 /* A wrong guess: the box shakes and flashes red (two names, so the next one starts it again). */

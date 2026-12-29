@@ -725,3 +725,21 @@ test("the tower's zones sit where real matches reach, and each still shows its o
   for (let p = 1; p <= TOP; p++) assert.ok(height(p) > height(p - 1), `climbs at ${p}`);
   assert.ok(barAt(300) > 0.6 && barAt(300) < 0.7 && barAt(-5) === 0 && barAt(800) === 1);
 });
+
+test("an answer makes two sounds at most, all of them named in src/sfx/README.md", async () => {
+  const { cues } = await import("./sound.ts");
+  const readme = readFileSync(new URL("../sfx/README.md", import.meta.url), "utf8");
+  const named = new Set([...readme.matchAll(/`([a-z-]+)\.m4a`/g)].map((m) => m[1]));
+  // a Team Wipe that reaches a new zone while on fire: the wipe, then the capture call, and nothing else
+  assert.deepEqual(cues("deep-cut", 85, true), ["wipe", "say-capture"]);
+  assert.deepEqual(cues("one-in-a-krillion", 100, true), ["gong", "say-gong"]);
+  assert.deepEqual(cues("rare", 60, false), ["ding", "rappel"]);
+  assert.deepEqual(cues("miss", 0, false), ["buzzer"]);
+  for (const tier of ["plankton", "too-clever", "schooler", "rare", "deep-cut", "one-in-a-krillion", "miss"])
+    for (const zone of [false, true]) {
+      const c = cues(tier, tier === "miss" ? 0 : 30, zone);
+      assert.ok(c.length <= 2, `${tier}: ${c}`);
+      for (const n of c) assert.ok(named.has(n), `${n} is in the README`);
+    }
+  for (const gone of ["smash", "slip", "fire", "souls", "overtime", "capture"]) assert.ok(!named.has(gone), `${gone} stays out`);
+});

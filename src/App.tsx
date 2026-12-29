@@ -12,7 +12,7 @@ import { total, won, type Outcome } from "./lib/scoring.ts";
 import { prepare } from "./lib/lists-browser.ts";
 import { stopSong } from "./lib/music.ts";
 import { cleanCode } from "./lib/session.ts";
-import { ambience, play, setSound, soundOn } from "./lib/sound.ts";
+import { menuSound, play, setSound, soundOn } from "./lib/sound.ts";
 import { warmSfx } from "./lib/sfx.ts";
 import { hush } from "./lib/voice.ts";
 import { Icon, smooth } from "./components/ui.tsx";
@@ -57,7 +57,7 @@ export default function App() {
   // A quiet tune on the menus; the rounds have their own themes.
   useEffect(() => (sound ? warmSfx() : undefined), [sound]);
   const menu = sound && ["start", "archive", "stats"].includes(view.name);
-  useEffect(() => (menu ? ambience() : undefined), [menu]);
+  useEffect(() => (menu ? menuSound() : undefined), [menu]);
 
   const go = (v: View) => smooth(() => setView(v));
   const home = () => (setInvite(""), go({ name: "start" }));

@@ -1,4 +1,5 @@
-// Tiny synthesized sounds (no audio files). Off by default; the header toggle flips it.
+// Tiny synthesized sounds, or James's recordings over them (sfx.ts). Off by default; the header toggle flips it.
+// One moment, one sound (James, Dec 29: "so overstimulating"): the whole list is src/sfx/README.md.
 const STORE = "mattillion:sound";
 let on = (() => {
   try {
@@ -43,7 +44,7 @@ export function setSound(v: boolean) {
   if (v) play("hit");
 }
 
-/** Everything goes through one bus: a compressor, so a gong over a cheer can't clip, and a hall it can echo in. */
+/** Everything goes through one bus: a compressor, so a gong over the song can't clip, and a hall it can echo in. */
 function output(c: AudioContext) {
   if (!bus || !room) {
     const squash = c.createDynamicsCompressor(), hall = c.createConvolver(), ir = c.createBuffer(2, c.sampleRate * 1.6, c.sampleRate);
@@ -130,16 +131,9 @@ const mark = (at = 0, g = 1): Layer[] => [
 /** The headshot's metal ring. */
 const ring = (f: number, at = 0, g = 1): Layer[] => [1, 1.5, 2.76, 4.07].map((k, i) => ({ w: "sine", f: f * k, d: 0.6 / (1 + i * 0.6), at, g: (0.1 * g) / (1 + i * 0.7), a: 0.001, echo: 0.6 }));
 
-/** Boards breaking: a crack, a thump, and bits landing. */
-const splinter = (size: number): Layer[] => [
-  { w: "noise", f: 1900, to: 420, d: 0.1 + size * 0.14, at: 0.16, g: 0.16 + size * 0.22, a: 0.001, q: 0.7, echo: size * 0.4 },
-  { w: "triangle", f: 190, to: 50, d: 0.12 + size * 0.2, at: 0.16, g: 0.12 + size * 0.2, a: 0.002 },
-  ...Array.from({ length: Math.round(1 + size * 5) }, (_, i): Layer => ({ w: "noise", f: 900 + Math.random() * 1600, d: 0.035, at: 0.27 + i * 0.06 + Math.random() * 0.04, g: 0.05 + size * 0.06, a: 0.001, q: 4 })),
-];
-
 const SOUNDS = {
-  ui: () => [{ w: "triangle", f: 1150, to: 820, d: 0.045, g: 0.06, a: 0.001 }, { w: "noise", f: 6000, d: 0.012, g: 0.06, a: 0.001 }],
-  key: () => [{ w: "noise", f: 2600 + Math.random() * 1400, d: 0.022, g: 0.24, a: 0.001, q: 2 }],
+  ui: () => [{ w: "triangle", f: 1150, to: 820, d: 0.045, g: 0.035, a: 0.001 }, { w: "noise", f: 6000, d: 0.012, g: 0.035, a: 0.001 }],
+  key: () => [{ w: "noise", f: 2600 + Math.random() * 1400, d: 0.022, g: 0.13, a: 0.001, q: 2 }],
   hit: () => mark(),
   // A wrong guess: denied, and back to it.
   nope: () => [{ w: "square", f: 208, to: 196, d: 0.08, g: 0.055 }, { w: "square", f: 147, to: 131, d: 0.15, at: 0.085, g: 0.06 }, { w: "sine", f: 110, to: 60, d: 0.18, g: 0.16 }],
@@ -162,20 +156,15 @@ const SOUNDS = {
   queue: () => [...drum(0, 0.32), ...drum(0.16, 0.36), { w: "sawtooth", f: 196, d: 0.7, at: 0.16, g: 0.04, a: 0.03, echo: 0.6 }, { w: "sawtooth", f: 294, d: 0.7, at: 0.16, g: 0.035, a: 0.03, echo: 0.6 }],
   // Round start: a run up the scale, and a drum under the last note.
   start: () => [...[0, 1, 3, 4, 5].flatMap((n, i) => pluck(SCALE[n], i * 0.085, 0.075, i === 4 ? 1.1 : 0.45)), ...drum(0.34, 0.24)],
-  // A new part of the tower.
-  capture: () => [...pluck(SCALE[3], 1.35, 0.09, 0.9), ...pluck(SCALE[5], 1.47, 0.09, 0.9), ...pluck(SCALE[8], 1.6, 0.1, 1.8), ...drum(1.6, 0.26)],
-  // Two big answers in a row: it catches fire.
-  fire: () => [{ w: "noise", f: 260, to: 2600, d: 0.75, at: 0.55, g: 0.3, a: 0.25, q: 0.7, echo: 0.4 }, { w: "sawtooth", f: 98, to: 294, d: 0.7, at: 0.55, g: 0.05, a: 0.2, echo: 0.4 }, ...drum(1.15, 0.3)],
-  // A whiff: the rope runs, and catches.
-  slip: () => [{ w: "noise", f: 2600, to: 700, d: 0.3, at: 0.2, g: 0.12, a: 0.04, q: 5 }, { w: "triangle", f: 210, to: 90, d: 0.16, at: 0.5, g: 0.16 }, { w: "noise", f: 1200, d: 0.05, at: 0.5, g: 0.16, a: 0.001 }],
-  smash: () => splinter(0.6),
-  // The last five seconds: an alarm horn.
-  overtime: () => [0, 0.22].flatMap((at): Layer[] => [{ w: "sawtooth", f: 294, d: 0.17, at, g: 0.05, a: 0.01, echo: 0.4 }, { w: "square", f: 147, d: 0.17, at, g: 0.04, a: 0.01 }]),
+  // A new part of the tower: the stand-in for say-capture.
+  capture: (at = 0) => [...pluck(SCALE[3], at, 0.08, 0.9), ...pluck(SCALE[5], at + 0.12, 0.08, 0.9), ...pluck(SCALE[8], at + 0.25, 0.09, 1.6)],
+  // Up the wall: the stand-in for rappel, a soft whirr of the cable.
+  rappel: (at = 0) => [{ w: "noise", f: 1500, to: 2600, d: 0.8, at, g: 0.035, a: 0.2, q: 9 }, { w: "sawtooth", f: 130, to: 300, d: 0.8, at, g: 0.008, a: 0.2, echo: 0.3 }],
   victory: () => [...drum(0, 0.34), ...drum(0.55, 0.36), ...[[0, 3, 5, 0, 0.2], [3, 5, 8, 0.27, 0.2], [4, 6, 9, 0.55, 1.7]].flatMap(([a, b, c, at, d]) => [a, b, c].flatMap((n): Layer[] => [{ w: "sawtooth", f: SCALE[n], d, at, g: 0.03, a: 0.02, echo: 0.7 }, { w: "triangle", f: SCALE[n] / 2, d, at, g: 0.06, a: 0.02, echo: 0.5 }]))],
   defeat: () => [...drum(0, 0.3), ...[[196, 0], [175, 0.35], [147, 0.7]].flatMap(([f, at]): Layer[] => [{ w: "sawtooth", f, d: at ? 0.9 : 0.4, at, g: 0.04, a: 0.03, echo: 0.6 }, { w: "sine", f: f / 2, d: 0.9, at, g: 0.13, echo: 0.4 }])],
-} satisfies Record<string, () => Layer[]>;
+} satisfies Record<string, (at?: number) => Layer[]>;
 
-/** Recordings that replace a sound, by name (filled by sfx.ts); "say-NAME" is a voice line on top of it. */
+/** Recordings that replace a sound, by name (filled by sfx.ts). */
 export const recorded = new Map<string, { clip: AudioBuffer; from: number; length: number; gain: number }[]>();
 function recording(name: string, delay = 0, volume = 1, speed = 1) {
   const takes = recorded.get(name);
@@ -188,38 +177,57 @@ function recording(name: string, delay = 0, volume = 1, speed = 1) {
   src.start(ctx.currentTime + delay, from, length);
   return true;
 }
-/** `line`: whether its voice line (say-NAME) comes with it. */
-export function play(kind: keyof typeof SOUNDS, line = true) {
-  const delay = kind === "capture" ? 1.35 : 0; // after the call for the answer itself
-  if (!recording(kind, delay)) sound(SOUNDS[kind]());
-  if (line) recording(`say-${kind}`, delay + 0.15);
+/** One sound: the recording if there is one (src/sfx/NAME), else the game's own. */
+export function play(kind: Exclude<keyof typeof SOUNDS, "capture" | "rappel">) {
+  if (!recording(kind)) sound(SOUNDS[kind]());
 }
 
-/** The boards over the result, `size` 0-1. */
-export const smash = (size: number) => { if (!recording("smash", 0.16)) sound(splinter(size)); };
+/** What an answer sounds like (src/sfx/README.md): its own sound, then at most one more once it's over. Nothing else, ever. */
+export type Cue = "hit" | "ding" | "wipe" | "gong" | "buzzer" | "rappel" | "say-capture" | "say-gong";
+export function cues(tier: string, points: number, newZone: boolean): Cue[] {
+  if (!points) return ["buzzer"];
+  if (tier === "one-in-a-krillion") return ["gong", "say-gong"]; // the zone stays silent on a Play of the Game
+  return [tier === "deep-cut" ? "wipe" : tier === "rare" ? "ding" : "hit", newZone ? "say-capture" : "rappel"];
+}
+/** When the second sound starts: once the first is over. */
+const AFTER: Partial<Record<Cue, number>> = { hit: 0.3, ding: 0.6, wipe: 1.25, gong: 1.6 };
+export function answer(tier: string, points: number, newZone: boolean) {
+  const [first, then] = cues(tier, points, newZone), at = AFTER[first] ?? 0;
+  play(first as "hit" | "ding" | "wipe" | "gong" | "buzzer");
+  if (then === "rappel" && !recording("rappel", at, 0.45)) sound(SOUNDS.rappel(at));
+  if (then === "say-capture" && !recording("say-capture", at)) sound(SOUNDS.capture(at));
+  if (then === "say-gong") recording("say-gong", at); // no stand-in: only a real voice
+}
 
-/** How many souls an answer lets out: they fly into the score (Feedback.tsx) and each one chimes as it lands. */
+/** Nerf This!: an answer's own sound only, with nothing after it. */
+export const hitOnly = (tier: string, points: number) => play(cues(tier, points, false)[0] as "hit" | "ding" | "wipe" | "gong" | "buzzer");
+
+/** How many souls an answer lets out: they fly into the score (Feedback.tsx), silently. */
 export const souls = (points: number) => Math.min(14, Math.max(2, Math.round(points / 7)));
-/** Up the zipline: wind, the whirr of the cable, and the souls landing, one after another up the scale. Recordings: "rappel" is the cable, "souls" is one soul landing. */
-export function climb(points: number) {
-  const n = souls(points), lands = (i: number) => 0.92 + i * 0.05;
-  const zip = recording("rappel", 0.3);
-  // Each a touch higher than the last, and quiet: up to 14 of them overlap.
-  const chimes = Array.from({ length: n }, (_, i) => recording("souls", lands(i), 0.35, 1 + i * 0.04)).some(Boolean);
-  sound([
-    { w: "noise", f: 260, to: 700 + points * 18, d: 1.5, at: 0.3, g: 0.08 + points / 900, a: 0.6, echo: 0.3 },
-    ...(zip ? [] : [{ w: "noise", f: 1500, to: 3400, d: 1, at: 0.3, g: 0.07, a: 0.25, q: 9 }, { w: "sawtooth", f: 130, to: 390, d: 1, at: 0.3, g: 0.016, a: 0.25, echo: 0.3 }] satisfies Layer[]),
-    ...Array.from({ length: chimes ? 0 : n }, (_, i): Layer[] => {
-      const f = SCALE[Math.min(i, SCALE.length - 1)] * 2, at = lands(i);
-      return [{ w: "sine", f, to: f * 1.02, d: 0.32, at, g: 0.05, a: 0.002, echo: 0.9 }, { w: "triangle", f: f / 2, d: 0.12, at, g: 0.03, a: 0.002 }];
-    }).flat(),
-  ]);
+
+/** The menus: James's src/sfx/menu.m4a looping quietly if it's there, fading in and out; else the game's own tune. Returns how to stop it. */
+export function menuSound() {
+  const takes = recorded.get("menu"), c = ctx;
+  if (!takes || !on || !c) return ambience();
+  const { clip, from, length, gain } = takes[0], src = c.createBufferSource(), g = c.createGain(), t0 = c.currentTime;
+  src.buffer = clip;
+  src.loop = true;
+  src.loopStart = from;
+  src.loopEnd = from + length;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(gain * 0.35, t0 + 2.5);
+  src.connect(g).connect(output(c).bus);
+  src.start(t0, from);
+  return () => {
+    const t = c.currentTime;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    src.stop(t + 0.7);
+  };
 }
 
-/** Crowd roar, swelling and fading. `size` 0–1. */
-export const cheer = (size = 1) => sound([{ w: "noise", f: 900, d: 1.2 + size * 1.8, g: 0.07 + size * 0.1, a: 0.35, q: 0.6, echo: 0.4 }]);
-
-/** The menus: a slow, made-up tune on the same strings. Returns how to stop it. */
+/** The menus without a recording: a slow, made-up tune on the same strings. Returns how to stop it. */
 export function ambience() {
   let at = 5, beat = 0;
   const t = setInterval(() => {
