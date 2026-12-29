@@ -56,6 +56,10 @@ export const FACTS = {
   JOY: ["", "2021"], "D.O.": ["", "2021"], XIUMIN: ["", "2022"], CHUU: ["", "2023"], JAEHYUN: ["", "2022"],
   "Wet Leg": ["", "2021"], // Chaise Longue, June 2021. MusicBrainz has a 2022 festival dated 2002
   HAIM: ["GF"], Rush: ["GM"], // three sisters; Lee and Lifeson. Wikidata counts people who only play with them
+  "Royel Otis": ["GM", "2021"], "The Beaches": ["GF"],
+  // Who's in the band, off their Wikipedia pages: Wikidata has nobody, touring musicians, or only the singer.
+  Disclosure: ["GM"], "TV Girl": ["GM"], "Chase Atlantic": ["GM"], "Far East Movement": ["GM"], Modjo: ["GM"], "The Cars": ["GM"], "Two Door Cinema Club": ["GM"], "The Temper Trap": ["GM"], Kodaline: ["GM"], Rudimental: ["GM"], "Loud Luxury": ["GM"], "Majid Jordan": ["GM"], "Surf Curse": ["GM"], "Panic! At The Disco": ["GM"], "The 1975": ["GM"], KALEO: ["GM"], Morat: ["GM"], "R. City": ["GM"], Toploader: ["GM"], Seafret: ["GM"], "wave to earth": ["GM"], "Electric Light Orchestra": ["GM"],
+  Metric: ["GX"], "Magdalena Bay": ["GX"], "Of Monsters and Men": ["GX"], "Best Coast": ["GX"], "Sixpence None The Richer": ["GX"],
   "Miley Cyrus": ["F"], "Demi Lovato": ["F"], "Hikaru Utada": ["F"], "Janelle Monáe": ["F"], // non-binary on both, and they go by she/her too
 };
 /** Whose song it is where a title on Spotify has it the wrong way round: "Obsessed (feat. Mariah Carey)" is on Gucci Mane's page. */
