@@ -51269,6 +51269,8 @@ export const PROMPTS: Prompt[] = [
         note: "Jisoo, 2023. The last of the four to go alone." },
       { text: "On The Ground", tier: "rare", points: 60,
         note: "Rosé, 2021." },
+      { text: "Intro: Jane", aliases: ["Jane", "Intro Jane", "Jane with FKJ", "Intro: Jane with FKJ"], tier: "deep-cut", points: 85,
+        note: "Jennie, 2025. Track one on Ruby, with the French producer FKJ. It lasts 98 seconds." },
     ],
   },
 
@@ -51327,6 +51329,8 @@ export const PROMPTS: Prompt[] = [
         note: "Group song. Whiff." },
       { text: "Shoong!", aliases: ["Shoong"], tier: "one-in-a-krillion", points: 100,
         funFact: "A 2023 song with Taeyang of BIGBANG, on his EP Down to Earth. Lisa is the guest." },
+      { text: "Intro: Jane", aliases: ["Jane", "Intro Jane", "Jane with FKJ", "Intro: Jane with FKJ"], tier: "deep-cut", points: 85,
+        note: "Jennie, 2025. She opens her album Ruby with it, and FKJ plays along." },
     ],
   },
 
@@ -51411,6 +51415,10 @@ export const PROMPTS: Prompt[] = [
         note: "K/DA, but no (G)I-DLE member is on this one. Whiff." },
       { text: "Relay", tier: "one-in-a-krillion", points: 100,
         funFact: "A 2018 song for the cartoon version of the Korean variety show Running Man." },
+      { text: "Young & One", aliases: ["Young and One"], tier: "deep-cut", points: 85,
+        note: "2018, by everybody on their label at once, under the name United Cube." },
+      { text: "Dalla ($$$)", aliases: ["Dalla", "Dollar"], tier: "deep-cut", points: 85,
+        note: "2018, from their first EP. The title is three dollar signs, and it sounds like the Korean word for different." },
     ],
   },
 
