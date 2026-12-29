@@ -22522,7 +22522,8 @@
     ],
     "reject": [
       "a car",
-      "fenta fuel"
+      "fenta fuel",
+      "a mark"
     ]
   },
   "bathhouse-ledger": {
@@ -32242,7 +32243,8 @@
       "raidriar",
       "pigmen",
       "sombrero",
-      "old betsy"
+      "old betsy",
+      "water"
     ]
   },
   "campaign-pigmen-forest": {
@@ -32456,7 +32458,9 @@
       "Fenta-Fuel",
       "The Hatman",
       "Tobu",
-      "Tea"
+      "Tea",
+      "building",
+      "garden"
     ]
   },
   "campaign-argument": {
@@ -32525,7 +32529,8 @@
       "Tobu",
       "Masla",
       "Percy",
-      "Chimera"
+      "Chimera",
+      "rope"
     ]
   },
   "campaign-good-roll": {
@@ -32549,7 +32554,8 @@
       "spyglass",
       "piston door",
       "scaffolding",
-      "tobu"
+      "tobu",
+      "gun"
     ]
   },
   "campaign-trick": {
@@ -32628,7 +32634,8 @@
       "tobu",
       "old betsy",
       "clock tower",
-      "octopus"
+      "octopus",
+      "school"
     ]
   },
   "campaign-blade-hunter": {
@@ -33044,7 +33051,8 @@
       "skrolk",
       "truke",
       "shiori",
-      "rat ogre"
+      "rat ogre",
+      "order"
     ]
   },
   "campaign-horse": {
@@ -33065,7 +33073,8 @@
     "reject": [
       "annabelle",
       "octopus",
-      "raidriar"
+      "raidriar",
+      "robot"
     ]
   },
   "campaign-ritual-tour": {
@@ -33090,7 +33099,8 @@
       "pigmen",
       "shiori",
       "gavel",
-      "golden throne"
+      "golden throne",
+      "book"
     ]
   },
   "campaign-masla": {
@@ -33109,7 +33119,8 @@
     "reject": [
       "shiori",
       "hatman",
-      "annabelle"
+      "annabelle",
+      "the garden"
     ]
   },
   "wuxia-moment": {
@@ -33264,7 +33275,8 @@
     "reject": [
       "annabelle",
       "piston door",
-      "grubble"
+      "grubble",
+      "the orders"
     ]
   },
   "campaign-money": {
