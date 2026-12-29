@@ -7845,7 +7845,9 @@
       "The sea",
       "The ocean",
       "The mainland",
-      "The continent"
+      "The continent",
+      "Tomb of the General",
+      "Warehouse at the docks"
     ],
     "reject": [
       "Waterdeep",
@@ -7880,7 +7882,8 @@
       "cube",
       "time warden",
       "timelost",
-      "shade"
+      "shade",
+      "Tobu"
     ],
     "reject": [
       "Beholder",
@@ -7961,7 +7964,8 @@
       "explorers league",
       "The JinHai guards",
       "JinHai guards",
-      "The five scholars"
+      "The five scholars",
+      "the league"
     ],
     "reject": [
       "Harpers",
@@ -27684,7 +27688,9 @@
       "The little girl in the ring",
       "The little girl",
       "The temple guards",
-      "Throne guards"
+      "Throne guards",
+      "last bladebearer",
+      "brann and elise"
     ],
     "reject": [
       "Strahd"
