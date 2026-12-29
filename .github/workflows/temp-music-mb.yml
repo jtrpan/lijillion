@@ -16,6 +16,8 @@ jobs:
         with: { ref: claude/matt-music-prompts-u5j44o }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
-      - run: MUSIC_DATA=ci-temp/data node scripts/streams/musicbrainz.mjs $(cat ci-temp/run-mb.txt)
+      - run: |
+          while read -r l; do echo "== $l"; node $l || echo "FAILED: $l"; bash ci-temp/save.sh "Facts: ${l##*/}"; done < ci-temp/run-mb.txt
+        env: { MUSIC_DATA: ci-temp/data }
       - if: always()
         run: bash ci-temp/save.sh "Facts from MusicBrainz and Wikidata"

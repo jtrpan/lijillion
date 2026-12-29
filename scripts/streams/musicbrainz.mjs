@@ -1,6 +1,7 @@
 // MusicBrainz (and Wikidata) on what kworb found: who the artists are, when they started, when songs came out, how many tracks an album has.
 //   node scripts/streams/musicbrainz.mjs <step>     in this order; the last four need kworb's slices as well
-//     artists   man, woman or group, and from which country           → mb-artists, wd-artists
+//     artists   man, woman or group, and from which country           → mb-artists
+//     wikidata  the same, for the gaps                                → wd-artists
 //     debuts    the first thing they put out, before 2021 or since    → mb-early, mb-late
 //     old       which songs were out before 2010                      → dates-old
 //     new       which songs are from 2025 and 2026                    → dates-new, dates-new-but-older
@@ -38,24 +39,24 @@ const STEPS = {
       if (i % 25 === 0) console.log("artists", i, stats());
     }
     save("mb-artists.json.gz", out);
-    // Wikidata, by the same Spotify address.
-    const wd = {}, q = (u) => u?.value?.replace("http://www.wikidata.org/entity/", "");
-    for (const [i, c] of chunks(all, 300).entries()) {
-      const d = await get("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(`SELECT ?s ?i ?g ?t ?c ?o ?w ?f WHERE { VALUES ?s { ${c.map((a) => `"${a.id}"`).join(" ")} } ?i wdt:P1902 ?s.
-        OPTIONAL { ?i wdt:P21 ?g } OPTIONAL { ?i wdt:P31 ?t } OPTIONAL { ?i wdt:P27 ?c } OPTIONAL { ?i wdt:P495 ?o } OPTIONAL { ?i wdt:P2031 ?w } OPTIONAL { ?i wdt:P571 ?f } }`), 2000);
+    console.log("done", stats());
+  },
+  /** Wikidata, by the same Spotify address: it fills MusicBrainz's gaps, and knows who has died or split up. */
+  async wikidata() {
+    const wd = {}, q = (u) => u?.value?.replace("http://www.wikidata.org/entity/", ""), ask = (query) => get(`https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query.replace(/\s+/g, " "))}`, 2000);
+    for (const [i, c] of chunks(artists(), 120).entries()) {
+      const d = await ask(`SELECT ?s ?i ?g ?t ?c ?o ?w ?f ?d ?x WHERE { VALUES ?s { ${c.map((a) => `"${a.id}"`).join(" ")} } ?i wdt:P1902 ?s. OPTIONAL { ?i wdt:P21 ?g } OPTIONAL { ?i wdt:P31 ?t } OPTIONAL { ?i wdt:P27 ?c }
+        OPTIONAL { ?i wdt:P495 ?o } OPTIONAL { ?i wdt:P2031 ?w } OPTIONAL { ?i wdt:P571 ?f } OPTIONAL { ?i wdt:P570 ?d } OPTIONAL { ?i wdt:P576 ?x } }`);
       for (const b of d.results.bindings) {
-        const o = (wd[b.s.value] ??= { i: q(b.i), g: [], t: [], c: [], o: [], w: [], f: [] });
-        for (const [k, v] of [["g", q(b.g)], ["t", q(b.t)], ["c", q(b.c)], ["o", q(b.o)], ["w", b.w?.value?.slice(0, 4)], ["f", b.f?.value?.slice(0, 4)]]) if (v && !o[k].includes(v)) o[k].push(v);
+        const o = (wd[b.s.value] ??= { i: q(b.i), g: [], t: [], c: [], o: [], w: [], f: [], e: [] }), year = (x) => x?.value?.slice(0, 4);
+        for (const [k, v] of [["g", q(b.g)], ["t", q(b.t)], ["c", q(b.c)], ["o", q(b.o)], ["w", year(b.w)], ["f", year(b.f)], ["e", year(b.d)], ["e", year(b.x)]]) if (v && !o[k].includes(v)) o[k].push(v);
       }
-      if (i % 20 === 0) console.log("wikidata", i, Object.keys(wd).length, stats());
+      if (i % 25 === 0) console.log("wikidata", i, Object.keys(wd).length, stats());
     }
-    const names = {}, qs = [...new Set(Object.values(wd).flatMap((o) => [...o.c, ...o.o, ...o.g, ...o.t]))];
-    for (const c of chunks(qs, 300)) {
-      const d = await get("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(`SELECT ?i ?l ?iso WHERE { VALUES ?i { ${c.map((x) => "wd:" + x).join(" ")} } ?i rdfs:label ?l. FILTER(LANG(?l) IN ("en","mul")) OPTIONAL { ?i wdt:P297 ?iso } }`), 2000);
-      for (const b of d.results.bindings) names[q(b.i)] = [b.l.value, b.iso?.value];
-    }
+    const names = {}, qs = [...new Set(Object.values(wd).flatMap((o) => [...o.c, ...o.o, ...o.g, ...o.t]))].filter((x) => /^Q\d+$/.test(x));
+    for (const c of chunks(qs, 200)) for (const b of (await ask(`SELECT ?i ?l ?iso WHERE { VALUES ?i { ${c.map((x) => `wd:${x}`).join(" ")} } ?i rdfs:label ?l. FILTER(LANG(?l) IN ("en","mul")) OPTIONAL { ?i wdt:P297 ?iso } }`)).results.bindings) names[q(b.i)] = [b.l.value, b.iso?.value];
     save("wd-artists.json.gz", { wd, names });
-    console.log("on Wikidata:", Object.keys(wd).length, "either:", new Set([...Object.keys(wd), ...Object.keys(out)]).size, stats());
+    console.log("on Wikidata:", Object.keys(wd).length, stats());
   },
   async debuts() {
     const mb = known();

@@ -10,7 +10,7 @@ export const UA = "LijillionListBuilder/1.0 (+https://github.com/jtrpan/lijillio
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let last = 0, asked = 0, busy = 0;
 export async function get(url, gap = 1100) {
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 40; i++) {
     await sleep(Math.max(0, last + gap - Date.now()));
     last = Date.now(); asked++;
     const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(60000) }).catch((e) => ({ status: String(e.name) }));
@@ -18,7 +18,7 @@ export async function get(url, gap = 1100) {
     if (r.status === 404) return undefined;
     if (r.status === 400 || r.status === 414) throw new Error(`${r.status} ${(await r.text()).slice(0, 300)} ${url.slice(0, 200)}`);
     busy++;
-    await sleep(Math.min(20000, 1500 * (i + 1)));
+    await sleep(i < 8 ? 600 : Math.min(30000, 3000 * (i - 6))); // "busy" is mostly somebody else on the same address: ask again at the same pace, then slow down
   }
   throw new Error(`gave up on ${url.slice(0, 300)}`);
 }
