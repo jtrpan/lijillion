@@ -16948,7 +16948,10 @@
       "Mines",
       "Flag",
       "Car",
-      "Jeep"
+      "Jeep",
+      "AC-8 Autocannon",
+      "EAT-17",
+      "A/MG-43 Machine Gun Sentry"
     ],
     "reject": [
       "Liberator",
@@ -19958,7 +19961,9 @@
       "Full Auto",
       "MKC",
       "DSR",
-      "Demolition"
+      "Demolition",
+      "Bolt Thrower",
+      "Atomizing Rounds"
     ],
     "reject": [
       "gjallarhorn",
@@ -32216,7 +32221,10 @@
       "deepsight harmonizer",
       "tincture of queensfoil",
       "rigid synthcord",
-      "unstable charge of light"
+      "unstable charge of light",
+      "chronologs",
+      "vex milk",
+      "iron cipher"
     ],
     "reject": [
       "orbs",

@@ -249,7 +249,9 @@ export default {
     // Everything that goes in a gun's perk columns: traits, barrels, magazines, scopes, frames and exotic perks. 610365472 = the
     // manifest's "Weapon Mods" category, which also holds armour intrinsics (exotic class item "Spirit of ...", "... Armor").
     const COLUMN = /^(Enhanced )?(Trait|Origin Trait|Intrinsic|Barrel|Launcher Barrel|Magazine|Battery|Arrow|Bowstring|Blade|Guard|Haft|Grip|Stock|Sight|Scope|Bolt|Rail)$/;
-    const names = unique(Object.values(await manifest("InventoryItemLite")).filter((i) => i.itemCategoryHashes?.includes(610365472) && COLUMN.test(i.itemTypeDisplayName ?? ""))
+    // Exotic perks Bungie left without a type label (each one is the first socket of an exotic gun).
+    const UNLABELLED = /^(Atomizing Rounds|Bolt Thrower|Coronal Culmination|Dichotomous Thinking|Latent Power|Quantum Nova|Ranged Weapon|Resurgence Directive|Soulburn|Temporal Manipulation|Tri-Planar Mass Driver)$/;
+    const names = unique(Object.values(await manifest("InventoryItemLite")).filter((i) => (i.itemCategoryHashes?.includes(610365472) && COLUMN.test(i.itemTypeDisplayName ?? "")) || (!i.itemTypeDisplayName && UNLABELLED.test(i.displayProperties?.name ?? "")))
       .map((i) => i.displayProperties.name.replace(/ (II|III|IV|V|Refit|Enhanced)$/, "").trim()).filter((n) => !/^Spirit of|Armor$|^Enhanced |\[|^Base |Empty/.test(n))).sort();
     return { source: `${BUNGIE_SRC}: every weapon plug typed Trait, Origin Trait, Intrinsic, Barrel, Magazine, Battery, Scope, Grip...`, method: `${names.length} weapon perks. Unranked: the prompt hand-tiers the head.`, tiers: flat("deep-cut", names), aliases: {}, shortForms: "nicknames" };
   },
