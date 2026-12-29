@@ -4752,6 +4752,10 @@ export const PROMPTS: Prompt[] = [
         note: "A little fungus man that grows out of a corpse. Yes, that's really the name." },
       { text: "Gibbering Mouther", tier: "one-in-a-krillion", points: 100,
         funFact: "The Gibbering Mouther is a babbling blob of eyes and mouths. If its bite kills you, you get absorbed into it. Alex, please don't." },
+      { text: "Pirate", aliases: ["Pirates"], tier: "rare", points: 60,
+        note: "New in the 2024 book. He charms you first, then his captain robs you." },
+      { text: "Warrior Infantry", aliases: ["Infantry"], tier: "rare", points: 60,
+        note: "The 2024 name for the guy with a spear at the front. He will not be at the back later." },
     ],
   },
   {
