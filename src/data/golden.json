@@ -31126,7 +31126,8 @@
       "ace",
       "buck",
       "maverick",
-      "fuze"
+      "fuze",
+      "blackbeard"
     ],
     "reject": [
       "thatcher",
@@ -31570,7 +31571,8 @@
       "bandit",
       "goyo",
       "aruni",
-      "denari"
+      "denari",
+      "noor"
     ],
     "reject": [
       "mira",
@@ -32102,7 +32104,8 @@
       "workshop",
       "tv room",
       "gym",
-      "music room"
+      "music room",
+      "car room"
     ],
     "reject": [
       "lobby",
