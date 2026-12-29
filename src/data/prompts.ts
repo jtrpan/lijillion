@@ -1335,7 +1335,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Indigo hack", aliases: ["Indigo", "Indigo ransomware attack", "Chapters Indigo", "Chapters"], tier: "deep-cut", points: 85,
         note: "February 2023. Canada's biggest bookstore couldn't take cards for about four days." },
       { text: "WestJet hack", aliases: ["WestJet", "Westjet breach", "WestJet cyberattack"], tier: "deep-cut", points: 85,
-        note: "June 2025: 1.2 million passengers. Your data flew, at least." },
+        note: "June 2025. First they said 1.2 million people. A year later it was over 5 million." },
       { text: "Suncor hack", aliases: ["Suncor", "Petro-Canada", "Petro Canada hack", "Petro-Can"], tier: "deep-cut", points: 85,
         note: "June 2023. Petro-Canada stations could only take cash, and the car washes were down too." },
       { text: "Shai-Hulud", aliases: ["Shai Hulud worm", "npm worm"], tier: "deep-cut", points: 85,
@@ -1346,6 +1346,8 @@ export const PROMPTS: Prompt[] = [
         note: "The botnet that delivered CryptoLocker. About $100 million in bank fraud." },
       { text: "Niconico hack", aliases: ["Niconico", "Kadokawa", "Kadokawa hack"], tier: "deep-cut", points: 85,
         note: "June 2024. Japan's YouTube and its owner Kadokawa, taken down by ransomware." },
+      { text: "Canvas hack", aliases: ["Canvas", "Instructure", "Canvas breach", "Instructure breach", "Canvas LMS"], tier: "schooler", points: 30,
+        note: "May 2026. Hackers put a ransom note on the login page during exams. Some exams got moved. Heroes?" },
     ],
   },
   {
