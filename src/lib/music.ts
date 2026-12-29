@@ -4,7 +4,7 @@ import { key } from "./match.ts";
 import { soundOn } from "./sound.ts";
 
 export interface Music {
-  /** Whose song plays. "{answer}" = the artist just named (e.g. a K-pop group). */
+  /** Whose song plays. "{answer}" = the artist just named (e.g. a K-pop group), or whose song or album it was ("Hello by Adele"). */
   artist: string;
   /** The answers are songs: play the one named when Apple has it. */
   song?: boolean;
@@ -14,6 +14,8 @@ export interface Music {
 export interface Track { title: string; artist: string; preview: string; link: string }
 
 export async function findSong(m: Music, answer?: string): Promise<Track | undefined> {
+  const by = m.artist === "{answer}" ? answer?.match(/^(.+) by (.+?)(?: & .*| feat\. .*|, .*)?$/) : undefined; // the first of them, if it took two
+  if (by) return findSong({ ...m, artist: by[2] }, by[1]);
   const artist = m.artist === "{answer}" ? answer : m.artist;
   if (!artist) return;
   const want = m.track ?? (m.song ? answer : undefined);
