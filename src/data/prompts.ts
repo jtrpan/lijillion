@@ -26958,9 +26958,9 @@ export const PROMPTS: Prompt[] = [
       { text: "Glenn Anderson", aliases: ["Glenn Anderson"], tier: "miss", points: 0,
         note: "498. Two short. Whiff." },
       { text: "Connor McDavid", aliases: ["McDavid"], tier: "miss", points: 0,
-        note: "Not yet: 435 at Christmas 2026. Whiff." },
+        note: "Not yet: 437 at the end of 2026. Whiff." },
       { text: "Leon Draisaitl", aliases: ["Draisaitl"], tier: "miss", points: 0,
-        note: "Not yet: 466 at Christmas 2026. Whiff." },
+        note: "Not yet: 466 at the end of 2026. Whiff." },
     ],
   },
 
@@ -27941,7 +27941,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Erik Karlsson", aliases: ["Karlsson", "EK65"], tier: "miss", points: 0,
         note: "969 at Christmas 2026. Not yet. Whiff." },
       { text: "Artemi Panarin", aliases: ["Panarin", "Breadman"], tier: "miss", points: 0,
-        note: "996 at Christmas 2026. So close. Whiff." },
+        note: "999 on December 29, 2026. One more and this counts. Whiff." },
     ],
   },
 
@@ -62277,8 +62277,8 @@ export const PROMPTS: Prompt[] = [
     id: "ow-low-health",
     category: "Overwatch",
     prompt: "Name an Overwatch hero with 225 health or LESS",
-    hint: "Health, armor and shield together. The squishy ones.",
-    rules: "Base health totals of 225 or under on the wiki (December 2026).",
+    hint: "In 5v5: health, armor and shield together. The squishy ones.",
+    rules: "Base health totals of 225 or under in 5v5 on the wiki (December 2026). 6v6 has had lower health since Season 6; those numbers don't count here.",
     sources: ["https://overwatch.fandom.com/wiki/Heroes"],
     answers: [
       { text: "Tracer", tier: "plankton", points: 10,
