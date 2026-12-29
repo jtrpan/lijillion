@@ -27796,18 +27796,6 @@
       "stardew valley"
     ]
   },
-  "braedan-nhl-team": {
-    "accept": [
-      "sens",
-      "leafs",
-      "preds",
-      "minnesota"
-    ],
-    "reject": [
-      "la kings",
-      "yankees"
-    ]
-  },
   "jamie-car": {
     "accept": [
       "audi",
@@ -27967,21 +27955,6 @@
       "Zil"
     ],
     "reject": []
-  },
-  "james-ow-hero": {
-    "accept": [
-      "Juno",
-      "Kiri",
-      "Hog",
-      "Sigma",
-      "Zen",
-      "monkey",
-      "Shion",
-      "DMon"
-    ],
-    "reject": [
-      "Phillipa"
-    ]
   },
   "james-raid": {
     "accept": [
@@ -28311,49 +28284,6 @@
       "ezio",
       "tracer",
       "leon kennedy"
-    ]
-  },
-  "music-genre-vote": {
-    "accept": [
-      "pop",
-      "rap",
-      "hip hop",
-      "edm",
-      "rock",
-      "metal",
-      "country",
-      "kpop",
-      "jazz",
-      "opera",
-      "spanish",
-      "gospel",
-      "anime soundtracks",
-      "r&b",
-      "dnb",
-      "drum & bass",
-      "bluegrass",
-      "hyperpop",
-      "shoegaze",
-      "emo",
-      "phonk",
-      "thrash",
-      "soul",
-      "funk",
-      "bossa nova",
-      "bachata",
-      "christian rock",
-      "city pop",
-      "hardstyle",
-      "baroque"
-    ],
-    "reject": [
-      "reggae",
-      "folk",
-      "ambient",
-      "polka",
-      "afrobeats",
-      "ska",
-      "new age"
     ]
   },
   "movie-genre-vote": {
@@ -33258,27 +33188,6 @@
       "initiative"
     ]
   },
-  "campaign-sound": {
-    "accept": [
-      "moo",
-      "bell",
-      "squeal",
-      "giggle",
-      "dmc",
-      "eat eat eat",
-      "static",
-      "whistle",
-      "mating call",
-      "ticking",
-      "boom",
-      "tobu kill"
-    ],
-    "reject": [
-      "annabelle",
-      "fart",
-      "gelatinous cube"
-    ]
-  },
   "campaign-liquid": {
     "accept": [
       "fentanyl",
@@ -33335,28 +33244,6 @@
     "reject": [
       "annabelle",
       "tarrasque"
-    ]
-  },
-  "campaign-clothes": {
-    "accept": [
-      "hat",
-      "pants",
-      "sombrero",
-      "cloak",
-      "shirtless",
-      "kimono",
-      "necklace",
-      "watch",
-      "chef hat",
-      "dress",
-      "robe",
-      "goggles",
-      "camouflage"
-    ],
-    "reject": [
-      "annabelle",
-      "blindfold",
-      "bikini"
     ]
   },
   "campaign-locked": {
