@@ -130,7 +130,8 @@
       "ChatGPT",
       "OCR",
       "Paperclip maximizer",
-      "Self-driving"
+      "Self-driving",
+      "grpo"
     ],
     "reject": [
       "Blockchain",
@@ -1495,7 +1496,10 @@
       "Petro-Canada",
       "Elk Cloner",
       "salesloft",
-      "ps network hack"
+      "ps network hack",
+      "coinbase",
+      "nvidia",
+      "cra"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -3665,7 +3669,8 @@
       "Penguinz0",
       "NL",
       "Hikaru",
-      "Lulu"
+      "Lulu",
+      "ml7"
     ],
     "reject": [
       "Tyler2",
