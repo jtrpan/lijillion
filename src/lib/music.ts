@@ -13,19 +13,19 @@ export interface Music {
 }
 export interface Track { title: string; artist: string; preview: string; link: string }
 
-export async function findSong(m: Music, answer?: string): Promise<Track | undefined> {
+export async function findSong(m: Music, answer?: string, album = false): Promise<Track | undefined> {
   const by = m.artist === "{answer}" ? answer?.match(/^(.+) by (.+?)(?: & .*| feat\. .*|, .*)?$/) : undefined; // the first of them, if it took two
-  if (by) return findSong({ ...m, artist: by[2] }, by[1]);
+  if (by) return findSong({ ...m, artist: by[2] }, by[1], !m.song);
   const artist = m.artist === "{answer}" ? answer : m.artist;
   if (!artist) return;
-  const want = m.track ?? (m.song ? answer : undefined);
+  const want = m.track ?? (m.song || album ? answer : undefined);
   const term = want ? `${artist} ${want}` : artist;
   const r = await fetch(`https://itunes.apple.com/search?entity=song&limit=25&country=CA&term=${encodeURIComponent(term)}`);
-  const hits = ((await r.json()).results as { artistName: string; trackName: string; previewUrl?: string; trackViewUrl: string }[])
+  const hits = ((await r.json()).results as { artistName: string; trackName: string; collectionName?: string; previewUrl?: string; trackViewUrl: string }[])
     .filter((t) => t.previewUrl && key(t.artistName).includes(key(artist)));
-  const named = want ? hits.find((t) => key(t.trackName).startsWith(key(want))) : undefined;
+  const named = want ? hits.find((t) => key((album && t.collectionName) || t.trackName).startsWith(key(want))) : undefined;
   const t = m.track ? named : (named ?? hits[0]);
-  if (!t && m.song && answer) return findSong({ artist }); // the named song isn't in Apple's store: play their top song
+  if (!t && (m.song || album) && answer) return findSong({ artist }); // the named one isn't in Apple's store: play their top song
   return t && { title: t.trackName, artist: t.artistName, preview: t.previewUrl!, link: t.trackViewUrl };
 }
 
