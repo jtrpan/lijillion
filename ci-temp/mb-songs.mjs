@@ -1,8 +1,7 @@
 // When the songs with 10M+ streams came out: before 2010, or in 2025 and 2026.   node ci-temp/mb-songs.mjs
 import { artists, chunks, load, save, search, stats, DATA } from "./mb.mjs";
 import { readdirSync } from "node:fs";
-import { song } from "../scripts/sources/music.mjs";
-const key = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/&/g, "and").replace(/[^\p{L}\p{N}]/gu, "");
+import { named as song, titleKey as key } from "../scripts/streams/titles.mjs";
 const who = artists(), byShort = new Map(who.map((a) => [a.id.slice(0, 8), a])), mb = JSON.parse(load("mb-artists.json.gz"));
 const songs = new Map(); // artist short id → Map(title key → raw title)
 const seen = new Set();

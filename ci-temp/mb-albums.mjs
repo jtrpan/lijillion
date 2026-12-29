@@ -1,8 +1,8 @@
 // Track counts, kinds and years of the albums on kworb, by their Spotify address first and by artist and title for the rest.
 import { artists, chunks, get, load, MB, save, search, stats, DATA } from "./mb.mjs";
 import { readdirSync } from "node:fs";
-const key = (s) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/&/g, "and").replace(/[^\p{L}\p{N}]/gu, "");
-const short = (t) => key(t.replace(/\s*[([][^()[\]]*[)\]]\s*$/g, "").replace(/\s+-\s+(?:.*(?:edition|version|remaster(?:ed)?|deluxe|ep))$/i, "")) || key(t);
+import { album, titleKey } from "../scripts/streams/titles.mjs";
+const short = (t) => titleKey(album(t));
 const mb = JSON.parse(load("mb-artists.json.gz")), byShort = new Map(artists().map((a) => [a.id.slice(0, 8), a])), albums = new Map();
 for (const f of readdirSync(DATA).filter((f) => /^albums-\d+\.tsv\.gz$/.test(f))) for (const l of load(f).split("\n")) {
   const [a, id, flag, n, title] = l.split("\t");

@@ -19,7 +19,7 @@ export interface ListFile {
   known?: number;
   /** Songs or albums instead of tiers (scripts/sources/streams.mjs), most streamed first: "title\tartist\tnumber\tother titles|…\textra". */
   works?: string[];
-  /** What to say about one: {s} is the number as streams in millions ("1.9 billion"), {n} the number as it is, {x} the extra. */
+  /** What to say about one: {s} is the number as streams in millions ("1.9 billion"), {n} the number as it is, {x} the extra. What's in [] is only said when there is a number. */
   say?: string;
   /** Artists instead of tiers, most listened to first: "name\tthousand monthly listeners\twho\tcountry\tfirst year\tother names|…". */
   artists?: string[];
@@ -29,7 +29,7 @@ const LISTS = new Map<string, Tiered>(), WORKS = new Map<string, Works>(), ARTIS
 export function registerList(f: ListFile) {
   const { name, works, artists, say = "" } = f;
   LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: f.aliases ?? {}, shortForms: f.shortForms, known: f.known });
-  if (works) WORKS.set(name, { rows: works, cut: shape(works.length), say: (n, x = "") => say.replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
+  if (works) WORKS.set(name, { rows: works, cut: shape(works.length), say: (n, x = "") => say.replace(/\[(.*)\]/, n && "$1").replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
   if (artists) ARTISTS.set(name, artists.map((r) => r.split("\t")));
 }
 /** The file a prompt's list is in: "SPOTIFY_ARTISTS#female" is one way to look at SPOTIFY_ARTISTS. */
@@ -61,11 +61,11 @@ export function many(n: number): string {
 }
 
 /** Which artists count, and what we say about one who doesn't. `who`: F woman, M man, N non-binary, GF women only, GM men only, G any other group. */
-const WHO: Record<string, string> = { M: "is a man", F: "is a woman", N: "is non-binary", GF: "is a group of women", GM: "is a group of men", G: "is a band, and not all of one kind" };
+const WHO: Record<string, string> = { M: "is a man", F: "is a woman", N: "is non-binary", GF: "is a girl group", GM: "is a boy band" };
 const VIEWS: Record<string, (a: { name: string; listeners: number; who: string; land: string; since: string }) => string | undefined> = {
   "5m": ({ listeners }) => (listeners >= 5e6 ? undefined : `has ${many(listeners)} monthly listeners. This one needs 5 million`),
-  female: ({ who }) => (/F$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
-  male: ({ who }) => (/M$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
+  female: ({ who }) => (/F$/.test(who) ? undefined : who === "G" ? "is a band. Solo artists and girl groups count" : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
+  male: ({ who }) => (/M$/.test(who) ? undefined : who === "G" ? "is a band. Solo artists and boy bands count" : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
   "not-us": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land === "US" ? "is from the US" : undefined),
   "not-kr": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land === "KR" ? "is from South Korea" : undefined),
   new: ({ since }) => (!since ? "is there, but MusicBrainz doesn't say when they started" : +since > 2020 ? undefined : `already had music out in ${since}`),
