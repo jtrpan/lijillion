@@ -6,7 +6,8 @@
 //     solos     who only started alone after 2020                     → the same two
 //     old       which songs were out before 2010                      → dates-old
 //     new       which songs are from 2025 and 2026                    → dates-new, dates-new-but-older
-//     albums    this year's, and those with a lot of tracks or a few  → mb-2026, mb-long, mb-short
+//     albums    this year's                                           → mb-2026
+//     tracks    those with a lot of tracks, or only a few             → mb-long, mb-short
 import { existsSync, readdirSync } from "node:fs";
 import { artists, chunks, DATA, get, load, MB, save, search, stats } from "./common.mjs";
 import { named, titleKey, yearsOf } from "./titles.mjs";
@@ -91,7 +92,8 @@ const STEPS = {
   },
   old: () => songs("old"),
   new: () => songs("new"),
-  albums,
+  albums: () => albums("2026"),
+  tracks: () => albums("tracks"),
 };
 
 /** Asks about 60 artists at a time; whoever turns up is done, and the rest are asked again, until nobody does. */
@@ -108,7 +110,13 @@ async function songs(which) {
   const who = artists(), byShort = new Map(who.map((a) => [a.id.slice(0, 8), a])), mb = known(), year = yearsOf(load("years.tsv.gz").split("\n").map((l) => l.split("\t")));
   const mine = new Map(), done = new Set(); // artist short id → Map(title key → [title, streams]); the ones that are certainly not new
   const rows = slices("songs").filter(([, , flag, n]) => +n >= 1e7 && flag !== "*").sort((x, y) => y[3] - x[3]);
-  if (which === "new") for (const [a, , , n, title] of rows) if (year(title, +n) < 2025) done.add(`${a}|${titleKey(named(title).name)}`);
+  // What needs no asking: kworb files it under a year already, whoever made it was gone by then, or it's from before 2010.
+  const { wd } = JSON.parse(load("wd-artists.json.gz")), over = (a) => [...(wd[byShort.get(a)?.id]?.e ?? [])].filter((y) => y >= "1900").sort()[0];
+  const dated = which === "new" && existsSync(new URL("dates-old.json.gz", DATA)) ? JSON.parse(load("dates-old.json.gz")) : {};
+  for (const [a, , , n, title] of rows) {
+    const id = `${a}|${titleKey(named(title).name)}`, y = year(title, +n);
+    if (which === "new" ? y < 2025 || over(a) < "2024" || dated[id] : y < 2010 || over(a) < "2010") done.add(id);
+  }
   for (const [a, , , n, title] of rows) {
     const t = named(title).name, k = titleKey(t);
     if (!k || done.has(`${a}|${k}`) || !byShort.has(a)) continue;
@@ -129,8 +137,8 @@ async function songs(which) {
   };
   /** The first date in this span for each title of each artist: { "short|titlekey": date }. The most streamed go first, so a job that runs out of time has the best ones. */
   const dates = async (want, span, what) => {
-    const out = {}, jobs = [], titles = want.flatMap(([a, ts]) => chunks([...ts].map(([k, [t, n]]) => [k, t, n]), 12).map((c) => [a, c])).sort((x, y) => y[1][0][2] - x[1][0][2]);
-    for (const x of titles) { const j = jobs.at(-1); if (!j || j.size + x[1].length > 36) jobs.push({ size: x[1].length, l: [x] }); else j.l.push(x), (j.size += x[1].length); }
+    const out = {}, jobs = [], titles = want.flatMap(([a, ts]) => chunks([...ts].map(([k, [t, n]]) => [k, t, n]), 12).map((c) => [a, c])).sort((x, y) => y[1][0][2] - x[1][0][2]), LOAD = 80;
+    for (const x of titles) { const j = jobs.at(-1); if (!j || j.size + x[1].length > LOAD) jobs.push({ size: x[1].length, l: [x] }); else j.l.push(x), (j.size += x[1].length); }
     for (const [i, { l }] of jobs.entries()) {
       for (let left = l, round = 0; left.length && round < 8; round++) {
         const d = await search("recording", `firstreleasedate:${span} AND NOT comment:live AND video:false AND (${left.map(([a, ts]) => `(${whose(a)} AND recording:(${ts.map(([, t]) => q(t)).join(" OR ")}))`).join(" OR ")})`);
@@ -149,35 +157,43 @@ async function songs(which) {
         left = left.map(([a, ts]) => [a, ts.filter(([k]) => !out[`${a.id.slice(0, 8)}|${k}`])]).filter(([, ts]) => ts.length);
       }
       if (i % 50 === 0) console.log(what, i, "of", jobs.length, Object.keys(out).length, "dated", stats());
-      if (i % 200 === 199) save(`dates-${what}.json.gz`, out);
+      if (i % 100 === 99) save(`dates-${what}.json.gz`, out);
     }
     save(`dates-${what}.json.gz`, out);
     return out;
   };
-  if (which === "old") return dates(await active("[2006-01-01 TO 2009-12-31]", "[1995-01-01 TO 2005-12-31]", "[* TO 1994-12-31]"), "[* TO 2009-12-31]", "old");
+  if (which === "old") {
+    const early = JSON.parse(load("mb-early.json.gz")), l = all.filter(([a]) => (mb[a.id]?.m ?? []).some((m) => early[m]?.[0] < "2010"));
+    console.log("who started before 2010:", l.length, "artists with", count(l), "titles");
+    return dates(l, "[* TO 2009-12-31]", "old");
+  }
   const fresh = await dates(await active("[2025-01-01 TO 2027-12-31]"), "[2025-01-01 TO 2027-12-31]", "new"), again = new Map();
   for (const id of Object.keys(fresh)) { const [a, k] = id.split("|"); if (!again.has(a)) again.set(a, new Map()); again.get(a).set(k, mine.get(a).get(k)); }
   await dates([...again].map(([a, t]) => [byShort.get(a), t]), "[* TO 2024-12-31]", "new-but-older"); // an old song on a new record
 }
 
 /** Their albums and EPs with more than 20 tracks, with fewer than 6, and from 2026. */
-async function albums() {
-  const mb = known(), of = new Map(Object.entries(mb).flatMap(([id, o]) => o.m.map((m) => [m, id.slice(0, 8)]))), everybody = [...of.keys()];
+async function albums(step) {
+  // The track counts of artists with a million listeners. Anybody else's album gets looked up while the player waits (src/lib/musicbrainz.ts).
+  const mb = known(), of = new Map(Object.entries(mb).flatMap(([id, o]) => o.m.map((m) => [m, id.slice(0, 8)]))), big = new Set(artists().filter((a) => a.now >= 1e6).map((a) => a.id.slice(0, 8)));
+  let everybody = [...of.keys()];
   const by = (x) => (x["artist-credit"] ?? []).map((a) => [of.get(a.artist.id) ?? "", a.name, a.joinphrase ?? ""]);
-  /** Every answer to a question about 60 artists at a time. Composers have thousands of releases, so it stops at 3,000. */
+  /** Every answer to a question about many artists. MusicBrainz shows the first 500 of one answer, so a longer one is asked again about half of them, and composers with thousands of records stop there. */
   const all = async (what, query, each) => {
+    const ask = async (c) => {
+      const about = `${query} AND arid:(${c.join(" OR ")})`, d = await search(what, about);
+      if (d.count > 500 && c.length > 1) return void (await ask(c.slice(0, c.length >> 1)), await ask(c.slice(c.length >> 1)));
+      d[`${what}s`].forEach(each);
+      for (let at = 100; at < Math.min(d.count, 500); at += 100) (await search(what, about, at))[`${what}s`].forEach(each);
+    };
     for (const [i, c] of chunks(everybody, 60).entries()) {
-      for (let at = 0, count = 1; at < Math.min(count, 3000); at += 100) {
-        const d = await search(what, `${query} AND arid:(${c.join(" OR ")})`, at);
-        count = d.count;
-        d[`${what}s`].forEach(each);
-      }
-      if (i % 40 === 0) console.log(query.slice(0, 40), i, stats());
+      await ask(c);
+      if (i % 20 === 0) console.log(query.slice(0, 40), i, stats());
     }
   };
   /** Soundtracks ("Grand Theft Auto VI: The Album") and Now That's What I Call Music are by "Various Artists", who aren't anybody on Spotify. */
   const various = async (what, query, each) => {
-    for (let at = 0, count = 1; at < Math.min(count, 3000); at += 100) {
+    for (let at = 0, count = 1; at < Math.min(count, what === "release" ? 500 : 3000); at += 100) {
       const d = await search(what, `${query} AND arid:89ad4ac3-39f7-470e-963a-56509c546377`, at);
       count = d.count;
       d[`${what}s`].forEach(each);
@@ -185,10 +201,13 @@ async function albums() {
     console.log("various artists:", query.slice(0, 60), stats());
   };
   const y26 = [], thisYear = (g) => y26.push({ t: g.title, d: g["first-release-date"], p: g["primary-type"], s: g["secondary-types"], a: by(g) });
-  await all("release-group", "firstreleasedate:[2026-01-01 TO 2026-12-31] AND primarytype:(album OR ep)", thisYear);
-  await various("release-group", "firstreleasedate:[2026-01-01 TO 2026-12-31] AND primarytype:(album OR ep) AND secondarytype:soundtrack", thisYear);
-  save("mb-2026.json.gz", y26);
-  console.log("2026:", y26.length, stats());
+  if (step === "2026") {
+    await all("release-group", "firstreleasedate:[2026-01-01 TO 2026-12-31] AND primarytype:(album OR ep)", thisYear);
+    await various("release-group", "firstreleasedate:[2026-01-01 TO 2026-12-31] AND primarytype:(album OR ep) AND secondarytype:soundtrack", thisYear);
+    save("mb-2026.json.gz", y26);
+    return console.log("2026:", y26.length, stats());
+  }
+  everybody = everybody.filter((m) => big.has(of.get(m)));
   for (const [name, tracks] of [["long", "[21 TO 400]"], ["short", "[1 TO 5]"]]) {
     const groups = {}; // release group → { t: title, p: type, a: artists, r: its editions of that length: [tracks, title, date], n: how many editions it has in all, d: first date }
     const add = (r) => {
