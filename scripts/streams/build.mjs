@@ -40,7 +40,7 @@ const M = (n) => String(n >= 1e8 ? Math.round(n / 1e6) : Number((n / 1e6).toFixe
 
 const inTitle = (t) => [...t.matchAll(/[([](?:feat|ft|featuring|with)\.? ([^)\]]+)[)\]]/gi)].map((m) => m[1]);
 const tracks = once(tracksOf);
-/** Who made the songs that kworb only has on a guest's page (musicbrainz.mjs, leads): [name, nobody else on it]. */
+/** Who made the songs that kworb only has on a guest's page (dump.mjs, leads): [name, nobody else on it]. */
 const leads = once(() => facts("leads.json.gz")), leadOf = (t) => (t.lead.size ? undefined : [...t.feat].map((a) => leads()[`${a}|${t.k}`]).find(Boolean));
 const names = (l) => nameOf([...l].map((a) => byShort().get(a)).filter(Boolean).sort((a, b) => a.place - b.place).map((a) => a.name));
 /** Whose track it is. When kworb doesn't follow them we only know who features on it. */
@@ -153,6 +153,9 @@ function byTracks(file) {
   return lines([...out.values()].sort((a, b) => b.n - a.n || a.place - b.place), (x) => String(x.count));
 }
 
+/** The first day a song was out, whoever of them MusicBrainz has it from. */
+const days = once(() => facts("dates.json.gz")), outIn = (x) => [...x.who].map((a) => days()[`${a}|${x.k}`]).filter((d) => d >= "1900").sort()[0];
+
 const LISTS = {
   /** Everybody, once: the prompts pick who counts (VIEWS in src/lib/lists.ts), and can say why the others don't. */
   SPOTIFY_ARTISTS() {
@@ -176,14 +179,13 @@ const LISTS = {
     return { source: KWORB, method: "Songs with 10 million Spotify streams or more where kworb files somebody as a feature, or whose title says feat. or with. Most streamed first.", say: "feat. {x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.guest) };
   },
   SONGS_PRE_2010() {
-    const dates = facts("dates-old.json.gz"), DECADE = { 2005: "2005-2009", 2000: "2000-2004", 1990: "the 90s", 1980: "the 80s", 1970: "the 70s", 1960: "the 60s", 1950: "the 50s" };
-    const year = (x) => [...x.who].map((a) => dates[`${a}|${x.k}`]).filter((d) => d >= "1900").sort()[0]?.slice(0, 4) ?? x.versions.map((t) => DECADE[kworbYear()(t.title, t.n)]).find(Boolean);
+    const DECADE = { 2005: "2005-2009", 2000: "2000-2004", 1990: "the 90s", 1980: "the 80s", 1970: "the 70s", 1960: "the 60s", 1950: "the 50s" };
+    const year = (x) => { const y = outIn(x)?.slice(0, 4); return y && y < "2010" ? y : x.versions.map((t) => DECADE[kworbYear()(t.title, t.n)]).find(Boolean); };
     const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: year(x) })).filter((x) => x.year);
     return { source: `${KWORB}; the years from MusicBrainz, and from kworb.net's lists of the most streamed songs by year`, method: "Songs with 10 million Spotify streams or more that MusicBrainz has a recording of from before 2010, or that kworb files there. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
   },
   SONGS_2025_2026() {
-    const fresh = facts("dates-new.json.gz"), older = facts("dates-new-but-older.json.gz"), ids = (x) => [...x.who].map((a) => `${a}|${x.k}`);
-    const l = songs().filter((x) => x.n >= 10e6 && !ids(x).some((i) => older[i])).map((x) => ({ ...x, year: ids(x).map((i) => fresh[i]).filter(Boolean).sort()[0]?.slice(0, 4) })).filter((x) => x.year);
+    const l = songs().filter((x) => x.n >= 10e6).map((x) => ({ ...x, year: outIn(x)?.slice(0, 4) })).filter((x) => x.year >= "2025" && !x.versions.some((t) => kworbYear()(t.title, t.n) < 2025));
     return { famous: 500, source: `${KWORB}; the years from MusicBrainz`, method: "Songs with 10 million Spotify streams or more whose first recording on MusicBrainz is from 2025 or 2026. Most streamed first.", say: "{x}, {s} Spotify streams", works: lines(l, (x) => M(x.n), (x) => x.year) };
   },
   ALBUMS_LONG() {

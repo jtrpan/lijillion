@@ -1,5 +1,5 @@
 # New numbers for the music prompts, once a month: Spotify streams and monthly listeners from kworb.net, dates and track counts from MusicBrainz,
-# podcasts from Apple's charts (scripts/streams/). It takes most of a day, on purpose: both sites are free, and asked slowly.
+# podcasts from Apple's charts (scripts/streams/). It takes some hours, on purpose: the sites are free, and asked slowly.
 # What it finds waits on the branch music-numbers with a pull request. Nothing goes live until somebody merges that.
 name: Music numbers
 on:
@@ -37,34 +37,36 @@ jobs:
       - run: node scripts/streams/kworb.mjs ${{ matrix.slice }} 6
       - uses: actions/upload-artifact@v4
         with: { name: "music-pages-${{ matrix.slice }}", path: "music-data/*-${{ matrix.slice }}.tsv.gz" }
-  # One after another: MusicBrainz allows one request a second in all.
   artists:
     needs: list
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps: &facts
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: music-list, path: music-data }
+      - run: node scripts/streams/musicbrainz.mjs artists && node scripts/streams/musicbrainz.mjs wikidata
+      - uses: actions/upload-artifact@v4
+        with: { name: music-artists, path: "music-data/*-artists.json.gz" }
+  # MusicBrainz's whole database, which they offer for this: dates and track counts of every song and album at once.
+  database:
+    needs: [pages, artists]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: actions/download-artifact@v4
         with: { pattern: "music-*", merge-multiple: true, path: music-data }
-      - run: for step in $STEPS; do node scripts/streams/musicbrainz.mjs $step; done
-        env:
-          STEPS: ${{ github.job == 'artists' && 'artists wikidata debuts solos' || github.job == 'songs' && 'leads old new' || 'albums reissues tracks' }}
+      - run: sh scripts/streams/dump.sh /tmp/musicbrainz
+      - run: node --max-old-space-size=14000 scripts/streams/dump.mjs /tmp/musicbrainz
       - uses: actions/upload-artifact@v4
-        with: { name: "music-facts-${{ github.job }}", path: "music-data/*.json.gz", overwrite: true }
-  songs:
-    needs: [pages, artists]
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps: *facts
-  albums:
-    needs: songs
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    steps: *facts
+        with: { name: music-facts, path: "music-data/*.json.gz" }
   lists:
-    needs: albums
+    needs: database
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

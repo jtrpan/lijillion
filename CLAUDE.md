@@ -17,7 +17,7 @@ node scripts/build-data.mjs --write NHL_TEAMS    # rebuild + write just that lis
 node scripts/check.mjs draft.ts golden.json      # check draft prompts (same rules as npm test); --replace for rewrites
 node scripts/merge.mjs draft.ts                  # merge checked drafts into prompts.ts (the editor's writer)
 node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, James + 2,000-word scan, latency
-MUSIC_DATA=<folder> node scripts/streams/build.mjs   # the music lists, from what scripts/streams/{kworb,musicbrainz,podcasts}.mjs collected (music.yml, monthly)
+MUSIC_DATA=<folder> node scripts/streams/build.mjs   # the music lists, from what scripts/streams/{kworb,musicbrainz,podcasts,dump}.mjs collected (music.yml, monthly)
 node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json (last names and words too easy to guess; the script says where both come from)
 .venv/bin/python scripts/words.py zipf apple     # wordfreq/WordNet helper (setup: python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt)
 ```

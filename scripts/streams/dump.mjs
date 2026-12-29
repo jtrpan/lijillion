@@ -62,7 +62,7 @@ const by = (c) => credits.get(c).filter(Boolean).map(([a, name, join]) => [who.g
 
 // ── Albums ───────────────────────────────────────────────────────────────────
 const groups = new Map(), kinds = new Map();
-each("release_group", ([id, name, c, type]) => { if (credits.has(+c)) groups.set(+id, { t: text(name), c: +c, type: +type || 0, first: 0, ours: 0, real: 0 }); });
+each("release_group", ([id, name, c, type]) => { if (credits.has(+c)) groups.set(+id, { t: text(name), c: +c, type: +type || 0, first: 0 }); });
 each("release_group_secondary_type", ([id, name]) => kinds.set(id, text(name)));
 each("release_group_secondary_type_join", ([g, kind]) => { const x = groups.get(+g); if (x) (x.s ??= []).push(kinds.get(kind)); });
 const groupOf = numbers(), official = numbers(Uint8Array), dated = numbers(), tracks = numbers(), titled = new Map();
@@ -82,8 +82,7 @@ const editions = new Map(); // group → its official editions
 each("release", ([id, , , g]) => {
   const x = groups.get(+g), n = dated.get(+id);
   if (!x) return;
-  if (n && (!x.first || n < x.first)) x.first = n;
-  if (official.get(+id)) x.real = 1;
+  if (n && official.get(+id) && (!x.first || n < x.first)) x.first = n;
   if (official.get(+id) === 1 && tracks.get(+id) && (x.type === 1 || x.type === 3)) { const l = editions.get(+g), e = [tracks.get(+id), titled.get(+id) ?? "", n ? String(Math.trunc(n / 10000)) : ""]; if (l) l.push(e); else editions.set(+g, [e]); }
 });
 const variousOnly = (x) => credits.get(x.c)[0]?.[0] === VARIOUS, soundtrack = (x) => x.s?.includes("Soundtrack");
@@ -91,7 +90,7 @@ const variousOnly = (x) => credits.get(x.c)[0]?.[0] === VARIOUS, soundtrack = (x
 { // This year's. "4 Your Eyez Only" came out again in 2026, as something of its own: it's from 2016. A band's second album called after the band is new, though.
   const older = new Map(), key = (x) => credits.get(x.c).filter(Boolean).map(([a]) => `${a}|${titleKey(album(x.t))}`), LP = (x) => x.type === 1 || x.type === 3;
   for (const x of groups.values()) if (LP(x) && x.first && x.first < YEAR * 10000) for (const k of key(x)) if (!older.has(k) || x.first < older.get(k)) older.set(k, x.first);
-  const l = [...groups.values()].filter((x) => LP(x) && x.real && Math.trunc(x.first / 10000) === YEAR && (!variousOnly(x) || soundtrack(x))).map((x) => {
+  const l = [...groups.values()].filter((x) => LP(x) && Math.trunc(x.first / 10000) === YEAR && (!variousOnly(x) || soundtrack(x))).map((x) => {
     const again = key(x).map((k) => older.get(k)).filter(Boolean).sort()[0];
     return { t: x.t, d: written(x.first), p: x.type === 3 ? "EP" : "Album", ...(x.s && { s: x.s }), a: by(x.c), ...(again && { o: written(again) }) };
   });
@@ -111,7 +110,7 @@ for (const [name, fits] of [["long", (n) => n > 20 && n <= 400], ["short", (n) =
 
 { // Who had something out before 2021? Wikidata has ROSÉ working since 2016, with BLACKPINK: whoever isn't a band counts from the first thing of their own.
   const first = new Map(), early = {}, late = {};
-  for (const x of groups.values()) if (x.first && x.real) for (const [a] of credits.get(x.c).filter(Boolean)) if (gid.has(a) && (!first.has(a) || x.first < first.get(a).first)) first.set(a, x);
+  for (const x of groups.values()) if (x.first) for (const [a] of credits.get(x.c).filter(Boolean)) if (gid.has(a) && (!first.has(a) || x.first < first.get(a).first)) first.set(a, x);
   const own = new Map([...first].map(([a, x]) => [gid.get(a), [written(x.first), x.t]]));
   for (const [id, o] of Object.entries(mb)) {
     const year = [...(wd[id]?.w ?? []), ...(o.t === "Group" ? [o.b?.slice(0, 4), ...(wd[id]?.f ?? [])] : [])].filter((y) => y >= "1900" && y < "2021").sort()[0];
