@@ -33643,5 +33643,57 @@
       "Hello",
       "asdfgh"
     ]
+  },
+  "female-artist-500k": {
+    "accept": [
+      "shakira",
+      "babymonster",
+      "aespa",
+      "blackpink",
+      "spice girls",
+      "cher",
+      "enya",
+      "björk",
+      "avril",
+      "carly rae jepsen",
+      "alanis morissette",
+      "miku",
+      "destiny's child",
+      "dolly parton",
+      "loreen",
+      "lisa from blackpink",
+      "jennie blackpink",
+      "lisa singer"
+    ],
+    "reject": [
+      "Drake",
+      "Coldplay",
+      "Sam Smith",
+      "asdfgh"
+    ],
+    "ask": [
+      "lisa"
+    ]
+  },
+  "male-artist-500k": {
+    "accept": [
+      "bieber",
+      "bts",
+      "biggie",
+      "weird al",
+      "toby fox",
+      "dwayne johnson",
+      "kendrick",
+      "stromae",
+      "j balvin",
+      "elvis",
+      "deadmau5"
+    ],
+    "reject": [
+      "Rihanna",
+      "BLACKPINK",
+      "ABBA",
+      "asdfgh"
+    ]
   }
 }
