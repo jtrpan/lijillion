@@ -18648,6 +18648,10 @@ export const PROMPTS: Prompt[] = [
         note: "It lets you see what your friends are up to, but it isn't a social app. Whiff." },
       { text: "Partiful", tier: "deep-cut", points: 85,
         note: "Party invites by text. You can see exactly who opened it and didn't answer." },
+      { text: "Mumble", tier: "rare", points: 60,
+        note: "Free, open source and very low lag. Your clan used it until somebody forgot to pay for the server." },
+      { text: "Fizz", tier: "deep-cut", points: 85,
+        note: "Anonymous posts for one college at a time. It started at Stanford as Buzz, until the lawyers noticed." },
     ],
   },
 
