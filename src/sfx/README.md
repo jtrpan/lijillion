@@ -1,31 +1,54 @@
-# Your own sound effects
+# Lijillion's sounds
 
-Drop a recording in here (`.m4a`, `.mp3` or `.wav`), named after the sound it replaces. No code to change: without a file, the game makes the sound itself.
-Silence at the start and end is skipped and the volume is evened out. More takes: `hit-2.m4a`, `hit-3.m4a`; one is picked at random.
+One moment, one sound. After an answer you hear two at most, one after the other.
 
-| File | When it plays | Best length |
+Drop a recording in this folder (`src/sfx/`), named exactly as below, as `.m4a` (`.mp3` and `.wav` work too). No code to change: without a file, the game makes the sound itself.
+Silence at the start and end is skipped and the volume is evened out. For a second take, add a number: `hit-2.m4a`. The game picks one at random.
+
+## Music
+
+| File | When it plays | Length |
 | --- | --- | --- |
-| `ui` | any button | under 0.1 s |
-| `key` | each letter typed | under 0.05 s |
-| `queue` | going into a match | 0.5-1 s |
-| `start` | a round starts | 0.5-1 s |
-| `nope` | a wrong guess | 0.2-0.4 s |
-| `hit` | Body Shot, Boop, Final Blow | 0.1-0.3 s |
-| `ding` | Headshot | 0.3-0.6 s |
-| `wipe` | Team Wipe | 0.5-1.5 s |
-| `gong` | Play of the Game | 1-3 s |
-| `capture` | reaching a new part of the tower (starts about 1.4 s after the answer) | 0.5-1.5 s |
-| `tick` | each of the last 5 seconds | under 0.4 s |
-| `buzzer` | time's up | 0.5-1 s |
-| `rappel` | a hit: the zip up the rope (starts 0.3 s after the answer) | about 1 s |
-| `souls` | a soul landing in the score: a soft chime, played 2 to 14 times in a quick run, each a little higher | under 0.3 s |
-| `smash` | the boards over the result break (on top of the hit's own sound) | 0.3-0.8 s |
-| `slip` | a whiff: the climber slips on the rope | 0.4-0.7 s |
-| `overtime` | five seconds left | 0.3-0.6 s |
-| `fire` | two Headshots or better in a row (keep the first half second quiet) | 1-1.5 s |
-| `victory` / `defeat` | the end of a match (151 points or more wins) | 1-2 s |
-| `whiff` | a round that ends on a wrong answer | 0.3 s |
-| `boom` | Nerf This!: the mech blows up | 1-2 s |
+| `menu.m4a` | the main menu, looping, until a match starts | 1-2 min, ending where it begins |
 
-A voice line on top of the sound: put `say-` in front (`say-ding.m4a` = "Headshot!", `say-wipe.m4a` = "Team wipe!", `say-gong.m4a` = "Play of the game!").
+## A match
+
+| File | When it plays | Length |
+| --- | --- | --- |
+| `queue.m4a` | the match starts: the rope attaches | 0.5-1 s |
+| `start.m4a` | each question after the first: the drone | 0.5-1 s |
+| `tick.m4a` | each of the last 5 seconds (in Nerf This!, every second of your turn) | under 0.4 s |
+| `buzzer.m4a` | time's up | 0.5-1 s |
+| `victory.m4a` | the match ends on 151 points or more | 1-2 s |
+| `defeat.m4a` | the match ends below 151 | 1-2 s |
+
+## An answer
+
+| File | When it plays | Length |
+| --- | --- | --- |
+| `nope.m4a` | a wrong guess | 0.2-0.4 s |
+| `hit.m4a` | Body Shot, Boop or Final Blow | 0.1-0.3 s |
+| `ding.m4a` | Headshot | 0.3-0.6 s |
+| `wipe.m4a` | Team Wipe | 0.5-1.5 s |
+| `gong.m4a` | Play of the Game | 1-3 s |
+
+## What follows it (one of these, never both)
+
+| File | When it plays | Length |
+| --- | --- | --- |
+| `rappel.m4a` | after any hit except Play of the Game: the walk up the wall, quiet | about 1 s |
+| `say-capture.m4a` | instead of the walk, when you reach a new zone | under 1.5 s |
+| `say-gong.m4a` | the announcer, after the Play of the Game gong (the only one with no stand-in: without the file, nothing) | under 1.5 s |
+
+## Small ones
+
+| File | When it plays | Length |
+| --- | --- | --- |
+| `ui.m4a` | any button | under 0.1 s |
+| `key.m4a` | each letter typed | under 0.05 s |
+| `whiff.m4a` | Nerf This! only: your own wrong or repeated guess | 0.3 s |
+| `boom.m4a` | Nerf This! only: the mech blows up | 1-2 s |
+
+Any other name plays nowhere: `smash`, `slip`, `fire`, `souls`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
+
 Your own recordings only: nothing taken out of a game.

@@ -52,11 +52,12 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Nerf This!:
   on the final screen), unless the player scored it. Hints and notes must not name it either.
 - Players: the group, mostly from Ottawa. Short, simple prompts; no book trivia; easy geography is fine. **No in-game cosmetics** (skins etc).
-- **A group or campaign prompt must need the group or the campaign** (James, 2026-12-29): "What the fuck is name a color from our DnD campaign hello?!?!? A colour are u joking?!??!"
-  Claude's reading of that, not his words: somebody who has never heard of the campaign or the group must not score by saying everyday words. No prompt on colours, numbers, body parts or any
-  other small set where the usual words all count. Before adding one, try ten obvious guesses as a stranger would: if most of them score, drop it. Cut, do not add them back:
-  campaign-colour, campaign-number, campaign-body-part, and on James's "Cut all five" james-ow-hero (all 44 heroes scored), braedan-nhl-team (31 of 32 teams), campaign-clothes, music-genre-vote and
-  campaign-sound.
+- **A group or campaign prompt must need the group or the campaign** (James, 2026-12-29): "What the fuck is name a color from our DnD campaign hello?!?!? A colour are u joking?!??!" and "Cut those too
+  easy where u can basically guess anything", but then: "No no no keep those that are funny and also those for which even tho any guess basically counts knowing a niche answer is worth a lot".
+  Claude's reading, not his words: a prompt goes only if most everyday guesses score AND it's neither funny nor pays a lot more for a niche answer. The test, before adding one: write down twelve words a
+  stranger would try, before looking at the answers. If nine or more score, it needs the group's own quotes and jokes, or plain guesses worth 30 at most and the answers that take knowing the
+  campaign worth far more (campaign-weapon, campaign-reading). No colours, numbers, body parts or any other small set where the usual words all count. Cut, do not add them back: campaign-colour,
+  campaign-number, campaign-body-part, campaign-clothes, campaign-sound, campaign-animal, campaign-liquid, james-ow-hero, braedan-nhl-team, music-genre-vote.
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
 - **How it was typed never changes the points** (James, 2026-12-18, again 2026-12-29): "We are NOT changing the number of points awarded for getting autocorrected!!!!!! I've said this
@@ -443,7 +444,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   type prompts. match.ts: aliases of a list's `exact` names count, typed in full only. `hearthstone.mjs` needs /usr/share/dict/words (it stops without it).
 - **2026-12-27**: New look. Every point climbs Lijiang Tower (`Climb.tsx`; transforms and opacity only, so it stays near 60 fps on a phone).
   James wants more Overwatch and Deadlock: **the HUD is Overwatch** (slanted `.btn`/`.panel`, system condensed italic `font-arena`, kill feed, On Fire,
-  Overtime, `.potg` intro, Victory/Defeat at 151, `won()`/`onFire()` in scoring.ts), **the world is Deadlock** (noir city, ziplines, souls, the eye at the top).
+  Overtime, `.potg` intro, Victory/Defeat at 151, `won()`/`onFire()` in scoring.ts), the world was Deadlock (noir city, ziplines, the eye at the top) until Dec 29: **now the world is Lijiang Tower again** (see that entry).
   Bungee (`font-sign`) is only the logo. All art and sounds are original. James's recordings go in `src/sfx/` (names in its README), what to
   draw and record is in `docs/DRAW_AND_RECORD.md`.
   Round three: James's pixel art goes in `src/sprites/` (README there; `readSprites()` in lib/sprites.ts sorts it by file name, `Hero.tsx` shows it).
@@ -463,3 +464,9 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - **2026-12-29**: **Matt's music prompts** (16 of 17; music-genre existed). The numbers are real or the prompt doesn't claim one: streams and monthly listeners from kworb.net (every artist
   with 500,000+), years and track counts from MusicBrainz, podcasts from Apple's charts because nobody publishes podcast listeners. Spotify's own data tool forbids trivia games: don't use it.
   The monthly job never goes live by itself: it waits on the branch music-numbers.
+- **2026-12-29**: James: "what the fuck happened to Lijiang tower??". **The world is Lijiang again, never the Deadlock city**: `Climb.tsx` draws a pagoda tower (16 tiers with upturned eaves and
+  a lantern at each tip, glass floors for the control center, a crown with a gold finial and the red lantern), tiled rooftops, small pagodas and three ranges of mountains under a moon,
+  in red, gold and plum. No stepped art deco towers, no ziplines, no eye. On the menus the tower's crown stands over the title (`.climb-wide`: scale 0.5, not the whole tower at 0.222).
+  The Overwatch HUD stays; the Deadlock part is only the souls flying into the score. His attacker (`src/sprites/climb-attacker.png`, 128 px, as he sent it) climbs a 3 px rope with a soft glow behind him.
+  **Sounds: one moment, one sound** (James: "so overstimulating"): `src/sfx/README.md` is the whole list; `cues()`/`answer()` in sound.ts play an answer's sound and at most one more
+  (rappel, or say-capture on a new zone, or say-gong after the gong). Gone: boards, wind, soul chimes, crowd, fire, overtime, slip, every other say- line. `menu.m4a` loops on the menus when it's there.

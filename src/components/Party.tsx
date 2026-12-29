@@ -3,16 +3,16 @@ import { flushSync } from "react-dom";
 import { packPool, promptById } from "../lib/daily.ts";
 import { hasAnswers, loadAnswers } from "../lib/lists-browser.ts";
 import { here, live, MAX_SEATS, RULES, stays, type Ev, type Room, type Rule } from "../lib/party.ts";
-import { TIERS, type Outcome } from "../lib/scoring.ts";
+import { TIERS } from "../lib/scoring.ts";
 import { cleanCode, newCode, newId, savedSeat, Session } from "../lib/session.ts";
 import { findSong, LOBBY_SONGS, playSong, stopSong, WIN_SONG, type Music, type Track } from "../lib/music.ts";
 import { lineFor } from "../lib/lines.ts";
 import { hasVoice, hush, say, setVoice, voiceOn, warmVoice } from "../lib/voice.ts";
-import { cheer, play, soundOn } from "../lib/sound.ts";
+import { hitOnly, play, soundOn } from "../lib/sound.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { Mech } from "./Dva.tsx";
 import { ShouldCount, TopAnswer } from "./Feedback.tsx";
-import { pick, playSound } from "./GameScreen.tsx";
+import { pick } from "./GameScreen.tsx";
 import { Packs } from "./StartScreen.tsx";
 import { useNow } from "./Timer.tsx";
 import { BTN_GHOST, BTN_PRIMARY, CARD, Chip, Fit, Overlay, TierBadge } from "./ui.tsx";
@@ -179,7 +179,7 @@ const hostName = (r: Room) => r.seats.find((x) => x.id === r.host)?.name ?? "the
 
 function Lobby({ s, room, heard, onExit }: { s: Session; room: Room; heard: Heard; onExit: () => void }) {
   const [copied, setCopied] = useState(false);
-  heard.current = (e) => e.kind === "pop" && (play("boom"), cheer(1));
+  heard.current = (e) => e.kind === "pop" && play("boom");
   const [song] = useState(() => (room.phase === "over" ? WIN_SONG : LOBBY_SONGS[Math.floor(Math.random() * LOBBY_SONGS.length)]));
   const n = here(room).length, none = !packPool(room.off).length, over = room.phase === "over";
   const copy = () => navigator.clipboard.writeText(location.href).then(() => setCopied(true), () => undefined);
@@ -299,12 +299,11 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
     if (e.kind === "cleared" || e.kind === "fresh" || (e.kind === "pop" && !stays(r, e.q))) write(""); // what was typed for the old question goes too
     if (e.kind === "cleared" || e.kind === "fresh" || e.kind === "pop") setTip("");
     if (own && e.kind === "ask") setText((t) => t || (e.text ?? "")), (back.current = e); // the host had to look at it, because my answers weren't in yet: back in the box, unless they've typed on
-    if (e.kind === "pass") playSound({ tier: e.tier, points: e.points, input: e.text } as Outcome);
+    if (e.kind === "pass") hitOnly(e.tier ?? "plankton", e.points ?? 10);
     if (own && (e.kind === "miss" || e.kind === "repeat")) play("whiff");
-    if (e.kind === "heart") play("ding", false);
+    if (e.kind === "heart") play("ding");
     if (e.kind === "pop") {
       play("boom");
-      cheer(0.6);
       if (own) navigator.vibrate?.([200, 80, 300]);
     }
   };

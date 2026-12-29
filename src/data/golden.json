@@ -32342,33 +32342,6 @@
       "Fenta-Fuel"
     ]
   },
-  "campaign-animal": {
-    "accept": [
-      "horse",
-      "chester",
-      "cow",
-      "boar",
-      "octopus",
-      "owl",
-      "raven",
-      "rat",
-      "panda",
-      "frog",
-      "wolves",
-      "dog",
-      "koi",
-      "chicken",
-      "parrot",
-      "dinosaur",
-      "pegasus"
-    ],
-    "reject": [
-      "Elephant",
-      "Shark",
-      "Penguin",
-      "Goldfinch"
-    ]
-  },
   "campaign-jinhai-port": {
     "accept": [
       "docks",
@@ -33197,26 +33170,6 @@
       "birthday",
       "sundial",
       "initiative"
-    ]
-  },
-  "campaign-liquid": {
-    "accept": [
-      "fentanyl",
-      "milk",
-      "poison",
-      "waterskin",
-      "puke",
-      "hot spring",
-      "amniotic fluid",
-      "magma",
-      "soup",
-      "lake",
-      "injector"
-    ],
-    "reject": [
-      "annabelle",
-      "mercury",
-      "maple syrup"
     ]
   },
   "campaign-boom": {

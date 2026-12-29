@@ -4,9 +4,9 @@ import type { Prompt } from "../data/prompts.ts";
 import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
-import { judge, liveAt, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, onFire, total, type Outcome } from "../lib/scoring.ts";
+import { judge, liveAt, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
-import { cheer, climb, play, smash, soundOn } from "../lib/sound.ts";
+import { answer, play, soundOn } from "../lib/sound.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
 import { Climber, Rope } from "./Hero.tsx";
 import { RoundTracker } from "./Lijiang.tsx";
@@ -47,7 +47,7 @@ function fuzz() {
  * Enter sends it. One that's too easy to guess ("Smith", "Brady") asks for the full name. All of that costs nothing but time: the clock keeps running.
  * A wrong answer doesn't end the shot either, like Krillion: only the first answer that scores locks in, and the clock is the only limit.
  */
-function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; seconds: number; label: string; match: string; onSubmit: (o: Outcome) => void }) {
+function Round({ prompt, seconds, label, match, first, onSubmit }: { prompt: Prompt; seconds: number; label: string; match: string; first: boolean; onSubmit: (o: Outcome) => void }) {
   const [text, setText] = useState("");
   const [hint, setHint] = useState("");
   const [nopes, setNopes] = useState(0); // wrong guesses so far: each one shakes the box
@@ -76,8 +76,8 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
     send(o && o.tier !== "miss" ? o : timeoutOutcome(prompt));
   });
   useEffect(() => {
-    play("start"); // round start
-  }, []);
+    if (!first) play("start"); // each question after the first: the match's own "queue" starts the first one
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // A quiet theme under the question, after the round-start fanfare. Never one whose title or artist would score here (no free answers).
   const [theme, setTheme] = useState<Track>();
   useEffect(() => {
@@ -101,7 +101,6 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   const secs = Math.ceil(left / 1000);
   useEffect(() => {
     if (secs <= 5 && secs > 0) play("tick");
-    if (secs === 5) play("overtime");
   }, [secs]);
   const shoot = async () => {
     if (checking.current) return;
@@ -211,15 +210,9 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   );
 }
 
-/** A gong and the crowd for the Play of the Game, four kills for a Team Wipe, the headshot ding, a hit for the rest; a whiff or the buzzer for a miss. */
-export function playSound(o: Outcome) {
-  if (o.tier === "one-in-a-krillion") (play("gong"), cheer(1));
-  else if (o.tier === "deep-cut") (play("wipe"), cheer(0.7));
-  else if (o.tier === "rare") (play("ding"), cheer(0.3));
-  else if (o.points) play("hit");
-  else play(o.input ? "whiff" : "buzzer");
-  if (o.points) smash(o.points / 100);
-  else play("slip");
+/** An answer's sound: the gong, four kills for a Team Wipe, the headshot ding or a hit, the buzzer for nothing; then at most one more (sound.ts). */
+export function playSound(o: Outcome, newZone = false) {
+  answer(o.tier, o.points, newZone);
 }
 
 export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; onDone: (os: Outcome[]) => void }) {
@@ -255,11 +248,8 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   }, [i, revealing, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = (o: Outcome) => {
-    playSound(o);
     const next = [...outcomes, o];
-    if (o.points) climb(o.points);
-    if (zoneAt(total(next)) > zoneAt(points)) play("capture");
-    if (onFire(next) && !onFire(outcomes)) play("fire");
+    playSound(o, zoneAt(total(next)) > zoneAt(points));
     smooth(() => {
       setOutcomes(next);
       setRevealing(true);
@@ -283,7 +273,7 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
             onNext={() => (outcomes.length >= run.prompts.length ? onDone(outcomes) : smooth(() => setRevealing(false)))}
           />
         ) : ready ? (
-          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} match={run.label} onSubmit={submit} />
+          <Round key={i} prompt={prompt} seconds={SECONDS} label={`${i + 1}/${run.prompts.length}`} match={run.label} first={i === run.outcomes.length} onSubmit={submit} />
         ) : (
           failed ? (
             <div className="space-y-3 py-16 text-center">
