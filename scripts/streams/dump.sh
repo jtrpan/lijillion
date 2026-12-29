@@ -1,6 +1,6 @@
 #!/bin/sh
 # MusicBrainz's whole database in one download (7 GB, twice a week, public domain: musicbrainz.org/doc/MusicBrainz_Database/Download), and of that the few columns
-# dump.mjs reads. For GitHub's machines (music.yml): asking for the same things one search at a time took a day.
+# dump.mjs reads. For GitHub's machines (music.yml): asking for the same things one search at a time took a day. The download is held to about 2 MB a second, so an hour.
 #   sh scripts/streams/dump.sh <folder>
 set -e
 if [ -n "$TAR_FILENAME" ]; then # tar calls this script again for each table
