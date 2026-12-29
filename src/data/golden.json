@@ -15236,7 +15236,6 @@
       "Chaos Bolt",
       "Prismatic Spray",
       "Prismatic Wall",
-      "Contagion",
       "Illusory Dragon",
       "Summon Draconic Spirit",
       "Infestation",
@@ -15247,6 +15246,7 @@
       "Serpent Sting"
     ],
     "reject": [
+      "Contagion",
       "Stinking Cloud",
       "Beholder",
       "Garen",
