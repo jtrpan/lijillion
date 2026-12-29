@@ -34960,5 +34960,39 @@
       "annabelle",
       "asdfgh"
     ]
+  },
+  "campaign-ring-power": {
+    "accept": [
+      "charm",
+      "invisibility",
+      "shapeshift",
+      "telepathy",
+      "teleport",
+      "more damage",
+      "protect someone",
+      "binding oath",
+      "enter dreams",
+      "fake memory",
+      "tracking",
+      "lend an ability",
+      "bet your life",
+      "spell slots",
+      "talk to the moon",
+      "make healing hurt"
+    ],
+    "reject": [
+      "fly",
+      "heal",
+      "fire",
+      "strength",
+      "speed",
+      "stop time",
+      "luck",
+      "unknown",
+      "nothing",
+      "magic",
+      "breathe underwater",
+      "asdfgh"
+    ]
   }
 }
