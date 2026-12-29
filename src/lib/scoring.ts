@@ -1,6 +1,7 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { getList, getWorks } from "./lists.ts";
 import { key, match, type How } from "./match.ts";
+import { statOf } from "./works.ts";
 import { checkMusic } from "./musicbrainz.ts";
 
 export { distance, key, norm, search, validAnswers } from "./match.ts";
@@ -77,7 +78,7 @@ export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = fals
   if (m.kind === "hit") {
     const { a, how, fix, shared } = m;
     const lines = a.tier === "miss" ? ROASTS.wrong : ROASTS[a.tier];
-    const said = a.note ?? line(lines, a.text), stat = a.points ? a.stat ?? list?.stat?.(a.text) : undefined;
+    const said = a.note ?? line(lines, a.text), stat = a.points ? statOf(a) ?? list?.stat?.(a.text) : undefined;
     return { ...outcome(p, input, a.tier, stat ? `${said} (${stat}.)` : said, a.text), how,
       ...(fix && a.points && (works && shared ? { fixed: fix, tip: `${fix}? Send it, or change who it's by.` } : { fixed: fix, asked: shared })) };
   }

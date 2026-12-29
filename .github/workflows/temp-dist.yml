@@ -1,0 +1,21 @@
+# TEMPORARY, for the private preview: gone before the pull request is merged.
+name: Temp build
+on:
+  push:
+    branches: [claude/matt-music-prompts-u5j44o]
+    paths: ["ci-temp/run-dist.txt"]
+permissions:
+  contents: read
+jobs:
+  dist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/matt-music-prompts-u5j44o }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit && npx vite build
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, retention-days: 3 }

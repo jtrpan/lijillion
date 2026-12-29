@@ -23,6 +23,11 @@ export const HIT = 1000;
 const TYPOS = 12_000;
 const ARTISTS = 4000;
 
+/** The numbers of the answers written in prompts.ts, which stay as they were written. */
+const HAND = new WeakMap<Answer, string>();
+/** What puts it on the list: "1.9 billion Spotify streams". */
+export const statOf = (a: Answer) => a.stat ?? HAND.get(a);
+
 /** "Hello by Adele". */
 export const workName = (title: string, by: string) => `${title} by ${by}`;
 
@@ -43,7 +48,8 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     if (!(++place & 63)) yield;
     const [title, by, num, more, extra] = row.split("\t"), text = workName(title, by), k = key(text);
     const tier = place <= schooler ? "schooler" : place <= schooler + rare ? "rare" : "deep-cut";
-    const mine = hand.get(key(title))?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = works.say(num, extra), a: Answer = mine ? Object.assign(mine, { stat }) : { text, tier, points: POINTS[tier], stat };
+    const mine = hand.get(key(title))?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = works.say(num, extra), a: Answer = mine ?? { text, tier, points: POINTS[tier], stat };
+    if (mine) HAND.set(mine, stat);
     if (exact.has(k)) continue;
     const work: Work = { a, title, by, place: mine ? 0 : place };
     exact.set(k, { a, k, w: [], how: mine ? "exact" : "list", s: text });
