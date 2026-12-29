@@ -60,8 +60,8 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     }
     if (place <= ARTISTS) for (const x of [by, ...by.split(/ & |, /)]) if (!artists.has(key(x))) artists.set(key(x), x);
   }
-  for (const [other, full] of [...Object.entries(p.listAliases ?? {}), ...p.answers.flatMap((a) => (a.aliases ?? []).map((x) => [x, a.text]))]) {
-    const e = exact.get(key(full)), work = e && at.get(key(split(full)[0]))?.find((x) => x.a === e.a), k = key(other);
+  for (const [other, full] of [...Object.entries({ ...works.nicknames, ...p.listAliases }), ...p.answers.flatMap((a) => (a.aliases ?? []).map((x) => [x, a.text]))]) {
+    const [title, by = ""] = split(full), work = at.get(key(title))?.find((x) => isBy(x, by)), k = key(other);
     if (work) at.set(k, [work, ...(at.get(k) ?? []).filter((x) => x !== work)]);
   }
   for (const a of p.answers) if (!exact.has(key(a.text))) { // a trap ("miss"), or one the source doesn't have (validate.ts won't let that through)

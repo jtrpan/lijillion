@@ -14,6 +14,8 @@ export interface ListFile {
   /** deep-cut (Team Wipe) names that only count typed exactly (every small TV show, every Marvel extra). */
   exact?: string[];
   aliases?: Record<string, string>;
+  /** What people call them, written by hand: these count alone, everyday word or not. */
+  nicknames?: Record<string, string>;
   shortForms?: "nicknames" | "surnames" | "names";
   /** How many of its best known count by one everyday word, on a prompt with `names: "titles"`. */
   known?: number;
@@ -25,12 +27,12 @@ export interface ListFile {
   artists?: string[];
 }
 
-const LISTS = new Map<string, Tiered>(), WORKS = new Map<string, Works>(), ARTISTS = new Map<string, string[][]>();
+const LISTS = new Map<string, Tiered>(), WORKS = new Map<string, Works>(), ARTISTS = new Map<string, { rows: string[][]; nicknames: Record<string, string> }>();
 export function registerList(f: ListFile) {
-  const { name, works, artists, say = "" } = f;
-  LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: f.aliases ?? {}, shortForms: f.shortForms, known: f.known });
-  if (works) WORKS.set(name, { rows: works, cut: shape(works.length), say: (n, x = "") => say.replace(/\[(.*)\]/, n && "$1").replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
-  if (artists) ARTISTS.set(name, artists.map((r) => r.split("\t")));
+  const { name, works, artists, say = "", nicknames = {} } = f;
+  LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: { ...f.aliases, ...nicknames }, alone: Object.keys(nicknames), shortForms: f.shortForms, known: f.known });
+  if (works) WORKS.set(name, { rows: works, nicknames, cut: shape(works.length), say: (n, x = "") => say.replace(/\[(.*)\]/, n && "$1").replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
+  if (artists) ARTISTS.set(name, { rows: artists.map((r) => r.split("\t")), nicknames });
 }
 /** The file a prompt's list is in: "SPOTIFY_ARTISTS#female" is one way to look at SPOTIFY_ARTISTS. */
 export const listFile = (name: string) => name.split("#")[0];
@@ -38,14 +40,14 @@ export function getList(name?: string): Tiered | undefined {
   if (!name) return;
   const had = LISTS.get(name), [file, view] = name.split("#");
   if (had || !view) return had;
-  const all = ARTISTS.get(file), made = all && artistsWho(all, view);
+  const all = ARTISTS.get(file), made = all && artistsWho(all.rows, all.nicknames, view);
   if (made) LISTS.set(name, made);
   return made;
 }
 export const hasList = (name: string) => LISTS.has(listFile(name));
 
 // ── songs, albums and artists ────────────────────────────────────────────────
-export interface Works { rows: string[]; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
+export interface Works { rows: string[]; nicknames?: Record<string, string>; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
 export const getWorks = (name?: string) => (name ? WORKS.get(name) : undefined);
 
 /** These lists run to thousands of hits that everybody knows, so their Final Blows go as far as other lists' Headshots (Krillion's 1.7·n^0.56), and the
@@ -71,24 +73,27 @@ const VIEWS: Record<string, (a: { name: string; listeners: number; who: string; 
   new: ({ since }) => (!since ? "is there, but MusicBrainz doesn't say when they started" : +since > 2020 ? undefined : `already had music out in ${since}`),
 };
 /** The artists of one prompt, as an ordinary list: tiers by monthly listeners, other names, and why the others don't count. */
-function artistsWho(all: string[][], view: string): Tiered | undefined {
+function artistsWho(all: string[][], nicknames: Record<string, string>, view: string): Tiered | undefined {
   const no = VIEWS[view];
   if (!no) return;
   const names: string[] = [], aliases: Record<string, string> = {}, heard = new Map<string, number>();
   const why = ([name, thousands, who = "", land = "", since = ""]: string[]) => no({ name, listeners: +thousands * 1000, who, land, since });
+  const meant = new Map(Object.entries(nicknames).map(([x, name]) => [key(x), name]));
   let known = 0;
   for (const a of all) {
-    const [name, thousands, , , , more] = a;
+    const [name, thousands, , , , more] = a, star = meant.get(key(name));
     if (heard.has(name) || why(a)) continue; // two artists with one name: the better-known one
+    if (star && star !== name && heard.get(star)! > 10 * +thousands) continue; // there is a singer called Bruno, but nobody who types that means him
     names.push(name);
     heard.set(name, +thousands);
     if (+thousands >= 5000) known++;
     if (more) for (const x of more.split("|")) aliases[x] ??= name;
   }
+  for (const [x, name] of Object.entries(nicknames)) if (heard.has(name)) aliases[x] = name;
   const { schooler, rare } = shape(names.length);
   let others: Map<string, string[]> | undefined; // only somebody who names one of them needs these
   return {
-    schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, shortForms: "nicknames", known,
+    schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, alone: Object.keys(nicknames), shortForms: "nicknames", known,
     stat: (name) => { const n = heard.get(name); return n ? `${many(n * 1000)} monthly listeners on Spotify` : undefined; },
     near: (k) => {
       if (!others) {

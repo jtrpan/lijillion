@@ -249,7 +249,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   };
   // On a prompt that asks for people, characters or titles (`names`), a word that's too easy to guess ("James", "Smith", "Bishop") only counts
   // when somebody well-known goes by it: James's rule, docs/MATCHING_DESIGN.md. Hand-written nicknames do ("Rocket"), on a cast also first names.
-  const alone = new Set(p.alone?.map(key));
+  const alone = new Set([...(p.alone ?? []), ...(list?.alone ?? [])].map(key));
   /** Is this one word enough? `known`: the answer is one everybody knows. */
   const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && (p.names === "titles" || !/^\d+$/.test(k)));
   /** A Headshot or less that isn't in its list's famous head: a bare title or a short form of it needs more care. */

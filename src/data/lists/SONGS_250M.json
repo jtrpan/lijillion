@@ -5081,5 +5081,20 @@
   "LIL DEMON\tFuture\t250",
   "Jhoome Jo Pathaan\tVishal-Shekhar\t250",
   "Floor 555\tXXXTENTACION\t250"
- ]
+ ],
+ "nicknames": {
+  "Ive Got a Feeling": "I Gotta Feeling by Black Eyed Peas",
+  "Moves Like Jagger": "Moves Like Jagger by Maroon 5",
+  "Proud Mary": "Proud Mary by Creedence Clearwater Revival",
+  "All I Want for Christmas": "All I Want for Christmas Is You by Mariah Carey",
+  "Rockin Around the Christmas Tree": "Rockin' Around The Christmas Tree by Brenda Lee",
+  "Last Christmas": "Last Christmas by Wham!",
+  "Good Riddance": "Good Riddance (Time of Your Life) by Green Day",
+  "Time of Your Life": "Good Riddance (Time of Your Life) by Green Day",
+  "Call Me Maybe": "Call Me Maybe by Carly Rae Jepsen",
+  "Its the End of the World": "It's The End Of The World As We Know It (And I Feel Fine) by R.E.M.",
+  "Drivers License": "drivers license by Olivia Rodrigo",
+  "Welcome to New York": "Welcome To New York by Taylor Swift",
+  "Gods Plan": "God's Plan by Drake"
+ }
 }

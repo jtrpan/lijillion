@@ -65,6 +65,8 @@ export type Tiered = Partial<Record<Tier, string[]>> & {
   shortForms?: "nicknames" | "surnames" | "names";
   /** Artists (scripts/sources/streams.mjs): how many of the best known count by one everyday word, the number to show with an answer, and why somebody isn't on the list. */
   known?: number;
+  /** Its hand-written nicknames, which count alone ("Pink"). */
+  alone?: string[];
   stat?: (name: string) => string | undefined;
   near?: (key: string) => string | undefined;
 };

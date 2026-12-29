@@ -5,6 +5,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { shape } from "../../src/lib/lists.ts";
 import { DATA, load } from "./common.mjs";
+import * as NICK from "./nicknames.mjs";
 import { album, named, titleKey } from "./titles.mjs";
 
 const only = process.argv.slice(2);
@@ -23,6 +24,9 @@ function fair(names, others) {
   for (const [other, name] of others) { const k = key(other); if (k.length > 1 && !own.has(k)) whose.set(k, whose.has(k) && whose.get(k)[1] !== name ? [other, null] : [whose.get(k)?.[0] ?? other, name]); }
   return Object.fromEntries([...whose.values()].filter(([, n]) => n));
 }
+
+/** The nicknames whose owner is on this list. */
+const here = (nicknames, names) => { const all = new Set(names); return Object.fromEntries(Object.entries(nicknames).filter(([, n]) => all.has(n))); };
 
 // ── what kworb says ──────────────────────────────────────────────────────────
 const once = (make) => { let x; return () => (x ??= make()); };
@@ -147,10 +151,10 @@ const LISTS = {
     const who = people(), all = artists();
     // Other names only for the ones people know: what MusicBrainz has for the rest is long and nobody types it.
     const others = fair(all.map((a) => a.name), all.slice(0, 8000).flatMap((a) => who.get(a.id).others.filter((o) => o.length < 40 && key(o) !== key(a.name)).map((o) => [o, a.name])));
-    const of = new Map();
-    for (const [o, n] of Object.entries(others)) of.set(n, [...(of.get(n) ?? []), o]);
+    const of = new Map(), nicked = new Set(Object.keys(NICK.ARTISTS).map(key));
+    for (const [o, n] of Object.entries(others)) if (!nicked.has(key(o))) of.set(n, [...(of.get(n) ?? []), o]);
     const seen = new Set();
-    return { source: "kworb.net/spotify/listeners.html: every artist with 500,000+ monthly listeners on Spotify; who they are from MusicBrainz and Wikidata", method: `Most listened to first. ${all.length} artists.`,
+    return { source: "kworb.net/spotify/listeners.html: every artist with 500,000+ monthly listeners on Spotify; who they are from MusicBrainz and Wikidata", method: `Most listened to first. ${all.length} artists.`, nicknames: here(NICK.ARTISTS, all.map((a) => a.name)),
       artists: all.map((a) => { const w = who.get(a.id), first = !seen.has(a.name); seen.add(a.name); return [a.name, Math.round(a.listeners / 1000), w.who, w.land, w.since, first ? (of.get(a.name) ?? []).slice(0, 12).join("|") : ""].join("\t").replace(/\t+$/, ""); }) };
   },
   SONGS_250M() {
@@ -212,13 +216,17 @@ const LISTS = {
     const charted = Object.values(json("podcasts.json")).filter((p) => p.at.some(([c, g]) => !g && (c === "ca" || c === "us"))).length;
     return { source: `Apple Podcasts charts (itunes.apple.com/<country>/rss/toppodcasts): the top 200 of Canada, the US, the UK and Australia, overall and in 19 categories: ${list.length} podcasts`,
       method: "Best place first: the overall charts of Canada and the US, then the UK's and Australia's, then the categories. Nobody publishes how many listeners a podcast has.",
-      query: "top 200 = limit=200, category = genre=<id>", tiers: tiers(list), aliases: fair(list, others), shortForms: "nicknames", known: charted };
+      query: "top 200 = limit=200, category = genre=<id>", tiers: tiers(list), aliases: fair(list, others), nicknames: here(NICK.PODCASTS, list), shortForms: "nicknames", known: charted };
   },
 };
 
 for (const [name, make] of Object.entries(LISTS)) {
   if (only.length && !only.includes(name)) continue;
   const { source, method, query, ...rest } = make();
+  if (rest.works) { // the nicknames of the ones that are on it
+    const on = new Set(rest.works.map((r) => r.split("\t")).flatMap(([t, by]) => [by, ...by.split(/ & |, /)].map((b) => `${key(t)}|${key(b)}`)));
+    rest.nicknames = Object.fromEntries(Object.entries(name.startsWith("SONGS") ? NICK.SONGS : NICK.ALBUMS).filter(([, full]) => { const i = full.lastIndexOf(" by "); return on.has(`${key(full.slice(0, i))}|${key(full.slice(i + 4))}`); }));
+  }
   writeFileSync(new URL(`${name}.json`, OUT), JSON.stringify({ name, source: `${source}${rest.works ? `: ${rest.works.length} answers` : ""}`, retrieved: today, method, ...(query && { query }), tiers: {}, ...rest }, null, 1) + "\n");
   console.log(name.padEnd(18), (rest.works ?? rest.artists ?? Object.values(rest.tiers).flat()).length, "answers,", Object.keys(rest.aliases ?? {}).length, "other names");
 }
