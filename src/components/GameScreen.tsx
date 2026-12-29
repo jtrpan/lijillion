@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import type { Prompt } from "../data/prompts.ts";
-import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
+import { ENOUGH, heavy, isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
-import { judge, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
+import { judge, liveAt, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { answer, play, soundOn } from "../lib/sound.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
@@ -104,14 +104,15 @@ function Round({ prompt, seconds, label, match, first, onSubmit }: { prompt: Pro
   }, [secs]);
   const shoot = async () => {
     if (checking.current) return;
-    const o = judge(prompt, text, { canRetry: true, asTyped: key(text) === typed.current });
+    let o = judge(prompt, text, { canRetry: true, asTyped: key(text) === typed.current });
     if (o.tier === "miss" && !o.retry && prompt.live) {
       checking.current = true;
       setCheckingUi(true);
       const l = await liveCheck(prompt, text);
       checking.current = false;
       setCheckingUi(false);
-      if (l) return (logGuess(match, label, prompt.prompt, text, l), send(l));
+      if (l?.points) return (logGuess(match, label, prompt.prompt, text, l), send(l));
+      if (l) o = l; // still a miss, but now we know why
     }
     logGuess(match, label, prompt.prompt, text, o);
     if (o.retry || o.fixed) {
@@ -184,7 +185,7 @@ function Round({ prompt, seconds, label, match, first, onSubmit }: { prompt: Pro
         </button>
       </div>
       {checkingUi ? (
-        <p role="status" className="mt-2 text-xs font-bold text-ink/60">Not on the list: checking Twitch…</p>
+        <p role="status" className="mt-2 text-xs font-bold text-ink/60">Not on the list: checking {liveAt(prompt)}…</p>
       ) : hint ? (
         <p id="spelling" role="alert" className="mt-2 rounded-xl bg-[#070a14]/85 px-3 py-2 font-bold text-yellow-200">
           {hint}
@@ -214,7 +215,7 @@ export function playSound(o: Outcome, newZone = false) {
   answer(o.tier, o.points, newZone);
 }
 
-export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; onDone: (os: Outcome[]) => void }) {
+export function GameScreen({ run, onProgress, onSwap, onDone }: { run: Run; onProgress: (os: Outcome[]) => void; /** Deals another prompt for one whose songs or albums don't come. */ onSwap?: (p: Prompt) => boolean; onDone: (os: Outcome[]) => void }) {
   const [outcomes, setOutcomes] = useState(run.outcomes);
   const [revealing, setRevealing] = useState(false);
   const [, loaded] = useState(0);
@@ -228,8 +229,12 @@ export function GameScreen({ run, onProgress, onDone }: { run: Run; onProgress: 
   useEffect(() => {
     if (ready) return;
     setFailed(false);
-    prepare(prompt).then(() => loaded((n) => n + 1), () => setFailed(true));
-  }, [prompt, ready, attempt]);
+    let gone = false;
+    const instead = () => !gone && !!onSwap && heavy(prompt) > 0 && onSwap(prompt); // once its list is in, it isn't heavy any more
+    const t = heavy(prompt) ? setTimeout(instead, ENOUGH) : undefined;
+    prepare(prompt).then(() => loaded((n) => n + 1), () => gone || instead() || setFailed(true));
+    return () => void ((gone = true), clearTimeout(t));
+  }, [prompt, ready, attempt]); // eslint-disable-line react-hooks/exhaustive-deps
   // Get the next round ready while this one's result is on screen (after its animations).
   const upNext = revealing ? run.prompts[outcomes.length] : undefined;
   useEffect(() => {

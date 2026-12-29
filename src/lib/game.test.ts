@@ -2,18 +2,20 @@
 import "./lists-node.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { feedbackRow, guessRow } from "./guesslog.ts";
-import { judge, key, loose, rankFor, shareText, TIERS, validAnswers } from "./scoring.ts";
+import { judge, key, loose, rankFor, shareText, TIERS, tipFor, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
-import { getList } from "./lists.ts";
+import { getList, many, registerList, type ListFile } from "./lists.ts";
+import { checkMusic } from "./musicbrainz.ts";
 import { type Ev, type Room, answer, ask, heir, join, late, leave, newer, newFuse, newRoom, start, tick } from "./party.ts";
 import { BANTER_GAP, GAP, lineFor, whiffs, wait } from "./lines.ts";
 import { packets } from "./net.ts";
 import { pose, readSprites } from "./sprites.ts";
-import { unveil } from "./veil.ts";
+import { join as put, unveil } from "./veil.ts";
+import { inOrder, pack, pieces, unpack } from "./pack.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -724,6 +726,139 @@ test("the tower's zones sit where real matches reach, and each still shows its o
   assert.equal(height(9999), 1);
   for (let p = 1; p <= TOP; p++) assert.ok(height(p) > height(p - 1), `climbs at ${p}`);
   assert.ok(barAt(300) > 0.6 && barAt(300) < 0.7 && barAt(-5) === 0 && barAt(800) === 1);
+});
+
+// ── songs, albums and artists (works.ts, lists.ts, musicbrainz.ts) ───────────
+const SONGS = ["Blinding Lights\tThe Weeknd\t5400", "Hello\tAdele\t4100", "Die With A Smile\tBruno Mars & Lady Gaga\t3300", "MONTERO (Call Me By Your Name)\tLil Nas X\t2100\tMONTERO|Call Me By Your Name", "Stand by Me\tBen E. King\t1500",
+  ...Array.from({ length: 1500 }, (_, i) => `Zq${i} Filler\tNobody ${i}\t${900 - i * 0.4}`), "Hello\tLionel Richie\t298", "Home\tMichael Bublé\t296", "Uptown Funk\tMark Ronson\t295\t\t\t\tBruno Mars", "Switchblade\taespa\t260", "HUMBLE.\tKendrick Lamar\t251"];
+registerList({ name: "TEST_SONGS", source: "made up", tiers: {}, say: "{s} Spotify streams", works: SONGS });
+const song: Prompt = { id: "test-song", category: "Music", prompt: "Name a song", alsoValid: "TEST_SONGS", answers: [{ text: "Blinding Lights by The Weeknd", tier: "plankton", points: 10, note: "Of course." }] };
+
+test("songs: a title counts as its most streamed song, and says whose it was", () => {
+  const says = (w: string) => judge(song, w, { canRetry: true });
+  for (const w of ["blinding lights", "Blinding Lights by The Weeknd", "the weeknd - blinding lights", "Blinding Lights, Weeknd", "blinding lights the weeknd"]) {
+    assert.deepEqual([says(w).matched, says(w).points, says(w).fixed], ["Blinding Lights by The Weeknd", 10, undefined], w);
+    assert.match(says(w).message, /5\.4 billion Spotify streams/);
+  }
+  for (const w of ["montero", "call me by your name", "Montero by lil nas x"]) assert.match(says(w).matched ?? "", /^MONTERO/, w);
+  assert.equal(says("die with a smile by lady gaga").matched, says("die with a smile by bruno mars").matched); // either of them
+  assert.equal(says("stand by me").matched, "Stand by Me by Ben E. King"); // a "by" of its own
+  // Two songs called that, and they pay differently: whose goes in the box, and the second Enter takes it.
+  const hello = says("hello");
+  assert.deepEqual([hello.fixed, hello.retry], ["Hello by Adele", undefined]);
+  assert.match(tipFor(hello), /Adele/);
+  assert.deepEqual([says("Hello by Adele").fixed, says("Hello by Adele").points], [undefined, 30]);
+  assert.equal(says("hello by lionel richie").matched, "Hello by Lionel Richie");
+  assert.equal(says("hello by lionel").points, says("hello by lionel richie").points);
+  // Typos go in the box first, at full points.
+  assert.deepEqual([says("Blindng Lights").fixed, says("Blindng Lights").points], ["Blinding Lights by The Weeknd", 10]);
+  assert.equal(says("Swichblade by aespa").fixed, "Switchblade by aespa");
+});
+
+test("songs: an everyday title nobody could place needs its artist, whether or not it's on the list", () => {
+  const says = (w: string) => judge(song, w, { canRetry: true });
+  for (const w of ["home", "Humble", "love", "pizza", "I love you", "Smith", "James"]) {
+    assert.deepEqual([says(w).retry, says(w).points, judge(song, w).points], [true, 0, 0], w);
+    assert.match(says(w).fixed ?? "", / by $/);
+  }
+  assert.equal(says("home by michael buble").matched, "Home by Michael Bublé");
+  assert.equal(says("humble by kendrick").matched, "HUMBLE. by Kendrick Lamar");
+  assert.match(says("hello by drake").message, /not by drake/i);
+  assert.equal(says("uptown funk by bruno mars").matched, "Uptown Funk by Mark Ronson"); // a guest is enough
+  assert.match(says("adele").message, /What's it called/);
+  assert.equal(says("switchblade").matched, "Switchblade by aespa"); // no everyday word, and only one song
+});
+
+test("albums: a soundtrack counts without its composer, and a list can say how many titles people know", () => {
+  const row = (t: string, by: string, more = "", s = "") => [t, by, "500", more, "", s].join("\t"), filler = Array.from({ length: 30 }, (_, i) => row(`Zq${i} Filler`, `Nobody ${i}`));
+  registerList({ name: "TEST_ALBUMS", source: "made up", tiers: {}, famous: 10, works: [row("Low", "David Bowie"), ...filler, row("Frozen (Original Motion Picture Soundtrack)", "Various Artists", "Frozen", "s"), row("Halo 3 (Original Soundtrack)", "Halo", "Halo 3|Halo 3 Soundtrack", "s"), row("Home", "Michael Bublé"), row("The Dark Side of the Moon", "Pink Floyd")] });
+  const says = (w: string) => judge({ id: "test-album", category: "Music", prompt: "Name an album", alsoValid: "TEST_ALBUMS", answers: [] }, w, { canRetry: true });
+  for (const w of ["Frozen soundtrack", "frozen ost", "Frozen by Disney", "frozen (original motion picture soundtrack)"]) assert.match(says(w).matched ?? "", /^Frozen/, w);
+  assert.match(says("frozen").message, /soundtrack/); // an everyday word: it asks, and says what would do
+  assert.equal(says("low").matched, "Low by David Bowie"); // the best known here
+  for (const w of ["home", "home soundtrack"]) assert.equal(says(w).points, 0, w); // too far down, and Bublé's isn't a film's
+  assert.equal(says("dark side of the moon").matched, "The Dark Side of the Moon by Pink Floyd");
+});
+
+test("artists: one list, looked at six ways, and it says why somebody doesn't count", () => {
+  registerList({ name: "TEST_ARTISTS", source: "made up", tiers: {}, artists: ["Taylor Swift\t99000\tF\tUS\t2006", "Drake\t84000\tM\tCA\t2006\tAubrey Graham", "Sam Smith\t30000\tN\tGB\t2008", "Tate McRae\t29000\tF\tCA\t2017", "aespa\t9000\tGF\tKR\t2020", "KATSEYE\t8000\tGF\tUS\t2024", "Sombr\t7000\tM\tUS\t2021", "James\t1500\tGM\tGB\t1983", "Mystery Act\t600"] });
+  const p = (view: string): Prompt => ({ id: `test-${view}`, category: "Music", prompt: "Name an artist", names: "titles", alsoValid: `TEST_ARTISTS#${view}`, answers: [] });
+  const who = (view: string) => validAnswers(p(view)).map((a) => a.text).join(", ");
+  assert.equal(who("5m"), "Taylor Swift, Drake, Sam Smith, Tate McRae, aespa, KATSEYE, Sombr");
+  assert.equal(who("female"), "Taylor Swift, Tate McRae, aespa, KATSEYE");
+  assert.equal(who("male"), "Drake, Sombr, James");
+  assert.equal(judge(p("male"), "james", { canRetry: true }).points, 0); // a band, and a guess: "James band" counts
+  assert.equal(who("not-us"), "Drake, Sam Smith, Tate McRae, aespa, James");
+  assert.equal(who("new"), "KATSEYE, Sombr");
+  assert.match(judge(p("female"), "drake").message, /Drake is a man/);
+  assert.match(judge(p("female"), "Aubrey Graham").message, /Drake is a man/);
+  assert.match(judge(p("not-us"), "taylor swift").message, /from the US/);
+  assert.match(judge(p("new"), "aespa").message, /2020/);
+  assert.match(judge(p("5m"), "mystery act").message, /600,000 monthly listeners/);
+  assert.match(judge(p("not-us"), "Mystery Act").message, /doesn't say/);
+  assert.equal(judge(p("not-kr"), "Mystery Act").matched, "Mystery Act");
+  assert.equal(judge(p("5m"), "Aubrey Graham").matched, "Drake");
+  assert.match(judge(p("5m"), "drake").message, /84 million monthly listeners/);
+  assert.deepEqual([999, 600_000, 999_600, 1_500_000, 87_300_000, 999_600_000, 5_241_300_000].map(many), ["999", "600,000", "1 million", "1.5 million", "87 million", "1 billion", "5.2 billion"]);
+});
+
+test("artists and podcasts: an everyday word or a first name needs one word more", () => {
+  const rows = ["Queen\t60000\tGX\tGB\t1970", "Ariana Grande\t90000\tF\tUS\t2008", "Filler One\t30000", "Filler Two\t29000", "Filler Three\t28000", "Filler Four\t27000", "Filler Five\t26000", "Filler Six\t25000", "BLACKPINK\t18000\tGF\tKR\t2016",
+    "LISA\t17000\tF\tTH\t2021\tLISA of BLACKPINK", "The Who\t9000\tGM\tGB\t1964", "T.I.\t8000\tM\tUS\t2001", "Rush\t2000\tGM\tCA\t1968", "MF DOOM\t1900\tM\tGB\t1988\tDOOM"];
+  registerList({ name: "TEST_BANDS", source: "made up", tiers: {}, nicknames: { Pinks: "BLACKPINK" }, artists: rows });
+  const p: Prompt = { id: "test-bands", category: "Music", prompt: "Name an artist", names: "titles", alsoValid: "TEST_BANDS#not-us", answers: [] }, says = (w: string) => judge(p, w, { canRetry: true });
+  for (const w of ["queen", "The Who", "rush band", "Rush (band)", "the who band", "doom rapper", "MF Doom", "lisa from blackpink", "Lisa Blackpink", "lisa singer", "pinks"]) assert.ok(says(w).points > 0, w);
+  for (const w of ["rush", "who", "lisa", "doom", "adriana", "banana"]) {
+    assert.deepEqual([says(w).points, says(w).retry], [0, true], w);
+    assert.match(says(w).fixed ?? "", / $/, "ready for the next word");
+  }
+  assert.equal(validAnswers(p).filter((a) => /^(Rush|The Who|MF DOOM|LISA)$/.test(a.text)).length, 4); // in the recap's list all the same, once
+  assert.equal(judge({ ...p, id: "test-bands-new", alsoValid: "TEST_BANDS#not-kr" }, "lisa from blackpink").matched, "LISA");
+  assert.equal(judge({ ...p, id: "test-bands-kr", alsoValid: "TEST_BANDS#not-kr" }, "blackpink").points, 0); // not one of its members
+  registerList({ name: "TEST_PODS", source: "made up", nicknames: {}, tiers: { schooler: ["The Daily"], rare: ["The Read", "Evolution of a Snake: The Taylor Swift Fan Podcast"] } });
+  const pod: Prompt = { id: "test-pods", category: "Music", prompt: "Name a podcast", names: "titles", alsoValid: "TEST_PODS", answers: [] };
+  assert.deepEqual(["daily", "read podcast", "The Read", "read", "taylor swift"].map((w) => judge(pod, w, { canRetry: true }).matched), ["The Daily", "The Read", "The Read", undefined, undefined]);
+});
+
+test("the live check: only a title with its artist, and it says why not", async () => {
+  const real = globalThis.fetch, asked: string[] = [];
+  const by = (name: string, joinphrase = "") => ({ name, joinphrase, artist: { name } });
+  const reply = (body: unknown) => (globalThis.fetch = (async (u: string) => (asked.push(decodeURIComponent(u)), new Response(JSON.stringify(body)))) as typeof fetch);
+  try {
+    reply({ releases: [{ title: "Whole Lotta Red", "track-count": 24, "artist-credit": [by("Playboi Carti")], "release-group": { "primary-type": "Album" } }] });
+    assert.deepEqual(await checkMusic("album-long", "whole lotta red by playboi carti"), { name: "Whole Lotta Red by Playboi Carti", say: "24 tracks" });
+    assert.match(asked[0], /release:"whole lotta red" AND artist:"playboi carti"/);
+    assert.match((await checkMusic("album-short", "whole lotta red - playboi carti"))!.say, /has 24 tracks/);
+    assert.match((await checkMusic("album-long", "whole lotta red by drake"))!.say, /has no/); // somebody else's
+    assert.equal(await checkMusic("album-long", "whole lotta red"), undefined); // whose?
+    reply({ "release-groups": [{ title: "Old One", "first-release-date": "2024-05-01", "primary-type": "Album", "artist-credit": [by("Somebody")] }] });
+    assert.match((await checkMusic("album-2026", "old one by somebody"))!.say, /2024/);
+    reply({ recordings: [{ title: "Thing", "artist-credit": [by("Somebody", " feat. "), by("Someone")] }, { title: "Solo", "artist-credit": [by("Somebody")] }] });
+    assert.equal((await checkMusic("feature", "thing by somebody"))!.name, "Thing by Somebody feat. Someone");
+    assert.match((await checkMusic("feature", "solo by somebody"))!.say, /nobody featuring/);
+    globalThis.fetch = (async () => { throw new Error("offline"); }) as typeof fetch;
+    assert.match((await checkMusic("feature", "solo by somebody"))!.say, /didn't answer/);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
+
+test("every list comes out of a build as it went in, the big ones packed", () => {
+  const whole = (steps: ReturnType<typeof unpack>) => { for (;;) { const s = steps.next(); if (s.done) return s.value; } };
+  for (const f of readdirSync(new URL("../data/lists/", import.meta.url))) {
+    const { source: _s, retrieved: _r, method: _m, query: _q, ...list } = JSON.parse(readFileSync(new URL(`../data/lists/${f}`, import.meta.url), "utf8")), out: ListFile = {} as ListFile;
+    for (const piece of pieces(list)) put(out, piece);
+    if (/^(ALBUMS(_250M)?|SONGS_\w+)\.json$/.test(f)) assert.ok(out.packed, `${f} is packed`);
+    if (out.packed) out.works = whole(unpack(out.packed));
+    delete out.packed;
+    for (const o of [list, list.tiers]) for (const x in o) if (x !== "tiers" && x !== "nicknames" && typeof o[x] === "object" && !Object.keys(o[x]).length) delete o[x]; // nothing in it: not shipped
+    assert.ok(isDeepStrictEqual({ ...out }, list), f);
+  }
+  // An artist's titles stand under the name once, titles like "=" included, and a collection comes after the album with the same streams.
+  const rows = inOrder(["=\tEd Sheeran\t900", "Gold\tABBA\t900\t\t\tc", "Arrival\tABBA\t900\tDancing Queen", "÷\tEd Sheeran\t1500"]);
+  assert.deepEqual(rows.map((r) => r.split("\t")[0]), ["÷", "Arrival", "=", "Gold"]);
+  assert.deepEqual(whole(unpack(pack(rows, 2)!)), rows);
+  assert.equal(pack([...rows].reverse()), undefined);
 });
 
 test("an answer makes two sounds at most, all of them named in src/sfx/README.md", async () => {

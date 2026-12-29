@@ -57,7 +57,7 @@ async function saveShell(html) {
   await Promise.all(old.slice(0, -8).map((u) => cache.delete(u)));
 }
 
-/** Every built file as [url, version], from the build's own list. Only the answer files have a version: their names never change. */
+/** Every built file as [url, version], from the build's own list. Only the answer files that are saved ahead have a version: their names never change. */
 async function chunks() {
   const manifest = await fetch(here("asset-manifest.json"), { cache: "no-cache" }).then((r) => r.json()).catch(() => ({}));
   return [...new Map(Object.values(manifest).flatMap((f) => [[f.file, f.v], ...[...(f.css ?? []), ...(f.assets ?? [])].map((x) => [x])]))].map(([f, v]) => [here(f), v]);
@@ -67,7 +67,8 @@ async function chunks() {
 let saving;
 async function saveLists() {
   const cache = await caches.open(CACHE);
-  const all = (await chunks()).filter(([, v]) => v), names = new Set(all.map(([u]) => u)), DONE = here("lists-saved"), now = JSON.stringify(all);
+  // The songs and albums come without a version: too big to fetch before somebody plays them, but kept from then on (the fetch handler below).
+  const every = await chunks(), all = every.filter(([, v]) => v), names = new Set(every.map(([u]) => u)), DONE = here("lists-saved"), now = JSON.stringify(all);
   if (!all.length || (await (await cache.match(DONE))?.text()) === now) return;
   for (const r of await cache.keys()) if (answers(r.url) && !names.has(r.url)) await cache.delete(r);
   if (await saveAll(cache, all, 2)) await cache.put(DONE, new Response(now));

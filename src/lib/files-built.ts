@@ -2,14 +2,21 @@
 // Their names never change, so a tab opened before a deploy still finds them; the page's bank file knows the version of each.
 import type { Body, Common } from "./files.ts";
 import type { ListFile } from "./lists.ts";
+import { unpack } from "./pack.ts";
 import type { Slices } from "./slices.ts";
 import { join, unveil } from "./veil.ts";
 
 /** Set by assets/bank-….js, which index.html runs before the game. */
-declare const lijillion: { files: Record<string, string> };
+declare const lijillion: { files: Record<string, string>; late?: Record<string, number> };
+/** The lists that a phone doesn't save ahead for offline play, with their size in kilobytes. */
+export const late = (typeof lijillion === "undefined" ? undefined : lijillion.late) ?? {}; // vite.config.ts reads this file too
 const HERE = import.meta.url; // /assets/index-….js
 
 export const answersFile = (category: string) => `${category.normalize("NFKD").replace(/[^\w]+/g, "-").toLowerCase()}.txt`;
+
+const asked = new Set<string>();
+/** Asks for what this tab has read once more: the browser still has it, and a worker that wasn't there the first time (a first visit) keeps it for offline play. */
+export const askAgain = () => asked.forEach((url) => void fetch(url).catch(() => undefined));
 
 /** One file, piece by piece: a line is one piece, a veiled JSON text in quotes (the lists are also scripts: builds before 27 Dec 2026 import them). */
 async function read<T>(file: string, s: Slices, each: (piece: T) => void) {
@@ -17,6 +24,7 @@ async function read<T>(file: string, s: Slices, each: (piece: T) => void) {
   const get = async (init?: RequestInit) => {
     const r = await fetch(new URL(`answers/${file}?v=${v}`, HERE), init);
     if (!r.ok) throw new Error(`${r.status} ${file}`);
+    asked.add(r.url);
     return r.text();
   };
   let text = await get();
@@ -36,6 +44,8 @@ async function read<T>(file: string, s: Slices, each: (piece: T) => void) {
 export async function readList(name: string, s: Slices): Promise<ListFile> {
   const list = {} as ListFile;
   await read<Partial<ListFile>>(`${name}.json.js`, s, (piece) => join(list, piece));
+  if (list.packed) list.works = await s.run(unpack(list.packed));
+  delete list.packed;
   return list;
 }
 

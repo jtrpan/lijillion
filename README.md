@@ -152,6 +152,8 @@ On his iPhone: open the link, then **Share → Add to Home Screen**. It opens li
 ```
 src/data/prompts.ts        ← the ONLY file to edit: prompts, fun facts, intro message, dates, roasts
 src/data/rosters.ts        GENERATED big tiered lists (npm run data); override tiers in prompts.ts
+scripts/streams/           the music prompts' numbers: Spotify streams and listeners (kworb.net), dates and track counts (MusicBrainz), Apple's podcast
+                           charts. .github/workflows/music.yml runs it once a month and leaves the result in a pull request
 scripts/build-data.mjs     the data pipeline: Wikipedia, Riot Data Dragon, deadlock.wiki, restcountries
 src/lib/scoring.ts         fuzzy matching, tiers (plays), ranks, share text
 src/lib/daily.ts           date-seeded game picking, saved results, streaks, career-profile stats

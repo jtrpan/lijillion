@@ -17,6 +17,7 @@ node scripts/build-data.mjs --write NHL_TEAMS    # rebuild + write just that lis
 node scripts/check.mjs draft.ts golden.json      # check draft prompts (same rules as npm test); --replace for rewrites
 node scripts/merge.mjs draft.ts                  # merge checked drafts into prompts.ts (the editor's writer)
 node scripts/eval.mjs [--root <old checkout>]    # FRR/FAR on the golden set, James + 2,000-word scan, latency
+MUSIC_DATA=<folder> node scripts/streams/build.mjs   # the music lists, from what scripts/streams/{kworb,musicbrainz,podcasts,dump}.mjs collected (music.yml, monthly)
 node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json (last names and words too easy to guess; the script says where both come from)
 .venv/bin/python scripts/words.py zipf apple     # wordfreq/WordNet helper (setup: python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements.txt)
 ```
@@ -28,6 +29,8 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - `src/data/golden.json` (per prompt: must `accept`, must `reject`, must `ask` for the rest of the name), `james.json` (James test), `common.json` (never-autocorrect words),
   `generic.json` (names and words too easy to guess to count alone as somebody's name).
 - `src/lib/match.ts`: normalisation, per-prompt index, typo/partial matching + guardrails. Design: `docs/MATCHING_DESIGN.md`.
+- `src/lib/works.ts`: songs and albums ("Hello" = "Hello by Adele"); `src/lib/musicbrainz.ts`: the live check on four of them. Lists with a number per answer
+  (`works`, `artists`) and `SPOTIFY_ARTISTS#female` are explained in docs/MATCHING_DESIGN.md, "Songs, albums and artists".
 - `src/lib/scoring.ts`: judge() (what a guess comes to, and what goes back in the box first), tiers, ranks, share text.
 - `src/lib/validate.ts`: bank rules shared by the tests and scripts/check.mjs. `src/lib/lists*.ts`: list registry + loaders.
 - `src/lib/daily.ts`: date keys, dive selection, localStorage records, streaks.
@@ -43,7 +46,9 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   `scripts/qa.mjs --only heavy --heavy` measures it on a browser slowed down four times.
 - `docs/`: AUDIT (old engine), MATCHING_DESIGN, KRILLION_RESEARCH, MATT_FACTS_NEEDED, PLAN.
 - `public/sw.js`: small service worker: the page comes from the network first, files with a version in their name or address from the cache; saves everything
-  for offline play after the first visit, and later only what changed (`asset-manifest.json`).
+  for offline play after the first visit, and later only what changed (`asset-manifest.json`). Not the songs, albums and artists (8 MB, as much as all the other lists together;
+  `late` in vite.config.ts): a phone gets one when its prompt is dealt and keeps it. `heavy()` in lists-browser.ts says which prompts still wait for one: Practice and Nerf This! never
+  open with one, and take another prompt when it isn't there in 6 s. `src/lib/pack.ts` packs the biggest (ALBUMS 3.9 → 2.6 MB); it needs them in `inOrder()`, which streams/build.mjs does.
 
 ## Rules for prompt content
 - **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Nerf This!:
@@ -458,6 +463,10 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   answer) and 3 (bongos). "Mike" went from 10 prompts to 3, "Doug" from 14 to 1, "Kevin" from 19 to 4, all characters. NBA and NFL last names count now (653 NBA and 276 NFL ones whiffed). Of the 36,000 last names on people prompts, 73% count alone, 7% fill in a first name and 20% need one.
   20 stars who moved in 2025-26 repriced, 172 double entries merged (Jakob Pöltl paid 85, Jakob Poeltl 60). Shows keep the characters everybody knows by one name (`alone`). Real-name prompts (Overwatch, Siege, Apex,
   Valorant) need both names when one is common.
+- **2026-12-29**: **Matt's music prompts** (16 of 17; music-genre existed). The numbers are real or the prompt doesn't claim one: streams and monthly listeners from kworb.net (every artist
+  with 500,000+), years and track counts from MusicBrainz's whole database (`scripts/streams/dump.sh`, an hour's download), podcasts from Apple's charts because nobody publishes podcast
+  listeners. Spotify's own data tool forbids trivia games: don't use it. The monthly job never goes live by itself: it waits on the branch music-numbers. A bare title means the song everybody
+  knows by it: "Beautiful Things" is Benson Boone's, so on the 2025 prompt it asks whose. Names people use, odd dates and wrong credits are fixed by hand in `scripts/streams/nicknames.mjs`.
 - **2026-12-29**: James: "what the fuck happened to Lijiang tower??". **The world is Lijiang again, never the Deadlock city**: `Climb.tsx` draws a pagoda tower (16 tiers with upturned eaves and
   a lantern at each tip, glass floors for the control center, a crown with a gold finial and the red lantern), tiled rooftops, small pagodas and three ranges of mountains under a moon,
   in red, gold and plum. No stepped art deco towers, no ziplines, no eye. On the menus the tower's crown stands over the title (`.climb-wide`: scale 0.5, not the whole tower at 0.222).

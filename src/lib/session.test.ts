@@ -11,7 +11,7 @@ const json = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, impo
 const COMMON = { ...json("generic.json"), ...json("common.json") };
 // files.ts is Vite's; here every list is read from disk before the start.
 registerHooks({ load: (url, ctx, next) => url.endsWith("/src/lib/files.ts")
-  ? { format: "module", shortCircuit: true, source: `export const readList = async () => ({}), readAnswers = async () => [], readCommon = async () => (${JSON.stringify(COMMON)});` } : next(url, ctx) });
+  ? { format: "module", shortCircuit: true, source: `export const late = {}, askAgain = () => undefined, readList = async () => ({}), readAnswers = async () => [], readCommon = async () => (${JSON.stringify(COMMON)});` } : next(url, ctx) });
 
 /** One player's line: how slow it is, and which messages never arrive. */
 interface Line { ms: number; lose?: (up: boolean) => boolean }

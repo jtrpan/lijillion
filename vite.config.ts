@@ -5,9 +5,12 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 // @ts-ignore: plain-JS dev tool, no types needed
 import promptEditor from "./scripts/prompt-editor.mjs";
 import { answersFile } from "./src/lib/files-built.ts";
+import type { ListFile } from "./src/lib/lists.ts";
+import { pieces } from "./src/lib/pack.ts";
 import { unveil } from "./src/lib/veil.ts";
 
 const at = (f: string) => fileURLToPath(new URL(f, import.meta.url));
@@ -31,17 +34,11 @@ const js = JSON.stringify;
 function answers(): Plugin {
   const veiled = (x: unknown) => js(unveil(js(x)));
   const file = (lines: string[], head = "", tail = "") => { const text = `${head}${lines.join("\n")}\n${tail}`, v = sha(text).slice(0, 6); return { v, text: `//${v}\n${text}` }; };
-  type List = { name: string; shortForms?: string; tiers: Record<string, string[]>; exact?: string[]; aliases?: Record<string, string> };
-  const cut = <T,>(l: T[], n = 1500) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, (i + 1) * n));
-  const pieces = ({ name, shortForms, tiers, exact = [], aliases = {} }: List) => [
-    { name, shortForms, tiers: {} }, // where it came from (source, date, query) stays in src/data/lists
-    ...Object.entries(tiers).flatMap(([t, names]) => cut(names).map((x) => ({ tiers: { [t]: x } }))),
-    ...cut(exact).map((x) => ({ exact: x })),
-    ...cut(Object.entries(aliases)).map((x) => ({ aliases: Object.fromEntries(x) })),
-  ];
   type Raw = { id: string; category: string; prompt: string; alsoValid?: string; placeholder?: boolean; sources?: unknown; rules?: unknown };
   let bank = "", names: string[] = [], out = new Map<string, { v: string; text: string }>();
   const unused = new Set<string>();
+  /** The songs, albums and artists, with their size in kilobytes: 8 MB together, so a phone only gets one when its prompt comes up (lists-browser.ts). */
+  let late: Record<string, number> = {};
   return {
     name: "lijillion-answers",
     apply: "build",
@@ -49,6 +46,7 @@ function answers(): Plugin {
     async buildStart() {
       const m = await import(pathToFileURL(BANK).href + "?build=" + Date.now());
       out = new Map();
+      late = {};
       names = Object.keys(m);
       // Held-back prompts (placeholder: true) are never dealt, so their text doesn't ship either. Nor do `sources` and `rules`:
       // the game never shows them, only whoever edits the file does.
@@ -63,16 +61,17 @@ function answers(): Plugin {
       for (const f in files) out.set(f, file(files[f]));
       const { words } = JSON.parse(readFileSync(COMMON, "utf8")), { names: easy, lasts, firsts, proper } = JSON.parse(readFileSync(GENERIC, "utf8"));
       out.set("common.txt", file([veiled({ words, names: easy, lasts, firsts, proper })])); // one piece: tabs from before 29 Dec 2026 add up the words of each
-      const used = new Set(prompts.map((p) => p.alsoValid));
+      const used = new Set(prompts.map((p) => p.alsoValid?.split("#")[0]));
       const head = `${minifySync("veil.js", stripTypeScriptTypes(readFileSync(VEIL, "utf8")).replaceAll("export const", "const")).code}\nexport default[\n`;
       for (const f of readdirSync(LISTS)) {
-        const list = JSON.parse(readFileSync(LISTS + f, "utf8")) as List;
+        const list = JSON.parse(readFileSync(LISTS + f, "utf8")) as ListFile;
         out.set(`${f}.js`, file(pieces(list).map((x) => veiled(x) + ","), head, "].map(s=>JSON.parse(unveil(s))).reduce(join,{})\n"));
+        if (list.works || list.artists) late[list.name] = Math.round(gzipSync(out.get(`${f}.js`)!.text).length / 1000);
         if (!used.has(list.name)) unused.add(`${f}.js`); // no prompt asks for it: there for older tabs, not saved for offline play
       }
       const light = { ...m, PROMPTS: prompts.map(({ id, category, prompt, alsoValid }) => ({ id, category, prompt, alsoValid })) };
       const versions = Object.fromEntries([...out].filter(([f]) => !unused.has(f)).map(([f, { v }]) => [f, v]));
-      bank = `globalThis.lijillion={bank:${veiled(light)},files:${js(versions)}};\n`;
+      bank = `globalThis.lijillion={bank:${veiled(light)},files:${js(versions)},late:${js(late)}};\n`;
     },
     // Dev reads src/data directly; a build reads the files above.
     async resolveId(source, importer) {
@@ -89,12 +88,12 @@ function answers(): Plugin {
     },
     // The bank runs first (module scripts keep their order), and both download at once. The game's own file never names it, or every new prompt would rename the game too.
     transformIndexHtml: { order: "post", handler: (html) => html.replace(/<script type="module"/, `<script type="module" crossorigin src="./assets/bank-${sha(bank).slice(0, 8)}.js"></script>\n    $&`) },
-    /** asset-manifest.json: every file sw.js saves for offline play, with the version of the ones whose names never change. */
+    /** asset-manifest.json: every file sw.js saves for offline play, with the version of the ones whose names never change. The late ones have none: it keeps those once they've been asked for, and never fetches one by itself. */
     writeBundle({ dir }) {
       const path = `${dir}/asset-manifest.json`;
       type Entry = { file: string; css?: string[]; assets?: string[]; v?: string };
       const built = Object.values(JSON.parse(readFileSync(path, "utf8")) as Record<string, Entry>).map(({ file, css, assets }): Entry => ({ file, css, assets }));
-      const all = [...built, ...[...out].filter(([f]) => !unused.has(f)).map(([f, { v }]): Entry => ({ file: `assets/answers/${f}`, v }))];
+      const all = [...built, ...[...out].filter(([f]) => !unused.has(f)).map(([f, { v }]): Entry => ({ file: `assets/answers/${f}`, ...(!(f.replace(".json.js", "") in late) && { v }) }))];
       writeFileSync(path, js({ ...all }));
     },
   };

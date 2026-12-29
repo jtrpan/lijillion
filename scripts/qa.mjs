@@ -10,6 +10,7 @@ import { crc32, deflateSync } from "node:zlib";
 import "../src/lib/lists-node.ts";
 import { addDays, diveFor, OTHER_PACK, packPool, PACKS, PLAYABLE, promptById, shuffle } from "../src/lib/daily.ts";
 import { INTRO_MESSAGE } from "../src/data/prompts.ts";
+import { getWorks } from "../src/lib/lists.ts";
 import { index } from "../src/lib/match.ts";
 import { judge, key, validAnswers } from "../src/lib/scoring.ts";
 
@@ -43,13 +44,14 @@ const steady = (page) => ENGINE === "webkit" && page.addInitScript(() => addEven
 let failed = 0;
 const check = (name, ok, detail = "") => { if (!ok) failed++; console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail && (!ok || detail.length < 140) ? `  [${detail}]` : ""}`); };
 const tests = [];
-const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : name !== "heavy" || (CHROMIUM && process.argv.includes("--heavy"))) && tests.push({ name, fn, alone }));
+const test = (name, fn, alone = false) => void ((ONLY ? name.includes(ONLY) : !name.startsWith("heavy") || (CHROMIUM && process.argv.includes("--heavy"))) && tests.push({ name, fn, alone }));
 async function run({ name, fn }) {
   const t = Date.now();
   try { await fn(); } catch (e) {
     check(`${name}: finished`, false, String(e.message).split("\n").slice(0, 6).join(" "));
     for (const page of browser.contexts().flatMap((c) => c.pages())) console.log(`      on screen: ${await page.evaluate(() => `${document.activeElement?.tagName} · ${document.querySelector("main, #root")?.innerText}`.replace(/\s+/g, " ").slice(0, 300)).catch((x) => x.message.slice(0, 80))}`); // tests beside it have pages open too
   }
+  server.kill("SIGCONT"); // a check that broke off while the server was stopped mustn't hold up the next one
   console.log(`      ${name}: ${((Date.now() - t) / 1000).toFixed(1)} s`);
 }
 
@@ -280,6 +282,36 @@ try {
   /** One slip: two letters the wrong way round. */
   const slip = (s) => s.slice(0, 3) + s[4] + s[3] + s.slice(5);
   const selected = (page) => input(page).evaluate((e) => e.value.slice(e.selectionStart, e.selectionEnd));
+
+  test("songs", async () => {
+    // The first day that opens with songs where a title several artists have, and an everyday one, both exist.
+    const pick = (p) => {
+      if (!getWorks(p.alsoValid) || p.live) return;
+      const all = [...index(p).titles.at].filter(([, l]) => /^[A-Z][a-z]{3,11}$/.test(l[0].title)).map(([, l]) => l[0].title), at = (t) => judge(p, t, { canRetry: true });
+      const shared = all.find((t) => at(t).points && at(t).fixed && !at(t).tip.includes("&")), easy = all.find((t) => at(t).retry && at(t).fixed?.endsWith(" by "));
+      return shared && easy && { shared, easy, by: index(p).titles.at.get(key(easy))[0].by };
+    };
+    let day = "2026-12-31";
+    while (!pick(diveFor(day)[0])) day = addDays(day, 1);
+    const p = diveFor(day)[0], n = pick(p), first = judge(p, n.shared, { canRetry: true }).fixed;
+    const { page, errors, close } = await player({ at: `${day}T10:00:00` });
+    await queue(page);
+    check("the songs prompt is up", (await current(page)).id === p.id, p.id);
+    await say(page, n.easy);
+    check(`"${n.easy}" asks whose`, (await seen(page.getByText("could be anybody's"))) && (await input(page).inputValue()) === `${n.easy} by ` && !(await page.getByText("You said “").count()), await input(page).inputValue());
+    await shot(page, "songs-whose");
+    const low = await lowContrast(page), small = await smallTargets(page);
+    await say(page, n.shared);
+    check(`"${n.shared}" goes in the box as ${first}`, (await seen(page.getByText(`${first}? Send it, or change who it's by.`))) && (await input(page).inputValue()) === first, await input(page).inputValue());
+    await shot(page, "songs-shared");
+    low.push(...await lowContrast(page)); small.push(...await smallTargets(page));
+    check("...readable, and big enough to tap", !low.length && !small.length, [...low, ...small].join(" | "));
+    await say(page, `${n.easy} by ${n.by}`);
+    check("...with the artist it counts, and the result says how often it was played", (await seen(page.getByText("You said “"))) && (await seen(page.getByText(/streams|tracks/))) && (await saved(page))[day].outcomes[0].points === judge(p, `${n.easy} by ${n.by}`).points);
+    await shot(page, "songs-result");
+    check("no errors", !errors.length, errors.join(" | "));
+    await close();
+  });
 
   test("last names", async () => {
     // The first day that opens with a prompt about people where all three kinds exist.
@@ -982,13 +1014,15 @@ try {
   test("offline", async () => {
     const { page, ctx, errors, close } = await player({ sw: true, at: undefined });
     await page.evaluate(() => navigator.serviceWorker.ready);
-    const lists = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.v).length;
+    const files = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.file.includes("/answers/")), late = files.filter((f) => !f.v).map((f) => f.file.match(/(\w+)\.json\.js$/)[1]);
+    // The songs and albums aren't saved ahead, only today's.
+    const today = diveFor(await page.evaluate(() => new Date().toLocaleDateString("en-CA"))).flatMap((p) => p.alsoValid?.split("#")[0] ?? []).filter((l, i, all) => late.includes(l) && all.indexOf(l) === i), lists = files.length - late.length + today.length;
     // WebKit's own offline switch breaks the reload itself; there only the server goes quiet, like a phone with one bar.
     const offline = (on) => (ENGINE === "webkit" ? undefined : ctx.setOffline(on));
     const t0 = Date.now();
     const count = () => page.evaluate(async () => { let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/answers/")).length; return n; });
     while ((await count()) < lists && Date.now() - t0 < 40_000 * PATIENCE) await page.waitForTimeout(500);
-    check("every answer file is cached for offline", (await count()) >= lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s`);
+    check("every answer file is cached for offline, and of the songs and albums only today's", (await count()) === lists, `${await count()}/${lists} after ${Math.round((Date.now() - t0) / 1000)} s, ${late.length - today.length} left out`);
     await offline(true);
     server.kill("SIGSTOP"); // service workers have their own network path: stop the server too
     await page.reload();
@@ -1043,6 +1077,39 @@ try {
     check("...and offline it's still the new build", await page.evaluate(() => window.build === 2));
     server.kill("SIGCONT");
     check("offline/update: no page errors", !errors.filter((e) => !/Failed to load|ERR_|cannot parse response|Load failed|access control checks|connection was lost|not a valid JavaScript MIME type/i.test(e)).length, errors.join(" | ")); // each engine's words for "the old build's file is gone"
+    await close();
+  }, true);
+
+  test("songs offline", async () => {
+    // Every pack but Music is off, and today's match has this year's albums in it.
+    const k = "2026-12-25";
+    const { page, ctx, errors, close } = await player({ sw: true, save: { "mattillion:off-packs": JSON.stringify([...PACKS.map(([n]) => n).filter((n) => !n.endsWith(" Music")), OTHER_PACK]), "mattillion:dives": JSON.stringify({ [k]: { ids: ["album-2026", "f1-driver"], outcomes: [], playedOn: k } }) } });
+    const files = Object.values(JSON.parse(readFileSync(join(site, "asset-manifest.json"), "utf8"))).filter((f) => f.file.includes("/answers/")), late = new Set(files.filter((f) => !f.v).map((f) => f.file.match(/(\w+)\.json\.js$/)[1])), isLate = (p) => late.has(p.alsoValid?.split("#")[0]);
+    const kept = () => page.evaluate(async () => { let all = []; for (const k of await caches.keys()) all.push(...(await (await caches.open(k)).keys()).map((r) => r.url)); return all.filter((u) => u.includes("/answers/")).map((u) => u.match(/([\w-]+)(\.json)?\.\w+$/)[1]); });
+    const t0 = Date.now(), all = files.length - late.size + 1;
+    while ((await kept()).length < all && Date.now() - t0 < 40_000 * PATIENCE) await page.waitForTimeout(500);
+    check("today's album list is kept, the other songs and albums aren't downloaded", (await kept()).filter((n) => late.has(n)).join() === "ALBUMS_2026", (await kept()).filter((n) => late.has(n)).join());
+    if (ENGINE !== "webkit") await ctx.setOffline(true);
+    server.kill("SIGSTOP");
+    await page.reload();
+    await queue(page);
+    const p = await current(page), a = validAnswers(p).find((x) => x.tier === "deep-cut" && !p.answers.includes(x));
+    await say(page, a.text);
+    check("offline: today's album round still counts an answer from its list", p.id === "album-2026" && await page.getByText("+85 pts").waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false), a.text);
+    // Practice with only music on: prompts whose list never came make way for others.
+    await page.reload();
+    await page.getByRole("button", { name: "Practice" }).click();
+    const got = [];
+    for (let i = 0; i < 4; i++) {
+      await input(page).waitFor({ timeout: 40_000 });
+      const q = await current(page);
+      got.push(q);
+      await say(page, good(q));
+      await page.getByRole("button", { name: "Next round" }).click({ timeout: 10_000 * PATIENCE });
+    }
+    check("offline: Practice deals music that this phone can judge", got.every((q) => q.category === "Music" && (!isLate(q) || q.alsoValid === "ALBUMS_2026")), got.map((q) => q.id).join(", "));
+    server.kill("SIGCONT");
+    check("songs offline: no page errors", !errors.filter((e) => !/Failed to load|ERR_|cannot parse response|Load failed|access control checks|connection was lost|NetworkError/i.test(e)).length, errors.join(" | "));
     await close();
   }, true);
 
@@ -1114,12 +1181,34 @@ try {
     await close();
   }, true);
 
+  test("heavy albums", async () => {
+    // The biggest list of all (187,000 albums), on a slow phone and a slow connection, tapped at once. Chrome's own numbers for its "Fast 4G" and "Slow 4G".
+    for (const [speed, kbps, latency, most] of [["Fast 4G", 8100, 165, 15], ["Slow 4G", 1440, 562.5, 40]]) {
+      const { page, ctx, close } = await player({ at: null }); // the real clock: a faked one hides how long a file took
+      await page.evaluate(() => { const k = new Date().toLocaleDateString("en-CA"); localStorage["mattillion:dives"] = JSON.stringify({ [k]: { ids: ["album-1m-streams", "f1-driver"], outcomes: [], playedOn: k } }); });
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send("Network.enable");
+      await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+      await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+      await cdp.send("Network.emulateNetworkConditions", { offline: false, latency, downloadThroughput: kbps * 125, uploadThroughput: kbps * 20 });
+      await page.reload();
+      await page.evaluate(() => { window.any = []; new PerformanceObserver((l) => any.push(...l.getEntries().map((e) => Math.round(e.duration)))).observe({ entryTypes: ["longtask"] }); });
+      await queue(page);
+      const t = Date.now();
+      await input(page).waitFor({ timeout: 90_000 });
+      const wait = (Date.now() - t) / 1000, file = await page.evaluate(() => { const e = performance.getEntriesByType("resource").find((x) => x.name.includes("/ALBUMS.json.js")); return { kb: Math.round(e.encodedBodySize / 1000), s: ((e.responseEnd - e.startTime) / 1000).toFixed(1) }; });
+      const worst = Math.max(0, ...await page.evaluate(() => window.any));
+      check(`${speed}, 4x slower CPU: the biggest album list is there in ${most} s, before the clock starts`, wait < most, `${wait.toFixed(1)} s from the tap; ${file.kb} KB in ${file.s} s; longest freeze ${worst} ms`);
+      await close();
+    }
+  }, true);
+
   if (!tests.length) check(`a check called "${ONLY}"`, false);
-  // Four at a time; the ones that load the machine or stop the server go alone.
+  // Four at a time; the ones that load the machine or stop the server go alone. Two in WebKit: on Linux it draws on the processor, and on GitHub's slower machines four at once starved each other until every wait ran out.
   // The bomb tests come after the rest, together: their relay lives in this process, and the others' heavy work would hold up its messages.
   const bomb = (t) => t.name.startsWith("bomb");
   for (const pool of [tests.filter((t) => !t.alone && !bomb(t)), tests.filter((t) => !t.alone && bomb(t))])
-    await Promise.all([1, 2, 3, 4].map(async () => { for (let t; (t = pool.shift()); ) await run(t); }));
+    await Promise.all(Array.from({ length: ENGINE === "webkit" ? 2 : 4 }, async () => { for (let t; (t = pool.shift()); ) await run(t); }));
   for (const t of tests) if (t.alone) await run(t);
 } finally {
   await browser.close();

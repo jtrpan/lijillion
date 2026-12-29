@@ -139,6 +139,53 @@ These first names are way too common."
 - A new list of people needs `names: "people"`. Then look at `alone` and the hand aliases, and add golden cases: `accept`, `reject`, and `ask` for a
   real name that isn't enough on its own.
 
+## Songs, albums and artists (2026-12-29)
+Matt asked for them ("a song with over 250 million streams"), James for a tool that can verify an answer. No list by hand can, so:
+
+**The numbers** come from kworb.net (streams and monthly listeners: every artist with 500,000+ of them, their songs and albums) and MusicBrainz and
+Wikidata (release dates and track counts from MusicBrainz's whole database, gender, country), collected once a month by `.github/workflows/music.yml` (`scripts/streams/`). Spotify's own
+data tool is out: its rules forbid trivia games. The list files hold rows, not tiers (`works`, `artists` in `src/lib/lists.ts`), so the result can show
+the number. `shape()` cuts them into tiers when they load, the more streams the fewer points: these lists run to thousands of hits that everybody knows,
+so Final Blows go down to 1.7·n^0.56 and Headshots to 8·n^0.6 or a third of the list (2,000 at most).
+
+**Podcasts** are an ordinary list: the top 200 of Apple's charts in Canada, the US, the UK and Australia, overall and in 19 categories. Nobody publishes
+how many listeners a podcast has, so the prompt says "popular" and no number.
+
+**A title** (`src/lib/works.ts`):
+| typed | what happens |
+|---|---|
+| "Blinding Lights" | counts as its most streamed song, and the result says whose and how often it was played |
+| "Hello by Adele", "Adele - Hello", "Hello, Adele", "hello adele" | that song. Part of the artist's name is enough ("Kendrick"), one of them if it took two, or a guest: "Uptown Funk by Bruno Mars" is Mark Ronson's |
+| "Hello" | two artists have one and they pay differently: "Hello by Adele" goes in the box, like a last name that several people have. Enter takes it |
+| "Home", "I Love You", "Daniel" | one word, or a few that are under ten letters together, all of them everyday words or a first name (`easy`): it counts alone when it's one of the 1,000 best-known titles there (2,500 for a few words; `famous` in the list file sets it lower where people know fewer, like this year's albums), otherwise "“Home” could be anybody's. Whose is it?", with "Home by " in the box. The same words whether or not the list has one, so nobody finds out by trying |
+| "Frozen soundtrack", "The Lion King by Disney" | the soundtrack, because who knows who made it? |
+| "Skyrim", "CHROMAKOPIA", "CHOOM" | what people call "The Elder Scrolls V: Skyrim", "CHROMAKOPIA +" and "춤 (CHOOM)": `calls()` in `scripts/streams/titles.mjs` |
+| "Blindng Lights" | the spelling goes in the box first, as everywhere. With the artist next to it a typo is fixed in any title, on its own only in the 12,000 best known |
+| "Beautiful Things" on a prompt for 2025 | everybody means Benson Boone's, which is from 2024: it asks whose, and "by Megan Moroney" counts (`notTheirs()` in build.mjs: three times the streams of the one that's on the list) |
+| "Gurenge", "A Cruel Angel's Thesis" | titles that are in another alphabet on Spotify, the way people type them: `SPELT` in nicknames.mjs |
+| "Hello by Drake", "Adele" | a miss that says so: "“Hello” is on the list, but not by Drake", "Adele is who made it. What's it called?" |
+
+Versions fold into their song (live, remix, remaster, "feat."), and editions into their album, as long as the number is about all of them.
+
+**The live check** (`src/lib/musicbrainz.ts`): no list holds every album, so on four prompts a miss with an artist next to it is looked up on MusicBrainz
+from the player's browser. Never a bare title: every everyday word is an album somewhere. It pays a Team Wipe, or says why not ("has 12 tracks").
+When MusicBrainz is busy or the phone is offline it says that, and the miss stands. Streams can't be checked live: nobody who has them lets a page ask.
+
+**Artists** are one file (`SPOTIFY_ARTISTS`), and a prompt picks its part of it: `alsoValid: "SPOTIFY_ARTISTS#female"` (`VIEWS` in lists.ts). Everybody else in
+the file gets a reason: "Drake is a man", "aespa already had music out in 2020". In that file, `who` is F, M, N (non-binary), GF or GM (a group of women, or of men: Wikidata has the members), GX (both) or G (a group whose members nobody lists).
+
+**A band called Rush.** One in fifteen everyday words is some artist's whole name, and one in ten first names. So an everyday word or a first name counts alone
+only for artists with 20 million monthly listeners ("Queen", "Drake", "Adele") and podcasts at the top of the charts ("Serial"). The others need one word
+more, and the box asks for it: "“Rush” is too common on its own. A band, a singer, a rapper? Add that." Then "Rush band" counts, and so do "The Who" and "T.I.",
+because nobody types those by accident. "Lisa from BLACKPINK" is Lisa. A first name is never a typo of anything: "Adriana" isn't Ariana Grande.
+Measured on 29 Dec 2026 with 14,840 everyday words and 3,386 names on all sixteen prompts: about 1 in 100 score, at most.
+
+**Nicknames** ("Gaga", "TTPD", "Country Roads") are in `scripts/streams/nicknames.mjs`, by hand, and count alone, everyday word or not. When a small act has the
+same name ("Bruno"), the star is meant if he has ten times the listeners.
+
+**Answers in prompts.ts** are written "Title by Artist" and find their row by title and any one of its artists. `npm test` fails when one isn't on the list,
+because then it isn't true: a new month's numbers can do that.
+
 ## The James test (CI gate)
 `src/data/james.json`: 287 inputs (Ludwig's "James", "Earl", "Merle", "Sonos", ~200 common first names, ~80 common
 words). `npm test` types every one into every prompt. A hit only passes if it's an exact listed name or alias
@@ -154,7 +201,8 @@ asks for a person: none may score. A second check fails if more than 150 exact h
   tv-show. So `indexing()` is a generator, and the browser runs it in 6 ms slices (`slices.ts`), with the next rounds built while one is played. `index()`
   runs the same steps in one go (tests, scripts).
 - Downloads (gzipped, 2026-12-27): 0.2 MB to the start screen; then only the categories and lists a game deals (a category is 25 KB on average, the
-  biggest 130 KB). The service worker saves the rest in the background for offline play (about 9 MB).
+  biggest 130 KB). The service worker saves the rest in the background for offline play (about 8 MB), all but the lists
+  of songs, albums and artists (another 8 MB): those come when their prompt is dealt, today's match as soon as the game is open.
 
 ## Measured against the old engine (commit 71edc15)
 Adversarial scan (`scripts/eval.mjs`, 287 James inputs + 2,000 common words × 203 playable prompts):
