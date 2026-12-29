@@ -254,7 +254,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   // when somebody well-known goes by it: James's rule, docs/MATCHING_DESIGN.md. Hand-written nicknames do ("Rocket"), on a cast also first names.
   const alone = new Set([...(p.alone ?? []), ...(list?.alone ?? [])].map(key));
   /** Is this one word enough? `known`: the answer is one everybody knows. */
-  const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && !(list?.alone && isFirstName(k)) && (p.names === "titles" || !/^\d+$/.test(k)));
+  const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && !(list?.alone && (isFirstName(k) || /^\d{1,2}$/.test(k))) && (p.names === "titles" || !/^\d+$/.test(k)));
   /** A Headshot or less that isn't in its list's famous head: a bare title or a short form of it needs more care. */
   const obscure = new Set<Answer>(), tailed = new Map<string, Answer>();
   let size = p.answers.length;

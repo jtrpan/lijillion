@@ -33509,5 +33509,139 @@
       "Cooking",
       "Road trip"
     ]
+  },
+  "artist-not-from-us": {
+    "accept": [
+      "nickelback",
+      "rammstein",
+      "babymetal",
+      "bts",
+      "aespa",
+      "daft punk",
+      "the tragically hip",
+      "stromae",
+      "21 savage",
+      "nicki minaj",
+      "ado",
+      "måneskin",
+      "sabaton"
+    ],
+    "reject": [
+      "Taylor Swift",
+      "Metallica",
+      "Zach Bryan",
+      "asdfgh"
+    ]
+  },
+  "artist-not-from-korea": {
+    "accept": [
+      "drake",
+      "metallica",
+      "rammstein",
+      "katseye",
+      "toby fox",
+      "alexisonfire",
+      "ado",
+      "lisa blackpink",
+      "rush band",
+      "The Who",
+      "muse band"
+    ],
+    "reject": [
+      "BLACKPINK",
+      "aespa",
+      "BTS",
+      "PSY",
+      "asdfgh"
+    ],
+    "ask": [
+      "lisa",
+      "rush",
+      "muse"
+    ]
+  },
+  "artist-since-2021": {
+    "accept": [
+      "olivia rodrigo",
+      "newjeans",
+      "babymonster",
+      "huntrix",
+      "illit",
+      "ive",
+      "katseye",
+      "ice spice",
+      "d4vd"
+    ],
+    "reject": [
+      "aespa",
+      "Drake",
+      "Billie Eilish",
+      "Chappell Roan",
+      "asdfgh"
+    ]
+  },
+  "podcast": {
+    "accept": [
+      "joe rogan",
+      "jre",
+      "serial",
+      "hardcore history",
+      "theo von",
+      "32 thoughts",
+      "spittin' chiclets",
+      "critical role",
+      "mbmbam",
+      "casefile",
+      "conan o'brien",
+      "stuff you should know",
+      "p1 with matt and tommy",
+      "The Read"
+    ],
+    "reject": [
+      "ottawa",
+      "bananas",
+      "james",
+      "Taylor Swift",
+      "asdfgh"
+    ],
+    "ask": [
+      "commons",
+      "read"
+    ]
+  },
+  "artist-5m-listeners": {
+    "accept": [
+      "gaga",
+      "biggie",
+      "tupac",
+      "the weekend",
+      "kanye",
+      "beatles",
+      "pink",
+      "MCR",
+      "slim shady",
+      "guns and roses",
+      "acdc",
+      "2pac",
+      "lol",
+      "black pink",
+      "bts",
+      "beyonce",
+      "jay z",
+      "asap rocky",
+      "hans zimmer",
+      "mozart"
+    ],
+    "ask": [
+      "olivia",
+      "tyler"
+    ],
+    "reject": [
+      "Toby Fox",
+      "BABYMETAL",
+      "my dad",
+      "Hello",
+      "asdfgh"
+    ]
   }
 }

@@ -146,7 +146,7 @@ Matt asked for them ("a song with over 250 million streams"), James for a tool t
 Wikidata (release dates, track counts, gender, country), collected once a month by `.github/workflows/music.yml` (`scripts/streams/`). Spotify's own
 data tool is out: its rules forbid trivia games. The list files hold rows, not tiers (`works`, `artists` in `src/lib/lists.ts`), so the result can show
 the number. `shape()` cuts them into tiers when they load, the more streams the fewer points: these lists run to thousands of hits that everybody knows,
-so Final Blows go down to 1.7·n^0.56 and Headshots to 8·n^0.6 (2,000 at most).
+so Final Blows go down to 1.7·n^0.56 and Headshots to 8·n^0.6 or a third of the list (2,000 at most).
 
 **Podcasts** are an ordinary list: the top 200 of Apple's charts in Canada, the US, the UK and Australia, overall and in 19 categories. Nobody publishes
 how many listeners a podcast has, so the prompt says "popular" and no number.

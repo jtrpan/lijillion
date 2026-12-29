@@ -65,10 +65,10 @@ export interface Works { rows: string[]; nicknames?: Record<string, string>; cut
 export const getWorks = (name?: string) => viewed(WORKS, name);
 
 /** These lists run to thousands of hits that everybody knows, so their Final Blows go as far as other lists' Headshots (Krillion's 1.7·n^0.56), and the
- *  Headshots to where a Team Wipe starts anywhere else (wipeFrom() in match.ts): "Bohemian Rhapsody" is a normal kill, not a precise one. */
+ *  Headshots to where a Team Wipe starts anywhere else (wipeFrom() in match.ts), and at least to a third of the list: "Bohemian Rhapsody" is a normal kill, not a precise one. */
 export const shape = (n: number) => {
   const schooler = n <= 50 ? 5 : Math.round(1.7 * n ** 0.56);
-  return { schooler, rare: Math.max(8, Math.round(Math.min(n / 2, 8 * n ** 0.6, 2000)) - schooler) };
+  return { schooler, rare: Math.max(8, Math.round(Math.min(n / 2, Math.max(n / 3, 8 * n ** 0.6), 2000)) - schooler) };
 };
 /** 5241300000 → "5.2 billion", 87300000 → "87 million", 600000 → "600,000". */
 export function many(n: number): string {
