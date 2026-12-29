@@ -49,6 +49,10 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - **Never reveal the Play of the Game (one-in-a-krillion) right after a round** (James, 2026-12-17): only in the recap (Nerf This!:
   on the final screen), unless the player scored it. Hints and notes must not name it either.
 - Players: the group, mostly from Ottawa. Short, simple prompts; no book trivia; easy geography is fine. **No in-game cosmetics** (skins etc).
+- **A group or campaign prompt must need the group or the campaign** (James, 2026-12-29): "What the fuck is name a color from our DnD campaign hello?!?!? A colour are u joking?!??!"
+  Claude's reading of that, not his words: somebody who has never heard of the campaign or the group must not score by saying everyday words. No prompt on colours, numbers, body parts or any
+  other small set where the usual words all count. Before adding one, try ten obvious guesses as a stranger would: if most of them score, drop it. campaign-colour is cut, and so are
+  campaign-number and campaign-body-part (Claude's pick, same problem): do not add them back.
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
 - **How it was typed never changes the points** (James, 2026-12-18, again 2026-12-29): "We are NOT changing the number of points awarded for getting autocorrected!!!!!! I've said this

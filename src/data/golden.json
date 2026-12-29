@@ -33279,26 +33279,6 @@
       "gelatinous cube"
     ]
   },
-  "campaign-body-part": {
-    "accept": [
-      "hands",
-      "chest",
-      "bald",
-      "ass",
-      "tusk",
-      "udder",
-      "iron stomach",
-      "left arm",
-      "biceps",
-      "ferryman's jaw",
-      "void eyes"
-    ],
-    "reject": [
-      "annabelle",
-      "lance",
-      "kidney"
-    ]
-  },
   "campaign-liquid": {
     "accept": [
       "fentanyl",
@@ -33419,49 +33399,6 @@
       "annabelle",
       "infinity blade",
       "ferrari"
-    ]
-  },
-  "campaign-number": {
-    "accept": [
-      "twenty",
-      "nat 20",
-      "fifty five",
-      "3:17",
-      "11:55",
-      "a hundred",
-      "one thousand",
-      "0%",
-      "nine",
-      "90 minutes",
-      "1.5",
-      "101",
-      "one"
-    ],
-    "reject": [
-      "annabelle",
-      "69",
-      "13",
-      "99",
-      "500"
-    ]
-  },
-  "campaign-colour": {
-    "accept": [
-      "gray",
-      "golden",
-      "violet",
-      "teal",
-      "maroon",
-      "jade",
-      "colorless",
-      "blond",
-      "amber",
-      "ivory"
-    ],
-    "reject": [
-      "annabelle",
-      "plaid",
-      "rainbow"
     ]
   }
 }
