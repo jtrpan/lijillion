@@ -8,9 +8,10 @@ import { roof } from "./Lijiang.tsx";
 // Drawn from scratch (no game art). One unit is 1% of the screen's height, x = 0 is the middle, y = 0 the street and up is negative.
 export { ZONES, zoneAt };
 
-// The world is a noir city (stepped towers, searchlights, ziplines, something watching from the top); the HUD over it is all sport.
-const LANES = ["#ffcf3f", "#4aa8ff", "#5fe08a", "#c98bff"];
-const NIGHT = "#090b20", GOLD = "#f2c14e", RED = "#ff4d3d", CYAN = "#5fe3ff", PINK = "#ff9ec4";
+// The world is Lijiang at night (James, Dec 29: "what the fuck happened to Lijiang tower??"): a pagoda tower with upturned eaves,
+// red and gold lanterns, tiled rooftops and mountains behind. No stepped city, no ziplines, nothing watching from the top. The HUD over it is Overwatch.
+const LANES = ["#ffcf3f", "#ff4d3d", "#ff9f43", "#ff9ec4"];
+const NIGHT = "#0c0818", WOOD = "#1a0d1c", LACQUER = "#8a1a26", GOLD = "#f2c14e", RED = "#ff4d3d", AMBER = "#ffcf7a", PINK = "#ff9ec4";
 const TOP = 420; // the whole tower; index.css moves the camera 320 of it
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
@@ -49,34 +50,43 @@ const Tree = ({ x, y, s = 1 }: { x: number; y: number; s?: number }) => (
   </g>
 );
 
-/** The tower itself: old pagoda floors at the bottom, glass and steel further up, a spire with the red lantern on top. */
+/** The tower itself: sixteen tiers, each a lit floor under its own roof with upturned eaves and a lantern at each tip,
+ *  the glass floors of the control center higher up, and a crown of two roofs, a gold finial and the red lantern on top. */
 function TheTower() {
-  const half = (y: number) => 13 - (y / 385) * 8; // it narrows on the way up
-  const floors: number[] = [];
-  for (let y = 0; y < 200; y += 22) floors.push(y);
+  const half = (y: number) => 17 - (y / 372) * 8; // it narrows on the way up
   return (
     <>
-      <path d={`M-13 0L${-half(372)}-372H${half(372)}L13 0Z`} fill={NIGHT} stroke="#2b2f5c" strokeWidth=".4" />
-      {floors.map((y) => <Windows key={y} x={-half(y + 20)} y={-y - 18} w={half(y + 20) * 2} h={14} color={y < 100 ? GOLD : "#ffd9a0"} />)}
-      {floors.map((y) => (
-        <g key={y}>
-          <path d={roof(0, -y - 20, half(y) * 2 + 7, 3.4)} fill={NIGHT} stroke={GOLD} strokeOpacity=".55" strokeWidth=".35" />
-          <Lamp x={-half(y) - 7} y={-y - 21} />
-          <Lamp x={half(y) + 7} y={-y - 21} />
-        </g>
-      ))}
-      {range(7).map((i) => {
-        const y = 212 + i * 23, w = half(y);
+      <path d="M-23 0V-3H-20V-5H20V-3H23V0Z" fill="#241326" stroke={GOLD} strokeOpacity=".3" strokeWidth=".3" />
+      {range(16).map((i) => {
+        const b = 5 + i * ((372 - 5) / 16), t = b + (372 - 5) / 16, w = half(b) - 1.2, eave = t - 3.6, glass = i >= 9 && i <= 13;
         return (
-          <g key={y}>
-            <Windows x={-w + 0.6} y={-y - 17} w={w * 2 - 1.2} h={15} color={CYAN} dx={2.2} dy={3} />
-            <path d={`M${-w} ${-y}H${w}`} stroke={CYAN} strokeWidth=".5" opacity=".8" />
+          <g key={i}>
+            <rect x={-w} y={-eave} width={w * 2} height={eave - b} fill={WOOD} />
+            <path d={`M${-w + 0.4} ${-b}V${-eave}M${w - 0.4} ${-b}V${-eave}`} stroke={LACQUER} strokeWidth="1.1" />
+            {glass ? (
+              <>
+                <Windows x={-w + 1.4} y={-eave + 0.8} w={w * 2 - 2.8} h={eave - b - 1.6} color={AMBER} dx={2.2} dy={3} />
+                <path d={`M${-w} ${-b - 0.4}H${w}`} stroke={RED} strokeWidth=".5" opacity=".8" />
+              </>
+            ) : (
+              <Windows x={-w + 1.6} y={-eave + 1.4} w={w * 2 - 3.2} h={eave - b - 2.4} color={i < 5 ? GOLD : "#ffd9a0"} />
+            )}
+            <path d={roof(0, -eave, w * 2 + 7, t - eave)} fill={NIGHT} stroke={GOLD} strokeOpacity=".6" strokeWidth=".35" />
+            <Lamp x={-w - 7.5} y={-eave + 1.6} />
+            <Lamp x={w + 7.5} y={-eave + 1.6} />
           </g>
         );
       })}
-      <path d="M0-372V-398" stroke={GOLD} strokeWidth=".9" />
-      <path d={roof(0, -372, 17, 6)} fill={NIGHT} stroke={GOLD} strokeWidth=".4" />
-      <Lamp x={0} y={-399} r={1.8} />
+      <rect x="-6" y="-384" width="12" height="12" fill={WOOD} />
+      <path d="M-5.6-373V-383M5.6-373V-383" stroke={LACQUER} strokeWidth="1" />
+      <Windows x={-4.5} y={-382} w={9} h={8} color={GOLD} />
+      <path d={roof(0, -372, 24, 5)} fill={NIGHT} stroke={GOLD} strokeWidth=".45" />
+      <path d={roof(0, -384, 17, 6)} fill={NIGHT} stroke={GOLD} strokeWidth=".45" />
+      <path d="M0-390V-404" stroke={GOLD} strokeWidth="1" />
+      {[-393, -396.5, -400].map((y) => <ellipse key={y} cx="0" cy={y} rx="1.9" ry=".6" fill={GOLD} />)}
+      <Lamp x={-15.5} y={-370.5} r={1.3} />
+      <Lamp x={15.5} y={-370.5} r={1.3} />
+      <Lamp x={0} y={-406} r={2} />
     </>
   );
 }
@@ -93,28 +103,28 @@ const Market = () => (
         <rect x={x + 1.5} y={-5} width={w - 3} height="5" fill={GOLD} opacity=".22" />
       </g>
     ))}
-    {[[-52, -34, 3.4, 11, "#ff4fa3"], [-34, -20, 3, 8, CYAN], [28, -26, 3, 10, "#ff7a2f"], [48, -40, 3.4, 13, CYAN], [86, -44, 3.4, 12, "#ff4fa3"], [-90, -42, 3.4, 12, "#ff7a2f"]].map(([x, y, w, h, c]) => (
+    {[[-52, -34, 3.4, 11, "#ff4fa3"], [-34, -20, 3, 8, AMBER], [28, -26, 3, 10, "#ff7a2f"], [48, -40, 3.4, 13, AMBER], [86, -44, 3.4, 12, "#ff4fa3"], [-90, -42, 3.4, 12, "#ff7a2f"]].map(([x, y, w, h, c]) => (
       <g key={x as number}>
         <rect x={(x as number) - 1.2} y={(y as number) - 1.2} width={(w as number) + 2.4} height={(h as number) + 2.4} rx="1.4" fill={c as string} opacity=".16" />
         <rect x={x as number} y={y as number} width={w as number} height={h as number} rx=".6" fill="none" stroke={c as string} strokeWidth=".6" />
       </g>
     ))}
-    <Lanterns x1={-39} y1={-26} x2={-13} y2={-40} />
-    <Lanterns x1={13} y1={-42} x2={40} y2={-44} />
+    <Lanterns x1={-39} y1={-26} x2={-17} y2={-40} />
+    <Lanterns x1={17} y1={-42} x2={40} y2={-44} />
     <Lanterns x1={-78} y1={-30} x2={-41} y2={-42} n={8} />
     <Lanterns x1={57} y1={-46} x2={96} y2={-52} n={8} />
-    <Lanterns x1={-13} y1={-62} x2={-62} y2={-41} n={9} color="#ff9f43" />
-    <Lanterns x1={13} y1={-62} x2={66} y2={-28} n={9} color="#ff9f43" />
+    <Lanterns x1={-17} y1={-62} x2={-62} y2={-41} n={9} color="#ff9f43" />
+    <Lanterns x1={17} y1={-62} x2={66} y2={-28} n={9} color="#ff9f43" />
   </>
 );
 
 /** Terraces hanging off the tower: blossom trees, a moon gate, a waterfall. */
 const Garden = () => (
   <>
-    {[[-1, 112, 46], [1, 134, 40], [-1, 160, 62], [1, 178, 52], [-1, 204, 34]].map(([side, y, w], i) => (
+    {[[-1, 112, 50], [1, 134, 48], [-1, 160, 62], [1, 178, 54], [-1, 204, 44]].map(([side, y, w], i) => (
       <g key={y} transform={`translate(0 ${-y}) scale(${side} 1)`}>
-        <path d={`M8 0H${w}Q${w - 6} 7 ${w * 0.55} 8Q20 9 8 15Z`} fill="#0c1a2a" stroke="#2f6b62" strokeWidth=".5" />
-        <path d={`M8-.4H${w}`} stroke="#4fae8a" strokeWidth="1" />
+        <path d={`M8 0H${w}Q${w - 6} 7 ${w * 0.55} 8Q20 9 8 15Z`} fill="#1a0e1c" stroke={LACQUER} strokeWidth=".6" />
+        <path d={`M8-.4H${w}`} stroke={GOLD} strokeWidth=".8" opacity=".75" />
         <Tree x={w - 9} y={0} s={0.8} />
         <Tree x={w * 0.52} y={0} s={0.55} />
         {i === 2 && <path d="M30 0V-10A7 7 0 1 1 41-10V0" fill="none" stroke={GOLD} strokeWidth="1" opacity=".7" />}
@@ -125,68 +135,59 @@ const Garden = () => (
   </>
 );
 
-/** Rings of light, landing pads and drones around the glass part. */
+/** Rings of lantern light and landing decks around the glass floors. */
 const Control = () => (
   <>
     {[[232, 40], [262, 58], [292, 34], [318, 46]].map(([y, w], i) => (
       <g key={y}>
-        <ellipse cx="0" cy={-y} rx={w} ry={w * 0.13} fill="none" stroke={CYAN} strokeWidth="2.6" opacity=".14" />
-        <ellipse cx="0" cy={-y} rx={w} ry={w * 0.13} fill="none" stroke={i % 2 ? "#a78bfa" : CYAN} strokeWidth=".5" strokeDasharray={i % 2 ? "6 3" : undefined} />
+        <ellipse cx="0" cy={-y} rx={w} ry={w * 0.13} fill="none" stroke={AMBER} strokeWidth="2.6" opacity=".14" />
+        <ellipse cx="0" cy={-y} rx={w} ry={w * 0.13} fill="none" stroke={i % 2 ? "#ff6a4d" : AMBER} strokeWidth=".5" strokeDasharray={i % 2 ? "6 3" : undefined} />
         {[-1, 1].map((s) => (
           <g key={s} transform={`translate(${s * w * 0.72} ${-y - 4})`}>
-            <path d="M-6 0H6L4 2.4H-4Z" fill="#12204a" stroke={CYAN} strokeWidth=".35" />
-            <Lamp x={0} y={-1} r={0.7} color={i % 2 ? "#a78bfa" : CYAN} />
+            <path d="M-6 0H6L4 2.4H-4Z" fill="#2a1424" stroke={AMBER} strokeWidth=".35" />
+            <Lamp x={0} y={-1} r={0.7} color={i % 2 ? "#ff6a4d" : AMBER} />
           </g>
         ))}
       </g>
     ))}
-    {[-22, 22].map((x) => <path key={x} d={`M${x}-214V-330`} stroke={CYAN} strokeWidth=".3" opacity=".45" strokeDasharray="1 5" />)}
+    {[-22, 22].map((x) => <path key={x} d={`M${x}-214V-330`} stroke={AMBER} strokeWidth=".3" opacity=".45" strokeDasharray="1 5" />)}
   </>
 );
 
-/** A stepped tower: three setbacks, a spire, strips of lit windows, sometimes a water tank. */
-function Deco({ x, w, h, c, tank }: { x: number; w: number; h: number; c: string; tank?: boolean }) {
-  const l = x - w / 2, a = h * 0.62, b = h * 0.86;
-  return (
-    <g>
-      <path d={`M${l} 0V${-a}H${l + w * 0.16}V${-b}H${l + w * 0.32}V${-h}H${x - 0.6}L${x}-${h + w * 0.5}L${x + 0.6}-${h}H${l + w * 0.68}V${-b}H${l + w * 0.84}V${-a}H${l + w}V0Z`} fill={c} stroke="#d8a24a" strokeOpacity=".4" strokeWidth=".25" />
-      <path d={range(3).map((i) => `M${l + w * (0.38 + i * 0.12)}-${h - 1.5}V-${b}`).join("")} stroke={GOLD} strokeWidth=".35" opacity=".6" />
-      <Windows x={l + w * 0.18} y={-b + 1.5} w={w * 0.64} h={b - a - 1} color={GOLD} dx={1.7} dy={2.6} />
-      <Windows x={l + 0.6} y={-a + 1.5} w={w - 1.2} h={a - 4} color="#ffb95e" dx={1.9} dy={2.9} />
-      {tank && <path d={`M${l + 0.6}-${a + 1.6}h2.8v-3l-1.4-1.3l-1.4 1.3zM${l + 1}-${a}v-1.6M${l + 3}-${a}v-1.6`} fill={c} stroke="#d8a24a" strokeOpacity=".5" strokeWidth=".25" />}
-    </g>
-  );
-}
-const City = () => (
-  <>
-    {range(26).map((i) => <Deco key={i} x={-125 + i * 10} w={9 + (i % 3) * 2} h={34 + ((i * 29) % 31)} c="#143033" />)}
-    {range(17).map((i) => <Deco key={i} x={-128 + i * 16} w={11 + (i % 4) * 2} h={18 + ((i * 17) % 23)} c="#0b1d20" tank={i % 2 === 0} />)}
-  </>
-);
-
-/** What waits at the top: a great eye in a ring of rays. */
-const Patron = ({ y, s = 1 }: { y: number; s?: number }) => (
-  <g transform={`translate(0 ${y}) scale(${s})`}>
-    <circle r="34" fill="#4be0b8" opacity=".07" /><circle r="26" fill="#7a5cff" opacity=".14" />
-    <path d={range(32).map((i) => { const a = (i * Math.PI) / 16, r = [31, 23, 27, 23][i % 4], p = (k: number, d: number) => `${(Math.cos(a + d) * k).toFixed(1)} ${(Math.sin(a + d) * k).toFixed(1)}`; return `M${p(18, -0.05)}L${p(r, 0)}L${p(18, 0.05)}Z`; }).join("")} fill="#8ff5da" opacity=".75" />
-    <circle r="16.5" fill="#0a1024" stroke="#8ff5da" strokeWidth=".8" /><circle r="14.6" fill="none" stroke={GOLD} strokeWidth=".35" strokeDasharray="1 1.3" />
-    <path d="M-13 0Q0-13 13 0Q0 13-13 0Z" fill="#103a44" stroke="#c9fff0" strokeWidth=".7" />
-    <circle r="5.6" fill="#6ff0cf" /><path d="M0-5.6Q2.2 0 0 5.6Q-2.2 0 0-5.6Z" fill="#06121c" /><circle cx="-1.8" cy="-2" r=".9" fill="#fff" />
+/** A house with a tiled roof and upturned eaves, lit windows under it. */
+const House = ({ x, w, h, c }: { x: number; w: number; h: number; c: string }) => (
+  <g>
+    <rect x={x - w / 2} y={-h} width={w} height={h} fill={c} />
+    <Windows x={x - w / 2 + 0.8} y={-h + 1.6} w={w - 1.6} h={h - 3} color={GOLD} dx={2} dy={3.2} />
+    <path d={roof(x, -h, w + 2, 2.6)} fill={c} stroke={GOLD} strokeOpacity=".28" strokeWidth=".22" />
   </g>
 );
-
-/** Four ziplines up the outside of the tower, one per lane. */
-const Ziplines = () => (
-  <>
-    {LANES.map((c, i) => {
-      const s = i % 2 ? 1 : -1, at = (t: number) => `${(s * (24 - (i > 1 ? 5 : 0) - 14 * t)).toFixed(1)} ${(-8 - 372 * t).toFixed(1)}`;
+/** A small pagoda across town: three tiers and a lantern. */
+const Pagoda = ({ x, s = 1 }: { x: number; s?: number }) => (
+  <g transform={`translate(${x} 0) scale(${s})`}>
+    {range(3).map((i) => {
+      const b = i * 9, w = 7 - i * 1.6;
       return (
-        <g key={c} stroke={c} fill="none">
-          <path d={`M${at(0)}L${at(1)}`} strokeWidth="1.5" opacity=".16" /><path d={`M${at(0)}L${at(1)}`} strokeWidth=".4" opacity=".9" />
-          {range(9).map((k) => <circle key={k} cx={at((k + 0.5 + i * 0.12) / 9.5).split(" ")[0]} cy={at((k + 0.5 + i * 0.12) / 9.5).split(" ")[1]} r="1" strokeWidth=".5" fill={NIGHT} />)}
+        <g key={i}>
+          <rect x={-w} y={-b - 7} width={w * 2} height={7} fill="#1d0f22" />
+          <Windows x={-w + 0.8} y={-b - 6} w={w * 2 - 1.6} h={4} color={GOLD} dx={2} dy={3} />
+          <path d={roof(0, -b - 7, w * 2 + 4, 2.4)} fill="#1d0f22" stroke={GOLD} strokeOpacity=".35" strokeWidth=".25" />
         </g>
       );
     })}
+    <path d="M0-28V-33" stroke={GOLD} strokeWidth=".5" />
+    <Lamp x={0} y={-34} r={0.9} />
+  </g>
+);
+const Town = () => (
+  <>
+    {range(23).map((i) => <House key={i} x={-126 + i * 11.5} w={8 + (i % 3) * 2.5} h={16 + ((i * 29) % 15)} c="#1a0f24" />)}
+    {[-100, -58, 54, 98].map((x, i) => <Pagoda key={x} x={x} s={i % 2 ? 1.25 : 1.05} />)}
+    {range(19).map((i) => <House key={i} x={-128 + i * 14} w={10 + (i % 4) * 2} h={7 + ((i * 17) % 10)} c="#120a1a" />)}
+    <Lanterns x1={-112} y1={-18} x2={-82} y2={-22} n={7} />
+    <Lanterns x1={-40} y1={-16} x2={-12} y2={-20} n={7} color="#ff9f43" />
+    <Lanterns x1={14} y1={-20} x2={44} y2={-15} n={7} />
+    <Lanterns x1={80} y1={-21} x2={116} y2={-17} n={8} color="#ff9f43" />
   </>
 );
 
@@ -195,30 +196,30 @@ const Near = memo(() => (
     <Garden />
     <Control />
     <TheTower />
-    <Ziplines />
     <Market />
   </svg>
 ));
 
-/** Behind it, and slower: the city, the hills, the stars, and what waits at the top. */
+/** Behind it, and slower: the stars, the moon, three ranges of mountains and the old town's rooftops. */
 // Only as wide as the screen, cut from the middle (the same picture): at 260lvh it was five phone screens of drawing, most of it never seen.
 const Far = memo(() => (
   <svg viewBox="-130 -220 260 220" preserveAspectRatio="xMidYMax slice" className="climb-svg" style={{ height: "220lvh", width: "min(260lvh, 100vw)" }}>
     {range(120).map((i) => <circle key={i} cx={((i * 73) % 260) - 130} cy={-50 - ((i * 47) % 168)} r={0.12 + (i % 4) * 0.08} fill="#fff" opacity={0.3 + (i % 5) * 0.14} />)}
-    <path d="M-130 0V-44L-104-66L-84-50L-60-78L-38-54L-20-64L0-48L26-72L46-52L70-74L92-50L112-62L130-46V0Z" fill="#0e2426" />
-    <path d="M-130 0V-30L-108-44L-82-30L-52-50L-26-34L4-46L34-32L62-50L96-32L130-42V0Z" fill="#0a191c" />
-    <Patron y={-83} s={0.4} />
-    <Patron y={-178} />
-    <City />
-    {[-114, -57, 57, 114].map((x) => <g key={x} transform={`translate(${x} 0) scale(.222)`} opacity=".8"><Market /></g>)}
+    <circle cx="46" cy="-162" r="22" fill="#ffd9a0" opacity=".05" />
+    <circle cx="46" cy="-162" r="14" fill="#ffd9a0" opacity=".08" />
+    <circle cx="46" cy="-162" r="9" fill="#fff0cf" />
+    <circle cx="49.5" cy="-164.5" r="7.6" fill="#f4dfb4" opacity=".55" />
+    <path d="M-130 0V-62L-118-80L-108-66L-96-96L-84-74L-72-88L-58-62L-46-90L-34-70L-20-84L-6-64L8-92L22-72L34-86L48-60L60-94L74-70L88-84L100-62L112-88L130-70V0Z" fill="#2a1530" />
+    <path d="M-130 0V-44L-116-60L-102-46L-88-68L-70-48L-54-62L-38-44L-22-58L-4-42L14-64L32-46L50-60L68-42L86-64L104-46L120-56L130-48V0Z" fill="#1d0f26" />
+    <path d="M-130 0V-30L-110-40L-90-30L-66-44L-40-30L-14-38L12-28L38-42L64-30L92-40L118-30L130-34V0Z" fill="#150a1e" />
+    <Town />
   </svg>
 ));
 
-/** What's in the air: sky lanterns over the market, petals in the garden, light through the control center, dust in space. */
+/** What's in the air: sky lanterns over the market, petals in the garden, embers past the control center, stars at the summit. */
 const Air = memo(({ zone }: { zone: number }) => (
   <div key={zone} className="air">
-    {zone === 0 && [22, 74].map((x, i) => <span key={x} className="search" style={{ left: `${x}%`, animationDelay: `${-i * 6}s` }} />)}
-    {zone === 3 && <span className="patron-glow" />}
+    {zone === 3 && <span className="moon-glow" />}
     {range(16).map((i) => (
       <span
         key={i}
