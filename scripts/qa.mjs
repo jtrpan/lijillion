@@ -67,7 +67,7 @@ const tagAudio = () => {
   Response.prototype.arrayBuffer = async function () { const b = await arr.call(this); tag.set(b, this.url); return b; };
   BaseAudioContext.prototype.decodeAudioData = function (b, ...r) {
     const name = (tag.get(b) ?? "").split("/").pop().replace(/-[\w-]{8}\.\w+$/, "");
-    return dec.call(this, b, ...r).then((out) => Object.assign(out, { name, sfx: SFX.test(name) }));
+    return dec.call(this, b, ...r).then((out) => ((window.decoded ??= []).push(name), Object.assign(out, { name, sfx: SFX.test(name) })), (e) => ((window.undecodable ??= []).push(name), Promise.reject(e)));
   };
 };
 /** A fresh player: `at` = the faked local clock, `save` = localStorage before the first visit. */
@@ -835,8 +835,10 @@ try {
     const after = (await page.evaluate(() => rec)).slice(before).map((r) => r.name);
     check("an answer: two sounds at most, then the walk or the zone call", after.length <= 2 && after.every((n) => ["hit", "ding", "wipe", "gong", "rappel", "say-capture", "say-gong"].includes(n)), after.join(" "));
     await next(page);
+    await current(page); // the next question is up (Firefox crossfades it in a beat later)
+    await soon(() => page.evaluate(() => rec.some((r) => r.name === "start")));
     const start = (await page.evaluate(() => rec)).filter((r) => r.name === "start").pop();
-    check("the next question: his start, about a second", !!start && start.length <= 1.1, JSON.stringify(start ?? null));
+    check("the next question: his start, about a second", !!start && start.length <= 1.1, JSON.stringify(start ?? (await page.evaluate(() => ({ decoded: window.decoded, undecodable: window.undecodable })))));
     check("no errors", !errors.length, errors.join(" | "));
     await close();
   });
