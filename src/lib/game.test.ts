@@ -773,7 +773,8 @@ test("artists: one list, looked at six ways, and it says why somebody doesn't co
   const who = (view: string) => validAnswers(p(view)).map((a) => a.text).join(", ");
   assert.equal(who("5m"), "Taylor Swift, Drake, Sam Smith, Tate McRae, aespa, KATSEYE, Sombr");
   assert.equal(who("female"), "Taylor Swift, Tate McRae, aespa, KATSEYE");
-  assert.equal(who("male"), "Drake, Sombr"); // "James" is a band, and a guess
+  assert.equal(who("male"), "Drake, Sombr, James");
+  assert.equal(judge(p("male"), "james", { canRetry: true }).points, 0); // a band, and a guess: "James band" counts
   assert.equal(who("not-us"), "Drake, Sam Smith, Tate McRae, aespa");
   assert.equal(who("new"), "KATSEYE, Sombr");
   assert.match(judge(p("female"), "drake").message, /Drake is a man/);
