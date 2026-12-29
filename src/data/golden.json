@@ -35555,5 +35555,54 @@
       "sand",
       "airplane"
     ]
+  },
+  "akio-moment": {
+    "accept": [
+      "betrayed us",
+      "brought tea",
+      "take cover",
+      "saved nina",
+      "smiled",
+      "followed phillipa to the bathroom",
+      "they had my family"
+    ],
+    "reject": [
+      "rang the ninth bell",
+      "banished wuxia",
+      "split a man in half"
+    ]
+  },
+  "campaign-villagers": {
+    "accept": [
+      "fought nexum",
+      "kill him",
+      "held a feast",
+      "hit ren",
+      "brought a wheelbarrow",
+      "old betsy",
+      "climbed a ladder"
+    ],
+    "reject": [
+      "sold us a horse",
+      "kidnapped akio's family",
+      "burned down the village"
+    ]
+  },
+  "campaign-water": {
+    "accept": [
+      "octopus",
+      "drowning",
+      "pirates",
+      "synchronized swimming",
+      "waterproof",
+      "canoes",
+      "horse bath"
+    ],
+    "reject": [
+      "shark attack",
+      "titanic",
+      "we found treasure",
+      "goldfish"
+    ]
   }
 }
