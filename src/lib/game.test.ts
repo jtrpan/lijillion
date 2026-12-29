@@ -877,13 +877,13 @@ test("an answer makes two sounds at most, all of them named in src/sfx/README.md
       assert.ok(c.length <= 2, `${tier}: ${c}`);
       for (const n of c) assert.ok(named.has(n), `${n} is in the README`);
     }
-  for (const gone of ["smash", "slip", "fire", "souls", "overtime", "capture"]) assert.ok(!named.has(gone), `${gone} stays out`);
+  for (const gone of ["smash", "slip", "fire", "overtime", "capture"]) assert.ok(!named.has(gone), `${gone} stays out`);
   // the points (James, Dec 30): one chime per soul, each as it lands (0.12 s + 0.05 s apart, 0.85 s flight), after the first sound
   for (const points of [10, 60, 100]) {
     const t = chimeTimes(points);
     assert.equal(t.length, souls(points));
     t.forEach((at, i) => assert.ok(Math.abs(at - (0.12 + i * 0.05 + 0.85)) < 0.1, `chime ${i} at ${at}`));
   }
-  assert.ok(named.has("arriving") && named.has("start"), "arriving and start are in the README");
+  assert.ok(named.has("arriving") && named.has("start") && named.has("souls"), "arriving, start and souls are in the README");
   assert.match(readme, /`start\.m4a` \| [^|]*plays whole/);
 });
