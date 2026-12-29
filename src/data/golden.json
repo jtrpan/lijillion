@@ -7819,7 +7819,13 @@
       "drunken koi",
       "imperial office",
       "general taos chicken",
-      "trade market"
+      "trade market",
+      "The rest area",
+      "Rest area",
+      "The sea",
+      "The ocean",
+      "The mainland",
+      "The continent"
     ],
     "reject": [
       "Waterdeep",
@@ -7900,7 +7906,15 @@
       "antitoxin",
       "acid flask",
       "potion of water breathing",
-      "dagger"
+      "dagger",
+      "Black Beacon",
+      "The Black Beacon",
+      "The Hatman's hat",
+      "Hatman's hat",
+      "Tripwire",
+      "Pigmen tripwire",
+      "Detonator",
+      "Nexum detonator"
     ],
     "reject": [
       "Bag of Holding",
@@ -7922,7 +7936,10 @@
       "the villagers",
       "ratfolk",
       "monks",
-      "explorers league"
+      "explorers league",
+      "The JinHai guards",
+      "JinHai guards",
+      "The five scholars"
     ],
     "reject": [
       "Harpers",
@@ -22399,7 +22416,16 @@
       "bless",
       "played cards with the jester",
       "climbed the watchtower",
-      "blocked the door"
+      "blocked the door",
+      "Got framed as a Nexum mole",
+      "Nexum mole",
+      "Drank the tea",
+      "Vending machine",
+      "Voted to bring Lauriel along",
+      "Blamed Spaceius",
+      "Illiterate",
+      "Fought the Custodian",
+      "Cast spiritual weapon"
     ],
     "reject": [
       "got married",
@@ -27580,7 +27606,15 @@
       "the octopus",
       "pigmen",
       "custodian",
-      "village elder"
+      "village elder",
+      "The two women in the clearing",
+      "The two women",
+      "The condemned man",
+      "The revolutionary",
+      "The little girl in the ring",
+      "The little girl",
+      "The temple guards",
+      "Throne guards"
     ],
     "reject": [
       "Strahd"
@@ -27695,7 +27729,13 @@
       "chain lightning",
       "the dice",
       "cannons",
-      "wolf"
+      "wolf",
+      "Ren's blood",
+      "Slipping on blood",
+      "Gnomeo's nuke",
+      "Nuke",
+      "The parkour",
+      "Parkour"
     ],
     "reject": [
       "Tarrasque",
@@ -27724,7 +27764,9 @@
       "phillipa's father",
       "cube",
       "time warden",
-      "timelost"
+      "timelost",
+      "The officiant",
+      "Officiant"
     ],
     "reject": [
       "Oryx",
@@ -27828,7 +27870,15 @@
       "chased a shade",
       "burned his hand",
       "got saved by diajosh",
-      "dressed the cow as a bush"
+      "dressed the cow as a bush",
+      "Fell for the sirens",
+      "Listened to the sirens",
+      "Got healed by Phillipa",
+      "Got healed",
+      "Turned down General Tao's vow",
+      "Refused the vow",
+      "Roomed with Ren and DiaJosh",
+      "Roomed with Ren"
     ],
     "reject": [
       "stole a dragon"
@@ -27855,7 +27905,12 @@
       "roomed with spaceius",
       "set the clock",
       "triggered a tripwire",
-      "stood in the moonlight"
+      "stood in the moonlight",
+      "Stepped off a cliff",
+      "Held the rope",
+      "Fought the direwolves",
+      "Levitated",
+      "Begged for a heal"
     ],
     "reject": [
       "cast wish"
@@ -27882,7 +27937,15 @@
       "amber",
       "figured out the clock face",
       "found the antidote",
-      "saved us from the sirens"
+      "saved us from the sirens",
+      "Took Masla's trick teapot",
+      "Took Masla's teapot",
+      "Fought the giant octopus",
+      "Fought the octopus",
+      "Held Spaceius's rope",
+      "Held the rope",
+      "Got the Elemental Gem",
+      "Elemental Gem"
     ],
     "reject": [
       "tamed a dragon"
@@ -27998,7 +28061,11 @@
       "got healed",
       "killed a merrow",
       "became a murder suspect",
-      "left her camping gear"
+      "left her camping gear",
+      "Met a rat",
+      "Fought the giant birds",
+      "Fought the direwolves",
+      "Held the rope"
     ],
     "reject": [
       "drove a car"
