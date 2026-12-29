@@ -12399,7 +12399,9 @@
       "Bloodsong",
       "Ludens Tempest",
       "Seraph",
-      "Forbidden Idol"
+      "Forbidden Idol",
+      "World Atlas",
+      "Atlas"
     ],
     "reject": [
       "Infinity Edge",
@@ -18696,7 +18698,8 @@
       "Ginnis",
       "Yama",
       "Yam",
-      "Ivey"
+      "Ivey",
+      "Baba Yaga"
     ],
     "reject": [
       "sinclair",
@@ -18723,7 +18726,9 @@
       "rem",
       "vyper",
       "solomon",
-      "Frank"
+      "Frank",
+      "Baba Yaga",
+      "Baba"
     ],
     "reject": [
       "shiv",
@@ -30320,7 +30325,8 @@
       "sinclair",
       "doorman",
       "mina",
-      "solomon"
+      "solomon",
+      "Baba Yaga"
     ],
     "reject": [
       "kelvin",
