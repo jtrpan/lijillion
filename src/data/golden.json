@@ -7962,7 +7962,10 @@
       "Detonator",
       "Nexum detonator",
       "spell refueling ring",
-      "renos hat"
+      "renos hat",
+      "masla's cloak",
+      "coffin",
+      "playing cards"
     ],
     "reject": [
       "Bag of Holding",
@@ -22495,7 +22498,13 @@
       "tried to talk to the reaver",
       "paid the toll with a joke",
       "blocked the doorway",
-      "wants diajosh dead"
+      "wants diajosh dead",
+      "fought the direwolves",
+      "did the ritual",
+      "went to the feast",
+      "solved the shrine",
+      "got a tracking coin",
+      "died in the raid"
     ],
     "reject": [
       "got married",
@@ -28430,7 +28439,13 @@
       "carried akio's body",
       "decorated old betsy",
       "got the deck of cards",
-      "refused the ferryman"
+      "refused the ferryman",
+      "fought the giant birds",
+      "did the ritual",
+      "went to the feast",
+      "got caught by the pigmen",
+      "got deafened",
+      "fought the hatman"
     ],
     "reject": [
       "stole a dragon"
@@ -28470,7 +28485,13 @@
       "proposed amputation",
       "introduced shiori as his girlfriend",
       "rushed back into the bathhouse",
-      "set the time"
+      "set the time",
+      "fought the giant birds",
+      "did the ritual",
+      "went to the feast",
+      "solved the shrine",
+      "got a tracking coin",
+      "fought nexum"
     ],
     "reject": [
       "cast wish"
@@ -28511,7 +28532,13 @@
       "scouted invisibly",
       "read the ledger",
       "got shanked by merrows",
-      "sampled the goo"
+      "sampled the goo",
+      "fought the giant birds",
+      "fought the direwolves",
+      "did the ritual",
+      "went to the feast",
+      "got caught by the pigmen",
+      "drank wuxia's tea"
     ],
     "reject": [
       "tamed a dragon"
@@ -28648,7 +28675,12 @@
       "blocked the arrow",
       "took the shield",
       "put on a ring",
-      "climbed out of the octopus"
+      "climbed out of the octopus",
+      "did the ritual",
+      "went to the feast",
+      "solved the shrine",
+      "got deafened",
+      "got caught by the pigmen"
     ],
     "reject": [
       "drove a car"
@@ -32934,7 +32966,9 @@
       "the wheelbarrow",
       "tendrils",
       "nexum prisoner",
-      "the shade in the wheelbarrow"
+      "the shade in the wheelbarrow",
+      "undead army",
+      "pigmen victims"
     ],
     "reject": [
       "diajosh",
@@ -32968,7 +33002,11 @@
       "pod room",
       "dead robot",
       "burned hand",
-      "barrels of water"
+      "barrels of water",
+      "hallway",
+      "emotional damage",
+      "unknown command",
+      "concussion"
     ],
     "reject": [
       "the infinity blade",
@@ -33274,7 +33312,11 @@
       "garrick getting healed less",
       "aurelin running upstairs",
       "the box of tea",
-      "ren tanking a hit"
+      "ren tanking a hit",
+      "akio's body",
+      "kitchen",
+      "shouting match",
+      "protecting wuxia"
     ],
     "reject": [
       "Old Betsy",
@@ -33299,7 +33341,9 @@
       "ledger",
       "dead army",
       "the railing",
-      "levelling up"
+      "levelling up",
+      "pick one",
+      "empty city"
     ],
     "reject": [
       "Tobu",
@@ -33386,7 +33430,10 @@
       "the vote",
       "mermaid",
       "phillipa saving garrick",
-      "garrick wants diajosh dead"
+      "garrick wants diajosh dead",
+      "the sea",
+      "private call",
+      "bribing pirates"
     ],
     "reject": [
       "wuxia",
@@ -33420,7 +33467,9 @@
       "eyes closed",
       "prayer",
       "sharing rooms",
-      "the nat 1"
+      "the nat 1",
+      "fog",
+      "the summit"
     ],
     "reject": [
       "tobu",
