@@ -117,7 +117,8 @@ const WOMAN = /^(female|Q6581072|Q1052281)$/, MAN = /^(male|Q6581097|Q2449503)$/
 const people = once(() => {
   const mb = facts("mb-artists.json.gz"), { wd = {}, names: label = {} } = facts("wd-artists.json.gz"), early = facts("mb-early.json.gz"), late = facts("mb-late.json.gz");
   return new Map(artists().map(({ id }) => {
-    const m = mb[id] ?? {}, w = { g: [], t: [], c: [], o: [], w: [], f: [], b: [], ...wd[id] }, kinds = w.t.map((t) => label[t]?.[0] ?? "").join(", ");
+    // MusicBrainz files some addresses under two people of one name (The Neighbourhood from Birmingham and the one from California): then Wikidata knows better.
+    const w0 = wd[id], two = mb[id]?.m?.length > 1 && w0 && (w0.t.length > 0 || w0.g.length > 0), m = (two ? { m: [], al: mb[id].al } : mb[id]) ?? {}, w = { g: [], t: [], c: [], o: [], w: [], f: [], b: [], ...wd[id] }, kinds = w.t.map((t) => label[t]?.[0] ?? "").join(", ");
     const group = m.t ? m.t === "Group" || m.t === "Orchestra" || m.t === "Choir" : w.t.length > 0 && !w.t.includes("Q5") && !w.g.length;
     const all = [m.g, ...w.g].filter((x) => x && x !== "not applicable"), g = all.filter((x) => WOMAN.test(x) || MAN.test(x)).concat(all); // Miley Cyrus: a woman says one, non-binary the other
     // A group counts as women or men when everybody in it is one, or when it's called a girl group or a boy band.
@@ -174,7 +175,7 @@ const LISTS = {
     for (const [o, n] of Object.entries(others)) if (!nicked.has(key(o))) of.set(n, [...(of.get(n) ?? []), o]);
     const seen = new Set();
     return { source: "kworb.net/spotify/listeners.html: every artist with 500,000+ monthly listeners on Spotify; who they are from MusicBrainz and Wikidata", method: `Most listened to first. ${all.length} artists.`, nicknames: here(NICK.ARTISTS, all.map((a) => a.name)),
-      artists: all.map((a) => { const w = who.get(a.id), first = !seen.has(a.name); seen.add(a.name); return [a.name, Math.round(a.listeners / 1000), w.who, w.land, NICK.DEBUTS[a.name] ?? w.since, first ? (of.get(a.name) ?? []).slice(0, 12).join("|") : ""].join("\t").replace(/\t+$/, ""); }) };
+      artists: all.map((a) => { const w = who.get(a.id), first = !seen.has(a.name); seen.add(a.name); return [a.name, Math.round(a.listeners / 1000), NICK.FACTS[a.name]?.[0] || w.who, w.land, NICK.FACTS[a.name]?.[1] ?? w.since, first ? (of.get(a.name) ?? []).slice(0, 12).join("|") : ""].join("\t").replace(/\t+$/, ""); }) };
   },
   SONGS_250M() {
     const l = songs().filter((x) => x.n >= 250e6);

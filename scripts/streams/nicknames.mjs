@@ -43,7 +43,8 @@ export const ALBUMS = {
   "Folklore": "folklore by Taylor Swift", "Evermore": "evermore by Taylor Swift", Showgirl: "The Life of a Showgirl by Taylor Swift", "Life of a Showgirl": "The Life of a Showgirl by Taylor Swift", "Rise and Fall of a Midwest Princess": "The Rise and Fall of a Midwest Princess by Chappell Roan", "Midwest Princess": "The Rise and Fall of a Midwest Princess by Chappell Roan", "Igor": "IGOR by Tyler, The Creator", "Dookie": "Dookie by Green Day", "Blond": "Blonde by Frank Ocean", "The Eminem Show": "The Eminem Show by Eminem",
   "KPop Demon Hunters": "KPop Demon Hunters (Soundtrack from the Netflix Film) by KPop Demon Hunters Cast", "Guardians of the Galaxy": "Guardians of the Galaxy: Awesome Mix Vol. 1 by Various", "Minecraft": "Minecraft - Volume Alpha by C418", "Minecraft Soundtrack": "Minecraft - Volume Alpha by C418", "Undertale": "UNDERTALE Soundtrack by Toby Fox", "Undertale OST": "UNDERTALE Soundtrack by Toby Fox", "Clair Obscur": "Clair Obscur: Expedition 33 (Original Soundtrack) by Lorien Testard", "Expedition 33": "Clair Obscur: Expedition 33 (Original Soundtrack) by Lorien Testard",
 };
-/** When somebody's career in music began, where MusicBrainz counts a song from a TV show first. Each one read on their Wikipedia page. */
-export const DEBUTS = {
-  "Olivia Rodrigo": "2021", // Drivers License, 8 January 2021
+/** Where MusicBrainz and Wikidata aren't enough: [who, debut]. Each one read on their Wikipedia page, 29 Dec 2026. */
+export const FACTS = {
+  "Olivia Rodrigo": ["", "2021"], // Drivers License, 8 January 2021: her first single. MusicBrainz counts a song from a TV show
+  "Miley Cyrus": ["F"], "Demi Lovato": ["F"], "Hikaru Utada": ["F"], "Janelle Monáe": ["F"], // non-binary on both, and they go by she/her too
 };
