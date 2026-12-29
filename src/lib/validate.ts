@@ -1,7 +1,7 @@
 // The prompt-bank rules, shared by `npm test` (game.test.ts) and `node scripts/check.mjs` (for drafts).
 import type { Prompt } from "../data/prompts.ts";
 import JAMES from "../data/james.json" with { type: "json" };
-import { getList } from "./lists.ts";
+import { getList, getWorks } from "./lists.ts";
 import { index } from "./match.ts";
 import { judge, key, TIERS, validAnswers } from "./scoring.ts";
 
@@ -22,6 +22,9 @@ export function problems(p: Prompt): string[] {
   else if (p.hint?.toLowerCase().includes(top[0].text.toLowerCase())) out.push(`${at} the hint gives away the Play of the Game "${top[0].text}"`);
   for (const [short, full] of Object.entries(p.listAliases ?? {}))
     if (!valid.some((a) => key(a.text) === key(full))) out.push(`${at} listAliases "${short}" points at "${full}", which isn't an answer`);
+  // The music lists come with a number for every answer: one written by hand has to be on the list too, or it isn't true (any more).
+  const list = p.alsoValid && getList(p.alsoValid);
+  if (list && (list.stat || getWorks(p.alsoValid))) for (const a of p.answers) if (a.points && !(list.stat ? list.stat(a.text) : a.stat)) out.push(`${at} "${a.text}" isn't in ${p.alsoValid}: that list says it doesn't count`);
   const texts = p.answers.map((a) => a.text);
   for (const t of new Set(texts.filter((t, i) => texts.indexOf(t) !== i))) out.push(`${at} "${t}" is listed twice`);
   const owner = new Map<string, string>();

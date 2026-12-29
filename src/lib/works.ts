@@ -26,23 +26,28 @@ const ARTISTS = 4000;
 /** "Hello by Adele". */
 export const workName = (title: string, by: string) => `${title} by ${by}`;
 
+const split = (text: string) => text.split(/ by (?!.* by )/);
+
 /** Short, and every word in it is one that anybody might type: "Home", "I Love You". "Old Town Road" isn't, nobody types that by accident. */
 const easy = (w: string[]) => (w.length < 2 || w.join("").length < 10) && w.every((x) => /^\d+$/.test(x) || isGeneric(x) || isCommon(x));
 
 /** Builds the index of a songs or albums prompt, a little at a time like the others (match.ts). */
 export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index> {
   const at: Titles["at"] = new Map(), first: Titles["first"] = new Map(), artists: Titles["artists"] = new Map(), exact = new Map<string, Entry>(), valid: Answer[] = [];
-  const hand = new Map(p.answers.map((a) => [key(a.text), a]));
+  // "Golden by HUNTR/X" in prompts.ts is the list's "Golden" by HUNTR/X, EJAE and the rest.
+  const hand = new Map<string, { a: Answer; by: string }[]>(), here = new Set<Answer>();
+  for (const a of p.answers) { const [title, by = ""] = split(a.text), l = hand.get(key(title)); if (l) l.push({ a, by }); else hand.set(key(title), [{ a, by }]); }
   const { schooler, rare } = works.cut;
   let place = 0;
   for (const row of works.rows) {
     if (!(++place & 63)) yield;
     const [title, by, num, more, extra] = row.split("\t"), text = workName(title, by), k = key(text);
     const tier = place <= schooler ? "schooler" : place <= schooler + rare ? "rare" : "deep-cut";
-    const mine = hand.get(k), stat = works.say(num, extra), a: Answer = mine ? Object.assign(mine, { stat }) : { text, tier, points: POINTS[tier], stat };
+    const mine = hand.get(key(title))?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = works.say(num, extra), a: Answer = mine ? Object.assign(mine, { stat }) : { text, tier, points: POINTS[tier], stat };
     if (exact.has(k)) continue;
     const work: Work = { a, title, by, place: mine ? 0 : place };
     exact.set(k, { a, k, w: [], how: mine ? "exact" : "list", s: text });
+    if (mine) here.add(mine), exact.set(key(mine.text), exact.get(k)!);
     if (a.points) valid.push(a);
     for (const t of more ? [title, ...more.split("|")] : [title]) {
       const tk = key(t), same = at.get(tk);
@@ -56,11 +61,11 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     if (place <= ARTISTS) for (const x of [by, ...by.split(/ & |, /)]) if (!artists.has(key(x))) artists.set(key(x), x);
   }
   for (const [other, full] of [...Object.entries(p.listAliases ?? {}), ...p.answers.flatMap((a) => (a.aliases ?? []).map((x) => [x, a.text]))]) {
-    const e = exact.get(key(full)), work = e && at.get(key(full.split(/ by (?!.* by )/)[0]))?.find((x) => x.a === e.a), k = key(other);
+    const e = exact.get(key(full)), work = e && at.get(key(split(full)[0]))?.find((x) => x.a === e.a), k = key(other);
     if (work) at.set(k, [work, ...(at.get(k) ?? []).filter((x) => x !== work)]);
   }
   for (const a of p.answers) if (!exact.has(key(a.text))) { // a trap ("miss"), or one the source doesn't have (validate.ts won't let that through)
-    const [title, by = ""] = a.text.split(/ by (?!.* by )/), k = key(a.text), work: Work = { a, title, by, place: 0 };
+    const [title, by = ""] = split(a.text), k = key(a.text), work: Work = { a, title, by, place: 0 };
     exact.set(k, { a, k, w: [], how: "exact", s: a.text });
     if (a.points) valid.push(a);
     for (const t of [title, ...(a.aliases ?? [])]) at.set(key(t), [...(at.get(key(t)) ?? []), work]);
@@ -69,7 +74,7 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
 }
 
 /** Is that this artist? The title is right already, so part of the name ("Kendrick") or a typo in it is enough. */
-function isBy(work: Work, typed: string): boolean {
+function isBy(work: { by: string }, typed: string): boolean {
   const t = key(typed);
   if (!t) return false;
   for (const x of [work.by, ...work.by.split(/ & |, | feat\. /)]) {
