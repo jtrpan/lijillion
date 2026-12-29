@@ -780,7 +780,9 @@
       "Scheduling D&D",
       "Scheduling",
       "Nat 1s",
-      "Nat 1"
+      "Nat 1",
+      "volcano",
+      "grand wizard"
     ],
     "reject": [
       "Infinity Blade",
@@ -7847,7 +7849,8 @@
       "The mainland",
       "The continent",
       "Tomb of the General",
-      "Warehouse at the docks"
+      "Warehouse at the docks",
+      "the archive"
     ],
     "reject": [
       "Waterdeep",
@@ -7883,7 +7886,8 @@
       "time warden",
       "timelost",
       "shade",
-      "Tobu"
+      "Tobu",
+      "spectral direwolf"
     ],
     "reject": [
       "Beholder",
@@ -22463,7 +22467,15 @@
       "Fought the Custodian",
       "Cast spiritual weapon",
       "commanded the praetorian",
-      "tied down loose items"
+      "tied down loose items",
+      "smashed the robot core",
+      "mending on the gate",
+      "blessed people",
+      "guarded the boat",
+      "tried to talk to the reaver",
+      "paid the toll with a joke",
+      "blocked the doorway",
+      "wants diajosh dead"
     ],
     "reject": [
       "got married",
@@ -28233,7 +28245,8 @@
       "Gnomeo's nuke",
       "Nuke",
       "The parkour",
-      "Parkour"
+      "Parkour",
+      "wuxia's tea"
     ],
     "reject": [
       "Tarrasque",
@@ -28382,7 +28395,14 @@
       "Turned down General Tao's vow",
       "Refused the vow",
       "Roomed with Ren and DiaJosh",
-      "Roomed with Ren"
+      "Roomed with Ren",
+      "wore nexum clothes",
+      "spoke to the dead",
+      "charmed the praetorian",
+      "carried akio's body",
+      "decorated old betsy",
+      "got the deck of cards",
+      "refused the ferryman"
     ],
     "reject": [
       "stole a dragon"
@@ -28417,7 +28437,12 @@
       "Begged for a heal",
       "told gack about the blade",
       "dove after diajosh",
-      "died"
+      "died",
+      "pestered akio",
+      "proposed amputation",
+      "introduced shiori as his girlfriend",
+      "rushed back into the bathhouse",
+      "set the time"
     ],
     "reject": [
       "cast wish"
@@ -28454,7 +28479,11 @@
       "Got the Elemental Gem",
       "Elemental Gem",
       "took taos vow",
-      "died"
+      "died",
+      "scouted invisibly",
+      "read the ledger",
+      "got shanked by merrows",
+      "sampled the goo"
     ],
     "reject": [
       "tamed a dragon"
@@ -28474,7 +28503,9 @@
       "stolen by a bird",
       "scanned everyone",
       "got his name",
-      "grabbed by a bird"
+      "grabbed by a bird",
+      "held hostage",
+      "floated behind the invisible people"
     ],
     "reject": [
       "became king"
@@ -28576,7 +28607,14 @@
       "Fought the giant birds",
       "Fought the direwolves",
       "Held the rope",
-      "told the elders the truth"
+      "told the elders the truth",
+      "turned back the clock",
+      "shouted in the bathhouse",
+      "ate the explosion",
+      "blocked the arrow",
+      "took the shield",
+      "put on a ring",
+      "climbed out of the octopus"
     ],
     "reject": [
       "drove a car"
@@ -32829,7 +32867,8 @@
       "the shrine bell",
       "the wheelbarrow",
       "tendrils",
-      "nexum prisoner"
+      "nexum prisoner",
+      "the shade in the wheelbarrow"
     ],
     "reject": [
       "diajosh",
@@ -32862,7 +32901,8 @@
       "jelly",
       "pod room",
       "dead robot",
-      "burned hand"
+      "burned hand",
+      "barrels of water"
     ],
     "reject": [
       "the infinity blade",
@@ -32892,7 +32932,13 @@
       "burn marks",
       "spanking the cow",
       "the clearing",
-      "patrol"
+      "patrol",
+      "the bush disguise",
+      "the vote about lauriel",
+      "bodies for gold",
+      "the pigman's dad",
+      "phillipa invisible",
+      "skill challenge"
     ],
     "reject": [
       "grubble",
@@ -32982,7 +33028,9 @@
       "soundtrack",
       "explosion",
       "imposter",
-      "captured mage"
+      "captured mage",
+      "leave the women alone",
+      "the prisoner"
     ],
     "reject": [
       "Old Betsy",
@@ -33031,7 +33079,10 @@
       "people",
       "feast",
       "roofies",
-      "spiked drink"
+      "spiked drink",
+      "the monks' food",
+      "ren biting a skeleton",
+      "the octopus drinking fenta-fuel"
     ],
     "reject": [
       "McDonald's",
@@ -33134,7 +33185,14 @@
       "window",
       "apothecary",
       "antidote",
-      "zhonyas"
+      "zhonyas",
+      "villagers with farm tools",
+      "hold person on akio",
+      "phillipa's antidote",
+      "garrick getting healed less",
+      "aurelin running upstairs",
+      "the box of tea",
+      "ren tanking a hit"
     ],
     "reject": [
       "Old Betsy",
@@ -33157,7 +33215,9 @@
       "hourglass",
       "waterfall",
       "ledger",
-      "dead army"
+      "dead army",
+      "the railing",
+      "levelling up"
     ],
     "reject": [
       "Tobu",
@@ -33209,7 +33269,10 @@
       "moonstone",
       "hatman",
       "handshake",
-      "audit"
+      "audit",
+      "the verity lies",
+      "akio betraying us",
+      "josh joining as king vonathon"
     ],
     "reject": [
       "merrows",
@@ -33236,7 +33299,9 @@
       "loose items",
       "flaming sphere",
       "the vote",
-      "mermaid"
+      "mermaid",
+      "phillipa saving garrick",
+      "garrick wants diajosh dead"
     ],
     "reject": [
       "wuxia",
@@ -33268,7 +33333,9 @@
       "flowers",
       "golden chair",
       "eyes closed",
-      "prayer"
+      "prayer",
+      "sharing rooms",
+      "the nat 1"
     ],
     "reject": [
       "tobu",
@@ -33350,7 +33417,11 @@
       "gelatinous cube",
       "rotting smell",
       "wheelbarrow",
-      "aurelin and grubble"
+      "aurelin and grubble",
+      "ren eating a guy",
+      "tobu cutting a guy in half",
+      "std",
+      "the vats"
     ],
     "reject": [
       "infinity blade",
@@ -33373,7 +33444,9 @@
       "liquor",
       "the fifth question",
       "memories",
-      "flawless"
+      "flawless",
+      "aurelin's sleeping bag",
+      "lucy the scholar"
     ],
     "reject": [
       "infinity blade",
@@ -33418,7 +33491,10 @@
       "palace",
       "watchtower",
       "memory banks",
-      "timeline"
+      "timeline",
+      "skrolk's missile",
+      "garrick's pod",
+      "tendrils"
     ],
     "reject": [
       "piston door",
@@ -33473,7 +33549,8 @@
       "Crota's maze",
       "Crota",
       "Initiative zero",
-      "Rolling a zero"
+      "Rolling a zero",
+      "ren guiding"
     ],
     "reject": [
       "custodian",
@@ -33502,7 +33579,8 @@
       "All the walking",
       "Walking",
       "temporal instability",
-      "outer ring"
+      "outer ring",
+      "ren going first"
     ],
     "reject": [
       "jester",
@@ -33522,7 +33600,11 @@
       "tea",
       "rope",
       "lalalalala",
-      "mordekaiser"
+      "mordekaiser",
+      "aurelin saving nina",
+      "garrick saving phillipa",
+      "villagers healing aurelin",
+      "the golem"
     ],
     "reject": [
       "piston door",
@@ -33540,7 +33622,8 @@
       "threw braedan off a cliff",
       "owl",
       "flying horse",
-      "promised to stay good"
+      "promised to stay good",
+      "sent a warning"
     ],
     "reject": [
       "body double",
@@ -33561,7 +33644,8 @@
       "murder suspect",
       "synchronised swimming",
       "snacks",
-      "spaceius"
+      "spaceius",
+      "garrick coming back"
     ],
     "reject": [
       "masla",
@@ -33582,7 +33666,8 @@
       "blood",
       "turan",
       "desert scout",
-      "no doors"
+      "no doors",
+      "promise to be good"
     ],
     "reject": [
       "skrolk",
@@ -33603,7 +33688,8 @@
       "tsunami",
       "akio",
       "frost",
-      "mcdonalds"
+      "mcdonalds",
+      "the cold hand"
     ],
     "reject": [
       "phillipa",
@@ -33625,7 +33711,10 @@
       "portrait",
       "meetings",
       "his mother",
-      "stormy night"
+      "stormy night",
+      "lost city meetings",
+      "never leaving the island",
+      "millions dying"
     ],
     "reject": [
       "akio",
@@ -33649,7 +33738,11 @@
       "xavier",
       "vesper",
       "faceless",
-      "assassins"
+      "assassins",
+      "vesper rearing",
+      "garrick's hammer up his ass",
+      "biting a corpse",
+      "directions to jinhai"
     ],
     "reject": [
       "masla",
@@ -33673,7 +33766,11 @@
       "girlfriend",
       "biceps",
       "underwater",
-      "voice in his head"
+      "voice in his head",
+      "told ren the butcher",
+      "held his biceps",
+      "laughed in the shrine",
+      "encouraged ren to eat"
     ],
     "reject": [
       "killed akio",
@@ -33701,7 +33798,18 @@
       "nina",
       "handshake",
       "swapping clothes",
-      "hush money"
+      "hush money",
+      "the rat's offer",
+      "double pay for lucy",
+      "freeing nina",
+      "the old betsy promise",
+      "promising wuxia",
+      "raidriar promising to be good",
+      "the butcher for his life",
+      "horse money",
+      "job at the docks",
+      "throwing the blade in the volcano",
+      "telling grubble a story"
     ],
     "reject": [
       "annabelle",
@@ -33748,7 +33856,9 @@
       "robot horse",
       "wolves",
       "petted",
-      "whore chester"
+      "whore chester",
+      "riding to save spaceius",
+      "left at the clock tower"
     ],
     "reject": [
       "annabelle",
@@ -33819,7 +33929,14 @@
       "healed ren",
       "slowest runner",
       "bathroom",
-      "story"
+      "story",
+      "mother of takeda",
+      "warned about pigmen",
+      "garrick protected her",
+      "spoke well of shen",
+      "asked about the avatar",
+      "explained things to the villagers",
+      "visited the lost city"
     ],
     "reject": [
       "nina",
@@ -33927,7 +34044,10 @@
       "Alex's hype",
       "Overpromising",
       "The backstory PDFs",
-      "PDF"
+      "PDF",
+      "the campfire man",
+      "four lies",
+      "the three realms"
     ],
     "reject": [
       "annabelle",
@@ -33947,7 +34067,9 @@
       "scroll",
       "drawer",
       "shade",
-      "pods"
+      "pods",
+      "shade in wheelbarrow",
+      "the palace"
     ],
     "reject": [
       "annabelle",
@@ -33969,7 +34091,9 @@
       "acid",
       "bribe",
       "tea",
-      "expedition"
+      "expedition",
+      "raidriar bribing tentacle",
+      "the girl being sold"
     ],
     "reject": [
       "annabelle",
@@ -34557,7 +34681,12 @@
       "half plate",
       "unchaining nina",
       "needles",
-      "fight raidriar"
+      "fight raidriar",
+      "ren touching the throne",
+      "the ferryman",
+      "the hand on the cliff",
+      "more hints",
+      "diajosh coming with us"
     ],
     "reject": [
       "Dragon",
@@ -34587,7 +34716,15 @@
       "king of the north",
       "wuxias bell",
       "purification compound",
-      "akios secret"
+      "akios secret",
+      "why the city emptied",
+      "who built the abomination",
+      "masla",
+      "moonstone",
+      "the person who fell from the sky",
+      "the bronze bell",
+      "why ren didn't drink",
+      "the great warrior"
     ],
     "reject": [
       "Dragon",
@@ -34679,7 +34816,9 @@
       "rust monsters",
       "demon queen",
       "qhrotch",
-      "finn"
+      "finn",
+      "lady shiori",
+      "panda"
     ],
     "reject": [
       "Dragon",
