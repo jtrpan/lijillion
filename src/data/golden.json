@@ -33386,5 +33386,128 @@
       "Lost a game",
       "Road trip"
     ]
+  },
+  "sanad-moment": {
+    "accept": [
+      "rogers",
+      "no berke allowed",
+      "halal",
+      "carney",
+      "faker",
+      "paintball",
+      "royal rooster",
+      "destiny died",
+      "hostage",
+      "what boyfriend"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Won a game",
+      "Birthday",
+      "Cried",
+      "Being late",
+      "Cooking",
+      "Road trip"
+    ]
+  },
+  "jamie-moment": {
+    "accept": [
+      "sauber jersey",
+      "top karting",
+      "punch machine",
+      "fried chicken in japan",
+      "bidet",
+      "time machine",
+      "67 cats",
+      "urinal",
+      "osmows",
+      "fist bump"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Won a game",
+      "Birthday",
+      "Cried",
+      "Being late",
+      "Cooking",
+      "Road trip"
+    ]
+  },
+  "braedan-moment": {
+    "accept": [
+      "whisper mission",
+      "mime",
+      "cabinet",
+      "bus crash",
+      "hadjar",
+      "dryer sheets",
+      "paternity leave",
+      "restraining order",
+      "team rocket",
+      "british descendants"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Won a game",
+      "Birthday",
+      "Cried",
+      "Being late",
+      "Cooking",
+      "Road trip",
+      "Jumped off a bridge"
+    ]
+  },
+  "matt-moment": {
+    "accept": [
+      "sat on his mic",
+      "uninstalled siege",
+      "olive garden",
+      "crying baby",
+      "broken seat",
+      "iceland",
+      "paper.io",
+      "gucci belt",
+      "bear league",
+      "donowalled"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Won a game",
+      "Birthday",
+      "Cried",
+      "Being late",
+      "Cooking",
+      "Road trip",
+      "Beer",
+      "Bear"
+    ]
+  },
+  "james-moment": {
+    "accept": [
+      "final shape",
+      "1am monster",
+      "montreal gp",
+      "gacha",
+      "james chair",
+      "bmw museum",
+      "banana peel",
+      "kirk",
+      "social credit",
+      "van flupen"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Won a game",
+      "Birthday",
+      "Cried",
+      "Being late",
+      "Cooking",
+      "Road trip"
+    ]
   }
 }
