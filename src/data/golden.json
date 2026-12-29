@@ -34994,5 +34994,98 @@
       "breathe underwater",
       "asdfgh"
     ]
+  },
+  "campaign-family": {
+    "accept": [
+      "wuxia",
+      "takeda",
+      "takedas mom",
+      "ninas mom",
+      "akios family",
+      "lisa",
+      "xaviers sister",
+      "phillipas dad",
+      "aurelins husband",
+      "maslas mom",
+      "the pigmans dad",
+      "rens brother"
+    ],
+    "reject": [
+      "mother",
+      "father",
+      "sister",
+      "brother",
+      "aunt",
+      "uncle",
+      "grandma",
+      "cousin",
+      "dad",
+      "annabelle",
+      "queen elowen",
+      "house aldren",
+      "asdfgh"
+    ]
+  },
+  "campaign-head-trouble": {
+    "accept": [
+      "nina",
+      "shiori",
+      "maslas tea",
+      "the hatman",
+      "sirens",
+      "fentanyl octopus",
+      "moonlight chamber",
+      "eat eat eat",
+      "barley tea",
+      "berke got roofied",
+      "red virus",
+      "zone of truth",
+      "the mages watching through their eyes"
+    ],
+    "reject": [
+      "mushrooms",
+      "love potion",
+      "wine",
+      "vampire",
+      "witch",
+      "alcohol",
+      "ghost",
+      "snake",
+      "beer",
+      "annabelle",
+      "asdfgh"
+    ]
+  },
+  "campaign-no-name": {
+    "accept": [
+      "hatman",
+      "the butcher",
+      "the ferryman",
+      "the farmer",
+      "ninas mom",
+      "the jester",
+      "the rat",
+      "the frog",
+      "the dying stranger",
+      "the hooded man by the campfire",
+      "the exploding shade",
+      "the red haired woman"
+    ],
+    "reject": [
+      "wizard",
+      "bartender",
+      "thief",
+      "queen",
+      "witch",
+      "soldier",
+      "old man",
+      "takeda",
+      "akio",
+      "nina",
+      "masla",
+      "annabelle",
+      "asdfgh",
+      "the stablekeeper"
+    ]
   }
 }
