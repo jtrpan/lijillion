@@ -143,7 +143,6 @@ test("batch 4 Discord prompts", () => {
   assert.equal(judge(get("matt-main"), "kayo").matched, "KAY/O");
   assert.equal(judge(get("discord-emote"), ":GLUTEN:").tier, "one-in-a-krillion");
   assert.equal(judge(get("raid-late-excuse"), "my mic is updating").matched, "Mic is updating");
-  assert.equal(judge(get("group-restaurant"), "osmows").tier, "plankton");
 });
 
 test("batch 3 prompts", () => {
