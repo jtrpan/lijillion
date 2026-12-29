@@ -577,7 +577,8 @@ const TITLE = /^(princess|prince|fire lord|lord|lady|king|queen|uncle|aunt|aunti
 /** On prompts about everyday things (`nouns`), a word for how the thing looks or how old it is changes nothing:
  *  "antique mirror" is a mirror and "fake plant" a plant. Never a colour, a food word or a brand: those make other things. */
 const LOOKS = /^(antique|vintage|retro|old|wooden|wood|metal|framed|decorative|fake|faux|signed|autographed|custom|homemade|big|large|giant|huge|small|little|tiny|mini|spare|extra)$/;
-const GAME = / (?:(?:video|card|board|party|drinking|racing) )?game$/;
+/** "Twister game" on a prompt that asks for a game is Twister, and "Morbid podcast" is Morbid where it asks for a podcast. */
+const TAILS: [asks: RegExp, tail: RegExp][] = [[/\bgames?\b/i, / (?:(?:video|card|board|party|drinking|racing) )?game$/], [/\bpodcasts?\b/i, / (?:podcast|pod)$/]];
 /**
  * "Princess Azula", "Uncle Iroh", "Fire Lord Ozai", "Mega Charizard": a title or form IN FRONT of an answer counts.
  * The name has to come last, so "Zuko's uncle" is no Zuko (James: you need to know his name). `sure`: the rest must
@@ -633,10 +634,10 @@ export function match(p: Prompt, input: string, extra = true): Match {
   if (ni.kind !== "none") return ni;
   const f = fuzzy(ix, k, iw, p.names === "people" || p.names === "cast");
   if (f.kind !== "none") return f;
-  // "Twister game" on a prompt that asks for a game is Twister. Exact forms only, and never on the 225k-game list, where
-  // some game is always called that.
-  if (extra && ix.size < 10_000 && /\bgames?\b/i.test(p.prompt) && GAME.test(norm(input))) {
-    const g = match(p, norm(input).replace(GAME, ""), false);
+  // Exact forms only, and never on the 225k-game list, where some game is always called that.
+  const tail = extra && ix.size < 10_000 && TAILS.find(([asks, t]) => asks.test(p.prompt) && t.test(norm(input)));
+  if (tail) {
+    const g = match(p, norm(input).replace(tail[1], ""), false);
     if (g.kind === "hit" && SURE.includes(g.how)) return g;
   }
   // Last resort, after a typo fix of the whole thing failed: extra words + a typo ("Princess Azulla").

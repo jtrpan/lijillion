@@ -31,10 +31,10 @@ const js = JSON.stringify;
 function answers(): Plugin {
   const veiled = (x: unknown) => js(unveil(js(x)));
   const file = (lines: string[], head = "", tail = "") => { const text = `${head}${lines.join("\n")}\n${tail}`, v = sha(text).slice(0, 6); return { v, text: `//${v}\n${text}` }; };
-  type List = { name: string; shortForms?: string; say?: string; tiers?: Record<string, string[]>; exact?: string[]; aliases?: Record<string, string>; works?: string[]; artists?: string[] };
+  type List = { name: string; shortForms?: string; say?: string; known?: number; tiers?: Record<string, string[]>; exact?: string[]; aliases?: Record<string, string>; works?: string[]; artists?: string[] };
   const cut = <T,>(l: T[], n = 1500) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, (i + 1) * n));
-  const pieces = ({ name, shortForms, say, tiers = {}, exact = [], aliases = {}, works = [], artists = [] }: List) => [
-    { name, shortForms, say, tiers: {} }, // where it came from (source, date, query) stays in src/data/lists
+  const pieces = ({ name, shortForms, say, known, tiers = {}, exact = [], aliases = {}, works = [], artists = [] }: List) => [
+    { name, shortForms, say, known, tiers: {} }, // where it came from (source, date, query) stays in src/data/lists
     ...Object.entries(tiers).flatMap(([t, names]) => cut(names).map((x) => ({ tiers: { [t]: x } }))),
     ...cut(exact).map((x) => ({ exact: x })),
     ...cut(works).map((x) => ({ works: x })),

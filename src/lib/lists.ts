@@ -15,6 +15,8 @@ export interface ListFile {
   exact?: string[];
   aliases?: Record<string, string>;
   shortForms?: "nicknames" | "surnames" | "names";
+  /** How many of its best known count by one everyday word, on a prompt with `names: "titles"`. */
+  known?: number;
   /** Songs or albums instead of tiers (scripts/sources/streams.mjs), most streamed first: "title\tartist\tnumber\tother titles|…\textra". */
   works?: string[];
   /** What to say about one: {s} is the number as streams in millions ("1.9 billion"), {n} the number as it is, {x} the extra. */
@@ -26,7 +28,7 @@ export interface ListFile {
 const LISTS = new Map<string, Tiered>(), WORKS = new Map<string, Works>(), ARTISTS = new Map<string, string[][]>();
 export function registerList(f: ListFile) {
   const { name, works, artists, say = "" } = f;
-  LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: f.aliases ?? {}, shortForms: f.shortForms });
+  LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: f.aliases ?? {}, shortForms: f.shortForms, known: f.known });
   if (works) WORKS.set(name, { rows: works, cut: shape(works.length), say: (n, x = "") => say.replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
   if (artists) ARTISTS.set(name, artists.map((r) => r.split("\t")));
 }
