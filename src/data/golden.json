@@ -33390,5 +33390,48 @@
       "Cooking",
       "Pancakes"
     ]
+  },
+  "alex-moment": {
+    "accept": [
+      "banjo",
+      "squirrel",
+      "measuring tape",
+      "fifty salmon roses",
+      "emoji movie",
+      "raisins",
+      "momo",
+      "torpedo"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Arrest",
+      "Birthday",
+      "Won",
+      "Cried",
+      "Cooking",
+      "Road trip"
+    ]
+  },
+  "josh-moment": {
+    "accept": [
+      "bought a sword",
+      "iced capp",
+      "silas darkmoon",
+      "smelling toast",
+      "karambit",
+      "teemo pin",
+      "good bros blow bros"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Birthday",
+      "Won",
+      "Cried",
+      "Coffee",
+      "Lost a game",
+      "Road trip"
+    ]
   }
 }
