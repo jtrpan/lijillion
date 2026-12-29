@@ -7934,7 +7934,9 @@
       "Tripwire",
       "Pigmen tripwire",
       "Detonator",
-      "Nexum detonator"
+      "Nexum detonator",
+      "spell refueling ring",
+      "renos hat"
     ],
     "reject": [
       "Bag of Holding",
@@ -22507,7 +22509,11 @@
       "Looney Tunes",
       "Bugs Bunny",
       "DOOM",
-      "Doom"
+      "Doom",
+      "truke",
+      "crotas maze",
+      "black ops",
+      "minecraft"
     ],
     "reject": [
       "harry potter",
@@ -24765,6 +24771,414 @@
       "Microphone",
       "Mozart",
       "Karen"
+    ]
+  },
+  "song-250m": {
+    "accept": [
+      "mr brightside",
+      "hello adele",
+      "Dreams by Fleetwood Mac",
+      "bohemian rapsody",
+      "Somebody That I Used to Know",
+      "never gonna give you up",
+      "gangnam style",
+      "country roads",
+      "Despacito",
+      "99 Luftballons",
+      "Du Hast",
+      "夜に駆ける",
+      "How You Like That",
+      "Sandstorm",
+      "Take On Me - a-ha",
+      "Billie Eilish - bad guy"
+    ],
+    "ask": [
+      "window",
+      "pizza"
+    ],
+    "reject": [
+      "Adele",
+      "Taylor Swift",
+      "hello by drake",
+      "Trogdor",
+      "asdfgh",
+      "song"
+    ]
+  },
+  "song-pre-2010": {
+    "accept": [
+      "smells like teen spirit",
+      "halo theme",
+      "axel f",
+      "Crazy by Gnarls Barkley",
+      "stairway to heaven",
+      "take on me",
+      "dragostea din tei",
+      "numa numa",
+      "through the fire and flames",
+      "hey ya",
+      "la bamba",
+      "99 red balloons",
+      "tubthumping"
+    ],
+    "reject": [
+      "Shape of You",
+      "Uptown Funk",
+      "Queen",
+      "asdfgh",
+      "Espresso"
+    ]
+  },
+  "song-2025-2026": {
+    "accept": [
+      "golden",
+      "ordinary",
+      "the fate of ophelia",
+      "manchild",
+      "dtmf",
+      "abracadabra by lady gaga",
+      "soda pop",
+      "lumiere"
+    ],
+    "reject": [
+      "APT.",
+      "birds of a feather",
+      "die with a smile",
+      "espresso",
+      "blinding lights",
+      "Sabrina Carpenter"
+    ]
+  },
+  "song-with-a-feature": {
+    "accept": [
+      "uptown funk",
+      "starboy",
+      "see you again",
+      "empire state of mind",
+      "airplanes",
+      "get lucky",
+      "Giants by True Damage",
+      "despacito",
+      "stan",
+      "gangsta's paradise",
+      "numb/encore",
+      "walk this way"
+    ],
+    "reject": [
+      "Bohemian Rhapsody by Queen",
+      "Eminem",
+      "asdfgh"
+    ]
+  },
+  "artist-5m-listeners": {
+    "accept": [
+      "gaga",
+      "biggie",
+      "tupac",
+      "the weekend",
+      "kanye",
+      "beatles",
+      "pink",
+      "MCR",
+      "slim shady",
+      "guns and roses",
+      "acdc",
+      "2pac",
+      "lol",
+      "black pink",
+      "bts",
+      "beyonce",
+      "jay z",
+      "asap rocky",
+      "hans zimmer",
+      "mozart"
+    ],
+    "ask": [
+      "olivia",
+      "tyler"
+    ],
+    "reject": [
+      "Toby Fox",
+      "BABYMETAL",
+      "my dad",
+      "Hello",
+      "asdfgh"
+    ]
+  },
+  "female-artist-500k": {
+    "accept": [
+      "shakira",
+      "babymonster",
+      "aespa",
+      "blackpink",
+      "spice girls",
+      "cher",
+      "enya",
+      "björk",
+      "avril",
+      "carly rae jepsen",
+      "alanis morissette",
+      "miku",
+      "destiny's child",
+      "dolly parton",
+      "loreen",
+      "lisa from blackpink",
+      "jennie blackpink",
+      "lisa singer",
+      "miley cyrus",
+      "demi lovato",
+      "dua lipa",
+      "reba mcentire"
+    ],
+    "reject": [
+      "Drake",
+      "Coldplay",
+      "Sam Smith",
+      "asdfgh"
+    ],
+    "ask": [
+      "lisa"
+    ]
+  },
+  "male-artist-500k": {
+    "accept": [
+      "bieber",
+      "bts",
+      "biggie",
+      "weird al",
+      "toby fox",
+      "dwayne johnson",
+      "kendrick",
+      "stromae",
+      "j balvin",
+      "elvis",
+      "deadmau5"
+    ],
+    "reject": [
+      "Rihanna",
+      "BLACKPINK",
+      "ABBA",
+      "asdfgh"
+    ]
+  },
+  "artist-not-from-us": {
+    "accept": [
+      "nickelback",
+      "rammstein",
+      "babymetal",
+      "bts",
+      "aespa",
+      "daft punk",
+      "the tragically hip",
+      "stromae",
+      "21 savage",
+      "nicki minaj",
+      "ado",
+      "måneskin",
+      "sabaton",
+      "avril lavigne",
+      "the beatles",
+      "rosalia",
+      "céline dion",
+      "björk"
+    ],
+    "reject": [
+      "Taylor Swift",
+      "Metallica",
+      "Zach Bryan",
+      "asdfgh",
+      "The Neighbourhood"
+    ]
+  },
+  "artist-not-from-korea": {
+    "accept": [
+      "drake",
+      "metallica",
+      "rammstein",
+      "katseye",
+      "toby fox",
+      "alexisonfire",
+      "ado",
+      "lisa blackpink",
+      "rush band",
+      "The Who",
+      "muse band"
+    ],
+    "reject": [
+      "BLACKPINK",
+      "aespa",
+      "BTS",
+      "PSY",
+      "asdfgh"
+    ],
+    "ask": [
+      "lisa",
+      "rush",
+      "muse"
+    ]
+  },
+  "artist-since-2021": {
+    "accept": [
+      "olivia rodrigo",
+      "newjeans",
+      "babymonster",
+      "huntrix",
+      "illit",
+      "ive",
+      "katseye",
+      "ice spice",
+      "d4vd",
+      "rosé",
+      "lisa from blackpink",
+      "nayeon",
+      "jungkook",
+      "addison rae",
+      "huntrix"
+    ],
+    "reject": [
+      "aespa",
+      "Drake",
+      "Billie Eilish",
+      "Chappell Roan",
+      "asdfgh"
+    ]
+  },
+  "podcast": {
+    "accept": [
+      "joe rogan",
+      "jre",
+      "serial",
+      "hardcore history",
+      "theo von",
+      "32 thoughts",
+      "spittin' chiclets",
+      "critical role",
+      "mbmbam",
+      "casefile",
+      "conan o'brien",
+      "stuff you should know",
+      "p1 with matt and tommy",
+      "The Read"
+    ],
+    "reject": [
+      "ottawa",
+      "bananas",
+      "james",
+      "Taylor Swift",
+      "asdfgh"
+    ],
+    "ask": [
+      "commons",
+      "read"
+    ]
+  },
+  "album-1m-streams": {
+    "accept": [
+      "thriller",
+      "white album",
+      "ttpd",
+      "good kid maad city",
+      "ok computer",
+      "dookie",
+      "nevermind",
+      "sgt pepper",
+      "2112 by rush",
+      "fully completely",
+      "21 by adele",
+      "minecraft soundtrack",
+      "whats the story morning glory",
+      "in rainbows",
+      "igor",
+      "drip by babymonster"
+    ],
+    "ask": [
+      "home",
+      "love"
+    ],
+    "reject": [
+      "Michael Jackson",
+      "asdfgh",
+      "thriller by drake"
+    ]
+  },
+  "album-250m-streams": {
+    "accept": [
+      "divide",
+      "ttpd",
+      "rumours",
+      "hybrid theory",
+      "thriller",
+      "dark side",
+      "1989",
+      "views",
+      "minecraft",
+      "american idiot",
+      "the eminem show"
+    ],
+    "reject": [
+      "Ed Sheeran",
+      "asdfgh",
+      "rumours by adele"
+    ]
+  },
+  "album-2026": {
+    "accept": [
+      "iceman",
+      "arirang",
+      "gta 6 album",
+      "lemonade by aespa",
+      "choom",
+      "dandelion by ella langley",
+      "the great divide by noah kahan",
+      "deltarune",
+      "kiss all the time. disco, occasionally",
+      "the romantic by bruno mars",
+      "deadline by blackpink"
+    ],
+    "reject": [
+      "1989",
+      "Taylor Swift",
+      "the life of a showgirl",
+      "asdfgh",
+      "debi tirar mas fotos"
+    ]
+  },
+  "album-over-20-tracks": {
+    "accept": [
+      "white album",
+      "scorpion",
+      "the wall",
+      "undertale",
+      "hamilton",
+      "mellon collie",
+      "minecraft",
+      "tommy by the who",
+      "sos by sza",
+      "un verano sin ti",
+      "now that's what i call music 50",
+      "gta vi album"
+    ],
+    "reject": [
+      "Thriller",
+      "Abbey Road",
+      "Drake",
+      "asdfgh"
+    ]
+  },
+  "album-under-6-tracks": {
+    "accept": [
+      "wish you were here by pink floyd",
+      "animals by pink floyd",
+      "tubular bells",
+      "kind of blue",
+      "a love supreme",
+      "close to the edge"
+    ],
+    "reject": [
+      "Thriller",
+      "Pink Floyd",
+      "The Wall",
+      "asdfgh"
     ]
   },
   "music-genre": {
@@ -31544,7 +31958,8 @@
       "ezreal",
       "sett",
       "brambleback",
-      "blue sentinel"
+      "blue sentinel",
+      "ancient sentinel"
     ],
     "reject": [
       "lux",
@@ -33057,7 +33472,9 @@
       "Feeling like a Destiny raid",
       "Koregos",
       "All the walking",
-      "Walking"
+      "Walking",
+      "temporal instability",
+      "outer ring"
     ],
     "reject": [
       "jester",
@@ -33927,412 +34344,138 @@
       "Covid"
     ]
   },
-  "album-250m-streams": {
+  "campaign-dm-threat": {
     "accept": [
-      "divide",
-      "ttpd",
-      "rumours",
-      "hybrid theory",
-      "thriller",
-      "dark side",
-      "1989",
-      "views",
-      "minecraft",
-      "american idiot",
-      "the eminem show"
+      "ren dies",
+      "volcano",
+      "dont turn around",
+      "attendance is mandatory",
+      "grubble has the blade",
+      "helen keller",
+      "pigmen",
+      "pvp",
+      "rise of the grand wizard",
+      "rat king",
+      "time stop",
+      "+2 arrow",
+      "diddy",
+      "word count record",
+      "goonerlympics"
     ],
     "reject": [
-      "Ed Sheeran",
-      "asdfgh",
-      "rumours by adele"
+      "Dragon",
+      "Goblin",
+      "Death",
+      "Trap",
+      "Curse",
+      "Zombies",
+      "Poison"
     ]
   },
-  "artist-5m-listeners": {
+  "campaign-wish": {
     "accept": [
-      "gaga",
-      "biggie",
-      "tupac",
-      "the weekend",
-      "kanye",
-      "beatles",
-      "pink",
-      "MCR",
-      "slim shady",
-      "guns and roses",
-      "acdc",
-      "2pac",
-      "lol",
-      "black pink",
-      "bts",
-      "beyonce",
-      "jay z",
-      "asap rocky",
-      "hans zimmer",
-      "mozart"
-    ],
-    "ask": [
-      "olivia",
-      "tyler"
+      "half plate",
+      "no hints",
+      "horse",
+      "flying boots",
+      "sex partner",
+      "escort lucy",
+      "wizard",
+      "combining two rings",
+      "timezones",
+      "side campaign",
+      "no force damage",
+      "undeafen"
     ],
     "reject": [
-      "Toby Fox",
-      "BABYMETAL",
-      "my dad",
-      "Hello",
-      "asdfgh"
+      "Gold",
+      "Sword",
+      "Potion",
+      "Money",
+      "Magic",
+      "Shield",
+      "Food",
+      "Dragon"
     ]
   },
-  "artist-not-from-korea": {
+  "campaign-roast": {
     "accept": [
-      "drake",
-      "metallica",
-      "rammstein",
-      "katseye",
-      "toby fox",
-      "alexisonfire",
-      "ado",
-      "lisa blackpink",
-      "rush band",
-      "The Who",
-      "muse band"
+      "bad dm",
+      "whore",
+      "berke is gay",
+      "hot chick",
+      "my little pony",
+      "victim complex",
+      "bus crash",
+      "love hotel",
+      "captain israel",
+      "bestiality",
+      "3rd language",
+      "grubble std",
+      "ferrari",
+      "zanzibar"
     ],
     "reject": [
-      "BLACKPINK",
-      "aespa",
-      "BTS",
-      "PSY",
-      "asdfgh"
-    ],
-    "ask": [
-      "lisa",
-      "rush",
-      "muse"
+      "Stupid",
+      "Ugly",
+      "Fat",
+      "Idiot",
+      "Loser",
+      "Noob"
     ]
   },
-  "artist-not-from-us": {
+  "campaign-prep": {
     "accept": [
-      "nickelback",
-      "rammstein",
-      "babymetal",
-      "bts",
-      "aespa",
-      "daft punk",
-      "the tragically hip",
-      "stromae",
-      "21 savage",
-      "nicki minaj",
-      "ado",
-      "måneskin",
-      "sabaton",
-      "avril lavigne",
-      "the beatles",
-      "rosalia",
-      "céline dion",
-      "björk"
+      "character sheets",
+      "when is good",
+      "stat rolls",
+      "warlock",
+      "session 0",
+      "aug 17",
+      "mecha horse",
+      "world map",
+      "irl dnd",
+      "racism",
+      "63",
+      "dog birthday",
+      "rat king",
+      "slaughtering grounds"
     ],
     "reject": [
-      "Taylor Swift",
-      "Metallica",
-      "Zach Bryan",
-      "asdfgh",
-      "The Neighbourhood"
+      "Dragon",
+      "Sword",
+      "Dice",
+      "Snacks",
+      "Pizza",
+      "Rogue",
+      "Wizard",
+      "Beer"
     ]
   },
-  "artist-since-2021": {
+  "campaign-plan": {
     "accept": [
-      "olivia rodrigo",
-      "newjeans",
-      "babymonster",
-      "huntrix",
-      "illit",
-      "ive",
-      "katseye",
-      "ice spice",
-      "d4vd",
-      "rosé",
-      "lisa from blackpink",
-      "nayeon",
-      "jungkook",
-      "addison rae",
-      "huntrix"
+      "invisibility",
+      "split the party",
+      "percy",
+      "vog",
+      "ring the bell",
+      "4 suns",
+      "tattoo",
+      "dimension door",
+      "perception checks",
+      "sell lucy",
+      "hitmarker",
+      "hawk",
+      "community service"
     ],
     "reject": [
-      "aespa",
-      "Drake",
-      "Billie Eilish",
-      "Chappell Roan",
-      "asdfgh"
-    ]
-  },
-  "female-artist-500k": {
-    "accept": [
-      "shakira",
-      "babymonster",
-      "aespa",
-      "blackpink",
-      "spice girls",
-      "cher",
-      "enya",
-      "björk",
-      "avril",
-      "carly rae jepsen",
-      "alanis morissette",
-      "miku",
-      "destiny's child",
-      "dolly parton",
-      "loreen",
-      "lisa from blackpink",
-      "jennie blackpink",
-      "lisa singer",
-      "miley cyrus",
-      "demi lovato",
-      "dua lipa",
-      "reba mcentire"
-    ],
-    "reject": [
-      "Drake",
-      "Coldplay",
-      "Sam Smith",
-      "asdfgh"
-    ],
-    "ask": [
-      "lisa"
-    ]
-  },
-  "male-artist-500k": {
-    "accept": [
-      "bieber",
-      "bts",
-      "biggie",
-      "weird al",
-      "toby fox",
-      "dwayne johnson",
-      "kendrick",
-      "stromae",
-      "j balvin",
-      "elvis",
-      "deadmau5"
-    ],
-    "reject": [
-      "Rihanna",
-      "BLACKPINK",
-      "ABBA",
-      "asdfgh"
-    ]
-  },
-  "podcast": {
-    "accept": [
-      "joe rogan",
-      "jre",
-      "serial",
-      "hardcore history",
-      "theo von",
-      "32 thoughts",
-      "spittin' chiclets",
-      "critical role",
-      "mbmbam",
-      "casefile",
-      "conan o'brien",
-      "stuff you should know",
-      "p1 with matt and tommy",
-      "The Read"
-    ],
-    "reject": [
-      "ottawa",
-      "bananas",
-      "james",
-      "Taylor Swift",
-      "asdfgh"
-    ],
-    "ask": [
-      "commons",
-      "read"
-    ]
-  },
-  "song-with-a-feature": {
-    "accept": [
-      "uptown funk",
-      "starboy",
-      "see you again",
-      "empire state of mind",
-      "airplanes",
-      "get lucky",
-      "Giants by True Damage",
-      "despacito",
-      "stan",
-      "gangsta's paradise",
-      "numb/encore",
-      "walk this way"
-    ],
-    "reject": [
-      "Bohemian Rhapsody by Queen",
-      "Eminem",
-      "asdfgh"
-    ]
-  },
-  "album-1m-streams": {
-    "accept": [
-      "thriller",
-      "white album",
-      "ttpd",
-      "good kid maad city",
-      "ok computer",
-      "dookie",
-      "nevermind",
-      "sgt pepper",
-      "2112 by rush",
-      "fully completely",
-      "21 by adele",
-      "minecraft soundtrack",
-      "whats the story morning glory",
-      "in rainbows",
-      "igor",
-      "drip by babymonster"
-    ],
-    "ask": [
-      "home",
-      "love"
-    ],
-    "reject": [
-      "Michael Jackson",
-      "asdfgh",
-      "thriller by drake"
-    ]
-  },
-  "album-2026": {
-    "accept": [
-      "iceman",
-      "arirang",
-      "gta 6 album",
-      "lemonade by aespa",
-      "choom",
-      "dandelion by ella langley",
-      "the great divide by noah kahan",
-      "deltarune",
-      "kiss all the time. disco, occasionally",
-      "the romantic by bruno mars",
-      "deadline by blackpink"
-    ],
-    "reject": [
-      "1989",
-      "Taylor Swift",
-      "the life of a showgirl",
-      "asdfgh",
-      "debi tirar mas fotos"
-    ]
-  },
-  "song-250m": {
-    "accept": [
-      "mr brightside",
-      "hello adele",
-      "Dreams by Fleetwood Mac",
-      "bohemian rapsody",
-      "Somebody That I Used to Know",
-      "never gonna give you up",
-      "gangnam style",
-      "country roads",
-      "Despacito",
-      "99 Luftballons",
-      "Du Hast",
-      "夜に駆ける",
-      "How You Like That",
-      "Sandstorm",
-      "Take On Me - a-ha",
-      "Billie Eilish - bad guy"
-    ],
-    "ask": [
-      "window",
-      "pizza"
-    ],
-    "reject": [
-      "Adele",
-      "Taylor Swift",
-      "hello by drake",
-      "Trogdor",
-      "asdfgh",
-      "song"
-    ]
-  },
-  "song-pre-2010": {
-    "accept": [
-      "smells like teen spirit",
-      "halo theme",
-      "axel f",
-      "Crazy by Gnarls Barkley",
-      "stairway to heaven",
-      "take on me",
-      "dragostea din tei",
-      "numa numa",
-      "through the fire and flames",
-      "hey ya",
-      "la bamba",
-      "99 red balloons",
-      "tubthumping"
-    ],
-    "reject": [
-      "Shape of You",
-      "Uptown Funk",
-      "Queen",
-      "asdfgh",
-      "Espresso"
-    ]
-  },
-  "song-2025-2026": {
-    "accept": [
-      "golden",
-      "ordinary",
-      "the fate of ophelia",
-      "manchild",
-      "dtmf",
-      "abracadabra by lady gaga",
-      "soda pop",
-      "lumiere"
-    ],
-    "reject": [
-      "APT.",
-      "birds of a feather",
-      "die with a smile",
-      "espresso",
-      "blinding lights",
-      "Sabrina Carpenter"
-    ]
-  },
-  "album-over-20-tracks": {
-    "accept": [
-      "white album",
-      "scorpion",
-      "the wall",
-      "undertale",
-      "hamilton",
-      "mellon collie",
-      "minecraft",
-      "tommy by the who",
-      "sos by sza",
-      "un verano sin ti",
-      "now that's what i call music 50",
-      "gta vi album"
-    ],
-    "reject": [
-      "Thriller",
-      "Abbey Road",
-      "Drake",
-      "asdfgh"
-    ]
-  },
-  "album-under-6-tracks": {
-    "accept": [
-      "wish you were here by pink floyd",
-      "animals by pink floyd",
-      "tubular bells",
-      "kind of blue",
-      "a love supreme",
-      "close to the edge"
-    ],
-    "reject": [
-      "Thriller",
-      "Pink Floyd",
-      "The Wall",
-      "asdfgh"
+      "Fight",
+      "Run away",
+      "Attack",
+      "Fireball",
+      "Dragon",
+      "Ambush",
+      "Steal"
     ]
   }
 }
