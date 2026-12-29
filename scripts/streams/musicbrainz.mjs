@@ -58,48 +58,36 @@ const STEPS = {
     save("wd-artists.json.gz", { wd, names });
     console.log("on Wikidata:", Object.keys(wd).length, stats());
   },
+  /** Who had something out before 2021, and who only since? Most of them turn up in a year or two, so those are asked about first. */
   async debuts() {
-    const mb = known();
-    // Had music out before 2021? Asked 60 artists at a time; whoever turns up is out, and the rest are asked again until nobody does.
-    const have = existsSync(new URL("mb-early.json.gz", DATA)), early = have ? JSON.parse(load("mb-early.json.gz")) : {}; // mbid → [date, title]
-    let round = 0;
-    if (!have) for (const c of chunks([...new Set(Object.values(mb).flatMap((o) => o.m))], 60)) {
-      let left = new Set(c);
-      while (left.size) {
-        const d = await search("release-group", `firstreleasedate:[* TO 2020-12-31] AND arid:(${[...left].join(" OR ")})`);
-        let found = 0;
-        for (const g of d["release-groups"]) for (const a of g["artist-credit"] ?? []) {
-          const m = a.artist.id, when = g["first-release-date"];
-          if (!when || !c.includes(m)) continue;
-          if (!early[m] || when < early[m][0]) early[m] = [when, g.title];
-          if (left.delete(m)) found++;
-        }
-        if (!found) break;
-      }
-      if (++round % 25 === 0) console.log("before 2021", round, Object.keys(early).length, stats());
+    const mb = known(), { wd } = JSON.parse(load("wd-artists.json.gz")), early = {}, late = {};
+    for (const [id, o] of Object.entries(mb)) { // Wikidata knows when they started, or the band is older than that
+      const year = [...(wd[id]?.w ?? []), ...(o.t === "Group" ? [o.b?.slice(0, 4), ...(wd[id]?.f ?? [])] : [])].filter((y) => y >= "1900" && y < "2021").sort()[0];
+      if (year) for (const m of o.m) early[m] = [year];
     }
-    save("mb-early.json.gz", early);
-    console.log("had music out before 2021:", Object.keys(early).length, stats());
-
-    const late = {};
-    const want = [...new Set(Object.values(mb).flatMap((o) => o.m))].filter((m) => !early[m]);
-    console.log(want.length, "without anything before 2021");
-    for (const [i, c] of chunks(want, 60).entries()) for (let left = c; left.length; ) {
-      const d = await search("release-group", `firstreleasedate:[2021-01-01 TO 2027-12-31] AND arid:(${left.join(" OR ")})`);
-      for (const g of d["release-groups"]) for (const a of g["artist-credit"] ?? []) { const m = a.artist.id, when = g["first-release-date"]; if (c.includes(m) && when && (!late[m] || when < late[m][0])) late[m] = [when, g.title]; }
-      const next = left.filter((m) => !late[m]);
-      if (next.length === left.length) break;
-      left = next;
-      if (i % 20 === 0) console.log(i, Object.keys(late).length, stats());
+    console.log("known already:", Object.keys(early).length);
+    const everybody = [...new Set(Object.values(mb).flatMap((o) => o.m))];
+    for (const [span, into] of [["[2019-01-01 TO 2020-12-31]", early], ["[2015-01-01 TO 2018-12-31]", early], ["[2000-01-01 TO 2014-12-31]", early], ["[* TO 1999-12-31]", early], ["[2021-01-01 TO 2022-12-31]", late], ["[2023-01-01 TO 2027-12-31]", late]]) {
+      await turnUp(everybody.filter((m) => !early[m] && !late[m]), "release-group", `firstreleasedate:${span}`, (g, m) => { const d = g["first-release-date"]; if (d && (!into[m]?.[1] || d < into[m][0])) into[m] = [d, g.title]; });
+      console.log(span, Object.keys(early).length, "before 2021,", Object.keys(late).length, "since", stats());
+      save("mb-early.json.gz", early);
+      save("mb-late.json.gz", late);
     }
-    save("mb-late.json.gz", late);
-    console.log("first heard of since 2021:", Object.keys(late).length, stats());
   },
   old: () => songs("old"),
   new: () => songs("new"),
   albums: () => albums("albums"),
   titles: () => albums("titles"),
 };
+
+/** Asks about 60 artists at a time; whoever turns up is done, and the rest are asked again, until nobody does. */
+async function turnUp(who, what, query, found) {
+  for (const c of chunks(who, 60)) for (let left = c; left.length; ) {
+    const d = await search(what, `${query} AND arid:(${left.join(" OR ")})`), got = new Set();
+    for (const x of d[`${what}s`]) for (const a of x["artist-credit"] ?? []) if (left.includes(a.artist.id)) got.add(a.artist.id), found(x, a.artist.id);
+    left = d.count <= 100 || !got.size ? [] : left.filter((m) => !got.has(m));
+  }
+}
 
 /** When the songs with 10 million streams or more came out. */
 async function songs(span) {
