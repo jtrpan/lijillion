@@ -1,2 +1,3 @@
 scripts/streams/musicbrainz.mjs wikidata
+scripts/streams/musicbrainz.mjs solos
 scripts/streams/musicbrainz.mjs albums

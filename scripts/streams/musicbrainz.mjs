@@ -3,6 +3,7 @@
 //     artists   man, woman or group, and from which country           → mb-artists
 //     wikidata  the same, for the gaps                                → wd-artists
 //     debuts    the first thing they put out, before 2021 or since    → mb-early, mb-late
+//     solos     who only started alone after 2020                     → the same two
 //     old       which songs were out before 2010                      → dates-old
 //     new       which songs are from 2025 and 2026                    → dates-new, dates-new-but-older
 //     albums    this year's, and those with a lot of tracks or a few  → mb-2026, mb-long, mb-short
@@ -75,6 +76,18 @@ const STEPS = {
       save("mb-early.json.gz", early);
       save("mb-late.json.gz", late);
     }
+  },
+  /** Wikidata has ROSÉ working since 2016, with BLACKPINK. Whoever started alone after 2020 counts from there: MusicBrainz has nothing of their own from before. */
+  async solos() {
+    const mb = known(), early = JSON.parse(load("mb-early.json.gz")), late = JSON.parse(load("mb-late.json.gz")), before = {}, since = {};
+    const who = [...new Set(Object.values(mb).filter((o) => o.t !== "Group").flatMap((o) => o.m))].filter((m) => early[m] && !early[m][1] && early[m][0] >= "2005");
+    const into = (l) => (g, m) => { const d = g["first-release-date"]; if (d && (!l[m] || d < l[m][0])) l[m] = [d, g.title]; };
+    await turnUp(who, "release-group", "firstreleasedate:[2021-01-01 TO 2027-12-31]", into(since));
+    await turnUp(who.filter((m) => since[m]), "release-group", "firstreleasedate:[* TO 2020-12-31]", into(before));
+    for (const m of who) if (before[m]) early[m] = before[m]; else if (since[m]) delete early[m], (late[m] = since[m]);
+    console.log(who.length, "asked,", Object.keys(since).filter((m) => !before[m]).length, "started alone after 2020", stats());
+    save("mb-early.json.gz", early);
+    save("mb-late.json.gz", late);
   },
   old: () => songs("old"),
   new: () => songs("new"),

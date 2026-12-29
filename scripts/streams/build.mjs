@@ -128,7 +128,7 @@ const people = once(() => {
     const land = [...new Set(home.length ? home : group ? [...iso(w.o), ...passports] : passports.includes("US") ? ["US"] : [...passports, ...iso(w.b)].slice(0, 1))].join(" ");
     const before = (m.m ?? []).map((x) => early[x]?.[0]).filter(Boolean).sort()[0], after = (m.m ?? []).map((x) => late[x]?.[0]).filter(Boolean).sort()[0];
     const years = [...w.w, ...(group ? w.f : [])].filter((y) => y >= "1900").sort();
-    const since = before ? before.slice(0, 4) : years[0] && years[0] < "2021" ? years[0] : after ? after.slice(0, 4) : years[0] ?? "";
+    const since = before ? before.slice(0, 4) : after ? after.slice(0, 4) : years[0] ?? "";
     // Names in our letters first, and of the other alphabets only a few: most of these artists have dozens.
     const spelt = [...new Set((m.al ?? []).map((x) => x[0]))].filter((x) => !/\bfeat\b/i.test(x)), ours = spelt.filter((x) => /^[\p{Script=Latin}\p{N}\p{P}\p{Z}\p{S}]+$/u.test(x)), names = [...ours.slice(0, 9), ...spelt.filter((x) => /[\p{Script=Hangul}\p{Script=Katakana}\p{Script=Han}]/u.test(x)).slice(0, 3)];
     return [id, { who, land, since, others: names }];
