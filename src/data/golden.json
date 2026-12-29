@@ -22461,7 +22461,9 @@
       "Blamed Spaceius",
       "Illiterate",
       "Fought the Custodian",
-      "Cast spiritual weapon"
+      "Cast spiritual weapon",
+      "commanded the praetorian",
+      "tied down loose items"
     ],
     "reject": [
       "got married",
@@ -27992,7 +27994,9 @@
       "Held the rope",
       "Fought the direwolves",
       "Levitated",
-      "Begged for a heal"
+      "Begged for a heal",
+      "told gack about the blade",
+      "dove after diajosh"
     ],
     "reject": [
       "cast wish"
@@ -28027,7 +28031,8 @@
       "Held Spaceius's rope",
       "Held the rope",
       "Got the Elemental Gem",
-      "Elemental Gem"
+      "Elemental Gem",
+      "took taos vow"
     ],
     "reject": [
       "tamed a dragon"
@@ -28046,7 +28051,8 @@
       "found by raidriar",
       "stolen by a bird",
       "scanned everyone",
-      "got his name"
+      "got his name",
+      "grabbed by a bird"
     ],
     "reject": [
       "became king"
@@ -28147,7 +28153,8 @@
       "Met a rat",
       "Fought the giant birds",
       "Fought the direwolves",
-      "Held the rope"
+      "Held the rope",
+      "told the elders the truth"
     ],
     "reject": [
       "drove a car"
@@ -32628,7 +32635,8 @@
       "guard missing spaceius",
       "Alex's initiative zero",
       "Initiative zero",
-      "garrick missing the reaver"
+      "garrick missing the reaver",
+      "pants fall down"
     ],
     "reject": [
       "Old Betsy",
