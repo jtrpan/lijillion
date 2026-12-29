@@ -3,7 +3,7 @@ import type { Prompt } from "../data/prompts.ts";
 import { promptById } from "./daily.ts";
 import { readAnswers, readCommon, readList } from "./files.ts";
 import { indexing } from "./match.ts";
-import { hasList, registerList, setCommon } from "./lists.ts";
+import { hasList, listFile, registerList, setCommon } from "./lists.ts";
 import { Slices, type Pace } from "./slices.ts";
 
 /** Its answers are in. In dev always; a build loads them per category. */
@@ -30,7 +30,7 @@ let common = false;
 /** Load the answers and lists these prompts need. Throws if one still won't load: a game judged without its list would call
  *  real answers wrong, so callers must not carry on silently. */
 export async function loadLists(prompts: Prompt[], pace: Pace = { light: false }) {
-  const lists = () => Promise.all([...new Set(prompts.map((p) => p.alsoValid).filter((n): n is string => !!n && !hasList(n)))]
+  const lists = () => Promise.all([...new Set(prompts.map((p) => p.alsoValid).filter((n): n is string => !!n && !hasList(n)).map(listFile))]
     .map((n) => once(n, pace, async (s) => registerList(await readList(n, s)))));
   const words = common ? undefined : once("common", pace, async (s) => { setCommon(await readCommon(s)); common = true; }).catch(() => undefined);
   await Promise.all([words, lists(), loadAnswers(prompts, pace)]);

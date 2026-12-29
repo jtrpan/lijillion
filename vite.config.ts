@@ -31,12 +31,14 @@ const js = JSON.stringify;
 function answers(): Plugin {
   const veiled = (x: unknown) => js(unveil(js(x)));
   const file = (lines: string[], head = "", tail = "") => { const text = `${head}${lines.join("\n")}\n${tail}`, v = sha(text).slice(0, 6); return { v, text: `//${v}\n${text}` }; };
-  type List = { name: string; shortForms?: string; tiers: Record<string, string[]>; exact?: string[]; aliases?: Record<string, string> };
+  type List = { name: string; shortForms?: string; say?: string; tiers?: Record<string, string[]>; exact?: string[]; aliases?: Record<string, string>; works?: string[]; artists?: string[] };
   const cut = <T,>(l: T[], n = 1500) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, (i + 1) * n));
-  const pieces = ({ name, shortForms, tiers, exact = [], aliases = {} }: List) => [
-    { name, shortForms, tiers: {} }, // where it came from (source, date, query) stays in src/data/lists
+  const pieces = ({ name, shortForms, say, tiers = {}, exact = [], aliases = {}, works = [], artists = [] }: List) => [
+    { name, shortForms, say, tiers: {} }, // where it came from (source, date, query) stays in src/data/lists
     ...Object.entries(tiers).flatMap(([t, names]) => cut(names).map((x) => ({ tiers: { [t]: x } }))),
     ...cut(exact).map((x) => ({ exact: x })),
+    ...cut(works).map((x) => ({ works: x })),
+    ...cut(artists).map((x) => ({ artists: x })),
     ...cut(Object.entries(aliases)).map((x) => ({ aliases: Object.fromEntries(x) })),
   ];
   type Raw = { id: string; category: string; prompt: string; alsoValid?: string; placeholder?: boolean; sources?: unknown; rules?: unknown };
@@ -63,7 +65,7 @@ function answers(): Plugin {
       for (const f in files) out.set(f, file(files[f]));
       const { words } = JSON.parse(readFileSync(COMMON, "utf8")), { names: easy, lasts, firsts, proper } = JSON.parse(readFileSync(GENERIC, "utf8"));
       out.set("common.txt", file([veiled({ words, names: easy, lasts, firsts, proper })])); // one piece: tabs from before 29 Dec 2026 add up the words of each
-      const used = new Set(prompts.map((p) => p.alsoValid));
+      const used = new Set(prompts.map((p) => p.alsoValid?.split("#")[0]));
       const head = `${minifySync("veil.js", stripTypeScriptTypes(readFileSync(VEIL, "utf8")).replaceAll("export const", "const")).code}\nexport default[\n`;
       for (const f of readdirSync(LISTS)) {
         const list = JSON.parse(readFileSync(LISTS + f, "utf8")) as List;

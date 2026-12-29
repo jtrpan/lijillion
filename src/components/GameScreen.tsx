@@ -4,7 +4,7 @@ import type { Prompt } from "../data/prompts.ts";
 import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
 import { key } from "../lib/match.ts";
 import { logGuess } from "../lib/guesslog.ts";
-import { judge, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, onFire, total, type Outcome } from "../lib/scoring.ts";
+import { judge, liveAt, liveCheck, loose, tipFor, refreshOutcome, SECONDS, timeoutOutcome, onFire, total, type Outcome } from "../lib/scoring.ts";
 import { findSong, playSong, stopSong, themeFor, type Track } from "../lib/music.ts";
 import { cheer, climb, play, smash, soundOn } from "../lib/sound.ts";
 import { ZONES, zoneAt } from "./Climb.tsx";
@@ -105,14 +105,15 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
   }, [secs]);
   const shoot = async () => {
     if (checking.current) return;
-    const o = judge(prompt, text, { canRetry: true, asTyped: key(text) === typed.current });
+    let o = judge(prompt, text, { canRetry: true, asTyped: key(text) === typed.current });
     if (o.tier === "miss" && !o.retry && prompt.live) {
       checking.current = true;
       setCheckingUi(true);
       const l = await liveCheck(prompt, text);
       checking.current = false;
       setCheckingUi(false);
-      if (l) return (logGuess(match, label, prompt.prompt, text, l), send(l));
+      if (l?.points) return (logGuess(match, label, prompt.prompt, text, l), send(l));
+      if (l) o = l; // still a miss, but now we know why
     }
     logGuess(match, label, prompt.prompt, text, o);
     if (o.retry || o.fixed) {
@@ -185,7 +186,7 @@ function Round({ prompt, seconds, label, match, onSubmit }: { prompt: Prompt; se
         </button>
       </div>
       {checkingUi ? (
-        <p role="status" className="mt-2 text-xs font-bold text-ink/60">Not on the list: checking Twitch…</p>
+        <p role="status" className="mt-2 text-xs font-bold text-ink/60">Not on the list: checking {liveAt(prompt)}…</p>
       ) : hint ? (
         <p id="spelling" role="alert" className="mt-2 rounded-xl bg-[#070a14]/85 px-3 py-2 font-bold text-yellow-200">
           {hint}

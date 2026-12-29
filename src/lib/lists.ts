@@ -1,6 +1,7 @@
 // Generated answer lists (src/data/lists/<NAME>.json), registered by name. The browser loads them lazily
 // (lists-browser.ts, one chunk per list); tests and scripts load them all from disk (lists-node.ts).
 import type { Tier, Tiered } from "../data/prompts.ts";
+import { key } from "./match.ts";
 
 /** A list file: provenance plus the names by tier and short forms → full names. */
 export interface ListFile {
@@ -14,12 +15,88 @@ export interface ListFile {
   exact?: string[];
   aliases?: Record<string, string>;
   shortForms?: "nicknames" | "surnames" | "names";
+  /** Songs or albums instead of tiers (scripts/sources/streams.mjs), most streamed first: "title\tartist\tnumber\tother titles|…\textra". */
+  works?: string[];
+  /** What to say about one: {s} is the number as streams in millions ("1.9 billion"), {n} the number as it is, {x} the extra. */
+  say?: string;
+  /** Artists instead of tiers, most listened to first: "name\tthousand monthly listeners\twho\tcountry\tfirst year\tother names|…". */
+  artists?: string[];
 }
 
-const LISTS = new Map<string, Tiered>();
-export const registerList = (f: ListFile) => void LISTS.set(f.name, { ...f.tiers, exact: f.exact, aliases: f.aliases ?? {}, shortForms: f.shortForms });
-export const getList = (name?: string) => (name ? LISTS.get(name) : undefined);
-export const hasList = (name: string) => LISTS.has(name);
+const LISTS = new Map<string, Tiered>(), WORKS = new Map<string, Works>(), ARTISTS = new Map<string, string[][]>();
+export function registerList(f: ListFile) {
+  const { name, works, artists, say = "" } = f;
+  LISTS.set(name, { ...f.tiers, exact: f.exact, aliases: f.aliases ?? {}, shortForms: f.shortForms });
+  if (works) WORKS.set(name, { rows: works, cut: shape(works.length), say: (n, x = "") => say.replace("{s}", many(Number(n) * 1e6)).replace("{n}", n).replace("{x}", x) });
+  if (artists) ARTISTS.set(name, artists.map((r) => r.split("\t")));
+}
+/** The file a prompt's list is in: "SPOTIFY_ARTISTS#female" is one way to look at SPOTIFY_ARTISTS. */
+export const listFile = (name: string) => name.split("#")[0];
+export function getList(name?: string): Tiered | undefined {
+  if (!name) return;
+  const had = LISTS.get(name), [file, view] = name.split("#");
+  if (had || !view) return had;
+  const all = ARTISTS.get(file), made = all && artistsWho(all, view);
+  if (made) LISTS.set(name, made);
+  return made;
+}
+export const hasList = (name: string) => LISTS.has(listFile(name));
+
+// ── songs, albums and artists ────────────────────────────────────────────────
+export interface Works { rows: string[]; cut: { schooler: number; rare: number }; say: (n: string, extra?: string) => string }
+export const getWorks = (name?: string) => (name ? WORKS.get(name) : undefined);
+
+/** Krillion's tier sizes, as scripts/lib.mjs cuts every other list. */
+const shape = (n: number) => (n <= 50 ? { schooler: 5, rare: 8 } : { schooler: Math.round(3.1 * n ** 0.26), rare: Math.round(1.7 * n ** 0.56) });
+/** 5241300000 → "5.2 billion", 87300000 → "87 million", 600000 → "600,000". */
+export function many(n: number): string {
+  const [x, unit] = n >= 999.5e6 ? [n / 1e9, " billion"] : n >= 999_500 ? [n / 1e6, " million"] : [n, ""];
+  return (unit && x < 9.95 ? String(Number(x.toFixed(1))) : Math.round(x).toLocaleString("en")) + unit;
+}
+
+const LAND = (c: string) => { try { return new Intl.DisplayNames("en", { type: "region" }).of(c) ?? c; } catch { return c; } };
+const THE = /^(United|Netherlands|Philippines|Bahamas|Dominican Republic|Czech Republic|Gambia|Maldives)/;
+const from = (c: string) => (THE.test(LAND(c)) ? "the " : "") + LAND(c);
+/** Which artists count, and what we say about one who doesn't. `who`: F woman, M man, N non-binary, GF women only, GM men only, G any other group. */
+const WHO: Record<string, string> = { M: "is a man", F: "is a woman", N: "is non-binary", GF: "is a group of women", GM: "is a group of men", G: "is a band, and not all of one kind" };
+const VIEWS: Record<string, (a: { name: string; listeners: number; who: string; land: string; since: string }) => string | undefined> = {
+  "5m": ({ listeners }) => (listeners >= 5e6 ? undefined : `has ${many(listeners)} monthly listeners. This one needs 5 million`),
+  female: ({ who }) => (/F$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
+  male: ({ who }) => (/M$/.test(who) ? undefined : WHO[who] ?? "is there, but MusicBrainz doesn't say who they are"),
+  "not-us": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land === "US" ? "is from the US" : undefined),
+  "not-kr": ({ land }) => (!land ? "is there, but MusicBrainz doesn't say where they're from" : land === "KR" ? "is from South Korea" : undefined),
+  new: ({ since }) => (!since ? "is there, but MusicBrainz doesn't say when they started" : +since > 2020 ? undefined : `already had music out in ${since}`),
+};
+/** The artists of one prompt, as an ordinary list: tiers by monthly listeners, other names, and why the others don't count. */
+function artistsWho(all: string[][], view: string): Tiered | undefined {
+  const no = VIEWS[view];
+  if (!no) return;
+  const names: string[] = [], aliases: Record<string, string> = {}, heard = new Map<string, number>();
+  const why = ([name, thousands, who = "", land = "", since = ""]: string[]) => no({ name, listeners: +thousands * 1000, who, land, since });
+  let known = 0;
+  for (const a of all) {
+    const [name, thousands, , , , more] = a;
+    if (heard.has(name) || why(a)) continue; // two artists with one name: the better-known one
+    names.push(name);
+    heard.set(name, +thousands);
+    if (+thousands >= 5000) known++;
+    if (more) for (const x of more.split("|")) aliases[x] ??= name;
+  }
+  const { schooler, rare } = shape(names.length);
+  let others: Map<string, string[]> | undefined; // only somebody who names one of them needs these
+  return {
+    schooler: names.slice(0, schooler), rare: names.slice(schooler, schooler + rare), "deep-cut": names.slice(schooler + rare), aliases, shortForms: "nicknames", known,
+    stat: (name) => { const n = heard.get(name); return n ? `${many(n * 1000)} monthly listeners on Spotify` : undefined; },
+    near: (k) => {
+      if (!others) {
+        others = new Map();
+        for (const a of all) if (why(a)) for (const x of [a[0], ...(a[5] ? a[5].split("|") : [])]) if (!others.has(key(x))) others.set(key(x), a);
+      }
+      const a = others.get(k);
+      return a && `${a[0]} ${why(a)}.`;
+    },
+  };
+}
 
 let COMMON: Set<string> | undefined, NAMES = new Set<string>(), LASTS = new Set<string>(), FIRSTS = new Set<string>(), PROPER = new Set<string>();
 /** common.json, and generic.json's four lists with it. */

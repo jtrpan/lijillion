@@ -1,5 +1,7 @@
 import { ROASTS, type Prompt, type Tier } from "../data/prompts.ts";
+import { getList, getWorks } from "./lists.ts";
 import { key, match, type How } from "./match.ts";
+import { checkMusic } from "./musicbrainz.ts";
 
 export { distance, key, norm, search, validAnswers } from "./match.ts";
 
@@ -35,6 +37,8 @@ export interface Outcome {
   asked?: string;
   /** How much of it to select in the box, when a host sends it back (see loose()). */
   loose?: number;
+  /** What it says over the box about `fixed`, when that isn't a spelling mistake or a last name: whose song it is. */
+  tip?: string;
   /** Wrong guesses made on the way (they only cost time): the result screen offers "should count!" for them. */
   misses?: string[];
 }
@@ -51,7 +55,7 @@ export const refreshOutcome = (p: Prompt) => outcome(p, "", "miss", line(ROASTS.
 export const retryOutcome = (p: Prompt, input: string, message = "Check your spelling!"): Outcome => ({ ...outcome(p, input, "miss", message), retry: true });
 
 /** Why an answer is still in the box: nothing has been sent yet. It doesn't say that there are more Tkachuks: whoever wants the other one has to know that he exists. */
-export const tipFor = (o: Outcome) => (o.retry ? o.message : o.asked ? `${o.fixed}? Send it, or change the first name.` : "Spelling fixed. If that's the one, send it.");
+export const tipFor = (o: Outcome) => (o.retry ? o.message : o.tip ? o.tip : o.asked ? `${o.fixed}? Send it, or change the first name.` : "Spelling fixed. If that's the one, send it.");
 /** The part of what's in the box that the player is most likely to change, from the start: "Matthew" of Matthew Tkachuk, all of "Smith". */
 export const loose = (o: Outcome) => o.loose ?? (!o.asked ? 0 : o.fixed && !o.retry ? Math.max(0, o.fixed.indexOf(o.asked) - 1) : (o.fixed ?? o.input).length);
 
@@ -68,11 +72,21 @@ export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = fals
   const input = raw.trim();
   if (!input) return timeoutOutcome(p);
   let m = match(p, input);
+  const works = !!getWorks(p.alsoValid), list = getList(p.alsoValid);
   if (asTyped && (m.kind === "generic" || (m.kind === "hit" && !m.shared)) && m.fix) m = { kind: "none" };
   if (m.kind === "hit") {
     const { a, how, fix, shared } = m;
     const lines = a.tier === "miss" ? ROASTS.wrong : ROASTS[a.tier];
-    return { ...outcome(p, input, a.tier, a.note ?? line(lines, a.text), a.text), how, ...(fix && a.points && { fixed: fix, asked: shared }) };
+    const said = a.note ?? line(lines, a.text), stat = a.points ? a.stat ?? list?.stat?.(a.text) : undefined;
+    return { ...outcome(p, input, a.tier, stat ? `${said} (${stat}.)` : said, a.text), how,
+      ...(fix && a.points && (works && shared ? { fixed: fix, tip: `${fix}? Send it, or change who it's by.` } : { fixed: fix, asked: shared })) };
+  }
+  // The music lists know more than who counts: "Drake is a man", "not by Adele".
+  const why = (m.kind === "none" ? m.why : undefined) ?? list?.near?.(key(input));
+  if (why) return outcome(p, input, "miss", why);
+  if (canRetry && m.kind === "generic" && works) {
+    const title = input[0].toUpperCase() + input.slice(1);
+    return { ...retryOutcome(p, input, `“${title}” could be anybody's. Whose is it?`), fixed: `${title} by ` };
   }
   if (canRetry && m.kind === "generic") {
     const word = m.fix ?? (input === input.toLowerCase() ? input[0].toUpperCase() + input.slice(1) : input);
@@ -81,16 +95,27 @@ export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = fals
   if (canRetry && m.kind === "ambiguous") return retryOutcome(p, input, "Which one? Be more specific!");
   const k = key(input);
   if (k === "asa" || k === "enamiasa") return outcome(p, input, "miss", line(ROASTS.asa));
+  if (works && p.live && !/ by | - /i.test(input)) return outcome(p, input, "miss", `“${input}” isn't on the list. Add “by” and the artist, and it gets looked up.`);
   // Like Krillion: not on the list = a whiff. (Gaps get fixed by growing the lists, not by trusting any input.)
   return outcome(p, input, "miss", line(ROASTS.wrong, input));
 }
 
+/** Who the live check asks. */
+export const liveAt = (p: Prompt) => (p.live === "twitch" ? "Twitch" : "MusicBrainz");
+
 /**
- * No list holds every Twitch channel, so a miss on a `live: "twitch"` prompt asks IVR (api.ivr.fi, a public, CORS-open
+ * No list holds every album or every Twitch channel. Songs and albums are looked up on MusicBrainz, once we know whose (musicbrainz.ts):
+ * that comes back as a Team Wipe, or as a miss that says why. A miss on a `live: "twitch"` prompt asks IVR (api.ivr.fi, a public, CORS-open
  * Twitch lookup; only the typed name is sent). A real channel (500+ followers, has streamed, not banned: so squatted
  * words like "banana" don't count) is a Team Wipe (deep-cut). Offline or down: undefined, and the miss stands.
  */
 export async function liveCheck(p: Prompt, raw: string): Promise<Outcome | undefined> {
+  if (p.live && p.live !== "twitch") {
+    const found = await checkMusic(p.live, raw);
+    if (!found) return;
+    if (!found.name) return outcome(p, raw.trim(), "miss", found.say);
+    return outcome(p, raw.trim(), "deep-cut", `${line(ROASTS["deep-cut"], found.name)} (Checked live on MusicBrainz: ${found.say}.)`, found.name);
+  }
   const login = raw.toLowerCase().replace(/[^a-z0-9_]/g, "");
   if (p.live !== "twitch" || !/^[a-z0-9_]{3,25}$/.test(login)) return;
   try {

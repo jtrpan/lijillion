@@ -1,7 +1,8 @@
 // Answer matching: normalization, the per-prompt index, and typo/partial matching with anti-exploit guardrails.
 // Every rule and threshold is explained in docs/MATCHING_DESIGN.md; game.test.ts holds the James test and golden set.
 import type { Answer, Prompt, Tier, Tiered } from "../data/prompts.ts";
-import { getList, hasCommon, isCommon, isCommonFirst, isFirstName, isGeneric, isName } from "./lists.ts";
+import { getWorks, getList, hasCommon, isCommon, isCommonFirst, isFirstName, isGeneric, isName } from "./lists.ts";
+import { indexWorks, matchWork, type Titles } from "./works.ts";
 
 export const POINTS: Record<Tier, number> = { miss: 0, plankton: 10, "too-clever": 15, schooler: 30, rare: 60, "deep-cut": 85, "one-in-a-krillion": 100 };
 const TIER_ORDER: Tier[] = ["plankton", "too-clever", "schooler", "rare", "deep-cut", "one-in-a-krillion", "miss"];
@@ -119,7 +120,7 @@ export const budget = (n: number) => (n <= 4 ? 0 : n <= 8 ? 1 : 2);
 // ── the per-prompt index ─────────────────────────────────────────────────────
 /** How an input matched: hand answer text, hand alias, generated-list name, generated short form, plural, typo, or part of a name. */
 export type How = "exact" | "alias" | "list" | "listAlias" | "stem" | "fuzzy" | "partial" | "nick";
-interface Entry {
+export interface Entry {
   a: Answer;
   k: string;
   w: string[];
@@ -141,7 +142,7 @@ interface Entry {
   /** Its own words fold ("Posters"): folding what was typed never leads straight to it. */
   folds?: boolean;
 }
-interface Index {
+export interface Index {
   exact: Map<string, Entry>;
   /** Names with a number word, letters only: "zerohour" is "Zero Hour", which is "0 hour" everywhere else. */
   spelt: Map<string, Entry>;
@@ -156,6 +157,8 @@ interface Index {
   last: Set<string>;
   /** How many answers there are, traps included, and every answer that scores, once. */
   size: number; valid: Answer[];
+  /** On a prompt for songs or albums (works.ts), which goes by titles and artists instead of the rest. */
+  titles?: Titles;
 }
 
 /** Lists their source sorts by fame without cutting a head (scripts/sources/f1.mjs). */
@@ -197,7 +200,7 @@ function onePerPerson(who: Answer[]): Answer[] {
   return out;
 }
 
-const built = new Map<Prompt, { list?: Tiered; common: boolean; ix: Index }>();
+const built = new Map<Prompt, { list?: object; common: boolean; ix: Index }>();
 const NO_WORDS: string[] = [];
 
 /** The prompt's index: made once, in one go. The game builds it in slices before the round (prepare() in lists-browser.ts). */
@@ -211,9 +214,14 @@ export function index(p: Prompt): Index {
 
 /** Builds the index a little at a time: 225k games take a phone seconds, and every `yield` is a chance to draw a frame. */
 export function* indexing(p: Prompt): Generator<undefined, Index> {
-  const list = getList(p.alsoValid), common = hasCommon();
+  const list = getList(p.alsoValid), works = getWorks(p.alsoValid), common = hasCommon();
   const hit = built.get(p);
-  if (hit && hit.list === list && hit.common === common) return hit.ix; // built before its list or the common words came in: build again
+  if (hit && hit.list === (works ?? list) && hit.common === common) return hit.ix; // built before its list or the common words came in: build again
+  if (works) {
+    const ix = yield* indexWorks(p, works);
+    built.set(p, { list: works, common, ix });
+    return ix;
+  }
   let steps = 0;
   const pause = () => !(++steps & 63);
   /** The entries there are now: not the short forms the loop adds itself. */
@@ -257,7 +265,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
         if (pause()) yield;
         const w = split(text), k = w.join("");
         place++;
-        const head = t !== "deep-cut", known = p.names === "titles" ? place <= KNOWN_TITLES : head || (!isName(k) && (p.names === "people" || place <= codenames)); // a band called Rush, a Marvel hero called Bishop
+        const head = t !== "deep-cut", known = p.names === "titles" ? place <= (list.known ?? KNOWN_TITLES) : head || (!isName(k) && (p.names === "people" || place <= codenames)); // a band called Rush, a Marvel hero called Bishop
         if (k && !exact.has(k) && enough(k, w, known)) {
           const tier: Tier = !p.headByHand && t !== "deep-cut" ? t : place > wipe ? "deep-cut" : "rare";
           const a = { text, tier, points: POINTS[tier] };
@@ -433,7 +441,8 @@ export type Match =
   | { kind: "ambiguous"; options: Answer[] }
   /** One word that's too easy to guess, on a prompt that asks for names. The same whether or not the list has it. */
   | { kind: "generic"; fix?: string }
-  | { kind: "none" };
+  /** `why`: what we do know about it ("Drake is a man"), where a list says so. */
+  | { kind: "none"; why?: string };
 
 /** Same letters, one neighbouring pair swapped ("teh" / "the"): forgiven inside a longer name even on short words. */
 const swapped = (a: string, b: string) => a.length === b.length && a.length >= 3 && [...a].sort().join() === [...b].sort().join();
@@ -598,6 +607,7 @@ export function match(p: Prompt, input: string, extra = true): Match {
   const ix = index(p);
   const k = key(input);
   if (!k) return { kind: "none" };
+  if (ix.titles) return matchWork(ix, input);
   // "Dark Zero" = "DarkZero" and "zerohour" = "Zero Hour": a number word glued to its neighbour is the same name.
   const e = ix.exact.get(k) ?? ix.spelt.get(k) ?? ix.exact.get(spelled(input));
   const iw = norm(input).split(" "), one = iw.length === 1;

@@ -430,7 +430,7 @@ function Match({ s, room, heard }: { s: Session; room: Room; heard: Heard }) {
             autoCapitalize="words"
             spellCheck={false}
             enterKeyHint="send"
-            maxLength={60}
+            maxLength={80}
             placeholder={myTurn ? "You've got the bomb!" : reading ? "Read it first…" : "Type ahead…"}
             className={`${INPUT} flex-1 text-xl short:py-2 ${myTurn ? "ring-2 ring-sens" : ""}`}
           />

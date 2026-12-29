@@ -1,7 +1,8 @@
 import { type CSSProperties, useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { Prompt, Tier } from "../data/prompts.ts";
+import { getList } from "../lib/lists.ts";
 import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
-import { judge, key, liveCheck, MAX_POINTS, RANKS, rankFor, search, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
+import { judge, key, liveAt, liveCheck, MAX_POINTS, RANKS, rankFor, search, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
@@ -135,7 +136,7 @@ function Explorer({ prompt }: { prompt: Prompt }) {
     return { all: by.flatMap(([, l]) => l), counts: Object.fromEntries(by.map(([t, l]) => [t, l.length])) };
   }, [prompt, ready]);
   const verdict = useMemo(() => (ready && key(q) ? judge(prompt, q, { canRetry: true }) : undefined), [prompt, q, ready]);
-  // A Twitch miss gets the same live check as in the game.
+  // A miss that can be checked online gets the same check as in the game.
   const [live, setLive] = useState<Outcome | "checking">();
   useEffect(() => {
     setLive(undefined);
@@ -177,7 +178,7 @@ function Explorer({ prompt }: { prompt: Prompt }) {
             <TierIcon tier={v.tier} /> {TIERS[v.tier].label} · +{v.points}
           </b>
           <span className="text-ink/70">
-            {v.retry ? ` · ${v.message}` : v.tier === "miss" ? (live === "checking" ? " · checking Twitch…" : prompt.answers.find((a) => a.text === v.matched)?.note ? ` · ${prompt.answers.find((a) => a.text === v.matched)!.note}` : " · not on the list") : v.matched && key(v.matched) !== key(q) ? ` · counts as ${v.matched}` : ""}
+            {v.retry ? ` · ${v.message}` : v.tier === "miss" ? (live === "checking" ? ` · checking ${liveAt(prompt)}…` : live || (getList(prompt.alsoValid)?.near && !v.matched) ? ` · ${v.message}` : prompt.answers.find((a) => a.text === v.matched)?.note ? ` · ${prompt.answers.find((a) => a.text === v.matched)!.note}` : " · not on the list") : v.matched && key(v.matched) !== key(q) ? ` · counts as ${v.matched}` : ""}
           </span>
         </p>
       )}

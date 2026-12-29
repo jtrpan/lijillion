@@ -63,6 +63,10 @@ export type Tiered = Partial<Record<Tier, string[]>> & {
   /** Short forms are normal here ("Stars", "UK", the plane called "Betty"): a common word counts too. Without it, a short form that's a common word
    *  only counts for a famous entry. On prompts with `names` that field decides instead. */
   shortForms?: "nicknames" | "surnames" | "names";
+  /** Artists (scripts/sources/streams.mjs): how many of the best known count by one everyday word, the number to show with an answer, and why somebody isn't on the list. */
+  known?: number;
+  stat?: (name: string) => string | undefined;
+  near?: (key: string) => string | undefined;
 };
 
 export interface Answer {
@@ -72,6 +76,8 @@ export interface Answer {
   points: number;
   funFact?: string;
   note?: string;
+  /** Filled in by the game on the music prompts: the number that puts it on the list ("1.9 billion Spotify streams"). */
+  stat?: string;
 }
 
 export interface Prompt {
@@ -86,15 +92,17 @@ export interface Prompt {
   sources?: string[];
   /** A 30-second song preview after the shot (src/lib/music.ts). */
   music?: Music;
-  /** Name of a generated list (src/data/lists/<NAME>.json). Every name in it counts at its tier unless hand-listed in `answers`. */
+  /** Name of a generated list (src/data/lists/<NAME>.json). Every name in it counts at its tier unless hand-listed in `answers`.
+   *  "SPOTIFY_ARTISTS#female" is the part of SPOTIFY_ARTISTS that `female` in src/lib/lists.ts lets through. */
   alsoValid?: string;
   /** Extra short forms for entries of the generated list, e.g. { GP: "Gangplank" }. */
   listAliases?: Record<string, string>;
   /** The list only says what counts: all of it is deep-cut (Team Wipe), and every tier above that is a hand answer. For lists whose
    *  own ranking is poor (common nouns ranked by sitelinks put "Capers" above "Dill"). */
   headByHand?: boolean;
-  /** A miss is checked live: "twitch" = any real Twitch channel (500+ followers, has streamed, not banned) is a Team Wipe (deep-cut). */
-  live?: "twitch";
+  /** A miss is checked live: "twitch" = any real Twitch channel (500+ followers, has streamed, not banned) is a Team Wipe (deep-cut).
+   *  The others look a song or an album up on MusicBrainz, once the player has said whose it is (src/lib/musicbrainz.ts). */
+  live?: "twitch" | "album-2026" | "album-long" | "album-short" | "feature";
   /** The answers are names, so a word that's too easy to guess ("James", "Smith", "Bishop") doesn't count alone (docs/MATCHING_DESIGN.md, "Names").
    *  "people": real people, first and last name. "cast": characters; the ones written below still count by one name ("Mike").
    *  "titles": shows, games, channels; only the well-known ones count by one easy word. "drivers" (F1): a last name is always enough, a common first name never. */
