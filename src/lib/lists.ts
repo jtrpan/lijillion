@@ -56,9 +56,6 @@ export function many(n: number): string {
   return (unit && x < 9.95 ? String(Number(x.toFixed(1))) : Math.round(x).toLocaleString("en")) + unit;
 }
 
-const LAND = (c: string) => { try { return new Intl.DisplayNames("en", { type: "region" }).of(c) ?? c; } catch { return c; } };
-const THE = /^(United|Netherlands|Philippines|Bahamas|Dominican Republic|Czech Republic|Gambia|Maldives)/;
-const from = (c: string) => (THE.test(LAND(c)) ? "the " : "") + LAND(c);
 /** Which artists count, and what we say about one who doesn't. `who`: F woman, M man, N non-binary, GF women only, GM men only, G any other group. */
 const WHO: Record<string, string> = { M: "is a man", F: "is a woman", N: "is non-binary", GF: "is a group of women", GM: "is a group of men", G: "is a band, and not all of one kind" };
 const VIEWS: Record<string, (a: { name: string; listeners: number; who: string; land: string; since: string }) => string | undefined> = {
