@@ -1,0 +1,26 @@
+# Temporary: builds the site once for a private preview, and is removed again. The archive is a loose git object, so it never enters the history.
+name: Temporary preview build
+on:
+  push:
+    branches: [claude/real-stats-points-osat33]
+    paths: [.github/workflows/temp-dist.yml]
+permissions:
+  contents: write
+jobs:
+  dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit && npx vite build
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tar czf dist.tgz dist && ls -l dist.tgz
+          python3 -c "import base64,json;json.dump({'encoding':'base64','content':base64.b64encode(open('dist.tgz','rb').read()).decode()},open('body.json','w'))"
+          sha=$(gh api -X POST repos/${{ github.repository }}/git/blobs --input body.json --jq .sha)
+          echo "::notice title=dist::$sha"
