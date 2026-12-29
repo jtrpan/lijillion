@@ -63139,7 +63139,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Greece", tier: "rare", points: 60,
         note: "Stadium." },
       { text: "Ireland", aliases: ["Northern Ireland"], tier: "rare", points: 60,
-        note: "Emerald Plains. Rain and golf." },
+        note: "Emerald Plains. Ubisoft lists it under Ireland and describes it as Northern Ireland. Rain and golf anyway." },
       { text: "Singapore", tier: "one-in-a-krillion", points: 100,
         funFact: "Nighthaven Labs. The richest private army in the game picked the place with the best airport." },
       { text: "Canada", tier: "miss", points: 0,
