@@ -33926,5 +33926,139 @@
       "Car broke down",
       "Covid"
     ]
+  },
+  "campaign-dm-threat": {
+    "accept": [
+      "ren dies",
+      "volcano",
+      "dont turn around",
+      "attendance is mandatory",
+      "grubble has the blade",
+      "helen keller",
+      "pigmen",
+      "pvp",
+      "rise of the grand wizard",
+      "rat king",
+      "time stop",
+      "+2 arrow",
+      "diddy",
+      "word count record",
+      "goonerlympics"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Death",
+      "Trap",
+      "Curse",
+      "Zombies",
+      "Poison"
+    ]
+  },
+  "campaign-wish": {
+    "accept": [
+      "half plate",
+      "no hints",
+      "horse",
+      "flying boots",
+      "sex partner",
+      "escort lucy",
+      "wizard",
+      "combining two rings",
+      "timezones",
+      "side campaign",
+      "no force damage",
+      "undeafen"
+    ],
+    "reject": [
+      "Gold",
+      "Sword",
+      "Potion",
+      "Money",
+      "Magic",
+      "Shield",
+      "Food",
+      "Dragon"
+    ]
+  },
+  "campaign-roast": {
+    "accept": [
+      "bad dm",
+      "whore",
+      "berke is gay",
+      "hot chick",
+      "my little pony",
+      "victim complex",
+      "bus crash",
+      "love hotel",
+      "captain israel",
+      "bestiality",
+      "3rd language",
+      "grubble std",
+      "ferrari",
+      "zanzibar"
+    ],
+    "reject": [
+      "Stupid",
+      "Ugly",
+      "Fat",
+      "Idiot",
+      "Loser",
+      "Noob"
+    ]
+  },
+  "campaign-prep": {
+    "accept": [
+      "character sheets",
+      "when is good",
+      "stat rolls",
+      "warlock",
+      "session 0",
+      "aug 17",
+      "mecha horse",
+      "world map",
+      "irl dnd",
+      "racism",
+      "63",
+      "dog birthday",
+      "rat king",
+      "slaughtering grounds"
+    ],
+    "reject": [
+      "Dragon",
+      "Sword",
+      "Dice",
+      "Snacks",
+      "Pizza",
+      "Rogue",
+      "Wizard",
+      "Beer"
+    ]
+  },
+  "campaign-plan": {
+    "accept": [
+      "invisibility",
+      "split the party",
+      "percy",
+      "vog",
+      "ring the bell",
+      "4 suns",
+      "tattoo",
+      "dimension door",
+      "perception checks",
+      "sell lucy",
+      "hitmarker",
+      "hawk",
+      "community service"
+    ],
+    "reject": [
+      "Fight",
+      "Run away",
+      "Attack",
+      "Fireball",
+      "Dragon",
+      "Ambush",
+      "Steal"
+    ]
   }
 }
