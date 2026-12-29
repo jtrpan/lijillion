@@ -1,0 +1,27 @@
+// MusicBrainz and Wikidata, one request a second (their rule), patient when they're busy.
+import { readFileSync, writeFileSync } from "node:fs";
+import { gzipSync, gunzipSync } from "node:zlib";
+export const DATA = new URL("./data/", import.meta.url);
+const UA = "LijillionListBuilder/1.0 ( https://github.com/jtrpan/lijillion )";
+export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let last = 0, asked = 0, busy = 0;
+export async function get(url, gap = 1100) {
+  for (let i = 0; i < 25; i++) {
+    await sleep(Math.max(0, last + gap - Date.now()));
+    last = Date.now(); asked++;
+    const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(60000) }).catch((e) => ({ status: String(e.name) }));
+    if (r.ok) { const j = await r.json().catch(() => undefined); if (j && !j.error) return j; }
+    if (r.status === 404) return undefined;
+    if (r.status === 400 || r.status === 414) throw new Error(`${r.status} ${(await r.text()).slice(0, 300)} ${url.slice(0, 200)}`);
+    busy++;
+    await sleep(Math.min(20000, 1500 * (i + 1)));
+  }
+  throw new Error(`gave up on ${url.slice(0, 300)}`);
+}
+export const stats = () => `${asked} asked, ${busy} busy`;
+export const MB = "https://musicbrainz.org/ws/2/";
+export const search = (what, query, offset = 0, limit = 100) => get(`${MB}${what}?fmt=json&limit=${limit}&offset=${offset}&query=${encodeURIComponent(query)}`);
+export const save = (name, x) => writeFileSync(new URL(name, DATA), gzipSync(typeof x === "string" ? x : JSON.stringify(x), { level: 9 }));
+export const load = (name) => gunzipSync(readFileSync(new URL(name, DATA))).toString();
+export const chunks = (l, n) => Array.from({ length: Math.ceil(l.length / n) }, (_, i) => l.slice(i * n, (i + 1) * n));
+export const artists = () => readFileSync(new URL("artists.tsv", DATA), "utf8").trim().split("\n").map((l) => { const [id, name, now, peak] = l.split("\t"); return { id, name, now: +now, peak: +peak }; });
