@@ -7,7 +7,7 @@ import { isFirstName, isGeneric, shape } from "../../src/lib/lists.ts";
 import "../../src/lib/lists-node.ts";
 import { DATA, load } from "./common.mjs";
 import * as NICK from "./nicknames.mjs";
-import { album, named, titleKey, yearsOf } from "./titles.mjs";
+import { album, calls, isScore, named, titleKey, yearsOf } from "./titles.mjs";
 
 const only = process.argv.slice(2);
 const OUT = new URL("../../src/data/lists/", import.meta.url);
@@ -93,17 +93,17 @@ const albums = once(() => {
     const name = album(t.title), k = titleKey(name);
     if (!k) continue;
     t.lead = [...t.on].filter(([, n]) => n > t.n * 0.9).map(([a]) => a);
-    const same = (found.get(k) ?? []).find((x) => t.lead.some((a) => x.who.has(a)));
-    if (same) { same.editions.push(t); for (const a of t.lead) same.who.add(a); same.many &&= t.many || HITS.test(name); continue; }
-    const others = [...new Set([name.split(/\s*(?::|\(|\[|\s[-–]\s)/)[0], name.match(/^([^()]+) \([^()]+\)$/)?.[1]])].filter((o) => o && o.length > 2 && o !== name && !t.lead.some((a) => key(byShort().get(a)?.name ?? "") === key(o))); // "Michael Jackson: The Remix Suite" isn't called "Michael Jackson"
-    found.set(k, [...(found.get(k) ?? []), { title: name, others, k, n: t.n, who: new Set(t.lead), by: names(t.lead), many: t.many || HITS.test(name), editions: [t] }]);
+    const same = (found.get(k) ?? []).find((x) => t.lead.some((a) => x.who.has(a)) || (x.various && NICK.VARIOUS.has(name)));
+    if (same) { same.editions.push(t); same.score ||= isScore(t.title); for (const o of calls(t.title)) if (!same.others.includes(o) && titleKey(o) !== k) same.others.push(o); for (const a of t.lead) same.who.add(a); same.many &&= t.many || HITS.test(name); continue; }
+    const various = NICK.VARIOUS.has(name), others = calls(t.title).filter((o) => !t.lead.some((a) => key(byShort().get(a)?.name ?? "") === key(o))); // "Michael Jackson: The Remix Suite" isn't called "Michael Jackson"
+    found.set(k, [...(found.get(k) ?? []), { title: name, others, k, various, score: isScore(t.title), n: t.n, who: new Set(various ? t.on.keys() : t.lead), by: various ? "Various Artists" : names(t.lead), many: t.many || HITS.test(name), editions: [t] }]);
   }
   // A collection ("The Singles") has the streams of every album it borrows from: it doesn't go before them.
   const fame = (x) => x.n * (x.many ? 0.35 : 1);
   return [...found.values()].flat().sort((a, b) => fame(b) - fame(a));
 });
 /** One line of a list. Another name for it doesn't count when the same artist has something that's really called that ("GUTS" next to "GUTS (spilled)"). */
-const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra].join("\t").replace(/\t+$/, "");
+const row = (x, n, extra = "", all) => [x.title, x.by, n, [...new Set(x.others ?? [])].filter((o) => titleKey(o) && titleKey(o) !== x.k && !all?.has(`${titleKey(o)}|${x.by}`)).join("|"), extra, x.score ? "s" : ""].join("\t").replace(/\t+$/, "");
 const lines = (l, n, extra) => { const all = new Set(l.map((x) => `${x.k}|${x.by}`)); return l.map((x) => row(x, n(x), extra?.(x), all)); };
 const kworbYear = once(() => yearsOf(load("years.tsv.gz").split("\n").map((l) => l.split("\t"))));
 const KWORB = "kworb.net/spotify: the song and album pages of every artist with 500,000+ monthly listeners";
@@ -136,13 +136,14 @@ const people = once(() => {
   }));
 });
 
-/** Who made an album on MusicBrainz: the ones we know, and their names. A soundtrack by "Various Artists" is by whoever kworb has it under. */
+const byTitle = once(() => new Map(albums().toReversed().map((x) => [x.k, x]))); // the most played one of that name
+/** Who made an album on MusicBrainz: the ones we know, and their names. Whoever is on a soundtrack by "Various Artists" helps to find its streams. */
 function makers(g, title) {
   const who = g.a.map(([id]) => id && byShort().get(id)).filter(Boolean);
   if (who.length) return { who, by: nameOf(g.a.map(([id, name]) => byShort().get(id)?.name ?? name)) };
   if (g.a[0]?.[1] !== "Various Artists") return;
-  const x = albums().find((x) => x.k === titleKey(album(title)));
-  return x ? { who: [...x.who].map((a) => byShort().get(a)), by: x.by } : { who: [], by: "Various Artists" };
+  const x = byTitle().get(titleKey(album(title)));
+  return { who: x ? [...x.who].map((a) => byShort().get(a)) : [], by: "Various Artists" };
 }
 
 /** Every album's streams, by artist and title. */
@@ -157,7 +158,7 @@ function byTracks(file) {
     const editions = usual ? [[album(g.t), g.r]] : [...new Set(g.r.map((r) => r[1]).filter((t) => t && titleKey(t) !== titleKey(g.t) && titleKey(t) !== titleKey(album(t))))].map((t) => [t, g.r.filter((r) => r[1] === t)]);
     for (const [title, l] of editions) {
       const k = titleKey(title), id = `${k}|${by}`, x = who.map((a) => plays().get(`${a.short}|${titleKey(album(title))}`)).find(Boolean);
-      if (k && !out.has(id)) out.set(id, { title, others: usual ? x?.others : [], k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), count: count(l) });
+      if (k && !out.has(id)) out.set(id, { title, others: usual ? calls(title) : [], score: isScore(title) || !!g.s?.includes("Soundtrack"), k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), count: count(l) });
     }
   }
   return lines([...out.values()].sort((a, b) => b.n - a.n || a.place - b.place), (x) => String(x.count));
@@ -206,10 +207,10 @@ const LISTS = {
     const seen = new Set(), l = [];
     for (const g of Object.values(facts("mb-2026.json.gz"))) {
       const { who, by } = makers(g, g.t) ?? {}, k = titleKey(album(g.t));
-      if (!who || !k || seen.has(`${k}|${by}`) || (g.d.length > 4 && g.d > today)) continue;
+      if (!who || !k || g.o || seen.has(`${k}|${by}`) || (g.d.length > 4 && g.d > today)) continue;
       seen.add(`${k}|${by}`);
       const x = who.map((a) => plays().get(`${a.short}|${k}`)).find(Boolean);
-      l.push({ title: album(g.t), others: x?.others, k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), when: g.d.length > 4 ? when(g.d) : "2026" });
+      l.push({ title: album(g.t), others: calls(g.t), score: isScore(g.t) || !!g.s?.includes("Soundtrack"), k, by, n: x?.n ?? 0, place: Math.min(99999, ...who.map((a) => a.place)), when: g.d.length > 4 ? when(g.d) : "2026" });
     }
     l.sort((a, b) => b.n - a.n || a.place - b.place);
     return { source: "MusicBrainz: every album and EP first released in 2026 by an artist with 500,000+ monthly listeners; the streams from kworb.net", method: "Most streamed first, then by how well known the artist is.", say: "out {x}[, {s} Spotify streams]", works: lines(l, (x) => (x.n ? M(x.n) : ""), (x) => x.when) };

@@ -6,7 +6,7 @@ import { isCommon, isFirstName, isGeneric, type Works } from "./lists.ts";
 import { budget, distance, type Entry, type Index, key, type Match, norm, POINTS } from "./match.ts";
 
 /** One song or album. */
-interface Work { a: Answer; title: string; by: string; /** In its list. Written by hand in prompts.ts: 0, as well known as any. */ place: number }
+interface Work { a: Answer; title: string; by: string; /** In its list. Written by hand in prompts.ts: 0, as well known as any. */ place: number; /** The music of a film, a game or a musical. */ score?: boolean }
 /** What a songs or albums prompt has on top of the usual index. */
 export interface Titles {
   /** Title key → everything called that, most streamed first. */
@@ -15,6 +15,8 @@ export interface Titles {
   first: Map<string, string[]>;
   /** The best-known artists, by key: "Adele" on its own is no song. */
   artists: Map<string, string>;
+  /** Everyday words that are only half of a title: "I'm Good (Blue)" isn't "Blue", but it is "Blue by David Guetta". */
+  halves: Map<string, Work[]>;
   /** What people call them ("dark side"): enough, however everyday the words are. */
   called: Set<string>;
 }
@@ -40,7 +42,7 @@ const easy = (w: string[]) => (w.length < 2 || w.join("").length < 10) && w.ever
 
 /** Builds the index of a songs or albums prompt, a little at a time like the others (match.ts). */
 export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index> {
-  const at: Titles["at"] = new Map(), first: Titles["first"] = new Map(), artists: Titles["artists"] = new Map(), exact = new Map<string, Entry>(), valid: Answer[] = [];
+  const at: Titles["at"] = new Map(), first: Titles["first"] = new Map(), artists: Titles["artists"] = new Map(), exact = new Map<string, Entry>(), valid: Answer[] = [], halves: Titles["halves"] = new Map();
   // "Golden by HUNTR/X" in prompts.ts is the list's "Golden" by HUNTR/X, EJAE and the rest.
   const hand = new Map<string, { a: Answer; by: string }[]>(), here = new Set<Answer>();
   for (const a of p.answers) { const [title, by = ""] = split(a.text), l = hand.get(key(title)); if (l) l.push({ a, by }); else hand.set(key(title), [{ a, by }]); }
@@ -48,18 +50,20 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
   let place = 0;
   for (const row of works.rows) {
     if (!(++place & 63)) yield;
-    const [title, by, num, more, extra] = row.split("\t"), text = workName(title, by), k = key(text);
+    const [title, by, num, more, extra, score] = row.split("\t"), text = workName(title, by), k = key(text);
     const tier = place <= schooler ? "schooler" : place <= schooler + rare ? "rare" : "deep-cut";
     const mine = hand.get(key(title))?.find((h) => !here.has(h.a) && isBy({ by }, h.by))?.a, stat = works.say(num, extra), a: Answer = mine ?? { text, tier, points: POINTS[tier], stat };
     if (mine) HAND.set(mine, stat);
     if (exact.has(k)) continue;
-    const work: Work = { a, title, by, place: mine ? 0 : place };
+    const work: Work = { a, title, by, place: mine ? 0 : place, score: !!score };
     exact.set(k, { a, k, w: [], how: mine ? "exact" : "list", s: text });
     if (mine) here.add(mine), exact.set(key(mine.text), exact.get(k)!);
     if (a.points) valid.push(a);
-    for (const t of more ? [title, ...more.split("|").filter((x) => !easy(norm(x).split(" ")))] : [title]) { // "I'm Good (Blue)" is "I'm Good", but not "Blue"
-      const tk = key(t), same = at.get(tk);
+    for (const t of more ? [title, ...more.split("|")] : [title]) {
+      const tk = key(t);
       if (!tk) continue;
+      if (t !== title && easy(norm(t).split(" "))) { const l = halves.get(tk); if (l) l.push(work); else halves.set(tk, [work]); continue; }
+      const same = at.get(tk);
       if (same) { if (!same.includes(work)) same.push(work); continue; }
       at.set(tk, [work]);
       const l = first.get(tk[0]);
@@ -79,7 +83,7 @@ export function* indexWorks(p: Prompt, works: Works): Generator<undefined, Index
     if (a.points) valid.push(a);
     for (const t of [title, ...(a.aliases ?? [])]) at.set(key(t), [...(at.get(key(t)) ?? []), work]);
   }
-  return { exact, spelt: new Map(), stems: new Map(), bare: new Map(), byFirst: new Map(), loose: [], byWord: new Map(), last: new Set(), tailed: new Map(), size: exact.size, valid, titles: { at, first, artists, called } };
+  return { exact, spelt: new Map(), stems: new Map(), bare: new Map(), byFirst: new Map(), loose: [], byWord: new Map(), last: new Set(), tailed: new Map(), size: exact.size, valid, titles: { at, first, artists, called, halves } };
 }
 
 /** Is that this artist? The title is right already, so part of the name ("Kendrick") or a typo in it is enough. */
@@ -109,16 +113,22 @@ function pairs(input: string): [title: string, by: string][] {
 /** The title and the artist somebody typed, for the check online (scoring.ts): only when they said both. */
 export const titleAndArtist = (input: string) => pairs(input)[0];
 
+/** "Frozen soundtrack", "The Lion King by Disney": who knows who made it? */
+const SCORE = /^(.+?)[\s,:(–-]+(?:the\s+)?(?:(?:original|official|motion picture|movie|film|game|video game)\s+)*(?:soundtrack|ost|score)\)?$/i, STUDIO = /^(?:disney|pixar|dreamworks|marvel|netflix|nintendo|(?:the )?(?:movie|film|game|musical|soundtrack|original (?:broadway )?cast|(?:broadway )?cast)|various(?: artists)?)$/i;
+
 const hit = (work: Work, how: "exact" | "list" | "fuzzy" = "list", fix?: string, shared?: string): Match => ({ kind: "hit", a: work.a, how, fix, shared });
 
 export function matchWork(ix: Index, input: string): Match {
-  const { at, first, artists, called } = ix.titles!, k = key(input), w = norm(input).split(" ");
+  const { at, first, artists, called, halves } = ix.titles!, k = key(input), w = norm(input).split(" ");
   const full = ix.exact.get(k);
   if (full) return { kind: "hit", a: full.a, how: full.how };
-  const said = pairs(input);
+  const said = pairs(input), theirs = (t: string, by: string) => at.get(t)?.find((x) => isBy(x, by)) ?? halves.get(t)?.find((x) => isBy(x, by));
+  const score = input.match(SCORE)?.[1], film = score ?? said.find(([, by]) => STUDIO.test(by.trim()))?.[0];
+  const of = film ? [...(at.get(key(film)) ?? []), ...(halves.get(key(film)) ?? [])] : [], made = of.find((x) => x.score) ?? (score && of[0]);
+  if (made) return hit(made);
   let wrong: Match | undefined;
   for (const [title, by] of said) {
-    const all = at.get(key(title)), work = all?.find((x) => isBy(x, by));
+    const all = at.get(key(title)), work = theirs(key(title), by);
     if (work) return hit(work);
     if (all) wrong ??= { kind: "none", why: `“${all[0].title}” is on the list, but not by ${artists.get(key(by)) ?? by.trim()}.` };
   }
@@ -135,7 +145,7 @@ export function matchWork(ix: Index, input: string): Match {
   for (let i = 1; i < w.length && !artist; i++) {
     const a = w.slice(0, i).join(" "), b = w.slice(i).join(" ");
     for (const [title, by] of [[a, b], [b, a]]) {
-      const work = by.length > 2 && at.get(title.replaceAll(" ", ""))?.find((x) => isBy(x, by));
+      const work = by.length > 2 && theirs(title.replaceAll(" ", ""), by);
       if (work) return hit(work);
     }
   }

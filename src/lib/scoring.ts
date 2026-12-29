@@ -87,7 +87,7 @@ export function judge(p: Prompt, raw: string, { canRetry = false, asTyped = fals
   if (why) return outcome(p, input, "miss", why);
   if (canRetry && m.kind === "generic" && works) {
     const title = input[0].toUpperCase() + input.slice(1);
-    return { ...retryOutcome(p, input, `“${title}” could be anybody's. Whose is it?`), fixed: `${title} by ` };
+    return { ...retryOutcome(p, input, `“${title}” could be anybody's. Whose is it?${/\balbum\b/.test(p.prompt) ? " (Or add “soundtrack”.)" : ""}`), fixed: `${title} by ` };
   }
   if (canRetry && m.kind === "generic") {
     const word = m.fix ?? (input === input.toLowerCase() ? input[0].toUpperCase() + input.slice(1) : input);

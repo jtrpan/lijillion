@@ -18,8 +18,26 @@ const EDITION = /\b(deluxe|edition|remaster(ed)?|expanded|anniversary|bonus|vers
 /** "Abbey Road (Remastered 2009)" is Abbey Road, but Red (Taylor's Version) isn't Red. */
 export const album = (t) => {
   let s = t;
-  for (let was; was !== s; ) { was = s; s = s.replace(/\s*[([]([^()[\]]*)[)\]]\s*$/, (all, x) => (EDITION.test(x) && !/taylor/i.test(x) ? "" : all)).replace(/\s+[-–]\s+([^-–]+)$/, (all, x) => (EDITION.test(x) ? "" : all)).replace(/\s+(deluxe edition|deluxe|expanded edition|remastered|EP)$/i, "").trim() || was; }
+  for (let was; was !== s; ) { was = s; s = s.replace(/\s*[([]([^()[\]]*)[)\]]\s*$/, (all, x) => (EDITION.test(x) && !/taylor/i.test(x) ? "" : all)).replace(/\s+[-–]\s+([^-–]+)$/, (all, x) => (EDITION.test(x) ? "" : all)).replace(/\s+(deluxe edition|deluxe|expanded edition|remastered|EP)$/i, "").replace(/(\S)\s+\+$/, "$1").trim() || was; }
   return titleKey(s) ? s : spoken(s);
+};
+
+const SCORE = /\b(soundtrack|score|ost|motion picture|music from|original (?:broadway|london)?\s*cast)\b|サウンドトラック/i;
+/** The music of a film, a game or a musical: "Frozen soundtrack" counts, because who knows who made it? */
+export const isScore = (title) => SCORE.test(title);
+/** What else people call an album: "Skyrim", "CHROMAKOPIA" for "CHROMAKOPIA +", "CHOOM" for "춤 (CHOOM)". */
+export const calls = (title) => {
+  const name = album(title), out = new Set();
+  const bare = name.replace(/[\s:–(-]*(?:\b(?:the|official|original|complete|full|video|game|motion|picture|television|series|netflix|film)\s+)*(?:\b(?:soundtrack|score|ost)\b|オリジナル|サウンドトラック).*$/i, "").trim();
+  for (const x of new Set([name, bare])) {
+    out.add(x).add(x.split(/\s*(?::\s|\(|\[|\s[-–]\s)/)[0]);
+    const [, main, other] = x.match(/^([^()]+) \(([^()]+)\)$/) ?? [];
+    if (main) out.add(main);
+    if (other && /\p{L}/u.test(main) && !/\p{Script=Latin}/u.test(main)) out.add(other);
+    const [, after] = (SCORE.test(title) && x.match(/:\s+([^:]{4,})$/)) || [];
+    if (after && !/^(the )?(album|score|songs?|music|volume|vol|part|season|chapter|deluxe|original|official|live)\b/i.test(after)) out.add(after);
+  }
+  return [...out].filter((x) => x && x !== name && x.length > 2 && titleKey(x));
 };
 
 /** kworb's own year for a track, from its lists of the most streamed songs of each year or decade: the same title, and the same number of streams. A re-release gets a new year there, so only the old ones are sure. */

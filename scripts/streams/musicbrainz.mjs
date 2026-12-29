@@ -7,10 +7,11 @@
 //     old       which songs were out before 2010                      → dates-old
 //     new       which songs are from 2025 and 2026                    → dates-new, dates-new-but-older
 //     albums    this year's                                           → mb-2026
+//     reissues  which of those are older                              → mb-2026 again
 //     tracks    those with a lot of tracks, or only a few             → mb-long, mb-short
 import { existsSync, readdirSync } from "node:fs";
 import { artists, chunks, DATA, get, load, MB, save, search, stats } from "./common.mjs";
-import { named, titleKey, yearsOf } from "./titles.mjs";
+import { album, named, titleKey, yearsOf } from "./titles.mjs";
 
 const step = process.argv[2], known = () => JSON.parse(load("mb-artists.json.gz"));
 const slices = (what) => readdirSync(DATA).filter((f) => new RegExp(`^${what}-\\d+\\.tsv\\.gz$`).test(f)).flatMap((f) => load(f).split("\n").filter(Boolean).map((l) => l.split("\t")));
@@ -94,6 +95,19 @@ const STEPS = {
   new: () => songs("new"),
   albums: () => albums("2026"),
   tracks: () => albums("tracks"),
+  /** "4 Your Eyez Only" came out again in 2026, as something of its own on MusicBrainz. It's from 2016: o marks those. */
+  async reissues() {
+    const mb = known(), all = JSON.parse(load("mb-2026.json.gz")), id = new Map(artists().map((a) => [a.id.slice(0, 8), a.id])), q = (s) => `"${s.replace(/["\\]/g, " ").replace(/\s+/g, " ").trim()}"`;
+    const l = all.map((g) => ({ g, m: g.a.flatMap(([a]) => mb[id.get(a)]?.m ?? []).slice(0, 2), name: album(g.t) })).filter((x) => x.m.length && titleKey(x.name));
+    for (const c of chunks(l, 40)) for (let left = c; left.length; ) {
+      const d = await search("release-group", `firstreleasedate:[* TO 2025-12-31] AND (${left.map((x) => `(arid:(${x.m.join(" OR ")}) AND releasegroup:${q(x.name)})`).join(" OR ")})`), was = left.length;
+      for (const r of d["release-groups"]) for (const x of left) if (titleKey(album(r.title)) === titleKey(x.name) && (r["artist-credit"] ?? []).some((a) => x.m.includes(a.artist.id))) x.g.o = r["first-release-date"];
+      left = left.filter((x) => !x.g.o);
+      if (d.count <= 100 || left.length === was) break;
+    }
+    save("mb-2026.json.gz", all);
+    console.log("out before:", all.filter((g) => g.o).length, "of", all.length, stats());
+  },
 };
 
 /** Asks about 60 artists at a time; whoever turns up is done, and the rest are asked again, until nobody does. */

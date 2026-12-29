@@ -35,6 +35,7 @@ export const SONGS = {
 };
 /** Albums: the same. */
 export const ALBUMS = {
+  "36 Chambers": "Enter the Wu-Tang (36 Chambers) by Wu-Tang Clan", "Halo 2": "Halo 2, Vol. 1 by Halo", "Lord of the Rings Fellowship of the Ring": "The Lord of the Rings: The Fellowship of the Ring by Howard Shore", "GTA VI": "Grand Theft Auto VI: The Album by Various Artists", "GTA 6": "Grand Theft Auto VI: The Album by Various Artists",
   TTPD: "THE TORTURED POETS DEPARTMENT by Taylor Swift", "Tortured Poets Department": "THE TORTURED POETS DEPARTMENT by Taylor Swift", "White Album": "The Beatles by The Beatles", "The White Album": "The Beatles by The Beatles", "Black Album": "Metallica by Metallica", "The Black Album": "Metallica by Metallica", "Dark Side": "The Dark Side of the Moon by Pink Floyd",
   "Good Kid Maad City": "good kid, m.A.A.d city by Kendrick Lamar", GKMC: "good kid, m.A.A.d city by Kendrick Lamar", TPAB: "To Pimp A Butterfly by Kendrick Lamar", MBDTF: "My Beautiful Dark Twisted Fantasy by Kanye West", "Life of Pablo": "The Life Of Pablo by Kanye West", TLOP: "The Life Of Pablo by Kanye West", "808s": "808s & Heartbreak by Kanye West", "College Dropout": "The College Dropout by Kanye West", "808s and Heartbreak": "808s & Heartbreak by Kanye West",
   IYRTITL: "If You're Reading This It's Too Late by Drake", NWTS: "Nothing Was The Same by Drake", CLB: "Certified Lover Boy by Drake", "MMLP": "The Marshall Mathers LP by Eminem", "Marshall Mathers LP": "The Marshall Mathers LP by Eminem", MMLP2: "The Marshall Mathers LP2 by Eminem", GRODT: "Get Rich Or Die Tryin' by 50 Cent",
@@ -43,6 +44,8 @@ export const ALBUMS = {
   "Folklore": "folklore by Taylor Swift", "Evermore": "evermore by Taylor Swift", Showgirl: "The Life of a Showgirl by Taylor Swift", "Life of a Showgirl": "The Life of a Showgirl by Taylor Swift", "Rise and Fall of a Midwest Princess": "The Rise and Fall of a Midwest Princess by Chappell Roan", "Midwest Princess": "The Rise and Fall of a Midwest Princess by Chappell Roan", "Igor": "IGOR by Tyler, The Creator", "Dookie": "Dookie by Green Day", "Blond": "Blonde by Frank Ocean", "The Eminem Show": "The Eminem Show by Eminem",
   "KPop Demon Hunters": "KPop Demon Hunters (Soundtrack from the Netflix Film) by KPop Demon Hunters Cast", "Guardians of the Galaxy": "Guardians of the Galaxy: Awesome Mix Vol. 1 by Various", "Minecraft": "Minecraft - Volume Alpha by C418", "Minecraft Soundtrack": "Minecraft - Volume Alpha by C418", "Undertale": "UNDERTALE Soundtrack by Toby Fox", "Undertale OST": "UNDERTALE Soundtrack by Toby Fox", "Clair Obscur": "Clair Obscur: Expedition 33 (Original Soundtrack) by Lorien Testard", "Expedition 33": "Clair Obscur: Expedition 33 (Original Soundtrack) by Lorien Testard",
 };
+/** Albums by everybody and nobody: kworb has them under whoever has the most songs on them. */
+export const VARIOUS = new Set(["Grand Theft Auto VI: The Album"]);
 /** Where MusicBrainz and Wikidata aren't enough: [who, debut]. Each one read on their Wikipedia page, 29 Dec 2026. */
 export const FACTS = {
   "Olivia Rodrigo": ["", "2021"], // Drivers License, 8 January 2021: her first single. MusicBrainz counts a song from a TV show

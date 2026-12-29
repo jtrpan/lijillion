@@ -1,3 +1,1 @@
-scripts/streams/musicbrainz.mjs old
-scripts/streams/musicbrainz.mjs new
-scripts/streams/musicbrainz.mjs tracks
+scripts/streams/musicbrainz.mjs reissues
