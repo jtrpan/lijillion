@@ -11,6 +11,8 @@ Silence at the start and end is skipped and the volume is evened out. When a new
 | --- | --- | --- |
 | `menu.m4a` | the main menu, looping, until a match starts | 1-2 min, ending where it begins |
 
+James's song was taken out on purpose for now (Dec 29: it "sounds tacky"), and the game's own ambient tune plays on the menus instead. The song is in commit c97cbaa: `git checkout c97cbaa -- src/sfx/menu.m4a` brings it back, with no other change.
+
 ## A match
 
 | File | When it plays | Length |
