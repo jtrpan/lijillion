@@ -34254,7 +34254,12 @@
       "nazar",
       "the ogre",
       "the league",
-      "riddles"
+      "riddles",
+      "aquarium visit",
+      "overpaid job",
+      "hwacha",
+      "champions of the north",
+      "wolfpacks"
     ],
     "reject": [
       "Annabelle",
@@ -34716,6 +34721,35 @@
       "Pizza guy",
       "Fire alarm",
       "Power outage"
+    ]
+  },
+  "matt-2024-campaign": {
+    "accept": [
+      "freyja",
+      "tbd",
+      "corrin",
+      "the arbitrator",
+      "josh getting beaten up by a tree",
+      "berke hints",
+      "teleport grenade",
+      "our robot",
+      "olaf",
+      "pp size",
+      "chalk",
+      "eye of the beholder",
+      "two nat 1s",
+      "homebrew",
+      "lore drop"
+    ],
+    "reject": [
+      "dragon",
+      "sword",
+      "castle",
+      "goblin",
+      "tavern",
+      "wizard",
+      "aurelin",
+      "asdfgh"
     ]
   }
 }
