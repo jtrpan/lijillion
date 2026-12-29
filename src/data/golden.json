@@ -34778,5 +34778,86 @@
       "garrick",
       "asdfgh"
     ]
+  },
+  "campaign-village-arrival": {
+    "accept": [
+      "mirror",
+      "golem",
+      "spyglass",
+      "fake faint",
+      "zone of truth",
+      "rust monsters",
+      "riddle",
+      "pedestals",
+      "flying horse",
+      "elders",
+      "lockbox",
+      "handprints",
+      "nexum outfit",
+      "pagoda",
+      "waving"
+    ],
+    "reject": [
+      "masla",
+      "grubble",
+      "lucy",
+      "food",
+      "dragon",
+      "house",
+      "tree"
+    ]
+  },
+  "campaign-stable-murder": {
+    "accept": [
+      "masla",
+      "nexum",
+      "drawer",
+      "whistle",
+      "monk",
+      "amulet",
+      "invisibility",
+      "documents",
+      "murloc holmes",
+      "murder suspect",
+      "sunshine",
+      "lockdown",
+      "torture"
+    ],
+    "reject": [
+      "annabelle",
+      "flowers",
+      "raidriar",
+      "tea",
+      "sword",
+      "knife",
+      "blood",
+      "poison"
+    ]
+  },
+  "lucy-moment": {
+    "accept": [
+      "double pay",
+      "raidriar",
+      "shiori",
+      "girls night",
+      "i sell lucy",
+      "grubble",
+      "guild hall",
+      "40 gold",
+      "bathhouse",
+      "thousand steps",
+      "love hotel",
+      "scholar"
+    ],
+    "reject": [
+      "masla",
+      "flowers",
+      "dinner",
+      "tea",
+      "sword",
+      "food",
+      "fight",
+      "music"
+    ]
   }
 }
