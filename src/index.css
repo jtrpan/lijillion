@@ -69,17 +69,19 @@ input:focus-visible { outline-offset: 1px; }
 @keyframes frame-4 { 0% { opacity: 1; } 25%, 100% { opacity: 0; } }
 
 /* The climb: a rope down the side of the tower, and whoever is on it. */
-.rope { position: absolute; width: 5px; margin-left: -2.5px; border-radius: 3px; background: repeating-linear-gradient(-40deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 6px), #ff9f2e; }
+.rope { position: absolute; width: 3px; margin-left: -1.5px; border-radius: 3px; background: repeating-linear-gradient(-40deg, rgb(0 0 0 / 0.38) 0 2px, transparent 2px 6px), #ff9f2e; }
 .ropes, .card-rope, .breach { margin: 0; } /* not a line in the list they sit in */
 .ropes { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.ropes .rope { top: 0; bottom: 60px; right: 97.5px; }
+.ropes .rope { top: 0; bottom: 60px; right: 98.5px; }
 /* Beside the badge and the points only: never over the question above or the text below. */
 .card-row { position: relative; }
 .card-rope { position: absolute; inset: -68px 0 0; z-index: -1; pointer-events: none; mask-image: linear-gradient(transparent, #000 25% 70%, transparent); }
-.card-rope .rope { top: 0; bottom: 0; right: 61.5px; }
+.card-rope .rope { top: 0; bottom: 0; right: 62.5px; }
 .glass { display: none; }
 .rappel { width: 128px; height: 128px; pointer-events: none; transform-origin: 50% -140px; animation: sway 3.4s ease-in-out infinite alternate; }
 @keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+/* He is drawn dark: a warm lantern glow behind him keeps him readable on the night tower. */
+.rappel::before { content: ""; position: absolute; z-index: -1; inset: 8% 4% 4% 8%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 190 110 / 0.34), rgb(255 120 60 / 0.12) 60%, transparent); }
 .rappel-round { position: fixed; z-index: -1; right: 36px; bottom: 4px; }
 .rappel-card { position: relative; z-index: -1; margin: -30px 0 -22px; }
 .rappel-up > * { animation: rappel 1.05s 0.42s cubic-bezier(0.3, 0, 0.15, 1) both; }

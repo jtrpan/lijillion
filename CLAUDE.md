@@ -439,7 +439,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   type prompts. match.ts: aliases of a list's `exact` names count, typed in full only. `hearthstone.mjs` needs /usr/share/dict/words (it stops without it).
 - **2026-12-27**: New look. Every point climbs Lijiang Tower (`Climb.tsx`; transforms and opacity only, so it stays near 60 fps on a phone).
   James wants more Overwatch and Deadlock: **the HUD is Overwatch** (slanted `.btn`/`.panel`, system condensed italic `font-arena`, kill feed, On Fire,
-  Overtime, `.potg` intro, Victory/Defeat at 151, `won()`/`onFire()` in scoring.ts), **the world is Deadlock** (noir city, ziplines, souls, the eye at the top).
+  Overtime, `.potg` intro, Victory/Defeat at 151, `won()`/`onFire()` in scoring.ts), the world was Deadlock (noir city, ziplines, the eye at the top) until Dec 29: **now the world is Lijiang Tower again** (see that entry).
   Bungee (`font-sign`) is only the logo. All art and sounds are original. James's recordings go in `src/sfx/` (names in its README), what to
   draw and record is in `docs/DRAW_AND_RECORD.md`.
   Round three: James's pixel art goes in `src/sprites/` (README there; `readSprites()` in lib/sprites.ts sorts it by file name, `Hero.tsx` shows it).
@@ -456,3 +456,9 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   answer) and 3 (bongos). "Mike" went from 10 prompts to 3, "Doug" from 14 to 1, "Kevin" from 19 to 4, all characters. NBA and NFL last names count now (653 NBA and 276 NFL ones whiffed). Of the 36,000 last names on people prompts, 73% count alone, 7% fill in a first name and 20% need one.
   20 stars who moved in 2025-26 repriced, 172 double entries merged (Jakob Pöltl paid 85, Jakob Poeltl 60). Shows keep the characters everybody knows by one name (`alone`). Real-name prompts (Overwatch, Siege, Apex,
   Valorant) need both names when one is common.
+- **2026-12-29**: James: "what the fuck happened to Lijiang tower??". **The world is Lijiang again, never the Deadlock city**: `Climb.tsx` draws a pagoda tower (16 tiers with upturned eaves and
+  a lantern at each tip, glass floors for the control center, a crown with a gold finial and the red lantern), tiled rooftops, small pagodas and three ranges of mountains under a moon,
+  in red, gold and plum. No stepped art deco towers, no ziplines, no eye. On the menus the tower's crown stands over the title (`.climb-wide`: scale 0.5, not the whole tower at 0.222).
+  The Overwatch HUD stays; the Deadlock part is only the souls flying into the score. His attacker (`src/sprites/climb-attacker.png`, 128 px, as he sent it) climbs a 3 px rope with a soft glow behind him.
+  **Sounds: one moment, one sound** (James: "so overstimulating"): `src/sfx/README.md` is the whole list; `cues()`/`answer()` in sound.ts play an answer's sound and at most one more
+  (rappel, or say-capture on a new zone, or say-gong after the gong). Gone: boards, wind, soul chimes, crowd, fire, overtime, slip, every other say- line. `menu.m4a` loops on the menus when it's there.
