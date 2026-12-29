@@ -35020,9 +35020,6 @@
       "grandma",
       "cousin",
       "dad",
-      "annabelle",
-      "queen elowen",
-      "house aldren",
       "asdfgh"
     ]
   },
@@ -35052,7 +35049,6 @@
       "ghost",
       "snake",
       "beer",
-      "annabelle",
       "asdfgh"
     ]
   },
@@ -35083,9 +35079,68 @@
       "akio",
       "nina",
       "masla",
-      "annabelle",
       "asdfgh",
       "the stablekeeper"
+    ]
+  },
+  "campaign-puzzle": {
+    "accept": [
+      "the mirror",
+      "the maze",
+      "verity",
+      "four suns",
+      "clock tower",
+      "the levers",
+      "piston door",
+      "the invisible stair",
+      "the riddle",
+      "parkour",
+      "black beacon",
+      "the lockbox",
+      "chronosphere",
+      "human ladder"
+    ],
+    "reject": [
+      "chess",
+      "sphinx",
+      "crossword",
+      "key",
+      "a code",
+      "math",
+      "sudoku",
+      "water",
+      "trapdoor",
+      "asdfgh"
+    ]
+  },
+  "campaign-airborne": {
+    "accept": [
+      "pegasus",
+      "diajosh",
+      "the owl",
+      "quetzalcoatlus",
+      "ren levitating",
+      "garrick",
+      "the nuke",
+      "cannonballs",
+      "floating rocks",
+      "flying boots",
+      "blue dragon",
+      "alexs plane",
+      "the floating letters",
+      "hourglass sand"
+    ],
+    "reject": [
+      "witch",
+      "bat",
+      "balloon",
+      "superman",
+      "ghost",
+      "fairy",
+      "helicopter",
+      "brother screecher",
+      "butterfly",
+      "asdfgh"
     ]
   }
 }
