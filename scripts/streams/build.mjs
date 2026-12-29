@@ -68,7 +68,7 @@ const songs = once(() => {
     }
     out.push(...here);
   }
-  return out.sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: maker(x.versions[0]), guests: [...new Set(x.versions.slice(0, 4).flatMap((t) => cast(t).guests))] })).map((x) => { const more = spelt.get(`${x.title} by ${x.by}`); return more ? { ...x, others: [...x.others, ...more] } : x; });
+  return out.sort((a, b) => b.n - a.n).map((x) => ({ ...x, by: maker(x.versions[0]), guests: [...new Set(x.versions.slice(0, 4).flatMap((t) => cast(t).guests))] })).map((x) => { const more = [x.title.split(/ [([]/)[0], ...(spelt.get(`${x.title} by ${x.by}`) ?? [])].filter((o) => o !== x.title && !x.others.includes(o)); return more.length ? { ...x, others: [...x.others, ...more] } : x; }); // "Waka Waka (This Time for Africa) [The Official ...]" is Waka Waka
 });
 /** Every song somebody features on. When that's only so on another version, it goes by that: "Blinding Lights (Remix)". */
 const features = once(() => songs().flatMap((x) => {

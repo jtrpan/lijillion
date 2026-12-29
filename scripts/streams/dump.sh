@@ -16,7 +16,7 @@ if [ -n "$TAR_FILENAME" ]; then # tar calls this script again for each table
     medium) f=1,2,4,8 ;;
     track) f=3,4 ;;
   esac
-  cut -f$f > "$OUT/$t"
+  LC_ALL=C cut -f$f > "$OUT/$t"
   exit
 fi
 OUT=$1; export OUT; mkdir -p "$OUT"
