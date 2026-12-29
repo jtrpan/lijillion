@@ -4,9 +4,9 @@ Every prompt but the friend group's and the campaign's (their points are James's
 
 | | Prompts |
 |---|---|
-| A number says who is in which tier, new: `node scripts/rank.mjs` | 118 (110 changed, 1089 answers) |
+| A number says who is in which tier, new: `node scripts/rank.mjs` | 117 (109 changed, 1073 answers) |
 | A number ranked them already (games played, streams, votes, language editions), hand answers on top | 138 |
-| Judged by hand, because no number says how well the answers are known | 506 |
+| Judged by hand, because no number says how well the answers are known | 507 |
 
 ## How a number is used
 - **First choice: how many people can name it.** JetPunk publishes for its "type them all" quizzes how many players got each answer (`scripts/ranks/recall.mjs`). That is what a prompt asks. Quizzes that give each answer away with a clue of its own don't count.
@@ -53,11 +53,10 @@ They stay; somebody has to choose the next one. More people can name them than m
 ### F1 (tier 1): 27
 - New, by quiz: every F1 driver and f1-drivers: f1-winner (0), f1-driver (11), f1-pole (4), f1-champion (4), f1-rookie (2), f1-red-bull-driver (0), f1-junior-team-driver (6), f1-ferrari-driver (10), f1-alonso-team-mate (4), f1-canadian-gp-winner (6), f1-winner-no-title (8), f1-podium-no-win (20)
 - New, by quiz: f1-teams: f1-team (2), f1-defunct-team (23)
-- New, by quiz: f1-circuits: f1-circuit (10), f1-old-track (16)
-- New, by quiz: f1-grands-prix: f1-grand-prix (9)
-- New, by quiz: f1-countries: f1-host-country (10)
-- By hand: f1-flag, f1-tyre, f1-driver-country, f1-team-principal, f1-engine, f1-car, f1-name-sponsor, f1-penalty, f1-family
-- Judged: flags, tyres, engines, car names, sponsors, penalties, team principals, families. Races hosted and page reads both gave silly orders. The team list stays in the order of races started.
+- New, by quiz: f1-circuits: f1-circuit (8), f1-old-track (16)
+- New, by quiz: f1-grands-prix: f1-grand-prix (5)
+- By hand: f1-flag, f1-tyre, f1-driver-country, f1-team-principal, f1-engine, f1-host-country, f1-car, f1-name-sponsor, f1-penalty, f1-family
+- Judged: host countries (161,760 people in that quiz guess big countries, so Singapore and Baku would pay more than South Africa), flags, tyres, engines, car names, sponsors, penalties, team principals, families. Races hosted and page reads both gave silly orders. The team list stays in the order of races started.
 
 ### Rainbow Six Siege (tier 1): 41
 - New, by quiz: siege-maps: siege-map (8)
@@ -314,7 +313,6 @@ All read on December 29, 2026.
 | f1-drivers | 2,676 | https://www.jetpunk.com/user-quizzes/1296835/every-formula-1-driver-ever/stats |
 | f1-teams | 2,190 | https://www.jetpunk.com/user-quizzes/26424/formula-1-teams/stats |
 | f1-grands-prix | 9,649 | https://www.jetpunk.com/quizzes/all-formula-one-grand-prix-ever/stats |
-| f1-countries | 161,760 | https://www.jetpunk.com/user-quizzes/21809/formula-one-countries-quiz/stats |
 | siege-secondary-gadgets | 879 | https://www.jetpunk.com/user-quizzes/1366252/every-gadget-on-tom-clancys-rainow-six-siege/stats |
 | siege-guns | 748 | https://www.jetpunk.com/user-quizzes/301249/rainbow-six-siege-all-weapons/stats |
 | apex-guns-by-class | 4,990 | https://www.jetpunk.com/user-quizzes/1469254/apex-legends-weapons/stats |

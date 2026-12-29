@@ -24,3 +24,4 @@ jobs:
           python3 -c "import base64,json;json.dump({'encoding':'base64','content':base64.b64encode(open('dist.tgz','rb').read()).decode()},open('body.json','w'))"
           sha=$(gh api -X POST repos/${{ github.repository }}/git/blobs --input body.json --jq .sha)
           echo "::notice title=dist::$sha"
+# second build
