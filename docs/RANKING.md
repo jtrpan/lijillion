@@ -4,9 +4,9 @@ Every prompt but the friend group's and the campaign's (their points are James's
 
 | | Prompts |
 |---|---|
-| A number says who is in which tier, new: `node scripts/rank.mjs` | 117 (109 changed, 1073 answers) |
+| A number says who is in which tier, new: `node scripts/rank.mjs` | 132 (124 changed, 1224 answers) |
 | A number ranked them already (games played, streams, votes, language editions), hand answers on top | 138 |
-| Judged by hand, because no number says how well the answers are known | 507 |
+| Judged by hand, because no number says how well the answers are known | 492 |
 
 ## How a number is used
 - **First choice: how many people can name it.** JetPunk publishes for its "type them all" quizzes how many players got each answer (`scripts/ranks/recall.mjs`). That is what a prompt asks. Quizzes that give each answer away with a clue of its own don't count.
@@ -167,7 +167,7 @@ They stay; somebody has to choose the next one. More people can name them than m
 
 ### StarCraft II (tier 4): 3
 - By hand: sc2-unit, sc-protoss-unit, sc-terran-unit
-- Judged: no number.
+- Judged: the one quiz has 43 tries.
 
 ### Baldur's Gate 3 (tier 4): 3
 - By hand: bg3-companion, bg3-npc, bg3-location
@@ -205,9 +205,10 @@ They stay; somebody has to choose the next one. More people can name them than m
 ### Games: 38
 - New, by quiz: minecraft-mobs: minecraft-mob (20)
 - New, by assassins-creed-sales: assassins-creed-game (2)
+- New, by quiz: btd6-towers-and-heroes: btd6-tower (15), btd6-hero (2)
 - By a number already: game-console, nintendo-game, valve-game, video-game, racing-game
-- By hand: plateup-dish, twitch-streamer, blizzard-game, offlinetv-member, poker-hand, board-game, cod-game, zelda-game, gta-game, halo-game, elder-scrolls-game, chess-opening, game-rank, minecraft-nether-mob, minecraft-food, minecraft-hostile-mob, minecraft-structure, btd6-tower, btd6-hero, btd6-upgrade, humankind-culture, brawlhalla-legend, gigantic-hero, gigantic-ability, gigantic-creature, plateup-appliance, plateup-side, humankind-wonder, jackbox-game, friendslop-game, party-game
-- Series (GTA, Zelda, Halo, Elder Scrolls, Call of Duty) agree with copies sold where there is a count, so they stay; Blizzard, Minecraft food and structures, Bloons, party games and the rest are judged: no number.
+- By hand: plateup-dish, twitch-streamer, blizzard-game, offlinetv-member, poker-hand, board-game, cod-game, zelda-game, gta-game, halo-game, elder-scrolls-game, chess-opening, game-rank, minecraft-nether-mob, minecraft-food, minecraft-hostile-mob, minecraft-structure, btd6-upgrade, humankind-culture, brawlhalla-legend, gigantic-hero, gigantic-ability, gigantic-creature, plateup-appliance, plateup-side, humankind-wonder, jackbox-game, friendslop-game, party-game
+- Series (GTA, Zelda, Halo, Elder Scrolls, Call of Duty) agree with copies sold where there is a count, so they stay; Blizzard, Minecraft food and structures, party games and the rest are judged: no number.
 
 ### Tech: 7
 - By a number already: social-app
@@ -236,24 +237,37 @@ They stay; somebody has to choose the next one. More people can name them than m
 - By games played, or judged where the set is small.
 
 ### NHL: 57
+- New, by quiz: calder: calder-winner (6)
+- New, by quiz: norris: norris-winner (4)
+- New, by quiz: nhl-top-goal-scorers: nhl-500-goals (14)
+- New, by quiz: vezina: vezina-winner (2)
+- New, by quiz: nhl-first-overall: first-overall-pick (16)
+- New, by quiz: nhl-1000-points: nhl-1000-points (2)
+- New, by quiz: conn-smythe: conn-smythe (16)
+- New, by quiz: hart: hart-winner (6)
+- New, by quiz: nhl-50-goals: nhl-50-goals (8)
 - By a number already: leafs-player, nhl-goalie, nhl-player-ever, canadiens-player, oilers-player, canucks-player, flames-player, bruins-player, penguins-player, rangers-player, blackhawks-player, red-wings-player, jets-player, capitals-player, flyers-player, avalanche-player, lightning-player, golden-knights-player, sabres-player, kings-player, islanders-player, devils-player, hurricanes-player, stars-player, blues-player, panthers-player, sharks-player, ducks-player, predators-player, wild-player, kraken-player, ottawa-born-nhl, nhl-same-initials
-- By hand: nhl-team, nhl-award, hockey-penalty, hockey-slang, nhl-mascot, hockey-gear, nhl-gone-team, ice-throw, stanley-cup-winner, nhl-gm, calder-winner, norris-winner, nhl-500-goals, vezina-winner, first-overall-pick, goalie-goal, nhl-1000-points, nhl-arena, presidents-trophy, conn-smythe, hart-winner, ea-nhl-cover, nhl-moved-team, nhl-50-goals
-- Rosters go by games played for the team. Team names: judged; the big quiz (672,000 tries) is mostly Americans and ticks two teams for one nickname (Jets, Panthers, Rangers, Kings).
+- By hand: nhl-team, nhl-award, hockey-penalty, hockey-slang, nhl-mascot, hockey-gear, nhl-gone-team, ice-throw, stanley-cup-winner, nhl-gm, goalie-goal, nhl-arena, presidents-trophy, ea-nhl-cover, nhl-moved-team
+- Rosters go by games played for the team. Awards, first picks and the scoring clubs go by a quiz now; winners from after a quiz was made keep the hand's points. Judged: team names (the big quiz has 672,000 tries, mostly Americans, and ticks two teams for one nickname: Jets, Panthers, Rangers, Kings), arenas, mascots, penalties, gear, slang and coaches.
 
 ### NBA: 8
 - New, by quiz: nba-mvps: nba-mvp (4)
+- New, by quiz: nba-finals-mvps: nba-finals-mvp (10)
 - By a number already: nba-player, raptors-player
-- By hand: nba-team, nba-finals-mvp, canadian-nba, raptors-2019, nba-dunk-contest
-- Players by fame and games. Team names: judged, see NHL.
+- By hand: nba-team, canadian-nba, raptors-2019, nba-dunk-contest
+- Players by fame and games, MVPs and Finals MVPs by a quiz. Team names: judged, see NHL.
 
 ### Sports: 6
+- New, by quiz: super-bowl-mvps: super-bowl-mvp (8)
 - By a number already: nfl-qb
-- By hand: nfl-team, super-bowl-mvp, team-colour, team-no-s, super-bowl-winner
-- Judged, see NHL.
+- By hand: nfl-team, team-colour, team-no-s, super-bowl-winner
+- Super Bowl MVPs by a quiz. Judged: team names, see NHL, and Super Bowl winners, because that quiz goes year by year.
 
 ### MLB: 4
-- By hand: mlb-team, cy-young, mlb-mvp, mlb-500-homers
-- Judged, see NHL.
+- New, by quiz: cy-young: cy-young (12)
+- New, by quiz: mlb-mvps: mlb-mvp (30)
+- By hand: mlb-team, mlb-500-homers
+- MVPs and Cy Young winners by a quiz. Judged: team names, see NHL, and the 500 homer club, whose quiz couldn't be read.
 
 ### Ottawa & Canada: 6
 - By a number already: canada-pm
@@ -267,7 +281,7 @@ They stay; somebody has to choose the next one. More people can name them than m
 ### TV & Movies: 19
 - By a number already: tv-show, tv-cartoon, tv-reality, marvel-character, dc-character, tv-comedy, tv-anime, tv-netflix, tv-hbo, simpsons-character, got-character
 - By hand: office-character, friends-character, spongebob-character, breaking-bad-character, stranger-things-character, avatar-character, south-park-character, family-guy-character
-- Shows go by votes on IMDb, big casts by language editions on Wikipedia. Small casts: judged.
+- Shows go by votes on IMDb, big casts by language editions on Wikipedia. Small casts: judged, because the quizzes give each character away with a clue.
 
 ### Music: 32
 - By a number already: canadian-musician, tate-mcrae-song, metallica-song, linkin-park-song, acdc-song, queen-song, nickelback-song, rock-hall-of-fame, johnny-cash-song, morgan-wallen-song, luke-combs-song, shania-twain-song, country-hall-of-fame, song-250m, song-pre-2010, song-2025-2026, song-with-a-feature, artist-5m-listeners, female-artist-500k, male-artist-500k, artist-not-from-us, artist-not-from-korea, artist-since-2021, podcast, album-1m-streams, album-250m-streams, album-2026, album-over-20-tracks, album-under-6-tracks
@@ -329,11 +343,25 @@ All read on December 29, 2026.
 | wonder-weapons | 314 | https://www.jetpunk.com/user-quizzes/1261221/call-of-duty-zombies-wonder-weapons-quiz/stats |
 | bo1-guns | 957 | https://www.jetpunk.com/user-quizzes/26190/weapons-in-call-of-duty-black-ops/stats |
 | bo2-guns | 672 | https://www.jetpunk.com/user-quizzes/73610/bo2-weapons/stats |
+| btd6-towers-and-heroes | 926 | https://www.jetpunk.com/user-quizzes/1432633/bloons-td-6-towers-and-heroes-yeeticusxliii-oofcreeper45/stats |
 | civ5-civs | 1,918 | https://www.jetpunk.com/user-quizzes/25294/sid-meiers-civilization-v/stats |
 | minecraft-mobs | 37,366 | https://www.jetpunk.com/user-quizzes/222931/minecraft-mobs/stats |
 | bo1-maps | 2,014 | https://www.jetpunk.com/user-quizzes/24372/cod-black-ops-maps/stats |
 | pokemon-legendaries | 8,892 | https://www.jetpunk.com/user-quizzes/186010/all-tapus-ultra-beasts-legendary-pokemon-and-mythical-pokemon/stats |
 | civ5-wonders | 699 | https://www.jetpunk.com/user-quizzes/137522/civilization-v-wonders/stats |
+| nhl-1000-points | 303 | https://www.jetpunk.com/user-quizzes/1331360/nhl-players-with-1000-points/stats |
+| nhl-top-goal-scorers | 8,555 | https://www.jetpunk.com/user-quizzes/21075/top-50-all-time-NHL-goal-scorers/stats |
+| nhl-first-overall | 6,447 | https://www.jetpunk.com/user-quizzes/21075/nhl-first-overall-draft-picks/stats |
+| conn-smythe | 1,597 | https://www.jetpunk.com/user-quizzes/130/nhl-conn-smythe-trophy-winners/stats |
+| vezina | 6,163 | https://www.jetpunk.com/quizzes/nhl-top-goalies-quiz/stats |
+| norris | 987 | https://www.jetpunk.com/user-quizzes/35160/norris-trophy-winners-for-top-nhl-defensive-player/stats |
+| nhl-50-goals | 3,083 | https://www.jetpunk.com/user-quizzes/122538/nhl-50-goal-scorers/stats |
+| calder | 130 | https://www.jetpunk.com/user-quizzes/213511/calder-trophy-winners/stats |
+| hart | 309 | https://www.jetpunk.com/user-quizzes/239371/hart-memorial-trophy-nhl-mvp-of-the-season/stats |
+| super-bowl-mvps | 10,473 | https://www.jetpunk.com/user-quizzes/23909/super-bowl-mvps-quiz/stats |
+| nba-finals-mvps | 21,072 | https://www.jetpunk.com/user-quizzes/10788/nba-finals-mvp/stats |
+| cy-young | 1,850 | https://www.jetpunk.com/quizzes/name-cy-young-winners/stats |
+| mlb-mvps | 3,150 | https://www.jetpunk.com/quizzes/name-baseball-mvps/stats |
 | nba-mvps | 246,936 | https://www.jetpunk.com/quizzes/name-nba-mvps/stats |
 | reindeer | 208,220 | https://www.jetpunk.com/quizzes/name-santas-reindeer/stats |
 | assassins-creed-sales | | https://vgsales.fandom.com/wiki/Assassin%27s_Creed |
