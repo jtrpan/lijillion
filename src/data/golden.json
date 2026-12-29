@@ -33299,5 +33299,139 @@
       "infinity blade",
       "ferrari"
     ]
+  },
+  "alex-nickname": {
+    "accept": [
+      "swolepatrol",
+      "ace axos",
+      "klungo",
+      "michael rosen",
+      "goalie whisperer",
+      "fat alex",
+      "choccy milk",
+      "sens tsar",
+      "greatest aatrox in ottawa"
+    ],
+    "reject": [
+      "Alex",
+      "Goalie",
+      "Chef",
+      "Boss",
+      "King",
+      "God",
+      "Michael",
+      "Ottawa",
+      "Milk",
+      "Girl"
+    ]
+  },
+  "sens-nickname": {
+    "accept": [
+      "fourpisalo",
+      "brass",
+      "smelly yak",
+      "workhorse from whitehorse",
+      "soko",
+      "meri",
+      "osama bin hamonic",
+      "stu",
+      "kasty"
+    ],
+    "reject": [
+      "Stützle",
+      "Sanderson",
+      "Karlsson",
+      "Smejkal",
+      "Tkachuk",
+      "Captain"
+    ]
+  },
+  "berke-moment": {
+    "accept": [
+      "infinity war",
+      "pinball machine",
+      "hurricane dorian",
+      "kart blew up",
+      "monica",
+      "pikachu",
+      "rookie rule",
+      "nick eh 30",
+      "peter piper"
+    ],
+    "reject": [
+      "Being late",
+      "Sleeping",
+      "Drunk",
+      "Eating",
+      "Won a game",
+      "Birthday",
+      "Fell",
+      "Cried"
+    ]
+  },
+  "paolo-moment": {
+    "accept": [
+      "got banned from discord",
+      "hello kitty",
+      "pokimane figure",
+      "horse jerky",
+      "jewelry heist",
+      "swordfish",
+      "sardines",
+      "san andreas ear rape"
+    ],
+    "reject": [
+      "Fed every game",
+      "Sleeping",
+      "Drunk",
+      "Simp",
+      "Lost",
+      "Birthday",
+      "Cooking",
+      "Pancakes"
+    ]
+  },
+  "alex-moment": {
+    "accept": [
+      "banjo",
+      "squirrel",
+      "measuring tape",
+      "fifty salmon roses",
+      "emoji movie",
+      "raisins",
+      "momo",
+      "torpedo"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Arrest",
+      "Birthday",
+      "Won",
+      "Cried",
+      "Cooking",
+      "Road trip"
+    ]
+  },
+  "josh-moment": {
+    "accept": [
+      "bought a sword",
+      "iced capp",
+      "silas darkmoon",
+      "smelling toast",
+      "karambit",
+      "teemo pin",
+      "good bros blow bros"
+    ],
+    "reject": [
+      "Got drunk",
+      "Sleeping",
+      "Birthday",
+      "Won",
+      "Cried",
+      "Coffee",
+      "Lost a game",
+      "Road trip"
+    ]
   }
 }
