@@ -49402,7 +49402,7 @@ export const PROMPTS: Prompt[] = [
     headByHand: true,
     answers: [
       { text: "Lance Stroll", aliases: ["Lance"], tier: "plankton", points: 10,
-        note: "93 races entered together, and counting. No one has put up with Fernando longer." },
+        note: "90 races side by side, and counting. No one has put up with Fernando longer." },
       { text: "Esteban Ocon", tier: "plankton", points: 10,
         note: "Alpine, 2021 and 2022. They touched each other more than once." },
       { text: "Lewis Hamilton", aliases: ["Lewis"], tier: "plankton", points: 10,
