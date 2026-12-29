@@ -28404,7 +28404,8 @@
       "Levitated",
       "Begged for a heal",
       "told gack about the blade",
-      "dove after diajosh"
+      "dove after diajosh",
+      "died"
     ],
     "reject": [
       "cast wish"
@@ -28440,7 +28441,8 @@
       "Held the rope",
       "Got the Elemental Gem",
       "Elemental Gem",
-      "took taos vow"
+      "took taos vow",
+      "died"
     ],
     "reject": [
       "tamed a dragon"
@@ -34579,6 +34581,129 @@
       "Wizard",
       "Sombrero",
       "The last wielder"
+    ]
+  },
+  "campaign-nickname": {
+    "accept": [
+      "chester",
+      "dia josh",
+      "monetary",
+      "wise boar",
+      "slenderman",
+      "vonathon",
+      "hot chick",
+      "midget",
+      "unending hour",
+      "captain now",
+      "durke",
+      "iron banner",
+      "my little pony",
+      "chogath",
+      "guinea pigs",
+      "victim complex",
+      "sinad"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Bob",
+      "Boss",
+      "Big Guy",
+      "Shorty",
+      "Princess",
+      "Wizard"
+    ]
+  },
+  "campaign-suspect": {
+    "accept": [
+      "masla",
+      "akio",
+      "aurelin",
+      "diajosh",
+      "the orc",
+      "xavier",
+      "raidriar",
+      "nexum mole",
+      "shen",
+      "qhrotch",
+      "hexbinder",
+      "chief scientist",
+      "captain tentacle",
+      "saboteur",
+      "decoy",
+      "finance director"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Thief",
+      "King",
+      "Queen",
+      "Guard",
+      "Priest",
+      "Murloc Holmes"
+    ]
+  },
+  "campaign-got-away": {
+    "accept": [
+      "xavier",
+      "nexum shade",
+      "lauriel",
+      "pigmen",
+      "skrolk",
+      "octopus",
+      "sirens",
+      "hatman",
+      "masla",
+      "juvenile pigmen",
+      "ferryman",
+      "jester",
+      "undead army",
+      "rust monsters",
+      "demon queen",
+      "qhrotch",
+      "finn"
+    ],
+    "reject": [
+      "Dragon",
+      "Goblin",
+      "Thief",
+      "Wizard",
+      "Akio",
+      "Old Betsy",
+      "Jadeback Boar",
+      "Vampire"
+    ]
+  },
+  "campaign-irl": {
+    "accept": [
+      "6am",
+      "berke late",
+      "discord died",
+      "f1",
+      "deadlock",
+      "caffeine",
+      "james chair",
+      "undeafen",
+      "headphones",
+      "baby come back",
+      "avrae",
+      "kenku bot",
+      "airpods",
+      "roofied",
+      "word count",
+      "100d4",
+      "youtube premium"
+    ],
+    "reject": [
+      "Dragon",
+      "Wedding",
+      "Phone",
+      "Snow",
+      "Dog",
+      "Pizza guy",
+      "Fire alarm",
+      "Power outage"
     ]
   }
 }
