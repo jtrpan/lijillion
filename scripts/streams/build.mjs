@@ -175,7 +175,7 @@ const LISTS = {
     for (const [o, n] of Object.entries(others)) if (!nicked.has(key(o))) of.set(n, [...(of.get(n) ?? []), o]);
     const seen = new Set();
     return { source: "kworb.net/spotify/listeners.html: every artist with 500,000+ monthly listeners on Spotify; who they are from MusicBrainz and Wikidata", method: `Most listened to first. ${all.length} artists.`, nicknames: here(NICK.ARTISTS, all.map((a) => a.name)),
-      artists: all.map((a) => { const w = who.get(a.id), first = !seen.has(a.name); seen.add(a.name); return [a.name, Math.round(a.listeners / 1000), NICK.FACTS[a.name]?.[0] || w.who, w.land, NICK.FACTS[a.name]?.[1] ?? w.since, first ? (of.get(a.name) ?? []).slice(0, 12).join("|") : ""].join("\t").replace(/\t+$/, ""); }) };
+      artists: all.map((a) => { const w = who.get(a.id), first = !seen.has(a.name), fact = (first && NICK.FACTS[a.name]) || []; seen.add(a.name); return [a.name, Math.round(a.listeners / 1000), fact[0] || w.who, w.land, fact[1] ?? w.since, first ? (of.get(a.name) ?? []).slice(0, 12).join("|") : ""].join("\t").replace(/\t+$/, ""); }) };
   },
   SONGS_250M() {
     const l = songs().filter((x) => x.n >= 250e6);

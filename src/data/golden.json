@@ -33733,13 +33733,19 @@
       "nicki minaj",
       "ado",
       "måneskin",
-      "sabaton"
+      "sabaton",
+      "avril lavigne",
+      "the beatles",
+      "rosalia",
+      "céline dion",
+      "björk"
     ],
     "reject": [
       "Taylor Swift",
       "Metallica",
       "Zach Bryan",
-      "asdfgh"
+      "asdfgh",
+      "The Neighbourhood"
     ]
   },
   "artist-since-2021": {
@@ -33752,7 +33758,13 @@
       "ive",
       "katseye",
       "ice spice",
-      "d4vd"
+      "d4vd",
+      "rosé",
+      "lisa from blackpink",
+      "nayeon",
+      "jungkook",
+      "addison rae",
+      "huntrix"
     ],
     "reject": [
       "aespa",
@@ -33781,7 +33793,11 @@
       "loreen",
       "lisa from blackpink",
       "jennie blackpink",
-      "lisa singer"
+      "lisa singer",
+      "miley cyrus",
+      "demi lovato",
+      "dua lipa",
+      "reba mcentire"
     ],
     "reject": [
       "Drake",

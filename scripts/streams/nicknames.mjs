@@ -46,5 +46,8 @@ export const ALBUMS = {
 /** Where MusicBrainz and Wikidata aren't enough: [who, debut]. Each one read on their Wikipedia page, 29 Dec 2026. */
 export const FACTS = {
   "Olivia Rodrigo": ["", "2021"], // Drivers License, 8 January 2021: her first single. MusicBrainz counts a song from a TV show
+  // Solo debuts after years in a group. MusicBrainz has them on a soundtrack before that.
+  NAYEON: ["", "2022"], JIHYO: ["", "2023"], TZUYU: ["", "2024"], "Jung Kook": ["", "2023"], Jimin: ["", "2023"], V: ["", "2023"], Jin: ["", "2022"], WENDY: ["", "2021"], SEULGI: ["", "2022"], MINNIE: ["", "2025"],
+  JOY: ["", "2021"], "D.O.": ["", "2021"], XIUMIN: ["", "2022"], CHUU: ["", "2023"], JAEHYUN: ["", "2022"],
   "Miley Cyrus": ["F"], "Demi Lovato": ["F"], "Hikaru Utada": ["F"], "Janelle Monáe": ["F"], // non-binary on both, and they go by she/her too
 };
