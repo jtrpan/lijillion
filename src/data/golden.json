@@ -1758,7 +1758,9 @@
       "lonestar",
       "happy lamb",
       "mcds",
-      "starbs"
+      "starbs",
+      "Buc-ee's",
+      "KBBQ"
     ],
     "reject": [
       "Swiss Chalet",
@@ -28488,7 +28490,13 @@
       "Age of Empires",
       "AoE",
       "Hell Let Loose",
-      "HLL"
+      "HLL",
+      "Super Mario",
+      "Black Myth: Wukong",
+      "Paragon",
+      "Predecessor",
+      "Resident Evil",
+      "Pinball"
     ],
     "reject": [
       "stardew valley"
@@ -28851,7 +28859,43 @@
       "tims",
       "costco",
       "shawarma",
-      "tuna"
+      "tuna",
+      "Dave's Hot Chicken",
+      "Crumbl",
+      "Happy Meal",
+      "Mango Loco",
+      "Buc-ee's",
+      "Chips and Dairy",
+      "Poulet Rouge",
+      "Mary Brown's",
+      "Raising Cane's",
+      "Jack in the Box",
+      "Turkuaz",
+      "Beans on toast",
+      "Onion rings",
+      "Chili",
+      "Grilled cheese",
+      "Glazed donut",
+      "Brownie",
+      "Breakfast burrito",
+      "Calamari",
+      "Salmon",
+      "Dried pineapple",
+      "Coconut",
+      "Peanut butter",
+      "Protein shake",
+      "Smoothie",
+      "Horse jerky",
+      "Peach cobbler blizzard",
+      "Celsius",
+      "Yerba Mate",
+      "Ghost",
+      "Rockstar",
+      "Tequila",
+      "Coca-Cola",
+      "Lard",
+      "Apple pear and kiwi juice",
+      "Cajun chicken"
     ],
     "reject": [
       "table"
@@ -28920,7 +28964,8 @@
       "F1 Manager 24",
       "F1 Manager",
       "Dirt 3",
-      "DiRT 3"
+      "DiRT 3",
+      "Magic: The Gathering"
     ],
     "reject": [
       "Phillipa"
@@ -33925,7 +33970,6 @@
       "ren guiding",
       "Losing",
       "Laughing at us",
-      "Darkness",
       "Gambling"
     ],
     "reject": [
@@ -33958,10 +34002,7 @@
       "outer ring",
       "ren going first",
       "Wiping",
-      "Rings",
-      "Stairs",
-      "Jumping",
-      "Mistakes"
+      "Rings"
     ],
     "reject": [
       "jester",
@@ -34163,8 +34204,7 @@
       "pants fell down",
       "Tall man",
       "Explosives",
-      "Justice",
-      "Being tired"
+      "Justice"
     ],
     "reject": [
       "masla",
@@ -34241,9 +34281,7 @@
       "throwing the blade in the volcano",
       "telling grubble a story",
       "lucy double pay",
-      "Clothes",
       "Soul",
-      "A coin",
       "Silence",
       "His life for information",
       "The shade's plea"
@@ -34275,7 +34313,11 @@
       "braedan changing sides",
       "soldiers late",
       "secret cards",
-      "towns attacked"
+      "towns attacked",
+      "Arguing with the Grand Wizard",
+      "Lying about deaths",
+      "A crying mother",
+      "The vats"
     ],
     "reject": [
       "skrolk",
@@ -34301,7 +34343,14 @@
       "petted",
       "whore chester",
       "riding to save spaceius",
-      "left at the clock tower"
+      "left at the clock tower",
+      "Panicking in the woods",
+      "Ren threatening her",
+      "Fighting on the bridge",
+      "Crossing the bridge",
+      "A bath in a haunted bathhouse",
+      "Being used as cavalry",
+      "Ren's jokes"
     ],
     "reject": [
       "annabelle",
@@ -34327,7 +34376,9 @@
       "earthquake",
       "floating letters",
       "who held this sword",
-      "songs"
+      "songs",
+      "A dead guy",
+      "Ren being an idiot"
     ],
     "reject": [
       "pigmen",
@@ -34351,7 +34402,11 @@
       "chickens",
       "travel notes",
       "cipher",
-      "salted fish"
+      "salted fish",
+      "Electric shock",
+      "Branding",
+      "A drink",
+      "Rope"
     ],
     "reject": [
       "shiori",
@@ -34379,7 +34434,11 @@
       "spoke well of shen",
       "asked about the avatar",
       "explained things to the villagers",
-      "visited the lost city"
+      "visited the lost city",
+      "Worrying",
+      "Trusting Garrick",
+      "Let us stay",
+      "Almost got shot"
     ],
     "reject": [
       "nina",
@@ -34407,7 +34466,10 @@
       "everyone off the temple cliff",
       "ren's blood",
       "the direwolf dropping spaceius",
-      "the person from the sky"
+      "the person from the sky",
+      "Raidriar's scout",
+      "A dwarf",
+      "Akio"
     ],
     "reject": [
       "wuxia",
@@ -34436,7 +34498,8 @@
       "sixteen rings",
       "nexum objectives",
       "the verity floor",
-      "the city that time forgot"
+      "the city that time forgot",
+      "Floor text"
     ],
     "reject": [
       "sealed archive",
@@ -34459,7 +34522,16 @@
       "too late",
       "you're late",
       "the custodian's face",
-      "right place right time"
+      "right place right time",
+      "Ancient city",
+      "Old age",
+      "Turning the clock back",
+      "Haste",
+      "The earthquake",
+      "Ten more minutes at the outpost",
+      "Breakfast in an hour",
+      "Resting",
+      "Wasting time"
     ],
     "reject": [
       "birthday",
@@ -34481,7 +34553,10 @@
       "athel loren",
       "the forest burning",
       "matt's charges",
-      "burning rings"
+      "burning rings",
+      "The nobleman's bomb",
+      "A robot in the hallway",
+      "Wood"
     ],
     "reject": [
       "annabelle",
@@ -34508,7 +34583,12 @@
       "PDF",
       "the campfire man",
       "four lies",
-      "the three realms"
+      "the three realms",
+      "Muted mics",
+      "Being separated",
+      "Lying",
+      "A monster",
+      "Being confused"
     ],
     "reject": [
       "annabelle",
@@ -34530,7 +34610,12 @@
       "shade",
       "pods",
       "shade in wheelbarrow",
-      "the palace"
+      "the palace",
+      "A girl",
+      "A mage in jail",
+      "The palace door",
+      "Garrick in his pod",
+      "Our memories"
     ],
     "reject": [
       "annabelle",
@@ -34554,7 +34639,11 @@
       "tea",
       "expedition",
       "raidriar bribing tentacle",
-      "the girl being sold"
+      "the girl being sold",
+      "A piece of our loot",
+      "Vending machine drinks",
+      "A job",
+      "Our souls"
     ],
     "reject": [
       "annabelle",
@@ -34931,7 +35020,12 @@
       "missing kids",
       "toby",
       "riverside",
-      "ring of haste"
+      "ring of haste",
+      "The gods of Arledin",
+      "The Crowfather",
+      "The Storyteller",
+      "The exiled gods",
+      "Ayla"
     ],
     "reject": [
       "Goblin",
@@ -35141,7 +35235,19 @@
       "human ladder",
       "dead praetorian as cover",
       "jump in together",
-      "the prisoner's handshake"
+      "the prisoner's handshake",
+      "Stealing the Blade",
+      "Jumping off the cliff",
+      "Talk to the octopus",
+      "Killing Raidriar",
+      "Disguise",
+      "Faking an injury",
+      "Ambushing the boar",
+      "Throwing DiaJosh in the water",
+      "Turning back the clock",
+      "Asking the cows",
+      "Trading Old Betsy",
+      "Destroying the Infinity Blade"
     ],
     "reject": [
       "Fight",
@@ -35173,7 +35279,13 @@
       "garrick marrying raidriar",
       "the mirror",
       "ren and the giggle",
-      "spaceius and his skeleton"
+      "spaceius and his skeleton",
+      "Ren holding Aurelin's hand",
+      "Brothel",
+      "Garrick and Lucy",
+      "Ren and Vesper",
+      "Aurelin and Vesper",
+      "The man screaming in the shrine"
     ],
     "reject": [
       "Dragon",
@@ -35208,7 +35320,10 @@
       "the ferryman",
       "the hand on the cliff",
       "more hints",
-      "diajosh coming with us"
+      "diajosh coming with us",
+      "Shiori's ultimatum",
+      "The village's chores",
+      "Killing Xavier"
     ],
     "reject": [
       "Dragon",
@@ -35248,7 +35363,14 @@
       "why ren didn't drink",
       "the great warrior",
       "the empire's target",
-      "what year it is"
+      "what year it is",
+      "Why we have no memories",
+      "Who runs Aegis",
+      "The portal",
+      "The sword's origin",
+      "Why the hourglass sand goes up",
+      "What happened to the empty ship's crew",
+      "What caused the Great Earthquake"
     ],
     "reject": [
       "Dragon",
@@ -35282,7 +35404,12 @@
       "sinad",
       "frog",
       "the little boy",
-      "silly automaton"
+      "silly automaton",
+      "Beloved Little Guy",
+      "The hat guy",
+      "Fenta",
+      "Ren's girlfriend",
+      "Mazlah"
     ],
     "reject": [
       "Dragon",
@@ -35312,7 +35439,10 @@
       "captain tentacle",
       "saboteur",
       "decoy",
-      "finance director"
+      "finance director",
+      "Captain",
+      "The Hatman",
+      "Benjamin Netanyahu"
     ],
     "reject": [
       "Dragon",
@@ -35345,7 +35475,10 @@
       "qhrotch",
       "finn",
       "lady shiori",
-      "panda"
+      "panda",
+      "The drunk octopus",
+      "Lucy",
+      "Phan and Mustafa"
     ],
     "reject": [
       "Dragon",
@@ -35381,7 +35514,9 @@
       "braedan being sick",
       "sanad spilling food",
       "james airport",
-      "midnight"
+      "midnight",
+      "Sick",
+      "Playing games"
     ],
     "reject": [
       "Dragon",
@@ -35410,7 +35545,29 @@
       "eye of the beholder",
       "two nat 1s",
       "homebrew",
-      "lore drop"
+      "lore drop",
+      "Nova",
+      "The six pills",
+      "The Obsidian Spire",
+      "Celeste",
+      "The genie",
+      "The cactus",
+      "The snake's mouth",
+      "Corrin stealing the coins",
+      "The statues",
+      "The nine gods",
+      "The red pill",
+      "The green pill",
+      "The black pill",
+      "The white pill",
+      "The yellow pill",
+      "The blue pill",
+      "Nova getting stuffed into a cube",
+      "TC the ghost",
+      "Mogus",
+      "The treants",
+      "The time limit",
+      "The Aurora Isles"
     ],
     "reject": [
       "dragon",
@@ -35466,7 +35623,10 @@
       "handprints",
       "nexum outfit",
       "pagoda",
-      "waving"
+      "waving",
+      "The unemployment final boss",
+      "A 101-year-old lady",
+      "Lying"
     ],
     "reject": [
       "masla",
@@ -35492,7 +35652,9 @@
       "murder suspect",
       "sunshine",
       "lockdown",
-      "torture"
+      "torture",
+      "Aurelin's alibi",
+      "Branding"
     ],
     "reject": [
       "annabelle",
@@ -35525,7 +35687,10 @@
       "roomed with garrick",
       "went back with aurelin",
       "sat around with garrick",
-      "left the temple with us"
+      "left the temple with us",
+      "Paying more",
+      "Books",
+      "Going back to the port"
     ],
     "reject": [
       "masla",
@@ -35559,7 +35724,12 @@
       "too late",
       "its not real",
       "owes nothing to those who opened it",
-      "threshold owes nothing"
+      "threshold owes nothing",
+      "Raidriar's threat",
+      "Don't step on the traps",
+      "Pick one",
+      "Leave no witnesses",
+      "Come home"
     ],
     "reject": [
       "fire",
@@ -35592,7 +35762,11 @@
       "akila",
       "father",
       "like an infection",
-      "did aurelin sleep with him"
+      "did aurelin sleep with him",
+      "Can I touch the throne?",
+      "Why are they acting like this?",
+      "Where did everybody go?",
+      "Who decides about the hints?"
     ],
     "reject": [
       "who are you",
@@ -35630,7 +35804,13 @@
       "phillipa from the pod",
       "phillipa's sister",
       "bodies in the wheelbarrow",
-      "aurelin by the octopus"
+      "aurelin by the octopus",
+      "A bird carrying DiaJosh",
+      "Gold in a lockbox",
+      "The hooded man's guest",
+      "Lucy",
+      "The expensive liquor",
+      "The hourglass"
     ],
     "reject": [
       "bag",
@@ -35662,7 +35842,12 @@
       "bet your life",
       "spell slots",
       "talk to the moon",
-      "make healing hurt"
+      "make healing hurt",
+      "Talk to someone far away",
+      "Copy someone",
+      "Protect",
+      "Share powers",
+      "Damage"
     ],
     "reject": [
       "fly",
@@ -35692,7 +35877,10 @@
       "aurelins husband",
       "maslas mom",
       "the pigmans dad",
-      "rens brother"
+      "rens brother",
+      "The pigmen teens' father",
+      "Wuxia's only son",
+      "The Queen's heir"
     ],
     "reject": [
       "mother",
@@ -35722,7 +35910,10 @@
       "red virus",
       "zone of truth",
       "the mages watching through their eyes",
-      "needle"
+      "needle",
+      "Fear",
+      "Akio getting held",
+      "Charming the Praetorian"
     ],
     "reject": [
       "mushrooms",
@@ -35750,7 +35941,14 @@
       "the dying stranger",
       "the hooded man by the campfire",
       "the exploding shade",
-      "the red haired woman"
+      "the red haired woman",
+      "The guard",
+      "The teacher",
+      "The merchant",
+      "Akio's family",
+      "The bird statue",
+      "The woman the bomb was meant for",
+      "Xavier's father"
     ],
     "reject": [
       "wizard",
@@ -35784,7 +35982,16 @@
       "black beacon",
       "the lockbox",
       "chronosphere",
-      "human ladder"
+      "human ladder",
+      "A riddle about two souls",
+      "The beacon keys",
+      "A ring puzzle",
+      "The clock face",
+      "The hungry octopus",
+      "The poisoned tea",
+      "Tracking the boar",
+      "The Infinity Blade tournament",
+      "The sirens"
     ],
     "reject": [
       "chess",
@@ -35814,7 +36021,10 @@
       "blue dragon",
       "alexs plane",
       "the floating letters",
-      "hourglass sand"
+      "hourglass sand",
+      "Dinosaurs",
+      "Clouds",
+      "Letters"
     ],
     "reject": [
       "witch",
@@ -35839,7 +36049,15 @@
       "saved nina",
       "smiled",
       "followed phillipa to the bathroom",
-      "they had my family"
+      "they had my family",
+      "Protected Nina",
+      "Got blackmailed",
+      "Gave tea",
+      "Introduced Tobu",
+      "Dropped dead",
+      "Warned everyone",
+      "Got a wheelbarrow ride",
+      "Helped the village"
     ],
     "reject": [
       "rang the ninth bell",
@@ -35855,7 +36073,18 @@
       "hit ren",
       "brought a wheelbarrow",
       "old betsy",
-      "climbed a ladder"
+      "climbed a ladder",
+      "Loved Aurelin",
+      "Got angry at Spaceius",
+      "Protected Wuxia",
+      "Killed someone",
+      "Cooked",
+      "Locked a child up",
+      "Tested us",
+      "Watched us",
+      "Hid from us",
+      "Asked us to garden",
+      "Smiled at us"
     ],
     "reject": [
       "sold us a horse",
@@ -35871,7 +36100,15 @@
       "synchronized swimming",
       "waterproof",
       "canoes",
-      "horse bath"
+      "horse bath",
+      "A boat fight",
+      "The octopus fell overboard",
+      "Someone died",
+      "We fixed the ship",
+      "Ren swam",
+      "A naked woman",
+      "A wolf in the harbour",
+      "Phillipa healed Spaceius on the shore"
     ],
     "reject": [
       "shark attack",
