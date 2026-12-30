@@ -385,6 +385,7 @@ try {
     p = await player({ at: "2026-12-25T23:59:00" });
     await queue(p.page);
     for (let i = 0; i < 7; i++) { await say(p.page, good(await current(p.page))); if (i === 3) await p.page.clock.fastForward("02:00"); await next(p.page); }
+    await recap(p.page);
     const d = await saved(p.page);
     check("a match started at 23:59 stays Dec 25's", d["2026-12-25"]?.playedOn === "2026-12-25" && d["2026-12-25"].outcomes.length === 7 && !d["2026-12-26"]);
     await p.page.getByRole("button", { name: "Come back tomorrow" }).click();
@@ -505,6 +506,7 @@ try {
     await page.getByRole("button", { name: "Practice" }).click();
     const cats = [];
     for (let i = 0; i < 7; i++) { const p = await current(page); cats.push(p.category); await say(page, good(p)); await next(page); }
+    await recap(page);
     check("packs are saved, Practice deals only from the one that's on", cats.every((c) => c === "F1"), cats.join());
     check("Practice leaves the daily save alone", !Object.keys(await saved(page)).length);
     await page.getByRole("button", { name: "Home", exact: true }).click();
