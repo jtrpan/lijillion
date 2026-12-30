@@ -476,7 +476,8 @@
       "Ashes",
       "Astra",
       "Zarya",
-      "Dead Ops Arcade 2"
+      "Dead Ops Arcade 2",
+      "Zoo"
     ],
     "reject": [
       "Zombies in Spaceland",
@@ -4141,7 +4142,11 @@
       "Staff",
       "Staves",
       "Sword",
-      "Vitriolic Withering"
+      "Vitriolic Withering",
+      "Hammer of Valhalla",
+      "Kazimir",
+      "Homunculus",
+      "Masamune"
     ],
     "reject": [
       "Mustang & Sally",
@@ -8231,11 +8236,11 @@
       "Tennis balls",
       "Frisbees",
       "Sex toys",
-      "Apple"
+      "Apple",
+      "Pucks"
     ],
     "reject": [
       "Gloves",
-      "Pucks",
       "Tomatoes",
       "Confetti",
       "Car",
@@ -11217,7 +11222,8 @@
       "CQC",
       "HSB",
       "Express",
-      "Intensifying Mag"
+      "Intensifying Mag",
+      "candy cane hook"
     ],
     "reject": [
       "Echo Shard",
@@ -11277,7 +11283,8 @@
       "Jugg",
       "Fort",
       "Trophy",
-      "Vamp"
+      "Vamp",
+      "mistletoe"
     ],
     "reject": [
       "Echo Shard",
@@ -11332,7 +11339,8 @@
       "Arctic",
       "Carpet",
       "Disarm",
-      "Refresh"
+      "Refresh",
+      "letter to santa"
     ],
     "reject": [
       "Extra Health",
@@ -16590,7 +16598,9 @@
       "wading pool attendant",
       "Jocelyn Palm Cup",
       "SEE Auditor Instructor",
-      "Officials Instructor"
+      "Officials Instructor",
+      "Examiner",
+      "Mountbatten Medal"
     ],
     "reject": [
       "Gold Medallion",
@@ -17087,7 +17097,8 @@
       "Australian crawl",
       "Front glide",
       "Upside down breaststroke",
-      "Butterfly kick"
+      "Butterfly kick",
+      "Butterfly stroke"
     ],
     "reject": [
       "Penalty kill",
@@ -18671,7 +18682,8 @@
       "healing tempo",
       "spellslinger",
       "infinite rounds",
-      "active reload"
+      "active reload",
+      "Gift of the Magi"
     ],
     "reject": [
       "juggernaut",
@@ -18700,7 +18712,8 @@
       "Rite",
       "Regen",
       "Lifesteal",
-      "Healing Boost"
+      "Healing Boost",
+      "christmas miracle"
     ],
     "reject": [
       "extra health",
@@ -18723,7 +18736,8 @@
       "counterspell",
       "magic carpet",
       "blood tribute",
-      "enduring sped"
+      "enduring sped",
+      "Mistletoe"
     ],
     "reject": [
       "extra stamina",
@@ -20614,7 +20628,9 @@
       "emperor",
       "honor tile",
       "scholar",
-      "longevity"
+      "longevity",
+      "Shiro pocchi",
+      "Teapot"
     ],
     "reject": [
       "blue dragon",
@@ -20661,7 +20677,9 @@
       "mixed triple chow",
       "no honors",
       "edge wait",
-      "seven shifted pairs"
+      "seven shifted pairs",
+      "Robbing the eighth",
+      "Flower on flower"
     ],
     "reject": [
       "royal flush",
@@ -20703,7 +20721,9 @@
       "kanchan",
       "suit",
       "abortive draw",
-      "replacement tile"
+      "replacement tile",
+      "Flower tile",
+      "Score sticks"
     ],
     "reject": [
       "checkmate",
@@ -25154,7 +25174,8 @@
       "lisa blackpink",
       "rush band",
       "The Who",
-      "muse band"
+      "muse band",
+      "XG"
     ],
     "reject": [
       "BLACKPINK",
@@ -32753,10 +32774,10 @@
       "harbor",
       "miks",
       "iso",
-      "vyse"
+      "vyse",
+      "sage"
     ],
     "reject": [
-      "sage",
       "raze",
       "killjoy"
     ]

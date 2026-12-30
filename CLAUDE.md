@@ -487,3 +487,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   were all scored on Dec 29 and 30. **His friends' reported answers count on his word** ("7 is wrong. Rest all count add em"), so a check against sources must not take them out: Clash (lol-league), Speak with Dead
   (dnd-warlock-spell, the Undead patron), Kiriko's fox (ow-animal), unemployed (matt-roast), Sven as The Concoction and Jägermeister (trivia-2024-food), Miss Shelly (deadlock-woman, the one woman there who isn't playable),
   paying for Elira's grave (raidriar-moment; keep its note that short), "yo" (matt-catchphrase, no count). Number 7, Dead Man's Plate on lol-ad-item, stays a miss. All in golden.json.
+- **2026-12-30**: **Every public answer checked** (James: "Triple check verification of all answers with data & stats? Notes on every answer?"): PRs 32 to 46, 2,416 right answers and about 700 short forms added, a note on every answer, nothing
+  lost, no points moved. About 95% rest on two sources or an official record; the rest (slang, jokes, local names) on one page. Two kinds of miss that kept coming back, look for both when adding a prompt: a noun the question already says
+  ("Ultra" on a Poké Ball prompt, "Brown" on dragons: drop the shared first or last word of every answer and see what whiffs), and a whole class the lists never had (sim racing teams and the NBA 2K League on esports-org).
+  Still a miss on purpose: Phil Kessel on ea-nhl-cover is right (EA's own Toronto sleeve for NHL 13) but sits on golden.json's reject list until James says otherwise.
