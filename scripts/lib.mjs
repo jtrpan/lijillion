@@ -407,7 +407,7 @@ export function addSecond(name, tiers, more = [], second = JSON.parse(readFileSy
   // Everyday words and first names only ever count typed exactly, so they can't catch typos of something else.
   const loose = exact ? [] : fresh(names.filter((n) => !isCommonWord(n))), tail = fresh([...more, ...names]);
   if (loose.length) (tiers["deep-cut"] ??= []).push(...loose);
-  return oneSpelling({ tiers, ...(tail.length && { exact: tail }), aliases });
+  return oneSpelling({ tiers, ...(tail.length && { exact: tail }), aliases }, name);
 }
 
 /** One man under two names, as two sources spell him: he was on a list twice, and the spelling decided what he paid. Not on this list: brothers,
@@ -424,9 +424,21 @@ const SAME = `Adrian Plavsic, Adrien Plavsic; Alexei Kovalev, Alex Kovalev; Alex
   Viacheslav Butsayev, Vyacheslav Butsayev; Viktor Khryapa, Victor Khryapa; Vinny Prospal, Václav Prospal; Vitaly Vishnevski, Vitaly Vishnevskiy; Walt Buswell, Walter Buswell;
   Wilf Starr, Wilfie Starr`.split(";").map((g) => g.split(",").map((n) => n.trim()));
 
+/** Lists where "Goblins" is just "Goblin" and "Owen's Defence" is "Owen Defense": typing it the other way paid 60 instead of 10.
+ *  Not for every list: Afrobeats isn't afrobeat, and The Friend isn't Friends. */
+const ONE_THING = new Set(["DND_MONSTERS", "CHESS_OPENINGS"]);
+const usual = (n) => key(n.replace(/['’]s\b/g, "").replace(/defence/gi, "defense"));
+const singulars = (k) => [[/s$/, ""], [/es$/, ""], [/ies$/, "y"], [/ves$/, "f"], [/men$/, "man"]].filter(([re]) => re.test(k)).map(([re, to]) => k.replace(re, to));
+
 /** The better-ranked name stays on the list and the other one becomes another way to write it. */
-export function oneSpelling({ tiers, exact, aliases }) {
+export function oneSpelling({ tiers, exact, aliases }, name) {
   const all = new Set([...Object.values(tiers).flat(), ...(exact ?? [])]), gone = new Map();
+  if (ONE_THING.has(name)) {
+    const first = new Map();
+    for (const n of all) if (first.has(usual(n))) gone.set(n, first.get(usual(n))); else first.set(usual(n), n);
+    for (const [k, n] of first) { const one = singulars(k).find((x) => x.length > 2 && first.has(x)); if (one) gone.set(n, first.get(one)); }
+    for (const [n, to] of gone) if (gone.has(to)) gone.set(n, gone.get(to));
+  }
   for (const g of SAME) {
     const [stays, ...rest] = [...all].filter((n) => g.includes(n));
     for (const n of rest) gone.set(n, stays);

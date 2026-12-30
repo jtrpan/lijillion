@@ -312,7 +312,8 @@ test("how it was typed never changes the points: a last name, a nickname and a t
   for (const [id, short, full] of [["sens-player", "Alfredsson", "Daniel Alfredsson"], ["nhl-player-ever", "Ovechkin", "Alex Ovechkin"], ["dnd-class", "artficer", "Artificer"], ["ww2-plane", "Betty", "Mitsubishi G4M"]])
     assert.equal(judge(get(id), short).points, judge(get(id), full).points, `${id}: ${short}`);
   // One man under two spellings used to be on the list twice, and the spelling decided what he paid (SAME in scripts/lib.mjs).
-  for (const [id, a, b] of [["raptors-player", "Jakob Pöltl", "Jakob Poeltl"], ["sens-player", "Václav Prospal", "Vinny Prospal"], ["capitals-player", "Olie Kolzig", "Olaf Kölzig"], ["nhl-player-ever", "Alex Kovalev", "Alexei Kovalev"]]) {
+  for (const [id, a, b] of [["raptors-player", "Jakob Pöltl", "Jakob Poeltl"], ["sens-player", "Václav Prospal", "Vinny Prospal"], ["capitals-player", "Olie Kolzig", "Olaf Kölzig"], ["nhl-player-ever", "Alex Kovalev", "Alexei Kovalev"],
+    ["dnd-monster", "Goblin", "Goblins"], ["dnd-monster", "Mummy", "Mummies"], ["chess-opening", "Philidor Defense", "Philidor Defence"]]) {
     const [x, y] = [a, b].map((n) => judge(get(id), n, { canRetry: true }));
     assert.ok(x.points && x.points === y.points && x.matched === y.matched, `${id}: ${a} ${x.points}, ${b} ${y.points}`);
   }
