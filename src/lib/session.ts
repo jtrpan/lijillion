@@ -6,7 +6,7 @@
 import type { Prompt } from "../data/prompts.ts";
 import { offPacks, packPool, PLAYABLE, promptById, rememberPlayed, shuffle, unplayed } from "./daily.ts";
 import { logGuess } from "./guesslog.ts";
-import { ENOUGH, heavy, isReady, loadHeavy, loadLists, prepare } from "./lists-browser.ts";
+import { ENOUGH, heavy, isReady, loadHeavy, loadLists, prepare, waiting } from "./lists-browser.ts";
 import { connect, randomId, type Msg, type Net } from "./net.ts";
 import { distance, lastNames } from "./match.ts";
 import { answer, ask, GONE, heir, join, LAG, LATEST, late, leave, live, newer, newFuse, newRoom, RULES, seat, start, tick, type Ev, type Room, type Rule } from "./party.ts";
@@ -124,13 +124,18 @@ export class Session {
       this.lastSeq = this.room.events.at(-1)?.seq ?? 0;
     }
     this.save();
-    void connect(code, me.id, (m) => this.hear(m)).then((net) => {
+    void connect(code, me.id, (m) => this.hear(m), () => this.again()).then((net) => {
       if (this.closed) return net.close();
       this.net = net;
     });
     this.timer = window.setInterval(() => this.beat(), 100);
   }
 
+  /** Connected, for the first time or after a break: everyone hears from me now, not at the next two-second mark. */
+  private again() {
+    this.sentAt = 0;
+    for (const a of this.acts) a.at = 0;
+  }
   get hosting() { return this.room?.host === this.me.id; }
   get seat() { return this.room && seat(this.room, this.me.id); }
   /** The host's clock, as well as we know it. */
@@ -276,6 +281,10 @@ export class Session {
     this.net?.send({ t: "room", room: r });
     this.news();
   }
+  /** A question's files, but never forever: on a phone that has just changed networks a download can hang for minutes, and everybody would wait with it. */
+  private bring(p: Prompt) {
+    return waiting(p) ? Promise.race([prepare(p), new Promise<never>((_, no) => setTimeout(() => waiting(p) && no(new Error("slow")), ENOUGH))]) : prepare(p);
+  }
   /** Next question: load its list and build its index while the clock stands still. */
   private async deal() {
     const mine = ++this.dealing, r = this.room!;
@@ -285,8 +294,7 @@ export class Session {
       if (!this.deck.length) this.shuffleDeck();
       const p = this.deck.pop() ?? PLAYABLE[0];
       try {
-        const slow = heavy(p) > 0 && new Promise<never>((_, no) => setTimeout(() => heavy(p) && no(new Error("slow")), ENOUGH));
-        await (slow ? Promise.race([prepare(p), slow]) : prepare(p));
+        await this.bring(p);
         if (!ok()) return;
         ask(r, p);
         this.fuse.ready = true;
@@ -295,7 +303,9 @@ export class Session {
         return;
       } catch {
         if (heavy(p)) this.deck.unshift(p); // songs or albums that take too long: later, maybe
-        await new Promise((done) => setTimeout(done, 1000)); // offline for a moment: try the next one
+        const here = this.deck.findLastIndex((x) => !waiting(x)); // the next one: whatever has arrived already
+        if (here >= 0) this.deck.push(...this.deck.splice(here, 1));
+        else await new Promise((done) => setTimeout(done, 1000)); // offline for a moment
       }
     }
   }
@@ -318,7 +328,7 @@ export class Session {
     if (live(r) && p) {
       r.phase = "swap";
       this.fuse.ready = false;
-      prepare(p).then(() => (this.fuse.ready = true), () => (this.fuse.deal = true));
+      this.bring(p).then(() => (this.fuse.ready = true), () => (this.fuse.deal = true));
     } else if (live(r)) Object.assign(this.fuse, { ready: false, deal: true });
   }
   private handle(id: string, act: Act) {
@@ -373,8 +383,15 @@ export class Session {
     if (m.t === "room" && isRoom(m.room) && m.room.host === m.from) {
       const next = m.room, same = next.term === r?.term && next.host === r.host;
       if (same) this.roomAt = now;
-      if (!newer(next, r)) return;
-      if (next.host !== r?.host) Object.assign(this, { dials: 0, dialAt: 0 });
+      if (!newer(next, r)) {
+        const old = this.hosting && next.host !== r!.host && seat(r!, next.host);
+        if (old && now - this.againAt > 300) { // it was away and doesn't know yet that I've taken over: it's back, and hears it now
+          this.againAt = old.seen = now;
+          this.push();
+        }
+        return;
+      }
+      if (next.host !== r?.host) Object.assign(this, { dials: 0, dialAt: 0, sentAt: 0 }); // and I say hello at once
       this.dealing++; // if I was hosting, I'm not any more
       this.base = next;
       this.roomAt = now;
