@@ -11,7 +11,7 @@ Every prompt but the friend group's and the campaign's (their points are James's
 ## How a number is used
 - **First choice: how many people can name it.** JetPunk publishes for its "type them all" quizzes how many players got each answer (`scripts/ranks/recall.mjs`). That is what a prompt asks. Quizzes that give each answer away with a clue of its own don't count.
 - **Otherwise** pick rates, times bought, copies sold, page reads (`scripts/ranks/*.json`), or the middle of two numbers.
-- A prompt keeps as many answers per tier as it had. A hand-written answer moves one step at most. Two answers that the tries can't tell apart don't swap. The 100-point answer never moves.
+- A prompt keeps as many answers per tier as it had. A hand-written answer moves one step at most. Two answers that the tries can't tell apart don't swap. The script never moves the 100-point answer (James moved ten of them on December 30, below).
 - `scripts/ranks/plan.mjs` says which number ranks which prompt, and names every answer that a person put somewhere else, with the reason.
 - Class and school spells keep the hand's order (Hex is a warlock's first spell, whatever is more famous); only the 60 spells that everybody takes come down.
 
@@ -19,21 +19,23 @@ Every prompt but the friend group's and the campaign's (their points are James's
 - **Sporcle** has the most quizzes of this kind, and its robots.txt shuts out AI readers, Claude's by name. Nothing here comes from there.
 - Where a quiz lists its answers by number, or people type whole families, the order is theirs and not fame: Smash, Mario Kart 8, and a few answers pinned in plan.mjs (Mewtwo, Creeper).
 
-## 100-point answers the numbers would question
-They stay; somebody has to choose the next one. More people can name them than most of the others in the prompt:
+## The 100-point answers the numbers questioned
+James on the list of 33 that came out of the answer check, December 30, 2026: "Yes to all four" (the points list was one of the four). In ten prompts a Play of the Game that lots of people can name made way for one that few can. The old one pays what its place in the count says:
 
-| Prompt | Now 100 | Least known answer with a number |
-|---|---|---|
-| deadlock-brawler | Rat King | Mo & Krill |
-| ow-new-hero | Jetpack Cat | Venture |
-| ow-tank | Domina | Mauga |
-| ow-low-health | Jetpack Cat | Freja |
-| valorant-launch-agent | Reyna | Sova |
-| deadlock-marksman | Deadman Danny | Holliday |
-| deadlock-assassin | Apollo | Mirage |
-| dnd-spell | Feather Fall | Conjure Minor Elementals |
-| f1-podium-no-win | Tiago Monteiro | Roy Salvadori |
-| pokemon-game | Pokémon Green | Pokémon Ultra Sun |
+| Prompt | Was 100 | Pays now | 100 now |
+|---|---|---|---|
+| deadlock-brawler | Rat King | 10 | Mo & Krill |
+| deadlock-marksman | Deadman Danny | 10 | Holliday |
+| deadlock-assassin | Apollo | 15 | Mirage |
+| ow-new-hero | Jetpack Cat | 10 | Venture |
+| ow-tank | Domina | 30 | Mauga |
+| ow-low-health | Jetpack Cat | 15 | Freja |
+| valorant-launch-agent | Reyna | 10 | Sova |
+| dnd-spell | Feather Fall | 60 | Conjure Minor Elementals |
+| f1-podium-no-win | Tiago Monteiro | 60 | Roy Salvadori |
+| pokemon-game | Pokémon Green | 60 | Pokémon Ultra Sun |
+
+The other 23 lines moved 35 answers one more step (Nunu & Willump 60 to 30 on lol-champ-two-part-name, Overkill 60 to 85 on wonder-weapon). Four Blue Jays from the 80s (Tony Fernández, George Bell, Lloyd Moseby, Jesse Barfield) stay at 85: the games say otherwise, but that was long before this group watched. Close calls stay where they are.
 
 ## Every category
 

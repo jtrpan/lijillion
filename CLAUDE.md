@@ -495,3 +495,5 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   sleeps or changes networks can come back with a dead connection that never says so. It took 12 s of silence to notice, longer than a host may be away (8 s, then 4 to come back), so a 3 s break could end a
   match. `relay()` in net.ts now makes a second connection beside the first after 3.5 s of silence, and at once after a sleep or when the phone is online again. A question whose files don't arrive in 6 s makes way for one that's here
   (`bring()` in session.ts). Rules and fuses are as they were. Tested in session.test.ts (sockets that die without a word) and "bomb cut off" in qa.mjs.
+- **2026-12-30**: **The points the numbers questioned** (James: "Yes to all four", on a list of 33 lines): ten prompts got a new Play of the Game, because more than two thirds of players could name most of the old ones (Rat King, Jetpack
+  Cat, Reyna), and 35 other answers moved one step. The before and after is in docs/RANKING.md. A 100-point answer that lots of people know is a bug: check it against `scripts/ranks/recall.mjs` before giving out a 100.

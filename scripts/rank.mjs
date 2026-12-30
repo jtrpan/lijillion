@@ -132,6 +132,6 @@ function put(text, p, moved, credit) {
     body = body.slice(0, i) + named + body.slice(stop);
   }
   const lines = credit.filter((c) => !head.includes(c)).map((c) => JSON.stringify(c)).join(", ");
-  if (lines) head = /\n    sources: \[/.test(head) ? head.replace(/(\n    sources: \[.*?)\](,?\n)/s, (_, l, e) => `${l}${/\[\s*$/.test(l) ? "" : ", "}${lines}]${e}`) : `${head}\n    sources: [${lines}],`;
+  if (lines) head = /\n    sources: \[/.test(head) ? head.replace(/(\n    sources: \[.*?)\](,?(?:\n|$))/s, (_, l, e) => `${l}${/\[\s*$/.test(l) ? "" : ", "}${lines}]${e}`) : `${head}\n    sources: [${lines}],`;
   return text.slice(0, from) + head + body + text.slice(end);
 }

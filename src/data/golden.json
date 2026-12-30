@@ -57,6 +57,8 @@
   },
   "ai-term": {
     "accept": [
+      "supervised",
+      "reinforcement",
       "Neural network",
       "LLM",
       "large language model",
@@ -1327,6 +1329,7 @@
   },
   "egg-cook": {
     "accept": [
+      "scotch",
       "Scrambled",
       "fried",
       "Boiled",
@@ -4969,6 +4972,7 @@
   },
   "social-app": {
     "accept": [
+      "truth",
       "Instagram",
       "TikTok",
       "Twitter",
@@ -7108,6 +7112,8 @@
   },
   "burger-chain": {
     "accept": [
+      "umami",
+      "halo",
       "The Works",
       "Burger Priest",
       "Mcdonald",
@@ -7247,6 +7253,7 @@
   },
   "wendys-menu": {
     "accept": [
+      "great biggie",
       "Nuggets",
       "JBC",
       "Poutine",
@@ -16092,6 +16099,8 @@
   },
   "cyberattack-type": {
     "accept": [
+      "dictionary",
+      "replay",
       "golden ticket",
       "web skimming",
       "SQL",
@@ -26530,6 +26539,8 @@
   },
   "linux-distro": {
     "accept": [
+      "oracle",
+      "scientific",
       "Puppy",
       "Rocky",
       "Hannah Montana Linux",
@@ -26585,6 +26596,7 @@
   },
   "blizzard-game": {
     "accept": [
+      "cata classic",
       "Classic",
       "Cata",
       "TWW",
@@ -30377,6 +30389,8 @@
   },
   "party-game": {
     "accept": [
+      "bananagrams",
+      "flip 7",
       "Musical chairs",
       "Pin the tail on the donkey",
       "Truth or dare",
@@ -30448,6 +30462,7 @@
   },
   "brainrot-meme": {
     "accept": [
+      "fax no printer",
       "skibidi",
       "skibidi toilet",
       "67",
@@ -32381,6 +32396,7 @@
   },
   "racing-game": {
     "accept": [
+      "virtua",
       "mario kart",
       "forza",
       "gran turismo",
@@ -33030,6 +33046,7 @@
     "accept": [
       "garage",
       "consul office",
+      "office",
       "meeting room",
       "tellers",
       "cafeteria",
