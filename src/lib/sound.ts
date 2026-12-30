@@ -224,7 +224,7 @@ export type Cue = "hit" | "ding" | "wipe" | "gong" | "buzzer" | "say-capture" | 
 export function cues(tier: string, points: number, newZone: boolean): Cue[] {
   if (!points) return ["buzzer"];
   if (tier === "one-in-a-krillion") return ["gong", "say-gong"]; // the zone stays silent on a Play of the Game
-  const hit = tier === "deep-cut" || tier === "rare" ? "ding" : "hit"; // as before the new look (d82a841): a Team Wipe dings too
+  const hit = tier === "deep-cut" ? "wipe" : tier === "rare" ? "ding" : "hit";
   return newZone ? [hit, "say-capture"] : [hit]; // no rappel walk after a hit (James, Dec 30: "remove rappel sound effect")
 }
 /** When the second sound starts: once the first is over. */
@@ -234,13 +234,19 @@ export function answer(tier: string, points: number, newZone: boolean) {
   play(first as "hit" | "ding" | "wipe" | "gong" | "buzzer");
   if (then === "say-capture" && !recording("say-capture", at)) sound(SOUNDS.capture(at));
   if (then === "say-gong") recording("say-gong", at); // no stand-in: only a real voice
-  // The points, as before the new look (d82a841): the crowd, louder the rarer the answer. No chimes.
-  const crowd = ({ "one-in-a-krillion": 1, "deep-cut": 0.7, rare: 0.3 } as Record<string, number>)[tier];
-  if (points && crowd) cheer(crowd);
+  if (points) chimes(points);
 }
 
-/** Crowd roar, swelling and fading. `size` 0-1. (The game's own sound from before the new look.) */
-export const cheer = (size = 1) => sound([{ w: "noise", f: 900, d: 1.2 + size * 1.8, g: 0.07 + size * 0.1, a: 0.35, q: 0.6, echo: 0.4 }]);
+/** The points: each soul chimes as it lands in the score, a touch higher than the last (Feedback.tsx flies them in 0.12 s + 0.05 s each, for 0.85 s). Back on James's word, Dec 30. */
+export const chimeTimes = (points: number) => Array.from({ length: souls(points) }, (_, i) => 0.95 + i * 0.05);
+function chimes(points: number) {
+  // His souls.m4a, if it's there: one take per soul, each a touch higher (as at aa8709c). Else the game's own chime.
+  if (chimeTimes(points).map((at, i) => recording("souls", at, 0.35, 1 + i * 0.04)).some(Boolean)) return;
+  sound(chimeTimes(points).flatMap((at, i): Layer[] => {
+    const f = SCALE[Math.min(i, SCALE.length - 1)] * 2;
+    return [{ w: "sine", f, to: f * 1.02, d: 0.32, at, g: 0.05, a: 0.002, echo: 0.9 }, { w: "triangle", f: f / 2, d: 0.12, at, g: 0.03, a: 0.002 }];
+  }));
+}
 
 /** Nerf This!: an answer's own sound only, with nothing after it. */
 export const hitOnly = (tier: string, points: number) => play(cues(tier, points, false)[0] as "hit" | "ding" | "wipe" | "gong" | "buzzer");
