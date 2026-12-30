@@ -600,7 +600,9 @@ const TITLE = /^(princess|prince|fire lord|lord|lady|king|queen|uncle|aunt|aunti
 const LOOKS = /^(antique|vintage|retro|old|wooden|wood|metal|framed|decorative|fake|faux|signed|autographed|custom|homemade|big|large|giant|huge|small|little|tiny|mini|spare|extra)$/;
 /** "Twister game" on a prompt that asks for a game is Twister, and "Morbid podcast" is Morbid where it asks for a podcast. */
 const TAILS: [asks: RegExp, tail: RegExp][] = [[/\bgames?\b/i, / (?:(?:video|card|board|party|drinking|racing) )?game$/], [/\bpodcasts?\b/i, / (?:podcast|pod)$/],
-  [/\bartist\b/i, / (?:the )?(?:band|group|singer|rapper|artist|musician|dj|duo|trio)$/]];
+  [/\bartist\b/i, / (?:the )?(?:band|group|singer|rapper|artist|musician|dj|duo|trio)$/],
+  // "Equifax data breach" is Equifax: the bare company or worm counts there already.
+  [/\bhack or cyberattack\b/i, / (?:data breach|breach|data leak|leak|hack|cyber ?attack|ransomware attack|attack|virus|worm|trojan|malware|ransomware|botnet)$/]];
 /** The answer without that word, if it has one. */
 export const untailed = (p: Prompt, input: string) => { const s = norm(input), t = TAILS.find(([asks, x]) => asks.test(p.prompt) && x.test(s))?.[1]; return t && s.replace(t, ""); };
 /**

@@ -131,7 +131,12 @@
       "OCR",
       "Paperclip maximizer",
       "Self-driving",
-      "grpo"
+      "grpo",
+      "Cross-attention",
+      "MMLU",
+      "PEFT",
+      "x-risk",
+      "AlexNet"
     ],
     "reject": [
       "Blockchain",
@@ -1504,7 +1509,10 @@
       "ps network hack",
       "coinbase",
       "nvidia",
-      "cra"
+      "cra",
+      "Equifax data breach",
+      "MGM cyberattack",
+      "Yahoo data breach"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -7229,7 +7237,9 @@
       "caramel latte frosty",
       "cinnamon toast crunch frosty",
       "Refresher",
-      "Blazin Baconator"
+      "Blazin Baconator",
+      "Fruitopia",
+      "Spicy Chicken Club"
     ],
     "reject": [
       "Big Mac",
@@ -30169,7 +30179,9 @@
       "five farms",
       "créme de cassis",
       "gran classico",
-      "bulleit rye"
+      "bulleit rye",
+      "Goldwasser",
+      "Minttu"
     ],
     "reject": [
       "Margarita",
