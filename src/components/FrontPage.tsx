@@ -18,7 +18,7 @@ export function FrontPage({ run, onClose }: { run: Run; onClose: () => void }) {
     <Overlay>
       <div role="dialog" aria-modal="true" aria-label="The match on the front page" className="paper-wrap" onClick={onClose}>
         <article className="paper">
-          <p className="paper-top"><span>{p.edition}</span><span>Price: 5 souls</span></p>
+          <p className="paper-top">{p.edition}</p>
           <h2 className="paper-mast">The Lijiang Times</h2>
           <h3 className="paper-head">{p.headline}</h3>
           <p className="paper-deck">{p.deck}</p>
