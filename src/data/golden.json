@@ -7180,7 +7180,10 @@
       "Turtle",
       "Give and go",
       "Breakout",
-      "Sudden death"
+      "Sudden death",
+      "drop pass",
+      "corsi",
+      "ripple the twine"
     ],
     "reject": [
       "tripping",
@@ -30337,12 +30340,13 @@
       "quelf",
       "shot roulette",
       "don’t say yes",
-      "Blackjack"
+      "21"
     ],
     "reject": [
       "Chess",
       "Monopoly",
       "Risk",
+      "Blackjack",
       "League of Legends",
       "Table",
       "James",
@@ -30875,7 +30879,11 @@
       "dining hall",
       "bird room",
       "hookah lounge",
-      "penthouse"
+      "penthouse",
+      "Bakery",
+      "Press Room",
+      "Watch Tower",
+      "Dummy Depot"
     ],
     "reject": [
       "oregon",
