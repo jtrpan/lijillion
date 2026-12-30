@@ -783,7 +783,12 @@
       "Nat 1s",
       "Nat 1",
       "volcano",
-      "grand wizard"
+      "grand wizard",
+      "Ren wants a hug",
+      "Escort",
+      "Ren milking the cow",
+      "Vesper",
+      "The mystery sombrero"
     ],
     "reject": [
       "Infinity Blade",
@@ -7882,7 +7887,15 @@
       "The continent",
       "Tomb of the General",
       "Warehouse at the docks",
-      "the archive"
+      "the archive",
+      "Keeper's place",
+      "The sealed library",
+      "The port",
+      "Spectral village",
+      "The courtyard",
+      "The gate",
+      "Vending machine room",
+      "Underwater"
     ],
     "reject": [
       "Waterdeep",
@@ -7919,7 +7932,13 @@
       "timelost",
       "shade",
       "Tobu",
-      "spectral direwolf"
+      "spectral direwolf",
+      "Undead soldiers",
+      "Slenderman",
+      "Fish people",
+      "Big robot",
+      "Clock man",
+      "Sea monster"
     ],
     "reject": [
       "Beholder",
@@ -22539,7 +22558,17 @@
       "solved the shrine",
       "got a tracking coin",
       "died in the raid",
-      "got wuxia's portrait"
+      "got wuxia's portrait",
+      "Fought merrows",
+      "Got pulled out of his pod",
+      "Saw the Hatman",
+      "Talked to Brother Gack",
+      "Murdered DiaJosh",
+      "Got a mirror",
+      "Argued about Masla",
+      "Defended the casters",
+      "Knocked out a Nexum agent",
+      "Worked at McDonald's"
     ],
     "reject": [
       "got married",
@@ -22595,7 +22624,10 @@
       "truke",
       "crotas maze",
       "black ops",
-      "minecraft"
+      "minecraft",
+      "World of Warcraft",
+      "Infinity Blade",
+      "Donkey Kong"
     ],
     "reject": [
       "harry potter",
@@ -22637,7 +22669,13 @@
       "Radio static",
       "Static",
       "Us, after the Custodian fight",
-      "Golden machinery"
+      "Golden machinery",
+      "Sold",
+      "A hat",
+      "Bells",
+      "Cannibalism",
+      "Lances",
+      "Driftwood"
     ],
     "reject": [
       "a dragon egg",
@@ -28207,7 +28245,13 @@
       "The temple guards",
       "Throne guards",
       "last bladebearer",
-      "brann and elise"
+      "brann and elise",
+      "The Jadeback Boar",
+      "The spectral direwolves",
+      "The giant birds",
+      "The spectral villagers",
+      "The Riftbound",
+      "The raid's cows"
     ],
     "reject": [
       "Strahd"
@@ -28329,7 +28373,8 @@
       "Nuke",
       "The parkour",
       "Parkour",
-      "wuxia's tea"
+      "wuxia's tea",
+      "Clock guy"
     ],
     "reject": [
       "Tarrasque",
@@ -28492,7 +28537,18 @@
       "got caught by the pigmen",
       "got deafened",
       "fought the hatman",
-      "spanked betsy"
+      "spanked betsy",
+      "Clapped",
+      "Drank with Masla",
+      "Traded clothes",
+      "Became invisible",
+      "Found a skeleton of himself",
+      "Dressed up the cow",
+      "Knocked over a drawer",
+      "Swam with the party",
+      "Cast hold person",
+      "Fell off a cliff",
+      "Turned down the Soldiers of Infinity"
     ],
     "reject": [
       "stole a dragon"
@@ -28539,7 +28595,16 @@
       "solved the shrine",
       "got a tracking coin",
       "fought nexum",
-      "begged to save diajosh"
+      "begged to save diajosh",
+      "Bit someone's neck",
+      "Fell in love with Aurelin",
+      "Slept with a ghost",
+      "Named the horse Chester",
+      "Threw a Fenta-Fuel",
+      "Swam",
+      "Hit a door",
+      "Waved at people",
+      "Dropped a vending machine"
     ],
     "reject": [
       "cast wish"
@@ -28587,7 +28652,16 @@
       "went to the feast",
       "got caught by the pigmen",
       "drank wuxia's tea",
-      "walked the clock railing"
+      "walked the clock railing",
+      "Refused a loan",
+      "Picked up a teapot",
+      "Drank poison",
+      "Threw fire",
+      "Went bowling",
+      "Gave away a potion",
+      "Talked to Brother Gack",
+      "Dragged DiaJosh along",
+      "Let Aurelin borrow money"
     ],
     "reject": [
       "tamed a dragon"
@@ -28615,7 +28689,15 @@
       "got dragged on the boat",
       "hung out with ren",
       "found the seasoning on lauriel",
-      "wanted to inject aurelin"
+      "wanted to inject aurelin",
+      "Met Ren",
+      "Got wet",
+      "Got shot at",
+      "Got stuck underwater",
+      "Told the truth",
+      "Got protected by Ren",
+      "Saved a life",
+      "Talked to Shiori"
     ],
     "reject": [
       "became king"
@@ -28730,7 +28812,14 @@
       "solved the shrine",
       "got deafened",
       "got caught by the pigmen",
-      "shouted hello"
+      "shouted hello",
+      "Gave Xavier rations",
+      "Said no to Ren",
+      "Gave a speech",
+      "Got stabbed",
+      "Killed a robot",
+      "Worked at a brothel",
+      "Got ogled by Garrick"
     ],
     "reject": [
       "drove a car"
