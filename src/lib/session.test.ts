@@ -11,25 +11,29 @@ const json = (f: string) => JSON.parse(readFileSync(new URL(`../data/${f}`, impo
 const COMMON = { ...json("generic.json"), ...json("common.json") };
 // files.ts is Vite's; here every list is read from disk before the start.
 registerHooks({ load: (url, ctx, next) => url.endsWith("/src/lib/files.ts")
-  ? { format: "module", shortCircuit: true, source: `export const late = {}, askAgain = () => undefined, readList = async () => ({}), readAnswers = async () => [], readCommon = async () => (${JSON.stringify(COMMON)});` } : next(url, ctx) });
+  ? { format: "module", shortCircuit: true, source: `export const late = {}, askAgain = () => undefined, readList = async () => ({}), readAnswers = (c) => (c === "never arrives" ? new Promise(() => undefined) : Promise.resolve([])), readCommon = async () => (${JSON.stringify(COMMON)});` } : next(url, ctx) });
 
 /** One player's line: how slow it is, and which messages never arrive. */
-interface Line { ms: number; lose?: (up: boolean) => boolean }
+interface Line { ms: number; lose?: (up: boolean) => boolean; sockets?: Relay[]; /** No network at all: a connection begun now never gets anywhere. */ down?: boolean }
 const line = new AsyncLocalStorage<{ line: Line; lobby: Set<Relay> }>();
 class Relay {
   static OPEN = 1;
   readyState = 0;
   onopen?: () => void;
   onmessage?: (e: { data: ArrayBuffer }) => void;
+  /** A phone that changed networks: nothing comes in or goes out, and nobody is told. */
   private me = line.getStore()!;
+  dead = !!this.me.line.down;
   private url: string;
   constructor(url: string) {
     this.url = url;
+    (this.me.line.sockets ??= []).push(this);
     setTimeout(() => { this.readyState = 1; this.onopen?.(); }, 1);
   }
   close() { this.readyState = 3; this.me.lobby.delete(this); }
-  private give(b: number[] | Uint8Array) { this.onmessage?.({ data: new Uint8Array(b).buffer }); }
+  private give(b: number[] | Uint8Array) { if (!this.dead) this.onmessage?.({ data: new Uint8Array(b).buffer }); }
   send(b: Uint8Array) {
+    if (this.dead) return;
     const type = b[0] >> 4, { ms } = this.me.line;
     if (type === 1) this.give([0x20, 2, 0, 0]);
     if (type === 8) this.me.lobby.add(this), this.give([0x90, 3, 0, 1, 0]);
@@ -211,6 +215,50 @@ test("Nerf This! over a bad line", { concurrency: true }, async (t) => {
     assert.deepEqual([last().kind, last().text, last().loose], ["ask", "Nicklas Lidstrom", 0]);
     await old(1, "Crosbby"); // the old one never shows it: right away
     assert.deepEqual([last().kind, last().matched, l.host.room.holder], ["pass", "Sidney Crosby", "0"]);
+  }));
+
+  const dies = (l: Line) => l.sockets!.forEach((s) => (s.dead = true));
+  tests.push(t.test("a guest without a network for four seconds, whose old connection never says that it's dead, is back in time", async (t) => {
+    const lines: Line[] = [{ ms: 20 }, { ms: 20 }], l = await lobby(t, lines), [a, b] = l.answers;
+    l.pass(0, a);
+    await until("it's 1's turn", () => holders(l) === "11");
+    dies(lines[1]);
+    lines[1].down = true;
+    setTimeout(() => (lines[1].down = false), 4000);
+    l.pass(1, b);
+    await until("the host has the answer", () => l.host.room.said.length === 2, 11_000);
+    assert.equal(l.seats[1].room!.term, 1);
+    assert.ok(l.host.room.seats.every((s) => s.alive && s.lives === 2));
+  }));
+
+  tests.push(t.test("a host whose connection dies without a word is back before anybody has to take over", async (t) => {
+    const lines: Line[] = [{ ms: 20 }, { ms: 20 }], l = await lobby(t, lines), [a] = l.answers;
+    dies(lines[0]);
+    l.pass(0, a);
+    await until("the guest hears of it", () => holders(l) === "11", 7000);
+    assert.deepEqual([l.seats[1].room!.term, l.seats[1].room!.host], [1, "0"]);
+  }));
+
+  tests.push(t.test("a host that was away hears at once that somebody has taken over, and is a player again", async (t) => {
+    let away = false;
+    const l = await lobby(t, [{ ms: 20, lose: () => away }, { ms: 20 }]), guest = l.seats[1] as unknown as Host & { takeOver: () => void };
+    away = true;
+    line.run({ line: { ms: 20 }, lobby: new Set() }, () => (guest.takeOver(), guest.push())); // it had been quiet for 8 s
+    await wait(100);
+    const long = (guest.room.seats[0].seen = Date.now() - 10_000);
+    away = false;
+    l.host.push(); // its connection is back
+    await until("it knows", () => !l.seats[0].hosting && guest.room.seats[0].seen > long, 1500);
+    assert.ok(l.seats[0].seat!.alive);
+  }));
+
+  tests.push(t.test("a question whose answers never arrive doesn't stop the match: another one comes", async (t) => {
+    const l = await lobby(t, [{ ms: 20 }, { ms: 20 }]), lost = promptById("f1-circuit") ?? promptById("ow-support")!;
+    Object.assign(lost, { answers: undefined, category: "never arrives" });
+    l.host.deck.push(promptById("lol-champion"), lost);
+    Object.assign(l.host.fuse, { deal: true, ready: false, at: 0 });
+    l.host.room.phase = "swap";
+    await until("the next question", () => l.host.room.q!.id === "lol-champion", 9000);
   }));
 
   tests.push(t.test("the host has the last word: the mech comes back when it takes the answer otherwise", async (t) => {

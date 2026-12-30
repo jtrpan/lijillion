@@ -487,3 +487,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   were all scored on Dec 29 and 30. **His friends' reported answers count on his word** ("7 is wrong. Rest all count add em"), so a check against sources must not take them out: Clash (lol-league), Speak with Dead
   (dnd-warlock-spell, the Undead patron), Kiriko's fox (ow-animal), unemployed (matt-roast), Sven as The Concoction and Jägermeister (trivia-2024-food), Miss Shelly (deadlock-woman, the one woman there who isn't playable),
   paying for Elira's grave (raidriar-moment; keep its note that short), "yo" (matt-catchphrase, no count). Number 7, Dead Man's Plate on lol-ad-item, stays a miss. All in golden.json.
+- **2026-12-30**: **Nerf This! survives a short break** (a two-player match that day stopped on question one; the log leaves out lost lives and the end of a match, so it may just have ended). A phone that
+  sleeps or changes networks can come back with a dead connection that never says so. It took 12 s of silence to notice, longer than a host may be away (8 s, then 4 to come back), so a 3 s break could end a
+  match. `relay()` in net.ts now makes a second connection beside the first after 3.5 s of silence, and at once after a sleep or when the phone is online again. A question whose files don't arrive in 6 s makes way for one that's here
+  (`bring()` in session.ts). Rules and fuses are as they were. Tested in session.test.ts (sockets that die without a word) and "bomb cut off" in qa.mjs.
