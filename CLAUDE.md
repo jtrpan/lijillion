@@ -491,3 +491,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   lost, no points moved. About 95% rest on two sources or an official record; the rest (slang, jokes, local names) on one page. Two kinds of miss that kept coming back, look for both when adding a prompt: a noun the question already says
   ("Ultra" on a Poké Ball prompt, "Brown" on dragons: drop the shared first or last word of every answer and see what whiffs), and a whole class the lists never had (sim racing teams and the NBA 2K League on esports-org).
   Still a miss on purpose: Phil Kessel on ea-nhl-cover is right (EA's own Toronto sleeve for NHL 13) but sits on golden.json's reject list until James says otherwise.
+- **2026-12-30**: **Nerf This! survives a short break** (a two-player match that day stopped on question one; the log leaves out lost lives and the end of a match, so it may just have ended). A phone that
+  sleeps or changes networks can come back with a dead connection that never says so. It took 12 s of silence to notice, longer than a host may be away (8 s, then 4 to come back), so a 3 s break could end a
+  match. `relay()` in net.ts now makes a second connection beside the first after 3.5 s of silence, and at once after a sleep or when the phone is online again. A question whose files don't arrive in 6 s makes way for one that's here
+  (`bring()` in session.ts). Rules and fuses are as they were. Tested in session.test.ts (sockets that die without a word) and "bomb cut off" in qa.mjs.

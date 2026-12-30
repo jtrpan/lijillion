@@ -37,46 +37,76 @@ export function packets(buf: Bytes, each: (type: number, body: Bytes) => void): 
   }
 }
 
-function relay(url: string, topic: string, onData: (b: Bytes) => void) {
-  let ws: WebSocket | undefined, up = false, upAt = 0, heard = 0, tries = 0, closed = false, retry = 0;
-  const drop = () => {
-    if (ws) { ws.onopen = ws.onmessage = ws.onclose = null; ws.close(); }
-    ws = undefined;
-    up = false;
+/** In a lobby something comes by every two seconds, my own messages if nobody else's. Quiet for longer: a second connection is made beside the first. */
+const QUIET = 3500;
+const PING = packet(0xc0, []);
+
+function relay(url: string, topic: string, onData: (b: Bytes) => void, onUp: () => void) {
+  /** `next`: on its way, and takes over from `ws` once it's subscribed, so nothing is lost if the old one was only slow. */
+  let ws: WebSocket | undefined, next: WebSocket | undefined, nextAt = 0, upAt = 0, heard = 0, tries = 0, closed = false, retry = 0, beatAt = Date.now(), beats = 0;
+  const hang = (w?: WebSocket) => { if (w) { w.onopen = w.onmessage = w.onclose = null; w.close(); } };
+  const again = () => {
     clearTimeout(retry);
-    if (!closed) retry = window.setTimeout(open, Math.min(8000, 500 * 2 ** tries++));
+    if (!closed) retry = window.setTimeout(() => {
+      retry = 0;
+      if (ws && Date.now() - heard < QUIET) tries = 0; // the old one was only slow
+      else open();
+    }, Math.min(8000, 500 * 2 ** tries++));
   };
   const open = () => {
-    let buf: Bytes = new Uint8Array();
-    heard = Date.now();
-    try { ws = new WebSocket(url, "mqtt"); } catch { return drop(); }
-    const w = ws;
+    let buf: Bytes = new Uint8Array(), w: WebSocket;
+    clearTimeout(retry);
+    retry = 0;
+    hang(next);
+    next = undefined;
+    try { w = new WebSocket(url, "mqtt"); } catch { return again(); }
+    next = w;
+    nextAt = Date.now();
     w.binaryType = "arraybuffer";
-    w.onclose = drop;
+    w.onclose = () => {
+      if (w === next) next = undefined;
+      if (w === ws) ws = undefined;
+      if (!next) again();
+    };
     w.onopen = () => w.send(packet(0x10, [...str("MQTT"), 4, 2, 0, 60, ...str(`lij${randomId(16)}`)]));
     w.onmessage = (e) => {
-      heard = Date.now();
+      if (w === ws) heard = Date.now();
       const more = new Uint8Array(e.data as ArrayBuffer), all = new Uint8Array(buf.length + more.length);
       all.set(buf);
       all.set(more, buf.length);
       buf = packets(all, (type, body) => {
         if (type === 2) w.send(packet(0x82, [0, 1, ...str(topic), 0]));
-        if (type === 9) { up = true; upAt = Date.now(); tries = 0; }
+        if (type === 9 && w === next) {
+          hang(ws);
+          ws = w;
+          next = undefined;
+          heard = upAt = Date.now();
+          tries = 0;
+          onUp();
+        }
         if (type === 3) onData(body.slice(2 + body[0] * 256 + body[1]));
       });
     };
   };
-  // A phone that was asleep comes back with a dead socket that never says so: ping, and start over after 12 s of silence.
+  /** The phone was asleep or has changed networks, so the old connection may be dead and never say so: don't wait to find out. */
+  const fresh = () => { tries = 0; open(); };
   const beat = window.setInterval(() => {
-    if (ws && Date.now() - heard > 12_000) drop();
-    else if (up) ws?.send(packet(0xc0, []));
-  }, 4000);
+    const now = Date.now(), slept = now - beatAt > 2500;
+    beatAt = now;
+    if (slept) return fresh();
+    if (next && now - nextAt > (upAt ? Math.min(12_000, 3000 * 2 ** tries) : 12_000)) hang(next), (next = undefined), again(); // begun while there was no network: it may never get there
+    if (!ws) return;
+    if (!next && !retry && now - heard > QUIET) open();
+    if (now - heard > 12_000) hang(ws), (ws = undefined);
+    else if (++beats % 4 === 0 && ws.readyState === 1) ws.send(PING);
+  }, 1000);
   open();
   return {
-    send: (b: Bytes) => { if (up && ws?.readyState === 1) ws.send(packet(0x30, new Uint8Array([...str(topic), ...b]))); },
+    send: (b: Bytes) => { if (ws?.readyState === 1) ws.send(packet(0x30, new Uint8Array([...str(topic), ...b]))); },
     /** How long this relay has been working (0: it isn't). */
-    since: () => (up && Date.now() - heard < 5000 ? Date.now() - upAt : 0),
-    close: () => { closed = true; clearInterval(beat); drop(); },
+    since: () => (ws && Date.now() - heard < 5000 ? Date.now() - upAt : 0),
+    fresh,
+    close: () => { closed = true; clearInterval(beat); clearTimeout(retry); hang(ws); hang(next); },
   };
 }
 
@@ -90,7 +120,8 @@ export interface Net {
   close: () => void;
 }
 
-export async function connect(code: string, me: string, onMsg: (m: Msg) => void): Promise<Net> {
+/** `onUp`: a relay works (again): say now what the others may have missed. */
+export async function connect(code: string, me: string, onMsg: (m: Msg) => void, onUp: () => void = () => undefined): Promise<Net> {
   const hash = (s: string) => crypto.subtle.digest("SHA-256", enc.encode(s));
   const secret = await crypto.subtle.importKey("raw", await hash(`lijillion key ${code}`), "AES-GCM", false, ["encrypt", "decrypt"]);
   const topic = "lijillion/" + [...new Uint8Array(await hash(`lijillion room ${code}`))].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -113,7 +144,9 @@ export async function connect(code: string, me: string, onMsg: (m: Msg) => void)
   const relays = RELAYS.map((url) => relay(url, topic, (b) => {
     if (!once(sealed, b.slice(0, 12).join())) return; // the other relay's copy, or my own coming back: not worth unscrambling
     crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12) }, secret, b.slice(12)).then((d) => take(dec.decode(d)), () => undefined); // not ours: someone else's junk
-  }));
+  }, onUp));
+  const online = () => { for (const r of relays) r.fresh(); };
+  window.addEventListener?.("online", online);
   const isOpen = (peer: string) => { const l = links.get(peer); return l?.ch?.readyState === "open" && l.pc.connectionState === "connected"; };
   const send = (m: Omit<Msg, "from">) => {
     const json = JSON.stringify({ ...m, from: me, id: randomId() });
@@ -164,6 +197,10 @@ export async function connect(code: string, me: string, onMsg: (m: Msg) => void)
       await all;
       send({ t: "rtc", to: peer, sdp: l.pc.localDescription!.toJSON() });
     })().catch(() => undefined), // no WebRTC here: the relay does it all
-    close: () => { relays.forEach((r) => r.close()); [...links.keys()].forEach(hang); },
+    close: () => {
+      window.removeEventListener?.("online", online);
+      relays.forEach((r) => r.close());
+      [...links.keys()].forEach(hang);
+    },
   };
 }
