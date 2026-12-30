@@ -4280,7 +4280,10 @@
       "Change Chews",
       "Trail Blazers",
       "Quickies",
-      "Deadeye Dewdrops"
+      "Deadeye Dewdrops",
+      "Fiendish Fortitude",
+      "Aethereal Haste",
+      "Demonic Frenzy"
     ],
     "reject": [
       "Pack-a-Punch",
@@ -30682,7 +30685,9 @@
       "zeus",
       "biotoxic disinjector",
       "wstr",
-      "drrvish"
+      "drrvish",
+      "BR33 Victory Lap",
+      "Warmonger RG"
     ],
     "reject": [
       "gjallarhorn",
