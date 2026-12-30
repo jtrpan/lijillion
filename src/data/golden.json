@@ -7630,7 +7630,8 @@
       "Goblin Warrior",
       "Sphinx of Valor",
       "Swarm of Piranhas",
-      "Warrior Veteran"
+      "Warrior Veteran",
+      "Dark elf"
     ],
     "reject": []
   },
@@ -22212,7 +22213,11 @@
       "Brass knuckles",
       "Improvised Weapon",
       "Holy Water",
-      "Alchemist's Fire"
+      "Alchemist's Fire",
+      "Flame Tongue Longsword",
+      "+1 Dagger",
+      "Dagger +1",
+      "Vicious Greataxe"
     ],
     "reject": [
       "eldritch blast",
@@ -22298,7 +22303,13 @@
       "Healing pot",
       "red dragon scale mail",
       "potion of fire giant strength",
-      "silver raven"
+      "silver raven",
+      "Flame Tongue Greatsword",
+      "+1 Dagger",
+      "Longsword +2",
+      "Vicious Rapier",
+      "Arrow of Dragon Slaying",
+      "+1 Plate Armor"
     ],
     "reject": [
       "fireball",
