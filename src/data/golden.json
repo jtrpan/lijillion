@@ -136,7 +136,8 @@
       "MMLU",
       "PEFT",
       "x-risk",
-      "AlexNet"
+      "AlexNet",
+      "Parameter"
     ],
     "reject": [
       "Blockchain",
@@ -1412,7 +1413,10 @@
       "cloud egg",
       "mayak eggs",
       "eggs royale",
-      "tortilla de patatas"
+      "tortilla de patatas",
+      "Medium boiled",
+      "Six minute egg",
+      "Crispy fried egg"
     ],
     "reject": [
       "Raw",
@@ -1513,7 +1517,17 @@
       "cra",
       "Equifax data breach",
       "MGM cyberattack",
-      "Yahoo data breach"
+      "Yahoo data breach",
+      "Coupang",
+      "HBO",
+      "React2Shell",
+      "Discord",
+      "PSN 2011",
+      "npm",
+      "Coupang breach",
+      "Discord ID leak",
+      "Operation ShadowHammer",
+      "axios npm compromise"
     ],
     "reject": [
       "CrowdStrike outage",
@@ -4783,7 +4797,15 @@
       "Kemet",
       "Heat",
       "Pandemic Legacy",
-      "Slay the Spire"
+      "Slay the Spire",
+      "Barrage",
+      "Downforce",
+      "Anachrony",
+      "Finspan",
+      "Libertalia",
+      "Red Rising",
+      "Euphoria",
+      "Libertalia: Winds of Galecrest"
     ],
     "reject": [
       "Jenga",
@@ -4994,7 +5016,11 @@
       "Likee",
       "Untappd",
       "Sidechat",
-      "Swarm"
+      "Swarm",
+      "Airbuds",
+      "Noplace",
+      "Retro",
+      "Corner"
     ],
     "reject": [
       "Google",
@@ -6594,7 +6620,13 @@
       "Dare Cookies",
       "Milk in a Bag",
       "Ice Cap",
-      "Atlantic Salmon"
+      "Atlantic Salmon",
+      "Chicken bones",
+      "Yukon Gold",
+      "Whippet",
+      "Glosette",
+      "Yukon Gold potato",
+      "Purdys"
     ],
     "reject": [
       "Tim Hortons",
@@ -7094,7 +7126,14 @@
       "Slutty Vegan",
       "Next Level Burger",
       "hans im gluck",
-      "la belle province"
+      "la belle province",
+      "Hopdoddy",
+      "Meltwich",
+      "Hopdoddy Burger Bar",
+      "Bareburger",
+      "Burger Singh",
+      "Gordon Ramsay Burger",
+      "Rosie's Burgers"
     ],
     "reject": [
       "Pizza Hut",
@@ -7250,7 +7289,9 @@
       "Refresher",
       "Blazin Baconator",
       "Fruitopia",
-      "Spicy Chicken Club"
+      "Spicy Chicken Club",
+      "English muffin",
+      "English Muffin Sandwich"
     ],
     "reject": [
       "Big Mac",
@@ -7311,7 +7352,9 @@
       "pork belly burnt ends",
       "bison",
       "Jowl",
-      "Chicken Halves"
+      "Chicken Halves",
+      "Cornish hen",
+      "Poor man's burnt ends"
     ],
     "reject": [
       "Coleslaw",
@@ -16070,7 +16113,12 @@
       "Macro virus",
       "Data exfiltration",
       "DNS amplification",
-      "Data poisoning"
+      "Data poisoning",
+      "Deserialization",
+      "Pig butchering",
+      "Insecure deserialization",
+      "Subdomain takeover",
+      "Device code phishing"
     ],
     "reject": [
       "Antivirus",
@@ -26497,7 +26545,9 @@
       "Nix",
       "Cachy",
       "Sparky",
-      "Guix"
+      "Guix",
+      "Flatcar",
+      "UwUntu"
     ],
     "reject": [
       "Windows",
@@ -26522,7 +26572,8 @@
       "Reginette",
       "Risoni",
       "SpaghettiOs",
-      "Scoobi doo"
+      "Scoobi doo",
+      "Troccoli"
     ],
     "reject": [
       "Ramen",
@@ -26548,7 +26599,8 @@
       "WoL",
       "World of Warcraft: Forever",
       "Reign of the Warlock",
-      "Forsaken Kingdom"
+      "Forsaken Kingdom",
+      "Overwatch Rush"
     ],
     "reject": [
       "Halo",
@@ -26831,7 +26883,19 @@
       "Daan Tat",
       "Liu Sha Bao",
       "Lotus Paste Bun",
-      "Longevity Bun"
+      "Longevity Bun",
+      "Wife cake",
+      "Crab claw",
+      "Gua bao",
+      "Quail egg siu mai",
+      "Fried wonton",
+      "Century egg congee",
+      "Sago",
+      "Pan fried noodles",
+      "Sweetheart cake",
+      "Red bean soup",
+      "Tangyuan",
+      "Grass jelly"
     ],
     "reject": [
       "Sushi",
@@ -26973,7 +27037,8 @@
       "strawberry pop tarts",
       "pumpkin spice frosty",
       "cookie dough",
-      "snickerdoodle"
+      "snickerdoodle",
+      "Birthday cake"
     ],
     "reject": [
       "Bubblegum",
@@ -30144,7 +30209,9 @@
       "celsius essentials",
       "zoa energy",
       "nocco",
-      "c4 smart"
+      "c4 smart",
+      "Oreo Coke",
+      "Coca-Cola Oreo Zero Sugar"
     ],
     "reject": [
       "Orange juice",
@@ -30364,7 +30431,9 @@
       "quelf",
       "shot roulette",
       "don’t say yes",
-      "21"
+      "21",
+      "Kemps",
+      "21 questions"
     ],
     "reject": [
       "Chess",
@@ -30439,7 +30508,11 @@
       "karen",
       "not the mosquito again",
       "savage",
-      "slay"
+      "slay",
+      "Group 7",
+      "Nihilist penguin",
+      "LeBron glazing",
+      "Punch the monkey"
     ],
     "reject": [
       "Doge",
@@ -32328,7 +32401,9 @@
       "grand prix legends",
       "best forklift operator",
       "crashy laps",
-      "micro machines 2: turbo tournament"
+      "micro machines 2: turbo tournament",
+      "Wave Race",
+      "Chocobo GP"
     ],
     "reject": [
       "rocket league",
