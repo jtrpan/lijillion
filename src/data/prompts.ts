@@ -17857,6 +17857,10 @@ export const PROMPTS: Prompt[] = [
         note: "One NHL game, with the Kings. If you got this, you're related to him." },
       { text: "Andrew Hammond", aliases: ["Hammond", "Hamburglar", "The Hamburglar"], tier: "one-in-a-krillion", points: 100,
         funFact: "The Hamburglar: called up from the minors by the Sens in 2015, he went 20-1-2 and got them into the playoffs." },
+      { text: "Domenic DiVincentiis", tier: "deep-cut", points: 85,
+        note: "First NHL game, December 28, 2026, off the Jets' bench: ten shots, ten saves, and a penalty." },
+      { text: "Joshua Kotai", tier: "deep-cut", points: 85,
+        note: "Came in for the Islanders on December 26, 2026. Seventeen minutes, five saves, one NHL goalie." },
     ],
   },
 
@@ -19374,6 +19378,10 @@ export const PROMPTS: Prompt[] = [
         note: "One playoff game for Boston in 1943, and never another. Respect." },
       { text: "Billy Smith", tier: "one-in-a-krillion", points: 100,
         funFact: "In 1979 he became the first NHL goalie ever credited with a goal." },
+      { text: "Domenic DiVincentiis", tier: "deep-cut", points: 85,
+        note: "First NHL game, December 28, 2026, off the Jets' bench: ten shots, ten saves, and a penalty." },
+      { text: "Joshua Kotai", tier: "deep-cut", points: 85,
+        note: "Came in for the Islanders on December 26, 2026. Seventeen minutes, five saves, one NHL goalie." },
     ],
   },
 
@@ -30925,6 +30933,8 @@ export const PROMPTS: Prompt[] = [
         note: "K and C. Sounds right, spells wrong. Whiff." },
       { text: "Martin St. Louis", aliases: ["St. Louis", "St Louis"], tier: "miss", points: 0,
         note: "M and S. Whiff." },
+      { text: "Domenic DiVincentiis", tier: "deep-cut", points: 85,
+        note: "First NHL game, December 28, 2026, off the Jets' bench: ten shots, ten saves, and a penalty." },
     ],
   },
 
