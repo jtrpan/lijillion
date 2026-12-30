@@ -4,6 +4,7 @@ import { getList } from "../lib/lists.ts";
 import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
 import { judge, key, liveAt, liveCheck, MAX_POINTS, RANKS, rankFor, search, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
+import { FrontPage } from "./FrontPage.tsx";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
 import type { Run } from "./GameScreen.tsx";
@@ -294,13 +295,15 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
   const pts = total(run.outcomes);
   const rank = rankFor(pts);
   const share = shareText(run.label, run.outcomes);
+  const [paper, setPaper] = useState(true);
   const [copied, setCopied] = useState(false);
   useEffect(() => void prepareRest(run.prompts), [run.prompts]); // so that a tapped round opens at once
   const daily = run.mode === "daily";
 
   return (
     <div className="space-y-7">
-      {pts >= 351 && <Celebrate bursts={pts >= 450 ? 8 : 4} lanterns flash={pts >= 450} />}
+      {paper && <FrontPage run={run} onClose={() => setPaper(false)} />}
+      {!paper && pts >= 351 && <Celebrate bursts={pts >= 450 ? 8 : 4} lanterns flash={pts >= 450} />}
       <header className="panel rounded-3xl bg-[#0a1322]/85 px-4 py-5 text-center">
         <p className={`verdict ${won(pts) ? "" : "verdict-lost"}`}><Fit>{won(pts) ? "Victory!" : "Defeat"}</Fit></p>
         <p className="text-xs font-bold tracking-[.3em] text-ink/55 uppercase">{daily ? `${run.label} · Final` : "Practice · Final"}</p>
