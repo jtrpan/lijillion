@@ -32080,7 +32080,21 @@
       "edin",
       "port",
       "season",
-      "de_cbble"
+      "de_cbble",
+      "Golden",
+      "Palacio",
+      "Rooftop",
+      "Transit",
+      "Warden",
+      "Stronghold",
+      "Alpine",
+      "Sanctum",
+      "Poseidon",
+      "Boulder",
+      "Fachwerk",
+      "Shelter",
+      "Debris",
+      "El Dorado"
     ],
     "reject": [
       "erangel",
