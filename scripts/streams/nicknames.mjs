@@ -48,13 +48,14 @@ export const ALBUMS = {
 };
 /** Albums by everybody and nobody: kworb has them under whoever has the most songs on them. */
 export const VARIOUS = new Set(["Grand Theft Auto VI: The Album"]);
-/** Where MusicBrainz and Wikidata aren't enough: [who, debut]. Each one read on their Wikipedia page, 29 Dec 2026. */
+/** Where MusicBrainz and Wikidata aren't enough: [who, debut, from]. Each one read on their Wikipedia page, 29 and 30 Dec 2026. */
 export const FACTS = {
   "Olivia Rodrigo": ["", "2021"], // Drivers License, 8 January 2021: her first single. MusicBrainz counts a song from a TV show
   // Solo debuts after years in a group. MusicBrainz has them on a soundtrack before that.
   NAYEON: ["", "2022"], JIHYO: ["", "2023"], TZUYU: ["", "2024"], "Jung Kook": ["", "2023"], Jimin: ["", "2023"], V: ["", "2023"], Jin: ["", "2022"], WENDY: ["", "2021"], SEULGI: ["", "2022"], MINNIE: ["", "2025"],
   JOY: ["", "2021"], "D.O.": ["", "2021"], XIUMIN: ["", "2022"], CHUU: ["", "2023"], JAEHYUN: ["", "2022"],
   "Wet Leg": ["", "2021"], // Chaise Longue, June 2021. MusicBrainz has a 2022 festival dated 2002
+  XG: ["", "", "KR JP"], // a Japanese group that trained and made its name in Korea: MusicBrainz only has Korea
   HAIM: ["GF"], Rush: ["GM"], // three sisters; Lee and Lifeson. Wikidata counts people who only play with them
   "Royel Otis": ["GM", "2021"], "The Beaches": ["GF"],
   // Who's in the band, off their Wikipedia pages: Wikidata has nobody, touring musicians, or only the singer.
