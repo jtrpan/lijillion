@@ -17002,6 +17002,8 @@ export const PROMPTS: Prompt[] = [
         note: "Blood of the Dead. It eats souls and lets you see ghosts through the window." },
       { text: "Apollo's Will", tier: "deep-cut", points: 85,
         note: "Ancient Evil. A bronze shield with exploding spears in the back. Very practical, the Greeks." },
+      { text: "Tempest", tier: "deep-cut", points: 85,
+        note: "Call of Duty: Mobile only. Lightning that jumps from one zombie to the next." },
     ],
   },
   {
@@ -51861,7 +51863,7 @@ export const PROMPTS: Prompt[] = [
       { text: "China", tier: "schooler", points: 30,
         note: "Second in 2018, 2019 and 2023." },
       { text: "France", tier: "schooler", points: 30,
-        note: "Fourth in 2017 and in 2019. Third is overrated." },
+        note: "Fourth in 2017 and in 2019. In 2026 they finally got their third place." },
       { text: "United Kingdom", aliases: ["UK", "Britain", "Great Britain", "England"], tier: "schooler", points: 30,
         note: "Fourth in 2018." },
       { text: "Japan", tier: "schooler", points: 30,
@@ -56035,7 +56037,7 @@ export const PROMPTS: Prompt[] = [
     rules: "Every instrument, family and ensemble in MusicBrainz's instrument list, plus everyday names for them.",
     sources: ["musicbrainz.org/instruments and its search API, retrieved Dec 2026"],
     alsoValid: "MUSICAL_INSTRUMENTS",
-    listAliases: {"Hang":"handpan","Claps":"handclaps","Clapping":"handclaps","Lap Steel":"lap steel guitar","808":"drum machine","TR-808":"drum machine","Whip":"slapstick","Rhodes":"Rhodes piano","Wurlitzer":"Wurlitzer electric piano","Church Organ":"pipe organ", "MPC": "sampler", "Resonator": "resonator guitar"},
+    listAliases: {"808":"drum machine","Hang":"handpan","Claps":"handclaps","Clapping":"handclaps","Lap Steel":"lap steel guitar","TR-808":"drum machine","Whip":"slapstick","Rhodes":"Rhodes piano","Wurlitzer":"Wurlitzer electric piano","Church Organ":"pipe organ","MPC":"sampler","Resonator":"resonator guitar","Banjolele":"banjo-ukulele","Banjo Uke":"banjo-ukulele","Ukulele Banjo":"banjo-ukulele","Banjelele":"banjo-ukulele","Gutbucket":"washtub bass","Bucket Bass":"washtub bass","Barrel Bass":"washtub bass","Laundrophone":"washtub bass","Komungo":"geomungo","Qin":"guqin","Spanish Vihuela":"vihuela","Kamalenkoni":"kamale ngɔni","Piano-pédalier":"pedal piano"},
     headByHand: true,
     nouns: true,
     answers: [
