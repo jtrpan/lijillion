@@ -13893,7 +13893,8 @@
       "Goat",
       "The Killer Bunny",
       "Killer Rabbit",
-      "Illusioner"
+      "Illusioner",
+      "Giant Zombie"
     ],
     "reject": [
       "Cow",
@@ -13953,7 +13954,10 @@
       "ocean temple",
       "guardian temple",
       "temple",
-      "spawner"
+      "spawner",
+      "Abandoned Mine",
+      "Piglin Bastion",
+      "Witch House"
     ],
     "reject": [
       "Creeper",
@@ -19586,7 +19590,10 @@
       "G8",
       "Makarov",
       "Saiga",
-      "Magnum"
+      "Magnum",
+      "HK437",
+      "Reeves '73",
+      "PCC-45"
     ],
     "reject": [
       "AK-47",
@@ -31082,7 +31089,9 @@
       "luison",
       "bailiff",
       "five seven",
-      "vendetta"
+      "vendetta",
+      "LFP686",
+      "PT145"
     ],
     "reject": [
       "mp5",

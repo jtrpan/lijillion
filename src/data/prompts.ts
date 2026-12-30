@@ -24675,6 +24675,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["Minecraft Wiki: Mob (Passive, Neutral, Hostile, Unused and Joke mobs); Category:Jockeys, Humanoid mobs; Rabbit, Dec 2026. Tiers of the famous ones: hand-picked.","Order: how many people can name each one, 37,366 tries (https://www.jetpunk.com/user-quizzes/222931/minecraft-mobs/stats), retrieved 2026-12-29","Minecraft Wiki: Mob; Blub, read 2026-12-30"],
     alsoValid: "MINECRAFT_MOBS",
     headByHand: true,
+    listAliases: {"Skeleton Archer":"Skeleton","Sad Ghast":"Ghast","Small Slime":"Slime","Medium Slime":"Slime","Large Slime":"Slime","Zombie Giant":"Giant","Nether Slime":"Magma Cube","Lava Slime":"Magma Cube","Magma Slime":"Magma Cube","Fire Slime":"Magma Cube","Dragon":"Ender Dragon","Wither Boss":"Wither","Alchemist":"Witch","Ender Golem":"Shulker","Desert Zombie":"Husk","Sand Zombie":"Husk","Snow Skeleton":"Stray","Evocation Illager":"Evoker","Evocator":"Evoker","Vindication Illager":"Vindicator","Illusion Illager":"Illusioner","Illusionist":"Illusioner","Pillager Beast":"Ravager","Illager Beast":"Ravager","Horse Skeleton":"Skeleton Horse","Piglin Beast":"Hoglin","Brute":"Piglin Brute","Pigman Brute":"Piglin Brute","Swamp Skeleton":"Bogged","Poison Skeleton":"Bogged","Creaker":"Creaking","Desert Skeleton":"Parched","Husk Camel":"Camel Husk","Zombie Camel":"Camel Husk","Undead Camel":"Camel Husk","Villager Zombie":"Zombie Villager","Zombified Villager":"Zombie Villager","Zombie Farmer":"Zombie Villager","Zombie Butcher":"Zombie Villager","Zombie Librarian":"Zombie Villager","Nether Skeleton":"Wither Skeleton","Black Skeleton":"Wither Skeleton","Horse Zombie":"Zombie Horse","Zombified Horse":"Zombie Horse","Zombie Hoglin":"Zoglin","Zombified Hoglin":"Zoglin","Pig Zombie":"Zombified Piglin","Zombie Piglin":"Zombified Piglin","Zombified Pigman":"Zombified Piglin","Piglin Zombie":"Zombified Piglin","Zombie Pig":"Zombified Piglin","Blue Spider":"Cave Spider","Poison Spider":"Cave Spider","Poisonous Spider":"Cave Spider","Blowfish":"Pufferfish","Puffer":"Pufferfish","Ice Bear":"Polar Bear","White Bear":"Polar Bear","Drowned Nautilus":"Zombie Nautilus","Zombified Nautilus":"Zombie Nautilus"},
     answers: [
       { text: "Creeper", aliases: ["Charged Creeper"], tier: "plankton", points: 10,
         note: "A pig model that went wrong. Now it's on lunch boxes. Aw man." },
@@ -38705,6 +38706,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Even the ones that only attack sometimes.",
     sources: ["Minecraft Wiki categories, retrieved 2026-12-17"],
     alsoValid: "MINECRAFT_HOSTILE_MOBS",
+    listAliases: {"Skeleton Archer":"Skeleton","Sad Ghast":"Ghast","Small Slime":"Slime","Medium Slime":"Slime","Large Slime":"Slime","Giant Zombie":"Giant","Zombie Giant":"Giant","Nether Slime":"Magma Cube","Lava Slime":"Magma Cube","Magma Slime":"Magma Cube","Fire Slime":"Magma Cube","Dragon":"Ender Dragon","Wither Boss":"Wither","Alchemist":"Witch","Ender Golem":"Shulker","Desert Zombie":"Husk","Sand Zombie":"Husk","Snow Skeleton":"Stray","Evocation Illager":"Evoker","Evocator":"Evoker","Vindication Illager":"Vindicator","Illusion Illager":"Illusioner","Illusionist":"Illusioner","Pillager Beast":"Ravager","Illager Beast":"Ravager","Horse Skeleton":"Skeleton Horse","Piglin Beast":"Hoglin","Brute":"Piglin Brute","Pigman Brute":"Piglin Brute","Swamp Skeleton":"Bogged","Poison Skeleton":"Bogged","Creaker":"Creaking","Desert Skeleton":"Parched","Husk Camel":"Camel Husk","Zombie Camel":"Camel Husk","Undead Camel":"Camel Husk","Villager Zombie":"Zombie Villager","Zombified Villager":"Zombie Villager","Zombie Farmer":"Zombie Villager","Zombie Butcher":"Zombie Villager","Zombie Librarian":"Zombie Villager","Nether Skeleton":"Wither Skeleton","Black Skeleton":"Wither Skeleton","Horse Zombie":"Zombie Horse","Zombified Horse":"Zombie Horse","Zombie Hoglin":"Zoglin","Zombified Hoglin":"Zoglin","Pig Zombie":"Zombified Piglin","Zombie Piglin":"Zombified Piglin","Zombified Pigman":"Zombified Piglin","Piglin Zombie":"Zombified Piglin","Zombie Pig":"Zombified Piglin","Blue Spider":"Cave Spider","Poison Spider":"Cave Spider","Poisonous Spider":"Cave Spider","Villager Golem":"Iron Golem","Village Golem":"Iron Golem","Blowfish":"Pufferfish","Puffer":"Pufferfish","Ice Bear":"Polar Bear","White Bear":"Polar Bear","Drowned Nautilus":"Zombie Nautilus","Zombified Nautilus":"Zombie Nautilus"},
     answers: [
       { text: "Zombie", aliases: ["Baby Zombie"], tier: "plankton", points: 10,
         note: "It bangs on your door at night, and it brought friends." },
@@ -38804,6 +38806,7 @@ export const PROMPTS: Prompt[] = [
     hint: "Built by the game, not by you.",
     sources: ["Minecraft Wiki categories, retrieved 2026-12-17","Minecraft Wiki: Structure, read 2026-12-30"],
     alsoValid: "MINECRAFT_STRUCTURES",
+    listAliases: {"NPC Village":"Village","Villager Village":"Village","Abandoned Mine":"Mineshaft","Abandoned Mines":"Mineshaft","Mines":"Mineshaft","Nether Fort":"Nether Fortress","Sand Temple":"Desert Pyramid","Sea Temple":"Ocean Monument","Sea Monument":"Ocean Monument","Water Monument":"Ocean Monument","End Tower":"End City","End Dungeon":"End City","Iglu":"Igloo","Forest Mansion":"Woodland Mansion","Dark Mansion":"Woodland Mansion","Illager Mansion":"Woodland Mansion","Pirate Ship":"Shipwreck","Beached Shipwreck":"Shipwreck","Witch House":"Swamp Hut","Water Ruins":"Ocean Ruin","Hidden Treasure":"Buried Treasure","Treasure Chest":"Buried Treasure","Forest Temple":"Jungle Pyramid","Pillager Tower":"Pillager Outpost","Illager Outpost":"Pillager Outpost","Illager Tower":"Pillager Outpost","Broken Portal":"Ruined Portal","Ruined Nether Portal":"Ruined Portal","Broken Nether Portal":"Ruined Portal","Piglin Bastion":"Bastion Remnant","Hoglin Stable":"Bastion Remnant","Housing Units":"Bastion Remnant","Nether Bastion":"Bastion Remnant","Deep Dark City":"Ancient City","Lost City":"Ancient City","Trial Dungeon":"Trial Chambers","Trial Room":"Trial Chambers","Copper Dungeon":"Trial Chambers","Campsite":"Abandoned Camp","Abandoned Campsite":"Abandoned Camp"},
     answers: [
       { text: "Village", tier: "plankton", points: 10,
         note: "Free food, free beds, free bell. They never ask you to leave." },
@@ -47454,6 +47457,12 @@ export const PROMPTS: Prompt[] = [
         note: "Clash's, for when the shield isn't enough." },
       { text: "Q-929", tier: "deep-cut", points: 85,
         note: "Lesion's and Ying's." },
+      { text: "HK437", aliases: ["437"], tier: "deep-cut", points: 85,
+        note: "Lion's, and only in Siege Mobile. Look up at his drone, not down at your phone." },
+      { text: "PCC-45", aliases: ["PCC45"], tier: "deep-cut", points: 85,
+        note: "Castle's, but only in Siege Mobile." },
+      { text: "Reeves '73", aliases: ["Reeves 73", "Reeves", "Lever Action"], tier: "deep-cut", points: 85,
+        note: "A cowboy rifle for Deimos, only in Siege Mobile. The deputy's on his phone." },
     ],
   },
 
@@ -65304,7 +65313,7 @@ export const PROMPTS: Prompt[] = [
         note: "Vigil's. Not that you'd see him." },
       { text: "T-5 SMG", aliases: ["T-5", "T5"], tier: "schooler", points: 30,
         note: "Lesion's and Oryx's." },
-      { text: "9x19VSN", aliases: ["VSN"], tier: "schooler", points: 30,
+      { text: "9x19VSN", aliases: ["VSN", "9×19VSN"], tier: "schooler", points: 30,
         note: "Kapkan's, Tachanka's and Azami's." },
       { text: "PDW9", aliases: ["PDW"], tier: "rare", points: 60,
         note: "Jackal's and Osa's. Fifty rounds." },
@@ -65393,6 +65402,12 @@ export const PROMPTS: Prompt[] = [
         note: "Solid Snake's. Yes, that Solid Snake." },
       { text: ".44 Vendetta", aliases: ["Vendetta", "44 Vendetta"], tier: "one-in-a-krillion", points: 100,
         funFact: "Deimos's revolver. The man built his whole gadget around holding a grudge." },
+      { text: "LFP686", aliases: ["686"], tier: "deep-cut", points: 85,
+        note: "Ying's, only in Siege Mobile. The LFP586, but shinier." },
+      { text: "PT145", tier: "deep-cut", points: 85,
+        note: "Maestro's, only in Siege Mobile." },
+      { text: "Keratos .40", aliases: ["Keratos 40"], tier: "deep-cut", points: 85,
+        note: "Siege Mobile. Capitão and Valkyrie got the smaller Keratos." },
     ],
   },
 
