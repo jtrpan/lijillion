@@ -1750,7 +1750,9 @@
       "lonestar",
       "happy lamb",
       "mcds",
-      "starbs"
+      "starbs",
+      "Buc-ee's",
+      "KBBQ"
     ],
     "reject": [
       "Swiss Chalet",
@@ -28478,7 +28480,13 @@
       "Age of Empires",
       "AoE",
       "Hell Let Loose",
-      "HLL"
+      "HLL",
+      "Super Mario",
+      "Black Myth: Wukong",
+      "Paragon",
+      "Predecessor",
+      "Resident Evil",
+      "Pinball"
     ],
     "reject": [
       "stardew valley"
@@ -28841,7 +28849,43 @@
       "tims",
       "costco",
       "shawarma",
-      "tuna"
+      "tuna",
+      "Dave's Hot Chicken",
+      "Crumbl",
+      "Happy Meal",
+      "Mango Loco",
+      "Buc-ee's",
+      "Chips and Dairy",
+      "Poulet Rouge",
+      "Mary Brown's",
+      "Raising Cane's",
+      "Jack in the Box",
+      "Turkuaz",
+      "Beans on toast",
+      "Onion rings",
+      "Chili",
+      "Grilled cheese",
+      "Glazed donut",
+      "Brownie",
+      "Breakfast burrito",
+      "Calamari",
+      "Salmon",
+      "Dried pineapple",
+      "Coconut",
+      "Peanut butter",
+      "Protein shake",
+      "Smoothie",
+      "Horse jerky",
+      "Peach cobbler blizzard",
+      "Celsius",
+      "Yerba Mate",
+      "Ghost",
+      "Rockstar",
+      "Tequila",
+      "Coca-Cola",
+      "Lard",
+      "Apple pear and kiwi juice",
+      "Cajun chicken"
     ],
     "reject": [
       "table"
@@ -28910,7 +28954,8 @@
       "F1 Manager 24",
       "F1 Manager",
       "Dirt 3",
-      "DiRT 3"
+      "DiRT 3",
+      "Magic: The Gathering"
     ],
     "reject": [
       "Phillipa"
