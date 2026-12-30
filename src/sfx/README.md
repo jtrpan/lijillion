@@ -45,7 +45,7 @@ Any other hit has nothing after its own sound but the points. The rappel walk up
 
 ## The points
 
-No file: the game's own crowd, as before the new look (James, Dec 30: "Bring back the old points scoring sounds"). A Headshot gets a small one, a Team Wipe a bigger one, a Play of the Game the biggest; other hits only their own sound. A Team Wipe dings, as it did then.
+As before the new look (James, Dec 30: "Bring back the old points scoring sounds"): a blip for Body Shot, Boop and Final Blow, a ding with a little crowd for a Headshot, a ding with more crowd for a Team Wipe, the gong with the full crowd for a Play of the Game. No chimes: the souls fly into the score silently. The crowd has no file; `hit`, `ding` and `gong` recordings replace their sounds, as above.
 
 ## Small ones
 
