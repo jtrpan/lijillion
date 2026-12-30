@@ -881,7 +881,7 @@ try {
     await say(page, good(p));
     await page.waitForTimeout(500);
     const all = (await page.evaluate(() => rec)).slice(before).map((r) => r.name), after = all.filter((n) => n !== "souls"); // the points chime on top, on his word
-    check("an answer: two sounds at most, then the walk or the zone call", after.length <= 2 && after.every((n) => ["hit", "ding", "wipe", "gong", "rappel", "say-capture", "say-gong"].includes(n)), after.join(" "));
+    check("an answer: two sounds at most, its own and the zone call, and never the rappel walk", after.length <= 2 && after.every((n) => ["hit", "ding", "wipe", "gong", "say-capture", "say-gong"].includes(n)), after.join(" "));
     const chimed = await page.evaluate((t) => ({ tones: tones - t, souls: document.querySelectorAll(".soul").length }), tonesBefore);
     const hisSouls = all.filter((n) => n === "souls").length; // his souls.m4a, once per soul, if it's in this build
     check("...and the points chime in, one per soul", chimed.souls > 0 && (hisSouls ? hisSouls === chimed.souls : chimed.tones >= 2 * chimed.souls), JSON.stringify({ ...chimed, hisSouls }));
