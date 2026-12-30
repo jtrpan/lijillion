@@ -31,7 +31,8 @@ James's song was taken out on purpose for now (Dec 29: it "sounds tacky"), and t
 | --- | --- | --- |
 | `nope.m4a` | a wrong guess | 0.2-0.4 s |
 | `hit.m4a` | Body Shot, Boop or Final Blow | 0.1-0.3 s |
-| `ding.m4a` | Headshot or Team Wipe | 0.3-0.6 s |
+| `ding.m4a` | Headshot | 0.3-0.6 s |
+| `wipe.m4a` | Team Wipe | 0.5-1.5 s |
 | `gong.m4a` | Play of the Game | 1-3 s |
 
 ## What can follow it (one of these at most)
@@ -45,7 +46,11 @@ Any other hit has nothing after its own sound but the points. The rappel walk up
 
 ## The points
 
-As before the new look (James, Dec 30: "Bring back the old points scoring sounds"): a blip for Body Shot, Boop and Final Blow, a ding with a little crowd for a Headshot, a ding with more crowd for a Team Wipe, the gong with the full crowd for a Play of the Game. No chimes: the souls fly into the score silently. The crowd has no file; `hit`, `ding` and `gong` recordings replace their sounds, as above.
+On every answer that scores, each soul chimes as it lands in the score, a touch higher than the last. **These chimes are what James means by "the points scoring sounds"** (Dec 30: shown a clip of them, "Yes yes want!"). Keep them, with the hit marker, the ringing ding, the four-step wipe and the gong with its fanfare, unless he says otherwise. They were taken out by mistake once (Dec 30, 09:44 to the next update), for the older blip and crowd from before the new look: don't do that again.
+
+| File | When it plays | Length |
+| --- | --- | --- |
+| `souls.m4a` | each soul landing in the score: one short note, played once per soul and a little higher each time (without the file, the game's own chime) | under 0.3 s |
 
 ## Small ones
 
@@ -56,6 +61,6 @@ As before the new look (James, Dec 30: "Bring back the old points scoring sounds
 | `whiff.m4a` | Nerf This! only: your own wrong or repeated guess | 0.3 s |
 | `boom.m4a` | Nerf This! only: the mech blows up | 1-2 s |
 
-Any other name plays nowhere: `rappel`, `souls`, `wipe`, `smash`, `slip`, `fire`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
+Any other name plays nowhere: `rappel`, `smash`, `slip`, `fire`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
 
 Your own recordings only: nothing taken out of a game.
