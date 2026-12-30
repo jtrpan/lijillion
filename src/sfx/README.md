@@ -31,25 +31,21 @@ James's song was taken out on purpose for now (Dec 29: it "sounds tacky"), and t
 | --- | --- | --- |
 | `nope.m4a` | a wrong guess | 0.2-0.4 s |
 | `hit.m4a` | Body Shot, Boop or Final Blow | 0.1-0.3 s |
-| `ding.m4a` | Headshot | 0.3-0.6 s |
-| `wipe.m4a` | Team Wipe | 0.5-1.5 s |
+| `ding.m4a` | Headshot or Team Wipe | 0.3-0.6 s |
 | `gong.m4a` | Play of the Game | 1-3 s |
 
-## What follows it (one of these, never both)
+## What can follow it (one of these at most)
 
 | File | When it plays | Length |
 | --- | --- | --- |
-| `rappel.m4a` | after any hit except Play of the Game: the walk up the wall, very quiet (a third of its old volume) | up to 2.5 s (the climb takes 2.4 s) |
-| `say-capture.m4a` | instead of the walk, when you reach a new zone | under 1.5 s |
+| `say-capture.m4a` | when you reach a new zone | under 1.5 s |
 | `say-gong.m4a` | the announcer, after the Play of the Game gong (the only one with no stand-in: without the file, nothing) | under 1.5 s |
+
+Any other hit has nothing after its own sound but the points. The rappel walk up the wall was taken out on purpose (James, Dec 30: "remove rappel sound effect"). His recording, `src/sfx/rappel.m4a`, is in commit a6be1a8: `git checkout a6be1a8 -- src/sfx/rappel.m4a` brings the file back, but it plays again only with the code put back too.
 
 ## The points
 
-On every answer that scores, each soul chimes as it lands in the score, a touch higher than the last (back on James's word, Dec 30).
-
-| File | When it plays | Length |
-| --- | --- | --- |
-| `souls.m4a` | each soul landing in the score: one short note, played once per soul and a little higher each time (without the file, the game's own chime) | under 0.3 s |
+As before the new look (James, Dec 30: "Bring back the old points scoring sounds"): a blip for Body Shot, Boop and Final Blow, a ding with a little crowd for a Headshot, a ding with more crowd for a Team Wipe, the gong with the full crowd for a Play of the Game. No chimes: the souls fly into the score silently. The crowd has no file; `hit`, `ding` and `gong` recordings replace their sounds, as above.
 
 ## Small ones
 
@@ -60,6 +56,6 @@ On every answer that scores, each soul chimes as it lands in the score, a touch 
 | `whiff.m4a` | Nerf This! only: your own wrong or repeated guess | 0.3 s |
 | `boom.m4a` | Nerf This! only: the mech blows up | 1-2 s |
 
-Any other name plays nowhere: `smash`, `slip`, `fire`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
+Any other name plays nowhere: `rappel`, `souls`, `wipe`, `smash`, `slip`, `fire`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
 
 Your own recordings only: nothing taken out of a game.
