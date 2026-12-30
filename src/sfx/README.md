@@ -46,7 +46,7 @@ Any other hit has nothing after its own sound but the points. The rappel walk up
 
 ## The points
 
-On every answer that scores, each soul chimes as it lands in the score, a touch higher than the last (back on James's word, Dec 30).
+On every answer that scores, each soul chimes as it lands in the score, a touch higher than the last. **These chimes are what James means by "the points scoring sounds"** (Dec 30: shown a clip of them, "Yes yes want!"). Keep them, with the hit marker, the ringing ding, the four-step wipe and the gong with its fanfare, unless he says otherwise. They were taken out by mistake once (Dec 30, 09:44 to the next update), for the older blip and crowd from before the new look: don't do that again.
 
 | File | When it plays | Length |
 | --- | --- | --- |
