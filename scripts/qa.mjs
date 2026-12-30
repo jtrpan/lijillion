@@ -1155,8 +1155,16 @@ try {
     const all = PLAYABLE.flatMap((p) => p.answers.flatMap((a) => [a.text, a.funFact])).filter((t) => t && t.length >= 9 && /[a-z]/i.test(t) && !open.includes(t));
     // Whole words only: React's own "glyphOrientationHorizontal" isn't the answer "Orientation". "\\n" in a string ends a word too.
     const says = (js, t) => { for (let at = js.indexOf(t); at >= 0; at = js.indexOf(t, at + 1)) if ((!/\p{L}/u.test(js[at - 1] ?? "") || /\\[nrt]/.test(js.slice(at - 2, at))) && !/\p{L}/u.test(js[at + t.length] ?? "")) return true; return false; };
-    const leaks = (js, every) => all.filter((t, i) => i % every === 0 && says(js, t));
-    const found = [...new Set([...leaks(read("assets"), 5), ...leaks(read("assets/answers"), 60)])];
+    // Seconds of searching: it lets the tests beside it run every 50 ms, or their waits run out while nobody looks at the page.
+    const leaks = async (js, every) => {
+      const out = [];
+      for (let i = 0, t0 = Date.now(); i < all.length; i += every) {
+        if (says(js, all[i])) out.push(all[i]);
+        if (Date.now() - t0 > 50) { await new Promise((r) => setImmediate(r)); t0 = Date.now(); }
+      }
+      return out;
+    };
+    const found = [...new Set([...await leaks(read("assets"), 5), ...await leaks(read("assets/answers"), 60)])];
     check("no answer or fun fact in plain text in dist", !found.length, found.slice(0, 12).join(", "));
   });
 

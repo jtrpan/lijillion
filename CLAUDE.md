@@ -11,6 +11,7 @@ npm run dev            # dev server (--host, so it's reachable from a phone)
 npm run edit           # prompt editor (editor.html): click-edit prompts/answers, saves into prompts.ts + runs tests
 npm test               # bank rules, James test, golden set, speed (node --test, Node ≥ 22.18 for native TS)
 npm run build          # test → tsc --noEmit → vite build. Must stay green.
+node scripts/rank.mjs [ids] [--write]            # points by a real number where there is one (docs/RANKING.md); without --write it only shows
 npm run data           # rebuild every src/data/lists/<NAME>.json (NHL/MLB/Jolpica/Leaguepedia/Wikidata/Riot/...; cached 24h)
 node scripts/build-data.mjs NHL_TEAMS            # dry-run one list: prints tiers, writes nothing
 node scripts/build-data.mjs --write NHL_TEAMS    # rebuild + write just that list; --list shows every source
@@ -90,6 +91,10 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
 - Rarity (Krillion's method, reverse-engineered: it ranks by IMDb votes / Goodreads / Linguabase familiarity, then
   calibrates with player data). We use games played / IMDb votes / Wikidata sitelinks (Wikipedia page views are 429'd).
   The data never assigns Plankton; Plankton answers are hand-picked in prompts.ts.
+- **Points from real numbers** (`node scripts/rank.mjs`, 2026-12-29): best is how many people can name an answer (JetPunk's "type them all" quizzes, `scripts/ranks/recall.mjs`), then
+  pick rates, times bought, copies sold (`scripts/ranks/*.json`). `scripts/ranks/plan.mjs` says which number ranks which prompt and which answers a person pinned, with the reason. `docs/RANKING.md`
+  lists every prompt and why the others are judged. It keeps each prompt's number of answers per tier and its 100-point answer. Start from the prompts.ts before the ranking: a second `--write`
+  moves hand answers another step. Sporcle's robots.txt shuts out AI readers: don't use it. JetPunk: one page at a time.
 - **Krillion's tier sizes** (docs/KRILLION_RESEARCH.md): ~3 plankton, 0-2 too-clever, then schooler ≈ 3.1·n^0.26 and
   rare ≈ 1.7·n^0.56 (5 and 8 when n ≤ 50), the rest deep-cut. build-data cuts every list to this (`krillionShape`).
   Where a list's own order is poor (sitelinks for common nouns, ID order, recent page hits) the prompt sets
@@ -478,3 +483,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   it loops from its first note the moment its fade-out ends (`songEnd()` in sound.ts). sw.js leaves it out of the first-visit download (`SONG`). qa.mjs "his sounds" checks all of it.
   Later that day his song came out again (James: "Nvm remove menu music for now it sounds tacky", then "No no not fully quiet!! The ambient music we had before was good"): menu.m4a is gone,
   the game's own ambient tune (`ambience()`) plays on the menus, and the song is in commit c97cbaa (`git checkout c97cbaa -- src/sfx/menu.m4a`). The menus are never silent.
+- **2026-12-30**: **Points from real numbers, live** (James: "fetch and pull EVERYTHING onto Live!!"): 124 prompts, 1,224 answers, ranked by `scripts/rank.mjs` (docs/RANKING.md). The end-of-match ranks stay: 450, 390 and 360
+  were all scored on Dec 29 and 30. **His friends' reported answers count on his word** ("7 is wrong. Rest all count add em"), so a check against sources must not take them out: Clash (lol-league), Speak with Dead
+  (dnd-warlock-spell, the Undead patron), Kiriko's fox (ow-animal), unemployed (matt-roast), Sven as The Concoction and Jägermeister (trivia-2024-food), Miss Shelly (deadlock-woman, the one woman there who isn't playable),
+  paying for Elira's grave (raidriar-moment; keep its note that short), "yo" (matt-catchphrase, no count). Number 7, Dead Man's Plate on lol-ad-item, stays a miss. All in golden.json.
