@@ -1837,6 +1837,8 @@ export const PROMPTS: Prompt[] = [
         note: "The code around the model that hands it tools and tells it when to stop. Usually." },
       { text: "GRPO", aliases: ["Group relative policy optimization"], tier: "deep-cut", points: 85,
         note: "From the DeepSeekMath paper: grade a group of answers against each other, no critic needed." },
+      { text: "Feature importance", aliases: ["Feature importances"], tier: "rare", points: 60,
+        note: "Which inputs the model really used. It's never the one you'd hoped." },
     ],
   },
   {
@@ -18570,6 +18572,8 @@ export const PROMPTS: Prompt[] = [
         note: "Yes, Apple made a console, in the nineties. No, nobody had one." },
       { text: "Stadia", aliases: ["Google Stadia"], tier: "miss", points: 0,
         note: "A cloud service, not a console. And Google shut it down, obviously." },
+      { text: "Color TV-Game", aliases: ["Colour TV Game", "Nintendo Color TV-Game"], tier: "rare", points: 60,
+        note: "Nintendo's first consoles, from 1977. The games were built in, so no swapping." },
     ],
   },
 
@@ -19053,6 +19057,8 @@ export const PROMPTS: Prompt[] = [
         note: "English, and sold as Creamy, Tasty or Crumbly. They did not hire a marketing team." },
       { text: "Brick", aliases: ["Brick cheese"], tier: "rare", points: 60,
         note: "From Wisconsin, 1877. They shaped it with real bricks." },
+      { text: "Cheese curds", aliases: ["Cheese curd", "Curds"], tier: "rare", points: 60,
+        note: "If they squeak, they're fresh. If they don't, they're bait." },
     ],
   },
 
@@ -19141,6 +19147,8 @@ export const PROMPTS: Prompt[] = [
         note: "Aperol Spritz for people who've decided orange was last summer." },
       { text: "Vodka lemonade", aliases: ["Vodka and lemonade", "Vodka lemon", "Spiked lemonade"], tier: "rare", points: 60,
         note: "A kid's lemonade stand, twenty years later." },
+      { text: "Jello shot", aliases: ["Jello shots", "Jell-O shot", "Jell-O shots"], tier: "rare", points: 60,
+        note: "Dessert for people who won't remember dessert." },
     ],
   },
 
