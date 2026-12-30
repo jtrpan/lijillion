@@ -870,15 +870,16 @@ test("an answer makes two sounds at most, all of them named in src/sfx/README.md
   // a Team Wipe that reaches a new zone while on fire: the wipe, then the capture call, and nothing else
   assert.deepEqual(cues("deep-cut", 85, true), ["wipe", "say-capture"]);
   assert.deepEqual(cues("one-in-a-krillion", 100, true), ["gong", "say-gong"]);
-  assert.deepEqual(cues("rare", 60, false), ["ding", "rappel"]);
+  assert.deepEqual(cues("rare", 60, false), ["ding"]); // no rappel walk (James, Dec 30)
+  assert.deepEqual(cues("plankton", 10, false), ["hit"]);
   assert.deepEqual(cues("miss", 0, false), ["buzzer"]);
   for (const tier of ["plankton", "too-clever", "schooler", "rare", "deep-cut", "one-in-a-krillion", "miss"])
     for (const zone of [false, true]) {
       const c = cues(tier, tier === "miss" ? 0 : 30, zone);
       assert.ok(c.length <= 2, `${tier}: ${c}`);
-      for (const n of c) assert.ok(named.has(n), `${n} is in the README`);
+      for (const n of c) assert.ok(named.has(n) && n !== ("rappel" as string), `${n} is in the README`);
     }
-  for (const gone of ["smash", "slip", "fire", "overtime", "capture"]) assert.ok(!named.has(gone), `${gone} stays out`);
+  for (const gone of ["rappel", "smash", "slip", "fire", "overtime", "capture"]) assert.ok(!named.has(gone), `${gone} stays out`);
   // the points (James, Dec 30): one chime per soul, each as it lands (0.12 s + 0.05 s apart, 0.85 s flight), after the first sound
   for (const points of [10, 60, 100]) {
     const t = chimeTimes(points);

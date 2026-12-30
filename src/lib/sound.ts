@@ -158,15 +158,13 @@ const SOUNDS = {
   start: () => [...[0, 1, 3, 4, 5].flatMap((n, i) => pluck(SCALE[n], i * 0.085, 0.075, i === 4 ? 1.1 : 0.45)), ...drum(0.34, 0.24)],
   // A new part of the tower: the stand-in for say-capture.
   capture: (at = 0) => [...pluck(SCALE[3], at, 0.08, 0.9), ...pluck(SCALE[5], at + 0.12, 0.08, 0.9), ...pluck(SCALE[8], at + 0.25, 0.09, 1.6)],
-  // Up the wall: the stand-in for rappel, a soft whirr of the cable.
-  rappel: (at = 0) => [{ w: "noise", f: 1500, to: 2600, d: 0.8, at, g: 0.035, a: 0.2, q: 9 }, { w: "sawtooth", f: 130, to: 300, d: 0.8, at, g: 0.008, a: 0.2, echo: 0.3 }],
   victory: () => [...drum(0, 0.34), ...drum(0.55, 0.36), ...[[0, 3, 5, 0, 0.2], [3, 5, 8, 0.27, 0.2], [4, 6, 9, 0.55, 1.7]].flatMap(([a, b, c, at, d]) => [a, b, c].flatMap((n): Layer[] => [{ w: "sawtooth", f: SCALE[n], d, at, g: 0.03, a: 0.02, echo: 0.7 }, { w: "triangle", f: SCALE[n] / 2, d, at, g: 0.06, a: 0.02, echo: 0.5 }]))],
   defeat: () => [...drum(0, 0.3), ...[[196, 0], [175, 0.35], [147, 0.7]].flatMap(([f, at]): Layer[] => [{ w: "sawtooth", f, d: at ? 0.9 : 0.4, at, g: 0.04, a: 0.03, echo: 0.6 }, { w: "sine", f: f / 2, d: 0.9, at, g: 0.13, echo: 0.4 }])],
 } satisfies Record<string, (at?: number) => Layer[]>;
 
 /** Recordings that replace a sound, by name (filled by sfx.ts). */
 export const recorded = new Map<string, { clip: AudioBuffer; from: number; length: number; gain: number }[]>();
-/** Recordings still sounding: a new moment fades them out, so two never pile up (the 2.4 s rappel runs into the next question's start). */
+/** Recordings still sounding: a new moment fades them out, so two never pile up (a long zone call runs into the next question's start). */
 const ringing = new Set<{ src: AudioBufferSourceNode; g: GainNode }>();
 /** Played whole, from its first moment to its last, and never cut short by another moment: only its own next play fades it (James, Dec 30: "do NOT cut this one off early"). */
 const WHOLE = new Set(["start"]);
@@ -214,26 +212,26 @@ function quiet() {
 /** Sounds that start a new moment: whatever is left of the last one stops for them. */
 const MOMENT = new Set(["queue", "start", "victory", "defeat"]);
 /** One sound: the recording if there is one (src/sfx/NAME), else the game's own. */
-export function play(kind: Exclude<keyof typeof SOUNDS, "capture" | "rappel">) {
+export function play(kind: Exclude<keyof typeof SOUNDS, "capture">) {
   if (MOMENT.has(kind)) quiet();
   // Queue Up: his arriving.m4a first, then the queue sound once it's over (James, Dec 30).
   const wait = kind === "queue" ? recording("arriving") : 0;
   if (!recording(kind, wait)) sound((SOUNDS[kind]() as Layer[]).map((l) => ({ ...l, at: (l.at ?? 0) + wait })));
 }
 
-/** What an answer sounds like (src/sfx/README.md): its own sound, then at most one more once it's over. Nothing else, ever. */
-export type Cue = "hit" | "ding" | "wipe" | "gong" | "buzzer" | "rappel" | "say-capture" | "say-gong";
+/** What an answer sounds like (src/sfx/README.md): its own sound, then the zone call or the gong's voice once it's over (and the points chiming in). Nothing else, ever. */
+export type Cue = "hit" | "ding" | "wipe" | "gong" | "buzzer" | "say-capture" | "say-gong";
 export function cues(tier: string, points: number, newZone: boolean): Cue[] {
   if (!points) return ["buzzer"];
   if (tier === "one-in-a-krillion") return ["gong", "say-gong"]; // the zone stays silent on a Play of the Game
-  return [tier === "deep-cut" ? "wipe" : tier === "rare" ? "ding" : "hit", newZone ? "say-capture" : "rappel"];
+  const hit = tier === "deep-cut" ? "wipe" : tier === "rare" ? "ding" : "hit";
+  return newZone ? [hit, "say-capture"] : [hit]; // no rappel walk after a hit (James, Dec 30: "remove rappel sound effect")
 }
 /** When the second sound starts: once the first is over. */
 const AFTER: Partial<Record<Cue, number>> = { hit: 0.3, ding: 0.6, wipe: 1.25, gong: 1.6 };
 export function answer(tier: string, points: number, newZone: boolean) {
   const [first, then] = cues(tier, points, newZone), at = AFTER[first] ?? 0;
   play(first as "hit" | "ding" | "wipe" | "gong" | "buzzer");
-  if (then === "rappel" && !recording("rappel", at, 0.15)) sound(SOUNDS.rappel(at));
   if (then === "say-capture" && !recording("say-capture", at)) sound(SOUNDS.capture(at));
   if (then === "say-gong") recording("say-gong", at); // no stand-in: only a real voice
   if (points) chimes(points);

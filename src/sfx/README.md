@@ -35,13 +35,14 @@ James's song was taken out on purpose for now (Dec 29: it "sounds tacky"), and t
 | `wipe.m4a` | Team Wipe | 0.5-1.5 s |
 | `gong.m4a` | Play of the Game | 1-3 s |
 
-## What follows it (one of these, never both)
+## What can follow it (one of these at most)
 
 | File | When it plays | Length |
 | --- | --- | --- |
-| `rappel.m4a` | after any hit except Play of the Game: the walk up the wall, very quiet (a third of its old volume) | up to 2.5 s (the climb takes 2.4 s) |
-| `say-capture.m4a` | instead of the walk, when you reach a new zone | under 1.5 s |
+| `say-capture.m4a` | when you reach a new zone | under 1.5 s |
 | `say-gong.m4a` | the announcer, after the Play of the Game gong (the only one with no stand-in: without the file, nothing) | under 1.5 s |
+
+Any other hit has nothing after its own sound but the points. The rappel walk up the wall was taken out on purpose (James, Dec 30: "remove rappel sound effect"). His recording, `src/sfx/rappel.m4a`, is in commit a6be1a8: `git checkout a6be1a8 -- src/sfx/rappel.m4a` brings the file back, but it plays again only with the code put back too.
 
 ## The points
 
@@ -60,6 +61,6 @@ On every answer that scores, each soul chimes as it lands in the score, a touch 
 | `whiff.m4a` | Nerf This! only: your own wrong or repeated guess | 0.3 s |
 | `boom.m4a` | Nerf This! only: the mech blows up | 1-2 s |
 
-Any other name plays nowhere: `smash`, `slip`, `fire`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
+Any other name plays nowhere: `rappel`, `smash`, `slip`, `fire`, `overtime`, `capture` and every other `say-` line were taken out on purpose, because it was too much at once.
 
 Your own recordings only: nothing taken out of a game.
