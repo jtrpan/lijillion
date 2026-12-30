@@ -280,6 +280,7 @@ export function Climb({ points, wide }: { points: number; wide?: boolean }) {
       <div className="climb-layer" style={{ "--far": 0.35 } as CSSProperties}><Far /></div>
       <Flyers points={points} />
       <div className="climb-layer climb-near" style={{ "--far": 1 } as CSSProperties}><Near /></div>
+      {ZONES.map((z, i) => <div key={z.name} className={`weather weather-${i}`} style={{ opacity: i === zone ? 1 : 0 }} />)}
       <Air zone={zone} />
       <Rush points={points} />
       <div className="climb-shade" />
