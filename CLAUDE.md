@@ -483,3 +483,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   it loops from its first note the moment its fade-out ends (`songEnd()` in sound.ts). sw.js leaves it out of the first-visit download (`SONG`). qa.mjs "his sounds" checks all of it.
   Later that day his song came out again (James: "Nvm remove menu music for now it sounds tacky", then "No no not fully quiet!! The ambient music we had before was good"): menu.m4a is gone,
   the game's own ambient tune (`ambience()`) plays on the menus, and the song is in commit c97cbaa (`git checkout c97cbaa -- src/sfx/menu.m4a`). The menus are never silent.
+- **2026-12-30**: **Points from real numbers, live** (James: "fetch and pull EVERYTHING onto Live!!"): 124 prompts, 1,224 answers, ranked by `scripts/rank.mjs` (docs/RANKING.md). The end-of-match ranks stay: 450, 390 and 360
+  were all scored on Dec 29 and 30. **His friends' reported answers count on his word** ("7 is wrong. Rest all count add em"), so a check against sources must not take them out: Clash (lol-league), Speak with Dead
+  (dnd-warlock-spell, the Undead patron), Kiriko's fox (ow-animal), unemployed (matt-roast), Sven as The Concoction and Jägermeister (trivia-2024-food), Miss Shelly (deadlock-woman, the one woman there who isn't playable),
+  paying for Elira's grave (raidriar-moment; keep its note that short), "yo" (matt-catchphrase, no count). Number 7, Dead Man's Plate on lol-ad-item, stays a miss. All in golden.json.
