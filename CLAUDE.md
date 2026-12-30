@@ -491,3 +491,5 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   lost, no points moved. About 95% rest on two sources or an official record; the rest (slang, jokes, local names) on one page. Two kinds of miss that kept coming back, look for both when adding a prompt: a noun the question already says
   ("Ultra" on a Poké Ball prompt, "Brown" on dragons: drop the shared first or last word of every answer and see what whiffs), and a whole class the lists never had (sim racing teams and the NBA 2K League on esports-org).
   Still a miss on purpose: Phil Kessel on ea-nhl-cover is right (EA's own Toronto sleeve for NHL 13) but sits on golden.json's reject list until James says otherwise.
+- **2026-12-30**: **The points the numbers questioned** (James: "Yes to all four", on a list of 33 lines): ten prompts got a new Play of the Game, because more than two thirds of players could name most of the old ones (Rat King, Jetpack
+  Cat, Reyna), and 35 other answers moved one step. The before and after is in docs/RANKING.md. A 100-point answer that lots of people know is a bug: check it against `scripts/ranks/recall.mjs` before giving out a 100.

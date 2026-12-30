@@ -150,7 +150,8 @@ test("batch 4 Discord prompts", () => {
 
 test("batch 3 prompts", () => {
   assert.equal(judge(get("dnd-spell"), "Acid Arrow").matched, "Melf's Acid Arrow");
-  assert.equal(judge(get("dnd-spell"), "feather fall").tier, "one-in-a-krillion");
+  assert.equal(judge(get("dnd-spell"), "conjure minor elementals").tier, "one-in-a-krillion");
+  assert.equal(judge(get("dnd-spell"), "feather fall").tier, "rare"); // 40 in 100 people can name it (James, 2026-12-30)
   assert.notEqual(judge(get("dnd-monster"), "Aboleth").tier, "miss");
   assert.equal(judge(get("hearthstone-set"), "Naxx").tier, "one-in-a-krillion");
   assert.equal(judge(get("kitchen-tool"), "spurtle").tier, "one-in-a-krillion");
