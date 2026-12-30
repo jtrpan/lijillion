@@ -257,6 +257,8 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   const enough = (k: string, w: string[], known: boolean) => !kind(p) || w.length > 1 || alone.has(k) || known || (!isGeneric(k) && !TITLE.test(k) && !(list?.alone && (isFirstName(k) || /^\d{1,2}$/.test(k))) && (p.names === "titles" || !/^\d+$/.test(k)));
   /** A Headshot or less that isn't in its list's famous head: a bare title or a short form of it needs more care. */
   const obscure = new Set<Answer>(), tailed = new Map<string, Answer>();
+  /** Too easy to guess alone ("May"): only the full name counts ("Hirokawa Mao"). */
+  const refused = new Map<string, Answer>(), fullNamed = new Set<Answer>();
   let size = p.answers.length;
   if (list) {
     const wipe = wipeFrom(p, list);
@@ -276,6 +278,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
           size++;
           add(text, a, "list", w, k);
         } else if (k && list.alone && !exact.has(k) && !tailed.has(k)) tailed.set(k, { text, tier: place > wipe ? "deep-cut" : "rare", points: POINTS[place > wipe ? "deep-cut" : "rare"] });
+        else if (k && !list.alone && !exact.has(k) && !refused.has(k)) refused.set(k, { text, tier: place > wipe ? "deep-cut" : "rare", points: POINTS[place > wipe ? "deep-cut" : "rare"] });
       }
     for (const text of list.exact ?? []) {
       if (pause()) yield;
@@ -295,6 +298,12 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
     const [, who, group] = (list?.alone && short.match(/^(.+) (?:of|from) (\p{Lu}.+)$/u)) || [];
     if (a && who) { // "Lisa of BLACKPINK" is Lisa, but BLACKPINK isn't
       for (const s of [short, `${who} from ${group}`, `${who} ${group}`, `${group} ${who}`]) if (!exact.has(key(s))) add(s, a, "listAlias"), (exact.get(key(s))!.x = true);
+      continue;
+    }
+    const by = !a && refused.get(key(full)), whole = by && split(short);
+    if (whole && whole.length > 1 && !TITLE.test(whole[0]) && !exact.has(whole.join(""))) {
+      if (!fullNamed.has(by)) fullNamed.add(by), size++;
+      add(short, by, "listAlias", whole), (exact.get(whole.join(""))!.x = true);
       continue;
     }
     // A generated short form that's also a common word ("Paul", "House") only points at a famous entry (Final Blow or better). It pays
@@ -439,6 +448,7 @@ export function* indexing(p: Prompt): Generator<undefined, Index> {
   }
   const shown = new Set(tailed.size ? valid : []);
   for (const a of tailed.values()) if (a.points && !shown.has(a)) shown.add(a), valid.push(a);
+  valid.push(...fullNamed);
   const ix = { exact, spelt, stems, bare, byFirst, loose, byWord, last: surnames, tailed, size, valid };
   built.set(p, { list, common, ix });
   return ix;

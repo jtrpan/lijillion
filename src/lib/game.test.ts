@@ -341,6 +341,11 @@ test("a last name anybody would guess never scores alone, on any prompt that ask
   assert.equal(say("nhl-player-ever", "Smiht"), say("nhl-player-ever", "Smith")); // autocorrect never adds a Doug
   assert.equal(judge(get("nhl-player-ever"), "Smiht", { canRetry: true }).fixed, "Smith");
   assert.ok(judge(get("nhl-player-ever"), "Doug Smith").points > 0);
+  // ...and the full name it asks for does count, also when the list only has it as another name of the short one ("May" is Hirokawa Mao).
+  for (const [short, full] of [["May", "Hirokawa Mao"], ["Via", "Kim Via"], ["Kelly", "Lin Kelly"]]) {
+    assert.ok(judge(get("kpop-idol"), short, { canRetry: true }).retry && judge(get("kpop-idol"), full).points > 0, full);
+    assert.equal(judge(get("kpop-idol"), full).matched, short);
+  }
 });
 
 test("a common first name never scores alone for a real person", () => {
