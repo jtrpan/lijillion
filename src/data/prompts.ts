@@ -44225,7 +44225,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["Rainbow Six Wiki (https://rainbowsix.fandom.com): the Ability slot in each operator's loadout, retrieved 2026-12-22","Liquipedia Rainbow Six (https://liquipedia.net/rainbowsix): gadget cards, the second check"],
     alsoValid: "SIEGE_GADGETS",
     headByHand: true,
-    listAliases: {"Zofia Launcher":"KS79 Lifeline","Caveira Pistol":"Silent Step","Talon-8 Shield":"Talon-8 Clear Shield","Heartbeat":"Heartbeat Sensor","Iana Hologram":"Gemini Replicator","Radar":"Soliton Radar Mkiii","Alibi Clones":"Prisma","Poison Mines":"Gu","Fire Shield":"Volcán Canister","Sens Wall":"R.O.U. Projector System","Light Wall":"R.O.U. Projector System","Wall of Light":"R.O.U. Projector System","Wheel":"R.O.U. Projector System","Solis Goggles":"Spec-IO Electro Sensor","Fear Mine":"F-Natt Dread Mine","Fear Gas":"F-Natt Dread Mine","Spikes":"Trax Stingers","Gridlock Spikes":"Trax Stingers","Argus Cam":"Argus Launcher","Zero Cam":"Argus Launcher","Exploding Drone":"RCE-Ratero Charge","Clone":"Gemini Replicator","Cav Interrogation":"Interrogation","Taser":"CCE Shield","Fire Grenade":"Shumikha Launcher","Incendiary Grenade":"Shumikha Launcher","Mozzie Drone":"Pest Launcher","Invisibility":"HEL Presence Reduction","Hook":"Garra Hook"},
+    listAliases: {"Zofia Launcher":"KS79 Lifeline","Caveira Pistol":"Silent Step","Talon-8 Shield":"Talon-8 Clear Shield","Heartbeat":"Heartbeat Sensor","Iana Hologram":"Gemini Replicator","Radar":"Soliton Radar Mkiii","Alibi Clones":"Prisma","Poison Mines":"Gu","Fire Shield":"Volcán Canister","Sens Wall":"R.O.U. Projector System","Light Wall":"R.O.U. Projector System","Wall of Light":"R.O.U. Projector System","Wheel":"R.O.U. Projector System","Solis Goggles":"Spec-IO Electro Sensor","Fear Mine":"F-Natt Dread Mine","Fear Gas":"F-Natt Dread Mine","Spikes":"Trax Stingers","Gridlock Spikes":"Trax Stingers","Argus Cam":"Argus Launcher","Zero Cam":"Argus Launcher","Exploding Drone":"RCE-Ratero Charge","Clone":"Gemini Replicator","Cav Interrogation":"Interrogation","Taser":"CCE Shield","Fire Grenade":"Shumikha Launcher","Incendiary Grenade":"Shumikha Launcher","Mozzie Drone":"Pest Launcher","Invisibility":"HEL Presence Reduction","Hook":"Garra Hook","Mag-NET System":"Mag-NET","Soliton Radar":"Soliton Radar Mkiii","Soliton Radar Mk. III":"Soliton Radar Mkiii"},
     answers: [
       { text: "Shock Drone", aliases: ["Drone", "Drones", "Twitch Drone", "Shock Drones"], tier: "plankton", points: 10,
         note: "Twitch's. Zap, there goes your gadget." },
@@ -44259,7 +44259,7 @@ export const PROMPTS: Prompt[] = [
         note: "Mute's box. Your drone's asleep." },
       { text: "Entry Denial Device", aliases: ["EDD", "EDDs", "Kapkan Trap", "Tripwire"], tier: "rare", points: 60,
         note: "Kapkan's. The doorway was a bad idea." },
-      { text: "Extendable Shield", aliases: ["Montagne Shield", "Le Roc", "Full Shield"], tier: "rare", points: 60,
+      { text: "Extendable Shield", aliases: ["Montagne Shield", "Le Roc", "Full Shield", "Le Roc Shield"], tier: "rare", points: 60,
         note: "Montagne's. Now it covers his feet, too." },
       { text: "X-KAIROS", tier: "rare", points: 60,
         note: "Hibana's. She opens the metal wall from across the garden." },
