@@ -516,9 +516,12 @@ try {
 
   // ── Nerf This!: several browsers in one lobby, over a stand-in for the public relays ──
   function fakeRelay(delay = 0) {
-    const subs = new Set();
-    return { subs, plug: (ctx) => ctx.routeWebSocket(/\/mqtt$/, (ws) => {
+    const subs = new Set(), lines = new Map(), dead = new Set();
+    /** `cut`: a phone that changed networks. Its connections carry nothing any more and nobody is told; new ones work. */
+    return { subs, cut: (ctx) => { for (const ws of lines.get(ctx)) dead.add(ws), subs.delete(ws); }, plug: (ctx) => ctx.routeWebSocket(/\/mqtt$/, (ws) => {
+      lines.set(ctx, [...(lines.get(ctx) ?? []), ws]);
       ws.onMessage((m) => {
+        if (dead.has(ws)) return;
         const type = m[0] >> 4;
         if (type === 1) ws.send(Buffer.from([0x20, 2, 0, 0]));
         if (type === 8) subs.add(ws), ws.send(Buffer.from([0x90, 3, 0, 1, 0]));
@@ -712,6 +715,26 @@ try {
     check("bomb: no errors over a slow relay", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
     await Promise.all([a, b].map((q) => q.close()));
   }, true); // alone: it's timed, and the others beside it slow it down
+
+  test("bomb cut off", async () => {
+    const relay = fakeRelay(), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a);
+    const b = await friend(relay, "Berke", { path: `?room=${code}`, size: "se" }); await sit(b);
+    await b.page.getByTestId("code").waitFor();
+    await a.page.getByRole("button", { name: "Start the show" }).click();
+    await holding(a.page).waitFor({ timeout: 25_000 });
+    const [x, y, z] = options(await question(a.page));
+    await say(a.page, x);
+    await holding(b.page).waitFor();
+    relay.cut(b.ctx);
+    await say(b.page, y);
+    check("bomb: a phone's connection dies without a word, and its answer gets there within seconds", await shown(holding(a.page), 7000));
+    relay.cut(a.ctx);
+    await say(a.page, z);
+    check("bomb: the same for the host's", await shown(holding(b.page), 7000));
+    check("...who still hosts, with everybody in and nobody a life down", (await a.page.locator("[data-link=host]").count()) === 1 && !(await b.page.locator("[data-link=host]").count()) && (await b.page.locator('.seat [aria-label="2 lives"]').count()) === 2);
+    check("bomb: no errors when connections die", ![a, b].some((q) => q.errors.length), [a, b].flatMap((q) => q.errors).join(" | "));
+    await Promise.all([a, b].map((q) => q.close()));
+  });
 
   test("bomb host leaves", async () => {
     const relay = fakeRelay(), a = await friend(relay, "James", { init: roll }), code = await hostLobby(a);

@@ -74,6 +74,8 @@ export function prepare(p: Prompt, light = false): Promise<void> {
 
 /** How many kilobytes a prompt still needs that no phone saves ahead for offline play: the songs, albums and artists. 0 for every other prompt. */
 export const heavy = (p: Prompt) => (p.alsoValid && !hasList(p.alsoValid) ? late[listFile(p.alsoValid)] ?? 0 : 0);
+/** Its files aren't all here yet. */
+export const waiting = (p: Prompt) => !hasAnswers(p) || (!!p.alsoValid && !hasList(p.alsoValid));
 /** How long a match waits for one of those before it takes another prompt, where it can (Practice and Nerf This!). */
 export const ENOUGH = 6000;
 /** One at a time, in the order they're played, so the next one never shares the connection with the last one. */
