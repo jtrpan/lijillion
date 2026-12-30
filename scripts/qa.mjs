@@ -877,14 +877,12 @@ try {
       const recs = await page.evaluate(() => rec), [arr, q] = ["arriving", "queue"].map((n) => recs.find((r) => r.name === n));
       check("queue up: arriving, then queue right after it", !!arr && !!q && q.when >= arr.when + arr.length - 0.05, JSON.stringify({ arr, q }));
     }
-    const p = await current(page), before = (await page.evaluate(() => rec)).length, tonesBefore = await page.evaluate(() => tones);
+    const p = await current(page), before = (await page.evaluate(() => rec)).length;
     await say(page, good(p));
     await page.waitForTimeout(500);
     const all = (await page.evaluate(() => rec)).slice(before).map((r) => r.name), after = all.filter((n) => n !== "souls"); // the points chime on top, on his word
     check("an answer: two sounds at most, its own and the zone call, and never the rappel walk", after.length <= 2 && after.every((n) => ["hit", "ding", "wipe", "gong", "say-capture", "say-gong"].includes(n)), after.join(" "));
-    const chimed = await page.evaluate((t) => ({ tones: tones - t, souls: document.querySelectorAll(".soul").length }), tonesBefore);
-    const hisSouls = all.filter((n) => n === "souls").length; // his souls.m4a, once per soul, if it's in this build
-    check("...and the points chime in, one per soul", chimed.souls > 0 && (hisSouls ? hisSouls === chimed.souls : chimed.tones >= 2 * chimed.souls), JSON.stringify({ ...chimed, hisSouls }));
+    check("...and no soul chimes: the points sound is the old crowd", !all.includes("souls"), all.join(" "));
     await next(page);
     await current(page); // the next question is up (Firefox crossfades it in a beat later)
     await soon(() => page.evaluate(() => rec.some((r) => r.name === "start")));

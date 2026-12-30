@@ -863,12 +863,12 @@ test("every list comes out of a build as it went in, the big ones packed", () =>
   assert.equal(pack([...rows].reverse()), undefined);
 });
 
-test("an answer makes two sounds at most, all of them named in src/sfx/README.md, then the points chime in", async () => {
-  const { cues, chimeTimes, souls } = await import("./sound.ts");
+test("an answer makes two sounds at most, all of them named in src/sfx/README.md, and the old crowd for the points", async () => {
+  const { cues } = await import("./sound.ts");
   const readme = readFileSync(new URL("../sfx/README.md", import.meta.url), "utf8");
   const named = new Set([...readme.matchAll(/`([a-z-]+)\.m4a`/g)].map((m) => m[1]));
-  // a Team Wipe that reaches a new zone while on fire: the wipe, then the capture call, and nothing else
-  assert.deepEqual(cues("deep-cut", 85, true), ["wipe", "say-capture"]);
+  // a Team Wipe that reaches a new zone: the ding (as before the new look), then the capture call, and nothing else
+  assert.deepEqual(cues("deep-cut", 85, true), ["ding", "say-capture"]);
   assert.deepEqual(cues("one-in-a-krillion", 100, true), ["gong", "say-gong"]);
   assert.deepEqual(cues("rare", 60, false), ["ding"]); // no rappel walk (James, Dec 30)
   assert.deepEqual(cues("plankton", 10, false), ["hit"]);
@@ -880,12 +880,7 @@ test("an answer makes two sounds at most, all of them named in src/sfx/README.md
       for (const n of c) assert.ok(named.has(n) && n !== ("rappel" as string), `${n} is in the README`);
     }
   for (const gone of ["rappel", "smash", "slip", "fire", "overtime", "capture"]) assert.ok(!named.has(gone), `${gone} stays out`);
-  // the points (James, Dec 30): one chime per soul, each as it lands (0.12 s + 0.05 s apart, 0.85 s flight), after the first sound
-  for (const points of [10, 60, 100]) {
-    const t = chimeTimes(points);
-    assert.equal(t.length, souls(points));
-    t.forEach((at, i) => assert.ok(Math.abs(at - (0.12 + i * 0.05 + 0.85)) < 0.1, `chime ${i} at ${at}`));
-  }
-  assert.ok(named.has("arriving") && named.has("start") && named.has("souls"), "arriving, start and souls are in the README");
+  assert.ok(named.has("arriving") && named.has("start"), "arriving and start are in the README");
+  assert.ok(!named.has("souls"), "no souls chime: the crowd is the points sound");
   assert.match(readme, /`start\.m4a` \| [^|]*plays whole/);
 });
