@@ -16,6 +16,7 @@ import { packets } from "./net.ts";
 import { pose, readSprites } from "./sprites.ts";
 import { join as put, unveil } from "./veil.ts";
 import { inOrder, pack, pieces, unpack } from "./pack.ts";
+import { frontPage, WEATHER } from "./paper.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -893,4 +894,26 @@ test("an answer makes two sounds at most, all of them named in src/sfx/README.md
   }
   assert.ok(named.has("arriving") && named.has("start") && named.has("souls"), "arriving, start and souls are in the README");
   assert.match(readme, /`start\.m4a` \| [^|]*plays whole/);
+});
+
+test("the front page prints what the player did, and never the Play of the Game they missed", () => {
+  const ps = PLAYABLE.slice(0, 7);
+  const potg = (p: Prompt) => p.answers?.find((a) => a.tier === "one-in-a-krillion")?.text ?? "";
+  const o = (p: Prompt, tier: Tier, input: string) => ({ id: p.id, input, tier, points: TIERS[tier].points, matched: input, message: "" });
+  const missed = ps.map((p) => o(p, "miss", "zzz"));
+  const quiet = frontPage("Match #5", ps, missed);
+  assert.match(quiet.headline, /Quiet night/);
+  const mix = ps.map((p, i) => (i === 2 ? o(p, "rare", "Somebody Rare") : i === 4 ? o(p, "schooler", "Plain Pick") : o(p, "miss", "zzz")));
+  const page = frontPage("Match #5", ps, mix);
+  assert.equal(page.headline, "Headshot: Somebody Rare");
+  assert.equal(page.stories[0].body, "The climber reached the Garden. Rank: Bronze.");
+  assert.match(page.stories[1].body, /1 Headshot, 1 Final Blow, 5 Whiffs/);
+  assert.match(page.stories[2].body, /Plain Pick/);
+  assert.equal(page.stories[3].body, `${WEATHER[1]}.`);
+  const text = JSON.stringify([quiet, page]);
+  for (const p of ps) if (potg(p)) assert.ok(!text.includes(potg(p)), `${p.id}: the paper named the Play of the Game`);
+  const won = frontPage("Match #6", ps, ps.map((p) => o(p, "deep-cut", "Wipe")));
+  assert.match(won.stories[0].title, /Victory: 595/);
+  assert.match(won.stories[0].body, /reached the Summit/);
+  assert.match(won.stories[3].body, /Summit/);
 });

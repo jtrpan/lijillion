@@ -101,7 +101,13 @@ const say = async (page, text) => { await input(page).fill(text); await input(pa
 const good = (p) => p.answers.find((a) => a.tier !== "miss" && a.tier !== "one-in-a-krillion").text;
 const next = async (page) => { const b = page.getByRole("button", { name: /Next round|See the results/ }); await b.waitFor(); await page.clock.runFor(1000); await b.click(); };
 const saved = (page) => page.evaluate(() => JSON.parse(localStorage["mattillion:dives"] ?? "{}"));
-const finish = async (page, n = 7) => { for (let i = 0; i < n; i++) { await say(page, good(await current(page))); await next(page); } await page.getByText("Scoreboard").waitFor(); };
+/** The front page comes first at the end of a match: one tap anywhere puts it away. */
+const recap = async (page) => {
+  await page.getByText("Scoreboard").waitFor();
+  const paper = page.getByRole("dialog", { name: "The match on the front page" });
+  if (await paper.isVisible()) await paper.click({ position: { x: 4, y: 4 } }), await paper.waitFor({ state: "hidden" });
+};
+const finish = async (page, n = 7) => { for (let i = 0; i < n; i++) { await say(page, good(await current(page))); await next(page); } await recap(page); };
 const done = (k, from = k) => { const ps = diveFor(k); return { ids: ps.map((p) => p.id), outcomes: ps.map((p) => judge(p, good(p))), playedOn: from }; };
 
 /** Text below WCAG AA (4.5, or 3 for large text), over the colours really behind it (the sky counted at its lightest). */
@@ -188,6 +194,12 @@ try {
       }
       check(`${size}: the answer box is on screen every round`, fits.every(Boolean));
       await page.getByText("Scoreboard").waitFor();
+      const paper = page.getByRole("dialog", { name: "The match on the front page" });
+      check(`${size}: the match ends on the front page`, await paper.isVisible());
+      await look("paper");
+      check(`${size}: the front page fits the screen, headline and all`, await page.locator(".paper").evaluate((e) => { const r = e.getBoundingClientRect(), h = e.querySelector(".paper-head"); return r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 && h.scrollWidth <= h.clientWidth + 1; }));
+      await paper.click({ position: { x: 4, y: 4 } });
+      check(`${size}: one tap puts the front page away`, await paper.waitFor({ state: "hidden" }).then(() => true, () => false));
       await look("recap");
       check(`${size}: the big Victory/Defeat word fits the screen, whatever the font`, await page.locator(".verdict .fit").evaluate((e) => { const r = e.getBoundingClientRect(); return e.scrollWidth <= e.clientWidth + 1 && r.left >= -1 && r.right <= innerWidth + 1; }));
       await page.getByRole("button", { expanded: false }).first().click();
@@ -241,7 +253,7 @@ try {
       await next(page);
     }
     check("Match #1 is the pinned seven and ends on merry-christmas", ids.join() === diveFor("2026-12-25").map((p) => p.id).join() && ids[6] === "merry-christmas", ids.join());
-    await page.getByText("Scoreboard").waitFor();
+    await recap(page);
     await page.getByRole("button", { name: /Copy result/ }).click();
     const text = await page.evaluate(() => navigator.clipboard.readText());
     check("share text: match, points, 7 squares, no answers", /^Lijillion — Match #1\n🎆 \d+ points · .+\n[⬛⬜🟫🟩🟦🟪🟨]{7}$/u.test(text), text);
@@ -373,6 +385,7 @@ try {
     p = await player({ at: "2026-12-25T23:59:00" });
     await queue(p.page);
     for (let i = 0; i < 7; i++) { await say(p.page, good(await current(p.page))); if (i === 3) await p.page.clock.fastForward("02:00"); await next(p.page); }
+    await recap(p.page);
     const d = await saved(p.page);
     check("a match started at 23:59 stays Dec 25's", d["2026-12-25"]?.playedOn === "2026-12-25" && d["2026-12-25"].outcomes.length === 7 && !d["2026-12-26"]);
     await p.page.getByRole("button", { name: "Come back tomorrow" }).click();
@@ -455,7 +468,7 @@ try {
       await page.waitForFunction(() => /Next round|See the results/.test(document.activeElement?.textContent ?? ""));
       for (let n = 0; n < 3 && (await on.count()); n++) { await page.keyboard.press("Enter"); await on.waitFor({ state: "detached", timeout: 3000 }).catch(() => undefined); } // a busy WebKit drops a key now and then: press again, as anybody would
     }
-    await page.getByText("Scoreboard").waitFor();
+    await recap(page);
     check("a whole match with only the keyboard", true);
     await close();
   });
@@ -493,6 +506,7 @@ try {
     await page.getByRole("button", { name: "Practice" }).click();
     const cats = [];
     for (let i = 0; i < 7; i++) { const p = await current(page); cats.push(p.category); await say(page, good(p)); await next(page); }
+    await recap(page);
     check("packs are saved, Practice deals only from the one that's on", cats.every((c) => c === "F1"), cats.join());
     check("Practice leaves the daily save alone", !Object.keys(await saved(page)).length);
     await page.getByRole("button", { name: "Home", exact: true }).click();
@@ -1066,7 +1080,7 @@ try {
       if (fromList && (await page.getByText("+85 pts").waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false))) lazy++;
       await page.getByRole("button", { name: /Next round|See the results/ }).click();
     }
-    await page.getByText("Scoreboard").waitFor();
+    await recap(page);
     check("offline: reload and a whole match, with answers from lazy lists", lazy > 0, `${lazy} list answers`);
     server.kill("SIGCONT");
     await offline(false);
