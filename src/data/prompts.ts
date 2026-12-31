@@ -29503,7 +29503,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Underwear", aliases: ["Panties", "Undies", "Socks", "Diapers", "Boxers"], tier: "deep-cut", points: 85,
         note: "Bakersfield's 'Undie Sunday', for charity. Team Wipe." },
       { text: "Candy", aliases: ["Bag of candy"], tier: "deep-cut", points: 85,
-        note: "The nicest thing anyone's ever thrown at a referee." },
+        note: "A whole bag, at Elias Pettersson, in Denver, 2022. The nicest thing anybody ever threw at him." },
       { text: "Magic cards", aliases: ["Magic: The Gathering cards", "Trading cards", "Cards"], tier: "deep-cut", points: 85,
         note: "Somewhere on that ice was a rare, and a Zamboni ate it." },
       { text: "Tennis balls", aliases: ["Tennis ball", "Balls"], tier: "deep-cut", points: 85,
