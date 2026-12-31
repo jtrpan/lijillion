@@ -89,7 +89,12 @@ async function player({ at = "2026-12-25T10:00:00", size = "iphone15", save = {}
   await page.getByRole("button", { name: "Practice" }).waitFor();
   return { ctx, page, errors, outside, close: () => ctx.close() };
 }
-const shot = async (page, name) => { if (SHOTS) await page.waitForTimeout(450), await page.screenshot({ path: join(SHOTS, `${name}.png`) }); };
+const shot = async (page, name) => {
+  if (!SHOTS) return;
+  await page.waitForTimeout(450), await page.screenshot({ path: join(SHOTS, `${name}.png`) });
+  // The front page's pictures also go into the log, as JPEG in base64 one line each, for whoever can read the log but not the run's files.
+  if (name.startsWith("paper-")) console.log(`SHOT ${name} ${(await page.screenshot({ type: "jpeg", quality: 80 })).toString("base64")}`);
+};
 /** Shown within 3 s (screens crossfade, so an instant check would be a coin toss). */
 const seen = (loc) => loc.first().waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false);
 /** True within 2 s. */

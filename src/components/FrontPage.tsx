@@ -58,7 +58,7 @@ export function FrontPage({ run, onClose }: { run: Run; onClose: () => void }) {
           <header className="paper-masthead">
             <p className="paper-ear"><b>Late edition</b>{p.issue}</p>
             <h2 className="paper-mast">The Lijiang Times</h2>
-            <p className="paper-ear paper-ear-right"><b>Weather</b>{p.weather}</p>
+            <p className="paper-ear paper-ear-right" style={{ order: 2 }}><b>Weather</b>{p.weather}</p>
           </header>
           <p className="paper-dateline"><span>{p.date}</span><span>Lijiang Tower</span></p>
           <h3 className="paper-head">{p.headline}</h3>

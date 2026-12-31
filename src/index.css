@@ -398,7 +398,7 @@ input:focus-visible { outline-offset: 1px; }
 @font-face { font-family: "Paper Mast"; src: url("./assets/UnifrakturMaguntia-Mast.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Paper Head"; src: url("./assets/OldStandard-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 .paper-wrap { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 0.75rem; background: rgb(4 2 10 / 0.68); cursor: pointer; }
-.paper { position: relative; width: min(25.5rem, 100%); max-height: calc(100dvh - 1.5rem); overflow: auto; padding: 0.85rem 0.95rem 0.4rem; color: #1f1812;
+.paper { position: relative; container-type: inline-size; width: min(25.5rem, 100%); max-height: calc(100dvh - 1.5rem); overflow: auto; padding: 0.85rem 0.95rem 0.4rem; color: #1f1812;
   font-family: Georgia, "Times New Roman", Times, serif; rotate: -0.4deg;
   background:
     radial-gradient(120% 80% at 50% 40%, transparent 55%, rgb(120 84 40 / 0.18)),
@@ -406,10 +406,10 @@ input:focus-visible { outline-offset: 1px; }
     linear-gradient(172deg, #f3ead6, #e8dcc0 60%, #e2d3b2);
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.4) inset, 0 20px 50px rgb(0 0 0 / 0.6); animation: paper-in 0.7s ease-out both; }
 @keyframes paper-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
-.paper-masthead { display: grid; grid-template-columns: 4.2rem 1fr 4.2rem; align-items: center; gap: 0.3rem; }
-.paper-ear { padding: 0.2rem 0.25rem; border: 1px solid rgb(31 24 18 / 0.55); font-size: 0.58rem; line-height: 1.25; text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
+.paper-masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; row-gap: 0.15rem; }
+.paper-ear { min-width: 4.6rem; padding: 0.15rem 0.3rem; border: 1px solid rgb(31 24 18 / 0.55); font-size: 0.58rem; line-height: 1.25; text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
 .paper-ear b { display: block; font-size: 0.56rem; letter-spacing: 0.08em; color: #8a1a26; }
-.paper-mast { text-align: center; font-family: "Paper Mast", "UnifrakturMaguntia", "Old English Text MT", Georgia, serif; font-weight: 400; font-size: clamp(1.55rem, 8.4vw, 2.35rem); line-height: 1; white-space: nowrap; }
+.paper-mast { order: 3; flex-basis: 100%; text-align: center; font-family: "Paper Mast", "UnifrakturMaguntia", "Old English Text MT", Georgia, serif; font-weight: 400; font-size: 1.9rem; font-size: min(2.6rem, 11cqi); line-height: 1.05; white-space: nowrap; }
 .paper-dateline { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.35rem; padding: 0.15rem 0; border-block: 1px solid #1f1812; box-shadow: 0 2px 0 -1px #1f1812; font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .paper-head { margin-top: 0.55rem; font-family: "Paper Head", "Old Standard TT", Georgia, serif; font-weight: 700; font-size: clamp(1.45rem, 7.4vw, 2.15rem); line-height: 1.02; text-transform: uppercase; text-align: center; letter-spacing: -0.005em; text-wrap: balance; overflow-wrap: anywhere; }
 .paper-deck { margin: 0.35rem auto 0; max-width: 22rem; text-align: center; font-size: 0.86rem; font-style: italic; line-height: 1.28; text-wrap: balance; overflow-wrap: anywhere; }
@@ -434,7 +434,7 @@ input:focus-visible { outline-offset: 1px; }
 .paper-whiff td { opacity: 0.72; }
 .paper-total td { border-bottom: 0; border-top: 1px solid #1f1812; font-weight: 700; }
 .paper-tap { display: block; width: 100%; min-height: 44px; margin-top: 0.4rem; padding-top: 0.15rem; border-top: 1px solid rgb(31 24 18 / 0.3); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
-@media (max-width: 340px) { .paper-body { grid-template-columns: 6rem 1fr; } .paper-masthead { grid-template-columns: 3.4rem 1fr 3.4rem; } }
+@media (max-width: 340px) { .paper-body { grid-template-columns: 6rem 1fr; } }
 /* The recap's button that opens the front page again. */
 .paper-again { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-top: 0.6rem; padding: 0 0.9rem; border: 1px solid rgb(242 193 78 / 0.45); border-radius: 3px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold, #f2c14e); }
 
