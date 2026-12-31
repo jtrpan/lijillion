@@ -84,7 +84,7 @@ export function FrontPage({ run, onClose }: { run: Run; onClose: () => void }) {
                   <td className="paper-pts">{r.points}</td>
                 </tr>
               ))}
-              <tr className="paper-total"><td /><td>Total</td><td /><td>{p.points}</td></tr>
+              <tr className="paper-total"><td className="paper-n" /><td className="paper-tier">Total</td><td /><td className="paper-pts">{p.points}</td></tr>
             </tbody>
           </table>
           <button ref={close} className="paper-tap" onClick={onClose}>Tap anywhere to read on</button>
