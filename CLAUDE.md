@@ -60,7 +60,9 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   Claude's reading, not his words: a prompt goes only if most everyday guesses score AND it's neither funny nor pays a lot more for a niche answer. The test, before adding one: write down twelve words a
   stranger would try, before looking at the answers. If nine or more score, it needs the group's own quotes and jokes, or plain guesses worth 30 at most and the answers that take knowing the
   campaign worth far more (campaign-weapon, campaign-reading). No colours, numbers, body parts or any other small set where the usual words all count. Cut, do not add them back: campaign-colour,
-  campaign-number, campaign-body-part, campaign-clothes, campaign-sound, campaign-animal, campaign-liquid, james-ow-hero, braedan-nhl-team, music-genre-vote.
+  campaign-number, campaign-body-part, campaign-clothes, campaign-sound, campaign-animal, campaign-liquid, james-ow-hero, braedan-nhl-team, music-genre-vote,
+  halifax-cook-off and fight-tier-list (James, 2026-12-31, on halifax-cook-off: "This qualifies as a terrible question because you can just guess any name from our group and it counts."). A group prompt where one of the boys' names
+  scores on its own needs more than the name: trivia-2024-scenario takes what happened in a scenario, not whose it was.
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
 - **How it was typed never changes the points** (James, 2026-12-18, again 2026-12-29): "We are NOT changing the number of points awarded for getting autocorrected!!!!!! I've said this

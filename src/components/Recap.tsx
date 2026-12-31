@@ -2,9 +2,10 @@ import { type CSSProperties, useDeferredValue, useEffect, useMemo, useState } fr
 import type { Prompt, Tier } from "../data/prompts.ts";
 import { getList } from "../lib/lists.ts";
 import { isReady, prepare, prepareRest } from "../lib/lists-browser.ts";
-import { judge, key, liveAt, liveCheck, MAX_POINTS, RANKS, rankFor, search, shareText, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
+import { judge, key, liveAt, liveCheck, MAX_POINTS, RANKS, rankFor, search, TIERS, total, validAnswers, won, type Outcome } from "../lib/scoring.ts";
 import { Celebrate } from "./Celebrate.tsx";
 import { FrontPage } from "./FrontPage.tsx";
+import { shareText } from "../lib/paper.ts";
 import { ShouldCount } from "./Feedback.tsx";
 import { TowerShape } from "./Lijiang.tsx";
 import type { Run } from "./GameScreen.tsx";
@@ -291,11 +292,12 @@ function RankBadge({ title }: { title: string }) {
   );
 }
 
-export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () => void; onHome: () => void }) {
+/** `fresh`: the match just ended, so the front page opens by itself. Opened again later (the archive, a finished day), it waits behind its button. */
+export function Recap({ run, fresh, onUnlimited, onHome }: { run: Run; fresh?: boolean; onUnlimited: () => void; onHome: () => void }) {
   const pts = total(run.outcomes);
   const rank = rankFor(pts);
   const share = shareText(run.label, run.outcomes);
-  const [paper, setPaper] = useState(true);
+  const [paper, setPaper] = useState(!!fresh);
   const [copied, setCopied] = useState(false);
   useEffect(() => void prepareRest(run.prompts), [run.prompts]); // so that a tapped round opens at once
   const daily = run.mode === "daily";
@@ -315,6 +317,9 @@ export function Recap({ run, onUnlimited, onHome }: { run: Run; onUnlimited: () 
         <p className="mx-auto mt-1 max-w-sm text-sm text-ink/70">
           {Math.round((pts / MAX_POINTS) * 100)}% of a perfect match. {rank.verdict}
         </p>
+        <button className="paper-again" onClick={() => setPaper(true)}>
+          <Icon d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4" /> Front page
+        </button>
       </header>
 
       <TowerChart outcomes={run.prompts.map((_, i) => run.outcomes[i])} />

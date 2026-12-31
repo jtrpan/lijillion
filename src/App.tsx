@@ -18,7 +18,7 @@ import { hush } from "./lib/voice.ts";
 import type { Prompt } from "./data/prompts.ts";
 import { Icon, smooth } from "./components/ui.tsx";
 
-type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run } | { name: "archive" } | { name: "party" } | { name: "stats" };
+type View = { name: "start" } | { name: "play"; run: Run } | { name: "recap"; run: Run; fresh?: boolean } | { name: "archive" } | { name: "party" } | { name: "stats" };
 
 export default function App() {
   // An invite link (?room=KRLP) opens on the lobby's door.
@@ -169,9 +169,9 @@ export default function App() {
           />
         )}
         {view.name === "play" && (
-          <GameScreen run={view.run} onProgress={progress(view.run)} onSwap={view.run.mode === "unlimited" ? swap : undefined} onDone={(outcomes) => (play(won(total(outcomes)) ? "victory" : "defeat"), go({ name: "recap", run: { ...view.run, outcomes } }))} />
+          <GameScreen run={view.run} onProgress={progress(view.run)} onSwap={view.run.mode === "unlimited" ? swap : undefined} onDone={(outcomes) => (play(won(total(outcomes)) ? "victory" : "defeat"), go({ name: "recap", run: { ...view.run, outcomes }, fresh: true }))} />
         )}
-        {view.name === "recap" && <Recap run={view.run} onUnlimited={playUnlimited} onHome={home} />}
+        {view.name === "recap" && <Recap run={view.run} fresh={view.fresh} onUnlimited={playUnlimited} onHome={home} />}
         {view.name === "archive" && <Archive dives={dives} today={today} onPick={openDaily} onBack={home} />}
         {view.name === "party" && <Party invite={invite} onExit={home} onLive={setInMatch} sound={sound} onSound={flipSound} />}
         {view.name === "stats" && <Stats dives={dives} today={today} onBack={home} />}
