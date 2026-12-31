@@ -915,7 +915,7 @@ test("the front page prints what the player did, and never the Play of the Game 
   const mix = ps.map((p, i) => (i === 2 ? o(p, "rare", "Somebody Rare") : i === 4 ? o(p, "schooler", "Plain Pick") : o(p, "miss", "zzz")));
   const page = frontPage("Match #5", ps, mix);
   assert.equal(page.headline, "Headshot: Somebody Rare");
-  assert.match(page.lead, /90 points, short of the 151 a victory takes\. The climber reached the Garden\./);
+  assert.match(page.lead, /^A 90-point night, short of the 151 a victory takes\. The climber reached the Garden\./);
   assert.match(page.lead, /Also on the tower: Plain Pick, for 30\./);
   assert.match(page.lead, /Five of 7 shots went wide\./);
   assert.equal(page.caption, `${WEATHER[1]}, where the climber ended the night.`);
@@ -929,4 +929,8 @@ test("the front page prints what the player did, and never the Play of the Game 
   assert.equal(frontPage("Practice", ps, missed).issue, "Practice");
   const long = frontPage("Match #5", ps, ps.map((p) => o(p, "rare", "x".repeat(80))));
   assert.ok(long.rows.every((r) => (r.said ?? "").length <= 40), "a long answer is cut short");
+  const named = frontPage("Match #5", ps, ps.map((p, i) => o(p, i === 1 ? "deep-cut" : "miss", i === 1 ? "Ser Bartholomew Fizzlebottom of the Long Afternoon" : "zzz")));
+  assert.equal(named.headline, "Team wipe: Ser Bartholomew…");
+  assert.equal(named.rows[1].said, "Ser Bartholomew Fizzlebottom of the…");
+  assert.match(quiet.lead, /^A night without a point/);
 });

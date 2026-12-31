@@ -424,8 +424,9 @@ input:focus-visible { outline-offset: 1px; }
 .paper-stamp { display: inline-block; margin-top: 0.55rem; padding: 0.15rem 0.5rem; border: 2px solid #9b2230; outline: 1px solid #9b2230; outline-offset: 2px; color: #9b2230;
   font-family: "Paper Head", Georgia, serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.1em; text-transform: uppercase; rotate: -7deg; opacity: 0.85; mix-blend-mode: multiply; }
 .paper-stamp-lost { color: #4a3d33; border-color: #4a3d33; outline-color: #4a3d33; }
-.paper-box { width: 100%; margin-top: 0.55rem; border-collapse: collapse; table-layout: fixed; font-size: 0.74rem; }
-.paper-box caption { padding: 0.1rem 0; border-block: 1px solid #1f1812; text-align: left; font-weight: 700; font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.paper-box { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.74rem; }
+.paper-box-head { margin-top: 0.55rem; padding: 0.1rem 0; border-block: 1px solid #1f1812; font-weight: 700; font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.paper-head-long { font-size: clamp(1.25rem, 6vw, 1.75rem); }
 .paper-box td { padding: 0.13rem 0.2rem; border-bottom: 1px dotted rgb(31 24 18 / 0.35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .paper-n { width: 1.3rem; text-align: right; opacity: 0.7; font-variant-numeric: tabular-nums; }
 .paper-tier { width: 6.6rem; font-weight: 700; }
@@ -434,7 +435,7 @@ input:focus-visible { outline-offset: 1px; }
 .paper-whiff td { opacity: 0.72; }
 .paper-total td { border-bottom: 0; border-top: 1px solid #1f1812; font-weight: 700; }
 .paper-tap { display: block; width: 100%; min-height: 44px; margin-top: 0.4rem; padding-top: 0.15rem; border-top: 1px solid rgb(31 24 18 / 0.3); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
-@media (max-width: 340px) { .paper-body { grid-template-columns: 6rem 1fr; } }
+@media (max-width: 340px), (max-height: 700px) { .paper-body { grid-template-columns: 6.2rem 1fr; } }
 /* The recap's button that opens the front page again. */
 .paper-again { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; margin-top: 0.6rem; padding: 0 0.9rem; border: 1px solid rgb(242 193 78 / 0.45); border-radius: 3px; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-gold, #f2c14e); }
 

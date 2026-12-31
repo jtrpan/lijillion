@@ -61,7 +61,7 @@ export function FrontPage({ run, onClose }: { run: Run; onClose: () => void }) {
             <p className="paper-ear paper-ear-right" style={{ order: 2 }}><b>Weather</b>{p.weather}</p>
           </header>
           <p className="paper-dateline"><span>{p.date}</span><span>Lijiang Tower</span></p>
-          <h3 className="paper-head">{p.headline}</h3>
+          <h3 className={`paper-head ${p.headline.length > 30 ? "paper-head-long" : ""}`}>{p.headline}</h3>
           <p className="paper-deck">{p.deck}</p>
           <div className="paper-body">
             <figure className="paper-photo">
@@ -73,8 +73,8 @@ export function FrontPage({ run, onClose }: { run: Run; onClose: () => void }) {
               <p className={`paper-stamp ${p.won ? "" : "paper-stamp-lost"}`} aria-label={`Rank: ${p.rank}`}>{p.rank}</p>
             </div>
           </div>
+          <h4 className="paper-box-head">Box score</h4>
           <table className="paper-box">
-            <caption>Box score</caption>
             <tbody>
               {p.rows.map((r) => (
                 <tr key={r.n} className={r.tier === "miss" ? "paper-whiff" : undefined}>

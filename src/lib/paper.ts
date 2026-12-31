@@ -43,10 +43,12 @@ const count = (t: Tier, n: number) => `${WORDS[n] ?? n} ${PLURAL[t][n === 1 ? 0 
 /** Where the climber got to, as a sentence ends: "the Garden", "the Summit". */
 const place = (points: number) => `the ${ZONES[zoneAt(points)].name.replace(/^The /, "")}`;
 
-/** What the player said, as the paper prints it: the answer it matched, else what they typed. */
-const said = (o: Outcome) => {
+/** What the player said, as the paper prints it: the answer it matched, else what they typed, cut at a word past `max` letters. */
+const said = (o: Outcome, max = 40) => {
   const s = (o.matched ?? o.input).trim();
-  return s.length > 40 ? `${s.slice(0, 39)}…` : s;
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1), space = cut.lastIndexOf(" ");
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:]+$/, "")}…`;
 };
 
 /** "Thursday, December 31, 2026" for a match's day ("2026-12-31"), today for Practice. */
@@ -72,7 +74,7 @@ export function frontPage(label: string, prompts: Prompt[], outcomes: Outcome[],
   let headline: string, deck: string;
   if (!best) [headline, deck] = ["Quiet night on the tower", `${outcomes.length} shots, no points. The climber is back tomorrow.`];
   else {
-    const a = said(best.o), t = best.o.tier;
+    const a = said(best.o, 26), t = best.o.tier;
     [headline, deck] =
       t === "one-in-a-krillion" ? [`Play of the Game: ${a}`, `One answer was worth 100 on ${q(best.p)}, and the climber found it.`]
       : t === "deep-cut" ? [`Team wipe: ${a}`, `${a} clears the room on ${q(best.p)} for ${best.o.points} points.`]
@@ -82,7 +84,9 @@ export function frontPage(label: string, prompts: Prompt[], outcomes: Outcome[],
   }
   const misses = outcomes.filter((o) => o && !o.points).length;
   const lead = [
-    won(pts) ? `A ${pts}-point night ends in victory, and the climber reached ${place(pts)}.` : `${pts} points, short of the 151 a victory takes. The climber reached ${place(pts)}.`,
+    won(pts) ? `A ${pts}-point night ends in victory, and the climber reached ${place(pts)}.`
+    : pts ? `A ${pts}-point night, short of the 151 a victory takes. The climber reached ${place(pts)}.`
+    : `A night without a point, and the climber never left ${place(pts)}.`,
     second ? `Also on the tower: ${said(second.o)}, for ${second.o.points}.` : "",
     misses ? `${WORDS[misses] ?? misses} of ${outcomes.length} shots went wide.` : "Not a single shot went wide.",
   ].filter(Boolean).join(" ");
