@@ -7372,7 +7372,7 @@ export const PROMPTS: Prompt[] = [
       { text: "Pioneers", aliases: ["Kansas City Pioneers", "KC Pioneers"], tier: "deep-cut", points: 85,
         note: "From Kansas City. In Apex from 2022, disbanded in August 2026." },
       { text: "Torrent", aliases: ["Alpine Esports"], tier: "deep-cut", points: 85,
-        note: "Used to be Alpine Esports. Picked the one name you can't google at work, gone by 2022." },
+        note: "Used to be Alpine Esports. Picked the one name you can't google at work, gone by February 2023." },
       { text: "Altiora", aliases: ["Altiora Esports"], tier: "deep-cut", points: 85,
         note: "Canadian Siege team that lasted from July 2020 to February 2021." },
       { text: "Yakult Brothers", aliases: ["Yakutou Brothers"], tier: "deep-cut", points: 85,
