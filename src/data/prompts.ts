@@ -56570,7 +56570,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","overwatch.blizzard.com/news/23686849: Cinematic Magic, the music of the shorts"],
     music: {"artist":"{answer}"},
     alsoValid: "ALBUMS",
-    listAliases: {"Overwatch Soundtrack":"Overwatch 2 Original Soundtrack by Blizzard Entertainment","Overwatch":"Overwatch 2 Original Soundtrack by Blizzard Entertainment","Mr. Morale":"Mr. Morale & The Big Steppers by Kendrick Lamar","Get Up by NewJeans":"NewJeans 2nd EP 'Get Up' by NewJeans","NewJeans Get Up":"NewJeans 2nd EP 'Get Up' by NewJeans","The Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver"},
+    listAliases: {"Overwatch Soundtrack":"Overwatch 2 Original Soundtrack by Blizzard Entertainment","Overwatch":"Overwatch 2 Original Soundtrack by Blizzard Entertainment","Mr. Morale":"Mr. Morale & The Big Steppers by Kendrick Lamar","Get Up by NewJeans":"NewJeans 2nd EP 'Get Up' by NewJeans","NewJeans Get Up":"NewJeans 2nd EP 'Get Up' by NewJeans","The Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Gold by ABBA":"ABBA Gold by ABBA","ABBA Gold: Greatest Hits":"ABBA Gold by ABBA","Gold: Greatest Hits by ABBA":"ABBA Gold by ABBA"},
     answers: [
       { text: "Thriller by Michael Jackson", tier: "plankton", points: 10,
         note: "The most obvious album ever made." },
@@ -56598,7 +56598,7 @@ export const PROMPTS: Prompt[] = [
     sources: ["kworb.net/spotify: Spotify streams and monthly listeners of every artist with 500,000+ monthly listeners, late Dec 2026","loc.gov: National Recording Registry 2025","en.wikipedia.org: Minecraft – Volume Alpha"],
     music: {"artist":"{answer}"},
     alsoValid: "ALBUMS_250M",
-    listAliases: {"Mr. Morale":"Mr. Morale & The Big Steppers by Kendrick Lamar","Get Up by NewJeans":"NewJeans 2nd EP 'Get Up' by NewJeans","NewJeans Get Up":"NewJeans 2nd EP 'Get Up' by NewJeans","The Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver"},
+    listAliases: {"Mr. Morale":"Mr. Morale & The Big Steppers by Kendrick Lamar","Get Up by NewJeans":"NewJeans 2nd EP 'Get Up' by NewJeans","NewJeans Get Up":"NewJeans 2nd EP 'Get Up' by NewJeans","The Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Lion King Soundtrack":"Walt Disney Records The Legacy Collection: The Lion King by Jason Weaver","Gold by ABBA":"ABBA Gold by ABBA","ABBA Gold: Greatest Hits":"ABBA Gold by ABBA","Gold: Greatest Hits by ABBA":"ABBA Gold by ABBA"},
     answers: [
       { text: "Divide (÷) by Ed Sheeran", tier: "plankton", points: 10,
         note: "Divide. The one with Shape of You on it." },
