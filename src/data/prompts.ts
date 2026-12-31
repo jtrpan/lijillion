@@ -29458,7 +29458,7 @@ export const PROMPTS: Prompt[] = [
     prompt: "Name something hockey fans throw on the ice",
     hint: "Real throws: traditions, celebrations and protests.",
     rules: "Things fans have really thrown, from Wikipedia's Legend of the Octopus, Rat trick, Hat-trick and Teddy bear toss pages, plus news reports (SI, CBC, NBC) for burgers, waffles and jerseys.",
-    sources: ["Wikipedia: Legend of the Octopus, Rat trick, Hat-trick, Teddy bear toss","SI / CBC / NBC Sports, March 2015 (Sens burgers); NBC / Fox Sports 2010 (Leafs waffles); SI / CBC 2015 (Leafs jerseys)","NBC Sports: things hockey fans throw (https://www.nbcsports.com/nhl/news/sex-objects-octopi-and-other-things-fans-throw), read 2026-12-30","The Hockey Writers: the craziest things thrown on the ice (https://thehockeywriters.com/things-thrown-nhl-ice/), read 2026-12-30","Mental Floss: weird things hockey fans have thrown on the ice (https://www.mentalfloss.com/article/63107/10-weird-things-hockey-fans-have-thrown-ice), read 2026-12-30","https://thehockeynews.com/news/news/things-thrown-on-the-ice"],
+    sources: ["Wikipedia: Legend of the Octopus, Rat trick, Hat-trick, Teddy bear toss","SI / CBC / NBC Sports, March 2015 (Sens burgers); NBC / Fox Sports 2010 (Leafs waffles); SI / CBC 2015 (Leafs jerseys)","NBC Sports: things hockey fans throw (https://www.nbcsports.com/nhl/news/sex-objects-octopi-and-other-things-fans-throw), read 2026-12-30","The Hockey Writers: the craziest things thrown on the ice (https://thehockeywriters.com/things-thrown-nhl-ice/), read 2026-12-30","Mental Floss: weird things hockey fans have thrown on the ice (https://www.mentalfloss.com/article/63107/10-weird-things-hockey-fans-have-thrown-ice), read 2026-12-30","https://thehockeynews.com/news/news/things-thrown-on-the-ice","CBS Sports, SI and Daily Faceoff on the nachos in Edmonton; Fox News on the 2026 rotisserie chicken; Daily Hive on the bag of candy, read 2026-12-31"],
     alsoValid: "ICE_THROWS",
     headByHand: true,
     listAliases: {"Bras":"Bra","Rotisserie chicken":"Chicken","Live chicken":"Chicken","Duck":"Dead duck","Dead gopher":"Gophers","Dead gophers":"Gophers"},
@@ -29537,6 +29537,8 @@ export const PROMPTS: Prompt[] = [
         note: "Not the garbage. The can." },
       { text: "Pucks", aliases: ["Puck", "Orange pucks"], tier: "rare", points: 60,
         note: "Philadelphia, 1972: every fan got a free orange puck, then the Zamboni broke the ice and the game was off. Guess what happened." },
+      { text: "Nachos", aliases: ["Tray of nachos", "Plate of nachos"], tier: "deep-cut", points: 85,
+        note: "Edmonton, against Washington. Corey Perry scored with them still on the ice." },
     ],
   },
 
