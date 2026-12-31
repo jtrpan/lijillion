@@ -93,7 +93,7 @@ const shot = async (page, name) => {
   if (!SHOTS) return;
   await page.waitForTimeout(450), await page.screenshot({ path: join(SHOTS, `${name}.png`) });
   // The front page's pictures also go into the log, as JPEG in base64 one line each, for whoever can read the log but not the run's files.
-  if (name.startsWith("paper-")) console.log(`SHOT ${name} ${(await page.screenshot({ type: "jpeg", quality: 80 })).toString("base64")}`);
+  if (/^(paper|flyer)-/.test(name)) console.log(`SHOT ${name} ${(await page.screenshot({ type: "jpeg", quality: 80 })).toString("base64")}`);
 };
 /** Shown within 3 s (screens crossfade, so an instant check would be a coin toss). */
 const seen = (loc) => loc.first().waitFor({ timeout: 3000 * PATIENCE }).then(() => true, () => false);
@@ -975,13 +975,32 @@ try {
     check("drone feed: under a second", (await secs(".drone")) < 1, String(await secs(".drone")));
     const wipe = p.answers.find((a) => a.tier === "deep-cut");
     // The squad is gone in about four seconds, so count the most flyers seen at once rather than look afterwards.
-    await page.evaluate(() => { window.most = 0; new MutationObserver(() => (window.most = Math.max(window.most, document.querySelectorAll(".flyer").length))).observe(document.body, { childList: true, subtree: true }); });
+    // The squad is held still once four are up, so its pictures can be looked at; it flies on afterwards.
+    await page.evaluate(() => { window.most = 0; new MutationObserver(() => { const n = document.querySelectorAll(".flyer").length; window.most = Math.max(window.most, n); if (n >= 4 && !window.held) (window.held = true, document.querySelectorAll(".flyer").forEach((f) => f.getAnimations().forEach((a) => a.pause()))); }).observe(document.body, { childList: true, subtree: true }); });
     await say(page, wipe?.text ?? good(p));
     await page.locator(".breach").waitFor({ state: "attached" });
     check("breach: the boards are gone within a second", (await secs(".breach")) <= 1, String(await secs(".breach")));
     const edge = (sel, side) => page.locator(sel).first().evaluate((e, s) => e.getBoundingClientRect()[s], side);
     check("the card's rope keeps off the text", (await edge(".card-rope .rope", "top")) >= (await edge("section:has(> .card-row) > p", "bottom")) && (await edge(".card-rope .rope", "bottom")) <= (await edge(".card-row + p", "top")));
     if (wipe) check("a squad on a Team Wipe", await soon(() => page.evaluate(() => window.most >= 4)), String(await page.evaluate(() => window.most)));
+    if (wipe && (await page.evaluate(() => window.held))) {
+      // Each flyer faces the way it flies (the pictures face right; going left flips them), and a picture's frames are all the same size, so the loop can't jump.
+      const ways = await page.evaluate(() => [...document.querySelectorAll(".flyer")].map((f) => {
+        const a = f.getAnimations()[0], end = a.effect.getComputedTiming().endTime, x = (t) => ((a.currentTime = end * t), f.getBoundingClientRect().x);
+        const moves = Math.sign(x(0.55) - x(0.45)), sprite = f.querySelector(".sprite"), imgs = [...sprite.querySelectorAll("img")];
+        return { left: f.classList.contains("flyer-left"), moves, flipped: getComputedStyle(sprite).scale.startsWith("-1"), size: sprite.offsetWidth, frames: imgs.length, sizes: [...new Set(imgs.map((i) => `${i.naturalWidth}x${i.naturalHeight}`))] };
+      }));
+      check("the squad flies both ways", ways.some((w) => w.left) && ways.some((w) => !w.left), JSON.stringify(ways));
+      check("every flyer faces the way it flies", ways.every((w) => w.moves === (w.left ? -1 : 1) && w.flipped === w.left), JSON.stringify(ways));
+      check("a flyer's frames are all one size", ways.every((w) => w.sizes.length === 1), JSON.stringify(ways));
+      check("the squad has big and small flyers", ways.some((w) => w.size === 64) && ways.some((w) => w.size === 128), JSON.stringify(ways));
+      await shot(page, `flyer-squad-${ENGINE}`);
+      for (const size of [128, 64]) {
+        const one = page.locator(`.flyer .sprite[style*="width: ${size}px"]`).first();
+        if (SHOTS && (await one.count())) console.log(`SHOT flyer-${size} ${(await one.screenshot({ type: "png", scale: "css" })).toString("base64")}`);
+      }
+      await page.evaluate(() => document.querySelectorAll(".flyer").forEach((f) => f.getAnimations().forEach((a) => a.finish())));
+    }
     check("no errors", !errors.length, errors.join(" | "));
     await close();
   });
