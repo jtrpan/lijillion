@@ -61,7 +61,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   stranger would try, before looking at the answers. If nine or more score, it needs the group's own quotes and jokes, or plain guesses worth 30 at most and the answers that take knowing the
   campaign worth far more (campaign-weapon, campaign-reading). No colours, numbers, body parts or any other small set where the usual words all count. Cut, do not add them back: campaign-colour,
   campaign-number, campaign-body-part, campaign-clothes, campaign-sound, campaign-animal, campaign-liquid, james-ow-hero, braedan-nhl-team, music-genre-vote,
-  halifax-cook-off and fight-tier-list (James, 2026-12-31, on halifax-cook-off: "This qualifies as a terrible question because you can just guess any name from our group and it counts."). A group prompt where one of the boys' names
+  halifax-cook-off, fight-tier-list (James, 2026-12-31, on halifax-cook-off: "This qualifies as a terrible question because you can just guess any name from our group and it counts.") and campaign-party (James, 2026-12-31: "“Name a member of our D&D party” is too eazy"). A group prompt where one of the boys' names
   scores on its own needs more than the name: trivia-2024-scenario takes what happened in a scenario, not whose it was.
 - Every prompt: ≥6 valid answers, ≥4 tiers, exactly one `one-in-a-krillion` with a `funFact`. The test enforces this.
 - **Facts must be verified** (Wikipedia/official wikis) before writing them. Trim any claim you can't confirm.
@@ -145,7 +145,7 @@ node scripts/generic.mjs <wordnet dict> <names>  # rebuild src/data/generic.json
   aliases-as-links ("Bruins" counts as Boston Bruins), no-repeat daily cycles with a theme mix. Data regenerated
   (37 lists), build green (10 tests). Git initialised; pushed to `https://github.com/jtrpan/mattillion.git` (private).
 - **2026-12-07**: Friend-group batch: 79 prompts. Real prompts from the D&D vault + the group's game-show decks
-  (campaign-party, garrick-spell, campaign-npc, campaign-running-joke, group-games, game-night-round, wheel-of-fun);
+  (campaign-party (cut 2026-12-31), garrick-spell, campaign-npc, campaign-running-joke, group-games, game-night-round, wheel-of-fun);
   the Garrick and "James's elf" placeholders were replaced (James's character Aurelin is a female half-elf).
   Research notes: untracked FRIEND_FINDS.md. Discord history export is being added to James's Trissin bot (t!export).
   Later the same day: Discord exported (Lijiang Tower = main group server, DMON = James+Matt). Added

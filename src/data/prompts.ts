@@ -9099,27 +9099,6 @@ export const PROMPTS: Prompt[] = [
   // Sources: James's D&D campaign vault (party, NPCs, session notes) and the group's own
   // Trivia Night 2024 / Hot Take Inferno decks on Google Drive. Tiers are guesses: James to review.
   {
-    id: "campaign-party",
-    category: "Our Campaign",
-    prompt: "Name a member of our D&D party",
-    hint: "The current campaign.",
-    sources: ["the whole party (vault: Party/)"],
-    answers: [
-      { text: "Garrick", aliases: ["Garrick Ironhand", "Garick", "AEGIS-01"], tier: "plankton", points: 10,
-        note: "Matt's own guy. Body Shot, but Garrick respects the loyalty." },
-      { text: "Ren", tier: "plankton", points: 10,
-        note: "Berke's half-orc barbarian. Can't read, bites corpses, shares a body with a demon called Shiori." },
-      { text: "Aurelin", aliases: ["Aurelin Highvale", "AEGIS-04"], tier: "schooler", points: 30,
-        note: "James's knight with the lance. The Piston Door hit everybody else." },
-      { text: "Spaceius", aliases: ["Spacius", "Spacious"], tier: "schooler", points: 30,
-        note: "Sanad's warlock. \"Garrick, my goat, thank you for saving me.\"" },
-      { text: "Phillipa", aliases: ["Philippa", "Philipa", "Phillipa the Alchemist"], tier: "rare", points: 60,
-        note: "Braedan's tiefling alchemist. Reads everything out loud, because Ren and Garrick can't." },
-      { text: "DiaJosh", aliases: ["Dia Josh", "Josh the automaton"], tier: "one-in-a-krillion", points: 100,
-        funFact: "DiaJosh is named after Josh, who walked past in real life while the party was questioning the robot. Josh doesn't even play him. The DM does." },
-    ],
-  },
-  {
     id: "garrick-spell",
     category: "Our Campaign",
     prompt: "Name a spell Garrick has cast",
