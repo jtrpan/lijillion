@@ -46317,6 +46317,10 @@ export const PROMPTS: Prompt[] = [
         note: "Under a tree in Greenwich. The other trolls are in your lane." },
       { text: "Juke Room", aliases: ["Juke Rooms", "Juke Closet", "Juke Closets"], tier: "deep-cut", points: 85,
         note: "A little room to lose somebody in. Mostly you lose." },
+      { text: "Bull statue", aliases: ["The bull"], tier: "deep-cut", points: 85,
+        note: "By the Archmother's museum. Valve put it there so you have something to shout." },
+      { text: "Bear statue", aliases: ["The bear"], tier: "deep-cut", points: 85,
+        note: "By the Hidden King's factory. The bull's across the map, like on Wall Street." },
     ],
   },
 
