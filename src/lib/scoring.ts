@@ -145,7 +145,4 @@ export const won = (points: number) => rankFor(points) !== RANKS.at(-1);
 /** On fire: the last two answers were both Headshots or better. */
 export const onFire = (os: Outcome[]) => os.length > 1 && os.slice(-2).every((o) => o.points >= TIERS.rare.points);
 
-export const shareText = (label: string, os: Outcome[]) => {
-  const pts = total(os);
-  return `Lijillion — ${label}\n🎆 ${pts} points · ${rankFor(pts).title}\n${os.map((o) => TIERS[o.tier].square).join("")}`;
-};
+// The copied result (shareText) lives in paper.ts, beside the front page it borrows its headline from.

@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { DAILY_DIVES, INTRO_MESSAGE, LAUNCH_DATE, PROMPTS, type Prompt, type Tier } from "../data/prompts.ts";
 import { feedbackRow, guessRow } from "./guesslog.ts";
-import { judge, key, loose, rankFor, shareText, TIERS, tipFor, validAnswers } from "./scoring.ts";
+import { judge, key, loose, rankFor, TIERS, tipFor, validAnswers } from "./scoring.ts";
 import { index, match } from "./match.ts";
 import { getList, many, registerList, type ListFile } from "./lists.ts";
 import { checkMusic } from "./musicbrainz.ts";
@@ -16,7 +16,7 @@ import { packets } from "./net.ts";
 import { pose, readSprites } from "./sprites.ts";
 import { join as put, unveil } from "./veil.ts";
 import { inOrder, pack, pieces, unpack } from "./pack.ts";
-import { frontPage, WEATHER } from "./paper.ts";
+import { frontPage, plainHeadline, shareText, WEATHER } from "./paper.ts";
 // @ts-ignore: plain-JS dev tool, no types needed
 import { findBlock, render } from "../../scripts/prompt-editor.mjs";
 // @ts-ignore: plain-JS dev tool, no types needed
@@ -297,7 +297,12 @@ test("ranks and share text", () => {
   for (const [pts, title] of bands) assert.equal(rankFor(pts).title, title, String(pts));
   const p = get("dnd-class");
   const os = ["wizard", "", "artificer", "monk", "bard", "", "sorcerer"].map((s) => judge(p, s));
-  assert.equal(shareText("Match #12", os), "Lijillion — Match #12\n🎆 260 points · Diamond\n⬜⬛🟨🟦🟩⬛🟦");
+  assert.equal(shareText("Match #12", os), "🗞️ Lijillion · Match #12\nOne Play of the Game takes the climber to the Control Center\n🔫💨🎆🎯⚔️💨🎯\n260 points · Diamond");
+  assert.equal(shareText("Match #12", os, "icons"), "Lijillion · Match #12\n🔫💨🎆🎯⚔️💨🎯\n260 points · Diamond · up to the Control Center");
+  assert.equal(shareText("Match #12", os, "tally"), "Lijillion · Match #12\n🏯 260 points · Diamond\n🎆 1  🎯 2  ⚔️ 1  🔫 1  💨 2");
+  // The copied result names no answer: only what the player reached, and nothing they typed.
+  for (const style of ["paper", "icons", "tally"] as const) for (const a of ["wizard", "artificer", "monk", "bard", "sorcerer"]) assert.ok(!shareText("Match #12", os, style).toLowerCase().includes(a), `${style}: ${a}`);
+  assert.equal(plainHeadline(os.map((o) => ({ ...o, tier: "miss" as const, points: 0 }))), "Quiet night on the tower");
 });
 
 /** Prompts that ask for real people. */
@@ -902,19 +907,26 @@ test("the front page prints what the player did, and never the Play of the Game 
   const potg = (p: Prompt) => p.answers?.find((a) => a.tier === "one-in-a-krillion")?.text ?? "";
   const o = (p: Prompt, tier: Tier, input: string) => ({ id: p.id, input, tier, points: TIERS[tier].points, matched: input, message: "" });
   const missed = ps.map((p) => o(p, "miss", "zzz"));
-  const quiet = frontPage("Match #5", ps, missed);
+  const quiet = frontPage("Match #5", ps, missed, "2026-12-29");
   assert.match(quiet.headline, /Quiet night/);
+  assert.equal(quiet.issue, "No. 5");
+  assert.equal(quiet.date, "Tuesday, December 29, 2026");
+  assert.ok(quiet.rows.every((r) => r.tier === "miss" && !r.said), "a whiff prints no answer");
   const mix = ps.map((p, i) => (i === 2 ? o(p, "rare", "Somebody Rare") : i === 4 ? o(p, "schooler", "Plain Pick") : o(p, "miss", "zzz")));
   const page = frontPage("Match #5", ps, mix);
   assert.equal(page.headline, "Headshot: Somebody Rare");
-  assert.equal(page.stories[0].body, "The climber reached the Garden. Rank: Bronze.");
-  assert.match(page.stories[1].body, /1 Headshot, 1 Final Blow, 5 Whiffs/);
-  assert.match(page.stories[2].body, /Plain Pick/);
-  assert.equal(page.stories[3].body, `${WEATHER[1]}.`);
+  assert.match(page.lead, /90 points, short of the 151 a victory takes\. The climber reached the Garden\./);
+  assert.match(page.lead, /Also on the tower: Plain Pick, for 30\./);
+  assert.match(page.lead, /Five of 7 shots went wide\./);
+  assert.equal(page.caption, `${WEATHER[1]}, where the climber ended the night.`);
+  assert.deepEqual(page.rows.map((r) => r.said ?? ""), ["", "", "Somebody Rare", "", "Plain Pick", "", ""]);
+  assert.equal(page.rank, "Bronze");
   const text = JSON.stringify([quiet, page]);
   for (const p of ps) if (potg(p)) assert.ok(!text.includes(potg(p)), `${p.id}: the paper named the Play of the Game`);
   const won = frontPage("Match #6", ps, ps.map((p) => o(p, "deep-cut", "Wipe")));
-  assert.match(won.stories[0].title, /Victory: 595/);
-  assert.match(won.stories[0].body, /reached the Summit/);
-  assert.match(won.stories[3].body, /Summit/);
+  assert.match(won.lead, /A 595-point night ends in victory, and the climber reached the Summit\./);
+  assert.equal(won.height, 1);
+  assert.equal(frontPage("Practice", ps, missed).issue, "Practice");
+  const long = frontPage("Match #5", ps, ps.map((p) => o(p, "rare", "x".repeat(80))));
+  assert.ok(long.rows.every((r) => (r.said ?? "").length <= 40), "a long answer is cut short");
 });

@@ -28,4 +28,11 @@ jobs:
       - run: npm install --global playwright@1.63.0 && playwright install --with-deps ${{ matrix.browser }} # not a dependency of the game
       - if: matrix.browser == 'firefox' # it needs the system's ffmpeg for the voice lines (AAC), and somewhere to play them
         run: sudo apt-get update && sudo apt-get install -y ffmpeg pulseaudio && pulseaudio --start --exit-idle-time=-1
-      - run: NODE_PATH="$(npm root -g)" node scripts/qa.mjs --browser ${{ matrix.browser }} --heavy
+      - run: NODE_PATH="$(npm root -g)" node scripts/qa.mjs --browser ${{ matrix.browser }} --heavy ${{ matrix.browser == 'chromium' && '--shots qa-shots' || '' }}
+      - if: always() && matrix.browser == 'chromium' # the pictures the checks took (every screen at every size, the front page among them), to look at without a phone
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-shots
+          path: qa-shots
+          if-no-files-found: ignore
+          retention-days: 14

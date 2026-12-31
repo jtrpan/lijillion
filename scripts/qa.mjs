@@ -163,6 +163,33 @@ try {
     check("...and sending it says so", await seen(page.getByRole("button", { name: /Sent!/ })));
     await close();
   });
+  test("front page", async () => {
+    // Three finished matches, opened again from the archive: the front page waits behind its button, then opens, fits and closes.
+    const poor = (k) => { const r = done(k), ps = diveFor(k); r.outcomes = ps.map((p, i) => (i === 3 ? judge(p, good(p)) : judge(p, "zzqx"))); return r; };
+    const long = (k) => { const r = done(k), name = "Ser Bartholomew Fizzlebottom of the Long Afternoon, Third of His Name"; r.outcomes[1] = { ...r.outcomes[1], input: name, matched: name, tier: "deep-cut", points: 85 }; return r; };
+    const dives = { "2026-12-25": done("2026-12-25"), "2026-12-26": poor("2026-12-26"), "2026-12-27": long("2026-12-27") };
+    for (const size of ["iphone15", "se"]) {
+      const { page, errors, close } = await player({ size, at: "2026-12-28T12:00:00", save: { "mattillion:dives": JSON.stringify(dives) } });
+      for (const [n, name] of [[1, "good"], [2, "poor"], [3, "long"]]) {
+        await page.getByRole("button", { name: "Archive" }).click();
+        await page.getByRole("button", { name: new RegExp(`Match #${n} `) }).click();
+        await page.getByText("Scoreboard").waitFor();
+        const paper = page.getByRole("dialog", { name: "The match on the front page" });
+        check(`${size}: an old match opens on its recap, the front page behind its button (${name})`, !(await paper.isVisible()));
+        await page.getByRole("button", { name: "Front page" }).click();
+        check(`${size}: the Front page button brings it back (${name})`, await seen(paper));
+        await page.evaluate(() => document.fonts.ready);
+        await shot(page, `paper-${name}-${size}`);
+        check(`${size}: the front page fits the screen, nothing cut off sideways (${name})`, await page.locator(".paper").evaluate((e) => { const r = e.getBoundingClientRect(); return r.left >= -2 && r.right <= innerWidth + 2 && e.scrollWidth <= e.clientWidth + 1 && [...e.querySelectorAll(".paper-head, .paper-deck, .paper-mast")].every((x) => x.scrollWidth <= x.clientWidth + 1); }));
+        if (name === "long") check(`${size}: a very long answer is cut short in the box score, not off the page`, await page.locator(".paper-said").evaluateAll((all) => all.some((x) => x.textContent.endsWith("…")) && all.every((x) => x.getBoundingClientRect().right <= x.closest(".paper").getBoundingClientRect().right + 1)));
+        await page.keyboard.press("Escape");
+        check(`${size}: Escape puts it away (${name})`, await paper.waitFor({ state: "hidden" }).then(() => true, () => false));
+        await page.getByRole("button", { name: "Come back tomorrow" }).click();
+      }
+      check(`${size}: front page, no errors`, !errors.length, errors.join(" | "));
+      await close();
+    }
+  });
   test("sizes", async () => {
     await Promise.all(Object.keys(SIZES).map(async (size) => {
       const { page, errors, outside, close } = await player({ size });
@@ -256,7 +283,7 @@ try {
     await recap(page);
     await page.getByRole("button", { name: /Copy result/ }).click();
     const text = await page.evaluate(() => navigator.clipboard.readText());
-    check("share text: match, points, 7 squares, no answers", /^Lijillion — Match #1\n🎆 \d+ points · .+\n[⬛⬜🟫🟩🟦🟪🟨]{7}$/u.test(text), text);
+    check("share text: match, a headline, 7 tier icons, points, no answers", /^🗞️ Lijillion · Match #1\n[A-Z][^\n]+\n(?:💨|🔫|🌀|⚔️|🎯|💥|🎆){7}\n\d+ points · .+$/u.test(text), text);
     await page.getByRole("button", { expanded: false }).nth(4).click();
     const tester = page.getByPlaceholder("Try any answer");
     await tester.fill("parliament hill");
