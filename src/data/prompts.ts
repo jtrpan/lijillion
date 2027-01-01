@@ -49331,7 +49331,7 @@ export const PROMPTS: Prompt[] = [
         note: "Barbarians are coming, every few turns. The long one." },
       { text: "Star Trek Catan", tier: "too-clever", points: 15,
         note: "Oxygen instead of sheep. Mr. Spock helps." },
-      { text: "Catan", tier: "schooler", points: 30,
+      { text: "Catan", tier: "plankton", points: 10,
         note: "The normal one, from 1995." },
       { text: "Traders & Barbarians", tier: "schooler", points: 30,
         note: "A box of small extras. The fish are in there." },
